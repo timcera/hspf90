@@ -1,0 +1,27 @@
+SUBROUTINE locase(Cline)
+   IMPLICIT NONE
+   !
+   ! Dummy argument declarations
+   !
+   CHARACTER(*), INTENT(INOUT) :: Cline
+   !
+   ! Local variable declarations
+   !
+   INTEGER :: i, ilen, jch
+   !
+   ! End of declarations
+   !
+
+   !     ROUTINE TO UPPER CASE CHARACTER TO LOWER CASE
+
+   ilen = len(Cline)
+
+   !     LOOP TO TEST EACH CHARACTER IN THE LINE.  IF CHARACTER IS
+   !     IN LOWER CASE RANGE THEN CHANGE TO UPPER CASE.
+
+   DO i = 1, ilen
+      jch = ichar(Cline(i:i))
+      IF ((jch > 64) .AND. (jch < 91)) Cline(i:i) = char(jch + 32)
+   END DO
+
+END SUBROUTINE locase

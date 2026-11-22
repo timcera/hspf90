@@ -1,0 +1,7 @@
+set(SRCS STGAUS.F90 UTJ407.F90 UTSTAT.F90)
+
+abspath("${SRCS}" NSRCS)
+
+set(STATS_SRCS
+    "${NSRCS}"
+    PARENT_SCOPE)

@@ -1,0 +1,19 @@
+set(SRCS
+    TSBUFR.F90
+    WDATM2.F90
+    WDATRB.F90
+    WDBTCH.F90
+    WDDLG.F90
+    WDEXPT.F90
+    WDIMPT.F90
+    WDMID.F90
+    WDTBLE.F90
+    WDTMS1.F90
+    WDTMS2.F90
+    WDTMS3.F90)
+
+abspath("${SRCS}" NSRCS)
+
+set(WDM_SRCS
+    "${NSRCS}"
+    PARENT_SCOPE)

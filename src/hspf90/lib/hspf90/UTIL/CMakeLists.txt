@@ -1,0 +1,18 @@
+set(SRCS
+    DTTM90.F90
+    UTCHAR.F90
+    UTCP90.F90
+    UTDATE.F90
+    UTNUMB.F90
+    UTSCXX.F90
+    UTSC90.F90
+    UTSORT.F90
+    QTFILE.F90
+    CKFSPC.F90
+    USCNVT.F90)
+
+abspath("${SRCS}" NSRCS)
+
+set(UTIL_SRCS
+    "${NSRCS}"
+    PARENT_SCOPE)

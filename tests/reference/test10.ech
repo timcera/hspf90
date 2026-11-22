@@ -1,12 +1,12 @@
- FOUND RUN
- FOUND END RUN
- ************************************************************
- *                                                          *
- *        Hydrological Simulation Program - FORTRAN         *
- *                                                          *
- ************************************************************
+ ********************************************************************
+ *                                                                  *
+ *       Hydrological Simulation Program - FORTRAN90 (HSPF90)       *
+ *                                                                  *
+ ********************************************************************
 
-   Developed for:                Modified and Maintained by
+   Based on Hydrological Simulation Program - FORTRAN (HSPF)
+
+   HSPF Developed for:           HSPF Modified and Maintained by
 
      U.S. Environmental            RESPEC, Inc.
        Protection Agency           (605)394-6512
@@ -20,11 +20,19 @@
 
    In cooperation with:
 
-     U.S. Geological Survey                Release 12.5
-     Water Resources Discipline            September 2018
+     U.S. Geological Survey
+     Water Resources Discipline
      Office of Surface Water
      Reston, Virginia
      email: h2osoft@usgs.gov
+
+   HSPF90 initial development by
+
+     Tim Cera
+     Engineering and Computing Solutions, LLC.
+     email: tim.cera@pm.me
+
+     HSPF90 version 1.0.0 roughly based on HSPF version 12.5.2.2
 
 
  Start of Job
@@ -820,7 +828,7 @@
         .10       .10       .10       .15       .15       .15       .15       .17       .17       .17       .17       .18       .19
         .20       .21       .21       .21       .21
 
-     REAMFG,     DOPFG
+     REAMFG     DOPFG
           2         0
 
      CFOREA
@@ -890,8 +898,8 @@
 
  PROCESSING INPUT FOR SECTION PLANK
 
-      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG
-          1         1         1         1         1         0         1         2         0
+      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG    PHFXFG
+          1         1         1         1         1         0         1         2         0         0
 
  Atmospheric Deposition Flags
      ORN      ORP      ORC
@@ -910,9 +918,9 @@
       (/hr)     (/hr)     (/hr)     (/hr)    (mg/l)    (mg/l)
   4.000E-03 1.000E-02 1.000E-03 3.000E-02      0.00      0.00
 
-     NMINGR    PMINGR    CMINGR    LMINGR     NMINC
-       mg/l      mg/l      mg/l    ly/min      mg/l
-  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03
+     NMINGR    PMINGR    CMINGR    LMINGR     NMINC    PHMXFX    PHFXAD
+       mg/l      mg/l      mg/l    ly/min      mg/l      mg/l
+  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03      10.0      10.0
 
        SEED    MXSTAY      OREF    CLALDH    PHYSET    REFSET
      (mg/l)    (mg/l)   (ft3/s)    (ug/l)   (ft/hr)   (ft/hr)
@@ -1208,7 +1216,7 @@
         .10       .10       .10       .15       .15       .15       .15       .17       .17       .17       .17       .18       .19
         .20       .21       .21       .21       .21
 
-     REAMFG,     DOPFG
+     REAMFG     DOPFG
           1         0
 
       REAKT    TCGINV
@@ -1275,8 +1283,8 @@
 
  PROCESSING INPUT FOR SECTION PLANK
 
-      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG
-          1         1         1         1         1         0         1         2         0
+      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG    PHFXFG
+          1         1         1         1         1         0         1         2         0         0
 
  Atmospheric Deposition Flags
      ORN      ORP      ORC
@@ -1295,9 +1303,9 @@
       (/hr)     (/hr)     (/hr)     (/hr)    (mg/l)    (mg/l)
   4.000E-03 1.000E-02 1.000E-03 3.000E-02      0.00      0.00
 
-     NMINGR    PMINGR    CMINGR    LMINGR     NMINC
-       mg/l      mg/l      mg/l    ly/min      mg/l
-  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03
+     NMINGR    PMINGR    CMINGR    LMINGR     NMINC    PHMXFX    PHFXAD
+       mg/l      mg/l      mg/l    ly/min      mg/l      mg/l
+  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03      10.0      10.0
 
        SEED    MXSTAY      OREF    CLALDH    PHYSET    REFSET
      (mg/l)    (mg/l)   (ft3/s)    (ug/l)   (ft/hr)   (ft/hr)
@@ -1593,7 +1601,7 @@
         .10       .10       .10       .15       .15       .15       .15       .17       .17       .17       .17       .18       .19
         .20       .21       .21       .21       .21
 
-     REAMFG,     DOPFG
+     REAMFG     DOPFG
           1         0
 
       REAKT    TCGINV
@@ -1660,8 +1668,8 @@
 
  PROCESSING INPUT FOR SECTION PLANK
 
-      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG
-          1         1         1         1         1         0         1         2         0
+      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG    PHFXFG
+          1         1         1         1         1         0         1         2         0         0
 
  Atmospheric Deposition Flags
      ORN      ORP      ORC
@@ -1680,9 +1688,9 @@
       (/hr)     (/hr)     (/hr)     (/hr)    (mg/l)    (mg/l)
   4.000E-03 1.000E-02 1.000E-03 3.000E-02      0.00      0.00
 
-     NMINGR    PMINGR    CMINGR    LMINGR     NMINC
-       mg/l      mg/l      mg/l    ly/min      mg/l
-  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03
+     NMINGR    PMINGR    CMINGR    LMINGR     NMINC    PHMXFX    PHFXAD
+       mg/l      mg/l      mg/l    ly/min      mg/l      mg/l
+  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03      10.0      10.0
 
        SEED    MXSTAY      OREF    CLALDH    PHYSET    REFSET
      (mg/l)    (mg/l)   (ft3/s)    (ug/l)   (ft/hr)   (ft/hr)
@@ -1978,7 +1986,7 @@
         .10       .10       .10       .15       .15       .15       .15       .17       .17       .17       .17       .18       .19
         .20       .21       .21       .21       .21
 
-     REAMFG,     DOPFG
+     REAMFG     DOPFG
           3         0
 
      TCGINV      REAK    EXPRED    EXPREV
@@ -2049,8 +2057,8 @@
 
  PROCESSING INPUT FOR SECTION PLANK
 
-      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG
-          1         1         1         1         1         0         1         2         0
+      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG    PHFXFG
+          1         1         1         1         1         0         1         2         0         0
 
  Atmospheric Deposition Flags
      ORN      ORP      ORC
@@ -2069,9 +2077,9 @@
       (/hr)     (/hr)     (/hr)     (/hr)    (mg/l)    (mg/l)
   4.000E-03 1.000E-02 1.000E-03 3.000E-02      0.00      0.00
 
-     NMINGR    PMINGR    CMINGR    LMINGR     NMINC
-       mg/l      mg/l      mg/l    ly/min      mg/l
-  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03
+     NMINGR    PMINGR    CMINGR    LMINGR     NMINC    PHMXFX    PHFXAD
+       mg/l      mg/l      mg/l    ly/min      mg/l      mg/l
+  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03      10.0      10.0
 
        SEED    MXSTAY      OREF    CLALDH    PHYSET    REFSET
      (mg/l)    (mg/l)   (ft3/s)    (ug/l)   (ft/hr)   (ft/hr)
@@ -2367,7 +2375,7 @@
         .10       .10       .10       .15       .15       .15       .15       .17       .17       .17       .17       .18       .19
         .20       .21       .21       .21       .21
 
-     REAMFG,     DOPFG
+     REAMFG     DOPFG
           2         0
 
      TCGINV
@@ -2437,8 +2445,8 @@
 
  PROCESSING INPUT FOR SECTION PLANK
 
-      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG
-          1         1         1         1         1         0         1         2         0
+      PHYFG     ZOOFG     BALFG    SDLTFG     AMRFG     DECFG      NSFG     ZFOOD     BNPFG    PHFXFG
+          1         1         1         1         1         0         1         2         0         0
 
  Atmospheric Deposition Flags
      ORN      ORP      ORC
@@ -2457,9 +2465,9 @@
       (/hr)     (/hr)     (/hr)     (/hr)    (mg/l)    (mg/l)
   4.000E-03 1.000E-02 1.000E-03 3.000E-02      0.00      0.00
 
-     NMINGR    PMINGR    CMINGR    LMINGR     NMINC
-       mg/l      mg/l      mg/l    ly/min      mg/l
-  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03
+     NMINGR    PMINGR    CMINGR    LMINGR     NMINC    PHMXFX    PHFXAD
+       mg/l      mg/l      mg/l    ly/min      mg/l      mg/l
+  1.000E-03 1.000E-03 1.000E-03 1.000E-03 1.000E-03      10.0      10.0
 
        SEED    MXSTAY      OREF    CLALDH    PHYSET    REFSET
      (mg/l)    (mg/l)   (ft3/s)    (ug/l)   (ft/hr)   (ft/hr)
@@ -3354,7 +3362,7 @@
  *  Relevant values are :                                                           *
  *                                                                                  *
  *           TW                                                                     *
- *  7.3767E+02                                                                      *
+ *  8.0530E+02                                                                      *
  *                                                                                  *
  ************************************************************************************
 
@@ -3400,7 +3408,7 @@
  *  Relevant values are :                                                           *
  *                                                                                  *
  *           TW                                                                     *
- *  7.6714E+01                                                                      *
+ *  7.7171E+01                                                                      *
  *                                                                                  *
  ************************************************************************************
 
@@ -3423,7 +3431,7 @@
  *  Relevant values are :                                                           *
  *                                                                                  *
  *           TW                                                                     *
- *  7.0752E+01                                                                      *
+ *  7.1074E+01                                                                      *
  *                                                                                  *
  ************************************************************************************
 
@@ -3446,7 +3454,7 @@
  *  Relevant values are :                                                           *
  *                                                                                  *
  *           TW                                                                     *
- *  9.4452E+01                                                                      *
+ *  9.7023E+01                                                                      *
  *                                                                                  *
  ************************************************************************************
 

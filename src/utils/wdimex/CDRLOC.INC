@@ -1,9 +1,8 @@
-C
-C     This common block contains pointers to file definition record
-C     locations for wdm.  Values are initialized in subroutine WDBFIN.
-C
-      COMMON /CDRLOC/ PFNAME,PMXREC,PFRREC,PTSNUM,PDIRPT
-      INTEGER         PFNAME,PMXREC,PFRREC,PTSNUM,PDIRPT
-C
-      SAVE   /CDRLOC/
-C
+!
+!     This common block contains pointers to file definition record
+!     locations for wdm.  Values are initialized in subroutine WDBFIN.
+
+COMMON/cdrloc/pfname, pmxrec, pfrrec, ptsnum, pdirpt
+INTEGER :: pfname, pmxrec, pfrrec, ptsnum, pdirpt
+
+SAVE/cdrloc/

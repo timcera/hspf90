@@ -1,6 +1,4 @@
+add_executable(wdimex WDIMEX.F90 WDIMEZ.F90)
+target_link_libraries(wdimex PRIVATE hspf90_lib)
 
-
-add_executable(wdimex WDIMEX.FOR WDIMEZ.FOR)
-target_link_libraries(wdimex PRIVATE hspf_lib)
-
-install (PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/wdimex DESTINATION bin)
+install(TARGETS wdimex DESTINATION bin)

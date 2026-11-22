@@ -1,0 +1,11 @@
+set(SRCS
+    ALGEBR.F90
+    PGEBAT.F90
+    PGENER.F90
+    QTPRNT.F90)
+
+abspath("${SRCS}" NSRCS)
+
+set(ANN_SRCS
+    "${NSRCS}"
+    PARENT_SCOPE)

@@ -1,3 +1,2 @@
-C     Defines the name of the message file
-
-      CALL GETHSPFMSG(HMSNAM)
+!     Defines the name of the message file
+CALL gethspfmsg(hmsnam)

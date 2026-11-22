@@ -1,12 +1,12 @@
- FOUND RUN
- FOUND END RUN
- ************************************************************
- *                                                          *
- *        Hydrological Simulation Program - FORTRAN         *
- *                                                          *
- ************************************************************
+ ********************************************************************
+ *                                                                  *
+ *       Hydrological Simulation Program - FORTRAN90 (HSPF90)       *
+ *                                                                  *
+ ********************************************************************
 
-   Developed for:                Modified and Maintained by
+   Based on Hydrological Simulation Program - FORTRAN (HSPF)
+
+   HSPF Developed for:           HSPF Modified and Maintained by
 
      U.S. Environmental            RESPEC, Inc.
        Protection Agency           (605)394-6512
@@ -20,11 +20,19 @@
 
    In cooperation with:
 
-     U.S. Geological Survey                Release 12.5
-     Water Resources Discipline            September 2018
+     U.S. Geological Survey
+     Water Resources Discipline
      Office of Surface Water
      Reston, Virginia
      email: h2osoft@usgs.gov
+
+   HSPF90 initial development by
+
+     Tim Cera
+     Engineering and Computing Solutions, LLC.
+     email: tim.cera@pm.me
+
+     HSPF90 version 1.0.0 roughly based on HSPF version 12.5.2.2
 
 
  Start of Job
@@ -1663,7 +1671,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  1.4147E-06    0.00004   28.314                                                  *
+ *  1.4150E-06    0.00004   28.314                                                  *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
@@ -1689,7 +1697,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  1.4147E-06    0.00004   28.314                                                  *
+ *  1.4150E-06    0.00004   28.314                                                  *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
@@ -1715,7 +1723,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  3.4819E-07    0.00001   28.314                                                  *
+ *  3.4816E-07    0.00001   28.314                                                  *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
@@ -1751,7 +1759,7 @@
    DETS                 ORIG:      1.5436           RESET TO =       1.5000
 
  SPEC-ACT: PERLND    1 AT 1976/ 7/25 13: 0
-   DETS                 ORIG:      0.79758          RESET TO =       1.5000
+   DETS                 ORIG:   7.9758E-01          RESET TO =       1.5000
 
  SPEC-ACT: PERLND    1 AT 1976/ 8/25  1: 0
    INFILT               ORIG:      0.13000          RESET TO =       0.10000
@@ -1759,7 +1767,7 @@
  SPEC-ACT: PERLND    1 AT 1976/11/ 1 13: 0
    SPLTN                ORIG:   0.0000E+00          RESET TO =    0.0000E+00
    UPLTN                ORIG:   0.0000E+00          RESET TO =    0.0000E+00
-   LPLTN                ORIG:   2.1217E+01          RESET TO =    0.0000E+00
+   LPLTN                ORIG:   2.1216E+01          RESET TO =    0.0000E+00
    SORGN                ORIG:   1.4810E+01          RESET TO =      15.000
    UORGN                ORIG:    500.00             RESET TO =     500.00
    LORGN                ORIG:   1483.0              RESET TO =    1500.0
@@ -1780,7 +1788,7 @@
  *  PERLND :    1                                                                   *
  *                                                                                  *
  *      RELERR       STORS        STOR       MATIN      MATDIF                      *
- *  -1.305E-03  3053.6      3049.4         0.00000  -2.248E-01                      *
+ *  -1.305E-03  3053.6      3049.4         0.00000    -0.22480                      *
  *                                                                                  *
  *  Where:                                                                          *
  *                                                                                  *
@@ -1818,7 +1826,7 @@
  *  PERLND :    1                                                                   *
  *                                                                                  *
  *      RELERR       STORS        STOR       MATIN      MATDIF                      *
- *  -1.192E-03  3071.4      3049.2         0.00000  -1.848E+01                      *
+ *  -1.192E-03  3071.4      3049.2         0.00000   -18.479                        *
  *                                                                                  *
  *  Where:                                                                          *
  *                                                                                  *
@@ -1852,7 +1860,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  8.4007E-08    0.00000   28.314                                                  *
+ *  8.3709E-08    0.00000   28.314                                                  *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
@@ -1878,7 +1886,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  8.4007E-08    0.00000   28.314                                                  *
+ *  8.3709E-08    0.00000   28.314                                                  *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
@@ -1904,7 +1912,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  3.4488E-07    0.00001   28.314                                                  *
+ *  3.4485E-07    0.00001   28.314                                                  *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
@@ -1930,7 +1938,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  3.4488E-07    0.00001   28.314                                                  *
+ *  3.4485E-07    0.00001   28.314                                                  *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
@@ -1956,7 +1964,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  3.4645E-07    0.00001   28.314                                                  *
+ *  3.4643E-07    0.00001   28.314                                                  *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
@@ -1983,17 +1991,17 @@
 
  SPEC-ACT: PERLND    2 AT 1976/ 5/ 7 13: 0
    INFILT               ORIG:      0.10000          RESET TO =       0.13000
-   DETS                 ORIG:   6.3819E-01          RESET TO =       2.0000
+   DETS                 ORIG:      0.63819          RESET TO =       2.0000
    SAMAD                ORIG:   1.5780E-03  +       12.500   =    1.2502E+01
-   UAMAD                ORIG:   6.0115E-01  +       50.000   =    5.0601E+01
+   UAMAD                ORIG:      0.60115  +       50.000   =      50.601
 
  SPEC-ACT: PERLND    2 AT 1976/ 6/20 13: 0
-   DETS                 ORIG:      1.3415           RESET TO =       1.5000
-   SAMAD                ORIG:   8.0727E-03  +       15.000   =    1.5008E+01
+   DETS                 ORIG:   1.3415E+00          RESET TO =       1.5000
+   SAMAD                ORIG:   8.0726E-03  +       15.000   =    1.5008E+01
    UAMAD                ORIG:     27.940    +       22.500   =    5.0440E+01
 
  SPEC-ACT: PERLND    2 AT 1976/ 7/15 13: 0
-   DETS                 ORIG:      0.92108          RESET TO =       1.5000
+   DETS                 ORIG:   9.2108E-01          RESET TO =       1.5000
 
  SPEC-ACT: PERLND    2 AT 1976/ 8/25  1: 0
    INFILT               ORIG:      0.13000          RESET TO =       0.10000
@@ -2001,12 +2009,12 @@
  SPEC-ACT: PERLND    2 AT 1976/11/ 1 13: 0
    SPLTN                ORIG:   0.0000E+00          RESET TO =    0.0000E+00
    UPLTN                ORIG:   0.0000E+00          RESET TO =    0.0000E+00
-   LPLTN                ORIG:   3.4698E+01          RESET TO =    0.0000E+00
+   LPLTN                ORIG:   3.4699E+01          RESET TO =    0.0000E+00
    SORGN                ORIG:   1.4789E+01          RESET TO =      15.000
    UORGN                ORIG:    500.00             RESET TO =     500.00
    LORGN                ORIG:   1483.0              RESET TO =    1500.0
    DETS                 ORIG:   1.3985E-01          RESET TO =       1.2000
-   UAMAD                ORIG:     81.630    +       25.000   =     106.63
+   UAMAD                ORIG:     81.631    +       25.000   =     106.63
 
 
  ************************************************************************************
@@ -2062,7 +2070,7 @@
  *  PERLND :    2                                                                   *
  *                                                                                  *
  *      RELERR       STORS        STOR       MATIN      MATDIF                      *
- *  -5.356E-03  3071.4      3161.5       125.00     1.0725E+02                      *
+ *  -5.356E-03  3071.4      3161.5       125.00      107.25                         *
  *                                                                                  *
  *  Where:                                                                          *
  *                                                                                  *
@@ -2200,7 +2208,7 @@
  *  precision variables), FSD will be arbitrarily set to zero.  Relevant data are:  *
  *                                                                                  *
  *         FSD      SOSED       SLME                                                *
- *  3.6084E-07    0.00001 2.2651E+01                                                *
+ *  3.6137E-07    0.00001 2.2651E+01                                                *
  *                                                                                  *
  *  Where:                                                                          *
  *  FSD is SOSED/SLME                                                               *
