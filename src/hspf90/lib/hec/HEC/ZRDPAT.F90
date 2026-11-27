@@ -1,13 +1,12 @@
 SUBROUTINE zrdpat(Iunit, Ipos, Inumb, Ctag, Cpath, Npath, Lend)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdss_catalog_state, ONLY: CPdate, &
+         CPprog
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   CHARACTER(7) :: CPdate
-   CHARACTER(6) :: CPprog
-   COMMON /zdssc1/ CPdate, CPprog
    !
    ! Dummy argument declarations
    !
@@ -110,7 +109,7 @@ SUBROUTINE zrdpat(Iunit, Ipos, Inumb, Ctag, Cpath, Npath, Lend)
    GOTO 400
 
    600 WRITE(MUnit, 99005) jerr, cformt
-   99005 FORMAT(/" -----DSS--- ZRDPAT:  Error during Read from", " the Catalog File ", /&
+   99005 FORMAT(/" -----DSS--- ZRDPAT:  Error during Read from", " the Catalog File ", / &
          " Error:", &
          & i5, ",  Format: ", a, /)
    GOTO 400

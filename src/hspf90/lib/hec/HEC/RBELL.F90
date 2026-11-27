@@ -1,5 +1,5 @@
 SUBROUTINE rbell
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL chrwt1
    !
    ! End of declarations

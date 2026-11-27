@@ -1,5 +1,5 @@
 SUBROUTINE zupath(Cpath, Ibpart, Iepart, Ilpart, Istat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

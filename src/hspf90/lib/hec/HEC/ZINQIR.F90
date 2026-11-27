@@ -1,21 +1,18 @@
 !     SUBROUTINE ZINQI6 ( IFLTAB, CFLG, CALPHA, INUMB)
 
 SUBROUTINE zinqir(Ifltab, Cflg, Calpha, Inumb)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: IWord
+   USE hec_zdss_state, ONLY: LFirst
+   USE hec_zdsskz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdsscz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   LOGICAL :: LFirst
-   COMMON /words / IWord
-   COMMON /zdssfz/ LFirst
    !
    ! Dummy argument declarations
    !
@@ -154,14 +151,14 @@ SUBROUTINE zinqir(Ifltab, Cflg, Calpha, Inumb)
       filsiz = filsiz * (512.0 / 508.0)
       !     GET THE NUMBER OF KILOBYTES
       filsiz = (filsiz / 1000.0) * real(IWord(2))
-      Inumb = filsiz
+      Inumb = INT(filsiz, KIND=KIND(Inumb))
 
       !     DEAD: PRECENTAGE DEAD SPACE
    ELSE IF (cflag == "DEAD") THEN
       dead = real(Ifltab(KDead))
       filsiz = real(Ifltab(KFsize)) - 1.0
       deads = (dead / filsiz) * 100.0
-      Inumb = deads
+      Inumb = INT(deads, KIND=KIND(Inumb))
 
       !     VERSION: DSS SOFTWARE VERSION
    ELSE IF (cflag == "VERS") THEN

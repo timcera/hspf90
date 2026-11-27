@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE cvwtat(messfl, parmcd, tstype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -92,7 +92,7 @@ END SUBROUTINE cvwtat
 
 
 SUBROUTINE inhrmn(delt, hr, mn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -137,7 +137,7 @@ END SUBROUTINE inhrmn
 
 
 SUBROUTINE ioclnd(calnd, clndyr, mnth, year)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -175,7 +175,7 @@ SUBROUTINE ioclnd(calnd, clndyr, mnth, year)
 
    !     initialize year to invalid
    year = 0
-   IF (1 <= calnd(1) .AND. calnd(1) <= 12 .AND. 1 <= calnd(2) .AND. calnd(2) <= 12 .AND. 0 < clndyr &
+   IF (1 <= calnd(1) .AND. calnd(1) <= 12 .AND. 1 <= calnd(2) .AND. calnd(2) <= 12 .AND. 0 < clndyr&
          .AND. &
          & clndyr <= 2100) THEN
       !       valid months for calendar and valid year for date
@@ -205,7 +205,7 @@ END SUBROUTINE ioclnd
 
 
 FUNCTION pkqlty(lenq, qflags)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -278,7 +278,7 @@ END FUNCTION pkqlty
 
 
 SUBROUTINE inwsta(sta, stac, stai)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -345,7 +345,7 @@ END SUBROUTINE inwsta
 
 
 SUBROUTINE ndytst(ndys, tstype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

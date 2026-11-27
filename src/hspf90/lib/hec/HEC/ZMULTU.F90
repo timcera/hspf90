@@ -1,9 +1,9 @@
 SUBROUTINE zmultu(Ifltab, Lock)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssnz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -166,8 +166,8 @@ SUBROUTINE zmultu(Ifltab, Lock)
 
    IF (MLevel >= 10) WRITE(MUnit, 99002) iunit, Ifltab(KMult), Ifltab(KLock), Lock
    99002 FORMAT(t5, "----DSS--- DEBUG:  Exit ZMULTU;  Unit:", i4, /, t12, "KMULT:", i3, &
-         ",  KLOCK:"&
-         ,&
+         ",  KLOCK:" &
+         , &
          & i3, "  LOCK: ", l1)
 
 END SUBROUTINE zmultu

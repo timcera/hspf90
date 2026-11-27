@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE inflts(messfl, wdmfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! Dummy argument declarations
@@ -22,7 +22,7 @@ SUBROUTINE inflts(messfl, wdmfl)
    INTEGER, DIMENSION(5), SAVE :: space
    CHARACTER(1), DIMENSION(64) :: tbuff
    INTEGER, DIMENSION(7), SAVE :: time
-   EXTERNAL carvar, copyi, cvarar, distop, getfun, indsgt, indslc, indssp, infree, initat, pmxtxi,&
+   EXTERNAL carvar, copyi, cvarar, distop, getfun, indsgt, indslc, indssp, infree, initat, pmxtxi, &
          & prntxt, q1edit, q1init, qfclos, qgetco, qgetf, qgeti, qgetop, qgetr, qgtctf, qresp, &
          & qsetco, qsetfn, qseti, qsetop, qsetr, qstctf, qupcas, tsflat, zipi, zstcma
    !
@@ -254,7 +254,7 @@ END SUBROUTINE inflts
 
 
 SUBROUTINE distop(sfile, ih, maxlin)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

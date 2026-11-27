@@ -1,5 +1,5 @@
 SUBROUTINE log_msg(Msg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -71,7 +71,7 @@ END SUBROUTINE log_msg
 
 
 SUBROUTINE f90_msg(Msg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -89,7 +89,7 @@ END SUBROUTINE f90_msg
 
 !local
 FUNCTION inquire_name(Name, Fun_def)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -164,7 +164,7 @@ END FUNCTION inquire_name
 
 !general
 SUBROUTINE f90_w99opn()
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL log_msg
    !
    ! End of declarations
@@ -175,7 +175,7 @@ END SUBROUTINE f90_w99opn
 
 
 SUBROUTINE f90_w99clo()
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL log_msg
    !
    ! End of declarations
@@ -187,7 +187,7 @@ END SUBROUTINE f90_w99clo
 
 
 FUNCTION f90_wdmopn(Unit, Name)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -224,7 +224,7 @@ END FUNCTION f90_wdmopn
 
 
 FUNCTION f90_wdmclo(Unit)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -264,7 +264,7 @@ END FUNCTION f90_wdmclo
 
 !adwdm:wdopxx
 FUNCTION f90_wdbopn(Rwflg, Wdname) RESULT(wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -315,7 +315,7 @@ END FUNCTION f90_wdbopn
 
 !adwdm:wdopxx
 SUBROUTINE f90_wdbopnr(Rwflg, Wdname, Wdmsfl, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -368,7 +368,7 @@ END SUBROUTINE f90_wdbopnr
 
 !local
 SUBROUTINE get_wdm_fun(Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -411,7 +411,7 @@ END SUBROUTINE get_wdm_fun
 
 !adwdm:utwdmd
 FUNCTION f90_wdflcl(Wdmsfl) RESULT(retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -456,7 +456,7 @@ END FUNCTION f90_wdflcl
 
 
 FUNCTION f90_inqnam(Nam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -493,7 +493,7 @@ END FUNCTION f90_inqnam
 
 !util:utchar
 SUBROUTINE f90_datlst_xx(Date, Idstr, Len, Errcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -534,7 +534,7 @@ END SUBROUTINE f90_datlst_xx
 
 !util:utchar
 SUBROUTINE f90_decchx_xx(Reain, Len, Sigdig, Decpla, Istr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -564,7 +564,7 @@ END SUBROUTINE f90_decchx_xx
 
 !util:utdate
 SUBROUTINE f90_cmptim(Tcode1, Tstep1, Tcode2, Tstep2, Tstepf, Tcdcmp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -587,7 +587,7 @@ END SUBROUTINE f90_cmptim
 
 !util:utdate
 SUBROUTINE f90_datnxt(Intrvl, Upback, Datex)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -607,7 +607,7 @@ END SUBROUTINE f90_datnxt
 
 !util:utdate
 FUNCTION f90_daymon(Yr, Mo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -630,7 +630,7 @@ END FUNCTION f90_daymon
 
 !util:utdate
 SUBROUTINE f90_timadd(Date1, Tcode, Tstep, Nvals, Date2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -652,7 +652,7 @@ END SUBROUTINE f90_timadd
 
 !util:utdate
 SUBROUTINE f90_timdif(Date1, Date2, Tcode, Tstep, Nvals)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -674,7 +674,7 @@ END SUBROUTINE f90_timdif
 
 !util:utdate
 SUBROUTINE f90_timcnv(Date1)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -692,7 +692,7 @@ END SUBROUTINE f90_timcnv
 
 !util:utdate
 SUBROUTINE f90_timcvt(Date1)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -710,7 +710,7 @@ END SUBROUTINE f90_timcvt
 
 !util:utdate
 SUBROUTINE f90_timbak(Tcode, Date1)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -729,7 +729,7 @@ END SUBROUTINE f90_timbak
 
 !util:utdate
 FUNCTION f90_timchk(Date1, Date2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -752,7 +752,7 @@ END FUNCTION f90_timchk
 
 !util:utdate
 SUBROUTINE f90_jdmody(Year, Jday, Mon, Day)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -773,7 +773,7 @@ END SUBROUTINE f90_jdmody
 
 !util:utdate
 SUBROUTINE f90_dtmcmn(Ndat, Strt, Stop, Tstep, Tcode, Sdat, Edat, Ts, Tc, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -799,7 +799,7 @@ END SUBROUTINE f90_dtmcmn
 
 !util:utnumb
 SUBROUTINE f90_decprc(Sigdig, Decpla, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -818,7 +818,7 @@ END SUBROUTINE f90_decprc
 
 !adwdm:utwdmd
 SUBROUTINE f90_wdbfin()
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL wdbfin
    !
    ! End of declarations
@@ -831,7 +831,7 @@ END SUBROUTINE f90_wdbfin
 
 !adwdm:utwdmd
 SUBROUTINE f90_wddsnx(Wdmsfl, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -849,7 +849,7 @@ END SUBROUTINE f90_wddsnx
 
 !adwdm:utdwmd
 FUNCTION f90_wdckdt(Wdmsfl, Dsn) RESULT(dstyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -877,7 +877,7 @@ END FUNCTION f90_wdckdt
 !adwdm:ztwdmf
 SUBROUTINE f90_wmsgtx_xx(Messfl, Sclu, Sgrp, Lnflds, Lscol, Lflen, Ilftyp, Lapos, Limin, Limax, &
       & Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -913,7 +913,7 @@ SUBROUTINE f90_wmsgtx_xx(Messfl, Sclu, Sgrp, Lnflds, Lscol, Lflen, Ilftyp, Lapos
    !        dll_export F90_WMSGTX_XX
 
    !write(*,*) 'hass_ent:f90_wmsgtx_xx:',messfl,sclu,sgrp
-   CALL wmsgtx(Messfl, Sclu, Sgrp, Lnflds, Lscol, Lflen, lftyp, Lapos, Limin, Limax, Lidef, Lrmin,&
+   CALL wmsgtx(Messfl, Sclu, Sgrp, Lnflds, Lscol, Lflen, lftyp, Lapos, Limin, Limax, Lidef, Lrmin, &
          & Lrmax, Lrdef, Lnmhdr, hdrbuf, Retcod)
    !write(*,*) 'hass_ent:f90_wmsgtx_xx:',retcod
 
@@ -931,7 +931,7 @@ END SUBROUTINE f90_wmsgtx_xx
 
 !wdm:ztwdmf
 SUBROUTINE f90_wmsgtt_xx(Wdmsfl, Dsn, Gnum, Initfg, Olen, Cont, Lobuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -966,7 +966,7 @@ END SUBROUTINE f90_wmsgtt_xx
 
 !wdm:wdtms1
 SUBROUTINE f90_wdtget(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -992,7 +992,7 @@ END SUBROUTINE f90_wdtget
 
 !wdm:wdtms1
 SUBROUTINE f90_wdtput(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1027,7 +1027,7 @@ END SUBROUTINE f90_wdtput
 
 !wdm:wdtms2
 SUBROUTINE f90_wtfndt(Wdmsfl, Dsn, Gpflg, Tdsfrc, Sdat, Edat, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1052,7 +1052,7 @@ END SUBROUTINE f90_wtfndt
 
 !wdm:wdbtch
 SUBROUTINE f90_wdbsgc_xx(Wdmsfl, Dsn, Saind, Salen, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1087,7 +1087,7 @@ END SUBROUTINE f90_wdbsgc_xx
 
 !wdm:wdbtch
 SUBROUTINE f90_wdlbad(Wdmsfl, Dsn, Dstype, Psa)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1108,7 +1108,7 @@ END SUBROUTINE f90_wdlbad
 
 !wdm:wdbtch
 SUBROUTINE f90_wdbsgi(Wdmsfl, Dsn, Saind, Salen, Saval, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1131,7 +1131,7 @@ END SUBROUTINE f90_wdbsgi
 
 !wdm:wdbtch
 SUBROUTINE f90_wdbsgr(Wdmsfl, Dsn, Saind, Salen, Saval, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1154,7 +1154,7 @@ END SUBROUTINE f90_wdbsgr
 
 !wdm:wdbtch
 SUBROUTINE f90_wddsrn(Wdmsfl, Odsn, Ndsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1175,7 +1175,7 @@ END SUBROUTINE f90_wddsrn
 
 !wdm:wdatrb
 SUBROUTINE f90_wdbsac(Wdmsfl, Dsn, Messfl, Saind, Salen, Retcod, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1207,7 +1207,7 @@ END SUBROUTINE f90_wdbsac
 
 !wdm:wdatrb
 SUBROUTINE f90_wdbsai(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1231,7 +1231,7 @@ END SUBROUTINE f90_wdbsai
 
 !wdm:wdatrb
 SUBROUTINE f90_wdbsar(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1255,7 +1255,7 @@ END SUBROUTINE f90_wdbsar
 
 !wdm:wddlg
 SUBROUTINE f90_wdlget(Wdmsfl, Dsn, Itype, Att1, Att2, Len, Id, Olen, Dlgbuf, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1281,7 +1281,7 @@ END SUBROUTINE f90_wdlget
 
 !wdm:wddlg
 SUBROUTINE f90_wdllsu(Wdmsfl, Dsn, Ilen, Olen, Type, Att1, Att2, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1305,7 +1305,7 @@ END SUBROUTINE f90_wdllsu
 
 !wdm:wdmid
 SUBROUTINE f90_wdiini
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL log_msg, wdiini
    !
    ! End of declarations
@@ -1321,7 +1321,7 @@ END SUBROUTINE f90_wdiini
 
 !wdm:wdmid
 SUBROUTINE f90_widadd(Wdmsfl, Mxintv, Wdid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1347,7 +1347,7 @@ END SUBROUTINE f90_widadd
 
 !graph:grutil
 SUBROUTINE f90_scalit(Itype, Mmin, Mmax, Plmn, Plmx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1370,7 +1370,7 @@ END SUBROUTINE f90_scalit
 
 !newaqt:utdir
 SUBROUTINE f90_tsdrre(Wdmsfl, Datopt, Dostus)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1411,7 +1411,7 @@ END SUBROUTINE f90_tsdrre
 
 !newaqt:utdir
 SUBROUTINE f90_tsdsin(Wdmsfl, Ucipth)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1447,7 +1447,7 @@ END SUBROUTINE f90_tsdsin
 
 !newaqt:utdir
 SUBROUTINE f90_tsdspc_xx(Dsn, Isennm, Irchnm, Iconnm, Tu, Ts, Sdate, Edate, Grpsiz)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1488,7 +1488,7 @@ END SUBROUTINE f90_tsdspc_xx
 
 !newaqt:utdir
 SUBROUTINE f90_tsdsct(Lntloc, Lntsen, Lntcon, Lntdsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1509,7 +1509,7 @@ END SUBROUTINE f90_tsdsct
 
 !newaqt:utdir
 SUBROUTINE f90_tsdsun_xx(Lntloc, Lntsen, Lntcon, Iunloc, Iunsen, Iuncon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1565,7 +1565,7 @@ END SUBROUTINE f90_tsdsun_xx
 
 !newaqt:utdir
 SUBROUTINE f90_tsespc(Spsen, Sploc, Spcon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1591,7 +1591,7 @@ END SUBROUTINE f90_tsespc
 
 !newaqt:utdir
 SUBROUTINE f90_tsaput(Dsn, Spsen, Sploc, Spcon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1618,7 +1618,7 @@ END SUBROUTINE f90_tsaput
 
 !newaqt:utdir
 SUBROUTINE f90_tsdsm(Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1636,7 +1636,7 @@ END SUBROUTINE f90_tsdsm
 !newaqt:tsplot
 SUBROUTINE f90_cmstrm(Start, Enddt, Nstrm, Lstrm, Fstrm, Bufmax, Yx, Ts, Tu, Nvals, Indx, Cstrm, &
       & Ststrm, Enstrm, Trstrm, Strmpk, Avstvl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1671,7 +1671,7 @@ END SUBROUTINE f90_cmstrm
 
 !newaqt:tsplot
 SUBROUTINE f90_fitlin(Npts, Bufmax, Yx, Acoef, Bcoef, Rsquar)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1695,7 +1695,7 @@ END SUBROUTINE f90_fitlin
 !newaqt:tsplot
 SUBROUTINE f90_sglabl_xx(Ndsn, Isennm, Ilocnm, Iconnm, Tu, Dtran, Which, Typind, Cntcon, Cntsen, &
       & Cntloc, Ialab, Iyrlab, Iyllab, Ititl, Ilab, Itran, Itunit)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1779,7 +1779,7 @@ END SUBROUTINE f90_sglabl_xx
 
 
 SUBROUTINE f90_putolv(Outlev)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1795,7 +1795,7 @@ END SUBROUTINE f90_putolv
 
 !newaqt:durbat
 SUBROUTINE f90_daanst(Nvals, Rvals)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1818,7 +1818,7 @@ SUBROUTINE f90_daanwv(Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Ncrit,
       & Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, &
       & Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, &
       & Minim, Mean, Sumsq, Lctsto, Durnam, Filnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1909,7 +1909,7 @@ END SUBROUTINE f90_daanwv
 SUBROUTINE f90_tscbat(Npts, Yx, Nci, Class, Badval, Sdate, Edate, Tu, Ts, Dtran, Zanb, Zb, Za, &
       & Zbna, Zab, Tnum, Tsdif, Tpdif, Tsdif2, Tpdif2, Tbias, Tpbias, Stest, Etot, &
       & Cpcta, Cpctb, Label1, Label2, Filnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1984,7 +1984,7 @@ END SUBROUTINE f90_tscbat
 !ann:gnmexe
 SUBROUTINE f90_gnmexe(Wdmsfl, Dsn, Fctn, Nin, Tstep1, Tunit1, Tsdate, Edate, Rval, K1, Messfl, &
       & Retc, Filnam, Cscen, Cloc, Ccons)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -2092,7 +2092,7 @@ SUBROUTINE f90_gnmexe(Wdmsfl, Dsn, Fctn, Nin, Tstep1, Tunit1, Tsdate, Edate, Rva
    END IF
 
    IF (Retc == 0) THEN
-      CALL gnmexe(Wdmsfl, Dsn, Fctn, Nin, tstep, tunit, Tsdate, Edate, tblsiz, c1, c2, K1, errflg,&
+      CALL gnmexe(Wdmsfl, Dsn, Fctn, Nin, tstep, tunit, Tsdate, Edate, tblsiz, c1, c2, K1, errflg, &
             & sum, kount)
       Retc = errflg
       IF (Retc == 0) THEN
@@ -2108,9 +2108,9 @@ END SUBROUTINE f90_gnmexe
 
 
 !ann:gmanex
-SUBROUTINE f90_gmanex(Messfl, Wdmsfl, Dsn, Tstep, Tunit, Sdate, Edate, Interp, C1, Dexist, Errcod,&
+SUBROUTINE f90_gmanex(Messfl, Wdmsfl, Dsn, Tstep, Tunit, Sdate, Edate, Interp, C1, Dexist, Errcod, &
       & Crecod, Cscen, Cloc, Ccons)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2184,7 +2184,7 @@ END SUBROUTINE f90_gmanex
 !ann:gnttrn
 SUBROUTINE f90_gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, Tranf, Tstep, Tunit, Crtflg, Cmpflg, &
       & Retcod, Flag1, Cscen, Cloc, Ccons)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2287,7 +2287,7 @@ END SUBROUTINE f90_gnttrn
 !newaqt:umakpr
 SUBROUTINE f90_umakpr(Wdmsfl, Outlev, Resmfg, Runfg, Spout, Unit, Sdatim, Edatim, Expfg, Retcod, &
       & Rchnam, Connam, Arenam, Ftbnam, Lunam, Metnam, Newname, Rninfo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2412,7 +2412,7 @@ SUBROUTINE f90_umakpr(Wdmsfl, Outlev, Resmfg, Runfg, Spout, Unit, Sdatim, Edatim
 
 !newaqt:umakdo
 SUBROUTINE f90_umakdo(Messfl, Expfg, Newname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2450,7 +2450,7 @@ SUBROUTINE f90_umakdo(Messfl, Expfg, Newname)
 !newaqt:simnet
 SUBROUTINE f90_simnet(Irank, Rlarge, Rsmall, Retcod, Rchnam, Connam, Arenam, Lunam, Orchnam, &
       & Oconnam, Oarenam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2575,7 +2575,7 @@ END SUBROUTINE f90_simnet
 
 !newaqt:ucgnrc
 SUBROUTINE f90_ucgnrc(Nr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2595,7 +2595,7 @@ END SUBROUTINE f90_ucgnrc
 
 !newaqt:ucgnco
 SUBROUTINE f90_ucgnco(Nc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2615,7 +2615,7 @@ END SUBROUTINE f90_ucgnco
 
 !newaqt:ucgnla
 SUBROUTINE f90_ucgnla(Nl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2635,7 +2635,7 @@ END SUBROUTINE f90_ucgnla
 
 !newaqt:ucgnex
 SUBROUTINE f90_ucgnex(Ne)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2655,7 +2655,7 @@ END SUBROUTINE f90_ucgnex
 
 !newaqt:ucgnme
 SUBROUTINE f90_ucgnme(Nm, Ne)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2676,7 +2676,7 @@ END SUBROUTINE f90_ucgnme
 
 !newaqt:ucgout
 SUBROUTINE f90_ucgout(Nr, Out)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2697,7 +2697,7 @@ END SUBROUTINE f90_ucgout
 
 !newaqt:ucgirc
 SUBROUTINE f90_ucgirc_xx(Ir, Iname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2726,7 +2726,7 @@ END SUBROUTINE f90_ucgirc_xx
 
 !iowdm:watinp
 SUBROUTINE f90_watini(Watnam, Inwat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2754,7 +2754,7 @@ END SUBROUTINE f90_watini
 
 !iowdm:watinp
 SUBROUTINE f90_wathed_xx(Messfl, Inwat, Ival, Rval, Isit, Ityp, Id, Iname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2801,7 +2801,7 @@ END SUBROUTINE f90_wathed_xx
 !iowdm:watinp
 SUBROUTINE f90_watinp(Messfl, Inwat, Wdmsfl, Retcod, Ival, Rval, Cscen, Cloc, Ccons, Id, Name, &
       & Site, Type)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2851,7 +2851,7 @@ END SUBROUTINE f90_watinp
 
 !iowdm:watclo
 SUBROUTINE f90_watclo(Inwat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2870,7 +2870,7 @@ END SUBROUTINE f90_watclo
 !iowdm:tsflat
 SUBROUTINE f90_tsflat(Wdmsfl, Dsn, Filnam, Ihead, Dafmt, Beflg, Ts, Tu, Qc, Ov, Tsfill, Bsdate, &
       & Bedate, Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2918,7 +2918,7 @@ END SUBROUTINE f90_tsflat
 
 !iowdm:inwbat
 SUBROUTINE f90_infree(Wdmfl, Dstype, Dsn, Dsninc, Dsnf, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2941,7 +2941,7 @@ END SUBROUTINE f90_infree
 
 !newaqt:stspec
 SUBROUTINE f90_stspgg_xx(Initfg, Retcod, Iname, Idesc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2985,7 +2985,7 @@ END SUBROUTINE f90_stspgg_xx
 
 !newaqt:stspec
 SUBROUTINE f90_stspgu_xx(Initfg, Retcod, Iname, Igroup, Idesc, Ivname, Umin, Umax, Udef, Intfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3041,7 +3041,7 @@ END SUBROUTINE f90_stspgu_xx
 
 !newaqt:stspec
 SUBROUTINE f90_stspfn_xx(Intfg, Key, Idat, Aval, Iac, Icond, Uvname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3083,7 +3083,7 @@ END SUBROUTINE f90_stspfn_xx
 
 !newaqt:stspec
 SUBROUTINE f90_stsppn(Akey, Aval, Intfg, Idates, Ac)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3113,7 +3113,7 @@ END SUBROUTINE f90_stsppn
 
 !util:utsort
 SUBROUTINE f90_asrtrp(Cnt, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3132,7 +3132,7 @@ END SUBROUTINE f90_asrtrp
 
 !adwdm:wdmess
 SUBROUTINE f90_wdlbax(Wdmsfl, Dsn, Dstype, Ndn, Nup, Nsa, Nsasp, Ndp, Psa)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3159,7 +3159,7 @@ END SUBROUTINE f90_wdlbax
 
 !adwdm:wdmess
 SUBROUTINE f90_wddsdl(Wdmsfl, Dsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3188,7 +3188,7 @@ END SUBROUTINE f90_wddsdl
 
 !newaqt:utdir
 SUBROUTINE f90_tsdsgn(Wdmsfl, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3208,7 +3208,7 @@ END SUBROUTINE f90_tsdsgn
 
 !newaqt:ucirept
 FUNCTION f90_repext(Repid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -3231,7 +3231,7 @@ END FUNCTION f90_repext
 
 !newaqt:ucirept
 SUBROUTINE f90_addrept(Wdmsfl, Repid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3252,7 +3252,7 @@ END SUBROUTINE f90_addrept
 
 !newaqt:ucirept
 SUBROUTINE f90_delrept(Repid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3272,7 +3272,7 @@ END SUBROUTINE f90_delrept
 
 !newaqt:ucirept
 SUBROUTINE f90_delallr
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL delallr
    !
    ! End of declarations
@@ -3288,7 +3288,7 @@ END SUBROUTINE f90_delallr
 
 !newaqt:ucirept
 SUBROUTINE f90_addbmp(Wdmsfl, Bmpid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3309,7 +3309,7 @@ END SUBROUTINE f90_addbmp
 
 !newaqt:getocr
 SUBROUTINE f90_getocr(Itype, Noccur)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3331,7 +3331,7 @@ END SUBROUTINE f90_getocr
 !wdm:wdsagy
 SUBROUTINE f90_wdsagy_xx(Wdmsfl, Id, Len, Type, Atmin, Atmax, Atdef, Hlen, Hrec, Hpos, Vlen, &
       & Aname, Adesc, Avalid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3388,7 +3388,7 @@ END SUBROUTINE f90_wdsagy_xx
 
 
 SUBROUTINE f90_getatt(Wdmsfl, Dsn, Init, Saind, Saval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3421,7 +3421,7 @@ END SUBROUTINE f90_getatt
 
 
 SUBROUTINE f90_wua2id(Wdmsfl, Dsn, Id, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3441,7 +3441,7 @@ END SUBROUTINE f90_wua2id
 
 
 SUBROUTINE f90_wid2ud(Wdflg, Id, Wdmsfl, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3461,7 +3461,7 @@ END SUBROUTINE f90_wid2ud
 
 
 SUBROUTINE f90_wddscl(Owdmfl, Odsn, Nwdmfl, Ndsn, Ntype, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3484,7 +3484,7 @@ END SUBROUTINE f90_wddscl
 
 !hspf:hiouci
 SUBROUTINE f90_getuci_xx(Rectyp, Key, Iucibf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

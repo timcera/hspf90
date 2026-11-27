@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wdgttm(Wdmfl, Dsn, Datbgn, Datend, Tsstep, Tcode, Tsfill, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -99,7 +99,7 @@ END SUBROUTINE wdgttm
 
 
 SUBROUTINE dsinfo(Wdmfl, Dsn, Len, Text)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -206,7 +206,7 @@ END SUBROUTINE dsinfo
 
 
 SUBROUTINE dsinf1(Wdmfl, Dsn, Len, Text)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -284,7 +284,7 @@ END SUBROUTINE dsinf1
 
 
 SUBROUTINE dsinf2(Wdmfl, Dsn, Lent1, Lent2, Lent3, Datbgn, Datend, Title1, Title2, Period)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -416,7 +416,7 @@ END SUBROUTINE dsinf2
 
 
 SUBROUTINE gtinfo(Wdmfl, Dsn, Staid, Stanam, Tstype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

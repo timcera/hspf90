@@ -1,8 +1,8 @@
 !
 
 SUBROUTINE qchr(Chr, Ichr)
-   USE iso_fortran_env, ONLY: INT16
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT16
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     gets a single character from a terminal
@@ -46,14 +46,14 @@ END SUBROUTINE qchr
 
 
 SUBROUTINE sccuhm(Crow, Ccol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     moves the cursor home (1,1)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Crow
-   INTEGER :: Ccol
+   INTEGER, INTENT(OUT) :: Crow
+   INTEGER, INTENT(OUT) :: Ccol
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     CROW   - cursor ending row=1
@@ -87,14 +87,14 @@ END SUBROUTINE sccuhm
 
 
 SUBROUTINE scprst(Len, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     prints a string to the terminal with no cr/lf
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
-   CHARACTER(1), DIMENSION(256) :: Str
+   INTEGER, INTENT(IN) :: Len
+   CHARACTER(1), INTENT(IN), DIMENSION(256) :: Str
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEN    - length of string to write (characters)
@@ -128,16 +128,16 @@ END SUBROUTINE scprst
 
 
 SUBROUTINE scprbf(Len, Rmflg, Crflg, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     builds an output string buffer and writes it out
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
+   INTEGER, INTENT(IN) :: Len
    INTEGER, INTENT(INOUT) :: Rmflg
    INTEGER, INTENT(IN) :: Crflg
-   CHARACTER(1), DIMENSION(*) :: Str
+   CHARACTER(1), INTENT(IN), DIMENSION(*) :: Str
 
    !  + + + ARGUMENT DEFINITIONS + + +
 
@@ -221,7 +221,10 @@ END SUBROUTINE scprbf
 
 
 SUBROUTINE colset(For, Bac)
-   IMPLICIT NONE
+   USE hspf_screen_color_state, ONLY: &
+         fore, &
+         back
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     routine to set the foreground and background colors
@@ -235,7 +238,6 @@ SUBROUTINE colset(For, Bac)
    !     BAC    - color to set background to
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COLOR.INC'
 
    !  + + + SAVES + + +
 
@@ -271,8 +273,10 @@ END SUBROUTINE colset
 
 
 SUBROUTINE colget(For, Bac)
-   IMPLICIT NONE
-   INCLUDE 'COLOR.INC'
+   USE hspf_screen_color_state, ONLY: &
+         fore, &
+         back
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -299,7 +303,7 @@ END SUBROUTINE colget
 
 
 SUBROUTINE zbeep
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     ring terminal bell
@@ -335,7 +339,7 @@ END SUBROUTINE zbeep
 
 
 SUBROUTINE zfmtwr(String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     write string using a language-dependent format statement
@@ -380,15 +384,15 @@ END SUBROUTINE zfmtwr
 
 
 SUBROUTINE zwrscr(String, Line, Column)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     write a string to specific screen position
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(*) :: String
-   INTEGER :: Line
-   INTEGER :: Column
+   CHARACTER(*), INTENT(IN) :: String
+   INTEGER, INTENT(IN) :: Line
+   INTEGER, INTENT(IN) :: Column
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     STRING - character string to write

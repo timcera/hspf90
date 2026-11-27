@@ -1,5 +1,5 @@
 SUBROUTINE asctrl(Iunit, Cfun, Iarg1, Iarg2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE inwdvx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, pthnam, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -62,7 +62,7 @@ SUBROUTINE inwdvx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
    only1 = 0
    initfg = 1
    !     process as many data sets as are in watstore file
-   CALL inwdv1(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, pthnam, only1, initfg,&
+   CALL inwdv1(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, pthnam, only1, initfg, &
          & dsn)
 
 END SUBROUTINE inwdvx
@@ -70,7 +70,7 @@ END SUBROUTINE inwdvx
 
 SUBROUTINE inwdv1(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, pthnam, only1, &
       & initfg, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    INCLUDE 'CATRIB.INC'
    !
@@ -300,7 +300,7 @@ END SUBROUTINE inwdv1
 
 
 SUBROUTINE inwuvx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, pthnam, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    INCLUDE 'CATRIB.INC'
    !
@@ -494,7 +494,7 @@ END SUBROUTINE inwuvx
 
 SUBROUTINE inwbcx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dstype, dsninc, lpth, pthnam, &
       & abndx, abname, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    INCLUDE 'CIOWDM.INC'
    !
@@ -656,7 +656,7 @@ END SUBROUTINE inwbcx
 
 SUBROUTINE inwpkx(messfl, wdmfl, fe, infl, otfl, lpth, pthnam, dsstat, dscfrm, dstype, calnd, &
       & dsninc, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    INCLUDE 'CIOWTB.INC'
    INCLUDE 'CATRIB.INC'
@@ -890,7 +890,7 @@ END SUBROUTINE inwpkx
 
 
 SUBROUTINE intbbf(mxcol, mxrow, trbuff, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWTB.INC'
    !
    ! Dummy argument declarations
@@ -984,7 +984,7 @@ END SUBROUTINE intbbf
 
 
 SUBROUTINE inwhlx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, pthnam, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    INCLUDE 'DIOWDM.INC'
    INCLUDE 'CATRIB.INC'

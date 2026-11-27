@@ -5,7 +5,7 @@ SUBROUTINE daanal(Durnam, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Nc
       & Lcgtlt, Num, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, &
       & Mpos, Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, &
       & Delt, Max, Minim, Mean, Sumsq, Lctsto)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOTB.INC'
@@ -169,7 +169,7 @@ SUBROUTINE daanwv(Durnam, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Nc
       & Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, &
       & Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, &
       & Minim, Mean, Sumsq, Lctsto)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXDUR.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PTSMAX.INC'
@@ -400,7 +400,7 @@ END SUBROUTINE daanwv
 
 
 SUBROUTINE daanst(Npts, Rvals)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOTB.INC'

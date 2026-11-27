@@ -1,8 +1,8 @@
 SUBROUTINE zgtags(Ifltab, Cline, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSNZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssnz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,5 +1,5 @@
 SUBROUTINE gtcopt(Cline, Copt, Nchrs)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

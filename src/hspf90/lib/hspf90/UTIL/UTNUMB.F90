@@ -1,7 +1,7 @@
 !     utnumb.f 2.1 9/4/91
 
 SUBROUTINE chkint(Imin, Imax, Idef, Ival, Ichk)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check the integer IVAL against the minimum (IMIN)
@@ -53,9 +53,8 @@ END SUBROUTINE chkint
 
 
 SUBROUTINE chkrea(Rmin, Rmax, Rdef, Rval, Rchk)
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check the real RVAL against the minimum (RMIN)
@@ -80,8 +79,6 @@ SUBROUTINE chkrea(Rmin, Rmax, Rdef, Rval, Rchk)
 
    !  + + + COMMON BLOCKS + + +
    !     numeric constants
-
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -133,9 +130,10 @@ END SUBROUTINE chkrea
 
 
 SUBROUTINE chkdpr(Dmin, Dmax, Ddef, Dval, Dchk)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check the double precision DVAL against the minimum (DMIN)
@@ -161,8 +159,6 @@ SUBROUTINE chkdpr(Dmin, Dmax, Ddef, Dval, Dchk)
    !  + + + COMMON BLOCKS + + +
    !     numeric constants
 
-   INCLUDE 'CONST.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -187,7 +183,7 @@ SUBROUTINE chkdpr(Dmin, Dmax, Ddef, Dval, Dchk)
 
    Dchk = 0
    !hnb      FACT= 0.999
-   fact = DP1min
+   fact = REAL(DP1min, KIND=KIND(fact))
    !hnb      IF (ABS(DVAL).LT.1.0E-20)  DVAL= DDEF
    IF (abs(Dval) <= D0min) Dval = Ddef
 
@@ -213,10 +209,12 @@ END SUBROUTINE chkdpr
 
 
 SUBROUTINE numini
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32, &
          REAL32, &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_format_functions, ONLY: rnop
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize machine dependent floating point constants.
@@ -228,18 +226,14 @@ SUBROUTINE numini
    !  + + + COMMON BLOCKS + + +
    !     numeric constants
 
-   INCLUDE 'CONST.INC'
-
    !  + + + SAVES + + +
    INTEGER, SAVE :: initfg
 
    !  + + + LOCAL VARIABLES + + +
    REAL(KIND=REAL64) :: d1, d2, d3, d4
    INTEGER(KIND=INT32) :: d2prec, r2prec, ti
-   REAL(KIND=REAL64) :: dnop
    INTEGER :: precfg
    REAL(KIND=REAL32) :: r1, r2, r3, r4, tr
-   REAL(KIND=REAL32) :: rnop
 
    !  + + + FUNCTIONS + + +
 
@@ -252,11 +246,6 @@ SUBROUTINE numini
 
    !     + + + EQUIVALENCE STATEMENTS + + +
    EQUIVALENCE(tr, ti)
-
-   !     + + + STATEMENT FUNCTION DEFINITIONS + + +
-   !     No OPperation, used to keep Ryan/McFarland optimization honest
-   rnop(r1) = r1
-   dnop(d1) = d1
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -318,7 +307,7 @@ SUBROUTINE numini
                !         (instead of a 4-byte real) when R/M optimization is turned on.
                !         You can comment out the call to NOP if you observe that by
                !         doing so DECCHR doesn't provide extra digits of precision.
-               d4 = dnop(d3)
+               d4 = rnop(d3)
                !         The following conditional causes a warning on the PRIME,
                !         but this statement needs to be left as is since we are looking
                !         for the case of the two real numbers being exactly the same
@@ -378,7 +367,7 @@ SUBROUTINE numini
                         !     + + + OUTPUT FORMATS + + +
                         99001 FORMAT( &
                               &" UNKNOWN DOUBLE PRECISION FORMAT, using default double pre    " // &
-                              "  cision values!"&
+                              "  cision values!" &
                               & )
                         d1 = 1.0D-20
                         D0min = 2.938735877055719D-19 * d1
@@ -415,16 +404,16 @@ END SUBROUTINE numini
 
 
 SUBROUTINE decprc(Sigdig, Decpla, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Adjust a real value to contain a specified
    !     number of significant digits and decimal places.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Sigdig
-   INTEGER :: Decpla
-   REAL :: Rval
+   INTEGER, INTENT(IN) :: Sigdig
+   INTEGER, INTENT(IN) :: Decpla
+   REAL, INTENT(INOUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     SIGDIG - desired number of significant digits
@@ -466,8 +455,8 @@ END SUBROUTINE decprc
 
 
 SUBROUTINE shiftd(Len, Val, Valtol, X, Ipos)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Moves all array elements equal to VAL to end of array,
@@ -544,7 +533,7 @@ END SUBROUTINE shiftd
 
 
 SUBROUTINE shifti(Len, Val, Valtol, X, Ipos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Moves all array elements equal to VAL to end of array,
@@ -620,7 +609,7 @@ END SUBROUTINE shifti
 
 
 SUBROUTINE shiftr(Len, Val, Valtol, X, Ipos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Moves all array elements equal to VAL to end of array,
@@ -697,7 +686,7 @@ END SUBROUTINE shiftr
 
 
 SUBROUTINE utvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Dummy routine to include unix what version information for the

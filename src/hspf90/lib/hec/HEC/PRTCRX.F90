@@ -1,8 +1,7 @@
 SUBROUTINE prtcrx(Ix, Iy)
-   IMPLICIT NONE
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PCCDEF.H'
-   INCLUDE 'PTAB.H'
+   USE hec_pnums_state
+   USE hec_ptab_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -10,8 +9,6 @@ SUBROUTINE prtcrx(Ix, Iy)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: LTabex
-   COMMON /tabexi/ LTabex
    !
    ! Dummy argument declarations
    !

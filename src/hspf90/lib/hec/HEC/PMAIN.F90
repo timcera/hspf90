@@ -1,20 +1,15 @@
 SUBROUTINE pmain(Iscrt, Clin1, Clin2, Ientry)
-   IMPLICIT NONE
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PERROR.H'
-   INCLUDE 'PTAB.H'
+   USE hec_die_state, ONLY: DIe
+   USE hec_pint_state
+   USE hec_pchar_state
+   USE hec_pnums_state
+   USE hec_pfiles_state
+   USE hec_plflag_state
+   USE hec_perror_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: DIe, LBoot, LFtime, LPsetp, LTabex
-   COMMON /die / DIe
-   COMMON /gtline/ LBoot, LFtime
-   COMMON /plset / LPsetp
-   COMMON /tabexi/ LTabex
    !
    ! Dummy argument declarations
    !
@@ -348,82 +343,3 @@ SUBROUTINE pmain(Iscrt, Clin1, Clin2, Ientry)
 
 END SUBROUTINE pmain
 !     SUBROUTINE PBLOCK
-BLOCKDATA pblock
-   IMPLICIT NONE
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PTAB.H'
-   INCLUDE 'PLINE.H'
-   !
-   ! COMMON variable declarations
-   !
-   LOGICAL :: DIe, LTabex
-   LOGICAL :: LBoot, LFtime, LPsetp, LTypah
-   INTEGER :: NTypah
-   COMMON /die / DIe
-   COMMON /gtline/ LBoot, LFtime
-   COMMON /plset / LPsetp
-   COMMON /pntyp / NTypah, LTypah
-   COMMON /tabexi/ LTabex
-   !
-   ! End of declarations
-   !
-
-   !ADD C.PINT
-   !ADD C.PCHAR
-   !ADD C.PNUMS
-   !ADD C.PFILES
-   !ADD C.PLFLAG
-   !ADD C.PTAB
-   !ADD C.PLINE
-
-   DATA LRun, LMacro, LMenu, LMinus, LKblin/5*.FALSE./
-   DATA LEcho, LLog/.FALSE., .FALSE./
-   DATA LPauz, LTeach/2*.FALSE./
-   DATA LExpan, LFile, LFun, LClean, LLearn, LCmd, LScn/7*.FALSE./
-   !  DATA IKB,IKBA /0,0/
-   DATA IKb, IKba/5, 5/
-   DATA IIn, IDsp, IDspa/5, 6, 6/
-   !  DATA IIN,IDSP,IDSPA /0,3,3/
-   DATA IPu/7/
-   DATA ILp/6/
-   DATA IDig/3/
-   DATA IPlot/22/
-   DATA IMacp/IMXMCP/
-   DATA INwds, INchr/33, 132/
-   DATA IMxnch/MAXCHR/
-   DATA ISct, IFun, IMac, IMen, ILog, IScn, IHlp/7* -1/
-   !  DATA CHLPFL /'SYS*PRDMES  '/
-   DATA CHlpfl/"PRDMES.HLP"/
-   DATA LMacop/.FALSE./
-   DATA LPatt/.FALSE./
-   DATA LBecho/.FALSE./
-   DATA NPromt/3/
-   DATA CPromt/"E>                                                          "/
-   DATA JUmp/0/
-   DATA CSpl/"! -^"/
-   DATA LBoot/.FALSE./, LFtime/.TRUE./
-   DATA LPsetp/.FALSE./
-   !  In the following list, the 'XX' are for any future commands
-   !  DATA CLIST/'RUN','LEARN','ECHO','MENU','KEYBOARD','HARDCOPY',  &
-   DATA CList/"RUN", "LEARN", "ECHO", "menu", "KEYBOARD", "hardcopy", "FUNCTION", "JCL", "COED", &
-         &"LOG", "TEACH", "?", "CHAIN", "STATUS", "PAGE", "WAIT", "PAUSE", "/", "*", "MACRO", &
-         & "EDIT", "SCREEN", "KBLINE", "PRINT", "DISPLAY", "LIST", "FIND", "IJOB", "INPUT", "XX", &
-         &"SET", "GET", "IF", "ELSEIF", "ELSEDO", "ENDIF"/
-   DATA ILncm/3, 5, 4, 4, 8, 8, 8, 3, 4, 3, 5, 1, 5, 6, 4, 4, 5, 1, 1, 5, 4, 6, 6, 5, 7, 4, 4, 4, &
-         & 5, 2, 3, 3, 2, 6, 6, 5/
-   DATA NList/NCMD/
-   DATA ILeng/8/
-   DATA CArrow/"<==="/
-   DATA KKey/50/
-   DATA CTrmty/"???"/
-   DATA LTypah/.FALSE./
-   DATA LMov/.TRUE./
-   DATA LPmt/.TRUE./
-   DATA LAuto/.FALSE./
-
-   !  RETURN
-END BLOCKDATA pblock

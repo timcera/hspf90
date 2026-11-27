@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE grdump(Opt, Text)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -49,7 +49,7 @@ SUBROUTINE grdump(Opt, Text)
       !       physical dimensions
       WRITE(FE, 99002) XPage, YPage, XLen, YLen, ALen, SIzel
       99002 FORMAT(23X, "         dimensions:  xpage =", f6.2, /, 23X, &
-            "                      ypage =",&
+            "                      ypage =", &
             & f6.2, /, 23X, "                       xlen =", f6.2, /, 23X, &
             &"                       ylen =", f6.2, /, 23X, "                       alen =", &
             & f6.2, /, 23X, "                      sizel =", f6.2)
@@ -58,7 +58,7 @@ SUBROUTINE grdump(Opt, Text)
       !       relative dimensions
       WRITE(FE, 99003) XPhys, YPhys, XWinlc
       99003 FORMAT(23X, "          locations:  xphys =", f6.2, /, 23X, &
-            "                      yphys =",&
+            "                      yphys =", &
             & f6.2, /, 23X, "                     xwinlc =", 4F6.2)
    END IF
 

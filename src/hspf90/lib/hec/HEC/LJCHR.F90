@@ -1,5 +1,5 @@
 SUBROUTINE ljchr(Cline, Nline)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,6 +1,105 @@
 SUBROUTINE pgqual(Osvrec)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhgq, ONLY: &
+         addcpm, &
+         adpm, &
+         alph, &
+         aux1fg, &
+         aux2fg, &
+         bio, &
+         biom, &
+         biopm, &
+         c, &
+         cfgas, &
+         cforea, &
+         cfpres, &
+         cfsaex, &
+         cinv, &
+         cld, &
+         cldfg, &
+         cldm, &
+         concid, &
+         conv, &
+         datim, &
+         daugfg, &
+         del, &
+         delt, &
+         delt60, &
+         delth, &
+         delts, &
+         dopfg, &
+         dqal, &
+         elev, &
+         fact1, &
+         gamm, &
+         gdaufg, &
+         genpm, &
+         gqacnm, &
+         gqadfg, &
+         gqafxm, &
+         gqalfg, &
+         gqcf10, &
+         gqcf11, &
+         gqecnt, &
+         gqid, &
+         gqpm1, &
+         gqpm2, &
+         gqst, &
+         gqwcnt, &
+         htfg, &
+         hydpm, &
+         hydrfg, &
+         kcld, &
+         lat, &
+         len, &
+         lit, &
+         litfg, &
+         lkfg, &
+         lset, &
+         messu, &
+         msgfl, &
+         mxgq2, &
+         mxgqal, &
+         nday, &
+         ngq3, &
+         ngqual, &
+         oxpm1, &
+         oxpm4, &
+         phflag, &
+         photpm, &
+         phval, &
+         phvalm, &
+         phy, &
+         phym, &
+         phytfg, &
+         pivl, &
+         pyrend, &
+         qalfg, &
+         qalgfg, &
+         qtyid, &
+         rchno, &
+         rdqal, &
+         reakt, &
+         reamfg, &
+         roc, &
+         rocm, &
+         roxfg, &
+         roxpm, &
+         rrqal, &
+         rsed, &
+         rsqal, &
+         sdcnc, &
+         sdcncm, &
+         sdfg, &
+         sedfg, &
+         sqal, &
+         tcginv, &
+         tempfg, &
+         tempm, &
+         twat, &
+         uunits, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input to section gqual of the rchres module
@@ -13,10 +112,6 @@ SUBROUTINE pgqual(Osvrec)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GQUAL 1 + + +
-
-   INCLUDE 'CRHGQ.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -138,7 +233,7 @@ SUBROUTINE pgqual(Osvrec)
       COnv(i) = rval(8)
       QTyid(1, i) = rval(9)
       QTyid(2, i) = rval(10)
-      RDqal(i) = DQal(i) * VOl
+      RDqal(i) = REAL(DQal(i) * VOl, KIND=KIND(RDqal(i)))
 
       !       get reciprocal of unit conversion factor
       CInv(i) = 1.0 / COnv(i)
@@ -487,7 +582,7 @@ SUBROUTINE pgqual(Osvrec)
       !       because we might be on a month boundary, in which case
       !       datim will contain the earlier month
 
-      idelt = DElt
+      idelt = INT(DElt, KIND=KIND(idelt))
       DO i = 1, 5
          newdat(i) = DAtim(i)
       END DO
@@ -671,8 +766,155 @@ END SUBROUTINE pgqual
 
 
 SUBROUTINE gqual
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_crhgq, ONLY: &
+         addcpm, &
+         adpm, &
+         adqal, &
+         alph, &
+         avdep, &
+         avdfp, &
+         avvel, &
+         avvfp, &
+         bio, &
+         biofp, &
+         biom, &
+         biopm, &
+         c, &
+         ccfp, &
+         cfgas, &
+         cforea, &
+         cld, &
+         cldfg, &
+         cldm, &
+         cloud, &
+         conv, &
+         datim, &
+         day, &
+         dayfg, &
+         ddqal, &
+         del, &
+         delt60, &
+         delth, &
+         delts, &
+         depscr, &
+         dqal, &
+         dsqal, &
+         emonfg, &
+         eovol, &
+         erovol, &
+         expred, &
+         exprev, &
+         fact1, &
+         gamm, &
+         genpm, &
+         gqacfp, &
+         gqacnm, &
+         gqaddr, &
+         gqadep, &
+         gqadfg, &
+         gqadwt, &
+         gqaffp, &
+         gqafxm, &
+         gqalfg, &
+         gqecnt, &
+         gqfg, &
+         gqid, &
+         gqif1x, &
+         gqif2x, &
+         gqpm2, &
+         gqst, &
+         hr, &
+         htfg, &
+         hydpm, &
+         hydrfg, &
+         idqal, &
+         isqal, &
+         ivl1, &
+         kcld, &
+         korea, &
+         len, &
+         lit, &
+         litfg, &
+         lkfg, &
+         lset, &
+         messu, &
+         mon, &
+         msgfl, &
+         mxgqal, &
+         ndays, &
+         nexits, &
+         ngqual, &
+         nxtmon, &
+         odqal, &
+         osed, &
+         osqal, &
+         pdqal, &
+         ph, &
+         phfg, &
+         phflag, &
+         photpm, &
+         phval, &
+         phvalm, &
+         phvfp, &
+         phy, &
+         phyfg, &
+         phym, &
+         phytfg, &
+         phyto, &
+         plkfg, &
+         prec, &
+         precfp, &
+         pyfp, &
+         qalfg, &
+         rchno, &
+         rdqal, &
+         reak, &
+         reakt, &
+         reamfg, &
+         roc, &
+         rocfp, &
+         rocm, &
+         rodqal, &
+         rosed, &
+         rosqal, &
+         roxfg, &
+         roxpm, &
+         rrqal, &
+         rsed, &
+         rsqal, &
+         safp, &
+         sarea, &
+         sdcnc, &
+         sdcncm, &
+         sdfg, &
+         sedfg, &
+         sovol, &
+         sqal, &
+         sqdec, &
+         srovol, &
+         ssed, &
+         ssedfp, &
+         stcor, &
+         tcginv, &
+         tempfg, &
+         tempm, &
+         tiqal, &
+         toqal, &
+         tosqal, &
+         troqal, &
+         tw, &
+         twat, &
+         twfp, &
+         uunits, &
+         vol, &
+         vols, &
+         wdfp, &
+         wind
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the behavior of a generalized quality constituent
@@ -683,9 +925,6 @@ SUBROUTINE gqual
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GQUAL2 + + +
-
-   INCLUDE 'CRHGQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -716,7 +955,7 @@ SUBROUTINE gqual
    !  + + + END SPECIFICATIONS + + +
 
    !     single precision version of vol
-   volsp = VOl
+   volsp = REAL(VOl, KIND=KIND(volsp))
 
    !     get any time series normally supplied by other active module
    !     sections
@@ -1172,7 +1411,7 @@ SUBROUTINE gqual
       CALL advect(indqal, VOls, SRovol, VOl, ERovol, SOvol(1), EOvol(1), NExits, dpdqal(i), &
             & ROdqal(i), ODqal(1, i))
 
-      DQal(i) = dpdqal(i)
+      DQal(i) = REAL(dpdqal(i), KIND=KIND(DQal(i)))
 
       !       get biomass input, if required (for degradation)
       IF (QAlfg(5, i) == 1) THEN
@@ -1214,7 +1453,7 @@ SUBROUTINE gqual
          !         simulate decay of dissolved material
 
          CALL ddecay(QAlfg(1, i), tw20, HYdpm(1, i), PHval, ROxpm(1, i), ROc, fact2(1), FAct1, &
-               & PHotpm(1, i), KOrea, CFgas(i), BIopm(1, i), BIo(i), GEnpm(1, i), volsp, DQal(i),&
+               & PHotpm(1, i), KOrea, CFgas(i), BIopm(1, i), BIo(i), GEnpm(1, i), volsp, DQal(i), &
                & HR, DElt60, DDqal(1, i))
 
          PDqal(i) = 0.0
@@ -1273,7 +1512,7 @@ SUBROUTINE gqual
             !           advect this material, including calculation of deposition
             !           and scour
 
-            CALL advqal(ISqal(j, i), RSed(j), RSed(j + 3), DEpscr(j), ROsed(j), OSed(1, j), NExits,   &
+            CALL advqal(ISqal(j, i), RSed(j), RSed(j + 3), DEpscr(j), ROsed(j), OSed(1, j), NExits,&
                   & RChno, MEssu, MSgfl, DAtim, GQid(1, i), j, RSqal(j, i), RSqal(j + 4, i), &
                   & GQecnt(1), SQal(j, i), SQal(j + 3, i), DSqal(j, i), ROsqal(j, i), OSqal(1, j, i&
                   ))
@@ -1389,7 +1628,7 @@ END SUBROUTINE gqual
 !     4.2(3).6.3
 
 SUBROUTINE adecay(Addcpm, Tw20, Rsed, Sqal, Sqdec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate decay of material in adsorbed state
@@ -1458,7 +1697,7 @@ END SUBROUTINE adecay
 !     4.2(3).6.4
 
 SUBROUTINE adsdes(Vol, Rsed, Adpm, Tw20, Dqal, Sqal, Adqal)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate exchange of a constituent between the dissolved
@@ -1581,7 +1820,7 @@ END SUBROUTINE adsdes
 
 SUBROUTINE advqal(Isqal, Rsed, Bsed, Depscr, Rosed, Osed, Nexits, Rchno, Messu, Msgfl, Datim, &
       & Gqid, J, Rsqals, Rbqals, Ecnt, Sqal, Bqal, Dsqal, Rosqal, Osqal)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the advective processes, including deposition and
@@ -1589,22 +1828,22 @@ SUBROUTINE advqal(Isqal, Rsed, Bsed, Depscr, Rosed, Osed, Nexits, Rchno, Messu, 
    !     fraction
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Isqal
+   REAL, INTENT(IN) :: Isqal
    REAL, INTENT(IN) :: Rsed
    REAL, INTENT(IN) :: Bsed
    REAL, INTENT(IN) :: Depscr
    REAL, INTENT(IN) :: Rosed
    REAL, INTENT(IN), DIMENSION(5) :: Osed
    INTEGER, INTENT(IN) :: Nexits
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    REAL, INTENT(IN), DIMENSION(5) :: Gqid
-   INTEGER :: J
-   REAL :: Rsqals
-   REAL :: Rbqals
-   INTEGER, DIMENSION(2) :: Ecnt
+   INTEGER, INTENT(IN) :: J
+   REAL, INTENT(IN) :: Rsqals
+   REAL, INTENT(IN) :: Rbqals
+   INTEGER, INTENT(INOUT), DIMENSION(2) :: Ecnt
    REAL, INTENT(INOUT) :: Sqal
    REAL, INTENT(INOUT) :: Bqal
    REAL, INTENT(INOUT) :: Dsqal
@@ -1786,7 +2025,7 @@ END SUBROUTINE advqal
 
 SUBROUTINE ddecay(Qalfg, Tw20, Hydpm, Phval, Roxpm, Roc, Fact2, Fact1, Photpm, Korea, Cfgas, &
       & Biopm, Bio, Genpm, Volsp, Dqal, Hr, Delt60, Ddqal)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate decay of dissolved constituent
@@ -1960,8 +2199,24 @@ END SUBROUTINE ddecay
 !     4.2(3).10.1.5
 
 SUBROUTINE gqacc(Frm, To)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhgq, ONLY: &
+         gqcf1, &
+         gqcf10, &
+         gqcf11, &
+         gqcf2, &
+         gqcf3, &
+         gqcf4, &
+         gqcf5, &
+         gqcf6, &
+         gqcf7, &
+         gqcf8, &
+         gqcf9, &
+         gqif1, &
+         gqif2, &
+         nexits, &
+         ngqual, &
+         qalfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in module section gqual for printout
@@ -1976,9 +2231,6 @@ SUBROUTINE gqacc(Frm, To)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GQUAL2 + + +
-
-   INCLUDE 'CRHGQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2051,8 +2303,43 @@ END SUBROUTINE gqacc
 !     4.2(3).10.2.5
 
 SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhgq, ONLY: &
+         bflag, &
+         cinv, &
+         concid, &
+         datim, &
+         daugfg, &
+         dqal, &
+         gqadfg, &
+         gqcf1, &
+         gqcf10, &
+         gqcf11, &
+         gqcf2, &
+         gqcf3, &
+         gqcf4, &
+         gqcf5, &
+         gqcf6, &
+         gqcf7, &
+         gqcf8, &
+         gqcf9, &
+         gqid, &
+         gqif1, &
+         gqif2, &
+         gqst, &
+         gqwcnt, &
+         messu, &
+         msgfl, &
+         nexits, &
+         ngqual, &
+         pflag, &
+         qalfg, &
+         qalgfg, &
+         qtyid, &
+         rchno, &
+         rdqal, &
+         rsqal, &
+         sqal
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
@@ -2061,10 +2348,10 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
    !       in osv, except for dropping of dimension lev, where applicable
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lev
-   INTEGER :: Printu
-   INTEGER :: Unitfg
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEV    - current output level (2-pivl,3-day,4-mon,5-ann)
@@ -2074,9 +2361,6 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GQUAL2 + + +
-
-   INCLUDE 'CRHGQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2246,8 +2530,8 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
          END DO
       END IF
 
-      pgqst = GQst(i, 1) * facta
-      pgqsts = GQst(i, Lev) * facta
+      pgqst = REAL(GQst(i, 1) * facta, KIND=KIND(pgqst))
+      pgqsts = REAL(GQst(i, Lev) * facta, KIND=KIND(pgqsts))
 
       !       computed fluxes
 
@@ -2490,7 +2774,7 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
             99023 FORMAT(/, "     DECAY OF DISSOLVED QUAL", 13X, "HYDROLYSIS   ", &
                   &"OXIDATION  PHOTOLYSIS  VOLATILIZ.   BIODEGRD.  ", "GEN. DECAY       TOTAL")
             WRITE(Printu, 99024) pgqcf2
-            99024 FORMAT(" ", 40X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X,    &
+            99024 FORMAT(" ", 40X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X,&
                   & 1PE10.3, 2X, 1PE10.3)
          END IF
 
@@ -2499,7 +2783,7 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
             99025 FORMAT(/, "     DECAY OF QUAL ON SEDIMENT", 11X, "SUSP. SAND  ", &
                   &"SUSP. SILT  SUSP. CLAY    BED SAND    BED SILT    ", "BED CLAY       TOTAL")
             WRITE(Printu, 99026) pgqcf6
-            99026 FORMAT(" ", 40X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X,    &
+            99026 FORMAT(" ", 40X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X,&
                   & 1PE10.3, 2X, 1PE10.3)
             WRITE(Printu, 99027)
             99027 FORMAT(/, "     ADSORPTION/DESORPTION", 15X, "SUSP. SAND  ", &
@@ -2674,8 +2958,49 @@ END SUBROUTINE gqprt
 !     4.2(3).9.5
 
 SUBROUTINE gqrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhgq, ONLY: &
+         adfp, &
+         adqal, &
+         cinv, &
+         ddfp, &
+         ddqal, &
+         dsfp, &
+         dsqal, &
+         gqaddr, &
+         gqaddx, &
+         gqadep, &
+         gqadpx, &
+         gqadwt, &
+         gqadwx, &
+         idqal, &
+         isqal, &
+         ivl1, &
+         nexits, &
+         ngqual, &
+         odfp, &
+         odqal, &
+         osfp, &
+         osqal, &
+         pdfp, &
+         pdqal, &
+         qalfg, &
+         rcdqfp, &
+         rcsqfp, &
+         rodfp, &
+         rodqal, &
+         rosfp, &
+         rosqal, &
+         sqdec, &
+         sqdfp, &
+         tiqal, &
+         tiqalx, &
+         tosfp, &
+         tosqal, &
+         troqal, &
+         troqfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section gqual
@@ -2686,9 +3011,6 @@ SUBROUTINE gqrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GQUAL2 + + +
-
-   INCLUDE 'CRHGQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2759,8 +3081,24 @@ END SUBROUTINE gqrb
 !     4.2(3).8.5
 
 SUBROUTINE gqrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhgq, ONLY: &
+         cinv, &
+         dqal, &
+         dqfp, &
+         ivl1, &
+         ngqual, &
+         qalfg, &
+         rdfp, &
+         rdqal, &
+         rrfp, &
+         rrqal, &
+         rsfp, &
+         rsqal, &
+         sqal, &
+         sqfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section gqual
@@ -2771,9 +3109,6 @@ SUBROUTINE gqrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GQUAL2 + + +
-
-   INCLUDE 'CRHGQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2818,8 +3153,25 @@ END SUBROUTINE gqrp
 !     4.2(3).10.3.5
 
 SUBROUTINE gqrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhgq, ONLY: &
+         gqcf1, &
+         gqcf10, &
+         gqcf11, &
+         gqcf2, &
+         gqcf3, &
+         gqcf4, &
+         gqcf5, &
+         gqcf6, &
+         gqcf7, &
+         gqcf8, &
+         gqcf9, &
+         gqif1, &
+         gqif2, &
+         gqst, &
+         nexits, &
+         ngqual, &
+         qalfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for module section gqual
@@ -2832,9 +3184,6 @@ SUBROUTINE gqrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GQUAL2 + + +
-
-   INCLUDE 'CRHGQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

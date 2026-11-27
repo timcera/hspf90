@@ -1,5 +1,5 @@
 FUNCTION tabrec(Keyst, Keynd, Tabnm1, Tabsub, Optno, Messu, Msgfl, Ecount)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find the record in ucifl which contains information

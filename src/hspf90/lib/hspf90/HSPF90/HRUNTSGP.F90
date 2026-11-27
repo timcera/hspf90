@@ -1,6 +1,6 @@
 SUBROUTINE tsget(Filear, Tsgkst, Tsgknd, Delt, Stivl, Wid, Fstcal, Extfg, Idebug)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get a time series from tss, sequential file, dss, wdm file,
@@ -32,13 +32,6 @@ SUBROUTINE tsget(Filear, Tsgkst, Tsgknd, Delt, Stivl, Wid, Fstcal, Extfg, Idebug
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -191,8 +184,8 @@ END SUBROUTINE tsget
 !     4.3
 
 SUBROUTINE tsput(Files, Tspkst, Tspknd, Delt, Stivl, Wid, Fstcal, Lstcal, Extfg)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Put a time series segment from the inpad
@@ -225,13 +218,6 @@ SUBROUTINE tsput(Files, Tspkst, Tspknd, Delt, Stivl, Wid, Fstcal, Lstcal, Extfg)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

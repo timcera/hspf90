@@ -713,11 +713,18 @@ SUBROUTINE adtobf(var, dim, ofl, iwrt, blknam, blklen, parcnt, parnam, &
    !     add a variable to output buffer, write buffer if needed
 
    !     + + + DUMMY ARGUMENTS + + +
-   INTEGER :: dim(4), ofl, iwrt, blklen, parcnt, ipos, lincnt
-   CHARACTER(LEN=1) :: var(6), buf1(80)
-   CHARACTER(LEN=6) :: parnam(parcnt)
+   CHARACTER(LEN=1) :: var(6)
+   INTEGER :: dim(4)
+   INTEGER :: ofl
+   INTEGER :: iwrt
    CHARACTER(LEN=24) :: blknam
+   INTEGER :: blklen
+   INTEGER :: parcnt
+   CHARACTER(LEN=6) :: parnam(parcnt)
+   INTEGER :: ipos
+   CHARACTER(LEN=1) :: buf1(80)
    CHARACTER(LEN=80) :: buff
+   INTEGER :: lincnt
 
    !     + + + ARGUMENT DEFINITIONS + + +
    !     VAR    - variable name
@@ -858,9 +865,10 @@ SUBROUTINE getdim(parcnt, partg1, vsub, &
    !     parse character subscripts and set use flags for parms and parm files
 
    !     + + + DUMMY ARGUMENTS + + +
-   INTEGER :: parcnt, vdim(4)
+   INTEGER :: parcnt
    CHARACTER(LEN=1) :: partg1(4, parcnt)
    CHARACTER(LEN=4) :: vsub(4)
+   INTEGER :: vdim(4)
 
    !     + + + ARGUMENT DEFINITIONS + + +
    !     PARCNT - number of parameters defined
@@ -960,8 +968,11 @@ SUBROUTINE varsze(vdim, vtyp, parcnt, parval, &
    !     calculate the amount of space needed by a variable
 
    !     + + + DUMMY ARGUMENTS + + +
-   INTEGER :: vdim(4), parcnt, parval(parcnt), vsiz
+   INTEGER :: vdim(4)
    CHARACTER(LEN=1) :: vtyp
+   INTEGER :: parcnt
+   INTEGER :: parval(parcnt)
+   INTEGER :: vsiz
 
    !     + + + ARGUMENT DEFINITIONS + + +
    !     VDIM   - dimensions of variable

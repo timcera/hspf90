@@ -1,6 +1,6 @@
 SUBROUTINE getwdm(Delt, Width, Wdmsfl, Fstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     get values from wdms file, transform them and fill a row on
@@ -21,17 +21,10 @@ SUBROUTINE getwdm(Delt, Width, Wdmsfl, Fstcal)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: brbfg, dtran, fstfg, i, i1, i2, j, ngets, nivls, npts, nvals, nvalsx, place, retcod,&
+   INTEGER :: brbfg, dtran, fstfg, i, i1, i2, j, ngets, nivls, npts, nvals, nvalsx, place, retcod, &
          & sclu, sgrp
    REAL, DIMENSION(1) :: curval
    INTEGER, DIMENSION(6) :: inpnew, inptim

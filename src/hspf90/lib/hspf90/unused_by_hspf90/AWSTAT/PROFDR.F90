@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE profdr(Messfl, Wdmfl, Igr, Dsncnt, Dsnbmx, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -147,7 +147,7 @@ SUBROUTINE profdr(Messfl, Wdmfl, Igr, Dsncnt, Dsnbmx, Dsnbuf)
             flname = "duranl.out"
             OPEN(UNIT = fout, FILE=flname, STATUS="UNKNOWN")
          END IF
-         CALL flodur(Messfl, sclu, Wdmfl, Dsncnt, Dsnbuf, iplot, iscn, nci, class, precfg, tstufg,&
+         CALL flodur(Messfl, sclu, Wdmfl, Dsncnt, Dsnbuf, iplot, iscn, nci, class, precfg, tstufg, &
                & fout, wout, wnoy)
       ELSE
          !           nothing to analyze
@@ -281,9 +281,9 @@ SUBROUTINE profdr(Messfl, Wdmfl, Igr, Dsncnt, Dsnbmx, Dsnbuf)
 END SUBROUTINE profdr
 
 
-SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Precfg, Tstufg, Fout,&
+SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Precfg, Tstufg, Fout, &
       & Wout, Wnoy)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -309,7 +309,7 @@ SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Pre
    ! Local variable declarations
    !
    CHARACTER(1) :: blnk
-   INTEGER :: cmptyp, cnum, corm, dtran, errflg, grpflg, i, i0, i1, i24, i50, i6, i60, i80, iclos,&
+   INTEGER :: cmptyp, cnum, corm, dtran, errflg, grpflg, i, i0, i1, i24, i50, i6, i60, i80, iclos, &
          & icol, ilen, inum, iret, iwait, ixtyp, j, ldevcd, ldevty, len, lines, n, nmis, npts, &
          & qflg, resp, retcod, rtcmnd, saind, salen, sclux, sgrp, tnum, tstep, tunits, wndflg, &
          & wsid, xtyp
@@ -327,9 +327,9 @@ SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Pre
    INTEGER, DIMENSION(12) :: temp
    REAL :: tsuma
    CHARACTER(8), DIMENSION(2), SAVE :: wndnam
-   EXTERNAL anprgt, chrchr, ckdate, copyi, ctrstr, dsinfo, fdpctl, gettxt, ggatxb, gplbxb, grfdit,&
+   EXTERNAL anprgt, chrchr, ckdate, copyi, ctrstr, dsinfo, fdpctl, gettxt, ggatxb, gplbxb, grfdit, &
          & grfdur, pdnplt, pltone, pmxcnw, pmxtft, pmxtxi, prntxi, prntxt, proplt, pstupw, &
-         & q2edit, q2init, q2stib, q2strb, qresp, qrespm, timadd, timdif, wdbsgi, wdtget, wtdate,&
+         & q2edit, q2init, q2stib, q2strb, qresp, qrespm, timadd, timdif, wdbsgi, wdtget, wtdate, &
          & wtfndt, zgtret, zipc, zmnsst, zstcma
    !
    ! End of declarations
@@ -382,7 +382,7 @@ SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Pre
    !     + + + EXTERNALS + + +
 
    !     + + + DATA INITIALIZATIONS   + + +
-   DATA ctitl/"F", "l", "o", "w", " ", "d", "u", "r", "a", "t", "i", "o", "n", " ", "c", "u", "r",&
+   DATA ctitl/"F", "l", "o", "w", " ", "d", "u", "r", "a", "t", "i", "o", "n", " ", "c", "u", "r", &
          &"v", "e", " ", " ", " ", " ", " "/
    DATA wndnam/"Modify", "SDAM"/
    DATA ichk/1, 2, 1, 1, 1, 1, 1/
@@ -760,7 +760,7 @@ END SUBROUTINE flodur
 
 
 SUBROUTINE grfdur(Messfl, Sclu, Class, Cpcta, Ltitle, Ncrv, Nci, Iplot)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -790,7 +790,7 @@ SUBROUTINE grfdur(Messfl, Sclu, Class, Cpcta, Ltitle, Ncrv, Nci, Iplot)
    REAL, DIMENSION(35) :: x, y
    CHARACTER(1), DIMENSION(80) :: ylabl, yxlabl
    REAL, DIMENSION(2) :: ymax, ymin
-   EXTERNAL chrchr, gettxt, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpvar, gpwcxy, lftstr,&
+   EXTERNAL chrchr, gettxt, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpvar, gpwcxy, lftstr, &
          & scalit, zipc
    !
    ! End of declarations
@@ -820,9 +820,9 @@ SUBROUTINE grfdur(Messfl, Sclu, Class, Cpcta, Ltitle, Ncrv, Nci, Iplot)
    !     + + + EXTERNALS + + +
 
    !     + + + DATA INITIALIZATIONS + + +
-   DATA cinvl/"C", "l", "a", "s", "s", " ", "i", "n", "t", "e", "r", "v", "a", "l", " ", " ", " ",&
+   DATA cinvl/"C", "l", "a", "s", "s", " ", "i", "n", "t", "e", "r", "v", "a", "l", " ", " ", " ", &
          &" ", " ", " "/
-   DATA cprob/"N", "o", "r", "m", "a", "l", " ", "d", "e", "v", "i", "a", "t", "e", "s", " ", " ",&
+   DATA cprob/"N", "o", "r", "m", "a", "l", " ", "d", "e", "v", "i", "a", "t", "e", "s", " ", " ", &
          &" ", " ", " "/
    DATA lntyp, symbl, color, patrn/1, 0, 1, 0/
    DATA alab/80*" "/, blnk/" "/
@@ -921,7 +921,7 @@ END SUBROUTINE grfdur
 
 
 SUBROUTINE grfdit(Ldevty)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -964,7 +964,7 @@ END SUBROUTINE grfdit
 
 
 SUBROUTINE fdpctl(Messfl, Sclu, Nci, Class, Cpct, Fout, Wout, Wdmsfl, Dsn, Iscn, Wnoy)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1047,7 +1047,7 @@ SUBROUTINE fdpctl(Messfl, Sclu, Nci, Class, Cpct, Fout, Wout, Wdmsfl, Dsn, Iscn,
    DATA indx/427, 428, 211, 212, 429, 430, 213, 214, 431, 432, 433, 215, 434, 435, 436, 437, 216, &
          & 438, 439, 217, 440, 441, 442/
    DATA name/"QEX99P", "QEX98P", "QEX95P", "QEX90P", "QEX85P", "QEX80P", "QEX75P", "QEX70P", &
-         &"QEX65P", "QEX60P", "QEX55P", "QEX50P", "QEX45P", "QEX40P", "QEX35P", "QEX30P", "QEX25P", &
+         &"QEX65P", "QEX60P", "QEX55P", "QEX50P", "QEX45P", "QEX40P", "QEX35P", "QEX30P", "QEX25P",&
          &"QEX20P", "QEX15P", "QEX10P", "QEX05P", "QEX02P", "QEX01P"/
 
    !     + + + END SPECIFICATIONS + + +
@@ -1143,7 +1143,7 @@ END SUBROUTINE fdpctl
 
 
 SUBROUTINE fdioop(Messfl, Sclu, Precfg, Tstufg, Iplot, Iscn, Wout, Filnam, Fout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

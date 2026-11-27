@@ -1,9 +1,9 @@
 !
 
 SUBROUTINE qdtmpl(Window, Arhlog, Mnltzo, Arpcsc, Nvar, Which, Npts, Ntype, Bufmax, Yx, Date, Ts, &
-      & Tu, Dtype, Typind, Lntyp, Color, Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl,&
+      & Tu, Dtype, Typind, Lntyp, Color, Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl, &
       & Cmptyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
    ! Dummy argument declarations
@@ -47,7 +47,7 @@ SUBROUTINE qdtmpl(Window, Arhlog, Mnltzo, Arpcsc, Nvar, Which, Npts, Ntype, Bufm
    INTEGER, SAVE :: l0, l1, l4
    REAL, DIMENSION(4) :: plmn, plmx
    REAL, SAVE :: sizel, xphys, yphys
-   EXTERNAL gpcurv, gpdatr, gplabl, gpncrv, gpscle, gpsize, gptime, gpvar, gpwctm, gpxlen, hvxlin,&
+   EXTERNAL gpcurv, gpdatr, gplabl, gpncrv, gpscle, gpsize, gptime, gpvar, gpwctm, gpxlen, hvxlin, &
          & pdnplt, pltone, pstupw, scalit, timadd, zipi
    !
    ! End of declarations
@@ -370,7 +370,7 @@ END SUBROUTINE qdtmpl
 
 SUBROUTINE qdfdpl(Iplt, Arhlog, Window, Npts, Bufmax, Ntype, Ncrv, Typind, Color, Lntyp, Clab, &
       & Xlab, Yllab, Yrlab, Titl, Devtyp, Devcod, Cmptyp, Yx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
    ! Dummy argument declarations
@@ -415,7 +415,7 @@ SUBROUTINE qdfdpl(Iplt, Arhlog, Window, Npts, Bufmax, Ntype, Ncrv, Typind, Color
    INTEGER, DIMENSION(TSMAX, 35) :: numb
    CHARACTER(1), DIMENSION(20, TSMAX) :: olab
    REAL, DIMENSION(4) :: plmn, plmx
-   EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy, gpxlen, pdnplt,&
+   EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy, gpxlen, pdnplt, &
          & pltone, pstupw, scalit, zipc, zipi, zipr
    !
    ! End of declarations
@@ -683,7 +683,7 @@ END SUBROUTINE qdfdpl
 
 
 SUBROUTINE pltxxx(Pltdev, Winscr, Windim, Devfil, Devcod, Cmptyp, Winact, Pltcnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -776,7 +776,7 @@ END SUBROUTINE pltxxx
 
 
 SUBROUTINE layplt(Nvar, Npts, Ntype, Bufmax, Which, Yx, Dtype, Lntyp, Color, Pattrn, Symbol, Clab)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -877,7 +877,7 @@ END SUBROUTINE layplt
 
 SUBROUTINE qdxypt(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Yllab, Yrlab, Titl, &
       & Devtyp, Devcod, Gsymbl, Gcolor, Glntyp, Cmptyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
    ! Dummy argument declarations
@@ -913,7 +913,7 @@ SUBROUTINE qdxypt(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Ylla
    CHARACTER(1), DIMENSION(20, TSMAX) :: olab
    REAL, DIMENSION(4) :: plmn, plmx
    REAL :: xmax, xmin, ymax, ymin
-   EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy, pdnplt, pltone,&
+   EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy, pdnplt, pltone, &
          & pstupw, scalit, zipc, zipi
    !
    ! End of declarations
@@ -1089,9 +1089,9 @@ END SUBROUTINE qdxypt
 
 
 SUBROUTINE qdbrpl(Window, Arhlog, Mnltzo, Arpcsc, Nvar, Which, Npts, Ntype, Bufmax, Yx, Date, Ts, &
-      & Tu, Dtype, Typind, Lntyp, Color, Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl,&
+      & Tu, Dtype, Typind, Lntyp, Color, Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl, &
       & Cmptyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
    ! Dummy argument declarations
@@ -1136,7 +1136,7 @@ SUBROUTINE qdbrpl(Window, Arhlog, Mnltzo, Arpcsc, Nvar, Which, Npts, Ntype, Bufm
    INTEGER, SAVE :: l0, l1, l4
    REAL, DIMENSION(4) :: plmn, plmx
    REAL, SAVE :: sizel, xphys, yphys
-   EXTERNAL araxis, auxaxe, gpcurv, gpdatr, gplabl, gpncrv, gpscle, gpsize, gptime, gpvar, gpwctm,&
+   EXTERNAL araxis, auxaxe, gpcurv, gpdatr, gplabl, gpncrv, gpscle, gpsize, gptime, gpvar, gpwctm, &
          & gpxlen, gschh, gsfaci, gsln, gsplci, gspmci, gstxci, gstxp, legndc, matchl, pdnplt, &
          & pltitl, pstupw, rhtbdr, scalit, timadd, tmaxis, tmcrvm, zipi
    !
@@ -1470,7 +1470,7 @@ END SUBROUTINE qdbrpl
 
 SUBROUTINE qdxyrg(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Yllab, Yrlab, Titl, &
       & Devtyp, Devcod, Gsymbl, Gcolor, Cmptyp, Acoef, Bcoef, Rsquar)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
    ! Dummy argument declarations
@@ -1511,7 +1511,7 @@ SUBROUTINE qdxyrg(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Ylla
    CHARACTER(1), DIMENSION(20, TSMAX) :: olab
    REAL, DIMENSION(4) :: plmn, plmx
    INTEGER, EXTERNAL :: zlntxt
-   EXTERNAL addtxt, cvarar, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy,&
+   EXTERNAL addtxt, cvarar, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy, &
          & pdnplt, pltone, pstupw, scalit, zipc, zipi
    !
    ! End of declarations
@@ -1774,9 +1774,9 @@ SUBROUTINE qdxyrg(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Ylla
 END SUBROUTINE qdxyrg
 
 
-SUBROUTINE qtfrpl(Ndsn, Arhlog, Window, Ilh, Cmptyp, Glb, Cy, Cx, Gtitl, Lcolor, Nzi, Ccpa, C, Sz,&
+SUBROUTINE qtfrpl(Ndsn, Arhlog, Window, Ilh, Cmptyp, Glb, Cy, Cx, Gtitl, Lcolor, Nzi, Ccpa, C, Sz, &
       & Se, X, N)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
    ! Dummy argument declarations
@@ -1817,7 +1817,7 @@ SUBROUTINE qtfrpl(Ndsn, Arhlog, Window, Ilh, Cmptyp, Glb, Cy, Cx, Gtitl, Lcolor,
    REAL, DIMENSION(120) :: tmp
    REAL, DIMENSION(2 * TSMAX) :: vmax, vmin
    REAL :: xmax, xmin, ymax, ymin, z
-   EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpledg, gpncrv, gpscle, gpsize, gpvar, gpwcxy, pdnplt,&
+   EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpledg, gpncrv, gpscle, gpsize, gpvar, gpwcxy, pdnplt, &
          & pltone, pstupw, scalit, zipc
    !
    ! End of declarations

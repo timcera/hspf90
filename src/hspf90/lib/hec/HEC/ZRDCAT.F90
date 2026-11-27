@@ -1,6 +1,6 @@
 SUBROUTINE zrdcat(Iunit, Lall, Junit, Ctags, Ntags, Cpath, Npath, Nfound)
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -118,7 +118,7 @@ SUBROUTINE zrdcat(Iunit, Lall, Junit, Ctags, Ntags, Cpath, Npath, Nfound)
    GOTO 300
 
    600 IF (MLevel >= 1) WRITE(MUnit, 99005) jerr
-   99005 FORMAT(/" -----DSS--- ZRDCAT:  Error during Read from", " the Catalog File ", /&
+   99005 FORMAT(/" -----DSS--- ZRDCAT:  Error during Read from", " the Catalog File ", / &
          " Error:", &
          & i5, /)
    GOTO 300

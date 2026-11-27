@@ -1,6 +1,33 @@
 SUBROUTINE phtrch(Osvrec)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhht, ONLY: &
+         bedflg, &
+         cfpres, &
+         delh, &
+         delt60, &
+         deltt, &
+         elev, &
+         htpm, &
+         htst2, &
+         htwcnt, &
+         kgrnd, &
+         kmud, &
+         lapse, &
+         messu, &
+         msgfl, &
+         muddep, &
+         rheat, &
+         shadfg, &
+         tgflg, &
+         tgrnd, &
+         tgrndm, &
+         tmud, &
+         tmuddt, &
+         tstop, &
+         tw, &
+         uunits, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section htrch of the rchres application
@@ -14,10 +41,6 @@ SUBROUTINE phtrch(Osvrec)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH1 + + +
-
-   INCLUDE 'CRHHT.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -127,7 +150,7 @@ SUBROUTINE phtrch(Osvrec)
    iy = 7
    CALL rtable(ix, i1, iy, UUnits, rval)
 
-   SHadfg = rval(1)
+   SHadfg = INT(rval(1), KIND=KIND(SHadfg))
    !       process rest of shade inputs
    IF (SHadfg == 1) CALL pshade(rval)
 
@@ -169,9 +192,101 @@ SUBROUTINE phtrch(Osvrec)
 END SUBROUTINE phtrch
 
 
+FUNCTION lvapor(tmp)
+   REAL, INTENT(IN) :: tmp
+   REAL :: lvapor
+   !     define vapor function based on temperature (deg c); vapor
+   !     pressure is expressed in millibars
+   lvapor = 33.8639 * ( &
+         (0.00738 * tmp + 0.8072)**8 - 0.000019 * abs(1.8 * tmp + 48.0) + 0.001316)
+END FUNCTION lvapor
+
+
 SUBROUTINE htrch
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_crhht, ONLY: &
+         adfg, &
+         airtmp, &
+         avdep, &
+         avdfp, &
+         bedflg, &
+         ccfp, &
+         cfpres, &
+         cfsaex, &
+         cloud, &
+         datim, &
+         day, &
+         dayfg, &
+         delh, &
+         delt, &
+         delt60, &
+         deltt, &
+         dewfp, &
+         dewtmp, &
+         dsolar, &
+         dsolfp, &
+         eldat, &
+         eovol, &
+         erovol, &
+         gatfp, &
+         gatmp, &
+         hr, &
+         htcf4, &
+         htexch, &
+         htwcnt, &
+         hydrfg, &
+         iheat, &
+         ihtfp, &
+         iunits, &
+         ivl1, &
+         katrad, &
+         kcond, &
+         kevap, &
+         kgrnd, &
+         kmud, &
+         lapse, &
+         messu, &
+         mon, &
+         msgfl, &
+         muddep, &
+         ndays, &
+         nexits, &
+         nxtmon, &
+         oheat, &
+         prec, &
+         precfp, &
+         qbed, &
+         qcon, &
+         qevap, &
+         qlongw, &
+         qprec, &
+         qsolar, &
+         qtotal, &
+         rchno, &
+         rheat, &
+         roheat, &
+         shadfg, &
+         solfp, &
+         solrad, &
+         sovol, &
+         srovol, &
+         tgflg, &
+         tgrnd, &
+         tgrndm, &
+         tgrndx, &
+         tmud, &
+         tmuddt, &
+         tstop, &
+         tw, &
+         uunits, &
+         vol, &
+         vols, &
+         wdfp, &
+         wind
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate heat exchange and water temperature
@@ -183,9 +298,6 @@ SUBROUTINE htrch
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH2 + + +
 
-   INCLUDE 'CRHHT.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: msecnm, optyp, secnam
    INTEGER, DIMENSION(2), SAVE :: tssub
@@ -196,10 +308,10 @@ SUBROUTINE htrch
    REAL(KIND=REAL64) :: dtw
    INTEGER :: flgval, i, reqfg, sclu, sgrp
    CHARACTER(6) :: opfgnm, tsnam
-   REAL :: vapor
 
    !  + + + FUNCTIONS + + +
    REAL, EXTERNAL :: dayval
+   REAL, EXTERNAL :: lvapor
 
    !  + + + INTRINSICS + + +
 
@@ -213,11 +325,6 @@ SUBROUTINE htrch
    !  + + + STATEMENT INCLUDES + + +
 
    !  + + + END SPECIFICATIONS + + +
-
-   !     define vapor function based on temperature (deg c); vapor
-   !     pressure is expressed in millibars
-   vapor(tmp) = 33.8639 * (&
-         (0.00738 * tmp + 0.8072)**8 - 0.000019 * abs(1.8 * tmp + 48.0) + 0.001316)
 
    !     get input time series; inflow of heat to rch/res is
    !     expressed in kcal.vol/l.ivl; heat is relative to 0 degreees c
@@ -262,7 +369,7 @@ SUBROUTINE htrch
          !         may result in instability in OXREA
          CALL omstd(DAtim)
          CALL omsti(RChno)
-         rtw = dtw
+         rtw = REAL(dtw, KIND=KIND(rtw))
          CALL omstr(rtw)
          sclu = 344
          sgrp = 21
@@ -272,7 +379,7 @@ SUBROUTINE htrch
          dtw = tws
       END IF
    END IF
-   TW = dtw
+   TW = REAL(dtw, KIND=KIND(TW))
 
    !     simulate heat exchange with the atmosphere
 
@@ -296,7 +403,7 @@ SUBROUTINE htrch
          tsnam = "DSOLAR"
          opfgnm = "SHADFG"
          flgval = 1
-         CALL hreqts(DSolfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam,&
+         CALL hreqts(DSolfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
                & msecnm, opfgnm, flgval, DSolar)
       END IF
 
@@ -347,7 +454,7 @@ SUBROUTINE htrch
    !THJ      CLOUD = PAD(CCFP+IVL1)
    reqfg = 2
    tsnam = "CLOUD "
-   CALL hreqts(CCfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, msecnm,&
+   CALL hreqts(CCfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, msecnm, &
          & opfgnm, flgval, CLoud)
    cldfac = 1.0 + (0.0017 * (CLoud**2))
 
@@ -369,7 +476,7 @@ SUBROUTINE htrch
    !BRB  WIND  = PAD(WDFP+IVL1)
    reqfg = 2
    tsnam = "WIND  "
-   CALL hreqts(WDfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, msecnm,&
+   CALL hreqts(WDfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, msecnm, &
          & opfgnm, flgval, WInd)
 
    !     correct air temperature for elevation differences
@@ -399,11 +506,11 @@ SUBROUTINE htrch
 
       !       determine vapor pressure of air above water surface; vpresa
       !       is expressed in millibars
-      vpresa = vapor(DEwtmp)
+      vpresa = lvapor(DEwtmp)
 
       !       determine saturation vapor pressure at the water surface;
       !       vpresw is expressed in millibars
-      vpresw = vapor(TW)
+      vpresw = lvapor(TW)
 
       !       calculate quantity of water evaporated during interval; evap
       !       is expressed in meters/ivl; kevap is the evaporation
@@ -510,7 +617,7 @@ SUBROUTINE htrch
             END IF
          END IF
 
-         HTexch = delttw * VOl
+         HTexch = REAL(delttw * VOl, KIND=KIND(HTexch))
       ELSE
          !         water temperature remains unchanged
          HTexch = 0.0
@@ -525,7 +632,7 @@ SUBROUTINE htrch
          delttw = delttw + 0.04 - TW
          TW = 0.04
       END IF
-      HTexch = delttw * VOl
+      HTexch = REAL(delttw * VOl, KIND=KIND(HTexch))
       !       set all atmospheric/bed fluxes to 0
       DO i = 1, 7
          HTcf4(i, 1) = 0.0
@@ -553,7 +660,7 @@ END SUBROUTINE htrch
 
 
 SUBROUTINE bedht2(Tw, Kmud, Kgrnd, Muddep, Tgrnd, Tmud, Tmuddt, Qbed)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute bed conduction heat flux using 2-interface model
@@ -649,8 +756,27 @@ END SUBROUTINE bedht2
 
 
 SUBROUTINE htprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhht, ONLY: &
+         airtmp, &
+         bflag, &
+         datim, &
+         dewtmp, &
+         htcf2, &
+         htcf3, &
+         htcf4, &
+         htif, &
+         htst, &
+         htwcnt, &
+         messu, &
+         msgfl, &
+         nexits, &
+         pflag, &
+         rchno, &
+         shadfg, &
+         shdfac, &
+         tw, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
@@ -659,10 +785,10 @@ SUBROUTINE htprt(Unitfg, Lev, Printu, Binu)
    !      in osv, except for dropping of dimension lev, where applicable
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
-   INTEGER :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -672,9 +798,6 @@ SUBROUTINE htprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH2 + + +
-
-   INCLUDE 'CRHHT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -783,8 +906,8 @@ SUBROUTINE htprt(Unitfg, Lev, Printu, Binu)
    piflx = HTif(Lev) * ffacta
 
    !     storages
-   prht = HTst(1) * ffacta + ffactb
-   prhts = HTst(Lev) * ffacta + ffactb
+   prht = REAL(HTst(1) * ffacta + ffactb, KIND=KIND(prht))
+   prhts = REAL(HTst(Lev) * ffacta + ffactb, KIND=KIND(prhts))
 
    !     computed fluxes
    CALL trnvec(i2, HTcf2(1, Lev), ffacta, ffactb, pcflx2)
@@ -915,7 +1038,7 @@ SUBROUTINE htprt(Unitfg, Lev, Printu, Binu)
       99015 FORMAT(34X, "TOTAL       SOLAR    LONGWAVE            ", &
             &"    CONVECT/                     BED", /, 34X, &
             &" HEAT   RADIATION   RADIATION      EVAPOR", &
-            "     CONDUCT      PRECIP     CONDUCT",&
+            "     CONDUCT      PRECIP     CONDUCT", &
             & /, 33X, "QTOTAL      QSOLAR      QLONGW       QEVAP", &
             &"        QCON       QPREC        QBED")
       WRITE(Printu, 99010)(pcflx4(j), j = 1, 7)
@@ -967,8 +1090,22 @@ END SUBROUTINE htprt
 
 
 SUBROUTINE htrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhht, ONLY: &
+         athtfp, &
+         htcf4, &
+         htcf4x, &
+         htexch, &
+         iheat, &
+         ivl1, &
+         nexits, &
+         oheat, &
+         ohtfp, &
+         rchtfp, &
+         roheat, &
+         rohtfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section htrch
@@ -979,9 +1116,6 @@ SUBROUTINE htrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH2 + + +
-
-   INCLUDE 'CRHHT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1021,8 +1155,18 @@ END SUBROUTINE htrb
 
 
 SUBROUTINE htrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhht, ONLY: &
+         airtfp, &
+         airtmp, &
+         ivl1, &
+         shadfg, &
+         shdfac, &
+         shdfp, &
+         tw, &
+         twfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section htrch
@@ -1033,9 +1177,6 @@ SUBROUTINE htrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH2 + + +
-
-   INCLUDE 'CRHHT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1062,8 +1203,14 @@ END SUBROUTINE htrp
 
 
 SUBROUTINE htrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhht, ONLY: &
+         htcf2, &
+         htcf3, &
+         htcf4, &
+         htif, &
+         htst, &
+         nexits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for module section htrch
@@ -1076,9 +1223,6 @@ SUBROUTINE htrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH2 + + +
-
-   INCLUDE 'CRHHT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1118,7 +1262,7 @@ END SUBROUTINE htrst
 
 
 SUBROUTINE ratemp(Mprec, Delt, Lapse, Gatmp, Eldat, Hr, Airtmp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Correct air temperature for elevation difference between mean
@@ -1183,8 +1327,13 @@ END SUBROUTINE ratemp
 
 
 SUBROUTINE htacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhht, ONLY: &
+         htcf2, &
+         htcf3, &
+         htcf4, &
+         htif, &
+         nexits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in module section htrch for printout
@@ -1199,9 +1348,6 @@ SUBROUTINE htacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH2 + + +
-
-   INCLUDE 'CRHHT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

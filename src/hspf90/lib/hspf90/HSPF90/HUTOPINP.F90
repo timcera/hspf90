@@ -1,6 +1,22 @@
 SUBROUTINE pcopy(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_ccopy, ONLY: copyno, &
+         datim, &
+         delt, &
+         messu, &
+         mnval, &
+         mon, &
+         nday, &
+         ndays, &
+         numbr, &
+         ptval, &
+         spivl, &
+         spopno, &
+         uunits, &
+         yr
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Process the input for the copy module
@@ -23,10 +39,6 @@ SUBROUTINE pcopy(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    ! + + + COMMON BLOCKS- SCRTCH, VERSION COPY1 + + +
-
-   INCLUDE 'CCOPY.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -112,8 +124,46 @@ END SUBROUTINE pcopy
 
 
 SUBROUTINE pdispl(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cdisp, ONLY: blankr, &
+         daspan, &
+         data, &
+         datim, &
+         delt, &
+         digit1, &
+         digit2, &
+         dispno, &
+         dyval, &
+         file1, &
+         file2, &
+         fmt1, &
+         fmt2, &
+         fmt3, &
+         fmt4, &
+         fmt5, &
+         hrspan, &
+         info1, &
+         info2, &
+         ivlday, &
+         messu, &
+         mnspan, &
+         months, &
+         msgfl, &
+         nday, &
+         nivl, &
+         pdelt, &
+         pivl, &
+         pivlno, &
+         pshfg, &
+         pyrend, &
+         pyrfg, &
+         stval, &
+         tran, &
+         trncod, &
+         uunits
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Process the input for the disply module
@@ -136,10 +186,6 @@ SUBROUTINE pdispl(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    ! + + + COMMON BLOCKS- SCRTCH, VERSION DISPLY1 + + +
-
-   INCLUDE 'CDISP.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -449,8 +495,27 @@ END SUBROUTINE pdispl
 
 
 SUBROUTINE pgener(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cgene, ONLY: datim, &
+         delt, &
+         genrno, &
+         k, &
+         messu, &
+         mon, &
+         msgfl, &
+         nday, &
+         ndays, &
+         nterms, &
+         nts, &
+         opcode, &
+         spivl, &
+         spopno, &
+         sum, &
+         uunits, &
+         yr
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Process the input for the gener module
@@ -473,10 +538,6 @@ SUBROUTINE pgener(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    ! + + + COMMON BLOCKS- SCRTCH, VERSION GENER1 + + +
-
-   INCLUDE 'CGENE.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -582,8 +643,30 @@ END SUBROUTINE pgener
 
 
 SUBROUTINE pmutsn(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cmuts, ONLY: datim, &
+         delt, &
+         filval, &
+         messu, &
+         missfg, &
+         mon, &
+         msgfl, &
+         mutfl, &
+         mutinf, &
+         mutno, &
+         ncurv, &
+         nday, &
+         ndays, &
+         nmn, &
+         npt, &
+         pivl, &
+         pivlno, &
+         stfg, &
+         uunits, &
+         yr
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! process the input for the mutsin module
@@ -606,10 +689,6 @@ SUBROUTINE pmutsn(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    ! + + + COMMON BLOCKS- SCRTCH, VERSION MUTSIN1 + + +
-
-   INCLUDE 'CMUTS.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -708,8 +787,37 @@ END SUBROUTINE pmutsn
 
 
 SUBROUTINE ppltgn(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cpltg, ONLY: currec, &
+         cuvdat, &
+         datim, &
+         delt, &
+         glabl, &
+         lablfg, &
+         messu, &
+         mon, &
+         msgfl, &
+         ncurv, &
+         nday, &
+         ndays, &
+         nmn, &
+         npt, &
+         pivl, &
+         pivlno, &
+         plotfl, &
+         pltflg, &
+         pltinf, &
+         pltno, &
+         scale, &
+         spivl, &
+         spopno, &
+         stfg, &
+         typefg, &
+         uunits, &
+         yr
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! process the input for the pltgen module
@@ -734,10 +842,6 @@ SUBROUTINE ppltgn(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    ! + + + COMMON BLOCKS- SCRTCH, VERSION PLTGEN1 + + +
-
-   INCLUDE 'CPLTG.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -928,7 +1032,7 @@ SUBROUTINE ppltgn(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
    END DO
 
    ! write header for feq dtsf format
-   IF (TYpefg == 2 .OR. TYpefg == 4) CALL hedtsf(PLotfl, Ndelt, Ndamon, GLabl, NMn, CUvdat, Sdatim, &
+   IF (TYpefg == 2 .OR. TYpefg == 4) CALL hedtsf(PLotfl, Ndelt, Ndamon, GLabl, NMn, CUvdat, Sdatim,&
          & Edatim, TYpefg, CUrrec)
 
    ! write the osv to disc and record the keys in opntab
@@ -949,18 +1053,18 @@ END SUBROUTINE ppltgn
 
 
 SUBROUTINE hedtsf(Plotfl, Ndelt, Ndamon, Glabl, Nmn, Cuvdat, Sdatim, Edatim, Typefg, Currec)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Write header for FEQ DTSF file (TYPEFG=2 or 4).
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nmn
    INTEGER, INTENT(IN) :: Plotfl
    INTEGER, INTENT(IN) :: Ndelt
    INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
    INTEGER, INTENT(IN), DIMENSION(15) :: Glabl
+   INTEGER, INTENT(IN) :: Nmn
    INTEGER, INTENT(IN), DIMENSION(9, Nmn) :: Cuvdat
    INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
    INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
@@ -986,7 +1090,7 @@ SUBROUTINE hedtsf(Plotfl, Ndelt, Ndamon, Glabl, Nmn, Cuvdat, Sdatim, Edatim, Typ
    INTEGER, DIMENSION(5), SAVE :: nuledt, nulsdt
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: ctime, dum1, dum2, dum3, dum4, dum5, dum6, dum7, dum8, dy, hr, i, len, llen, mi, mo,&
+   INTEGER :: ctime, dum1, dum2, dum3, dum4, dum5, dum6, dum7, dum8, dy, hr, i, len, llen, mi, mo, &
          & n, nhead, nstep, sc, yr
    REAL(KIND=REAL64) :: dyfrac, ejtime, njtime, sjtime
    INTEGER, DIMENSION(106) :: irec

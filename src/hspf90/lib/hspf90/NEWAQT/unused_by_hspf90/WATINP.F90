@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE watini
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Local variable declarations
    !
@@ -51,7 +51,7 @@ END SUBROUTINE watini
 
 SUBROUTINE watinp(Messfl, Wdmsfl, Fe, Inwat, Ival, Rval, Csen, Cloc, Ccon, Id, Name, Csit, Ctype, &
       & Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -214,7 +214,7 @@ END SUBROUTINE watinp
 
 
 SUBROUTINE wathed(Messfl, Inwat, Ival, Rval, Csite, Ctstyp, Cstaid, Cstanm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

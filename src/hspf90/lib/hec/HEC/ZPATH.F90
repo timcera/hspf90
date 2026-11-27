@@ -1,6 +1,6 @@
 SUBROUTINE zpath(Ca, Cb, Cc, Cd, Ce, Cf, Cpath, Npath)
 
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

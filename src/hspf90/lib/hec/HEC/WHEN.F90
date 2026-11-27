@@ -1,5 +1,5 @@
 SUBROUTINE when(Cdat, Ctim)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

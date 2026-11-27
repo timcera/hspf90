@@ -1,14 +1,14 @@
 !     SUBROUTINE ZCHEC6 ( IFLTAB, CPATH, NPATH, NHEAD, NDATA, LFOUND)
 
 SUBROUTINE zcheck(Ifltab, Cpath, Npath, Nhead, Ndata, Lfound)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdsslz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdsscz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

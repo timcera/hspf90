@@ -1,5 +1,5 @@
 SUBROUTINE tscmpr(Messfl, Wdmfl, Igr, Selfg, Pthnam, Dsncnt, Dsnbmx, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -319,7 +319,7 @@ END SUBROUTINE tscmpr
 
 SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Precfg, Tstufg, &
       & Fout, Pthnam, Selfg, Badval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -362,7 +362,7 @@ SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Pr
    INTEGER, DIMENSION(12) :: temp
    CHARACTER(8), DIMENSION(2) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
-   EXTERNAL anprgt, chrchr, ckdate, copyi, cvarar, dsinfo, gettxt, ggatxb, gplbxb, grfcpr, grfdit,&
+   EXTERNAL anprgt, chrchr, ckdate, copyi, cvarar, dsinfo, gettxt, ggatxb, gplbxb, grfcpr, grfdit, &
          & mktitl, pdnplt, pltone, pmxcnw, pmxtxi, prntxi, prntxt, proplt, pstupw, q1edit, &
          & q1init, qresp, qrespm, qseti, qsetr, tscbat, wdbsgi, wtdate, zgtret, zipc, zmnsst, &
          & zstcma, zwnsop
@@ -409,7 +409,7 @@ SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Pr
    !     + + + EXTERNALS + + +
 
    !     + + + DATA INITIALIZATIONS   + + +
-   DATA ctitl/"S", "i", "m", "u", "l", "a", "t", "e", "d", " ", "-", " ", "O", "b", "s", "e", "r",&
+   DATA ctitl/"S", "i", "m", "u", "l", "a", "t", "e", "d", " ", "-", " ", "O", "b", "s", "e", "r", &
          &"v", "e", "d", " ", " ", "-", " "/
    DATA ichk/1, 2, 1, 1, 1, 1, 1/
 
@@ -648,7 +648,7 @@ SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Pr
                !             call routine to do comparison
                CALL tscbat(Wdmfl, Dsncnt, Dsn, n, ltitle, Nci, Iclass, Fout, Selfg, Badval, &
                      & sdatim, edatim, tunits, tstep, dtran, zanb, zb, za, zbna, zab, tnum, &
-                     & tsdif, tpdif, tsdif2, tpdif2, tbias, tpbias, stest, etot, cpcta, cpctb,&
+                     & tsdif, tpdif, tsdif2, tpdif2, tbias, tpbias, stest, etot, cpcta, cpctb, &
                      & retcod)
 
                IF (retcod/=0) THEN
@@ -779,7 +779,7 @@ END SUBROUTINE flodr2
 
 
 SUBROUTINE grfcpr(Messfl, Sclu, Iclass, Cpcta, Cpctb, Ltitle, Nci, Iplot, Lbc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -813,7 +813,7 @@ SUBROUTINE grfcpr(Messfl, Sclu, Iclass, Cpcta, Cpctb, Ltitle, Nci, Iplot, Lbc)
    REAL, DIMENSION(35) :: xa, xb, y
    CHARACTER(1), DIMENSION(80) :: ylabl, yxlabl
    REAL, DIMENSION(3) :: ymax, ymin
-   EXTERNAL chrchr, gettxt, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpvar, gpwcxy, lftstr,&
+   EXTERNAL chrchr, gettxt, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpvar, gpwcxy, lftstr, &
          & scalit, zipc
    !
    ! End of declarations
@@ -852,7 +852,7 @@ SUBROUTINE grfcpr(Messfl, Sclu, Iclass, Cpcta, Cpctb, Ltitle, Nci, Iplot, Lbc)
    !     + + + EXTERNALS + + +
 
    !     + + + DATA INITIALIZATIONS + + +
-   DATA cinvl/"C", "l", "a", "s", "s", " ", "i", "n", "t", "e", "r", "v", "a", "l", " ", " ", " ",&
+   DATA cinvl/"C", "l", "a", "s", "s", " ", "i", "n", "t", "e", "r", "v", "a", "l", " ", " ", " ", &
          &" ", " ", " "/
    DATA cproba/"N", "o", "r", "m", "a", "l", " ", "d", "e", "v", "i", "a", "t", "e", "s", " ", &
          & "S", "i", "m", "."/
@@ -983,7 +983,7 @@ END SUBROUTINE grfcpr
 
 
 SUBROUTINE mktitl(Wdmsfl, Dsn1, Dsn2, Ltitle)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1118,7 +1118,7 @@ END SUBROUTINE mktitl
 
 
 SUBROUTINE asvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !     + + + PURPOSE + + +
    !     Dummy routine to include unix what version information for the
@@ -1135,7 +1135,7 @@ END SUBROUTINE asvrsn
 
 
 SUBROUTINE stclas(Nci, Bound, Iclass)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwmla(Messfl, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -116,7 +116,7 @@ END SUBROUTINE prwmla
 
 
 SUBROUTINE prwlad(Messfl, Wdmsfl, Sclu, Dsn, Errflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -236,7 +236,7 @@ END SUBROUTINE prwlad
 
 
 SUBROUTINE atradq(Messfl, Wdmsfl, Sclu, Dsn, Tsstep, Tcode, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -398,8 +398,9 @@ END SUBROUTINE atradq
 
 
 SUBROUTINE prwlas(Messfl, Wdmsfl, Sclu, Dsn, Dstype)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -412,7 +413,7 @@ SUBROUTINE prwlas(Messfl, Wdmsfl, Sclu, Dsn, Dstype)
    !
    ! Local variable declarations
    !
-   INTEGER :: donfg, dptr, errflg, i, match, reqfg, retc, rind, rrec, saind, salen, sarqwd, satyp,&
+   INTEGER :: donfg, dptr, errflg, i, match, reqfg, retc, rind, rrec, saind, salen, sarqwd, satyp, &
          & sgrp
    CHARACTER(1), DIMENSION(6) :: sanam
    INTEGER, DIMENSION(12) :: sareq

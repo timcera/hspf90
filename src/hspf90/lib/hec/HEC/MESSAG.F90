@@ -1,5 +1,5 @@
 FUNCTION messag(Iunit, Iout, Cname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

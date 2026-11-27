@@ -1,17 +1,17 @@
 !
 
 SUBROUTINE algebr(Messfl, Opt, Nval, Tblsiz, C1, C2, K1, Bufin1, Bufin2, Sum, Kount, Bufout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine performs math transformations on the time series
    !     in the CMATH common block.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nval
-   INTEGER, INTENT(IN) :: Tblsiz
    INTEGER, INTENT(IN) :: Messfl
    INTEGER, INTENT(IN) :: Opt
+   INTEGER, INTENT(IN) :: Nval
+   INTEGER, INTENT(IN) :: Tblsiz
    REAL, INTENT(INOUT), DIMENSION(Tblsiz) :: C1
    REAL, INTENT(IN), DIMENSION(Tblsiz) :: C2
    INTEGER, INTENT(IN) :: K1
@@ -189,7 +189,7 @@ SUBROUTINE algebr(Messfl, Opt, Nval, Tblsiz, C1, C2, K1, Bufin1, Bufin2, Sum, Ko
       !       log base 10 of a time series
       DO n = 1, Nval
          IF (Bufin1(n) > 0.0) THEN
-            Bufout(n) = alog10(Bufin1(n))
+            Bufout(n) = log10(Bufin1(n))
          ELSE
             Kount = Kount + 1
             IF (Kount < 10) CALL ermath(Messfl, sclu, sgrp, Opt)
@@ -201,7 +201,7 @@ SUBROUTINE algebr(Messfl, Opt, Nval, Tblsiz, C1, C2, K1, Bufin1, Bufin2, Sum, Ko
       !       log base e of a time series
       DO n = 1, Nval
          IF (Bufin1(n) > 0.0) THEN
-            Bufout(n) = alog(Bufin1(n))
+            Bufout(n) = log(Bufin1(n))
          ELSE
             Kount = Kount + 1
             IF (Kount < 10) CALL ermath(Messfl, sclu, sgrp, Opt)
@@ -238,13 +238,13 @@ SUBROUTINE algebr(Messfl, Opt, Nval, Tblsiz, C1, C2, K1, Bufin1, Bufin2, Sum, Ko
 
       !       finds the minimum time series of two time series
       DO n = 1, Nval
-         Bufout(n) = amin1(Bufin1(n), Bufin2(n))
+         Bufout(n) = min(Bufin1(n), Bufin2(n))
       END DO
    ELSE IF (Opt == 20) THEN
 
       !       finds the maximum time series of two time series
       DO n = 1, Nval
-         Bufout(n) = amax1(Bufin1(n), Bufin2(n))
+         Bufout(n) = max(Bufin1(n), Bufin2(n))
       END DO
    ELSE IF (Opt == 21) THEN
 
@@ -264,7 +264,7 @@ SUBROUTINE algebr(Messfl, Opt, Nval, Tblsiz, C1, C2, K1, Bufin1, Bufin2, Sum, Ko
                b = Bufin1(n)
                sign = 1.0
             END IF
-            blog = alog10(b) + 0.001
+            blog = log10(b) + 0.001
             IF (blog < 0.0) blog = blog - 1.0
             l = int(blog) - K1 + 1
             b = (b / 10.0**l) + 0.5
@@ -321,7 +321,7 @@ END SUBROUTINE algebr
 
 
 SUBROUTINE ermath(Messfl, Sclu, Sgrp0, Err)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine writes out error messages for the PGENER group.

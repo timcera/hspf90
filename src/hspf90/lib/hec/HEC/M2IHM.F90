@@ -1,5 +1,5 @@
 FUNCTION m2ihm(Min, Ctime)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 !
 
 FUNCTION repext(Repid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -46,7 +46,7 @@ END FUNCTION repext
 
 
 SUBROUTINE addrept(Messfl, Repid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -55,7 +55,7 @@ SUBROUTINE addrept(Messfl, Repid)
    !
    ! Local variable declarations
    !
-   INTEGER :: blkid, confil, erec, i, i0, i1, i4, i8, icnt, idno, ifound, ifun, init, itmp, itype,&
+   INTEGER :: blkid, confil, erec, i, i0, i1, i4, i8, icnt, idno, ifound, ifun, init, itmp, itype, &
          & j, k, key, kgrp, len, match, nbmp, ncons, nimp, nload, nper, nrch, nuimp, nuper, &
          & opid, optyp, retcod, sno, srec, tclu, tgrp
    INTEGER, DIMENSION(100) :: bmpid, impid, ipos, perid, rchid
@@ -246,7 +246,7 @@ SUBROUTINE addrept(Messfl, Repid)
                                           Loop_6_1: DO
                                              !             look for this rchres id
                                              IF (ucibf(1:3) == "WDM" .AND. ucibf(44:49) == &
-                                                   "RCHRES" .AND.&
+                                                   "RCHRES" .AND. &
                                                    & ucibf(59:64) == "INFLOW") THEN
                                                 !               this looks like a point load
                                                 !               if range of operations here expand
@@ -633,7 +633,7 @@ END SUBROUTINE addrept
 
 
 SUBROUTINE delrept(Repid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -686,7 +686,7 @@ END SUBROUTINE delrept
 
 
 SUBROUTINE delallr
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Local variable declarations
    !
@@ -727,9 +727,9 @@ SUBROUTINE delallr
 END SUBROUTINE delallr
 
 
-SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, Nper, Perid, Cper,&
+SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, Nper, Perid, Cper, &
       & Nimp, Impid, Cimp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -816,7 +816,7 @@ SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, 
          Loop_1_1: DO
             !           look for this reach or bmprac
             IF ((ucibf(1:6) == "PERLND") .AND. (ucibf(44:49) == "BMPRAC" .OR. ucibf(44:49) == &
-                  "RCHRES")&
+                  "RCHRES") &
                   & ) THEN
                !             we need a copy of this record going to this report
                !             look for perlnd to report mass link
@@ -1040,7 +1040,7 @@ END SUBROUTINE repmlsc
 
 
 SUBROUTINE repexso(Ncons, Ctstyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

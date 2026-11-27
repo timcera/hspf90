@@ -1,6 +1,6 @@
 SUBROUTINE endexg(Infg, Xcount, Xgrpno, Grpno, Xdelt, Messu, Msgfl, Sclu, Ecount, Wcount, Exgtab, &
       & Exfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     User has explicitly or implicitly specified end exgroup - check
@@ -79,7 +79,7 @@ END SUBROUTINE endexg
 
 SUBROUTINE ending(Infg, Exfg, Icount, Xcount, Grpno, Xgrpno, Opno, Ndelt, Xdelt, Messu, Msgfl, &
       & Sclu, Outlev, Ecount, Wcount, Grptab, Exgtab)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     User has specified end ingroup - check whether this is legal and
@@ -87,22 +87,22 @@ SUBROUTINE ending(Infg, Exfg, Icount, Xcount, Grpno, Xgrpno, Opno, Ndelt, Xdelt,
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(INOUT) :: Infg
-   INTEGER :: Exfg
+   INTEGER, INTENT(INOUT) :: Exfg
    INTEGER, INTENT(IN) :: Icount
-   INTEGER :: Xcount
-   INTEGER :: Grpno
-   INTEGER :: Xgrpno
+   INTEGER, INTENT(IN) :: Xcount
+   INTEGER, INTENT(IN) :: Grpno
+   INTEGER, INTENT(IN) :: Xgrpno
    INTEGER, INTENT(IN) :: Opno
    INTEGER, INTENT(IN) :: Ndelt
-   INTEGER :: Xdelt
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Xdelt
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Sclu
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Ecount
-   INTEGER, DIMENSION(10) :: Wcount
+   INTEGER, INTENT(INOUT) :: Ecount
+   INTEGER, INTENT(INOUT), DIMENSION(10) :: Wcount
    INTEGER, INTENT(OUT), DIMENSION(5, 10) :: Grptab
-   INTEGER, DIMENSION(5, 10) :: Exgtab
+   INTEGER, INTENT(INOUT), DIMENSION(5, 10) :: Exgtab
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     INFG   - ???
@@ -178,19 +178,19 @@ END SUBROUTINE ending
 
 SUBROUTINE globlk(Messu, Msgfl, Updfil, Ecount, Sedat, Sdatim, Edatim, Runmin, Outlev, Spout, &
       & Resmfg, Runfg, Emfg, Rninfo, Ihmfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     process the global block
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
    INTEGER, INTENT(IN) :: Updfil
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT), DIMENSION(10) :: Sedat
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Edatim
    INTEGER, INTENT(INOUT) :: Runmin
    INTEGER, INTENT(INOUT) :: Outlev
    INTEGER, INTENT(INOUT) :: Spout
@@ -501,18 +501,18 @@ END SUBROUTINE globlk
 
 
 SUBROUTINE mslkbk(Outlev, Messu, Msgfl, Maxmlk, Ecount, Mslinx, Nmltbs)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Locate all the tables in the mass links block and place
    !     them in the mass links index
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxmlk
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(IN) :: Maxmlk
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT), DIMENSION(Maxmlk, 3) :: Mslinx
    INTEGER, INTENT(INOUT) :: Nmltbs
 
@@ -748,20 +748,20 @@ END SUBROUTINE mslkbk
 
 
 SUBROUTINE mdatbk(Keyst, Keynd, Outlev, Messu, Msgfl, Maxmdt, Ecount, Mdtinx, Nmdats)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Locate all the tables in the month-data block and place
    !     them in the month-data index
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxmdt
-   INTEGER :: Keyst
-   INTEGER :: Keynd
+   INTEGER, INTENT(IN) :: Keyst
+   INTEGER, INTENT(IN) :: Keynd
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(IN) :: Maxmdt
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT), DIMENSION(Maxmdt, 3) :: Mdtinx
    INTEGER, INTENT(INOUT) :: Nmdats
 
@@ -788,7 +788,7 @@ SUBROUTINE mdatbk(Keyst, Keynd, Outlev, Messu, Msgfl, Maxmdt, Ecount, Mdtinx, Nm
    CHARACTER(3) :: chrnum
    CHARACTER(12) :: chstr, kwdlib, txt
    CHARACTER(1), DIMENSION(12) :: chstr1
-   INTEGER :: clen, cont, errint, i, i0, i1, i12, i3, initfg, iopt, ityp, j, key, mtabs, n, numbr,&
+   INTEGER :: clen, cont, errint, i, i0, i1, i12, i3, initfg, iopt, ityp, j, key, mtabs, n, numbr, &
          & openfg, openno, sclu, sgrp, tabno
    CHARACTER(80) :: ucibf
 
@@ -998,7 +998,7 @@ END SUBROUTINE mdatbk
 
 SUBROUTINE newexg(Exfg, Messu, Msgfl, Sclu, Xgrpno, Infg, Grpno, Hrmin, Nivls, Ivllib, Runmin, &
       & Ecount, Xcount, Xdelt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     New exgroup - check whether this is legal, check xdelt and
@@ -1006,17 +1006,17 @@ SUBROUTINE newexg(Exfg, Messu, Msgfl, Sclu, Xgrpno, Infg, Grpno, Hrmin, Nivls, I
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Exfg
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Xgrpno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Sclu
+   INTEGER, INTENT(IN) :: Xgrpno
    INTEGER, INTENT(IN) :: Infg
-   INTEGER :: Grpno
-   INTEGER, DIMENSION(2) :: Hrmin
-   INTEGER :: Nivls
-   INTEGER, DIMENSION(20) :: Ivllib
-   INTEGER :: Runmin
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN) :: Grpno
+   INTEGER, INTENT(IN), DIMENSION(2) :: Hrmin
+   INTEGER, INTENT(IN) :: Nivls
+   INTEGER, INTENT(IN), DIMENSION(20) :: Ivllib
+   INTEGER, INTENT(IN) :: Runmin
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(OUT) :: Xcount
    INTEGER, INTENT(INOUT) :: Xdelt
 
@@ -1102,30 +1102,30 @@ END SUBROUTINE newexg
 
 SUBROUTINE newing(Infg, Exfg, Messu, Msgfl, Sclu, Grpno, Xgrpno, Outlev, Hrmin, Nivls, Ivllib, &
       & Runmin, Ecount, Icount, Ndelt, Xcount, Xdelt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     New ingroup - check whether this is legal, check ndelt and
    !     remember the details of this ingroup
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Infg
-   INTEGER :: Exfg
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Grpno
-   INTEGER :: Xgrpno
+   INTEGER, INTENT(IN) :: Infg
+   INTEGER, INTENT(IN) :: Exfg
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Sclu
+   INTEGER, INTENT(IN) :: Grpno
+   INTEGER, INTENT(IN) :: Xgrpno
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER, DIMENSION(2) :: Hrmin
-   INTEGER :: Nivls
-   INTEGER, DIMENSION(20) :: Ivllib
-   INTEGER :: Runmin
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN), DIMENSION(2) :: Hrmin
+   INTEGER, INTENT(IN) :: Nivls
+   INTEGER, INTENT(IN), DIMENSION(20) :: Ivllib
+   INTEGER, INTENT(IN) :: Runmin
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(OUT) :: Icount
    INTEGER, INTENT(INOUT) :: Ndelt
-   INTEGER :: Xcount
-   INTEGER :: Xdelt
+   INTEGER, INTENT(OUT) :: Xcount
+   INTEGER, INTENT(INOUT) :: Xdelt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     INFG   - ???
@@ -1217,7 +1217,7 @@ END SUBROUTINE newing
 SUBROUTINE newopn(Optstr, Optno, Messu, Msgfl, Sclu, Infg, Exfg, Outlev, Hrmin, Nivls, Ivllib, &
       & Runmin, Kwdno, Mentry, Maxopn, Opno, Ecount, Grpno, Xgrpno, Icount, Xcount, &
       & Ndelt, Xdelt, Wcount, Opntab, Grptab, Exgtab)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     User has specified a new operation.  check that values given are
@@ -1225,31 +1225,31 @@ SUBROUTINE newopn(Optstr, Optno, Messu, Msgfl, Sclu, Infg, Exfg, Outlev, Hrmin, 
    !     ingroup info, if required
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxopn
-   CHARACTER(6) :: Optstr
-   INTEGER :: Optno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Infg
-   INTEGER :: Exfg
-   INTEGER :: Outlev
-   INTEGER, DIMENSION(2) :: Hrmin
-   INTEGER :: Nivls
-   INTEGER, DIMENSION(20) :: Ivllib
-   INTEGER :: Runmin
+   CHARACTER(6), INTENT(IN) :: Optstr
+   INTEGER, INTENT(IN) :: Optno
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Sclu
+   INTEGER, INTENT(IN) :: Infg
+   INTEGER, INTENT(IN) :: Exfg
+   INTEGER, INTENT(IN) :: Outlev
+   INTEGER, INTENT(IN), DIMENSION(2) :: Hrmin
+   INTEGER, INTENT(IN) :: Nivls
+   INTEGER, INTENT(IN), DIMENSION(20) :: Ivllib
+   INTEGER, INTENT(IN) :: Runmin
    INTEGER, INTENT(IN) :: Kwdno
    INTEGER, INTENT(IN) :: Mentry
+   INTEGER, INTENT(IN) :: Maxopn
    INTEGER, INTENT(INOUT) :: Opno
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT) :: Grpno
    INTEGER, INTENT(INOUT) :: Xgrpno
    INTEGER, INTENT(INOUT) :: Icount
    INTEGER, INTENT(INOUT) :: Xcount
-   INTEGER :: Ndelt
-   INTEGER :: Xdelt
-   INTEGER, DIMENSION(10) :: Wcount
-   INTEGER, DIMENSION(20, Maxopn) :: Opntab
+   INTEGER, INTENT(INOUT) :: Ndelt
+   INTEGER, INTENT(INOUT) :: Xdelt
+   INTEGER, INTENT(INOUT), DIMENSION(10) :: Wcount
+   INTEGER, INTENT(INOUT), DIMENSION(20, Maxopn) :: Opntab
    INTEGER, INTENT(OUT), DIMENSION(5, 10) :: Grptab
    INTEGER, INTENT(OUT), DIMENSION(5, 10) :: Exgtab
 
@@ -1414,24 +1414,24 @@ END SUBROUTINE newopn
 
 SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, Nkwopr, Kwdopr, &
       & Wcount, Ecount, Exgtab, Grptab, Opntab, Nxgrps, Ngrps, Nopns)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read and process the opn sequence block
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxopn
-   INTEGER :: Lkwopr
-   INTEGER :: Nkwopr
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Nivls
-   INTEGER, DIMENSION(20) :: Ivllib
-   INTEGER :: Outlev
-   INTEGER :: Runmin
-   CHARACTER(1), DIMENSION(Lkwopr, Nkwopr) :: Kwdopr
-   INTEGER, DIMENSION(10) :: Wcount
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(IN) :: Nivls
+   INTEGER, INTENT(IN), DIMENSION(20) :: Ivllib
+   INTEGER, INTENT(IN) :: Outlev
+   INTEGER, INTENT(IN) :: Runmin
+   INTEGER, INTENT(IN) :: Maxopn
+   INTEGER, INTENT(IN) :: Lkwopr
+   INTEGER, INTENT(IN) :: Nkwopr
+   CHARACTER(1), INTENT(IN), DIMENSION(Lkwopr, Nkwopr) :: Kwdopr
+   INTEGER, INTENT(INOUT), DIMENSION(10) :: Wcount
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT), DIMENSION(5, 10) :: Exgtab
    INTEGER, INTENT(INOUT), DIMENSION(5, 10) :: Grptab
    INTEGER, INTENT(INOUT), DIMENSION(20, Maxopn) :: Opntab
@@ -1759,20 +1759,20 @@ END SUBROUTINE seqblk
 
 
 SUBROUTINE tabblk(Keyst, Keynd, Outlev, Messu, Msgfl, Maxftb, Ecount, Tabinx, Nftabs)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Locate all the tables in the ftables block and place
    !     them in the ftables index
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxftb
-   INTEGER :: Keyst
-   INTEGER :: Keynd
+   INTEGER, INTENT(IN) :: Keyst
+   INTEGER, INTENT(IN) :: Keynd
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(IN) :: Maxftb
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT), DIMENSION(Maxftb, 3) :: Tabinx
    INTEGER, INTENT(INOUT) :: Nftabs
 
@@ -2025,17 +2025,22 @@ END SUBROUTINE tabblk
 
 
 SUBROUTINE catblk(Messu, Outlev, Msgfl, Ecount)
-   IMPLICIT NONE
+   USE hspf_category_state, ONLY: &
+         ncat, &
+         catnam, &
+         cattag, &
+         cattg1
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PHCAT.INC'
 
    !  + + + PURPOSE + + +
    !     process the category block
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
+   INTEGER, INTENT(INOUT) :: Messu
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Ecount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MESSU  - ftn unit no. to be used for printout of messages
@@ -2044,7 +2049,6 @@ SUBROUTINE catblk(Messu, Outlev, Msgfl, Ecount)
    !     ECOUNT - count of errors
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHCAT.INC'
 
    !  + + + SAVES + + +
 
@@ -2183,19 +2187,31 @@ END SUBROUTINE catblk
 
 
 SUBROUTINE pthblk(Keyst, Keynd, Outlev, Messu, Msgfl, Ecount)
-   IMPLICIT NONE
+   USE hspf_pathname_state, ONLY: &
+         maxpth, &
+         npath, &
+         dssdsn, &
+         dssfl, &
+         dtypi, &
+         cpath, &
+         dtpkwl, &
+         ctype, &
+         dtpkw1
+   USE hspf_dss_file_state, ONLY: &
+         maxdss
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read and store pathnames and their associated dsns, files, and types
    !     Check pathnames for validity, but not for presence in file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Keyst
-   INTEGER :: Keynd
+   INTEGER, INTENT(IN) :: Keyst
+   INTEGER, INTENT(IN) :: Keynd
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Ecount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     KEYST  -
@@ -2206,8 +2222,6 @@ SUBROUTINE pthblk(Keyst, Keynd, Outlev, Messu, Msgfl, Ecount)
    !     ECOUNT -
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CPTHNM.INC'
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), SAVE :: blank

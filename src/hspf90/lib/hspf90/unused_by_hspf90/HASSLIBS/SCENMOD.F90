@@ -1,6 +1,6 @@
 MODULE scenmod
    USE iso_c_binding
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    PUBLIC m_simscn, m_actscn, m_copscn, m_repuci
    PUBLIC m_delscn, m_ucisav, m_globlk, m_deluci
@@ -50,7 +50,8 @@ CONTAINS
 
 
    SUBROUTINE updatestatusx(Iopt, Ilen, Atxt)
-      USE iso_fortran_env, ONLY: INT8
+      USE, INTRINSIC :: iso_fortran_env, ONLY: &
+            INT8
       !
       ! Dummy argument declarations
       !
@@ -80,7 +81,8 @@ CONTAINS
 
 
    INTEGER FUNCTION updatestatus(I, J)
-      USE iso_fortran_env, ONLY: INT8, &
+      USE, INTRINSIC :: iso_fortran_env, ONLY: &
+            INT8, &
             INT16
       USE win32
       USE iso_c_binding
@@ -927,7 +929,7 @@ CONTAINS
       END IF
       IF (sgrp == 0 .AND. Retcod == 0) Retcod = 2
       IF (Retcod == 0) THEN
-         CALL wmsgtx(MSg%fun, sclu, sgrp, Lnflds, Lscol, Lflen, lftyp, Lapos, Limin, Limax, Lidef,&
+         CALL wmsgtx(MSg%fun, sclu, sgrp, Lnflds, Lscol, Lflen, lftyp, Lapos, Limin, Limax, Lidef, &
                & Lrmin, Lrmax, Lrdef, Lnmhdr, hdrbuf, Retcod)
          lpname = ""
          CALL wmsgpn(MSg%fun, sclu, sgrp, lpname)
@@ -1559,7 +1561,8 @@ CONTAINS
 
 
    SUBROUTINE m_getstring(S)
-      USE iso_fortran_env, ONLY: INT8
+      USE, INTRINSIC :: iso_fortran_env, ONLY: &
+            INT8
       USE win32
       USE iso_c_binding
 

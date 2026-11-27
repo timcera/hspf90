@@ -1,8 +1,8 @@
 !
 
 SUBROUTINE pread1(Clin1)
-   IMPLICIT NONE
-   INCLUDE 'PNUMS.H'
+   USE hec_pnums_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

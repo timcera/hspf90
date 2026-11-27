@@ -1,7 +1,7 @@
 SUBROUTINE prstat(Lflag, Chcom, Chfunc)
-   IMPLICIT NONE
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PLFLAG.H'
+   USE hec_pchar_state
+   USE hec_plflag_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

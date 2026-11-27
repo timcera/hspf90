@@ -1,22 +1,19 @@
 !     SUBROUTINE ZSET6 ( CFLG, CSTR, NUMB)
 
 SUBROUTINE zset(Cflg, Cstr, Numb)
-   USE iso_fortran_env, ONLY: INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSCM.H'
+   USE hec_zdss_debug_state, ONLY: LDcdbg, &
+         MDcunt
+   USE hec_zdss_state, ONLY: LFirst
+   USE hec_zdsslz_state
+   USE hec_zdsscz_state
+   USE hec_zdssiz_state
+   USE hec_zdssnz_state
+   USE hec_zdssmz_state
+   USE hec_zdsscm_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: LDcdbg, LFirst
-   INTEGER :: MDcunt
-   COMMON /dcdbug/ LDcdbg, MDcunt
-   COMMON /zdssfz/ LFirst
    !
    ! Dummy argument declarations
    !

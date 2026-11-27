@@ -1,5 +1,7 @@
 SUBROUTINE hritsi(Msgfl)
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     read in general timseries data from message file
@@ -12,9 +14,6 @@ SUBROUTINE hritsi(Msgfl)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3 + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
 
    !  + + + SAVES + + +
 
@@ -110,7 +109,7 @@ END SUBROUTINE hritsi
 
 
 SUBROUTINE gpfint(Reclt, File, Gpkey)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize the instruction files for tsget/tsput by
@@ -186,16 +185,16 @@ END SUBROUTINE gpfint
 
 SUBROUTINE hrimsi(Msgfl, Area, Sttyp, Maxcnx, Sgpnam, Smmnam, Smmsub, Transf, Numcon, Mfct, Conv, &
       & Tgpnam, Tmmnam, Tmmsub)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     read in mass link default data from information file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxcnx
-   INTEGER :: Msgfl
+   INTEGER, INTENT(INOUT) :: Msgfl
    REAL, INTENT(IN) :: Area
    INTEGER, INTENT(IN) :: Sttyp
+   INTEGER, INTENT(IN) :: Maxcnx
    CHARACTER(6), INTENT(OUT), DIMENSION(Maxcnx) :: Sgpnam
    CHARACTER(6), INTENT(OUT), DIMENSION(Maxcnx) :: Smmnam
    INTEGER, INTENT(OUT), DIMENSION(2, Maxcnx) :: Smmsub
@@ -275,22 +274,29 @@ END SUBROUTINE hrimsi
 
 
 SUBROUTINE finstr(Sky, Eky, Getf, Vopad, Width, Start, Endr, Stime, Fmin, Delt, Inkey)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   USE hspf_pathname_state, ONLY: &
+         npath, &
+         dssdsn, &
+         dssfl, &
+         cpath, &
+         ctype
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Finish the tsget/tsput instruction
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Sky
+   INTEGER, INTENT(IN) :: Sky
    INTEGER, INTENT(IN) :: Eky
-   INTEGER :: Getf
+   INTEGER, INTENT(IN) :: Getf
    INTEGER, INTENT(IN) :: Vopad
    INTEGER, INTENT(IN) :: Width
-   INTEGER, DIMENSION(5) :: Start
-   INTEGER, DIMENSION(5) :: Endr
-   INTEGER :: Stime
-   INTEGER :: Fmin
-   INTEGER :: Delt
+   INTEGER, INTENT(IN), DIMENSION(5) :: Start
+   INTEGER, INTENT(IN), DIMENSION(5) :: Endr
+   INTEGER, INTENT(IN) :: Stime
+   INTEGER, INTENT(IN) :: Fmin
+   INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(INOUT) :: Inkey
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -308,9 +314,6 @@ SUBROUTINE finstr(Sky, Eky, Getf, Vopad, Width, Start, Endr, Stime, Fmin, Delt, 
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
-   INCLUDE 'CPTHNM.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), SAVE :: cblnk
@@ -671,8 +674,11 @@ END SUBROUTINE finstr
 
 
 SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   USE hspf_scratch_cmosv, ONLY: maxosv, &
+         osv
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Expand and check any entries for a given exgrp, in the network
@@ -680,11 +686,11 @@ SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
    !     order.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Opst
-   INTEGER :: Opnd
+   INTEGER, INTENT(IN) :: Opst
+   INTEGER, INTENT(IN) :: Opnd
    INTEGER, INTENT(IN) :: Keyst
-   INTEGER :: Keynd
-   INTEGER :: Wkey
+   INTEGER, INTENT(IN) :: Keynd
+   INTEGER, INTENT(INOUT) :: Wkey
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     OPST   - ???
@@ -695,11 +701,6 @@ SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3, OSV + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
-   INCLUDE 'CMOSV.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -842,7 +843,7 @@ END SUBROUTINE netblk
 
 SUBROUTINE opnts(Opno, Maxopn, Opntab, Msgfl, Messu, Grpn, Rwfg, Memn, Memsb, Maxosv, Mxttb, &
       & Ecount, Eunits, Osv, Nts, Tabl, Tablr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTTB.INC'
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXTT6 = MAXTTB * 6
@@ -852,23 +853,23 @@ SUBROUTINE opnts(Opno, Maxopn, Opntab, Msgfl, Messu, Grpn, Rwfg, Memn, Memsb, Ma
    !     which were specified in, or implied by, a user's instruction
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxopn
-   INTEGER :: Maxosv
-   INTEGER :: Mxttb
    INTEGER, INTENT(IN) :: Opno
+   INTEGER, INTENT(IN) :: Maxopn
    INTEGER, INTENT(IN), DIMENSION(20, Maxopn) :: Opntab
-   INTEGER :: Msgfl
-   INTEGER :: Messu
-   CHARACTER(6) :: Grpn
-   INTEGER :: Rwfg
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(IN) :: Messu
+   CHARACTER(6), INTENT(IN) :: Grpn
+   INTEGER, INTENT(IN) :: Rwfg
    CHARACTER(6), INTENT(IN) :: Memn
-   INTEGER, DIMENSION(2) :: Memsb
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT), DIMENSION(2) :: Memsb
+   INTEGER, INTENT(IN) :: Maxosv
+   INTEGER, INTENT(IN) :: Mxttb
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT) :: Eunits
-   INTEGER, DIMENSION(Maxosv) :: Osv
-   INTEGER :: Nts
-   INTEGER, DIMENSION(10, Mxttb) :: Tabl
-   REAL, DIMENSION(10, Mxttb) :: Tablr
+   INTEGER, INTENT(INOUT), DIMENSION(Maxosv) :: Osv
+   INTEGER, INTENT(INOUT) :: Nts
+   INTEGER, INTENT(OUT), DIMENSION(10, Mxttb) :: Tabl
+   REAL, INTENT(OUT), DIMENSION(10, Mxttb) :: Tablr
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     OPNO   - ???
@@ -1072,30 +1073,30 @@ SUBROUTINE opnts(Opno, Maxopn, Opntab, Msgfl, Messu, Grpn, Rwfg, Memn, Memsb, Ma
 END SUBROUTINE opnts
 
 
-SUBROUTINE memts(Messu, Msgfl, Sclu, Sgrp, Memsb, Optyp, Optno, Grpn, Eunits, Uunits, Maxosv, Osv,&
+SUBROUTINE memts(Messu, Msgfl, Sclu, Sgrp, Memsb, Optyp, Optno, Grpn, Eunits, Uunits, Maxosv, Osv, &
       & Rwfg, Maxttb, Nts, Ecount, Tabl, Tablr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process a single member (n)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxosv
-   INTEGER, INTENT(IN) :: Maxttb
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Sclu
+   INTEGER, INTENT(INOUT) :: Sgrp
    INTEGER, INTENT(INOUT), DIMENSION(2) :: Memsb
    CHARACTER(6), INTENT(IN) :: Optyp
-   INTEGER :: Optno
+   INTEGER, INTENT(IN) :: Optno
    CHARACTER(6), INTENT(IN) :: Grpn
    INTEGER, INTENT(IN) :: Eunits
    INTEGER, INTENT(IN) :: Uunits
-   INTEGER, DIMENSION(Maxosv) :: Osv
+   INTEGER, INTENT(IN) :: Maxosv
+   INTEGER, INTENT(IN), DIMENSION(Maxosv) :: Osv
    INTEGER, INTENT(IN) :: Rwfg
+   INTEGER, INTENT(IN) :: Maxttb
    INTEGER, INTENT(INOUT) :: Nts
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(OUT), DIMENSION(10, Maxttb) :: Tabl
    REAL, INTENT(OUT), DIMENSION(10, Maxttb) :: Tablr
 
@@ -1318,7 +1319,7 @@ END SUBROUTINE memts
 
 
 FUNCTION ivalue(Ival, Maxosv, Osv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Look at a supplied integer value.  if it's positive, return the
@@ -1368,7 +1369,9 @@ END FUNCTION ivalue
 
 
 SUBROUTINE pairs(Tran, Area, Mlfact, Mfactr, Wkey)
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check pairs of entries in source and target tables and write
@@ -1391,14 +1394,11 @@ SUBROUTINE pairs(Tran, Area, Mlfact, Mfactr, Wkey)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3 + + +
 
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: a, b, sadd, smult, tadd, tmult
-   INTEGER :: case, diff, errfg, i0, i4, i6, i8, j, len, messu, msgfl, mxky, n, numbr, rwfg, sclu,&
+   INTEGER :: case, diff, errfg, i0, i4, i6, i8, j, len, messu, msgfl, mxky, n, numbr, rwfg, sclu, &
          & sgrp, skind, sptrn, stkind, sttran, tkind
    CHARACTER(6) :: chstr
    CHARACTER(1), DIMENSION(6) :: chstr1
@@ -1720,8 +1720,11 @@ END SUBROUTINE pairs
 
 
 SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   USE hspf_scratch_cmosv, ONLY: maxosv, &
+         osv
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXCNX = 250
 
@@ -1730,14 +1733,14 @@ SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
    !     block.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxmlk
-   INTEGER :: Opst
-   INTEGER :: Opnd
+   INTEGER, INTENT(IN) :: Opst
+   INTEGER, INTENT(IN) :: Opnd
    INTEGER, INTENT(IN) :: Keyst
-   INTEGER :: Keynd
-   INTEGER, DIMENSION(Maxmlk, 3) :: Mslinx
-   INTEGER :: Nmltbs
-   INTEGER :: Wkey
+   INTEGER, INTENT(IN) :: Keynd
+   INTEGER, INTENT(IN) :: Maxmlk
+   INTEGER, INTENT(IN), DIMENSION(Maxmlk, 3) :: Mslinx
+   INTEGER, INTENT(IN) :: Nmltbs
+   INTEGER, INTENT(INOUT) :: Wkey
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     OPST   - ???
@@ -1753,11 +1756,6 @@ SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3, OSV + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
-   INCLUDE 'CMOSV.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1815,8 +1813,8 @@ SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
 
       IF (gtcod == 4) THEN
          !         schematic entry, expand it
-         CALL pschem(msgfl, messu, MAXOPN, OPntab, Opst, Opnd, SVolc, SVolno, TVolc, TVolno, area,&
-               & Maxmlk, Mslinx, Nmltbs, mslktb, MAXCNX, ECount, sgpnam, smmnam, smmsub, mfct,&
+         CALL pschem(msgfl, messu, MAXOPN, OPntab, Opst, Opnd, SVolc, SVolno, TVolc, TVolno, area, &
+               & Maxmlk, Mslinx, Nmltbs, mslktb, MAXCNX, ECount, sgpnam, smmnam, smmsub, mfct, &
                & conv, transf, tgpnam, tmmnam, tmmsub, numcon)
          IF (numcon > 0) THEN
             !           process each connection implied by the schematic entry
@@ -1926,26 +1924,29 @@ END SUBROUTINE schblk
 
 SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmfg, Wkey, Wkstes, &
       & Wkndes)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   USE hspf_scratch_cmosv, ONLY: maxosv, &
+         osv
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     expand and check entries in ext sources block, for a given range
    !     of operations, and chain by target opn sequence order
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Opst
-   INTEGER :: Opnd
+   INTEGER, INTENT(IN) :: Opst
+   INTEGER, INTENT(IN) :: Opnd
    INTEGER, INTENT(IN) :: Keyst
-   INTEGER :: Keynd
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
-   INTEGER :: Sftkst
-   INTEGER :: Sftknd
-   INTEGER :: Ihmfg
-   INTEGER :: Wkey
-   INTEGER :: Wkstes
-   INTEGER :: Wkndes
+   INTEGER, INTENT(IN) :: Keynd
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(IN) :: Sftkst
+   INTEGER, INTENT(IN) :: Sftknd
+   INTEGER, INTENT(IN) :: Ihmfg
+   INTEGER, INTENT(INOUT) :: Wkey
+   INTEGER, INTENT(OUT) :: Wkstes
+   INTEGER, INTENT(OUT) :: Wkndes
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     OPST   - ???
@@ -1963,11 +1964,6 @@ SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmf
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3, OSV + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
-   INCLUDE 'CMOSV.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2099,24 +2095,27 @@ END SUBROUTINE srcblk
 
 
 SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmfg, Wkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   USE hspf_scratch_cmosv, ONLY: maxosv, &
+         osv
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Expand and check any entries in the ext targets block for this
    !     exgrp.  chain entries by source opn sequence order.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Opst
-   INTEGER :: Opnd
+   INTEGER, INTENT(IN) :: Opst
+   INTEGER, INTENT(IN) :: Opnd
    INTEGER, INTENT(IN) :: Keyst
-   INTEGER :: Keynd
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
-   INTEGER :: Tftkst
-   INTEGER :: Tftknd
-   INTEGER :: Ihmfg
-   INTEGER :: Wkey
+   INTEGER, INTENT(IN) :: Keynd
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(IN) :: Tftkst
+   INTEGER, INTENT(IN) :: Tftknd
+   INTEGER, INTENT(IN) :: Ihmfg
+   INTEGER, INTENT(INOUT) :: Wkey
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     OPST   - ???
@@ -2132,11 +2131,6 @@ SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmf
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3, OSV + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
-   INCLUDE 'CMOSV.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2212,7 +2206,7 @@ SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmf
 
          IF (SNum > 0) THEN
             !           check and expand the supplied target reference
-            CALL extts(tmemn, tmemsb, tsyst, amdst, tgapst, Sdatim, Edatim, TVolc, TVolno, Tftkst,&
+            CALL extts(tmemn, tmemsb, tsyst, amdst, tgapst, Sdatim, Edatim, TVolc, TVolno, Tftkst, &
                   & Tftknd, i1, MAXTTB, Ihmfg, TNum, TDelt, TUnits, TGrpn, TNts, TAmdcd, TFrc, &
                   & TGapcd, TTabl, TTablr)
 

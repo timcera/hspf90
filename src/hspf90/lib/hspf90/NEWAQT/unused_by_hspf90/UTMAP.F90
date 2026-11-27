@@ -3,7 +3,7 @@
 SUBROUTINE mapini(Cnmaps, Cmapde, Cmapbr, Cintac, Cmpnmf, Cmpnmc, Csfcol, Cufcol, Csbcol, Cubcol, &
       & Cbackc, Cmpnms, Crlat, Crlng, Clsize, Ccurma, Cbasna, Clegfl, Cbasey, Cbasex, &
       & Clgsiz, Clegco, Ccmsid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -111,7 +111,7 @@ END SUBROUTINE mapini
 SUBROUTINE mapget(Pmxmap, Cnmaps, Cmapde, Cmapbr, Cintac, Cmpnmf, Cmpnmc, Csfcol, Cufcol, Csbcol, &
       & Cubcol, Cbackc, Cmpnms, Crlat, Crlng, Clsize, Ccurma, Cbasna, Clegfl, Cbasey, &
       & Cbasex, Clgsiz, Clegco, Ccmsid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -220,7 +220,7 @@ END SUBROUTINE mapget
 
 SUBROUTINE mapput(Imap, Cmpnmf, Cmpnmc, Cmpnms, Crlat1, Crlat2, Crlng1, Crlng2, Cbasna, Clegfl, &
       & Cbasey, Cbasex, Clgsiz, Clegco, Ccmsid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -286,7 +286,7 @@ END SUBROUTINE mapput
 
 
 SUBROUTINE mapcur(Ccurma)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -314,7 +314,7 @@ END SUBROUTINE mapcur
 
 
 SUBROUTINE curput(Ccurma)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -342,7 +342,7 @@ END SUBROUTINE curput
 
 
 SUBROUTINE mbrget(Cmapbr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -370,7 +370,7 @@ END SUBROUTINE mbrget
 
 
 SUBROUTINE mllget(Imap, Crlat, Crlng)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -405,7 +405,7 @@ END SUBROUTINE mllget
 
 
 SUBROUTINE mllput(Imap, Crlat, Crlng)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -440,7 +440,7 @@ END SUBROUTINE mllput
 
 
 SUBROUTINE mdvget(Cmapde)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -468,7 +468,7 @@ END SUBROUTINE mdvget
 
 
 SUBROUTINE mdvput(Cmapde)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -496,7 +496,7 @@ END SUBROUTINE mdvput
 
 
 SUBROUTINE minget(Cintac)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -524,7 +524,7 @@ END SUBROUTINE minget
 
 
 SUBROUTINE mnmget(Imap, Cmpnmf, Cbasna, Cmpnmc, Cmpnms)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -563,7 +563,7 @@ END SUBROUTINE mnmget
 
 
 SUBROUTINE mnmput(Imap, Cmpnmf, Cbasna, Cmpnmc, Cmpnms)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -602,7 +602,7 @@ END SUBROUTINE mnmput
 
 
 SUBROUTINE mbkget(Cbackc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -631,7 +631,7 @@ END SUBROUTINE mbkget
 
 
 SUBROUTINE mbkput(Cbackc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -660,7 +660,7 @@ END SUBROUTINE mbkput
 
 
 SUBROUTINE mopget(Clsize, Csbcol, Cubcol, Csfcol, Cufcol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -700,7 +700,7 @@ END SUBROUTINE mopget
 
 
 SUBROUTINE mopput(Clsize, Csbcol, Cubcol, Csfcol, Cufcol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -740,7 +740,7 @@ END SUBROUTINE mopput
 
 
 SUBROUTINE mlgget(Imap, Clegfl, Cbasey, Cbasex, Clgsiz, Cicol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -782,7 +782,7 @@ END SUBROUTINE mlgget
 
 
 SUBROUTINE mlgput(Imap, Clegfl, Cbasey, Cbasex, Clgsiz, Cicol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -824,7 +824,7 @@ END SUBROUTINE mlgput
 
 
 SUBROUTINE mapadd(Mapbid, Copzom, Mapid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -909,7 +909,7 @@ END SUBROUTINE mapadd
 
 
 SUBROUTINE mapdel(Mapdid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
    ! Dummy argument declarations
@@ -966,8 +966,9 @@ END SUBROUTINE mapdel
 
 
 SUBROUTINE cllabx(Rlat, Rlng, Axmin, Axmax, Aymin, Aymax)
-   USE iso_fortran_env, ONLY:REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1037,8 +1038,9 @@ END SUBROUTINE cllabx
 
 
 SUBROUTINE cllal1(Dlat, Dlon, X, Y)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAPRM.INC'
    !
    ! Dummy argument declarations
@@ -1095,7 +1097,7 @@ END SUBROUTINE cllal1
 
 
 SUBROUTINE caldis(X1, Y1, Hancnt, Hanx, Hany, Handis, Hanclo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1152,8 +1154,9 @@ END SUBROUTINE caldis
 
 
 SUBROUTINE calll1(X, Y, Dlat, Dlon)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAPRM.INC'
    !
    ! Dummy argument declarations
@@ -1165,7 +1168,7 @@ SUBROUTINE calll1(X, Y, Dlat, Dlon)
    !
    ! Local variable declarations
    !
-   REAL(KIND=REAL64) :: a, b, p, phi, phi0, q, q0, q1, q2, rphi, slp1, sup1, t, temp, temp0, temp1,    &
+   REAL(KIND=REAL64) :: a, b, p, phi, phi0, q, q0, q1, q2, rphi, slp1, sup1, t, temp, temp0, temp1,&
          & temp11, temp2, temp22, theta, xm1, xm2
    REAL(KIND=REAL64), SAVE :: aa, c, clon, e2, eccen, p0, xn
    INTEGER :: i

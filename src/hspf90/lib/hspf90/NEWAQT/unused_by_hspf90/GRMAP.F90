@@ -1,7 +1,8 @@
 SUBROUTINE gsetmp(Xphys, Yphys, Xpage, Ypage, Devcod, Window, Drawn, Xyout, Ncoli, Rxdc, Rydc, &
       & Inpt)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -27,7 +28,7 @@ SUBROUTINE gsetmp(Xphys, Yphys, Xpage, Ypage, Devcod, Window, Drawn, Xyout, Ncol
    INTEGER, DIMENSION(1) :: ival, izar
    REAL :: rtmp, rtmz, rxmin, rxndc, rxwin, rymin, ryndc, rywin, x2, xrpge, y2, yrpge, zero
    REAL, DIMENSION(1) :: rval
-   EXTERNAL drwbdr, gclrwk, ginlc, gprec, gqcf, gqdsp, gqli, gsclip, gselnt, gsvp, gswkvp, gswkwn,&
+   EXTERNAL drwbdr, gclrwk, ginlc, gprec, gqcf, gqdsp, gqli, gsclip, gselnt, gsvp, gswkvp, gswkwn, &
          & gswn
    !
    ! End of declarations
@@ -213,7 +214,7 @@ END SUBROUTINE gsetmp
 
 
 SUBROUTINE drwbdr(Fe, Xphys, Yphys, Xpage, Ypage)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -277,7 +278,7 @@ END SUBROUTINE drwbdr
 
 
 SUBROUTINE gelbli(Ilabel, Mclr, Xyout, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -336,7 +337,7 @@ END SUBROUTINE gelbli
 
 
 SUBROUTINE gelblr(Rlabel, Mclr, Xyout, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -403,7 +404,7 @@ END SUBROUTINE gelblr
 SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, Popcnt, Optid, &
       & Optnam, Stafl, Mkid, Mkx, Mky, Window, Nclact, Clact, Msiz, Mkdis, Mkstat, &
       & Txmin, Txmax, Tymin, Tymax, Ians, Zoomed, Clickd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CSTAID.INC'
    !
    ! PARAMETER definitions
@@ -669,7 +670,7 @@ SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, 
          !         an option
          Ians = ista
          !           display option active
-         IF (Ians/=-5) CALL gedopt(i0, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, Ians, Devcod,&
+         IF (Ians/=-5) CALL gedopt(i0, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, Ians, Devcod, &
                & Hancnt, Mkid, Mkx, Mky)
          !           since window is back to full there's no need to remember
          !           that zoom was used
@@ -749,7 +750,7 @@ END SUBROUTINE gemagt
 
 SUBROUTINE gedopt(Initfg, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, Ians, Devcod, Hancnt, Mkid, &
       & Mkx, Mky)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -891,7 +892,7 @@ END SUBROUTINE gedopt
 
 
 SUBROUTINE msetup(Devtyp, Devcod, Window, Windim, Msizf, Retcod, Iwait, Imet)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1196,7 +1197,7 @@ END SUBROUTINE msetup
 
 
 SUBROUTINE getitl(Basnam, Icol, Lsize, Xyout, Typhys, Typage, Xpage, Xphys)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1269,7 +1270,7 @@ END SUBROUTINE getitl
 
 
 SUBROUTINE gelegd(Xyout, Tymin, Tymax, Xpage, Xphys, Bmsize, Basey, Basex, Lsize, Icol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

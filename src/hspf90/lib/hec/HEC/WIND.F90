@@ -1,5 +1,5 @@
 SUBROUTINE wind(Ilfn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

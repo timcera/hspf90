@@ -1,5 +1,5 @@
 SUBROUTINE posfl(Ilfn, Iline, Istat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

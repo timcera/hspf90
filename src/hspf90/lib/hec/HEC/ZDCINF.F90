@@ -1,7 +1,6 @@
 SUBROUTINE zdcinf(Jcomp, Base, Lbase, Isize, Idcpre, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSDC.H'
+   USE hec_zdssdc_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

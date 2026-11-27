@@ -1,6 +1,84 @@
 SUBROUTINE pbmprc(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_category_state, ONLY: &
+         ncat
+   USE hspf_scratch_cbmpr, ONLY: &
+         aciffg, &
+         acifrc, &
+         acifrm, &
+         bflag, &
+         bivl, &
+         bmpbfg, &
+         bmpid, &
+         bmpno, &
+         bmppfg, &
+         bmptyp, &
+         bunit, &
+         byrend, &
+         conffg, &
+         confrc, &
+         confrm, &
+         conid, &
+         cqtyid, &
+         datim, &
+         dayfg, &
+         delt, &
+         dnufrc, &
+         dnufrm, &
+         gqdfrc, &
+         gqdfrm, &
+         gqffg, &
+         gqid, &
+         gqsfrc, &
+         gqsfrm, &
+         gqtyid, &
+         hrfg, &
+         htffg, &
+         htfrc, &
+         htfrm, &
+         iunits, &
+         messu, &
+         mon, &
+         msgfl, &
+         nacid, &
+         ncats, &
+         ncons, &
+         nday, &
+         ndays, &
+         ngqual, &
+         nutffg, &
+         nxtmon, &
+         ounits, &
+         oxffg, &
+         oxfrc, &
+         oxfrm, &
+         pflag, &
+         phffg, &
+         phfrc, &
+         phfrm, &
+         pivl, &
+         pivlno, &
+         plkffg, &
+         plkfrc, &
+         plkfrm, &
+         punit, &
+         pyrend, &
+         sedffg, &
+         sedfrc, &
+         sedfrm, &
+         snufrc, &
+         snufrm, &
+         spivl, &
+         spopno, &
+         stfg, &
+         uunits, &
+         volffg, &
+         volfrc, &
+         volfrm, &
+         yr
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for the BMPRAC module
@@ -23,11 +101,6 @@ SUBROUTINE pbmprc(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION BMPR1 + + +
-
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CBMPR.INC'
-   INCLUDE 'CMPAD.INC'
-   INCLUDE 'CHCAT.INC'
 
    !  + + + SAVES + + +
 
@@ -417,8 +490,128 @@ END SUBROUTINE pbmprc
 
 
 SUBROUTINE bmprac(Stivl, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cbmpr, ONLY: &
+         aciffg, &
+         acifrc, &
+         acifrm, &
+         bmpno, &
+         bmppfg, &
+         civlfp, &
+         civol, &
+         conffg, &
+         confrc, &
+         confrm, &
+         crmvol, &
+         crovol, &
+         datim, &
+         day, &
+         dayfg, &
+         delt, &
+         dnufrc, &
+         dnufrm, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         gqdfrc, &
+         gqdfrm, &
+         gqffg, &
+         gqsfrc, &
+         gqsfrm, &
+         hrfg, &
+         htffg, &
+         htfrc, &
+         htfrm, &
+         iacid, &
+         iacidx, &
+         icnfp, &
+         icon, &
+         idnut, &
+         idnutx, &
+         idqal, &
+         idqfp, &
+         iheat, &
+         ihtfp, &
+         iox, &
+         ioxfp, &
+         iph, &
+         iphfp, &
+         iplk, &
+         iplkfp, &
+         ised, &
+         isedfp, &
+         isnut, &
+         isnutx, &
+         isqal, &
+         isqfp, &
+         ivl, &
+         ivl1, &
+         ivol, &
+         ivolfp, &
+         messu, &
+         mon, &
+         msgfl, &
+         nacid, &
+         ncats, &
+         ncons, &
+         nday, &
+         ndays, &
+         ngqual, &
+         nutffg, &
+         nxtmon, &
+         oxffg, &
+         oxfrc, &
+         oxfrm, &
+         pflag, &
+         phffg, &
+         phfrc, &
+         phfrm, &
+         pivl, &
+         pivlno, &
+         plkffg, &
+         plkfrc, &
+         plkfrm, &
+         pyrend, &
+         rmacid, &
+         rmcon, &
+         rmdnut, &
+         rmdqal, &
+         rmheat, &
+         rmox, &
+         rmph, &
+         rmplk, &
+         rmsed, &
+         rmsnut, &
+         rmsqal, &
+         rmvol, &
+         roacid, &
+         rocon, &
+         rodnut, &
+         rodqal, &
+         roheat, &
+         roox, &
+         roph, &
+         roplk, &
+         rosed, &
+         rosnut, &
+         rosqal, &
+         rovol, &
+         sedffg, &
+         sedfrc, &
+         sedfrm, &
+         snufrc, &
+         spafp, &
+         spaknd, &
+         spivl, &
+         spnund, &
+         spopno, &
+         spout, &
+         stfg, &
+         volffg, &
+         volfrc, &
+         volfrm
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform reductions in fluxes due to implementation of BMPs
@@ -433,9 +626,6 @@ SUBROUTINE bmprac(Stivl, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION BMPR2 + + +
-
-   INCLUDE 'CBMPR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp
@@ -460,7 +650,7 @@ SUBROUTINE bmprac(Stivl, Width)
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
    PIvlno = 0
 
    !     time loop
@@ -713,7 +903,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             the fraction is allowed to vary throughout the year
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (OXffg(i) >= 1)) OXfrc(i) = dayval(OXfrm(MOn, i), &
-                  OXfrm(NXtmon, i),&
+                  OXfrm(NXtmon, i), &
                   & DAy, NDays)
             RMox(i) = IOx(i) * OXfrc(i)
             ROox(i) = IOx(i) - RMox(i)
@@ -783,7 +973,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             the fraction is allowed to vary throughout the year
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (PHffg(i) >= 1)) PHfrc(i) = dayval(PHfrm(MOn, i), &
-                  PHfrm(NXtmon, i),&
+                  PHfrm(NXtmon, i), &
                   & DAy, NDays)
             RMph(i) = IPh(i) * PHfrc(i)
             ROph(i) = IPh(i) - RMph(i)
@@ -827,8 +1017,48 @@ END SUBROUTINE bmprac
 
 
 SUBROUTINE bmprst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cbmpr, ONLY: &
+         acif, &
+         acof, &
+         acrf, &
+         cnif, &
+         cnof, &
+         cnrf, &
+         dnuif, &
+         dnuof, &
+         dnurf, &
+         gqdif, &
+         gqdof, &
+         gqdrf, &
+         gqsif, &
+         gqsof, &
+         gqsrf, &
+         htif, &
+         htof, &
+         htrf, &
+         hyif, &
+         hyifc, &
+         hyof, &
+         hyofc, &
+         hyrf, &
+         hyrfc, &
+         mxcat, &
+         oxif, &
+         oxof, &
+         oxrf, &
+         phif, &
+         phof, &
+         phrf, &
+         pkif, &
+         pkof, &
+         pkrf, &
+         sdif, &
+         sdof, &
+         sdrf, &
+         snuif, &
+         snuof, &
+         snurf
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux accumulators and state variables used for printout.
@@ -841,9 +1071,6 @@ SUBROUTINE bmprst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION BMPR2 + + +
-
-   INCLUDE 'CBMPR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i10, i2, i3, i4, i5, i6, i7, i9
@@ -914,8 +1141,93 @@ END SUBROUTINE bmprst
 
 
 SUBROUTINE bbarot
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cbmpr, ONLY: &
+         civol, &
+         crmvfp, &
+         crmvol, &
+         crovfp, &
+         crovol, &
+         iacid, &
+         icon, &
+         idnut, &
+         idqal, &
+         iheat, &
+         iox, &
+         iph, &
+         iplk, &
+         ised, &
+         isnut, &
+         isqal, &
+         ivl1, &
+         ivol, &
+         nacid, &
+         ncats, &
+         ncons, &
+         ngqual, &
+         rcacix, &
+         rccnfp, &
+         rccvfp, &
+         rcdnux, &
+         rcdqfp, &
+         rchtfp, &
+         rcoxfp, &
+         rcphfp, &
+         rcpkfp, &
+         rcsdfp, &
+         rcsnux, &
+         rcsqfp, &
+         rcvolx, &
+         rmacid, &
+         rmacix, &
+         rmcnfp, &
+         rmcon, &
+         rmdnut, &
+         rmdnux, &
+         rmdqal, &
+         rmdqfp, &
+         rmheat, &
+         rmhtfp, &
+         rmox, &
+         rmoxfp, &
+         rmph, &
+         rmphfp, &
+         rmplk, &
+         rmplkx, &
+         rmsdfp, &
+         rmsed, &
+         rmsnut, &
+         rmsnux, &
+         rmsqal, &
+         rmsqfp, &
+         rmvfp, &
+         rmvol, &
+         roacid, &
+         roacix, &
+         rocnfp, &
+         rocon, &
+         rodnut, &
+         rodnux, &
+         rodqal, &
+         rodqfp, &
+         roheat, &
+         rohtfp, &
+         roox, &
+         rooxfp, &
+         roph, &
+         rophfp, &
+         roplk, &
+         roplkx, &
+         rosdfp, &
+         rosed, &
+         rosnut, &
+         rosnux, &
+         rosqal, &
+         rosqfp, &
+         rovfp, &
+         rovol
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Place the current values of all bar-valued output
@@ -927,9 +1239,6 @@ SUBROUTINE bbarot
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION BMPR2 + + +
-
-   INCLUDE 'CBMPR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1069,8 +1378,52 @@ END SUBROUTINE bbarot
 
 
 SUBROUTINE bmpacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cbmpr, ONLY: &
+         acif, &
+         acof, &
+         acrf, &
+         cnif, &
+         cnof, &
+         cnrf, &
+         dnuif, &
+         dnuof, &
+         dnurf, &
+         gqdif, &
+         gqdof, &
+         gqdrf, &
+         gqsif, &
+         gqsof, &
+         gqsrf, &
+         htif, &
+         htof, &
+         htrf, &
+         hyif, &
+         hyifc, &
+         hyof, &
+         hyofc, &
+         hyrf, &
+         hyrfc, &
+         mxcat, &
+         nacid, &
+         ncats, &
+         ncons, &
+         ngqual, &
+         oxif, &
+         oxof, &
+         oxrf, &
+         phif, &
+         phof, &
+         phrf, &
+         pkif, &
+         pkof, &
+         pkrf, &
+         sdif, &
+         sdof, &
+         sdrf, &
+         snuif, &
+         snuof, &
+         snurf
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for printout.
@@ -1085,9 +1438,6 @@ SUBROUTINE bmpacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION BMPR2 + + +
-
-   INCLUDE 'CBMPR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i2, i3, i4, i5
@@ -1179,8 +1529,72 @@ END SUBROUTINE bmpacc
 
 
 SUBROUTINE bmpprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_category_state, ONLY: &
+         catnam
+   USE hspf_scratch_cbmpr, ONLY: &
+         acif, &
+         acof, &
+         acrf, &
+         bflag, &
+         bmpno, &
+         bunit, &
+         cnif, &
+         cnof, &
+         cnrf, &
+         conid, &
+         cqtyid, &
+         datim, &
+         dnuif, &
+         dnuof, &
+         dnurf, &
+         gqdif, &
+         gqdof, &
+         gqdrf, &
+         gqid, &
+         gqsif, &
+         gqsof, &
+         gqsrf, &
+         gqtyid, &
+         htif, &
+         htof, &
+         htrf, &
+         hyif, &
+         hyifc, &
+         hyof, &
+         hyofc, &
+         hyrf, &
+         hyrfc, &
+         icnfp, &
+         idnutx, &
+         idqfp, &
+         ioxfp, &
+         iphfp, &
+         iplkfp, &
+         isnutx, &
+         isqfp, &
+         mxcat, &
+         nacid, &
+         ncats, &
+         ncons, &
+         ngqual, &
+         oxif, &
+         oxof, &
+         oxrf, &
+         pflag, &
+         phif, &
+         phof, &
+         phrf, &
+         pkif, &
+         pkof, &
+         pkrf, &
+         sdif, &
+         sdof, &
+         sdrf, &
+         snuif, &
+         snuof, &
+         snurf, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform printout for module BMPRAC.
@@ -1200,10 +1614,6 @@ SUBROUTINE bmpprt(Unitfg, Lev, Printu, Binu)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION BMPR2 + + +
 
-   INCLUDE 'CBMPR.INC'
-   INCLUDE 'CMPAD.INC'
-   INCLUDE 'CHCAT.INC'
-
    !  + + + SAVES + + +
    REAL, DIMENSION(2, 2), SAVE :: hfact, mfact, sfact, vfact
    CHARACTER(8), DIMENSION(2), SAVE :: hunit, munit, sunit, vunit
@@ -1213,7 +1623,7 @@ SUBROUTINE bmpprt(Unitfg, Lev, Printu, Binu)
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: acnt, i, j
    REAL, DIMENSION((3 * MXCAT) + 123 + (12 * 3)) :: aprint
-   CHARACTER(256), DIMENSION((3 * MXCAT) + 123 + (12 * 3)) :: chead
+   CHARACTER(256), ALLOCATABLE, DIMENSION(:) :: chead
    INTEGER, DIMENSION((3 * MXCAT) + 123 + (12 * 3)) :: clen
    CHARACTER(12), DIMENSION(7) :: cnames
    CHARACTER(20) :: conname
@@ -1248,6 +1658,8 @@ SUBROUTINE bmpprt(Unitfg, Lev, Printu, Binu)
 
    !     initialize array counter for binary printout, store variable
    !     names in local strings for use in building binary headers
+   ALLOCATE(chead((3 * MXCAT) + 123 + (12 * 3)))
+
    acnt = 0
 
    IF (Printu > 0 .AND. PFlag(1) <= Lev) THEN
@@ -1822,8 +2234,21 @@ END SUBROUTINE bmpprt
 
 
 SUBROUTINE bprint
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cbmpr, ONLY: &
+         bivl, &
+         bmpbfg, &
+         bmpid, &
+         bmpno, &
+         bmppfg, &
+         bunit, &
+         datim, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         pivl, &
+         pivlno, &
+         punit
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes and produce printed output for BMPRAC module.
@@ -1834,9 +2259,6 @@ SUBROUTINE bprint
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION BMPR2 + + +
-
-   INCLUDE 'CBMPR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i1, i2, i3, i4, i5
@@ -1909,7 +2331,7 @@ SUBROUTINE bprint
                IF (printu > 0 .AND. BMppfg <= 3) THEN
                   WRITE(printu, 99002) BMpno, BMpid, (DAtim(j), j = 1, 3)
                   99002 FORMAT("1", //, " BMP SCENARIO NO.", i4, 15X, 20X, 5A4, 30X, &
-                        "REPORT FOR DAY ",&
+                        "REPORT FOR DAY ", &
                         & i4, "/", i2, "/", i2)
                END IF
                CALL bmpprt(unitfg, i3, printu, binu)

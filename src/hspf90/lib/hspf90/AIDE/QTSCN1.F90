@@ -1,23 +1,23 @@
 !     qtscn1.f 2.1 9/4/91
 
 SUBROUTINE qrespm(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Ival, Rval, Cval, Tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts a user for a response that contains any
    !  combination of integer, decimal and character strings.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Cnum
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER, DIMENSION(Inum) :: Ival
-   REAL, DIMENSION(Rnum) :: Rval
-   INTEGER, DIMENSION(Cnum, 3) :: Cval
-   CHARACTER(1), DIMENSION(80) :: Tbuff
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Inum), INTENT(INOUT) :: Ival
+   REAL, DIMENSION(Rnum), INTENT(INOUT) :: Rval
+   INTEGER, DIMENSION(Cnum, 3), INTENT(INOUT) :: Cval
+   CHARACTER(1), DIMENSION(80), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of users message file
@@ -68,7 +68,7 @@ END SUBROUTINE qrespm
 
 
 SUBROUTINE qrespx(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Ival, Rval, Cval, Tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts a user for a response that contains any
@@ -76,16 +76,16 @@ SUBROUTINE qrespx(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Ival, Rval, Cval, Tbuff)
    !  existing TBUFF for initial values.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Cnum
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER, DIMENSION(Inum) :: Ival
-   REAL, DIMENSION(Rnum) :: Rval
-   INTEGER, DIMENSION(Cnum, 3) :: Cval
-   CHARACTER(1), DIMENSION(80) :: Tbuff
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Inum), INTENT(INOUT) :: Ival
+   REAL, DIMENSION(Rnum), INTENT(INOUT) :: Rval
+   INTEGER, DIMENSION(Cnum, 3), INTENT(INOUT) :: Cval
+   CHARACTER(1), DIMENSION(80), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of users message file
@@ -135,7 +135,7 @@ END SUBROUTINE qrespx
 
 
 SUBROUTINE qrescn(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Nrow, Scnfg, Ival, Rval, Cval, Tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts a user for a response that contains any
@@ -143,18 +143,18 @@ SUBROUTINE qrescn(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Nrow, Scnfg, Ival, Rval,
    !  be called with many rows of data and used in screen mode.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Scnfg
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
-   INTEGER, DIMENSION(Cnum, 3, Nrow) :: Cval
-   CHARACTER(1), DIMENSION(80, Nrow) :: Tbuff
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, INTENT(IN) :: Scnfg
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(INOUT) :: Ival
+   REAL, DIMENSION(Rnum, Nrow), INTENT(INOUT) :: Rval
+   INTEGER, DIMENSION(Cnum, 3, Nrow), INTENT(INOUT) :: Cval
+   CHARACTER(1), DIMENSION(80, Nrow), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of users message file
@@ -209,8 +209,8 @@ END SUBROUTINE qrescn
 
 
 SUBROUTINE qrescx(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Nrow, Scnfg, Ival, Rval, Cval, Tbuff)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts a user for a response that contains any
@@ -219,18 +219,18 @@ SUBROUTINE qrescx(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Nrow, Scnfg, Ival, Rval,
    !  rows of data and used in screen mode.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Scnfg
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
-   INTEGER, DIMENSION(Cnum, 3, Nrow) :: Cval
-   CHARACTER(1), DIMENSION(80, Nrow) :: Tbuff
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, INTENT(IN) :: Scnfg
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(INOUT) :: Ival
+   REAL, DIMENSION(Rnum, Nrow), INTENT(INOUT) :: Rval
+   INTEGER, DIMENSION(Cnum, 3, Nrow), INTENT(INOUT) :: Cval
+   CHARACTER(1), DIMENSION(80, Nrow), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of users message file
@@ -284,10 +284,10 @@ SUBROUTINE qrescx(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Nrow, Scnfg, Ival, Rval,
 END SUBROUTINE qrescx
 
 
-SUBROUTINE qrescd(Messfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival, Rval, Dval, Cval,&
+SUBROUTINE qrescd(Messfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival, Rval, Dval, Cval, &
       & Tbuff)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts a user for a response that contains any
@@ -296,20 +296,20 @@ SUBROUTINE qrescd(Messfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival,
    !  screen mode.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Dnum
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER :: Messfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Scnfg
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
-   INTEGER, DIMENSION(Cnum, 3, Nrow) :: Cval
-   CHARACTER(1), DIMENSION(80, Nrow) :: Tbuff
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, INTENT(IN) :: Scnfg
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(INOUT) :: Ival
+   REAL, DIMENSION(Rnum, Nrow), INTENT(INOUT) :: Rval
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(INOUT) :: Dval
+   INTEGER, DIMENSION(Cnum, 3, Nrow), INTENT(INOUT) :: Cval
+   CHARACTER(1), DIMENSION(80, Nrow), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number of users message file
@@ -368,10 +368,10 @@ SUBROUTINE qrescd(Messfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival,
 END SUBROUTINE qrescd
 
 
-SUBROUTINE qrescr(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival, Rval, Dval, Cval,&
+SUBROUTINE qrescr(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival, Rval, Dval, Cval, &
       & Tbuff)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts a user for a response that contains any
@@ -380,20 +380,20 @@ SUBROUTINE qrescr(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival,
    !  with many rows of data and used in screen mode.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Dnum
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Scnfg
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
-   INTEGER, DIMENSION(Cnum, 3, Nrow) :: Cval
-   CHARACTER(1), DIMENSION(80, Nrow) :: Tbuff
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, INTENT(IN) :: Scnfg
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(INOUT) :: Ival
+   REAL, DIMENSION(Rnum, Nrow), INTENT(INOUT) :: Rval
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(INOUT) :: Dval
+   INTEGER, DIMENSION(Cnum, 3, Nrow), INTENT(INOUT) :: Cval
+   CHARACTER(1), DIMENSION(80, Nrow), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of users message file
@@ -448,10 +448,12 @@ SUBROUTINE qrescr(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival,
 END SUBROUTINE qrescr
 
 
-SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen, Ival, Rval, Dval,&
+SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen, Ival, Rval, Dval, &
       & Cval, Tbuff)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts a user for a response that contains any
@@ -460,21 +462,21 @@ SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen,
    !  with many rows of data and used in screen mode.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Dnum
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER :: Tlen
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Scnfg
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
-   INTEGER, DIMENSION(Cnum, 3, Nrow) :: Cval
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Tbuff
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, INTENT(IN) :: Scnfg
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(INOUT) :: Ival
+   REAL, DIMENSION(Rnum, Nrow), INTENT(INOUT) :: Rval
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(INOUT) :: Dval
+   INTEGER, DIMENSION(Cnum, 3, Nrow), INTENT(INOUT) :: Cval
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of users message file
@@ -508,12 +510,9 @@ SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen,
 
    !  + + + COMMON BLOCKS + + +
    !  INCLUDE 'COLOR.INC'
-   !  INCLUDE 'CQRSP.INC'
 
    INCLUDE 'PMESFL.INC'
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -563,7 +562,7 @@ SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen,
          END DO
 
          !           put TBUFF values in data arrays
-         IF (lenstr(Tlen, Tbuff(1, 1)) > 0) CALL zfilvl(class, Nrow, Tlen, Tbuff, Nrow, Inum, Rnum, &
+         IF (lenstr(Tlen, Tbuff(1, 1)) > 0) CALL zfilvl(class, Nrow, Tlen, Tbuff, Nrow, Inum, Rnum,&
                & Dnum, Cnum, NFlds, lcol, FLen, llin, FTyp, FDval, CCnt, lmxrsl, RSpstr, APos, Ival&
                , &
                & Rval, Dval, Cval)
@@ -619,7 +618,11 @@ END SUBROUTINE qrescz
 
 
 SUBROUTINE colini
-   IMPLICIT NONE
+   USE hspf_screen_color_state, ONLY: &
+         frs, &
+         bks, &
+         colarr
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine initializes the colors to be used in the program
@@ -629,7 +632,6 @@ SUBROUTINE colini
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COLOR.INC'
 
    !  + + + SAVES + + +
 
@@ -662,35 +664,36 @@ SUBROUTINE colini
 END SUBROUTINE colini
 
 
-SUBROUTINE qscset(Inum, Rnum, Dnum, Cnum, Nmflds, Uimin, Uimax, Uidef, Urmin, Urmax, Urdef, Udmin,&
+SUBROUTINE qscset(Inum, Rnum, Dnum, Cnum, Nmflds, Uimin, Uimax, Uidef, Urmin, Urmax, Urdef, Udmin, &
       & Udmax, Uddef, Vlinfg, Uccnt, Ucdef, Ustrln, Urspst)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_screen_field_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  routine to set common block values for full screen limits as
    !  defined by user (bypassing assignment from message file)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Dnum
-   INTEGER :: Cnum
-   INTEGER :: Nmflds
-   INTEGER, DIMENSION(Inum) :: Uimin
-   INTEGER, DIMENSION(Inum) :: Uimax
-   INTEGER, DIMENSION(Inum) :: Uidef
-   REAL, DIMENSION(Rnum) :: Urmin
-   REAL, DIMENSION(Rnum) :: Urmax
-   REAL, DIMENSION(Rnum) :: Urdef
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Udmin
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Udmax
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Uddef
-   INTEGER, DIMENSION(Nmflds) :: Vlinfg
-   INTEGER, DIMENSION(Nmflds) :: Uccnt
-   INTEGER, DIMENSION(Cnum) :: Ucdef
-   INTEGER, DIMENSION(Nmflds) :: Ustrln
-   CHARACTER(1), DIMENSION(*) :: Urspst
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Nmflds
+   INTEGER, DIMENSION(Inum), INTENT(IN) :: Uimin
+   INTEGER, DIMENSION(Inum), INTENT(IN) :: Uimax
+   INTEGER, DIMENSION(Inum), INTENT(IN) :: Uidef
+   REAL, DIMENSION(Rnum), INTENT(IN) :: Urmin
+   REAL, DIMENSION(Rnum), INTENT(IN) :: Urmax
+   REAL, DIMENSION(Rnum), INTENT(IN) :: Urdef
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(IN) :: Udmin
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(IN) :: Udmax
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(IN) :: Uddef
+   INTEGER, DIMENSION(Nmflds), INTENT(IN) :: Vlinfg
+   INTEGER, DIMENSION(Nmflds), INTENT(IN) :: Uccnt
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Ucdef
+   INTEGER, DIMENSION(Nmflds), INTENT(IN) :: Ustrln
+   CHARACTER(1), DIMENSION(*), INTENT(IN) :: Urspst
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields
@@ -717,7 +720,6 @@ SUBROUTINE qscset(Inum, Rnum, Dnum, Cnum, Nmflds, Uimin, Uimax, Uidef, Urmin, Ur
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -762,8 +764,8 @@ END SUBROUTINE qscset
 
 
 SUBROUTINE qscsti(Inum, Ipos, Uimin, Uimax, Uidef)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set common block Integer values for full screen limits as
@@ -787,7 +789,6 @@ SUBROUTINE qscsti(Inum, Ipos, Uimin, Uimax, Uidef)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -818,8 +819,8 @@ END SUBROUTINE qscsti
 
 
 SUBROUTINE qscstr(Rnum, Rpos, Urmin, Urmax, Urdef)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set common block Real values for full screen limits as
@@ -843,7 +844,6 @@ SUBROUTINE qscstr(Rnum, Rpos, Urmin, Urmax, Urdef)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -874,8 +874,9 @@ END SUBROUTINE qscstr
 
 
 SUBROUTINE qscstd(Dnum, Dpos, Udmin, Udmax, Uddef)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_screen_field_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set common block Double Precision values for full screen limits as
@@ -899,7 +900,6 @@ SUBROUTINE qscstd(Dnum, Dpos, Udmin, Udmax, Uddef)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -930,8 +930,8 @@ END SUBROUTINE qscstd
 
 
 SUBROUTINE qscstc(Cnum, Cpos, Ucdef)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set common block Character order defaults for full screen limits as
@@ -951,7 +951,6 @@ SUBROUTINE qscstc(Cnum, Cpos, Ucdef)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -982,8 +981,9 @@ END SUBROUTINE qscstc
 
 
 SUBROUTINE qscstv(Nmflds, Fpos, Vlinfg, Uccnt, Ustrln, Urspln, Urspst)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set valid/invalid common block values for full screen limits as
@@ -991,12 +991,12 @@ SUBROUTINE qscstv(Nmflds, Fpos, Vlinfg, Uccnt, Ustrln, Urspln, Urspst)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Nmflds
-   INTEGER, INTENT(IN) :: Urspln
    INTEGER, INTENT(IN) :: Fpos
    INTEGER, INTENT(IN), DIMENSION(Nmflds) :: Vlinfg
    INTEGER, INTENT(IN), DIMENSION(Nmflds) :: Uccnt
    INTEGER, INTENT(IN), DIMENSION(Nmflds) :: Ustrln
-   CHARACTER(1), DIMENSION(Urspln) :: Urspst
+   INTEGER, INTENT(IN) :: Urspln
+   CHARACTER(1), DIMENSION(Urspln), INTENT(IN) :: Urspst
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  NMFLDS - number of fields for this screen
@@ -1011,8 +1011,6 @@ SUBROUTINE qscstv(Nmflds, Fpos, Vlinfg, Uccnt, Ustrln, Urspln, Urspst)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1158,20 +1156,22 @@ END SUBROUTINE qscstv
 
 
 SUBROUTINE queset(Uquest)
-   IMPLICIT NONE
+   USE hspf_response_state, ONLY: &
+         quinit, &
+         quest
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  routine to set common block value for full screen question
    !  as defined by user (bypassing assignment from message file)
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(1), DIMENSION(78) :: Uquest
+   CHARACTER(1), DIMENSION(78), INTENT(IN) :: Uquest
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UQUEST - user defined question for full screen
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CQRSP.INC'
 
    !  + + + SAVES + + +
 
@@ -1202,16 +1202,17 @@ END SUBROUTINE queset
 
 
 SUBROUTINE hlpset(Messfl, Sclu, Sgrp, Class)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set help for a screen from a cluster besides the
    !  one for that screen
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
    INTEGER, INTENT(IN) :: Class
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1221,7 +1222,6 @@ SUBROUTINE hlpset(Messfl, Sclu, Sgrp, Class)
    !  CLASS  - type of screen containing help message
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1264,8 +1264,8 @@ END SUBROUTINE hlpset
 
 
 SUBROUTINE initm(Inum, Rnum, Cnum, Ival, Rval, Cval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Initialize the integer, real, and character arguments
@@ -1273,12 +1273,12 @@ SUBROUTINE initm(Inum, Rnum, Cnum, Ival, Rval, Cval)
    !  Minimum number for each type of response is 1.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Cnum
-   INTEGER, DIMENSION(Inum) :: Ival
-   REAL, DIMENSION(Rnum) :: Rval
-   INTEGER, DIMENSION(Cnum, 3) :: Cval
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Inum), INTENT(IN) :: Ival
+   REAL, DIMENSION(Rnum), INTENT(IN) :: Rval
+   INTEGER, DIMENSION(Cnum, 3), INTENT(OUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer responses (minimum of 1)
@@ -1322,8 +1322,8 @@ END SUBROUTINE initm
 
 
 SUBROUTINE initmd(Inum, Rnum, Dnum, Cnum, Ival, Rval, Dval, Cval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Initialize the integer, real, double precision, and
@@ -1331,14 +1331,14 @@ SUBROUTINE initmd(Inum, Rnum, Dnum, Cnum, Ival, Rval, Dval, Cval)
    !  QRESCZ).  Minimum number for each type of response is 1.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Rnum
-   INTEGER :: Dnum
-   INTEGER :: Cnum
-   INTEGER, DIMENSION(Inum) :: Ival
-   REAL, DIMENSION(Rnum) :: Rval
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Dval
-   INTEGER, DIMENSION(Cnum, 3) :: Cval
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Inum), INTENT(IN) :: Ival
+   REAL, DIMENSION(Rnum), INTENT(IN) :: Rval
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(IN) :: Dval
+   INTEGER, DIMENSION(Cnum, 3), INTENT(OUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer responses (minimum of 1)

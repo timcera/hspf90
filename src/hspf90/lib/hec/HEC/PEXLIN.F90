@@ -1,10 +1,8 @@
 SUBROUTINE pexlin
-   IMPLICIT NONE
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PLFLAG.H'
+   USE hec_pint_state
+   USE hec_pchar_state
+   USE hec_plflag_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Local variable declarations
    !

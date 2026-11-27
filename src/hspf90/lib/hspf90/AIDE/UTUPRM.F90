@@ -1,10 +1,10 @@
 !
 
 SUBROUTINE anprgt(Prmind, Prmval)
-   IMPLICIT NONE
-   INCLUDE 'PMXPRM.INC'
+   USE hspf_user_parameter_state, ONLY: uprmct, &
+         uparms
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMESFL.INC'
-   INCLUDE 'CUSRPM.INC'
    !
    ! Dummy argument declarations
    !
@@ -67,7 +67,7 @@ END SUBROUTINE anprgt
 
 SUBROUTINE anprrd(Messfl, Uprmct, Uparms)
 
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    INCLUDE 'PMXPRM.INC'
 
@@ -228,13 +228,13 @@ SUBROUTINE anprrd(Messfl, Uprmct, Uparms)
 
 
 SUBROUTINE glvini(Aprmgp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  initialize global values from message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Aprmgp
+   INTEGER, INTENT(IN) :: Aprmgp
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  APRMGP - Group containing global values

@@ -1,5 +1,5 @@
 SUBROUTINE hec_abort
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Local variable declarations
    !

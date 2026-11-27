@@ -1,21 +1,16 @@
 SUBROUTINE pgtlin(Leof)
-   IMPLICIT NONE
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PMENU.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PTAB.H'
-   INCLUDE 'PCCDEF.H'
+   USE hec_getline_state, ONLY: &
+         LBoot
+   USE hec_plot_state, ONLY: LPsetp
+   USE hec_pnums_state
+   USE hec_pfiles_state
+   USE hec_plflag_state
+   USE hec_pint_state
+   USE hec_pchar_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: DIe, LBoot, LFtime, LPsetp, LTabex
-   COMMON /die / DIe
-   COMMON /gtline/ LBoot, LFtime
-   COMMON /plset / LPsetp
-   COMMON /tabexi/ LTabex
    !
    ! Dummy argument declarations
    !

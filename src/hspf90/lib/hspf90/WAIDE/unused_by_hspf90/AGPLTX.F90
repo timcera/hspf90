@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE optnax(Xtype, Ytype, Alen, Opt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -75,7 +75,7 @@ END SUBROUTINE optnax
 
 
 SUBROUTINE pltiti(Loc, Row, Long, Ltxt, Text, Buffer)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -150,7 +150,7 @@ END SUBROUTINE pltiti
 
 
 SUBROUTINE pltito(Loc, Row, Long, Ltxt, Buffer, Text)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -212,7 +212,7 @@ END SUBROUTINE pltito
 
 
 SUBROUTINE plscli(Type, Ipt, Rpts, Rpta, Imin, Imax, Idef, Rmin, Rmax, Rdef)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -300,7 +300,7 @@ END SUBROUTINE plscli
 
 
 SUBROUTINE scalem(Type, Scle, Nvar, Which, Ymin, Ymax, Plmn, Plmx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,5 +1,5 @@
 SUBROUTINE pfind(Lfn, String, Line1, Up, Found, Idsp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,12 +1,11 @@
 SUBROUTINE dcdltr(R1, Nr1, Iprec, Base, Lbase, Icmval, Ncmval, Kcmval, Ibbyte, Isize, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: &
+         NCpw
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(8) :: IWds
-   INTEGER :: NCmw, NCpw
-   COMMON /words / NCmw, NCpw, IWds
    !
    ! Dummy argument declarations
    !
@@ -304,7 +303,7 @@ SUBROUTINE dcdltr(R1, Nr1, Iprec, Base, Lbase, Icmval, Ncmval, Kcmval, Ibbyte, I
 
       IF ((R1(i)/=-901.0) .AND. (R1(i)/=-902.0)) THEN
          rtmp = anint(R1(i) * rexp) / rexp
-         i2tmp = anint((rtmp - rmin) * rexp)
+         i2tmp = INT(anint((rtmp - rmin) * rexp), KIND=KIND(i2tmp))
       END IF
 
       rsav = R1(i)

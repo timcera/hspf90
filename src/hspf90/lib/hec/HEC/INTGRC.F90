@@ -1,5 +1,5 @@
 SUBROUTINE intgrc(Numb, Cline, Nbeg, Nlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

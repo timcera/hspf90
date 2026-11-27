@@ -1,12 +1,12 @@
 SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdsscz_state
+   USE hec_zdssnz_state
+   USE hec_zdsslz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -82,7 +82,7 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
       Istat = -1
       IF (MLevel >= 1) WRITE(MUnit, 99002) Kbuff1, Kbuff2
       99002 FORMAT(/, " -----DSS---ZCOREC:  ERROR;  Null length buffer(s)", &
-            " supplied for copy", /&
+            " supplied for copy", / &
             , &
             &" Buffer Sizes:", 2I8, /)
    ELSE

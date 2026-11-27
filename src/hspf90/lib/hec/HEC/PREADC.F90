@@ -1,6 +1,6 @@
 SUBROUTINE preadc(Iscrt, Clin1, Ientry)
-   IMPLICIT NONE
-   INCLUDE 'PNUMS.H'
+   USE hec_pnums_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -24,6 +24,6 @@ SUBROUTINE preadc(Iscrt, Clin1, Ientry)
    IKb = Iscrt
    CALL pmain(Iscrt, Clin1, clin2, Ientry)
    IKb = ioldkb
-   IF (Ientry == -1) RETURN 1
+   IF (Ientry == -1) RETURN
 
 END SUBROUTINE preadc

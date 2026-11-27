@@ -1,6 +1,6 @@
 SUBROUTINE dmreal(R, Ibgelm, Nelms, Icmval, Ncmval, Kcmval, Ih, Nh, Istat, Iskm)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE sspeci(Messfl, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXCLS.INC'
    !
    ! Dummy argument declarations
@@ -279,7 +279,7 @@ END SUBROUTINE sspeci
 
 
 SUBROUTINE sgscbf(Messfl, Sclu, Clid, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    !
    ! Dummy argument declarations
@@ -434,7 +434,7 @@ END SUBROUTINE sgscbf
 
 
 SUBROUTINE clalls(Messfl, Sclu, Clid, Seluns)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    !
    ! Dummy argument declarations
@@ -496,7 +496,7 @@ END SUBROUTINE clalls
 
 
 SUBROUTINE sgntxt(Dsnid, Obuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

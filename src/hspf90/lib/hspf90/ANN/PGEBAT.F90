@@ -2,14 +2,13 @@
 
 SUBROUTINE gnmexe(Wdmsfl, Dsn, Opt, Nin, Tstep, Tunit, Strt, Stpp, Tblsiz, C1, C2, K1, Errflg, &
       & Sum, Kount)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PGNSIZ.INC'
 
    !  + + + PURPOSE + + +
    !     Perform the specified math compuations in Timeseries Generate.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Tblsiz
    INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN), DIMENSION(3) :: Dsn
    INTEGER, INTENT(IN) :: Opt
@@ -18,6 +17,7 @@ SUBROUTINE gnmexe(Wdmsfl, Dsn, Opt, Nin, Tstep, Tunit, Strt, Stpp, Tblsiz, C1, C
    INTEGER, INTENT(IN) :: Tunit
    INTEGER, INTENT(IN), DIMENSION(6) :: Strt
    INTEGER, INTENT(IN), DIMENSION(6) :: Stpp
+   INTEGER, INTENT(IN) :: Tblsiz
    REAL, INTENT(IN), DIMENSION(Tblsiz) :: C1
    REAL, INTENT(IN), DIMENSION(Tblsiz) :: C2
    INTEGER, INTENT(IN) :: K1
@@ -64,7 +64,7 @@ SUBROUTINE gnmexe(Wdmsfl, Dsn, Opt, Nin, Tstep, Tunit, Strt, Stpp, Tblsiz, C1, C
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   REAL, DIMENSION(NSIZ) :: bufin1, bufin2, bufout
+   REAL, ALLOCATABLE, DIMENSION(:) :: bufin1, bufin2, bufout
    INTEGER, DIMENSION(6) :: date, datet
    INTEGER :: dtovwr, dtran, grp, i, i1, i6, n, nget, ngot, nval, qfgi, qfgo, retcod, saind, salen
 
@@ -80,6 +80,8 @@ SUBROUTINE gnmexe(Wdmsfl, Dsn, Opt, Nin, Tstep, Tunit, Strt, Stpp, Tblsiz, C1, C
    !  + + + STATEMENT INCLUDES + + +
 
    !  + + + END SPECIFICATIONS + + +
+
+   ALLOCATE(bufin1(NSIZ), bufin2(NSIZ), bufout(NSIZ))
 
    i1 = 1
    i6 = 6
@@ -159,7 +161,7 @@ END SUBROUTINE gnmexe
 
 
 SUBROUTINE gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, Dtran, Tstep, Tunit, Crtflg, Cmpflg, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PGNSIZ.INC'
 
    !  + + + PURPOSE + + +
@@ -210,7 +212,7 @@ SUBROUTINE gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, Dtran, Tstep, Tunit, Crtflg
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   REAL, DIMENSION(NSIZ) :: buff
+   REAL, ALLOCATABLE, DIMENSION(:) :: buff
    INTEGER, DIMENSION(6) :: date, daten, datet
    INTEGER :: dsn1, dsn2, dtovwr, grp, grpi, grpo, i, i1, i6, ilen, ind, n, nget, ngot, nval, &
          & qfgi, qfgo, retc, wdmfl1, wdmfl2
@@ -223,12 +225,14 @@ SUBROUTINE gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, Dtran, Tstep, Tunit, Crtflg
    !  + + + DATA INITIALIZATIONS + + +
 
    !  + + + EXTERNALS + + +
-   EXTERNAL copyi, timadd, timdif, tsbget, tsbtim, tsbwds, wdbsai, wdbsgi, wddscl, wdtput, wid2ud,&
+   EXTERNAL copyi, timadd, timdif, tsbget, tsbtim, tsbwds, wdbsai, wdbsgi, wddscl, wdtput, wid2ud, &
          & wtegrp
 
    !  + + + STATEMENT INCLUDES + + +
 
    !  + + + END SPECIFICATIONS + + +
+
+   ALLOCATE(buff(NSIZ))
 
    i1 = 1
    i6 = 6
@@ -365,7 +369,7 @@ END SUBROUTINE gnttrn
 
 
 SUBROUTINE gmanex(Messfl, Wdmsfl, Dsn, Tstep, Tunit, Strt, Stpp, Interp, C1, Errcod, Crecod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PGNSIZ.INC'
 
    !  + + + PURPOSE + + +
@@ -404,7 +408,7 @@ SUBROUTINE gmanex(Messfl, Wdmsfl, Dsn, Tstep, Tunit, Strt, Stpp, Interp, C1, Err
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   REAL, DIMENSION(NSIZ) :: buffer
+   REAL, ALLOCATABLE, DIMENSION(:) :: buffer
    REAL, DIMENSION(1) :: c2
    INTEGER, DIMENSION(6) :: date
    INTEGER :: drec, dtovwr, dtran, i, i0, i6, ilen, ind, ldsn, lwdmfl, nget, nval, qfgo, retcod
@@ -418,12 +422,14 @@ SUBROUTINE gmanex(Messfl, Wdmsfl, Dsn, Tstep, Tunit, Strt, Stpp, Interp, C1, Err
    !  + + + DATA INITIALIZATIONS + + +
 
    !  + + + EXTERNALS + + +
-   EXTERNAL copyi, timbak, timdif, tsbget, tsbtim, tsbwds, wdbcrl, wdbsai, wddsck, wdtput, wid2ud,&
+   EXTERNAL copyi, timbak, timdif, tsbget, tsbtim, tsbwds, wdbcrl, wdbsai, wddsck, wdtput, wid2ud, &
          & zipr
 
    !  + + + STATEMENT INCLUDES + + +
 
    !  + + + END SPECIFICATIONS + + +
+
+   ALLOCATE(buffer(NSIZ))
 
    i0 = 0
    i6 = 6
@@ -524,7 +530,7 @@ END SUBROUTINE gmanex
 
 
 SUBROUTINE ckbdry(Date, Tsstep, Tcode, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine is used to check that a date and time step will

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE addbat(Messfl, Sclu, Tgrp, Idno, Iprmpt, Tname, Srec, Erec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -150,7 +150,7 @@ END SUBROUTINE addbat
 
 
 SUBROUTINE delblk(Idno)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -196,7 +196,7 @@ END SUBROUTINE delblk
 
 
 SUBROUTINE comuci(Key, Ucibf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -253,7 +253,7 @@ END SUBROUTINE comuci
 
 
 SUBROUTINE chkadj(Messfl, Sclu, Sgrp, Srtflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -305,7 +305,7 @@ END SUBROUTINE chkadj
 
 
 SUBROUTINE adjlen(Adjflg, Strg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -362,7 +362,7 @@ END SUBROUTINE adjlen
 
 
 SUBROUTINE getdep(Depsum)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -418,7 +418,7 @@ END SUBROUTINE getdep
 
 
 SUBROUTINE addopb(Idno, Tname, Srec, Erec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -511,7 +511,7 @@ END SUBROUTINE addopb
 
 
 SUBROUTINE addfil(Fname, Ifun)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -584,7 +584,7 @@ END SUBROUTINE addfil
 
 
 SUBROUTINE gfilnm(Ifun, Fname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -646,7 +646,7 @@ END SUBROUTINE gfilnm
 
 
 SUBROUTINE pfilnm(Ifun, Fname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -713,7 +713,7 @@ END SUBROUTINE pfilnm
 
 
 SUBROUTINE delfil(Ifun)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -774,7 +774,7 @@ END SUBROUTINE delfil
 
 
 SUBROUTINE getml(Idtype, Mlno)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1048,7 +1048,7 @@ END SUBROUTINE getml
 
 
 SUBROUTINE defml(Idtype, Mlno)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1213,7 +1213,7 @@ END SUBROUTINE defml
 
 
 SUBROUTINE delml(Mlno)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1316,7 +1316,7 @@ END SUBROUTINE delml
 
 
 SUBROUTINE gtins(Init, Idno, Rorb, Ctxt, Rarea)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1377,7 +1377,7 @@ SUBROUTINE gtins(Init, Idno, Rorb, Ctxt, Rarea)
       Loop_1_1: DO
          !         look for this reach or bmprac
          IF ((ucibf(44:49) == "RCHRES" .AND. Rorb == 1) .OR. (ucibf(44:49) == "BMPRAC" .AND. Rorb &
-               == 2))&
+               == 2)) &
                & THEN
             !           check to see if this is the right r or b
             READ(ucibf, 99001) itmp
@@ -1411,7 +1411,7 @@ END SUBROUTINE gtins
 
 
 SUBROUTINE pbmpar(Cinop, Inid, Rarea, Coutop, Outid, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1563,7 +1563,7 @@ END SUBROUTINE pbmpar
 
 
 SUBROUTINE delbmp(Bmpid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1610,7 +1610,7 @@ END SUBROUTINE delbmp
 
 
 SUBROUTINE addbmp(Messfl, Bmpid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,6 +1,12 @@
 SUBROUTINE patemp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplat, ONLY: &
+         airtmp, &
+         eldat, &
+         lapse, &
+         messu, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input to the atemp section of module perlnd or implnd
@@ -11,10 +17,6 @@ SUBROUTINE patemp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION ATEMP1 + + +
-
-   INCLUDE 'CPLAT.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -89,8 +91,24 @@ END SUBROUTINE patemp
 
 
 SUBROUTINE atemp(Optyp)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplat, ONLY: &
+         airtmp, &
+         airts, &
+         datim, &
+         delt, &
+         eldat, &
+         gatfp, &
+         gatmp, &
+         hr, &
+         hrfg, &
+         ivl1, &
+         lapse, &
+         lsno, &
+         messu, &
+         msgfl, &
+         preca, &
+         precfp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Correct air temperature for elevation difference.
@@ -105,9 +123,6 @@ SUBROUTINE atemp(Optyp)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION ATEMP2 + + +
-
-   INCLUDE 'CPLAT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: secnam
@@ -173,8 +188,14 @@ END SUBROUTINE atemp
 
 
 SUBROUTINE airprt(Unitfg, Lev, Printu, Operfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplat, ONLY: &
+         airtmp, &
+         bflag, &
+         datim, &
+         gatmp, &
+         lsno, &
+         pflag
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, and produce
@@ -196,9 +217,6 @@ SUBROUTINE airprt(Unitfg, Lev, Printu, Operfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION ATEMP2 + + +
-
-   INCLUDE 'CPLAT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -306,8 +324,13 @@ END SUBROUTINE airprt
 
 
 SUBROUTINE airtpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplat, ONLY: &
+         airtfp, &
+         airtmp, &
+         ivl1
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section ATEMP.
@@ -318,9 +341,6 @@ SUBROUTINE airtpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION ATEMP2 + + +
-
-   INCLUDE 'CPLAT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

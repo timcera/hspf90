@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE pltone
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -10,7 +10,7 @@ SUBROUTINE pltone
    REAL :: botom, rmax1, sf, stdev, xp, ymlen, yp
    INTEGER :: i, i0, i1, idum, itm, k, legnds, lftrt, maxx, maxy, minx, miny, nchk, porr
    EXTERNAL addtxt, araxis, auxaxe, axaxis, gpsszb, gschh, gsfaci, gsln, gsplci, gspmci, gstxci, &
-         & gstxp, legndc, lgaxis, lxaxis, matchl, pbaxis, pltitl, rhtbdr, tmaxis, tmcrvm, tmcrvp,&
+         & gstxp, legndc, lgaxis, lxaxis, matchl, pbaxis, pltitl, rhtbdr, tmaxis, tmcrvm, tmcrvp, &
          & vrtbar, xycurv
    !
    ! End of declarations
@@ -237,7 +237,7 @@ END SUBROUTINE pltone
 
 
 SUBROUTINE tmcrvp(K)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'CPLOT.INC'
@@ -598,7 +598,7 @@ END SUBROUTINE tmcrvp
 
 
 SUBROUTINE tmcrvm(K)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'CPLOT.INC'
@@ -877,7 +877,7 @@ END SUBROUTINE tmcrvm
 
 
 SUBROUTINE parrow(X, Y, Siz, Dir)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -989,7 +989,7 @@ END SUBROUTINE parrow
 
 
 SUBROUTINE vrtbar(K)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'CPLOT.INC'
@@ -1190,7 +1190,7 @@ END SUBROUTINE vrtbar
 
 
 SUBROUTINE xycurv(K, Isymsz)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'CPLOT.INC'
@@ -1207,7 +1207,7 @@ SUBROUTINE xycurv(K, Isymsz)
    !
    ! Local variable declarations
    !
-   REAL :: bxmn, bxmx, bymn, bymx, denom, fac, hgt, slope, symax, symin, x, xinc, xmn, xmx, xtemp,&
+   REAL :: bxmn, bxmx, bymn, bymx, denom, fac, hgt, slope, symax, symin, x, xinc, xmn, xmx, xtemp, &
          & xx, y, yinc, ymn, ymx, ytemp, yy, z
    INTEGER :: clipfg, err, flg, i, i1, j, ks, kx, ky, m, n, pcnt, tr1, tr2
    CHARACTER(1) :: del

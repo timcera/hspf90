@@ -1,6 +1,6 @@
 FUNCTION jliymd(Jul, Iyr, Imon, Iday)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -23,7 +23,7 @@ FUNCTION jliymd(Jul, Iyr, Imon, Iday)
    DATA ibase/693960/
 
    julc = Jul + ibase
-   Iyr = float(julc) / 365.2425
+   Iyr = INT(float(julc) / 365.2425, KIND=KIND(Iyr))
    DO i = 1, 20
       jul2 = iymdjl(Iyr, 1, 1)
       IF (jul2 > Jul) GOTO 100

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE indsop(Messfl, Wdmfl, Fe, Ot, Lpth, Pthnam, Dstype, Dsstat, Dscfrm, Dsninc, Dsn, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -138,7 +138,7 @@ END SUBROUTINE indsop
 
 
 SUBROUTINE indslc(Messfl, Lpth, Pthnam, Rtc)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! Dummy argument declarations
@@ -219,7 +219,7 @@ END SUBROUTINE indslc
 
 
 SUBROUTINE indssp(Messfl, Lpth, Pthnam, Dstype, Rtc)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! Dummy argument declarations
@@ -354,7 +354,7 @@ END SUBROUTINE indssp
 
 
 SUBROUTINE indsgt(Messfl, Wdmfl, Fe, Lpth, Pthnam, Dsstat, Dscfrm, Dstype, Dsninc, Dsn, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! PARAMETER definitions
@@ -511,7 +511,7 @@ END SUBROUTINE indsgt
 
 
 SUBROUTINE initbc(Messfl, Abndx, Abname)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PBCATR.INC'
    !
    ! Dummy argument declarations
@@ -582,7 +582,7 @@ END SUBROUTINE initbc
 
 
 SUBROUTINE inoptn(Messfl, Lpth, Pthnam, Optv, Opts, Dsns, Clnd, Rtc)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

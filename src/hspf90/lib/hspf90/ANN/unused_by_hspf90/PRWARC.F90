@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwarc(Messfl, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -64,7 +64,7 @@ END SUBROUTINE prwarc
 
 
 SUBROUTINE prwmim(Messfl, Wdmsfl, Sclu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -86,7 +86,7 @@ SUBROUTINE prwmim(Messfl, Wdmsfl, Sclu)
    INTEGER, DIMENSION(10) :: ival
    REAL, DIMENSION(10) :: rval
    EXTERNAL chrchr, gettxt, pmxcnw, pmxtxi, pmxtxt, prntxt, prwmai, prwmdi, prwmsi, prwmti, &
-         & prwmxi, qfclos, qfopen, qresp, qrespi, wdbsac, wdbsai, wdbsar, wdbsgx, wddsck, wddsdl,&
+         & prwmxi, qfclos, qfopen, qresp, qrespi, wdbsac, wdbsai, wdbsar, wdbsgx, wddsck, wddsdl, &
          & wdlbax, zbldwr, zgtret, zmnsst, zstcma
    !
    ! End of declarations
@@ -433,9 +433,10 @@ END SUBROUTINE prwmim
 
 
 SUBROUTINE prwmex(Messfl, Wdmsfl, Sclu)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32, &
          REAL64
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    INCLUDE 'CDSN.INC'
    INCLUDE 'CDRLOC.INC'
@@ -449,7 +450,7 @@ SUBROUTINE prwmex(Messfl, Wdmsfl, Sclu)
    ! Local variable declarations
    !
    INTEGER :: atans, cnum, dind, dlen, donfg, drec, dsaind, dscoun, dsfrec, dsmxtp, dsn, dsnxt, &
-         & dstype, dtans, exdtfg, expfg, gpflg, i, init, ipau, iret, ival, j, jw, k, l, l1, l2,&
+         & dstype, dtans, exdtfg, expfg, gpflg, i, init, ipau, iret, ival, j, jw, k, l, l1, l2, &
          & len, pfdsn, psa, psaval, psind, resp, retc, retcod, salen, samax, satyp, sgrp, &
          & sucifl, wrtfg
    CHARACTER(1), SAVE :: blnk
@@ -466,7 +467,7 @@ SUBROUTINE prwmex(Messfl, Wdmsfl, Sclu)
    CHARACTER(8) :: pthnam
    REAL :: rval
    EXTERNAL chrchr, datesq, decchr, gettxt, intchr, pmxtxi, prntxt, prwmae, prwmde, prwmme, &
-         & prwmse, prwmte, prwmxe, qfclos, qfopen, qrescz, qresp, qrespm, wdatcp, wddsck, wdsagy,&
+         & prwmse, prwmte, prwmxe, qfclos, qfopen, qrescz, qresp, qrespm, wdatcp, wddsck, wdsagy, &
          & wtfndt, zgtret, zipc, zipi, zstcma
    !
    ! End of declarations
@@ -993,7 +994,7 @@ END SUBROUTINE prwmex
 
 
 SUBROUTINE wdmdmp(Messfl, Wdmsfl, Sclu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1190,7 +1191,7 @@ END SUBROUTINE wdmdmp
 
 
 SUBROUTINE bldwrt(Ilen, Tbuff, Init, Iwrt, Donfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

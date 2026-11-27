@@ -1,6 +1,32 @@
 SUBROUTINE pduran(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cdura, ONLY: datim, &
+         datime, &
+         datims, &
+         delt, &
+         durano, &
+         durat, &
+         gendat, &
+         lcconc, &
+         lcnum, &
+         level, &
+         m, &
+         messu, &
+         msgfl, &
+         nday, &
+         ndur, &
+         nlev, &
+         pivl, &
+         pivlno, &
+         punit, &
+         pyrend, &
+         season, &
+         sesone, &
+         sesons, &
+         uunits
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for the duranl module
@@ -25,10 +51,6 @@ SUBROUTINE pduran(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION DURANL1 + + +
-
-   INCLUDE 'CDURA.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -157,7 +179,7 @@ SUBROUTINE pduran(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    IF (OUtlev > 0) THEN
       WRITE(MEssu, 99002) OPtno
-      99002 FORMAT(/, " FINISHED PROCESSING DURATION ANALYSIS OPERATION NO. ", i5, /, " ", 132(&
+      99002 FORMAT(/, " FINISHED PROCESSING DURATION ANALYSIS OPERATION NO. ", i5, /, " ", 132( &
             "+"))
    END IF
 
@@ -165,8 +187,70 @@ END SUBROUTINE pduran
 
 
 SUBROUTINE duranl(Stivl, Width, Fstcal, Lstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cdura, ONLY: curneg, &
+         curpos, &
+         datim, &
+         datime, &
+         datims, &
+         delt, &
+         dsfp, &
+         durano, &
+         durat, &
+         frqneg, &
+         frqnw, &
+         frqpos, &
+         ivl, &
+         ivl1, &
+         lasneg, &
+         laspos, &
+         lcconc, &
+         lclev, &
+         lcnum, &
+         lcout, &
+         lctiml, &
+         lctsct, &
+         lctsto, &
+         level, &
+         lgtneg, &
+         lgtnw1, &
+         lgtpos, &
+         m, &
+         max, &
+         mean, &
+         messu, &
+         minim, &
+         mneg, &
+         mnw, &
+         mpos, &
+         msgfl, &
+         nday, &
+         ndur, &
+         nlev, &
+         num, &
+         pivl, &
+         pivlno, &
+         prfg, &
+         pt1neg, &
+         pt1nw, &
+         pt1pos, &
+         ptneg, &
+         ptnw, &
+         ptpos, &
+         punit, &
+         pyrend, &
+         sesfg, &
+         sesone, &
+         sesons, &
+         sneg, &
+         snw, &
+         spos, &
+         sqneg, &
+         sqnw, &
+         sqpos, &
+         sum, &
+         sumsq, &
+         title
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     perform duration analysis on a time series
@@ -185,9 +269,6 @@ SUBROUTINE duranl(Stivl, Width, Fstcal, Lstcal)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCK- SCRTCH, VERSION DURANL2 + + +
-
-   INCLUDE 'CDURA.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp
@@ -218,7 +299,7 @@ SUBROUTINE duranl(Stivl, Width, Fstcal, Lstcal)
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
    mxlev = 22
    mxdur = 10
    mxlc = 5
@@ -270,43 +351,43 @@ SUBROUTINE durclc(Mxlev, M, Nlev, Mxdur, Ndur, Mxlc, Lcnum, Stafg, Finfg, Lcout,
       & Lgtneg, Num, Sum, Sumsq, Max, Minim, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, &
       & Frqneg, Sneg, Sqneg, Lctiml, Lctsct, Lctsto, Mnw, Mpos, Mneg, Ptnw, Ptpos, &
       & Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Mean)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     make duration analysis calculations
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mxlev
-   INTEGER :: Mxdur
-   INTEGER :: Mxlc
-   INTEGER :: M
-   INTEGER :: Nlev
-   INTEGER :: Ndur
-   INTEGER :: Lcnum
+   INTEGER, INTENT(IN) :: Mxlev
+   INTEGER, INTENT(IN) :: M
+   INTEGER, INTENT(IN) :: Nlev
+   INTEGER, INTENT(IN) :: Mxdur
+   INTEGER, INTENT(IN) :: Ndur
+   INTEGER, INTENT(IN) :: Mxlc
+   INTEGER, INTENT(IN) :: Lcnum
    INTEGER, INTENT(IN) :: Stafg
    INTEGER, INTENT(IN) :: Finfg
    INTEGER, INTENT(IN) :: Lcout
-   INTEGER :: Punit
-   INTEGER :: Prfg
-   INTEGER, DIMENSION(10) :: Title
-   REAL :: Delt
-   INTEGER :: Durano
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Punit
+   INTEGER, INTENT(IN) :: Prfg
+   INTEGER, INTENT(IN), DIMENSION(10) :: Title
+   REAL, INTENT(IN) :: Delt
+   INTEGER, INTENT(IN) :: Durano
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    REAL, INTENT(IN) :: Value
-   INTEGER, DIMENSION(Mxdur) :: Durat
-   REAL, DIMENSION(Mxlev) :: Level
+   INTEGER, INTENT(IN), DIMENSION(Mxdur) :: Durat
+   REAL, INTENT(IN), DIMENSION(Mxlev) :: Level
    INTEGER, INTENT(INOUT), DIMENSION(Mxdur, Mxlc) :: Lclev
    REAL, INTENT(IN), DIMENSION(Mxdur, Mxlc) :: Lcconc
    INTEGER, INTENT(IN) :: Lcgtlt
-   INTEGER, DIMENSION(5) :: Datims
-   INTEGER, DIMENSION(5) :: Datime
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Datims
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Datime
    INTEGER, INTENT(INOUT) :: Sesfg
    INTEGER, INTENT(INOUT), DIMENSION(5) :: Sesons
    INTEGER, INTENT(INOUT), DIMENSION(5) :: Sesone
    INTEGER, INTENT(INOUT) :: Curpos
    INTEGER, INTENT(INOUT) :: Curneg
-   INTEGER :: Laspos
-   INTEGER :: Lasneg
+   INTEGER, INTENT(INOUT) :: Laspos
+   INTEGER, INTENT(INOUT) :: Lasneg
    INTEGER, INTENT(INOUT), DIMENSION(1) :: Lgtnw1
    INTEGER, INTENT(INOUT), DIMENSION(Mxlev) :: Lgtpos
    INTEGER, INTENT(INOUT), DIMENSION(Mxlev) :: Lgtneg
@@ -315,31 +396,31 @@ SUBROUTINE durclc(Mxlev, M, Nlev, Mxdur, Ndur, Mxlc, Lcnum, Stafg, Finfg, Lcout,
    REAL, INTENT(INOUT) :: Sumsq
    REAL, INTENT(INOUT) :: Max
    REAL, INTENT(INOUT) :: Minim
-   REAL, DIMENSION(Mxdur) :: Frqnw
-   REAL, DIMENSION(Mxdur) :: Snw
-   REAL, DIMENSION(Mxdur) :: Sqnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frqpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Spos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Sqpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frqneg
-   REAL, DIMENSION(Mxdur, Mxlev) :: Sneg
-   REAL, DIMENSION(Mxdur, Mxlev) :: Sqneg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Frqnw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Snw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Sqnw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Frqpos
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Spos
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Sqpos
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Frqneg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Sneg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Sqneg
    INTEGER, INTENT(INOUT), DIMENSION(Mxdur, Mxlc) :: Lctiml
    INTEGER, INTENT(INOUT), DIMENSION(Mxdur, Mxlc) :: Lctsct
    INTEGER, INTENT(INOUT), DIMENSION(Mxlc) :: Lctsto
-   REAL, DIMENSION(Mxdur) :: Mnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Mpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Mneg
-   REAL, DIMENSION(Mxdur) :: Ptnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Ptpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Ptneg
-   REAL, DIMENSION(Mxdur) :: Pt1nw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Pt1pos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Pt1neg
-   REAL, DIMENSION(Mxdur) :: Frevnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frevps
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frevng
-   REAL :: Mean
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Mnw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Mpos
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Mneg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Ptnw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Ptpos
+   REAL, INTENT(OUT), DIMENSION(Mxdur, Mxlev) :: Ptneg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Pt1nw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Pt1pos
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Pt1neg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Frevnw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Frevps
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Frevng
+   REAL, INTENT(INOUT) :: Mean
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MXLEV  - maximum number of levels allowed
@@ -431,9 +512,9 @@ SUBROUTINE durclc(Mxlev, M, Nlev, Mxdur, Ndur, Mxlc, Lcnum, Stafg, Finfg, Lcout,
    i1 = 1
 
    !       first time, need to initialize
-   IF (Stafg == 1) CALL durini(Mxlev, Mxdur, Mxlc, M, Level, Datim, Lcnum, Sesons, Sesone, Laspos,&
+   IF (Stafg == 1) CALL durini(Mxlev, Mxdur, Mxlc, M, Level, Datim, Lcnum, Sesons, Sesone, Laspos, &
          & Lasneg, Lgtnw1, Lgtpos, Lgtneg, Frqnw, Snw, Sqnw, Frqpos, Frqneg, &
-         & Spos, Sneg, Sqpos, Sqneg, Num, Sum, Sumsq, Mean, Max, Minim, Sesfg,&
+         & Spos, Sneg, Sqpos, Sqneg, Num, Sum, Sumsq, Mean, Max, Minim, Sesfg, &
          & Lclev, Lctiml, Lctsct, Lctsto)
 
    IF (Sesfg < 2) THEN
@@ -623,7 +704,7 @@ END SUBROUTINE durclc
 SUBROUTINE durini(Mxlev, Mxdur, Mxlc, M, Level, Datim, Lcnum, Sesons, Sesone, Laspos, Lasneg, &
       & Lgtnw1, Lgtpos, Lgtneg, Frqnw, Snw, Sqnw, Frqpos, Frqneg, Spos, Sneg, Sqpos, &
       & Sqneg, Num, Sum, Sumsq, Mean, Max, Minim, Sesfg, Lclev, Lctiml, Lctsct, Lctsto)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     initialize duration internal variables
@@ -634,10 +715,10 @@ SUBROUTINE durini(Mxlev, Mxdur, Mxlc, M, Level, Datim, Lcnum, Sesons, Sesone, La
    INTEGER, INTENT(IN) :: Mxlc
    INTEGER, INTENT(IN) :: M
    REAL, INTENT(IN), DIMENSION(Mxlev) :: Level
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    INTEGER, INTENT(IN) :: Lcnum
-   INTEGER, DIMENSION(5) :: Sesons
-   INTEGER, DIMENSION(5) :: Sesone
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sesons
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sesone
    INTEGER, INTENT(OUT) :: Laspos
    INTEGER, INTENT(OUT) :: Lasneg
    INTEGER, INTENT(OUT), DIMENSION(1) :: Lgtnw1
@@ -808,15 +889,15 @@ END SUBROUTINE durini
 
 
 SUBROUTINE durdmp(J1, J2, K, Lgth, Ndur, Durat, Freq, S, Sq)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Dump results of duration analysis.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: K
    INTEGER, INTENT(IN) :: J1
    INTEGER, INTENT(IN) :: J2
+   INTEGER, INTENT(IN) :: K
    INTEGER, INTENT(INOUT), DIMENSION(K) :: Lgth
    INTEGER, INTENT(IN) :: Ndur
    INTEGER, INTENT(IN), DIMENSION(10) :: Durat
@@ -892,58 +973,58 @@ SUBROUTINE durfin(Mxdur, Mxlc, Ndur, Mxlev, Nlev, M, Punit, Prfg, Num, Snw, Spos
       & Durat, Title, Delt, Durano, Max, Minim, Lcnum, Lctsto, Datims, Datime, Sesons, &
       & Sesone, Frqnw, Frqpos, Frqneg, Sqnw, Sqpos, Sqneg, Mean, Sum, Sumsq, Mnw, Mpos, &
       & Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     compute duration analysis results
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mxdur
-   INTEGER :: Mxlc
-   INTEGER :: Mxlev
-   INTEGER :: Ndur
-   INTEGER :: Nlev
+   INTEGER, INTENT(IN) :: Mxdur
+   INTEGER, INTENT(IN) :: Mxlc
+   INTEGER, INTENT(IN) :: Ndur
+   INTEGER, INTENT(IN) :: Mxlev
+   INTEGER, INTENT(IN) :: Nlev
    INTEGER, INTENT(IN) :: M
-   INTEGER :: Punit
-   INTEGER :: Prfg
-   INTEGER :: Num
-   REAL, DIMENSION(Mxdur) :: Snw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Spos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Sneg
-   REAL, DIMENSION(Mxlev) :: Level
-   INTEGER, DIMENSION(Mxdur) :: Durat
-   INTEGER, DIMENSION(10) :: Title
-   REAL :: Delt
-   INTEGER :: Durano
-   REAL :: Max
-   REAL :: Minim
-   INTEGER :: Lcnum
-   INTEGER, DIMENSION(Mxlc) :: Lctsto
-   INTEGER, DIMENSION(5) :: Datims
-   INTEGER, DIMENSION(5) :: Datime
-   INTEGER, DIMENSION(5) :: Sesons
-   INTEGER, DIMENSION(5) :: Sesone
-   REAL, DIMENSION(Mxdur) :: Frqnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frqpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frqneg
+   INTEGER, INTENT(IN) :: Punit
+   INTEGER, INTENT(IN) :: Prfg
+   INTEGER, INTENT(IN) :: Num
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Snw
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Spos
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Sneg
+   REAL, INTENT(IN), DIMENSION(Mxlev) :: Level
+   INTEGER, INTENT(IN), DIMENSION(Mxdur) :: Durat
+   INTEGER, INTENT(IN), DIMENSION(10) :: Title
+   REAL, INTENT(IN) :: Delt
+   INTEGER, INTENT(IN) :: Durano
+   REAL, INTENT(IN) :: Max
+   REAL, INTENT(IN) :: Minim
+   INTEGER, INTENT(IN) :: Lcnum
+   INTEGER, INTENT(IN), DIMENSION(Mxlc) :: Lctsto
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Datims
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Datime
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sesons
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sesone
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Frqnw
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Frqpos
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Frqneg
    REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Sqnw
    REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Sqpos
    REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Sqneg
-   REAL :: Mean
+   REAL, INTENT(INOUT) :: Mean
    REAL, INTENT(IN) :: Sum
    REAL, INTENT(INOUT) :: Sumsq
-   REAL, DIMENSION(Mxdur) :: Mnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Mpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Mneg
-   REAL, DIMENSION(Mxdur) :: Ptnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Ptpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Ptneg
-   REAL, DIMENSION(Mxdur) :: Pt1nw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Pt1pos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Pt1neg
-   REAL, DIMENSION(Mxdur) :: Frevnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frevps
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frevng
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Mnw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Mpos
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Mneg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Ptnw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Ptpos
+   REAL, INTENT(OUT), DIMENSION(Mxdur, Mxlev) :: Ptneg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Pt1nw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Pt1pos
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Pt1neg
+   REAL, INTENT(INOUT), DIMENSION(Mxdur) :: Frevnw
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Frevps
+   REAL, INTENT(INOUT), DIMENSION(Mxdur, Mxlev) :: Frevng
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MXDUR  - maximum number of durations allowed
@@ -1103,7 +1184,7 @@ SUBROUTINE durfin(Mxdur, Mxlc, Ndur, Mxlev, Nlev, M, Punit, Prfg, Num, Snw, Spos
    !       output final results to file
    IF (Punit > 0) CALL durput(Mxdur, Mxlc, Ndur, Mxlev, Nlev, Durano, Title, Punit, Prfg, Level, &
          & Durat, Delt, Num, Max, Minim, Mean, Sumsq, Lcnum, Lctsto, Ptpos, &
-         & Ptneg, Ptnw, Pt1pos, Pt1neg, Pt1nw, Spos, Sneg, Snw, Frqpos, Frqneg,&
+         & Ptneg, Ptnw, Pt1pos, Pt1neg, Pt1nw, Spos, Sneg, Snw, Frqpos, Frqneg, &
          & Frqnw, Mpos, Mneg, Mnw, Sqpos, Sqneg, Sqnw, Frevps, Frevng, Frevnw, &
          & Datims, Datime, Sesons, Sesone)
 
@@ -1111,26 +1192,26 @@ END SUBROUTINE durfin
 
 
 SUBROUTINE durput(Mxdur, Mxlc, Ndur, Mxlev, Nlev, Durano, Title, Punit, Prfg, Level, Durat, Delt, &
-      & Num, Max, Minim, Mean, Sumsq, Lcnum, Lctsto, Ptpos, Ptneg, Ptnw, Pt1pos, Pt1neg,&
+      & Num, Max, Minim, Mean, Sumsq, Lcnum, Lctsto, Ptpos, Ptneg, Ptnw, Pt1pos, Pt1neg, &
       & Pt1nw, Spos, Sneg, Snw, Frqpos, Frqneg, Frqnw, Mpos, Mneg, Mnw, Sqpos, Sqneg, &
       & Sqnw, Frevps, Frevng, Frevnw, Datims, Datime, Sesons, Sesone)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     output duration analysis results
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mxdur
+   INTEGER, INTENT(IN) :: Mxdur
    INTEGER, INTENT(IN) :: Mxlc
-   INTEGER :: Mxlev
-   INTEGER :: Ndur
-   INTEGER :: Nlev
+   INTEGER, INTENT(IN) :: Ndur
+   INTEGER, INTENT(IN) :: Mxlev
+   INTEGER, INTENT(IN) :: Nlev
    INTEGER, INTENT(IN) :: Durano
    INTEGER, INTENT(IN), DIMENSION(10) :: Title
-   INTEGER :: Punit
+   INTEGER, INTENT(IN) :: Punit
    INTEGER, INTENT(IN) :: Prfg
-   REAL, DIMENSION(Mxlev) :: Level
-   INTEGER, DIMENSION(Mxdur) :: Durat
+   REAL, INTENT(IN), DIMENSION(Mxlev) :: Level
+   INTEGER, INTENT(IN), DIMENSION(Mxdur) :: Durat
    REAL, INTENT(IN) :: Delt
    INTEGER, INTENT(IN) :: Num
    REAL, INTENT(IN) :: Max
@@ -1139,31 +1220,31 @@ SUBROUTINE durput(Mxdur, Mxlc, Ndur, Mxlev, Nlev, Durano, Title, Punit, Prfg, Le
    REAL, INTENT(IN) :: Sumsq
    INTEGER, INTENT(IN) :: Lcnum
    INTEGER, INTENT(IN), DIMENSION(Mxlc) :: Lctsto
-   REAL, DIMENSION(Mxdur, Mxlev) :: Ptpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Ptneg
-   REAL, DIMENSION(Mxdur) :: Ptnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Pt1pos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Pt1neg
-   REAL, DIMENSION(Mxdur) :: Pt1nw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Spos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Sneg
-   REAL, DIMENSION(Mxdur) :: Snw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frqpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frqneg
-   REAL, DIMENSION(Mxdur) :: Frqnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Mpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Mneg
-   REAL, DIMENSION(Mxdur) :: Mnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Sqpos
-   REAL, DIMENSION(Mxdur, Mxlev) :: Sqneg
-   REAL, DIMENSION(Mxdur) :: Sqnw
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frevps
-   REAL, DIMENSION(Mxdur, Mxlev) :: Frevng
-   REAL, DIMENSION(Mxdur) :: Frevnw
-   INTEGER, DIMENSION(5) :: Datims
-   INTEGER, DIMENSION(5) :: Datime
-   INTEGER, DIMENSION(5) :: Sesons
-   INTEGER, DIMENSION(5) :: Sesone
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Ptpos
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Ptneg
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Ptnw
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Pt1pos
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Pt1neg
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Pt1nw
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Spos
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Sneg
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Snw
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Frqpos
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Frqneg
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Frqnw
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Mpos
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Mneg
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Mnw
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Sqpos
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Sqneg
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Sqnw
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Frevps
+   REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Frevng
+   REAL, INTENT(IN), DIMENSION(Mxdur) :: Frevnw
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Datims
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Datime
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sesons
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sesone
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MXDUR  - maximum number of durations allowed
@@ -1321,17 +1402,17 @@ END SUBROUTINE durput
 
 
 SUBROUTINE durout(Punit, Mxlev, Nlev, Level, Mxdur, Ndur, Durat, Pos, Neg, Nw, Pid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     general output of summary tables
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Mxlev
-   INTEGER, INTENT(IN) :: Mxdur
    INTEGER, INTENT(IN) :: Punit
+   INTEGER, INTENT(IN) :: Mxlev
    INTEGER, INTENT(IN) :: Nlev
    REAL, INTENT(IN), DIMENSION(Mxlev) :: Level
+   INTEGER, INTENT(IN) :: Mxdur
    INTEGER, INTENT(IN) :: Ndur
    INTEGER, INTENT(IN), DIMENSION(Mxdur) :: Durat
    REAL, INTENT(IN), DIMENSION(Mxdur, Mxlev) :: Pos

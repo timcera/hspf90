@@ -1,5 +1,5 @@
 SUBROUTINE uciget(Ucifl, Hmsgfl, Outpfl, Ecount)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     read uci from file, find major keywords
@@ -67,7 +67,7 @@ END SUBROUTINE uciget
 SUBROUTINE ucigen(Hmsgfl, Outpfl, Updfil, Mkfils, Maxopn, Maxblk, Ecount, Wcount, Sedat, Sdatim, &
       & Edatim, Runmin, Outlev, Resmfg, Runfg, Emfg, Ihmfg, Rninfo, Nivls, Ivllib, &
       & Exgtab, Grptab, Opntab, Nxgrps, Ngrps, Nopns, Lkwopr, Nkwopr, Kwdopr, Spout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXBK = 30
 
@@ -75,36 +75,36 @@ SUBROUTINE ucigen(Hmsgfl, Outpfl, Updfil, Mkfils, Maxopn, Maxblk, Ecount, Wcount
    !     process general run sections
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxopn
-   INTEGER, INTENT(IN) :: Maxblk
-   INTEGER :: Hmsgfl
-   INTEGER :: Outpfl
-   INTEGER :: Updfil
+   INTEGER, INTENT(INOUT) :: Hmsgfl
+   INTEGER, INTENT(INOUT) :: Outpfl
+   INTEGER, INTENT(IN) :: Updfil
    INTEGER, INTENT(IN) :: Mkfils
-   INTEGER :: Ecount
-   INTEGER, DIMENSION(10) :: Wcount
-   INTEGER, DIMENSION(10) :: Sedat
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
-   INTEGER :: Runmin
-   INTEGER :: Outlev
-   INTEGER :: Resmfg
-   INTEGER :: Runfg
-   INTEGER :: Emfg
-   INTEGER :: Ihmfg
-   CHARACTER(80) :: Rninfo
+   INTEGER, INTENT(IN) :: Maxopn
+   INTEGER, INTENT(IN) :: Maxblk
+   INTEGER, INTENT(INOUT) :: Ecount
+   INTEGER, INTENT(INOUT), DIMENSION(10) :: Wcount
+   INTEGER, INTENT(INOUT), DIMENSION(10) :: Sedat
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(INOUT) :: Runmin
+   INTEGER, INTENT(INOUT) :: Outlev
+   INTEGER, INTENT(INOUT) :: Resmfg
+   INTEGER, INTENT(INOUT) :: Runfg
+   INTEGER, INTENT(INOUT) :: Emfg
+   INTEGER, INTENT(INOUT) :: Ihmfg
+   CHARACTER(80), INTENT(OUT) :: Rninfo
    INTEGER, INTENT(INOUT) :: Nivls
-   INTEGER, DIMENSION(*) :: Ivllib
-   INTEGER, DIMENSION(5, 10) :: Exgtab
-   INTEGER, DIMENSION(5, 10) :: Grptab
-   INTEGER, DIMENSION(20, Maxopn) :: Opntab
-   INTEGER :: Nxgrps
-   INTEGER :: Ngrps
-   INTEGER :: Nopns
-   INTEGER :: Lkwopr
+   INTEGER, INTENT(INOUT), DIMENSION(*) :: Ivllib
+   INTEGER, INTENT(INOUT), DIMENSION(5, 10) :: Exgtab
+   INTEGER, INTENT(INOUT), DIMENSION(5, 10) :: Grptab
+   INTEGER, INTENT(INOUT), DIMENSION(20, Maxopn) :: Opntab
+   INTEGER, INTENT(INOUT) :: Nxgrps
+   INTEGER, INTENT(INOUT) :: Ngrps
+   INTEGER, INTENT(INOUT) :: Nopns
+   INTEGER, INTENT(INOUT) :: Lkwopr
    INTEGER, INTENT(INOUT) :: Nkwopr
-   CHARACTER(1), DIMENSION(8, Maxblk) :: Kwdopr
-   INTEGER :: Spout
+   CHARACTER(1), INTENT(INOUT), DIMENSION(8, Maxblk) :: Kwdopr
+   INTEGER, INTENT(INOUT) :: Spout
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     HMSGFL - hspf message file unit number

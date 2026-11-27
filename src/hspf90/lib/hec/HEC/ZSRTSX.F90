@@ -1,15 +1,15 @@
-SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cunits, Ctype, Iuhead,&
+SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cunits, Ctype, Iuhead, &
       & Nuhead, Iplan, Jcomp, Basev, Lbasev, Ldhigh, Nprec, Istat)
 
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSTS.H'
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSDC.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssts_state
+   USE hec_zdsskz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   USE hec_zdsslz_state
+   USE hec_zdssdc_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -55,7 +55,6 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
          & zcheck, zerror, zgetci, zgintl, zgtrec, zincbk, zinqir, zmovbk, zmultu, znwrit, &
          & zofset, zowrit, zpath, zptrec, zufpn, zuprts
 
-   REAL :: INfo_real(100), IDch_real(KDCH)
    !
    ! End of declarations
    !
@@ -121,8 +120,6 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
    !ADD C.ZDSSLZ
 
    !ADD C.ZDSSDC
-
-   EQUIVALENCE(INfo, INfo_real), (IDch, IDch_real)
 
    nstart = 1
    Istat = 0
@@ -495,7 +492,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
 
                IF (MLevel >= 1) WRITE(MUnit, 99020) npre
                99020 FORMAT(/, " *** ERROR:  ZSRTSX;  Illegal Data Compression", &
-                     " Precision Value"&
+                     " Precision Value" &
                      /, &
                      &" Value:", i6, ";  Min Allowed: -6,  Max: 6")
                Istat = 52
@@ -534,7 +531,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
             IF (ist == 0) ist = -1
             IF (MLevel >= 2) WRITE(MUnit, 99023) ist, ctspat(1:ntspat)
             99023 FORMAT(" -----DSS---ZSRTSX;  WARNING:  Unable to Compress", " Data.  Status:", i6&
-                  , /,&
+                  , /, &
                   &" Pathname: ", a)
          ELSE
             ntdata = nrb
@@ -637,7 +634,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
    !     --- ERROR STATEMENTS ---
 
    400 IF (MLevel >= 1) WRITE(MUnit, 99027) npath, Cpath
-   99027 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - ILLEGAL PATHNAME", " OR PATHAME LENGTH", /, &
+   99027 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - ILLEGAL PATHNAME", " OR PATHAME LENGTH", /,&
          &" Length: ", i5, /, " Pathname: ", a, /)
    Istat = 24
    GOTO 800

@@ -1,5 +1,5 @@
 SUBROUTINE chrblk(Cstr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

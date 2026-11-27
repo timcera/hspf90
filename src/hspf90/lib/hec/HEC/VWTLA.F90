@@ -1,11 +1,12 @@
 SUBROUTINE vwtla(Cl, Iatt, Irow, Icol)
-   IMPLICIT NONE
+   USE hec_lansi_state, ONLY: &
+         IVunit, &
+         LAnsi, &
+         LCrt
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER :: IVunit
-   LOGICAL :: LAnsi, LCrt, LFirst
-   COMMON /lansi / LAnsi, LFirst, LCrt, IVunit
    !
    ! Dummy argument declarations
    !

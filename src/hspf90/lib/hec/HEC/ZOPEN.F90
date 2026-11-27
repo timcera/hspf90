@@ -1,18 +1,17 @@
 SUBROUTINE zopen(Ifltab, Cfname, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSBZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdss_state, ONLY: LFirst
+   USE hec_zdsskz_state
+   USE hec_zdsslz_state
+   USE hec_zdsscz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdssbz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: LFirst
-   COMMON /zdssfz/ LFirst
    !
    ! Dummy argument declarations
    !
@@ -186,7 +185,7 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
    !     ENDIF
    !     CNAME(ILEN+1:ILEN+1) = ' '
 
-   IF (MLevel >= 11) WRITE(MUnit, 99005) Istat, iunit, lnew, NRecl, Ifltab(KMult), Ifltab(KExcl),&
+   IF (MLevel >= 11) WRITE(MUnit, 99005) Istat, iunit, lnew, NRecl, Ifltab(KMult), Ifltab(KExcl), &
          & cname(1:ilen)
    99005 FORMAT(t7, "Open status:", i5, ",  Unit:", i4, ",  New:", l2, ",  Record Length:", i5, &
          &" Bytes", /, t7, "Multiple User Access:", i4, ",  Exclusive Access:", i4, /, t7, &

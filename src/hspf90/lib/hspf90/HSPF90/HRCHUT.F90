@@ -1,6 +1,12 @@
 SUBROUTINE padcal
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhad, ONLY: &
+         crrat, &
+         hydrfg, &
+         messu, &
+         uunits, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input to section adcalc of the rchres module
@@ -11,10 +17,6 @@ SUBROUTINE padcal
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION ADCALC1 + + +
-
-   INCLUDE 'CRHAD.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -62,8 +64,31 @@ END SUBROUTINE padcal
 
 
 SUBROUTINE adcalc
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhad, ONLY: &
+         adfg, &
+         crrat, &
+         datim, &
+         delts, &
+         eovol, &
+         erovol, &
+         hydrfg, &
+         ivl1, &
+         ks, &
+         messu, &
+         msgfl, &
+         nexits, &
+         o, &
+         ofp, &
+         os, &
+         rchno, &
+         ro, &
+         ros, &
+         sovol, &
+         srovol, &
+         vol, &
+         volfp, &
+         vols
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Prepare to simulate advection of fully entrained constituents
@@ -74,9 +99,6 @@ SUBROUTINE adcalc
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION ADCALC2 + + +
-
-   INCLUDE 'CRHAD.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: msecnm, optyp, secnam
@@ -114,7 +136,7 @@ SUBROUTINE adcalc
          OS(n) = O(n)
          !THJ          O(N) = PAD(OFP(N)+IVL1)
          tssub(1) = n
-         CALL hreqts(OFp(n), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam,&
+         CALL hreqts(OFp(n), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
                & msecnm, opfgnm, flgval, O(n))
          ROs = ROs + OS(n)
          RO = RO + O(n)
@@ -142,7 +164,7 @@ SUBROUTINE adcalc
          !         calculate ratio of volume to outflow volume; delts is the
          !         simulation interval in seconds
 
-         rat = VOls / (ROs * DElts)
+         rat = REAL(VOls / (ROs * DElts), KIND=KIND(rat))
          IF (rat < CRrat) THEN
             !           part of water in outflow volume entered control volume as
             !           inflow during same interval; hence, concentration of
@@ -188,8 +210,9 @@ END SUBROUTINE adcalc
 
 
 SUBROUTINE advect(Imat, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Conc, Romat, Omat)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate advection of constituent totally entrained in water
@@ -256,14 +279,14 @@ SUBROUTINE advect(Imat, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Conc, R
 
       !       calculate total amount of material leaving reach/res during
       !       interval
-      Romat = Srovol * concs + Erovol * Conc
+      Romat = REAL(Srovol * concs + Erovol * Conc, KIND=KIND(Romat))
 
       IF (Nexits > 1) THEN
          !         calculate amount of material leaving through each exit gate;
          !         omat is expressed as qty.vol/l.ivl
 
          DO n = 1, Nexits
-            Omat(n) = Sovol(n) * concs + Eovol(n) * Conc
+            Omat(n) = REAL(Sovol(n) * concs + Eovol(n) * Conc, KIND=KIND(Omat(n)))
          END DO
 
       END IF
@@ -275,7 +298,7 @@ SUBROUTINE advect(Imat, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Conc, R
 
       !       calculate total amount of material leaving during interval;
       !       this is equal to material inflow + material initially present
-      Romat = Imat + (concs * Vols)
+      Romat = REAL(Imat + (concs * Vols), KIND=KIND(Romat))
 
       IF (Nexits > 1) THEN
          !         calculate amount of material leaving through each exit gate;
@@ -299,7 +322,7 @@ END SUBROUTINE advect
 
 SUBROUTINE oxrea(Lkfg, Wind, Cforea, Avvele, Avdepe, Tcginv, Reamfg, Reak, Reakt, Expred, Exprev, &
       & Len, Delth, Tw, Delts, Delt60, Uunits, Korea)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate oxygen reaeration coefficient

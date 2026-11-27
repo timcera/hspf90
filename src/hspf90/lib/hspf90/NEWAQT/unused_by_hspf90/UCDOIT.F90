@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ucimak(Messfl, Messu, Expfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -27,7 +27,7 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
    INTEGER, DIMENSION(MXRCH) :: orch
    CHARACTER(12) :: tname
    CHARACTER(80) :: txt
-   EXTERNAL addblb, addtab, cvarar, deluci, dmpkey, getse, getuci, iniuci, keyuci, putglo, putkwd,&
+   EXTERNAL addblb, addtab, cvarar, deluci, dmpkey, getse, getuci, iniuci, keyuci, putglo, putkwd, &
          & putnxt, putuci, rchord, repuci, wmsgtt, wrftab
    !
    ! End of declarations
@@ -772,7 +772,7 @@ END SUBROUTINE ucimak
 
 
 SUBROUTINE rchord(Ncnt, Orch)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -830,7 +830,7 @@ END SUBROUTINE rchord
 
 
 SUBROUTINE addtab(Messfl, Operno, Kgrp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -998,7 +998,7 @@ END SUBROUTINE addtab
 
 
 SUBROUTINE addblb(Messfl, Sclu, Tgrp, Idno, Srec, Erec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1075,7 +1075,7 @@ END SUBROUTINE addblb
 
 
 SUBROUTINE putnxt(Itype, Txt, Irec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1110,7 +1110,7 @@ END SUBROUTINE putnxt
 SUBROUTINE simnet(Mxrch, Mxlu, Nlandu, Dbglev, Crank, Clarge, Csmall, Arealr, Onr, Onr2r, Ocon, &
       & Oname, Olarea, Otarea, Snr, Snr2r, Scon, Sname, Slarea, Starea, Slaa, Staa, &
       & Otaa, Xid, Xdown, Xup, Xrank, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1759,7 +1759,7 @@ END SUBROUTINE simnet
 
 
 SUBROUTINE exsmak
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! PARAMETER definitions
@@ -1772,7 +1772,7 @@ SUBROUTINE exsmak
    INTEGER, DIMENSION(2) :: arhlog, ivar, varcnt
    REAL, DIMENSION(MXSITE) :: barea
    CHARACTER(1) :: blnk
-   INTEGER :: bufmax, cursit, datcnt, dcnvfg, dtran, i, i0, i1, i12, i64, k, nanal, nsite, nstats,&
+   INTEGER :: bufmax, cursit, datcnt, dcnvfg, dtran, i, i0, i1, i12, i64, k, nanal, nsite, nstats, &
          & nvals, nwdm, odsn, outfl, outlet, qflag, retcod, saind, salen, ts, tu, uncald
    CHARACTER(8), DIMENSION(MXCAL * MXSITE) :: calinm, sitenm
    INTEGER, DIMENSION(6) :: enddt, start
@@ -1907,7 +1907,7 @@ SUBROUTINE exsmak
    CALL tsbget(start, nvals, yx, retcod)
    IF (nvals > bufmax) nvals = bufmax
    !       need at least 100 values to search for storms
-   IF (nvals >= 100 .AND. retcod >= 0) CALL cmstrm(start, enddt, MXSTRM, MXSTRM, fstrm, bufmax, yx, &
+   IF (nvals >= 100 .AND. retcod >= 0) CALL cmstrm(start, enddt, MXSTRM, MXSTRM, fstrm, bufmax, yx,&
          & ts, tu, nvals, indx, datcnt, ststrm, enstrm, rdum1, rdum2, rdum3)
    IF (datcnt == 0) THEN
       !       no storm dates found
@@ -1949,7 +1949,7 @@ SUBROUTINE exsmak
    CALL hsxput(outfl, MXSEN, MXCOV, MXLINE, MXCAL, MXSITE, MXSTRM, i1, plclr, plntyp, psymbl, &
          & ppatrn, arhlog, mapcov, rlat, rlng, ucipth, ivar, rparm1, rparm2, rderr, varcnt, &
          & uncald, rchnge, rerror, ipctfg, isubjc, rertrm, nstats, stat1, sitenm, calinm, &
-         & barea, nsite, cursit, datcnt, nwdm, dcnvfg, ststrm, enstrm, statdn, sitnam, pltpre,&
+         & barea, nsite, cursit, datcnt, nwdm, dcnvfg, ststrm, enstrm, statdn, sitnam, pltpre, &
          & lwdid, WDmnam, CScen, nanal, adsn, retcod)
 
    !     close file
@@ -1960,7 +1960,7 @@ END SUBROUTINE exsmak
 
 SUBROUTINE giswrt(Mxr, Mxlu, Newid, Nr, Nlu, Xlarea, Xname, Xdown, Xup, Xncon, Xrconn, Funrch, &
       & Funare, Funcon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    INCLUDE 'CGISIN.INC'
    !

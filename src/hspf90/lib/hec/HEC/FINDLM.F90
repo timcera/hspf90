@@ -1,5 +1,5 @@
 SUBROUTINE findlm(Ca, Ka, Na, Nf, Ibf, Ilf, Idt, Idp, Itbl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

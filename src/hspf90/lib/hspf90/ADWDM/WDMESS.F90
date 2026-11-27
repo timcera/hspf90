@@ -1,16 +1,17 @@
 !
 
 SUBROUTINE wddsdl(wdmsfl, dsn, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  routine to delete a data set from the WDMSFL with no user interaction
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: retcod
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(INOUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
@@ -20,7 +21,6 @@ SUBROUTINE wddsdl(wdmsfl, dsn, retcod)
    !  -81 - data set does not exist
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -75,13 +75,13 @@ END SUBROUTINE wddsdl
 
 
 SUBROUTINE wdsasp(saind, salen, satyp, tibuff, psaval, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  adds space for search attribute on a dsn label if not present on it
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: saind
+   INTEGER, INTENT(IN) :: saind
    INTEGER, INTENT(IN) :: salen
    INTEGER, INTENT(IN) :: satyp
    INTEGER, INTENT(INOUT), DIMENSION(512) :: tibuff
@@ -173,7 +173,7 @@ END SUBROUTINE wdsasp
 
 
 FUNCTION wddtfg(drec, tibuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determines if data is present in a WDMS data set,
@@ -226,16 +226,18 @@ END FUNCTION wddtfg
 
 
 SUBROUTINE wdfdup(wdmsfl, dsn, dsfrec)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  updates a WDMS file directory record,
    !  adds value if DSFREC> 0, deletes if DSFREC<=0
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: dsfrec
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -244,7 +246,6 @@ SUBROUTINE wdfdup(wdmsfl, dsn, dsfrec)
    !  DSFREC - data-set first record number, <0 for delete
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -296,8 +297,11 @@ END SUBROUTINE wdfdup
 
 
 SUBROUTINE wdfcup(wdmsfl, dstype, dsn, opt)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         ptsnum
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  updates file defintions record data set counters and
@@ -305,9 +309,9 @@ SUBROUTINE wdfcup(wdmsfl, dstype, dsn, opt)
    !  updated.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: dstype
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: opt
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -317,8 +321,6 @@ SUBROUTINE wdfcup(wdmsfl, dstype, dsn, opt)
    !  OPT    - option, 1=add, 2= delete DSN
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -416,8 +418,11 @@ END SUBROUTINE wdfcup
 
 
 FUNCTION wdrcdl(wdmsfl, drec)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         pfrrec
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  deletes a record in the WDMSFL and updates pointers as required
@@ -431,8 +436,6 @@ FUNCTION wdrcdl(wdmsfl, drec)
    !  DREC   - record to delete
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CDRLOC.INC'
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -513,16 +516,18 @@ END FUNCTION wdrcdl
 
 
 SUBROUTINE wdlbax(wdmsfl, dsn, dstype, ndn, nup, nsa, nsasp, ndp, psa)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  add a new data-set label, but no search attributes or data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: dstype
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: dstype
    INTEGER, INTENT(IN) :: ndn
    INTEGER, INTENT(IN) :: nup
    INTEGER, INTENT(IN) :: nsa
@@ -542,7 +547,6 @@ SUBROUTINE wdlbax(wdmsfl, dsn, dstype, ndn, nup, nsa, nsasp, ndp, psa)
    !  PSA    - pointer to search attribute space
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -628,15 +632,16 @@ END SUBROUTINE wdlbax
 
 
 SUBROUTINE wdgtat(wdmsfl, dsn, sapos, saind, saval)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  retrieve search attributes by position in label
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: sapos
    INTEGER, INTENT(OUT) :: saind
    INTEGER, INTENT(OUT), DIMENSION(256) :: saval
@@ -649,7 +654,6 @@ SUBROUTINE wdgtat(wdmsfl, dsn, sapos, saind, saval)
    !  SAVAL  - search attribute value
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 

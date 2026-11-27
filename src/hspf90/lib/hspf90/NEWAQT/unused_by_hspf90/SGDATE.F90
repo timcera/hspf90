@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE dtinit
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
 
    !     + + + PURPOSE + + +
@@ -17,7 +17,7 @@ END SUBROUTINE dtinit
 
 
 SUBROUTINE dtcnt(Dcnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
    !
    ! Dummy argument declarations
@@ -45,7 +45,7 @@ END SUBROUTINE dtcnt
 
 
 SUBROUTINE dtadd(Dtbid, Dtid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
    !
    ! Dummy argument declarations
@@ -120,7 +120,7 @@ END SUBROUTINE dtadd
 
 
 SUBROUTINE dtdel(Dtdid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
    !
    ! Dummy argument declarations
@@ -176,7 +176,7 @@ END SUBROUTINE dtdel
 
 
 SUBROUTINE dtput(Dtid, Act, Cdsid, Lsdate, Ledate, Lssdat, Lsedat, Dttu, Dtts, Dtag)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
    !
    ! Dummy argument declarations
@@ -243,7 +243,7 @@ END SUBROUTINE dtput
 
 
 SUBROUTINE dtget(Dtid, Act, Cdsid, Lsdate, Ledate, Lssdat, Lsedat, Dttu, Dtts, Dtag)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
    !
    ! Dummy argument declarations
@@ -324,7 +324,7 @@ END SUBROUTINE dtget
 
 
 SUBROUTINE dtact(Actdt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
    !
    ! Dummy argument declarations
@@ -369,7 +369,7 @@ END SUBROUTINE dtact
 
 
 SUBROUTINE dtseta(Actdt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
    !
    ! Dummy argument declarations
@@ -397,7 +397,7 @@ END SUBROUTINE dtseta
 
 
 SUBROUTINE dtseti(Actdt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDATE.INC'
    !
    ! Dummy argument declarations

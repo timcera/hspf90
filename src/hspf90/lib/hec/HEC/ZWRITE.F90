@@ -3,16 +3,13 @@
 !    * IDATA, NDATA, IPLAN, LFOUND)
 
 SUBROUTINE zwrite(Ifltab, Cpath, Npath, Iuhead, Nuhead, Idata, Ndata, Iplan, Lfound)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: IWord
+   USE hec_zdssiz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Dummy argument declarations
    !

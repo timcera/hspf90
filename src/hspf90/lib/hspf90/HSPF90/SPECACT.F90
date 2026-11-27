@@ -1,5 +1,8 @@
 SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Condfg)
-   IMPLICIT NONE
+   USE hspf_crintp_spec
+   USE hspf_vname_state
+   USE hspf_special_instruction_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXSPBF = 200000, MXVACC = 50
@@ -15,7 +18,7 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
    INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
    INTEGER, INTENT(IN) :: Spout
    INTEGER, INTENT(IN) :: Stfil
-   INTEGER, INTENT(IN) :: Runwid
+   INTEGER, INTENT(INOUT) :: Runwid
    INTEGER, INTENT(INOUT) :: Condfg
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -37,9 +40,6 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
    !     + + + COMMON BLOCKS- SPEC + + +
    !     special action file in memory
 
-   INCLUDE 'CSPEC.INC'
-   INCLUDE 'CSPINS.INC'
-
    !  + + + SAVES + + +
    INTEGER, SAVE :: i1
 
@@ -51,7 +51,7 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
    CHARACTER(1), DIMENSION(80) :: chstr1
    CHARACTER(6) :: dumnam
    INTEGER, DIMENSION(3) :: dumsub
-   INTEGER, DIMENSION(MXSPBF) :: spbdat, spbpos
+   INTEGER, ALLOCATABLE, DIMENSION(:) :: spbdat, spbpos
    INTEGER, DIMENSION(LENPSP, MXSPBF) :: spbf
    REAL, DIMENSION(LENPSP, MXSPBF) :: spbfr
    INTEGER, DIMENSION(MXVACC) :: vacadd, vrfadd
@@ -78,6 +78,8 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
    !  + + + STATEMENT INCLUDES + + +
 
    !  + + + END SPECIFICATIONS + + +
+
+   ALLOCATE(spbdat(MXSPBF), spbpos(MXSPBF))
 
    messu = FIle(1)
    msgfl = FIle(15)
@@ -262,12 +264,20 @@ END SUBROUTINE pspecl
 SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndamon, Mxspbf, &
       & Mxvacc, Vacfst, Vaccnt, Vrfadd, Vacadd, Llnpsp, Spout, Runwid, Condfg, Spos, &
       & Spbf, Spbfr, Spbdat)
-   IMPLICIT NONE
-   INCLUDE 'PSPDST.INC'
+   USE hspf_crintp_spec
+   USE hspf_vname_state
+   USE hspf_special_user_variable_state
+   USE hspf_special_distribution_state, ONLY: mxspds, &
+         spdcnt, &
+         spdtst, &
+         spdtcd, &
+         spddfg, &
+         spdfrc
+   USE hspf_special_condition_state
+   USE hspf_special_instruction_state
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
-   INCLUDE 'PSPUVR.INC'
-   INCLUDE 'PSPCND.INC'
-   INCLUDE 'PSPVQD.INC'
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXBKLV = 25
 
@@ -275,29 +285,29 @@ SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndam
    !     Read and process Special Actions lines.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mxspbf
-   INTEGER :: Mxvacc
-   INTEGER :: Llnpsp
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Keyst
    INTEGER, INTENT(IN) :: Keynd
-   INTEGER :: Locdir
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
-   INTEGER, DIMENSION(12) :: Ndamon
-   INTEGER, DIMENSION(10) :: Vacfst
-   INTEGER, DIMENSION(10) :: Vaccnt
-   INTEGER, DIMENSION(Mxvacc) :: Vrfadd
-   INTEGER, DIMENSION(Mxvacc) :: Vacadd
-   INTEGER :: Spout
-   INTEGER :: Runwid
+   INTEGER, INTENT(IN) :: Locdir
+   INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(IN) :: Mxspbf
+   INTEGER, INTENT(IN) :: Mxvacc
+   INTEGER, INTENT(IN), DIMENSION(10) :: Vacfst
+   INTEGER, INTENT(IN), DIMENSION(10) :: Vaccnt
+   INTEGER, INTENT(IN), DIMENSION(Mxvacc) :: Vrfadd
+   INTEGER, INTENT(IN), DIMENSION(Mxvacc) :: Vacadd
+   INTEGER, INTENT(IN) :: Llnpsp
+   INTEGER, INTENT(IN) :: Spout
+   INTEGER, INTENT(INOUT) :: Runwid
    INTEGER, INTENT(OUT) :: Condfg
    INTEGER, INTENT(INOUT) :: Spos
-   INTEGER, DIMENSION(Llnpsp, Mxspbf) :: Spbf
-   REAL, DIMENSION(Llnpsp, Mxspbf) :: Spbfr
-   INTEGER, DIMENSION(Mxspbf) :: Spbdat
+   INTEGER, INTENT(INOUT), DIMENSION(Llnpsp, Mxspbf) :: Spbf
+   REAL, INTENT(OUT), DIMENSION(Llnpsp, Mxspbf) :: Spbfr
+   INTEGER, INTENT(OUT), DIMENSION(Mxspbf) :: Spbdat
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MESSU  - unit number to write messages on
@@ -335,13 +345,6 @@ SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndam
    !     user defined variable names
    !     special action conditions
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPEC.INC'
-   INCLUDE 'CSPDST.INC'
-   INCLUDE 'CSPINS.INC'
-   INCLUDE 'CSPUVR.INC'
-   INCLUDE 'CSPCND.INC'
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0
@@ -452,7 +455,7 @@ SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndam
                      & NOpns, Spout, OPtyl1, ECount, Runwid)
 
             ELSE IF ((ucibuf(stword:stword + 2) == "IF ") .OR. (ucibuf(stword:stword + 3) == &
-                     "ELSE") .OR.&
+                     "ELSE") .OR. &
                      & (ucibuf(stword:stword + 5) == "END IF")) THEN
                !             conditional
                CALL hdmes3(iopt, "CONDITIONAL")
@@ -533,24 +536,28 @@ END SUBROUTINE pspuci
 
 
 SUBROUTINE pspkey(Messu, Msgfl, Sclu, Spos, Mxspbf, Spbdat, Spbf, Llnpsp, Spout, Spbpos)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_spec
+   USE hspf_special_instruction_state
+   USE hspf_scratch_cmosv, ONLY: maxosv, &
+         osv
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
    !  + + + PURPOSE + + +
    !     Sort Special Actions for each operation and set OSV keys.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Spos
    INTEGER, INTENT(IN) :: Mxspbf
+   INTEGER, INTENT(INOUT), DIMENSION(Mxspbf) :: Spbdat
+   INTEGER, INTENT(IN) :: Spbf
    INTEGER, INTENT(IN) :: Llnpsp
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Spos
-   INTEGER, DIMENSION(Mxspbf) :: Spbdat
-   INTEGER, INTENT(IN), DIMENSION(Llnpsp, Mxspbf) :: Spbf
    INTEGER, INTENT(IN) :: Spout
-   INTEGER, DIMENSION(Mxspbf) :: Spbpos
+   INTEGER, INTENT(INOUT), DIMENSION(Mxspbf) :: Spbpos
+   DIMENSION Spbf(Llnpsp, Mxspbf)
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MESSU  - unit number to write messages on
@@ -568,11 +575,6 @@ SUBROUTINE pspkey(Messu, Msgfl, Sclu, Spos, Mxspbf, Spbdat, Spbf, Llnpsp, Spout,
    !     + + + COMMON BLOCKS- SPEC + + +
    !     special action file in memory
    !     osv in scratch pad
-
-   INCLUDE 'CSPEC.INC'
-   INCLUDE 'CSPINS.INC'
-   INCLUDE 'CMOSV.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0, i1
@@ -771,18 +773,25 @@ END SUBROUTINE pspkey
 
 
 SUBROUTINE pspips(Messu, Msgfl, Sclu, Spout, Runwid)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
-   INCLUDE 'PSPVQD.INC'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_crintp_spec
+   USE hspf_special_quantity_state
+   USE hspf_scratch_cmosv, ONLY: maxosv, &
+         osv
+   USE hspf_scratch_state, ONLY: &
+         dppad, &
+         ipad, &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine lengths of pipes for user-defined variable quantities
    !     and initialize from starting OSV value of base variable
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Spout
    INTEGER, INTENT(INOUT) :: Runwid
 
@@ -797,11 +806,6 @@ SUBROUTINE pspips(Messu, Msgfl, Sclu, Spout, Runwid)
    !  + + + COMMON BLOCKS + + +
    !     user-defined variable quantity
    !     osv in scratch pad
-
-   INCLUDE 'CSPEC.INC'
-   INCLUDE 'CSPVQD.INC'
-   INCLUDE 'CMOSV.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i6
@@ -981,7 +985,8 @@ END SUBROUTINE pspips
 
 
 SUBROUTINE psphdr(Ucibuf, Firsth, Numhdr, Allhdr)
-   IMPLICIT NONE
+   USE hspf_special_instruction_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
    !  + + + PURPOSE + + +
@@ -1001,8 +1006,6 @@ SUBROUTINE psphdr(Ucibuf, Firsth, Numhdr, Allhdr)
 
    !  + + + COMMON BLOCKS + + +
    !     special action file in memory
-
-   INCLUDE 'CSPINS.INC'
 
    !  + + + SAVES + + +
 
@@ -1033,17 +1036,18 @@ END SUBROUTINE psphdr
 
 
 SUBROUTINE pspftr(Ucibuf, Spos, Llnpsp, Mxspbf, Lrept, Spbf, Allftr)
-   IMPLICIT NONE
+   USE hspf_special_instruction_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
    !  + + + PURPOSE + + +
    !     Store new special action footer and update pointers
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Llnpsp
-   INTEGER, INTENT(IN) :: Mxspbf
    CHARACTER(80), INTENT(IN) :: Ucibuf
    INTEGER, INTENT(IN) :: Spos
+   INTEGER, INTENT(IN) :: Llnpsp
+   INTEGER, INTENT(IN) :: Mxspbf
    INTEGER, INTENT(IN) :: Lrept
    INTEGER, INTENT(INOUT), DIMENSION(Llnpsp, Mxspbf) :: Spbf
    INTEGER, INTENT(INOUT) :: Allftr
@@ -1059,8 +1063,6 @@ SUBROUTINE pspftr(Ucibuf, Spos, Llnpsp, Mxspbf, Lrept, Spbf, Allftr)
 
    !  + + + COMMON BLOCKS + + +
    !     special action file in memory
-
-   INCLUDE 'CSPINS.INC'
 
    !  + + + SAVES + + +
 
@@ -1097,26 +1099,26 @@ END SUBROUTINE pspftr
 
 SUBROUTINE pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opntab, Nopns, Spout, &
       & Optyl1, Ecount, Runwid)
-   IMPLICIT NONE
-   INCLUDE 'PSPVQD.INC'
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     read and process user-defined variable quantity from ucifl
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxopn
    CHARACTER(80), INTENT(IN) :: Ucibuf
-   INTEGER :: Messu
+   INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Locdir
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Locdir
    INTEGER, INTENT(IN) :: Delt
-   INTEGER, DIMENSION(20, Maxopn) :: Opntab
-   INTEGER :: Nopns
+   INTEGER, INTENT(IN) :: Maxopn
+   INTEGER, INTENT(IN), DIMENSION(20, Maxopn) :: Opntab
+   INTEGER, INTENT(IN) :: Nopns
    INTEGER, INTENT(IN) :: Spout
-   CHARACTER(1), DIMENSION(60) :: Optyl1
-   INTEGER :: Ecount
+   CHARACTER(1), INTENT(IN), DIMENSION(60) :: Optyl1
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT) :: Runwid
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1141,8 +1143,6 @@ SUBROUTINE pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opnt
 
    !  + + + COMMON BLOCKS + + +
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i1, i2, i4, i6, i60, i80
@@ -1410,7 +1410,7 @@ SUBROUTINE pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opnt
                   &" OPTNO OPNO      ADDR TYP  MULTIPLY LAGIVL AGGIVL ", "AGGCD")
          END IF
          WRITE(Messu, 99005) UVqnam(NVqd), UVqopn(1, NVqd), UVqopn(2, NVqd), UVqopx(NVqd), &
-               & UVqadd(NVqd), UVqtyp(NVqd), UVqmul(NVqd), UVqlag(NVqd), UVqagg(NVqd)&
+               & UVqadd(NVqd), UVqtyp(NVqd), UVqmul(NVqd), UVqlag(NVqd), UVqagg(NVqd) &
                & , UVqafg(NVqd)
          99005 FORMAT(a6, 2I6, i5, i10, i4, g10.3, 2I7, i6)
       END IF
@@ -1424,35 +1424,35 @@ END SUBROUTINE pspuvq
 
 SUBROUTINE pspcon(Outlev, Spout, Messu, Msgfl, Sclu, Mxbklv, Stword, Lrept, Llnpsp, Mxspbf, Spos, &
       & Spbf, Ecount, Ucibuf, Key, Curblk, Curlvl, Preblk, Elsefg, Allftr, Runwid)
-   IMPLICIT NONE
+   USE hspf_special_condition_state
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
-   INCLUDE 'PSPCND.INC'
-   INCLUDE 'PSPVQD.INC'
 
    !  + + + PURPOSE + + +
    !     Read and process special action condition from ucifl.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mxbklv
-   INTEGER :: Llnpsp
-   INTEGER :: Mxspbf
-   INTEGER :: Outlev
-   INTEGER :: Spout
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Outlev
+   INTEGER, INTENT(IN) :: Spout
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Mxbklv
    INTEGER, INTENT(IN) :: Stword
-   INTEGER :: Lrept
-   INTEGER :: Spos
-   INTEGER, DIMENSION(Llnpsp, Mxspbf) :: Spbf
-   INTEGER :: Ecount
-   CHARACTER(80) :: Ucibuf
-   INTEGER :: Key
+   INTEGER, INTENT(IN) :: Lrept
+   INTEGER, INTENT(IN) :: Llnpsp
+   INTEGER, INTENT(IN) :: Mxspbf
+   INTEGER, INTENT(IN) :: Spos
+   INTEGER, INTENT(INOUT), DIMENSION(Llnpsp, Mxspbf) :: Spbf
+   INTEGER, INTENT(INOUT) :: Ecount
+   CHARACTER(80), INTENT(INOUT) :: Ucibuf
+   INTEGER, INTENT(INOUT) :: Key
    INTEGER, INTENT(INOUT) :: Curblk
    INTEGER, INTENT(INOUT) :: Curlvl
    INTEGER, INTENT(INOUT), DIMENSION(Mxbklv) :: Preblk
    INTEGER, INTENT(INOUT), DIMENSION(Mxbklv) :: Elsefg
-   INTEGER :: Allftr
+   INTEGER, INTENT(INOUT) :: Allftr
    INTEGER, INTENT(INOUT) :: Runwid
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1483,10 +1483,6 @@ SUBROUTINE pspcon(Outlev, Spout, Messu, Msgfl, Sclu, Mxbklv, Stword, Lrept, Llnp
    !     special action file in memory
    !     special action conditions
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPINS.INC'
-   INCLUDE 'CSPCND.INC'
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
 
@@ -1792,19 +1788,19 @@ SUBROUTINE pspcon(Outlev, Spout, Messu, Msgfl, Sclu, Mxbklv, Stword, Lrept, Llnp
 END SUBROUTINE pspcon
 
 
-SUBROUTINE pspdis(Ucibuf, Messu, Msgfl, Sclu, Mxspds, Outlev, Spout, Dcnt, Spdcnt, Spdtst, Spdtcd,&
+SUBROUTINE pspdis(Ucibuf, Messu, Msgfl, Sclu, Mxspds, Outlev, Spout, Dcnt, Spdcnt, Spdtst, Spdtcd, &
       & Spddfg, Spdfrc, Ecount)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     read and process special action distribution from ucifl
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mxspds
-   CHARACTER(80) :: Ucibuf
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   CHARACTER(80), INTENT(IN) :: Ucibuf
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Mxspds
    INTEGER, INTENT(IN) :: Outlev
    INTEGER, INTENT(IN) :: Spout
    INTEGER, INTENT(INOUT) :: Dcnt
@@ -1813,7 +1809,7 @@ SUBROUTINE pspdis(Ucibuf, Messu, Msgfl, Sclu, Mxspds, Outlev, Spout, Dcnt, Spdcn
    INTEGER, INTENT(INOUT), DIMENSION(Mxspds) :: Spdtcd
    INTEGER, INTENT(INOUT), DIMENSION(Mxspds) :: Spddfg
    REAL, INTENT(INOUT), DIMENSION(10, Mxspds) :: Spdfrc
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UCIBUF - buffer containing current record from uci file
@@ -1982,7 +1978,7 @@ SUBROUTINE pspdis(Ucibuf, Messu, Msgfl, Sclu, Mxspds, Outlev, Spout, Dcnt, Spdcn
                &" FRACTIONS")
       END IF
       !       output all parms of distribution
-      WRITE(Messu, 99003) ind, Spdtst(ind), ctcode, Spdtcd(ind), cdeffg, Spddfg(ind), Spdcnt(ind)&
+      WRITE(Messu, 99003) ind, Spdtst(ind), ctcode, Spdtcd(ind), cdeffg, Spddfg(ind), Spdcnt(ind) &
             & , (Spdfrc(i, ind), i = 1, cnt)
       99003 FORMAT(3X, i5, i6, 5X, a2, i6, 2X, a5, i6, i5, 1X, 10F8.5)
    END IF
@@ -1991,22 +1987,22 @@ END SUBROUTINE pspdis
 
 
 SUBROUTINE pspuvn(Messu, Msgfl, Sclu, Outlev, Locdir, Spout, Ecount, Ucibuf, Key)
-   IMPLICIT NONE
-   INCLUDE 'PSPUVR.INC'
+   USE hspf_special_user_variable_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     read and process a user defined special action
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Locdir
+   INTEGER, INTENT(IN) :: Locdir
    INTEGER, INTENT(IN) :: Spout
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
    CHARACTER(80), INTENT(INOUT) :: Ucibuf
-   INTEGER :: Key
+   INTEGER, INTENT(INOUT) :: Key
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MESSU  - unit number to write messages on
@@ -2023,8 +2019,6 @@ SUBROUTINE pspuvn(Messu, Msgfl, Sclu, Outlev, Locdir, Spout, Ecount, Ucibuf, Key
 
    !  + + + COMMON BLOCKS + + +
    !     user defined special actions
-
-   INCLUDE 'CSPUVR.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0, i3, i6, i80
@@ -2232,35 +2226,37 @@ END SUBROUTINE pspuvn
 SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mxspbf, Mxspds, &
       & Spdcnt, Delt, Curblk, Vacfst, Vaccnt, Mxvacc, Vrfadd, Vacadd, Spout, Llnpsp, &
       & Firsth, Numhdr, Lrept, Spos, Spbf, Spbfr, Spbdat, Runwid)
-   IMPLICIT NONE
-   INCLUDE 'PSPUVR.INC'
-   INCLUDE 'PSPCND.INC'
-   INCLUDE 'PSPVQD.INC'
+   USE hspf_crintp_spec
+   USE hspf_vname_state
+   USE hspf_special_condition_state
+   USE hspf_special_user_variable_state
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     read and process an old style special action from ucifl
 
    !  + + + DUMMY ARGUMENTS + + +
+   CHARACTER(80), INTENT(IN) :: Ucibuf
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Locdir
+   INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
    INTEGER, INTENT(IN) :: Mxspbf
    INTEGER, INTENT(IN) :: Mxspds
-   INTEGER, INTENT(IN) :: Mxvacc
-   INTEGER, INTENT(IN) :: Llnpsp
-   CHARACTER(80) :: Ucibuf
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Locdir
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
-   INTEGER, DIMENSION(12) :: Ndamon
    INTEGER, INTENT(IN), DIMENSION(Mxspds) :: Spdcnt
    INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(IN) :: Curblk
    INTEGER, INTENT(IN), DIMENSION(10) :: Vacfst
    INTEGER, INTENT(IN), DIMENSION(10) :: Vaccnt
+   INTEGER, INTENT(IN) :: Mxvacc
    INTEGER, INTENT(IN), DIMENSION(Mxvacc) :: Vrfadd
    INTEGER, INTENT(IN), DIMENSION(Mxvacc) :: Vacadd
-   INTEGER :: Spout
+   INTEGER, INTENT(IN) :: Spout
+   INTEGER, INTENT(IN) :: Llnpsp
    INTEGER, INTENT(INOUT) :: Firsth
    INTEGER, INTENT(INOUT) :: Numhdr
    INTEGER, INTENT(INOUT) :: Lrept
@@ -2268,7 +2264,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
    INTEGER, INTENT(OUT), DIMENSION(Llnpsp, Mxspbf) :: Spbf
    REAL, INTENT(OUT), DIMENSION(Llnpsp, Mxspbf) :: Spbfr
    INTEGER, INTENT(OUT), DIMENSION(Mxspbf) :: Spbdat
-   INTEGER :: Runwid
+   INTEGER, INTENT(INOUT) :: Runwid
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UCIBUF - buffer containing current record from uci file
@@ -2310,11 +2306,6 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
    !     conditions
    !     user defined variable quantity definitions
 
-   INCLUDE 'CSPEC.INC'
-   INCLUDE 'CSPUVR.INC'
-   INCLUDE 'CSPCND.INC'
-   INCLUDE 'CSPVQD.INC'
-
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: blank
    CHARACTER(4), DIMENSION(25), SAVE :: cactcd
@@ -2323,7 +2314,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
    INTEGER, DIMENSION(4), SAVE :: tcmin
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: accadd, actcd, actuvq, addr, alldel, bgrp, cndind, dif1, dif2, dsind, dspos, errflg,&
+   INTEGER :: accadd, actcd, actuvq, addr, alldel, bgrp, cndind, dif1, dif2, dsind, dspos, errflg, &
          & hdrnum, hdrptr, i, ichain, imax, imin, ival, movflg, numinc, oecnt, sgrp, tactcd, &
          & topfst, toplst, toptyp, typcod, ukwdno, upos, uvq, uvqind, xkwdno
    CHARACTER(10) :: cactvl
@@ -2665,7 +2656,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
       END IF
       IF (ukwdno == 0) THEN
          !         need to determine address
-         CALL mkaddr(Locdir, Ucibuf(43:57), Messu, Msgfl, Sclu, bgrp, toptyp, errflg, vname, nsub,&
+         CALL mkaddr(Locdir, Ucibuf(43:57), Messu, Msgfl, Sclu, bgrp, toptyp, errflg, vname, nsub, &
                & addr)
          !           echo address of target variable
          IF (Spout >= 10) WRITE(Messu, *) "  PSPACT target address", addr
@@ -2996,20 +2987,20 @@ END SUBROUTINE pspact
 
 
 SUBROUTINE cktcod(Ctcode, Messu, Msgfl, Sclu, Ecount, Errflg, Tcode)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     ckeck a character time code and return its integer value,
    !     report error if problem
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(2) :: Ctcode
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Ecount
+   CHARACTER(2), INTENT(IN) :: Ctcode
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT) :: Errflg
-   INTEGER :: Tcode
+   INTEGER, INTENT(INOUT) :: Tcode
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     CTCODE - character time code
@@ -3073,17 +3064,18 @@ END SUBROUTINE cktcod
 
 
 SUBROUTINE mkaddr(Locdir, Inpbuf, Messu, Msgfl, Sclu, Bgrp, Toptyp, Errflg, Vname, Nsub, Addr)
-   IMPLICIT NONE
-   INCLUDE 'CSPEC.INC'
+   USE hspf_crintp_spec
+   USE hspf_vname_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
    INTEGER, INTENT(IN) :: Locdir
    CHARACTER(15), INTENT(IN) :: Inpbuf
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Bgrp
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Bgrp
    INTEGER, INTENT(INOUT) :: Toptyp
    INTEGER, INTENT(INOUT) :: Errflg
    CHARACTER(6), INTENT(INOUT) :: Vname
@@ -3350,7 +3342,7 @@ END SUBROUTINE mkaddr
 
 
 SUBROUTINE spnxdt(Tcode, Tstep, Intfg, Datim)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     increment hspf format date
@@ -3524,7 +3516,7 @@ END SUBROUTINE spnxdt
 
 
 SUBROUTINE spckdt(Date1, Date2, Flag)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     determine order of two dates
@@ -3582,8 +3574,8 @@ END SUBROUTINE spckdt
 
 
 SUBROUTINE spwsup(Spivl)
-   IMPLICIT NONE
-   INCLUDE 'PSPVQD.INC'
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Update user-defined quantities for Global Workspace variables.
@@ -3596,8 +3588,6 @@ SUBROUTINE spwsup(Spivl)
 
    !  + + + COMMON BLOCKS + + +
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
 
@@ -3642,8 +3632,11 @@ END SUBROUTINE spwsup
 
 
 SUBROUTINE spdist(Messu, Spout, Dsind, Dspos, Rval, Deffrc, Cfrac)
-   IMPLICIT NONE
-   INCLUDE 'PSPDST.INC'
+   USE hspf_special_distribution_state, ONLY: &
+         spdcnt, &
+         spddfg, &
+         spdfrc
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle distributed Special Action fractions.
@@ -3667,8 +3660,6 @@ SUBROUTINE spdist(Messu, Spout, Dsind, Dspos, Rval, Deffrc, Cfrac)
 
    !  + + + COMMON BLOCKS + + +
    !     special action distributions
-
-   INCLUDE 'CSPDST.INC'
 
    !  + + + SAVES + + +
 
@@ -3716,24 +3707,24 @@ END SUBROUTINE spdist
 
 SUBROUTINE spvqup(Messu, Msgfl, Sclu, Spout, Spivl, Spopno, Addr, Addr2, Accadd, Typcod, Inewvl, &
       & Rval, Rnewvl, Rnewv2, Dnewvl, Pipefg)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
-   INCLUDE 'PSPVQD.INC'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Update User-defined Variable Quantity pipes after a Special Action
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Spout
    INTEGER, INTENT(IN) :: Spivl
    INTEGER, INTENT(IN) :: Spopno
    INTEGER, INTENT(IN) :: Addr
    INTEGER, INTENT(IN) :: Addr2
    INTEGER, INTENT(IN) :: Accadd
-   INTEGER :: Typcod
+   INTEGER, INTENT(IN) :: Typcod
    INTEGER, INTENT(IN) :: Inewvl
    REAL, INTENT(IN) :: Rval
    REAL, INTENT(IN) :: Rnewvl
@@ -3761,8 +3752,6 @@ SUBROUTINE spvqup(Messu, Msgfl, Sclu, Spout, Spivl, Spopno, Addr, Addr2, Accadd,
 
    !  + + + COMMON BLOCKS + + +
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
 
@@ -3876,7 +3865,8 @@ END SUBROUTINE spvqup
 
 
 SUBROUTINE spsort(Messu, Sortfg, Spafp, Spaknd, Spout)
-   IMPLICIT NONE
+   USE hspf_special_instruction_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
    !  + + + PURPOSE + + +
@@ -3899,8 +3889,6 @@ SUBROUTINE spsort(Messu, Sortfg, Spafp, Spaknd, Spout)
 
    !  + + + COMMON BLOCKS + + +
    !     special action file in memory
-
-   INCLUDE 'CSPINS.INC'
 
    !  + + + SAVES + + +
 
@@ -3971,7 +3959,7 @@ SUBROUTINE spsort(Messu, Sortfg, Spafp, Spaknd, Spout)
             WRITE(Messu, *) "after sorting"
             DO i = Spafp, Spaknd
                WRITE(Messu, 99001) i, (SPins(j, SPptr(i)), j = 1, LENSPI)
-               99001 FORMAT("instr", i6, ":", i5, 4I3, i3, i10, i3, g10.4, a4, a2, 3I3, 2I3, g10.4,    &
+               99001 FORMAT("instr", i6, ":", i5, 4I3, i3, i10, i3, g10.4, a4, a2, 3I3, 2I3, g10.4,&
                      & 3I5, i10, 4I5)
             END DO
          END IF
@@ -3984,8 +3972,8 @@ END SUBROUTINE spsort
 
 SUBROUTINE spnewv(Messu, Spout, Actcod, Typcod, Icurvl, Rcurvl, Rcurv2, Dcurvl, Ival, Rval, &
       & Cactva, Cactv2, Inewvl, Rnewvl, Rnewv2, Dnewvl)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute new value for Special Action target and echo
@@ -3997,16 +3985,16 @@ SUBROUTINE spnewv(Messu, Spout, Actcod, Typcod, Icurvl, Rcurvl, Rcurv2, Dcurvl, 
    INTEGER, INTENT(IN) :: Actcod
    INTEGER, INTENT(IN) :: Typcod
    INTEGER, INTENT(IN) :: Icurvl
-   REAL :: Rcurvl
-   REAL :: Rcurv2
+   REAL, INTENT(IN) :: Rcurvl
+   REAL, INTENT(IN) :: Rcurv2
    REAL(KIND=REAL64), INTENT(IN) :: Dcurvl
    INTEGER, INTENT(IN) :: Ival
-   REAL :: Rval
+   REAL, INTENT(IN) :: Rval
    CHARACTER(20), INTENT(IN) :: Cactva
    CHARACTER(20), INTENT(IN) :: Cactv2
    INTEGER, INTENT(INOUT) :: Inewvl
    REAL, INTENT(INOUT) :: Rnewvl
-   REAL :: Rnewv2
+   REAL, INTENT(INOUT) :: Rnewv2
    REAL(KIND=REAL64), INTENT(INOUT) :: Dnewvl
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -4051,7 +4039,7 @@ SUBROUTINE spnewv(Messu, Spout, Actcod, Typcod, Icurvl, Rcurvl, Rcurv2, Dcurvl, 
    DATA rlen, sdig, decp/13, 5, -5/
    DATA cmvtp/"MOVT", "MOV1", "MOV2"/
    DATA undef/ -1.0E+30/
-   DATA cactcd/" = ", " + ", " - ", " * ", " / ", "MIN", "MAX", "ABS", "INT", " ^ ", "LN ", "LOG",&
+   DATA cactcd/" = ", " + ", " - ", " * ", " / ", "MIN", "MAX", "ABS", "INT", " ^ ", "LN ", "LOG", &
          &"MOD", "SIN", "COS", "TAN", "COT", "SEC", "CSC", "ASN", "ACS", "ATN"/
 
    !  + + + EXTERNALS + + +
@@ -4413,21 +4401,30 @@ END SUBROUTINE spnewv
 
 
 SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_special_distribution_state, ONLY: &
+         spdcnt, &
+         spdtst, &
+         spdtcd, &
+         spddfg
+   USE hspf_special_instruction_state
+   USE hspf_scratch_state, ONLY: &
+         dppad, &
+         ipad, &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
-   INCLUDE 'PSPDST.INC'
 
    !  + + + PURPOSE + + +
    !     Perform a Special Action.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Spivl
-   INTEGER :: Spopno
-   INTEGER :: Spout
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Spivl
+   INTEGER, INTENT(IN) :: Spopno
+   INTEGER, INTENT(IN) :: Spout
    INTEGER, INTENT(INOUT) :: Lspptr
    INTEGER, INTENT(INOUT) :: Spafp
    INTEGER, INTENT(OUT) :: Sortfg
@@ -4446,11 +4443,6 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
    !  + + + COMMON BLOCKS + + +
    !     special action file in memory
    !     special action distributions
-
-   INCLUDE 'CMDUM.INC'
-   INCLUDE 'CMPAD.INC'
-   INCLUDE 'CSPINS.INC'
-   INCLUDE 'CSPDST.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0, i1, i2
@@ -4737,7 +4729,8 @@ END SUBROUTINE spact
 
 
 SUBROUTINE specl(Coptyp, Puno, Spaknd, Spopno, Datim, Messu, Msgfl, Spivl, Spout, Spnund, Spafp)
-   IMPLICIT NONE
+   USE hspf_special_instruction_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
    !  + + + PURPOSE + + +
@@ -4747,12 +4740,12 @@ SUBROUTINE specl(Coptyp, Puno, Spaknd, Spopno, Datim, Messu, Msgfl, Spivl, Spout
    CHARACTER(6), INTENT(IN) :: Coptyp
    INTEGER, INTENT(IN) :: Puno
    INTEGER, INTENT(IN) :: Spaknd
-   INTEGER :: Spopno
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Spivl
-   INTEGER :: Spout
+   INTEGER, INTENT(IN) :: Spopno
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Spivl
+   INTEGER, INTENT(IN) :: Spout
    INTEGER, INTENT(IN) :: Spnund
    INTEGER, INTENT(INOUT) :: Spafp
 
@@ -4771,8 +4764,6 @@ SUBROUTINE specl(Coptyp, Puno, Spaknd, Spopno, Datim, Messu, Msgfl, Spivl, Spout
 
    !  + + + COMMON BLOCKS + + +
    !     special action file in memory
-
-   INCLUDE 'CSPINS.INC'
 
    !  + + + SAVES + + +
 
@@ -4919,7 +4910,7 @@ END SUBROUTINE specl
 
 
 SUBROUTINE sponam(Vnam, Vsub, Addr, Typcod, Cvname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     build special action variable name string
@@ -4987,9 +4978,9 @@ END SUBROUTINE sponam
 
 
 SUBROUTINE spbkck(Logblk, Spivl, Spopno, Spout, Messu, Condck)
-   IMPLICIT NONE
-   INCLUDE 'PSPCND.INC'
-   INCLUDE 'PSPVQD.INC'
+   USE hspf_special_condition_state
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXSTAK = 100
 
@@ -4998,10 +4989,10 @@ SUBROUTINE spbkck(Logblk, Spivl, Spopno, Spout, Messu, Condck)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Logblk
-   INTEGER :: Spivl
-   INTEGER :: Spopno
-   INTEGER :: Spout
-   INTEGER :: Messu
+   INTEGER, INTENT(IN) :: Spivl
+   INTEGER, INTENT(IN) :: Spopno
+   INTEGER, INTENT(IN) :: Spout
+   INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(INOUT) :: Condck
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -5017,9 +5008,6 @@ SUBROUTINE spbkck(Logblk, Spivl, Spopno, Spout, Messu, Condck)
    !  + + + COMMON BLOCKS + + +
    !     special action conditions
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPCND.INC'
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(2), DIMENSION(6), SAVE :: cmpcod
@@ -5286,24 +5274,24 @@ END SUBROUTINE spbkck
 
 SUBROUTINE mkquan(Messu, Msgfl, Sclu, Mxspv1, Uvqnm1, Nvqd, Typcod, Spout, Quan, Errflg, Ecount, &
       & Ival, Rval, Uvqidx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine if a quantity is constant or a variable and return
    !     the value or a pointer as applicable.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Mxspv1
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   CHARACTER(1), DIMENSION(Mxspv1) :: Uvqnm1
-   INTEGER :: Nvqd
+   CHARACTER(1), INTENT(IN), DIMENSION(Mxspv1) :: Uvqnm1
+   INTEGER, INTENT(IN) :: Nvqd
    INTEGER, INTENT(IN) :: Typcod
    INTEGER, INTENT(IN) :: Spout
-   CHARACTER(10) :: Quan
+   CHARACTER(10), INTENT(INOUT) :: Quan
    INTEGER, INTENT(INOUT) :: Errflg
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(OUT) :: Ival
    REAL, INTENT(OUT) :: Rval
    INTEGER, INTENT(INOUT) :: Uvqidx
@@ -5406,9 +5394,12 @@ END SUBROUTINE mkquan
 
 
 SUBROUTINE upquan(Spivl, Spopno)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
-   INCLUDE 'PSPVQD.INC'
+   USE hspf_special_quantity_state
+   USE hspf_scratch_state, ONLY: &
+         dppad, &
+         ipad, &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Update all pipes for user-defined variable quantities based
@@ -5424,10 +5415,6 @@ SUBROUTINE upquan(Spivl, Spopno)
 
    !  + + + COMMON BLOCKS + + +
    !     user defined variable quantity definitions
-
-   INCLUDE 'CMDUM.INC'
-   INCLUDE 'CMPAD.INC'
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
 
@@ -5473,8 +5460,8 @@ END SUBROUTINE upquan
 
 
 SUBROUTINE gtquan(Uvq, Spivl, Spopno, Spout, Messu, Ival, Rval, Typfg)
-   IMPLICIT NONE
-   INCLUDE 'PSPVQD.INC'
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate a user-defined variable quantity
@@ -5501,7 +5488,6 @@ SUBROUTINE gtquan(Uvq, Spivl, Spopno, Spout, Messu, Ival, Rval, Typfg)
    !     TYPFG  - type of quantity: 2=integer, 3=real
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
    REAL, SAVE :: undef
@@ -5664,7 +5650,7 @@ END SUBROUTINE gtquan
 
 
 FUNCTION daddr(Iaddr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the DPPAD address from the PAD address.
@@ -5700,7 +5686,7 @@ END FUNCTION daddr
 
 
 SUBROUTINE ckrwid(Uvqopx, Uvqlag, Optyp, Topfst, Toplst, Maxopn, Opntab, Nopns, Runwid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Checks the target operations of a special action to
@@ -5708,14 +5694,14 @@ SUBROUTINE ckrwid(Uvqopx, Uvqlag, Optyp, Topfst, Toplst, Maxopn, Opntab, Nopns, 
    !     user-defined variable quantities.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxopn
    INTEGER, INTENT(IN) :: Uvqopx
    INTEGER, INTENT(IN) :: Uvqlag
-   CHARACTER(6) :: Optyp
-   INTEGER :: Topfst
-   INTEGER :: Toplst
-   INTEGER, DIMENSION(20, Maxopn) :: Opntab
-   INTEGER :: Nopns
+   CHARACTER(6), INTENT(IN) :: Optyp
+   INTEGER, INTENT(IN) :: Topfst
+   INTEGER, INTENT(IN) :: Toplst
+   INTEGER, INTENT(IN) :: Maxopn
+   INTEGER, INTENT(IN), DIMENSION(20, Maxopn) :: Opntab
+   INTEGER, INTENT(IN) :: Nopns
    INTEGER, INTENT(INOUT) :: Runwid
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -5788,9 +5774,9 @@ END SUBROUTINE ckrwid
 
 
 SUBROUTINE sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key, Newchn, Numlin)
-   IMPLICIT NONE
-   INCLUDE 'PSPCND.INC'
-   INCLUDE 'PSPVQD.INC'
+   USE hspf_special_condition_state
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXITEM = 200
 
@@ -5798,15 +5784,15 @@ SUBROUTINE sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key
    !     Parse free-form special action line(s) into a logic chain.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Spout
+   INTEGER, INTENT(IN) :: Spout
    INTEGER, INTENT(IN) :: Stline
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Ecount
-   CHARACTER(80) :: Ucibuf
-   INTEGER :: Key
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(INOUT) :: Ecount
+   CHARACTER(80), INTENT(INOUT) :: Ucibuf
+   INTEGER, INTENT(INOUT) :: Key
    INTEGER, INTENT(OUT) :: Newchn
    INTEGER, INTENT(INOUT) :: Numlin
 
@@ -5828,9 +5814,6 @@ SUBROUTINE sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key
    !  + + + COMMON BLOCKS + + +
    !     special action conditions
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPCND.INC'
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), DIMENSION(3), SAVE :: clogop
@@ -6223,7 +6206,7 @@ END SUBROUTINE sparse
 
 
 SUBROUTINE spitem(Ucibuf, Buflen, Bufpos, Citem, Itmtyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read next item from a line in buffer, and return a type code.
@@ -6421,22 +6404,23 @@ END SUBROUTINE spitem
 
 
 SUBROUTINE pspuml(Ucibuf, Messu, Outlev, Msgfl, Sclu, Spout, Curblk, Ecount)
-   IMPLICIT NONE
+   USE hspf_special_instruction_state
+   USE hspf_special_quantity_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
-   INCLUDE 'PSPVQD.INC'
 
    !  + + + PURPOSE + + +
    !     read and process mfact change record from ucifl
 
    !  + + + DUMMY ARGUMENTS + + +
    CHARACTER(80), INTENT(IN) :: Ucibuf
-   INTEGER :: Messu
-   INTEGER :: Outlev
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Spout
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Outlev
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Spout
    INTEGER, INTENT(IN) :: Curblk
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UCIBUF - buffer containing current record from uci file
@@ -6450,9 +6434,6 @@ SUBROUTINE pspuml(Ucibuf, Messu, Outlev, Msgfl, Sclu, Spout, Curblk, Ecount)
 
    !  + + + COMMON BLOCKS + + +
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPINS.INC'
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
 
@@ -6554,10 +6535,10 @@ SUBROUTINE pspuml(Ucibuf, Messu, Outlev, Msgfl, Sclu, Spout, Curblk, Ecount)
          !     + + + OUTPUT FORMATS + + +
          99002 FORMAT("  MFACT UPDATE record processed")
          WRITE(Messu, 99003)(SPumin(i, SPumpt), i = 1, 9)
-         99003 FORMAT("   SVOL :", a4, a2, ": SNUM :", i4, ": SGRPN ", a4, a2, ": SGRPN :", a4, a2,    &
+         99003 FORMAT("   SVOL :", a4, a2, ": SNUM :", i4, ": SGRPN ", a4, a2, ": SGRPN :", a4, a2,&
                &": SMEMSB :", 2I3)
          WRITE(Messu, 99004)(SPumin(i, SPumpt), i = 12, 20)
-         99004 FORMAT("   TVOL :", a4, a2, ": TNUM :", i4, ": TGRPN ", a4, a2, ": TGRPN :", a4, a2,    &
+         99004 FORMAT("   TVOL :", a4, a2, ": TNUM :", i4, ": TGRPN ", a4, a2, ": TGRPN :", a4, a2,&
                &": TMEMSB :", 2I3)
          WRITE(Messu, 99005)(SPumin(i, SPumpt), i = 21, 25), SPumir(10, SPumpt), SPumin(11, SPumpt)
          99005 FORMAT("   MDATE :", i4, 4I3, ": MFACT :", g10.4, ": FUNC :", a1)
@@ -6575,28 +6556,28 @@ END SUBROUTINE pspuml
 
 
 SUBROUTINE pspumk(Sdatim, Ndamon)
-   IMPLICIT NONE
+   USE hspf_special_instruction_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
    !  + + + PURPOSE + + +
    !     sort the mult update instructions by date
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     SDATIM - starting date/time
    !     NDAMON - no. of days in each month of calendar year
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CSPINS.INC'
 
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: i, mindx, sortop
-   INTEGER, DIMENSION(MXSPUM) :: spumdx
+   INTEGER, ALLOCATABLE, DIMENSION(:) :: spumdx
 
    !  + + + EQUIVALENCES + + +
 
@@ -6620,6 +6601,8 @@ SUBROUTINE pspumk(Sdatim, Ndamon)
    !  + + + STATEMENT INCLUDES + + +
 
    !  + + + END SPECIFICATIONS + + +
+
+   ALLOCATE(spumdx(MXSPUM))
 
    NSpum = SPumpt
    NSpunm = 0
@@ -6663,19 +6646,19 @@ END SUBROUTINE pspumk
 
 
 SUBROUTINE speclm(Messu, Datim, Fopkey, Lopkey, Osupm, Mupfg)
-   IMPLICIT NONE
+   USE hspf_special_instruction_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
-   INCLUDE 'PSPVQD.INC'
 
    !  + + + PURPOSE + + +
    !     look for update to mfactr from special actions, update if found
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lopkey
-   INTEGER :: Messu
-   INTEGER, DIMENSION(6) :: Datim
-   INTEGER :: Fopkey
-   INTEGER, DIMENSION(11, Lopkey) :: Osupm
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN), DIMENSION(6) :: Datim
+   INTEGER, INTENT(IN) :: Fopkey
+   INTEGER, INTENT(IN) :: Lopkey
+   INTEGER, INTENT(IN), DIMENSION(11, Lopkey) :: Osupm
    INTEGER, INTENT(OUT) :: Mupfg
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -6688,9 +6671,6 @@ SUBROUTINE speclm(Messu, Datim, Fopkey, Lopkey, Osupm, Mupfg)
 
    !  + + + COMMON BLOCKS + + +
    !     user defined variable quantity definitions
-
-   INCLUDE 'CSPINS.INC'
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
 
@@ -6804,7 +6784,7 @@ SUBROUTINE speclm(Messu, Datim, Fopkey, Lopkey, Osupm, Mupfg)
             !             skip first interval since required MFUVQ is not yet defined
             !             this leaves MULT at initial value in UCI
             IF (mfuvq == 0 .OR. spivl > 0) CALL updmft(Messu, i0, Fopkey, Lopkey, Osupm, svol, snum&
-                  ,&
+                  , &
                   & sgrpn, smemn, smemsb, tvol, tnum, tgrpn, tmemn, tmemsb, mult, func, Datim, &
                   & SPoutm)
 
@@ -6838,16 +6818,16 @@ END SUBROUTINE speclm
 
 SUBROUTINE updmft(Messu, Arcfil, Fopkey, Lopkey, Osupm, Svol, Snum, Sgrpn, Smemn, Smemsb, Tvol, &
       & Tnum, Tgrpn, Tmemn, Tmemsb, Mult, Func, Datim, Spoutm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     update mfactor for the input source and target
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Lopkey
    INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Arcfil
    INTEGER, INTENT(IN) :: Fopkey
+   INTEGER, INTENT(IN) :: Lopkey
    INTEGER, INTENT(IN), DIMENSION(11, Lopkey) :: Osupm
    CHARACTER(6), INTENT(IN) :: Svol
    INTEGER, INTENT(IN) :: Snum
@@ -7139,14 +7119,14 @@ SUBROUTINE updmft(Messu, Arcfil, Fopkey, Lopkey, Osupm, Svol, Snum, Sgrpn, Smemn
 
                   IF (Arcfil > 0) THEN
                      !                   write to archive file
-                     WRITE(Arcfil, 99004) Datim(1), Datim(2), Datim(3), Datim(4), Datim(5), Svol,&
+                     WRITE(Arcfil, 99004) Datim(1), Datim(2), Datim(3), Datim(4), Datim(5), Svol, &
                            & Snum, sgrpnx, smemnx, rec(208), rec(209), Tvol, Tnum, tgrpnx, tmemnx, &
                            & rec(218), rec(219), Func, Mult, olda, olda / aratio, aratio, key
                      99004 FORMAT(i5, 4I3, 2(1X, a6, i4, 1X, a6, 1X, a6, 2I2), 1X, a1, 4E12.4, i5)
                   END IF
 
                   WRITE(smsg, 99005) "  SPECACT:UPDMFT:af upd mfact," // &
-                        " a, aratio, mult, func ",&
+                        " a, aratio, mult, func ", &
                         & a, aratio, Mult, Func, key
                   99005 FORMAT(1X, a, 3(1X, g10.4), 1X, a, i6)
                   !                 WRITE(99,*) SMSG
@@ -7174,17 +7154,18 @@ END SUBROUTINE updmft
 
 
 SUBROUTINE speclx(Curdat, Delt, Nxtfg, Inspac)
-   IMPLICIT NONE
+   USE hspf_special_instruction_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
    !  + + + PURPOSE + + +
    !     see if we need to update an mfact in this next run interval
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Curdat
-   INTEGER :: Delt
+   INTEGER, INTENT(IN), DIMENSION(6) :: Curdat
+   INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(IN) :: Nxtfg
-   INTEGER :: Inspac
+   INTEGER, INTENT(INOUT) :: Inspac
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     CURDAT - current date within this run
@@ -7193,7 +7174,6 @@ SUBROUTINE speclx(Curdat, Delt, Nxtfg, Inspac)
    !     INSPAC - number of intervals to get to next mfact special action
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CSPINS.INC'
 
    !  + + + SAVES + + +
 

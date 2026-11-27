@@ -1,10 +1,10 @@
 SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, Cunits, Ctype, &
       & Iuhead, Nuhead, Inflag, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSTS.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssmz_state
+   USE hec_zdssnz_state
+   USE hec_zdssts_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -29,7 +29,7 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
    CHARACTER(80) :: cpath1
    CHARACTER(20) :: cscrat
    CHARACTER(4) :: ctime1, ctime2
-   INTEGER :: i, ibeg, iblock, ibsize, ichead, iday, iend, ietime, imon, imult, incblk, ipos, ist,&
+   INTEGER :: i, ibeg, iblock, ibsize, ichead, iday, iend, ietime, imon, imult, incblk, ipos, ist, &
          & istime, itime, itype, iyr, j, jbsize, jpos, k, minblk, n, nd, nda, ndown, nihead, &
          & npairs, npath, nvals
    INTEGER(KIND=INT32) :: i1440, i6, idate, jtime, jul, jule, juleb, juls, julsb, nqual
@@ -101,7 +101,7 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
       CALL juldat(jule, 114, cdate2, n)
       WRITE(MUnit, 99001) juls, istime, cdate1, jule, ietime, cdate2, Cpath
       99001 FORMAT(T10, "----- ENTERING ZSITS-----", /, T5, "Starting date and time: ", 3X, 2I8, 2X&
-            , A,&
+            , A, &
             & /, T5, "Ending date and time:   ", 3X, 2I8, 2X, A, /, T5, "Pathname: ", A)
       WRITE(MUnit, 99002) KLBUFF, nvals, Inflag
       99002 FORMAT(T5, "BUFF DIM:", I5, "  NUMBER OF DATA:", I6, ",  INFLAG:", I4)
@@ -135,7 +135,7 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
          IF (Itimes(k) <= Itimes(j)) THEN
             WRITE(MUnit, 99004) Cpath, Itimes(j), Itimes(k)
             99004 FORMAT(" -----DSS*** ZSITS:  Error - Times are not Ascending:", /, &
-                  " Pathname: ",&
+                  " Pathname: ", &
                   & A, &
                   & /, " Relative Times: ", 2I10)
             !
@@ -147,7 +147,7 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
             CALL datcll(Ibdate, Itimes(k), idate, itime)
             CALL juldat(idate, 104, cdate2, nd)
             nd = m2ihm(itime, ctime2)
-            WRITE(MUnit, 99005) j, Values(j), Itimes(j), cdate1, ctime1, k, Values(k), Itimes(k),&
+            WRITE(MUnit, 99005) j, Values(j), Itimes(j), cdate1, ctime1, k, Values(k), Itimes(k), &
                   & cdate2, ctime2
             99005 FORMAT(2(" Element", I4, ", Value:", F8.3, " Time offset", I6, ",  has a" // &
                   " date of ", A, &
@@ -208,7 +208,7 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
          !
          WRITE(MUnit, 99007) cpath1, nda, KLBUFF
          99007 FORMAT(/, " ***** ERROR - ZSITS;  The Buffer Array is not", &
-               &" Large Enough to Read Record", /, " Record: ", A, /" Buffer Size Required:", I6,&
+               &" Large Enough to Read Record", /, " Record: ", A, /" Buffer Size Required:", I6, &
                &"  Size Provided", I6/)
          Istat = 21
          GOTO 400

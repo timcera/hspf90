@@ -1,11 +1,13 @@
 SUBROUTINE attach(Iunit, Ckywrd, Cdfalt, Contrl, Cname, Istat)
-   USE iso_fortran_env, ONLY: &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          ISTDIN => INPUT_UNIT, &
          ISTDOT => OUTPUT_UNIT
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    INTEGER :: i, ien, itype, jks, jln, jstat, jsub, k, ks, kstat, ksv, nbit, ncntrl, &
          & ndfalt, nkywrd, nlen, nline, nname
+
+   EXTERNAL attcrk, attdcd, attmat, attopn, attsub, chrlnb
    !*** End of declarations
    !-----------------------------------------------------------------------
 

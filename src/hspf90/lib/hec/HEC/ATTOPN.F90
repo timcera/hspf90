@@ -1,6 +1,6 @@
 SUBROUTINE attopn(Iunit, Ckywrd, Cname, Istdin, Istdot, Cstat, Nbit, Caccs, Nlen, Ctype, Cform, &
       & Cmode, Linac, Ldfalt, Istat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

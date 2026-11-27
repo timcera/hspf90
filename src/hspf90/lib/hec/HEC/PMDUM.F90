@@ -1,5 +1,5 @@
 SUBROUTINE pitab
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !     DUMMY SUBROUTINE FOR PITAB
 
@@ -7,7 +7,7 @@ END SUBROUTINE pitab
 
 
 SUBROUTINE prdmen(C, I)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -24,7 +24,7 @@ END SUBROUTINE prdmen
 
 
 SUBROUTINE pslmen(C1, C2, I)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -42,7 +42,7 @@ END SUBROUTINE pslmen
 
 
 SUBROUTINE panred(Iunit, Cpromp, Npromp, Cline, Nline)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

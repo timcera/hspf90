@@ -1,7 +1,7 @@
 SUBROUTINE prowds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Syst, Gapst, Amdst, Sdatim, Edatim, &
       & Trflag, Syskw1, Amdkw1, Gapkw1, Ihmfg, Ecount, Delt, Unt, Kind, Gapcd, Amdcd, &
       & Qlfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     check attributes for a reference to a time series dataset
@@ -64,7 +64,7 @@ SUBROUTINE prowds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Syst, Gapst, Amdst, 
    INTEGER, DIMENSION(5), SAVE :: timfct
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: aggrcd, endfg, errcod, gpflg, i, i1, i2, i3, i4, ok, retcd1, retcd2, retcod, rwflag,&
+   INTEGER :: aggrcd, endfg, errcod, gpflg, i, i1, i2, i3, i4, ok, retcd1, retcd2, retcod, rwflag, &
          & saind, sclu, sgrp, strtfg, tcode, tdsfrc, tsform, tsstep, untds, untusr, vbtime
    CHARACTER(4) :: chstr, tstyp
    CHARACTER(1), DIMENSION(4) :: chstr1, tstyp1
@@ -408,37 +408,37 @@ END SUBROUTINE prowds
 SUBROUTINE wdmds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Gapst, Gapkw1, Syst, Syskw1, Amdkw1, &
       & Amdst, Sdatim, Edatim, Trflag, Outlev, Maxttb, Ihmfg, Ecount, Num, Delt, Unt, &
       & Nts, Gapcd, Amdcd, Tabl, Tablr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     process a reference to a time series dataset in a wdm file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxttb
-   INTEGER :: Msgfl
-   INTEGER :: Messu
-   INTEGER :: Wdmsfl
-   INTEGER :: Volno
-   CHARACTER(6) :: Memn
-   INTEGER, DIMENSION(2) :: Memsb
-   CHARACTER(4) :: Gapst
-   CHARACTER(1), DIMENSION(8) :: Gapkw1
-   CHARACTER(4) :: Syst
-   CHARACTER(1), DIMENSION(8) :: Syskw1
-   CHARACTER(1), DIMENSION(12) :: Amdkw1
-   CHARACTER(4) :: Amdst
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
-   INTEGER :: Trflag
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(INOUT) :: Wdmsfl
+   INTEGER, INTENT(INOUT) :: Volno
+   CHARACTER(6), INTENT(IN) :: Memn
+   INTEGER, INTENT(IN), DIMENSION(2) :: Memsb
+   CHARACTER(4), INTENT(IN) :: Gapst
+   CHARACTER(1), INTENT(IN), DIMENSION(8) :: Gapkw1
+   CHARACTER(4), INTENT(IN) :: Syst
+   CHARACTER(1), INTENT(IN), DIMENSION(8) :: Syskw1
+   CHARACTER(1), INTENT(IN), DIMENSION(12) :: Amdkw1
+   CHARACTER(4), INTENT(IN) :: Amdst
+   INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(IN) :: Trflag
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Ihmfg
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN) :: Maxttb
+   INTEGER, INTENT(IN) :: Ihmfg
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(OUT) :: Num
-   INTEGER :: Delt
-   INTEGER :: Unt
+   INTEGER, INTENT(INOUT) :: Delt
+   INTEGER, INTENT(OUT) :: Unt
    INTEGER, INTENT(INOUT) :: Nts
-   INTEGER :: Gapcd
-   INTEGER :: Amdcd
+   INTEGER, INTENT(INOUT) :: Gapcd
+   INTEGER, INTENT(OUT) :: Amdcd
    INTEGER, INTENT(OUT), DIMENSION(10, Maxttb) :: Tabl
    REAL, INTENT(OUT), DIMENSION(10, Maxttb) :: Tablr
 

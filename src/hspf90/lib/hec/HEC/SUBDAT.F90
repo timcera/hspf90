@@ -1,6 +1,6 @@
 SUBROUTINE subdat(Cline)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -44,7 +44,7 @@ SUBROUTINE subdat(Cline)
    !     nn  - Minute  45
    !     ss  - Second  28
 
-   DATA ct/"ddd ", "dd  ", "www ", "ww  ", "mmm ", "mm  ", "yyyy", "yy  ", "hh  ", "nn  ", "ss  ",&
+   DATA ct/"ddd ", "dd  ", "www ", "ww  ", "mmm ", "mm  ", "yyyy", "yy  ", "hh  ", "nn  ", "ss  ", &
          &"d", "w", "y"/
 
    DATA cd/"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"/

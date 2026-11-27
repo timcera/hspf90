@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wdsagn(Messfl, Saind, Sanam, Donfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -42,7 +42,7 @@ END SUBROUTINE wdsagn
 
 
 SUBROUTINE wdsafn(Messfl, Prtflg, Sanam, Saind)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -204,7 +204,7 @@ END SUBROUTINE wdsafn
 
 
 SUBROUTINE wdsagx(Messfl, Saind, Sanam, Satyp, Salen, Donfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -230,7 +230,7 @@ SUBROUTINE wdsagx(Messfl, Saind, Sanam, Satyp, Salen, Donfg)
    CHARACTER(1), DIMENSION(90) :: mbuff
    REAL, DIMENSION(2) :: rtmp
    CHARACTER(1), DIMENSION(MLEN) :: tbuff
-   EXTERNAL chrchr, chrdel, gettxt, intchr, pmxcnw, pmxtxr, prntxt, qtstr, wadgds, wadghl, wadgra,&
+   EXTERNAL chrchr, chrdel, gettxt, intchr, pmxcnw, pmxtxr, prntxt, qtstr, wadgds, wadghl, wadgra, &
          & wadgva, wdbsgx, wdsafn, wdsagy, wmsgte, zbldwr, zipc
    !
    ! End of declarations
@@ -417,7 +417,7 @@ END SUBROUTINE wdsagx
 
 
 SUBROUTINE wdsalv(Messfl, Wdmsfl, Drec, Saind, Tbuff, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -434,7 +434,7 @@ SUBROUTINE wdsalv(Messfl, Wdmsfl, Drec, Saind, Tbuff, Retcod)
    CHARACTER(1), DIMENSION(1), SAVE :: blnk
    CHARACTER(1), SAVE :: colon
    INTEGER, SAVE :: dec, i0, i11, i6, lenb, lrec, lwdm, sig
-   INTEGER :: doit, dsaind, i, ip, itmp, j, jlen, k, k1, k2, l, len, lsaind, psaval, psind, salen,&
+   INTEGER :: doit, dsaind, i, ip, itmp, j, jlen, k, k1, k2, l, len, lsaind, psaval, psind, salen, &
          & satyp
    CHARACTER(1), DIMENSION(53), SAVE :: errtxt
    INTEGER, EXTERNAL :: lenstr, wdgivl
@@ -478,7 +478,7 @@ SUBROUTINE wdsalv(Messfl, Wdmsfl, Drec, Saind, Tbuff, Retcod)
    DATA errtxt/"A", "t", "t", "r", "i", "b", "u", "t", "e", " ", "i", "n", "d", "e", "x", " ", &
          & "n", "u", "m", "b", "e", "r", " ", " ", " ", " ", " ", "n", "o", "t", " ", "f", "o", "u"&
          , &
-         &"n", "d", " ", "o", "n", " ", "m", "e", "s", "s", "a", "g", "e", " ", "f", "i", "l", "e", &
+         &"n", "d", " ", "o", "n", " ", "m", "e", "s", "s", "a", "g", "e", " ", "f", "i", "l", "e",&
          &"."/
 
    !     + + + END SPECIFICATIONS + + +

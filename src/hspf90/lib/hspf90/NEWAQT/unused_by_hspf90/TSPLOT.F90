@@ -2,7 +2,7 @@
 
 SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Lntyp, Color, &
       & Pattrn, Symbol, Tu, Ts, Sdate, Edate, Dtran, Pltdev, Arhlog)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMAXD.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PTSMAX.INC'
@@ -437,7 +437,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
             !             do standard timeseries plot
             mnltzo = 0
             CALL qdtmpl(winact, Arhlog, mnltzo, arpcsc, Ndsn, which, npts, MAXD, BUFMAX, YX, &
-                  & Sdate, lts, ltu, dtype, typind, Lntyp, Color, Pattrn, Symbol, clab, yllab,&
+                  & Sdate, lts, ltu, dtype, typind, Lntyp, Color, Pattrn, Symbol, clab, yllab, &
                   & yrlab, alab, titl, cmptyp)
          ELSE IF (plttyp == 2) THEN
             !             do residual timeseries plot
@@ -621,7 +621,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
             clab(Ndsn + 1) = " "
             !             do plot
             CALL qdbrpl(winact, itmp2, mnltzo, arpcsc, Ndsn + 1, which, npts, MAXD, BUFMAX, tmpyx, &
-                  & Sdate, lts, ltu, dtype, typind, Lntyp, Color, Pattrn, Symbol, clab, yllab,&
+                  & Sdate, lts, ltu, dtype, typind, Lntyp, Color, Pattrn, Symbol, clab, yllab, &
                   & yrlab, alab, titl, cmptyp)
             !             put current user's specs back for this set
             typind(Ndsn + 1) = ttyp
@@ -808,7 +808,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                            & Tu, nvals, indx, cstrm, ststrm, enstrm, trstr1, strmp1, avstv1)
                      npts = cstrm
                      !                   find storm runoff for second data set for matching days
-                     CALL matstm(Wdmsfl, Adsn(2), cstrm, ststrm, enstrm, istrmm(1), BUFMAX, tmpyx,&
+                     CALL matstm(Wdmsfl, Adsn(2), cstrm, ststrm, enstrm, istrmm(1), BUFMAX, tmpyx, &
                            & trstr2, strmp2, avstv2, retcod)
                      DO i = 1, cstrm
                         !                     build storm table screen
@@ -943,7 +943,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
             END IF
          ELSE IF (plttyp == 8) THEN
             !             do frequency plot
-            CALL stfrpl(Messfl, Wdmsfl, Ndsn, Adsn, Sdate(1), Edate(1), titl, Arhlog(1), ssdate(1)&
+            CALL stfrpl(Messfl, Wdmsfl, Ndsn, Adsn, Sdate(1), Edate(1), titl, Arhlog(1), ssdate(1) &
                   & , sedate(1), Color, winact, cmptyp, clab)
          END IF
       END IF
@@ -981,7 +981,7 @@ END SUBROUTINE sgplot
 
 SUBROUTINE matstm(Wdmsfl, Dsn, Cstrm, Ststrm, Enstrm, Nstrm, Bufmax, Tmpyx, Trstrm, Strmpk, &
       & Avstvl, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

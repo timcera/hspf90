@@ -1,5 +1,5 @@
 SUBROUTINE wtbcdi(Nrows, Nindex, Index, Val, Tbrbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -49,7 +49,7 @@ END SUBROUTINE wtbcdi
 
 
 SUBROUTINE wtbcdr(Nrows, Nindex, Index, Val, Tbrbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -94,8 +94,9 @@ END SUBROUTINE wtbcdr
 
 
 SUBROUTINE wtbcdd(Nrows, Nindex, Index, Val, Tbrbuf)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -148,7 +149,7 @@ END SUBROUTINE wtbcdd
 
 
 SUBROUTINE wtbcdc(Nrows, Nindex, Index, Len, Val, Tbrbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

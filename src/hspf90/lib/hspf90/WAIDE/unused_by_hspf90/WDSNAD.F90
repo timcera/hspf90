@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wdsnad(Wdmsfl, Dstype, Space, Dsnl, Dsn, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

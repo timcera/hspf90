@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE dsnsel(Messfl, Mxdsn, Spsen, Sploc, Spcon, Dsncnt, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -22,7 +22,7 @@ SUBROUTINE dsnsel(Messfl, Mxdsn, Spsen, Sploc, Spcon, Dsncnt, Dsnbuf)
    CHARACTER(1), DIMENSION(94) :: ctxt
    INTEGER, DIMENSION(1) :: ival
    INTEGER, EXTERNAL :: strfnd
-   EXTERNAL carvar, cvarar, dsmtch, intchr, q1edsc, q1init, qgetct, qsetct, qseti, qstctf, tsespc,&
+   EXTERNAL carvar, cvarar, dsmtch, intchr, q1edsc, q1init, qgetct, qsetct, qseti, qstctf, tsespc, &
          & tsparf, zipc, zipi, zrfrsh
    !
    ! End of declarations
@@ -131,7 +131,7 @@ END SUBROUTINE dsnsel
 
 
 SUBROUTINE dsmtch(Mxdsn, Dsncnt, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

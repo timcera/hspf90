@@ -2,13 +2,13 @@
 
 SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
 
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSBZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssbz_state
+   USE hec_zdssnz_state
+   USE hec_zdsslz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -59,9 +59,9 @@ SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    istat = 0
 
    IF (MLevel >= 14) THEN
-      WRITE(MUnit, 99001) ihandl, Jadd, nrec, nword, Narray, Ifltab(KLock), JBuff, Ifltab(KMxrec)&
+      WRITE(MUnit, 99001) ihandl, Jadd, nrec, nword, Narray, Ifltab(KLock), JBuff, Ifltab(KMxrec) &
             & , Lsaveb
-      99001 FORMAT(t12, "----DSS---Debug:  Enter ZGTREC;  Unit:", i3, /, t16, "Read Address:", i10, &
+      99001 FORMAT(t12, "----DSS---Debug:  Enter ZGTREC;  Unit:", i3, /, t16, "Read Address:", i10,&
             &",  Rec:", i7, ", Word:", i4, ", Size:", i6, /, t16, "Lock:", i2, ",  JBUFF:", i3, &
             &",  MXREC:", i8, ",  Save Buff:", l2)
       WRITE(MUnit, 99002) JCrec
@@ -165,7 +165,7 @@ SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    100 IF (MLevel >= 14) THEN
       CALL zgetrw(Ifltab(KFsize), irec, iword)
       WRITE(MUnit, 99009) Ifltab(KFsize), irec, iword
-      99009 FORMAT(t12, "-----DSS---Debug:  Exit ZGTREC", /, t16, "File Size:", i9, " Words (", i7, &
+      99009 FORMAT(t12, "-----DSS---Debug:  Exit ZGTREC", /, t16, "File Size:", i9, " Words (", i7,&
             &" Records,", i5, " Words)")
       WRITE(MUnit, 99002) JCrec
       WRITE(MUnit, 99003) JBunit

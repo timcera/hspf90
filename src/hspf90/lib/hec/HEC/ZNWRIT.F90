@@ -1,12 +1,12 @@
 SUBROUTINE znwrit(Ifltab, Cpath, Npath, Nihead, Nchead, Nuhead, Ndata)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdsscz_state
+   USE hec_zdssnz_state
+   USE hec_zdsslz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -53,7 +53,7 @@ SUBROUTINE znwrit(Ifltab, Cpath, Npath, Nihead, Nchead, Nuhead, Ndata)
    IF (MLevel >= 12) WRITE(MUnit, 99001) Ifltab(KUnit), Cpath(1:Npath), Nihead, Nchead, Nuhead, &
          & Ndata
    99001 FORMAT(/, t10, "-----DSS---Debug: Enter ZNWRIT,  Unit:", i4, /, /, t12, "Pathname: ", a, /&
-         ,&
+         , &
          & t12, "NIHEAD:", i5, ", NCHEAD:", i5, ", NUHEAD:", i5, ", NDATA:", i5)
 
    Ifltab(KBsadd) = Ifltab(KFsize)

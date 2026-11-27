@@ -2,7 +2,7 @@
 !
 
 SUBROUTINE hartiv(Sku, Pd)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -414,7 +414,7 @@ END SUBROUTINE hartiv
 !!proprietary or closed source code
 
 FUNCTION hartk1(P, V)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -487,7 +487,7 @@ END FUNCTION hartk1
 !!proprietary or closed source code
 
 FUNCTION hartrg(R)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -537,7 +537,7 @@ END FUNCTION hartrg
 !!proprietary or closed source code
 
 FUNCTION outkgb(Sig, N)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -669,7 +669,7 @@ END FUNCTION outkgb
 !!proprietary or closed source code
 
 FUNCTION stutx(P, N)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -776,7 +776,7 @@ END FUNCTION stutx
 !!proprietary or closed source code
 
 FUNCTION hartk(P, V)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -822,7 +822,7 @@ END FUNCTION hartk
 !!proprietary or closed source code
 
 FUNCTION hartk2(Pa, V)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

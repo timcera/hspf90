@@ -1,16 +1,16 @@
 !
 
 SUBROUTINE dates(Delt, Flag, Dlen, Strt, Stop, Nval, Tbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Based on the value of FLAG, this routine gets a start and/or
    !     end date.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Dlen
    INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(IN) :: Flag
+   INTEGER, INTENT(IN) :: Dlen
    INTEGER, INTENT(OUT), DIMENSION(Dlen) :: Strt
    INTEGER, INTENT(OUT), DIMENSION(Dlen) :: Stop
    INTEGER, INTENT(IN) :: Nval
@@ -147,7 +147,7 @@ END SUBROUTINE dates
 
 
 SUBROUTINE datesq(Dlen, Strt, Stop)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine is Jack's and just calls Kate's DATES routine
@@ -156,9 +156,9 @@ SUBROUTINE datesq(Dlen, Strt, Stop)
    !     It gets begin and end dates of length DLEN from the user.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dlen
-   INTEGER, DIMENSION(Dlen) :: Strt
-   INTEGER, DIMENSION(Dlen) :: Stop
+   INTEGER, INTENT(IN) :: Dlen
+   INTEGER, DIMENSION(Dlen), INTENT(INOUT) :: Strt
+   INTEGER, DIMENSION(Dlen), INTENT(INOUT) :: Stop
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DLEN   - length of dates
@@ -194,14 +194,14 @@ END SUBROUTINE datesq
 
 
 SUBROUTINE datest(Dlen, Strt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine gets a date of length DLEN.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dlen
-   INTEGER, DIMENSION(Dlen) :: Strt
+   INTEGER, INTENT(IN) :: Dlen
+   INTEGER, DIMENSION(Dlen), INTENT(INOUT) :: Strt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DLEN   - length of date
@@ -237,14 +237,14 @@ END SUBROUTINE datest
 
 
 SUBROUTINE gttstu(Wndnam, Tsstep, Tunits)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine asks the user to enter a time step and time units.
    !     The input values are checked for a valid combination.
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(*) :: Wndnam
+   CHARACTER(*), INTENT(IN) :: Wndnam
    INTEGER, INTENT(INOUT) :: Tsstep
    INTEGER, INTENT(INOUT) :: Tunits
 
@@ -321,7 +321,7 @@ END SUBROUTINE gttstu
 
 
 SUBROUTINE cktstu(Tsstep, Tunits, Otflg, Wndnam, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine checks time step and units for compatility.
@@ -331,9 +331,9 @@ SUBROUTINE cktstu(Tsstep, Tunits, Otflg, Wndnam, Retc)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Tsstep
-   INTEGER :: Tunits
+   INTEGER, INTENT(IN) :: Tunits
    INTEGER, INTENT(IN) :: Otflg
-   CHARACTER(*) :: Wndnam
+   CHARACTER(*), INTENT(IN) :: Wndnam
    INTEGER, INTENT(INOUT) :: Retc
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -374,9 +374,8 @@ SUBROUTINE cktstu(Tsstep, Tunits, Otflg, Wndnam, Retc)
    DATA nts/24, 19, 8, 1, 2, 1/
    DATA sts/32, 13, 5, 4, 2, 1/
    DATA ts/1, 1, 12, 1, 1, 24, 12, 2, 3, 6, 4, 8, 1, 5, 15, 30, 60, 1440, 10, 2, 3, 4, 6, 10, 12, &
-         & 20, 120, 180, 240, 480, 720, 30, 10, 1, 5, 2, 3, 4, 6, 12, 15, 20, 60, 90, 120, 180, 240&
-         , &
-         & 300, 360, 600, 720, 900, 1200, 1800, 3600/
+         & 20, 120, 180, 240, 480, 720, 30, 10, 1, 5, 2, 3, 4, 6, 12, 15, 20, 60, 90, 120, 180, &
+         & 240, 300, 360, 600, 720, 900, 1200, 1800, 3600/
 
    !  + + + EXTERNALS + + +
    EXTERNAL pmxtxi, zwnset

@@ -1,9 +1,9 @@
 SUBROUTINE pdisp(Op, Copt, Up)
-   IMPLICIT NONE
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
+   USE hec_pint_state
+   USE hec_pchar_state
+   USE hec_pnums_state
+   USE hec_pfiles_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

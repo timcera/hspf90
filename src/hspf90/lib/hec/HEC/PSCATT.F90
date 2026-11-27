@@ -1,5 +1,5 @@
 SUBROUTINE pscatt(Catt, Cscn, Isatt, Iline, Nline, Iofset, Ipstat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

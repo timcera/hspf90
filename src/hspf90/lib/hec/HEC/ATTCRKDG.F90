@@ -1,11 +1,11 @@
 SUBROUTINE attcrk(Cleft, Cright, Jks, Ks, Istat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
-   INTEGER, INTENT(IN) :: Jks
    CHARACTER(*), INTENT(OUT), DIMENSION(Jks) :: Cleft
    CHARACTER(*), INTENT(OUT), DIMENSION(Jks) :: Cright
+   INTEGER, INTENT(IN) :: Jks
    INTEGER, INTENT(OUT) :: Ks
    INTEGER, INTENT(OUT) :: Istat
    !

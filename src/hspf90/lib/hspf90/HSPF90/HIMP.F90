@@ -1,13 +1,23 @@
 SUBROUTINE pimpln(Outlev, Messug, Messfl, Resmfg, Ndelt, Sdatim, Ndamon, Opno, Emfg, Maxopn, &
       & Maxosv, Osvkey, Opntab, Ecount)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         airtfg, &
+         iqalfg, &
+         iwatfg, &
+         iwgfg, &
+         lsno, &
+         messu, &
+         sldfg, &
+         snowfg, &
+         uunits
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for the implnd module
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxopn
    INTEGER, INTENT(IN) :: Outlev
    INTEGER, INTENT(IN) :: Messug
    INTEGER, INTENT(IN) :: Messfl
@@ -17,6 +27,7 @@ SUBROUTINE pimpln(Outlev, Messug, Messfl, Resmfg, Ndelt, Sdatim, Ndamon, Opno, E
    INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
    INTEGER, INTENT(INOUT) :: Opno
    INTEGER, INTENT(IN) :: Emfg
+   INTEGER, INTENT(IN) :: Maxopn
    INTEGER, INTENT(IN) :: Maxosv
    INTEGER, INTENT(INOUT) :: Osvkey
    INTEGER, INTENT(INOUT), DIMENSION(20, Maxopn) :: Opntab
@@ -40,9 +51,6 @@ SUBROUTINE pimpln(Outlev, Messug, Messfl, Resmfg, Ndelt, Sdatim, Ndamon, Opno, E
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN1 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -173,21 +181,49 @@ END SUBROUTINE pimpln
 
 
 SUBROUTINE pigen(Messfl, Messug, Ndelt, Sdatim, Outlev, Opno, Ndamon, Ecount)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         asvec, &
+         bflag, &
+         bivl, &
+         byrend, &
+         datim, &
+         dayfg, &
+         delt, &
+         delt60, &
+         hrfg, &
+         impbfg, &
+         imppfg, &
+         lsid, &
+         lsno, &
+         messu, &
+         mon, &
+         msgfl, &
+         nday, &
+         ndays, &
+         nxtmon, &
+         pflag, &
+         pivl, &
+         pivlno, &
+         pyrend, &
+         spivl, &
+         spopno, &
+         stfg, &
+         unit, &
+         yr
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the general input for the implnd module
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
+   INTEGER, INTENT(IN) :: Messfl
    INTEGER, INTENT(IN) :: Messug
    INTEGER, INTENT(IN) :: Ndelt
    INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
    INTEGER, INTENT(IN) :: Outlev
    INTEGER, INTENT(IN) :: Opno
-   INTEGER, DIMENSION(12) :: Ndamon
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(INOUT) :: Ecount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MESSFL - unit number of message file
@@ -201,9 +237,6 @@ SUBROUTINE pigen(Messfl, Messug, Ndelt, Sdatim, Outlev, Opno, Ndamon, Ecount)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN1 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -388,8 +421,41 @@ END SUBROUTINE pigen
 
 
 SUBROUTINE implnd(Stivl, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         airtfg, &
+         datim, &
+         dayfg, &
+         delt, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         hrfg, &
+         impbfg, &
+         imppfg, &
+         iqalfg, &
+         ivl, &
+         ivl1, &
+         iwatfg, &
+         iwgfg, &
+         lsno, &
+         messu, &
+         msgfl, &
+         nday, &
+         ndays, &
+         nxtmon, &
+         pivl, &
+         pivlno, &
+         pyrend, &
+         sldfg, &
+         snowfg, &
+         spafp, &
+         spaknd, &
+         spivl, &
+         spnund, &
+         spopno, &
+         spout, &
+         stfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate hydrological and/or water quality processes for an
@@ -405,9 +471,6 @@ SUBROUTINE implnd(Stivl, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN2 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp
@@ -432,7 +495,7 @@ SUBROUTINE implnd(Stivl, Width)
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
 
    !       put initial values of point-valued time series into INPAD
    IF (Stivl == 1) CALL iptot
@@ -492,8 +555,13 @@ END SUBROUTINE implnd
 
 
 SUBROUTINE ibarot
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         iqalfg, &
+         iwatfg, &
+         iwgfg, &
+         sldfg, &
+         snowfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL iqalib, iwatib, iwgsib, sldib, snowpb
 
    !  + + + PURPOSE + + +
@@ -506,9 +574,6 @@ SUBROUTINE ibarot
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN2 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -540,8 +605,13 @@ END SUBROUTINE ibarot
 
 
 SUBROUTINE impacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         iqalfg, &
+         iwatfg, &
+         iwgfg, &
+         sldfg, &
+         snowfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for output
@@ -549,8 +619,8 @@ SUBROUTINE impacc(Frmrow, Torow)
    !        jlk 4/28/2005)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Frmrow
-   INTEGER :: Torow
+   INTEGER, INTENT(IN) :: Frmrow
+   INTEGER, INTENT(IN) :: Torow
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     FRMROW - row containing incremental flux accumulation
@@ -558,9 +628,6 @@ SUBROUTINE impacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN2 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -600,16 +667,24 @@ END SUBROUTINE impacc
 
 
 SUBROUTINE impprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         airtfg, &
+         bflag, &
+         iqalfg, &
+         iwatfg, &
+         iwgfg, &
+         pflag, &
+         sldfg, &
+         snowfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform printout and continuity checks for module IMPLND.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
-   INTEGER :: Printu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
    INTEGER, INTENT(IN) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -620,9 +695,6 @@ SUBROUTINE impprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN2 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -744,8 +816,13 @@ END SUBROUTINE impprt
 
 
 SUBROUTINE imprst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         iqalfg, &
+         iwatfg, &
+         iwgfg, &
+         sldfg, &
+         snowfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables used
@@ -754,16 +831,13 @@ SUBROUTINE imprst(Lev)
    !        just reset them for all active sections, jlk 4/28/2005)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lev
+   INTEGER, INTENT(IN) :: Lev
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEV    - current output level (2-pivl,3-day,4-mon,5-ann)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN2 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -803,8 +877,21 @@ END SUBROUTINE imprst
 
 
 SUBROUTINE iprint
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         bivl, &
+         bunit, &
+         datim, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         impbfg, &
+         imppfg, &
+         lsid, &
+         lsno, &
+         pivl, &
+         pivlno, &
+         punit
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes, produce printed output and perform
@@ -816,9 +903,6 @@ SUBROUTINE iprint
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN2 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -948,8 +1032,14 @@ END SUBROUTINE iprint
 
 
 SUBROUTINE iptot
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilge, ONLY: &
+         airtfg, &
+         iqalfg, &
+         iwatfg, &
+         iwgfg, &
+         sldfg, &
+         snowfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL airtpt, iqalip, iwatip, iwgsip, sldip, snowpt
 
    !  + + + PURPOSE + + +
@@ -962,9 +1052,6 @@ SUBROUTINE iptot
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IGEN2 + + +
-
-   INCLUDE 'CILGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

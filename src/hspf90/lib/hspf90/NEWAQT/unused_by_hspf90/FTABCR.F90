@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE cmftab(Messfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -65,7 +65,7 @@ END SUBROUTINE cmftab
 
 
 SUBROUTINE modtab(Messfl, Sclu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -247,7 +247,7 @@ END SUBROUTINE modtab
 
 
 SUBROUTINE cretab(Messfl, Sclu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -386,7 +386,7 @@ END SUBROUTINE cretab
 
 
 SUBROUTINE compft(Messfl, Sclu, Intact, Fin1, Fout, Maxrch, Numrch, Tabno, Length, Cumda)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

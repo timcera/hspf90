@@ -1,6 +1,6 @@
 SUBROUTINE getdss(Delt, Width, Fstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
 
@@ -17,12 +17,6 @@ SUBROUTINE getdss(Delt, Width, Fstcal)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -298,7 +292,9 @@ END SUBROUTINE getdss
 
 SUBROUTINE dssget(File, Cpath, Delt, Deltat, Sdate, Stime, Gapval, Nvals, Dtran, Nrem, Aggrfg, &
       & Rval, Cunits, Cdtype, Retcod)
-   IMPLICIT NONE
+   USE hspf_dss_file_state, ONLY: &
+         ifltab
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
 
@@ -306,12 +302,21 @@ SUBROUTINE dssget(File, Cpath, Delt, Deltat, Sdate, Stime, Gapval, Nvals, Dtran,
    !     get timeseries data from a DSS data record
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: File, Delt, Deltat, Nvals, Dtran, Nrem, Aggrfg, Retcod
-   REAL :: Gapval, Rval(Nvals)
-   CHARACTER(LEN=4) :: Stime
-   CHARACTER(LEN=8) :: Cunits, Cdtype
-   CHARACTER(LEN=20) :: Sdate
+   INTEGER :: File
    CHARACTER(LEN=80) :: Cpath
+   INTEGER :: Delt
+   INTEGER :: Deltat
+   CHARACTER(LEN=20) :: Sdate
+   CHARACTER(LEN=4) :: Stime
+   REAL :: Gapval
+   INTEGER :: Nvals
+   INTEGER :: Dtran
+   INTEGER :: Nrem
+   INTEGER :: Aggrfg
+   REAL :: Rval(Nvals)
+   CHARACTER(LEN=8) :: Cunits
+   CHARACTER(LEN=8) :: Cdtype
+   INTEGER :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     FILE   - DSS file index number assigned in FILES block
@@ -341,12 +346,11 @@ SUBROUTINE dssget(File, Cpath, Delt, Deltat, Sdate, Stime, Gapval, Nvals, Dtran,
    PARAMETER(MXARRY=1440)
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: i4, i20, i, rpos, iratio, ret, tpos, missfg, span, nget, syear, smonth, year, month,&
+   INTEGER :: i4, i20, i, rpos, iratio, ret, tpos, missfg, span, nget, syear, smonth, year, month, &
          & n, vdelt
    REAL :: tmpval(MXARRY), ratio
    CHARACTER(LEN=4) :: lctime

@@ -1,12 +1,12 @@
 !     ztscn1.f 2.1 9/4/91
 
 SUBROUTINE zscdef(Inum, Rnum, Cnum, Dnum, Nrow, Ival, Rval, Dval, Cval)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   USE hspf_screen_field_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'CONST.INC'
    !
    ! Dummy argument declarations
    !
@@ -92,14 +92,18 @@ END SUBROUTINE zscdef
 
 SUBROUTINE zflout(Class, Inum, Rnum, Dnum, Cnum, Nrow, Olen, Lnflds, Obuff, Lcol, Ival, Rval, &
       & Dval, Cval)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  fills menu text for use in EMIFE routines
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Class
    INTEGER, INTENT(IN) :: Inum
    INTEGER, INTENT(IN) :: Rnum
    INTEGER, INTENT(IN) :: Dnum
@@ -107,13 +111,12 @@ SUBROUTINE zflout(Class, Inum, Rnum, Dnum, Cnum, Nrow, Olen, Lnflds, Obuff, Lcol
    INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Olen
    INTEGER, INTENT(IN) :: Lnflds
-   INTEGER, INTENT(IN) :: Class
-   CHARACTER(1), DIMENSION(Olen, Nrow) :: Obuff
+   CHARACTER(1), DIMENSION(Olen, Nrow), INTENT(IN) :: Obuff
    INTEGER, INTENT(IN), DIMENSION(Lnflds) :: Lcol
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
-   INTEGER, DIMENSION(Cnum, 3, Nrow) :: Cval
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(IN) :: Ival
+   REAL, DIMENSION(Rnum, Nrow), INTENT(IN) :: Rval
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(IN) :: Dval
+   INTEGER, DIMENSION(Cnum, 3, Nrow), INTENT(IN) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CLASS  - type of screen (1- PRM1, 2- PRM2)
@@ -141,9 +144,6 @@ SUBROUTINE zflout(Class, Inum, Rnum, Dnum, Cnum, Nrow, Olen, Lnflds, Obuff, Lcol
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(4), SAVE :: none
@@ -250,33 +250,33 @@ SUBROUTINE zflout(Class, Inum, Rnum, Dnum, Cnum, Nrow, Olen, Lnflds, Obuff, Lcol
 END SUBROUTINE zflout
 
 
-SUBROUTINE zfilvl(Class, Nlin, Olen, Obuff, Nrow, Inum, Rnum, Dnum, Cnum, Nflds, Lcol, Flen, Llin,&
+SUBROUTINE zfilvl(Class, Nlin, Olen, Obuff, Nrow, Inum, Rnum, Dnum, Cnum, Nflds, Lcol, Flen, Llin, &
       & Ftyp, Fdval, Ccnt, Rsplen, Rspstr, Apos, Ival, Rval, Dval, Cval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine fills in QRESPM arrays with the user or default values.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Class
    INTEGER, INTENT(IN) :: Nlin
    INTEGER, INTENT(IN) :: Olen
+   CHARACTER(1), DIMENSION(Olen, Nlin), INTENT(INOUT) :: Obuff
    INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Inum
    INTEGER, INTENT(IN) :: Rnum
    INTEGER, INTENT(IN) :: Dnum
    INTEGER, INTENT(IN) :: Cnum
    INTEGER, INTENT(IN) :: Nflds
-   INTEGER, INTENT(IN) :: Rsplen
-   INTEGER, INTENT(IN) :: Class
-   CHARACTER(1), DIMENSION(Olen, Nlin) :: Obuff
    INTEGER, INTENT(IN), DIMENSION(Nflds) :: Lcol
-   INTEGER, DIMENSION(Nflds) :: Flen
+   INTEGER, DIMENSION(Nflds), INTENT(IN) :: Flen
    INTEGER, INTENT(IN), DIMENSION(Nflds) :: Llin
    CHARACTER(1), INTENT(IN), DIMENSION(Nflds) :: Ftyp
-   INTEGER, DIMENSION(Nflds) :: Fdval
-   INTEGER, DIMENSION(Nflds) :: Ccnt
-   CHARACTER(1), DIMENSION(Rsplen) :: Rspstr
+   INTEGER, DIMENSION(Nflds), INTENT(IN) :: Fdval
+   INTEGER, DIMENSION(Nflds), INTENT(IN) :: Ccnt
+   INTEGER, INTENT(IN) :: Rsplen
+   CHARACTER(1), DIMENSION(Rsplen), INTENT(IN) :: Rspstr
    INTEGER, INTENT(IN), DIMENSION(Nflds) :: Apos
    INTEGER, INTENT(OUT), DIMENSION(Inum, Nrow) :: Ival
    REAL, INTENT(OUT), DIMENSION(Rnum, Nrow) :: Rval

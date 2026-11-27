@@ -1,15 +1,16 @@
 !     utwdmf.f 2.1 9/4/91
 
 SUBROUTINE wmsqck(wdmsfl, dsn, gnum, qchk)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check to see if a group already exists in a data set on WDM file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: gnum
    INTEGER, INTENT(OUT) :: qchk
 
@@ -25,7 +26,6 @@ SUBROUTINE wmsqck(wdmsfl, dsn, gnum, qchk)
    !     -84 - data set number out of range
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -76,8 +76,10 @@ END SUBROUTINE wmsqck
 
 
 SUBROUTINE wmsang(wdmsfl, dsn, gnum, lrec, drec, dpos, grcnt, pdat, pdatvl, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check that data-set DSN exists and that there is space
@@ -85,15 +87,15 @@ SUBROUTINE wmsang(wdmsfl, dsn, gnum, lrec, drec, dpos, grcnt, pdat, pdatvl, retc
    !  to start of new group.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: gnum
-   INTEGER :: lrec
+   INTEGER, INTENT(IN) :: lrec
    INTEGER, INTENT(INOUT) :: drec
    INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: grcnt
    INTEGER, INTENT(INOUT) :: pdat
-   INTEGER :: pdatvl
+   INTEGER, INTENT(OUT) :: pdatvl
    INTEGER, INTENT(INOUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -114,7 +116,6 @@ SUBROUTINE wmsang(wdmsfl, dsn, gnum, lrec, drec, dpos, grcnt, pdat, pdatvl, retc
    !     -26 - no room for another group on data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -173,23 +174,24 @@ END SUBROUTINE wmsang
 
 
 SUBROUTINE wmsadi(wdmsfl, dsn, gnum, class, id, order, ilen, ibuff, inum, ival, iflg)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Add portion of group-number GNUM information to DSN.
    !  Will be called more than once to define a given group.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: ilen
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: gnum
+   INTEGER, INTENT(IN) :: class
+   INTEGER, INTENT(IN) :: id
+   INTEGER, INTENT(IN) :: order
+   INTEGER, INTENT(IN) :: ilen
+   CHARACTER(1), INTENT(IN), DIMENSION(ilen) :: ibuff
    INTEGER, INTENT(IN) :: inum
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: gnum
-   INTEGER :: class
-   INTEGER :: id
-   INTEGER :: order
-   CHARACTER(1), DIMENSION(ilen) :: ibuff
    INTEGER, INTENT(IN), DIMENSION(inum) :: ival
    INTEGER, INTENT(IN) :: iflg
 
@@ -221,7 +223,6 @@ SUBROUTINE wmsadi(wdmsfl, dsn, gnum, class, id, order, ilen, ibuff, inum, ival, 
    !     1 - integer data
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: adifg, bind, bpos, dind, dpos, drec, glen, ldsn, lgnum
@@ -327,8 +328,10 @@ END SUBROUTINE wmsadi
 
 
 SUBROUTINE wdnxps(wdmsfl, rdwrfg, drec, dpos, dind)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the next data position on a WDM file.  If RDWRFG is 1 and
@@ -338,9 +341,9 @@ SUBROUTINE wdnxps(wdmsfl, rdwrfg, drec, dpos, dind)
    !  record is brought into the WDM buffer of records.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: rdwrfg
-   INTEGER :: drec
+   INTEGER, INTENT(INOUT) :: drec
    INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: dind
 
@@ -352,7 +355,6 @@ SUBROUTINE wdnxps(wdmsfl, rdwrfg, drec, dpos, dind)
    !  DIND   - index of record in WDM buffer of records
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -395,17 +397,18 @@ END SUBROUTINE wdnxps
 
 
 SUBROUTINE wdnxdv(wdmsfl, drec, dpos, dval)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Move to the next data position and return the
    !  integer equivalent of the data value.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(OUT) :: dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -415,7 +418,6 @@ SUBROUTINE wdnxdv(wdmsfl, drec, dpos, dval)
    !  DVAL   - data value on WDM file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -446,15 +448,16 @@ END SUBROUTINE wdnxdv
 
 
 SUBROUTINE wdprps(wdmsfl, drec, dpos, dind)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the previous data position on a WDM file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: drec
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(INOUT) :: drec
    INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: dind
 
@@ -465,7 +468,6 @@ SUBROUTINE wdprps(wdmsfl, drec, dpos, dind)
    !  DIND   - index of record in WDM buffer of records
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -497,19 +499,20 @@ END SUBROUTINE wdprps
 
 
 SUBROUTINE wmspte(wdmsfl, ctlen, ibuff, drec, dpos, glen)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Add one record of text to WDM file.  May be called more
    !  than once if text is multiple lines (e.g. help information).
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: ctlen
-   INTEGER :: wdmsfl
    CHARACTER(1), INTENT(IN), DIMENSION(ctlen) :: ibuff
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: glen
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -521,7 +524,6 @@ SUBROUTINE wmspte(wdmsfl, ctlen, ibuff, drec, dpos, glen)
    !  GLEN   - counter to keep track of when to write to WDM file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), SAVE :: ctxt4
@@ -595,22 +597,23 @@ END SUBROUTINE wmspte
 
 
 SUBROUTINE wmsgte(wdmsfl, tlen, llen, drec, dpos, glen, mlen, olen, obuff, cont)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get one record of text off WDM file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: llen
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: tlen
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: llen
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: glen
    INTEGER, INTENT(INOUT) :: mlen
    INTEGER, INTENT(INOUT) :: olen
-   CHARACTER(1), DIMENSION(llen) :: obuff
+   CHARACTER(1), INTENT(OUT), DIMENSION(llen) :: obuff
    INTEGER, INTENT(OUT) :: cont
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -630,7 +633,6 @@ SUBROUTINE wmsgte(wdmsfl, tlen, llen, drec, dpos, glen, mlen, olen, obuff, cont)
    !     1 - more text available
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -700,8 +702,9 @@ END SUBROUTINE wmsgte
 
 
 SUBROUTINE wmsbtr(wdmsfl, nrec, drec, dpos, mlen, glen, topfg)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Back up NREC text records in a text group and reset the
@@ -711,10 +714,10 @@ SUBROUTINE wmsbtr(wdmsfl, nrec, drec, dpos, mlen, glen, topfg)
    !  to WMSGTE.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: nrec
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: mlen
    INTEGER, INTENT(INOUT) :: glen
    INTEGER, INTENT(INOUT) :: topfg
@@ -731,7 +734,6 @@ SUBROUTINE wmsbtr(wdmsfl, nrec, drec, dpos, mlen, glen, topfg)
    !     1 - beginning of group reached
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), SAVE :: ctxt4
@@ -794,7 +796,7 @@ END SUBROUTINE wmsbtr
 
 
 SUBROUTINE wmsgto(wdmsfl, sucifl, tlen, drec, dpos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Starting at the input DREC and DPOS, get and write text to a
@@ -803,11 +805,11 @@ SUBROUTINE wmsgto(wdmsfl, sucifl, tlen, drec, dpos)
    !  used to export text portions of message data-set groups.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: sucifl
-   INTEGER :: tlen
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: tlen
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -863,8 +865,9 @@ END SUBROUTINE wmsgto
 
 
 SUBROUTINE wmsbcx(wdmsfl, bcwptr, drec, dpos, class, id, order, tlen)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Given pointer to a block control word, return its
@@ -873,14 +876,14 @@ SUBROUTINE wmsbcx(wdmsfl, bcwptr, drec, dpos, class, id, order, tlen)
    !  to find start of help information.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: bcwptr
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: bcwptr
    INTEGER, INTENT(INOUT) :: drec
    INTEGER, INTENT(INOUT) :: dpos
-   INTEGER :: class
-   INTEGER :: id
-   INTEGER :: order
-   INTEGER :: tlen
+   INTEGER, INTENT(OUT) :: class
+   INTEGER, INTENT(OUT) :: id
+   INTEGER, INTENT(OUT) :: order
+   INTEGER, INTENT(OUT) :: tlen
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -903,7 +906,6 @@ SUBROUTINE wmsbcx(wdmsfl, bcwptr, drec, dpos, class, id, order, tlen)
    !  TLEN   - total number of characters in the block
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -939,8 +941,9 @@ END SUBROUTINE wmsbcx
 
 
 SUBROUTINE wmsfbc(wdmsfl, dsn, gnum, drec, dpos, bcword)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get first block control word and its position
@@ -948,11 +951,11 @@ SUBROUTINE wmsfbc(wdmsfl, dsn, gnum, drec, dpos, bcword)
    !  A STOP is encountered when group GNUM does not exist.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: gnum
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: gnum
+   INTEGER, INTENT(OUT) :: drec
+   INTEGER, INTENT(OUT) :: dpos
    INTEGER, INTENT(OUT) :: bcword
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -964,7 +967,6 @@ SUBROUTINE wmsfbc(wdmsfl, dsn, gnum, drec, dpos, bcword)
    !  BCWORD - block control word
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1015,19 +1017,19 @@ END SUBROUTINE wmsfbc
 
 
 SUBROUTINE wmsidp(wdmsfl, dsn, gnum, id, drec, dpos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Return the record number and position on the WDM
    !  file for the given ID.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: gnum
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: gnum
    INTEGER, INTENT(IN) :: id
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(OUT) :: drec
+   INTEGER, INTENT(OUT) :: dpos
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -1095,17 +1097,17 @@ END SUBROUTINE wmsidp
 
 
 SUBROUTINE wmsskb(wdmsfl, tlen, drec, dpos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Position DREC and DPOS at the end of the current data block.
    !  DREC and DPOS are assumed to be input as the start of the block.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: tlen
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file

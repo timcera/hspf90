@@ -1,8 +1,8 @@
 !
 
-SUBROUTINE lpwdo1(Wdmfl, Messfl, Sclu, Ot, Dsn, Logarh, Xbar, Std, Skew, Nzi, Nparm, Atrsav, Tcnt,&
+SUBROUTINE lpwdo1(Wdmfl, Messfl, Sclu, Ot, Dsn, Logarh, Xbar, Std, Skew, Nzi, Nparm, Atrsav, Tcnt, &
       & Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -124,7 +124,7 @@ END SUBROUTINE lpwdo1
 
 SUBROUTINE lpwdo2(Wdmfl, Messfl, Sclu, Ot, Dsn, Ilh, Nmdays, Nzi, Ri, Qnew, Q, Scnout, Tcnt, &
       & Atrsav)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -267,7 +267,7 @@ END SUBROUTINE lpwdo2
 
 
 SUBROUTINE lpwdo3(Wdmfl, Messfl, Sclu, Ot, Dsn, Nzi, Nqs, Ri, Qnew, Q, Scnout, Tcnt, Atrsav)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -385,8 +385,9 @@ END SUBROUTINE lpwdo3
 
 SUBROUTINE praopt(Messfl, Sclu, Wdmfl, Dsncnt, Dsnbuf, Igr, Flname, Fprt, Iplot, Wout, Scnout, &
       & Chgdat, Nbyr, Neyr, Logarh)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -581,7 +582,7 @@ END SUBROUTINE praopt
 
 SUBROUTINE lpinpt(Messfl, Sclu, Wdmfl, Ot, Dsn, Scnout, Chgdat, Mxyrs, Nbyr, Neyr, Statn, Nmo, &
       & Nsm, Nsd, Nem, Ned, Npos, Nneg, Nmdays, Numons, Nzi, Ilh, Y, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -891,7 +892,7 @@ END SUBROUTINE lpinpt
 
 
 SUBROUTINE lpdate(Messfl, Sclu, Dsn, Sdate, Edate, Nbyr, Neyr, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

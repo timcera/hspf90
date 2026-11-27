@@ -1,6 +1,25 @@
 SUBROUTINE ppstmp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplst, ONLY: &
+         asltm, &
+         bsltm, &
+         lgtp1, &
+         lgtp1m, &
+         lgtp2m, &
+         lgtvfg, &
+         messu, &
+         ptpm1, &
+         ptst1, &
+         ptst2, &
+         sltvfg, &
+         tsopfg, &
+         ultp1, &
+         ultp1m, &
+         ultp2, &
+         ultp2m, &
+         ultvfg, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section pstemp
@@ -11,10 +30,6 @@ SUBROUTINE ppstmp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PSTEMP1 + + +
-
-   INCLUDE 'CPLST.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -166,8 +181,45 @@ END SUBROUTINE ppstmp
 
 
 SUBROUTINE pstemp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplst, ONLY: &
+         airtc, &
+         airtcs, &
+         airtfg, &
+         airtfp, &
+         airtmp, &
+         airts, &
+         aslt, &
+         asltm, &
+         bslt, &
+         bsltm, &
+         datim, &
+         day, &
+         dayfg, &
+         hrfg, &
+         ivl1, &
+         lgtmp, &
+         lgtp1, &
+         lgtp1m, &
+         lgtp2, &
+         lgtp2m, &
+         lgtvfg, &
+         lsno, &
+         messu, &
+         mon, &
+         msgfl, &
+         ndays, &
+         nxtmon, &
+         sltmp, &
+         sltvfg, &
+         stfg, &
+         tsopfg, &
+         ultmp, &
+         ultp1, &
+         ultp1m, &
+         ultp2, &
+         ultp2m, &
+         ultvfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate soil temperatures in a pervious land segment
@@ -178,9 +230,6 @@ SUBROUTINE pstemp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PSTEMP2 + + +
-
-   INCLUDE 'CPLST.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: errcnt
@@ -377,8 +426,19 @@ END SUBROUTINE pstemp
 !     4.2(1).13.5
 
 SUBROUTINE pstpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplst, ONLY: &
+         airtc, &
+         airtcx, &
+         ivl1, &
+         lgtfp, &
+         lgtmp, &
+         sltfp, &
+         sltmp, &
+         ultfp, &
+         ultmp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PSTEMP.
@@ -389,9 +449,6 @@ SUBROUTINE pstpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PSTEMP2 + + +
-
-   INCLUDE 'CPLST.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -424,8 +481,12 @@ END SUBROUTINE pstpt
 !     4.2(1).15.2.5
 
 SUBROUTINE ptprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplst, ONLY: &
+         bflag, &
+         datim, &
+         lsno, &
+         ptst1
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quanities from internal to external units and print out
@@ -445,9 +506,6 @@ SUBROUTINE ptprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PSTEMP2 + + +
-
-   INCLUDE 'CPLST.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

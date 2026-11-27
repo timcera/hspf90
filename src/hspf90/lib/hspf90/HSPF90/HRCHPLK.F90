@@ -1,6 +1,139 @@
 SUBROUTINE pplank
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhpl, ONLY: &
+         adnhfg, &
+         adpofg, &
+         baco2, &
+         balbod, &
+         balcla, &
+         baldox, &
+         balfg, &
+         balno3, &
+         balorc, &
+         balorn, &
+         balorp, &
+         balpo4, &
+         balr20, &
+         baltam, &
+         benal, &
+         bfixfg, &
+         binvfg, &
+         binvm, &
+         bod, &
+         bpcntc, &
+         cfsaex, &
+         cmmd1, &
+         cmmd2, &
+         cmmnb, &
+         cmmpb, &
+         cremvl, &
+         cslit, &
+         cslof1, &
+         cslof2, &
+         cvbc, &
+         cvbcl, &
+         cvbn, &
+         cvbo, &
+         cvbp, &
+         cvnrbo, &
+         cvpb, &
+         delt60, &
+         dthphy, &
+         dthzoo, &
+         flxbal, &
+         grophy, &
+         grores, &
+         grozoo, &
+         htfg, &
+         malgr, &
+         mbal, &
+         mbalgr, &
+         messu, &
+         minbal, &
+         msgfl, &
+         nexits, &
+         no2, &
+         no2fg, &
+         no3, &
+         nonref, &
+         nsfg, &
+         numbal, &
+         ophyt, &
+         orc, &
+         orn, &
+         orp, &
+         ozoo, &
+         phfxfg, &
+         phybod, &
+         phycla, &
+         phydox, &
+         phyfg, &
+         phyno3, &
+         phyorc, &
+         phyorn, &
+         phyorp, &
+         phypo4, &
+         physet, &
+         phytam, &
+         phyto, &
+         pkcf3, &
+         pkcf4, &
+         pkecnt, &
+         pkfg, &
+         pkpm1, &
+         pkpm10, &
+         pkpm11, &
+         pkpm12, &
+         pkpm2, &
+         pkpm3, &
+         pkpm4, &
+         pkpm5, &
+         pkpm6, &
+         pkpm7, &
+         pkpm8, &
+         pkpm9, &
+         placnm, &
+         pladfg, &
+         plafxm, &
+         po4, &
+         po4fg, &
+         potbod, &
+         pyco2, &
+         ratclp, &
+         rchno, &
+         refset, &
+         rophyt, &
+         rozoo, &
+         rsnh4, &
+         rspo4, &
+         sdltfg, &
+         tam, &
+         tamfg, &
+         tcbalg, &
+         tcbalr, &
+         tn, &
+         torc, &
+         torn, &
+         torp, &
+         totphy, &
+         totzoo, &
+         tp, &
+         uunits, &
+         vol, &
+         zoco2, &
+         zomass, &
+         zoo, &
+         zoobod, &
+         zoodox, &
+         zoofg, &
+         zoono3, &
+         zooorc, &
+         zooorn, &
+         zooorp, &
+         zoophy, &
+         zoopo4, &
+         zootam
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    REAL, PARAMETER :: HRPYR = 8760.0
 
@@ -14,10 +147,6 @@ SUBROUTINE pplank
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PLANK1 + + +
-
-   INCLUDE 'CRHPL.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -383,8 +512,8 @@ SUBROUTINE pplank
    IF (VOl > 0.0) THEN
       !       compute initial summary concentrations
       DO i = 1, 3
-         lsnh4(i) = RSnh4(i) / VOl
-         lspo4(i) = RSpo4(i) / VOl
+         lsnh4(i) = REAL(RSnh4(i) / VOl, KIND=KIND(lsnh4(i)))
+         lspo4(i) = REAL(RSpo4(i) / VOl, KIND=KIND(lspo4(i)))
       END DO
       CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, &
             & CVnrbo, PHyto, ZOo, ORn, ORp, ORc, NO3, TAm, NO2, lsnh4(1), lsnh4(2), lsnh4(3), &
@@ -408,8 +537,319 @@ END SUBROUTINE pplank
 
 
 SUBROUTINE plank
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_crhpl, ONLY: &
+         adnhfg, &
+         adpofg, &
+         aldh, &
+         aldl, &
+         alnpr, &
+         alr20, &
+         amrfg, &
+         anaer, &
+         avdepe, &
+         avvele, &
+         baco2, &
+         balbod, &
+         balcla, &
+         baldep, &
+         baldox, &
+         balfg, &
+         balno3, &
+         balorc, &
+         balorn, &
+         balorp, &
+         balpo4, &
+         balr20, &
+         baltam, &
+         balvel, &
+         benal, &
+         bendox, &
+         bfixfg, &
+         binv, &
+         binvfg, &
+         binvfp, &
+         binvm, &
+         bnpfg, &
+         bnrbod, &
+         bnrpo4, &
+         bnrtam, &
+         bod, &
+         boddox, &
+         bodno3, &
+         bodpo4, &
+         bodtam, &
+         campr, &
+         cfbalg, &
+         cfbalr, &
+         cfsaex, &
+         cktrb1, &
+         cktrb2, &
+         claldh, &
+         cmingr, &
+         cmmbi, &
+         cmmd1, &
+         cmmd2, &
+         cmmlt, &
+         cmmn, &
+         cmmnb, &
+         cmmnp, &
+         cmmp, &
+         cmmpb, &
+         cmmv, &
+         co2, &
+         cremvl, &
+         cslit, &
+         cslof1, &
+         cslof2, &
+         ctrbq1, &
+         ctrbq2, &
+         cvbc, &
+         cvbcl, &
+         cvbn, &
+         cvbo, &
+         cvbp, &
+         cvbpc, &
+         cvbpn, &
+         cvnrbo, &
+         cvpb, &
+         datim, &
+         day, &
+         dayfg, &
+         decbod, &
+         decfg, &
+         delt, &
+         delt60, &
+         delts, &
+         denbod, &
+         denno3, &
+         depcor, &
+         dox, &
+         dthphy, &
+         dthtba, &
+         dthzoo, &
+         eovol, &
+         erovol, &
+         extb, &
+         flxbal, &
+         fravl, &
+         frrif, &
+         grophy, &
+         grores, &
+         grotba, &
+         grozoo, &
+         hydrfg, &
+         ibod, &
+         ino2, &
+         ino3, &
+         iocfp, &
+         ionfp, &
+         iopfp, &
+         iorc, &
+         iorn, &
+         iorp, &
+         iphyto, &
+         ipo4, &
+         ipyfp, &
+         isnh4, &
+         ispo4, &
+         itam, &
+         itorc, &
+         itorn, &
+         itorp, &
+         itotn, &
+         itotp, &
+         ivl1, &
+         izfp, &
+         izoo, &
+         limbal, &
+         limphy, &
+         litsed, &
+         lmingr, &
+         malgr, &
+         mbal, &
+         mbalgr, &
+         messu, &
+         minbal, &
+         mon, &
+         msgfl, &
+         mxstay, &
+         mzoeat, &
+         naldh, &
+         ndays, &
+         nexits, &
+         nh3, &
+         nh4, &
+         nitdox, &
+         nitno3, &
+         nittam, &
+         nmaxfx, &
+         nminc, &
+         nmingr, &
+         no2, &
+         no2fg, &
+         no3, &
+         nonref, &
+         nsfg, &
+         nuadep, &
+         numbal, &
+         nxtmon, &
+         obod, &
+         ono2, &
+         ono3, &
+         oorc, &
+         oorn, &
+         oorp, &
+         ophyt, &
+         opo4, &
+         orc, &
+         oref, &
+         orn, &
+         orp, &
+         osnh4, &
+         ospo4, &
+         otam, &
+         otorc, &
+         otorn, &
+         otorp, &
+         ototn, &
+         ototp, &
+         oxald, &
+         oxzd, &
+         ozoo, &
+         paldh, &
+         paradf, &
+         phfg, &
+         phfxad, &
+         phfxfg, &
+         phmxfx, &
+         phval, &
+         phybod, &
+         phycla, &
+         phydox, &
+         phyfg, &
+         phyno3, &
+         phyorc, &
+         phyorn, &
+         phyorp, &
+         phypo4, &
+         physet, &
+         phytam, &
+         phyto, &
+         placfp, &
+         placnm, &
+         pladdr, &
+         pladep, &
+         pladfg, &
+         pladwt, &
+         plaffp, &
+         plafxm, &
+         plkfg, &
+         pmingr, &
+         po4, &
+         po4fg, &
+         potbod, &
+         prec, &
+         precfp, &
+         pyco2, &
+         rchno, &
+         readox, &
+         refset, &
+         rifcq1, &
+         rifcq2, &
+         rifcq3, &
+         rifdep, &
+         rifvel, &
+         ro, &
+         robod, &
+         rono2, &
+         rono3, &
+         roorc, &
+         roorn, &
+         roorp, &
+         rophyt, &
+         ropo4, &
+         rosnh4, &
+         rospo4, &
+         rotam, &
+         rotorc, &
+         rotorn, &
+         rotorp, &
+         rototn, &
+         rototp, &
+         rozoo, &
+         rsnh4, &
+         rspo4, &
+         safp, &
+         sarea, &
+         sdltfg, &
+         sedfg, &
+         seed, &
+         snkbod, &
+         snkorc, &
+         snkorn, &
+         snkorp, &
+         snkphy, &
+         solfp, &
+         solrad, &
+         sovol, &
+         srovol, &
+         ssed, &
+         ssedfp, &
+         stcor, &
+         talgrh, &
+         talgrl, &
+         talgrm, &
+         tam, &
+         tamfg, &
+         tbenal, &
+         tcbalg, &
+         tcbalr, &
+         tcgraz, &
+         tczfil, &
+         tczres, &
+         tn, &
+         torc, &
+         torn, &
+         torp, &
+         totbod, &
+         totdox, &
+         totno3, &
+         totorc, &
+         totorn, &
+         totorp, &
+         totphy, &
+         totpo4, &
+         tottam, &
+         tottba, &
+         totzoo, &
+         tp, &
+         tw, &
+         vol, &
+         volnh3, &
+         vols, &
+         zd, &
+         zexdel, &
+         zfil20, &
+         zfood, &
+         zoco2, &
+         zomass, &
+         zoo, &
+         zoobod, &
+         zoodox, &
+         zoofg, &
+         zoono3, &
+         zooorc, &
+         zooorn, &
+         zooorp, &
+         zoophy, &
+         zoopo4, &
+         zootam, &
+         zres20
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate behavior of plankton populations and associated
@@ -422,20 +862,17 @@ SUBROUTINE plank
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PLANK2 + + +
 
-   INCLUDE 'CRHPL.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
    INTEGER, DIMENSION(2), SAVE :: tssub
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: ballit, bodbal, bodphy, bodzoo, cflit, dobalg, dophy, dozoo, dumval, extcla, extsed, &
-         & inlit, inno3, inorc, inorn, inorp, inpo4, intam, nitzoo, no3bal, no3phy, orcbal, &
-         & orcphy, ornbal, ornphy, orpbal, orpphy, phdth, phgro, phylit, pladcn, pladfx, po4bal, &
-         & po4phy, po4zoo, refr, tambal, tamphy, tmpcla, tmporc, tmporn, tmporp, tmpphy, tmppot, &
-         & tmptn, tmptorc, tmptorn, tmptorp, tmptp, tmpzoo, turb, volsp, zdth, zeat, zgro, zorc, &
-         & zorn, zorp
+         inlit, inno3, inorc, inorn, inorp, inpo4, intam, nitzoo, no3bal, no3phy, orcbal, &
+         orcphy, ornbal, ornphy, orpbal, orpphy, phdth, phgro, phylit, pladcn, pladfx, po4bal, &
+         po4phy, po4zoo, refr, tambal, tamphy, tmpcla, tmporc, tmporn, tmporp, tmpphy, tmppot, &
+         tmptn, tmptorc, tmptorn, tmptorp, tmptp, tmpzoo, turb, volsp, zdth, zeat, zgro, zorc, &
+         zorn, zorp
    REAL, DIMENSION(4) :: bdth, bgro, dthbal, grobal
    REAL(KIND=REAL64) :: dorc, dorn, dorp, dphyto
    INTEGER :: flgval, i, n, reqfg
@@ -462,7 +899,7 @@ SUBROUTINE plank
    !  + + + END SPECIFICATIONS + + +
 
    !     single precision version of vol
-   volsp = VOl
+   volsp = REAL(VOl, KIND=KIND(volsp))
 
    !     define fraction of biomass which is refractory material
    refr = 1.0 - NOnref
@@ -549,7 +986,7 @@ SUBROUTINE plank
 
       dphyto = PHyto
       CALL sink(VOl, AVdepe, PHyset, dphyto, SNkphy)
-      PHyto = dphyto
+      PHyto = REAL(dphyto, KIND=KIND(PHyto))
       SNkphy = -SNkphy
 
       IF (ZOofg == 1) THEN
@@ -579,7 +1016,7 @@ SUBROUTINE plank
    dorn = ORn
    CALL advect(inorn, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dorn, ROorn, OOrn)
    CALL sink(VOl, AVdepe, REfset, dorn, SNkorn)
-   ORn = dorn
+   ORn = REAL(dorn, KIND=KIND(ORn))
    SNkorn = -SNkorn
 
    IF (IOpfp > 0) THEN
@@ -597,7 +1034,7 @@ SUBROUTINE plank
    CALL advect(inorp, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dorp, ROorp, OOrp)
 
    CALL sink(VOl, AVdepe, REfset, dorp, SNkorp)
-   ORp = dorp
+   ORp = REAL(dorp, KIND=KIND(ORp))
    SNkorp = -SNkorp
 
    IF (IOcfp > 0) THEN
@@ -614,7 +1051,7 @@ SUBROUTINE plank
    dorc = ORc
    CALL advect(inorc, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dorc, ROorc, OOrc)
    CALL sink(VOl, AVdepe, REfset, dorc, SNkorc)
-   ORc = dorc
+   ORc = REAL(dorc, KIND=KIND(ORc))
    SNkorc = -SNkorc
 
    IF (AVdepe > 0.17) THEN
@@ -711,7 +1148,7 @@ SUBROUTINE plank
          !         simulate phytoplankton
          CALL phyrx(phylit, TW, TAlgrl, TAlgrh, TAlgrm, MAlgr, CMmp, CMmnp, TAmfg, AMrfg, NSfg, &
                & CMmn, CMmlt, DElt60, cflit, ALr20, CVbpn, PHfg, DEcfg, CVbpc, PAldh, NAldh, &
-               & CLaldh, ALdl, ALdh, ANaer, OXald, ALnpr, CVbo, refr, CVnrbo, CVpb, CVbcl, CO2,&
+               & CLaldh, ALdl, ALdh, ANaer, OXald, ALnpr, CVbo, refr, CVnrbo, CVpb, CVbcl, CO2, &
                & NMingr, PMingr, CMingr, LMingr, NMinc, PHfxfg, PHmxfx, PHfxad, PO4, NO3, TAm, &
                & DOx, ORn, ORp, ORc, BOd, PHyto, LImphy, PYco2, PHycla, dophy, bodphy, tamphy, &
                & no3phy, po4phy, phdth, phgro, ornphy, orpphy, orcphy)
@@ -804,7 +1241,7 @@ SUBROUTINE plank
 
          !         then perform reactions
          CALL balrx2(ballit, TW, TAmfg, NSfg, DElt60, CVbpn, PHfg, DEcfg, CVbpc, ALnpr, CVbo, &
-               & refr, CVnrbo, CVpb, DEpcor, CVbcl, CO2, NUmbal, MBalgr, CMmpb, CMmnb, BAlr20,&
+               & refr, CVnrbo, CVpb, DEpcor, CVbcl, CO2, NUmbal, MBalgr, CMmpb, CMmnb, BAlr20, &
                & TCbalg, BAlvel, CMmv, BFixfg, CSlit, CMmd1, CMmd2, TCbalr, FRrif, CRemvl, &
                & CMmbi, BInv, TCgraz, CSlof1, CSlof2, MInbal, FRavl, BNpfg, CAmpr, NMingr, &
                & PMingr, CMingr, LMingr, NMinc, NMaxfx, GRores, PO4, NO3, TAm, DOx, ORn, ORp, &
@@ -924,8 +1361,8 @@ SUBROUTINE plank
    IF (VOl > 0.0) THEN
       !       compute summary concentrations
       DO i = 1, 3
-         lsnh4(i) = RSnh4(i) / VOl
-         lspo4(i) = RSpo4(i) / VOl
+         lsnh4(i) = REAL(RSnh4(i) / VOl, KIND=KIND(lsnh4(i)))
+         lspo4(i) = REAL(RSpo4(i) / VOl, KIND=KIND(lspo4(i)))
       END DO
       CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, &
             & CVnrbo, PHyto, ZOo, ORn, ORp, ORc, NO3, TAm, NO2, lsnh4(1), lsnh4(2), lsnh4(3), &
@@ -962,7 +1399,7 @@ SUBROUTINE plank
    intam = ITam + NUadep(2)
    inpo4 = IPo4 + NUadep(3)
    CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, CVnrbo, &
-         & IPhyto, IZoo, inorn, inorp, inorc, inno3, intam, INo2, ISnh4(1), ISnh4(2), ISnh4(3)&
+         & IPhyto, IZoo, inorn, inorp, inorc, inno3, intam, INo2, ISnh4(1), ISnh4(2), ISnh4(3) &
          & , inpo4, ISpo4(1), ISpo4(2), ISpo4(3), IBod, ITorn, ITorp, ITorc, dumval, ITotn, &
          & ITotp)
 
@@ -978,7 +1415,7 @@ SUBROUTINE plank
          CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, &
                & CVnrbo, OPhyt(i), OZoo(i), OOrn(i), OOrp(i), OOrc(i), ONo3(i), OTam(i), &
                & ONo2(i), OSnh4(i, 1), OSnh4(i, 2), OSnh4(i, 3), OPo4(i), OSpo4(i, 1), OSpo4(i, 2),&
-               & OSpo4(i, 3), OBod(i), OTorn(i), OTorp(i), OTorc(i), dumval, OTotn(i), OTotp(i)&
+               & OSpo4(i, 3), OBod(i), OTorn(i), OTorp(i), OTorc(i), dumval, OTotn(i), OTotp(i) &
                & )
       END DO
    END IF
@@ -992,21 +1429,22 @@ END SUBROUTINE plank
 
 SUBROUTINE advplk(Iplank, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Oref, Mxstay, Seed, &
       & Delts, Plank, Roplk, Oplk)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Advect plankton
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nexits
    REAL, INTENT(IN) :: Iplank
    REAL(KIND=REAL64), INTENT(IN) :: Vols
    REAL, INTENT(IN) :: Srovol
    REAL(KIND=REAL64), INTENT(IN) :: Vol
    REAL, INTENT(IN) :: Erovol
-   REAL, INTENT(IN), DIMENSION(Nexits) :: Sovol
-   REAL, INTENT(IN), DIMENSION(Nexits) :: Eovol
+   REAL, INTENT(IN) :: Sovol
+   REAL, INTENT(IN) :: Eovol
+   INTEGER, INTENT(IN) :: Nexits
    REAL, INTENT(IN) :: Oref
    REAL, INTENT(IN) :: Mxstay
    REAL, INTENT(IN) :: Seed
@@ -1014,6 +1452,7 @@ SUBROUTINE advplk(Iplank, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Oref,
    REAL, INTENT(INOUT) :: Plank
    REAL, INTENT(INOUT) :: Roplk
    REAL, INTENT(OUT), DIMENSION(Nexits) :: Oplk
+   DIMENSION Sovol(Nexits), Eovol(Nexits)
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IPLANK - ???
@@ -1068,7 +1507,7 @@ SUBROUTINE advplk(Iplank, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Oref,
       !       convert stay to units of mass; this mass will be converted
       !       back to units of concentration based on the volume of the
       !       reach/res at the end of the interval
-      mstay = stay * Vols
+      mstay = REAL(stay * Vols, KIND=KIND(mstay))
 
       !       determine concentration of plankton subject to advection;
       !       this value is passed into subroutine advect
@@ -1077,12 +1516,12 @@ SUBROUTINE advplk(Iplank, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Oref,
       !       advect plankton
       dplkad = plnkad
       CALL advect(Iplank, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, dplkad, Roplk, Oplk)
-      plnkad = dplkad
+      plnkad = REAL(dplkad, KIND=KIND(plnkad))
 
       !       determine final concentration of plankton in reach/res after
       !       advection
       IF (Vol > 0.0) THEN
-         Plank = plnkad + mstay / Vol
+         Plank = REAL(plnkad + mstay / Vol, KIND=KIND(Plank))
       ELSE
          Plank = plnkad
       END IF
@@ -1092,10 +1531,10 @@ SUBROUTINE advplk(Iplank, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Oref,
       DO n = 1, Nexits
          Oplk(n) = 0.0
       END DO
-      mstay = Plank * Vols
+      mstay = REAL(Plank * Vols, KIND=KIND(mstay))
 
       IF (Vol > 0.0) THEN
-         Plank = (mstay + Iplank) / Vol
+         Plank = REAL((mstay + Iplank) / Vol, KIND=KIND(Plank))
       ELSE
          Plank = -1.0E30
       END IF
@@ -1107,7 +1546,7 @@ END SUBROUTINE advplk
 SUBROUTINE algro(Light, Po4, No3, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, &
       & Tam, Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, Phfxfg, &
       & Phmxfx, Phfxad, Lim, Gro, Res)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate unit growth and respiration rates for algae
@@ -1335,7 +1774,7 @@ END SUBROUTINE algro
 
 SUBROUTINE baldth(Nsfg, No3, Tam, Po4, Paldh, Naldh, Aldl, Aldh, Mbal, Dox, Anaer, Oxald, Bal, &
       & Depcor, Dthbal)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate benthic algae death
@@ -1448,13 +1887,13 @@ SUBROUTINE baldth(Nsfg, No3, Tam, Po4, Paldh, Naldh, Aldl, Aldh, Mbal, Dox, Anae
 END SUBROUTINE baldth
 
 
-SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Nsfg, Cmmn,&
-      & Cmmlt, Delt60, Cflit, Alr20, Cvbpn, Phfg, Decfg, Cvbpc, Paldh, Naldh, Aldl, Aldh,&
+SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Nsfg, Cmmn, &
+      & Cmmlt, Delt60, Cflit, Alr20, Cvbpn, Phfg, Decfg, Cvbpc, Paldh, Naldh, Aldl, Aldh, &
       & Anaer, Oxald, Cfbalg, Cfbalr, Alnpr, Cvbo, Refr, Cvnrbo, Cvpb, Mbal, Depcor, &
       & Cvbcl, Co2, Nmingr, Pmingr, Cmingr, Lmingr, Nminc, Po4, No3, Tam, Dox, Orn, Orp, &
       & Orc, Bod, Benal, Limbal, Baco2, Balcla, Dobalg, Bodbal, Tambal, No3bal, Po4bal, &
       & Balgro, Bdth, Balorn, Balorp, Balorc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate behavior of benthic algae in units of umoles P per
@@ -1465,70 +1904,70 @@ SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
    !     bottom surface
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Ballit
-   REAL :: Tw
-   REAL :: Talgrl
-   REAL :: Talgrh
-   REAL :: Talgrm
-   REAL :: Malgr
-   REAL :: Cmmp
-   REAL :: Cmmnp
-   INTEGER :: Tamfg
-   INTEGER :: Amrfg
-   INTEGER :: Nsfg
-   REAL :: Cmmn
-   REAL :: Cmmlt
-   REAL :: Delt60
-   REAL :: Cflit
-   REAL :: Alr20
-   REAL :: Cvbpn
-   INTEGER :: Phfg
-   INTEGER :: Decfg
-   REAL :: Cvbpc
-   REAL :: Paldh
-   REAL :: Naldh
-   REAL :: Aldl
-   REAL :: Aldh
-   REAL :: Anaer
-   REAL :: Oxald
+   REAL, INTENT(IN) :: Ballit
+   REAL, INTENT(IN) :: Tw
+   REAL, INTENT(IN) :: Talgrl
+   REAL, INTENT(IN) :: Talgrh
+   REAL, INTENT(IN) :: Talgrm
+   REAL, INTENT(IN) :: Malgr
+   REAL, INTENT(IN) :: Cmmp
+   REAL, INTENT(IN) :: Cmmnp
+   INTEGER, INTENT(IN) :: Tamfg
+   INTEGER, INTENT(IN) :: Amrfg
+   INTEGER, INTENT(IN) :: Nsfg
+   REAL, INTENT(IN) :: Cmmn
+   REAL, INTENT(IN) :: Cmmlt
+   REAL, INTENT(IN) :: Delt60
+   REAL, INTENT(IN) :: Cflit
+   REAL, INTENT(IN) :: Alr20
+   REAL, INTENT(IN) :: Cvbpn
+   INTEGER, INTENT(IN) :: Phfg
+   INTEGER, INTENT(IN) :: Decfg
+   REAL, INTENT(IN) :: Cvbpc
+   REAL, INTENT(IN) :: Paldh
+   REAL, INTENT(IN) :: Naldh
+   REAL, INTENT(IN) :: Aldl
+   REAL, INTENT(IN) :: Aldh
+   REAL, INTENT(IN) :: Anaer
+   REAL, INTENT(IN) :: Oxald
    REAL, INTENT(IN) :: Cfbalg
    REAL, INTENT(IN) :: Cfbalr
-   REAL :: Alnpr
+   REAL, INTENT(IN) :: Alnpr
    REAL, INTENT(IN) :: Cvbo
    REAL, INTENT(IN) :: Refr
    REAL, INTENT(IN) :: Cvnrbo
    REAL, INTENT(IN) :: Cvpb
-   REAL :: Mbal
-   REAL :: Depcor
+   REAL, INTENT(IN) :: Mbal
+   REAL, INTENT(IN) :: Depcor
    REAL, INTENT(IN) :: Cvbcl
-   REAL :: Co2
-   REAL :: Nmingr
-   REAL :: Pmingr
-   REAL :: Cmingr
-   REAL :: Lmingr
-   REAL :: Nminc
-   REAL :: Po4
-   REAL :: No3
-   REAL :: Tam
+   REAL, INTENT(IN) :: Co2
+   REAL, INTENT(IN) :: Nmingr
+   REAL, INTENT(IN) :: Pmingr
+   REAL, INTENT(IN) :: Cmingr
+   REAL, INTENT(IN) :: Lmingr
+   REAL, INTENT(IN) :: Nminc
+   REAL, INTENT(INOUT) :: Po4
+   REAL, INTENT(INOUT) :: No3
+   REAL, INTENT(INOUT) :: Tam
    REAL, INTENT(INOUT) :: Dox
-   REAL :: Orn
-   REAL :: Orp
-   REAL :: Orc
-   REAL :: Bod
+   REAL, INTENT(INOUT) :: Orn
+   REAL, INTENT(INOUT) :: Orp
+   REAL, INTENT(INOUT) :: Orc
+   REAL, INTENT(INOUT) :: Bod
    REAL, INTENT(INOUT) :: Benal
-   REAL :: Limbal
+   REAL, INTENT(OUT) :: Limbal
    REAL, INTENT(INOUT) :: Baco2
    REAL, INTENT(OUT) :: Balcla
    REAL, INTENT(INOUT) :: Dobalg
-   REAL :: Bodbal
-   REAL :: Tambal
-   REAL :: No3bal
-   REAL :: Po4bal
+   REAL, INTENT(INOUT) :: Bodbal
+   REAL, INTENT(OUT) :: Tambal
+   REAL, INTENT(OUT) :: No3bal
+   REAL, INTENT(OUT) :: Po4bal
    REAL, INTENT(OUT) :: Balgro
    REAL, INTENT(OUT) :: Bdth
-   REAL :: Balorn
-   REAL :: Balorp
-   REAL :: Balorc
+   REAL, INTENT(INOUT) :: Balorn
+   REAL, INTENT(INOUT) :: Balorp
+   REAL, INTENT(INOUT) :: Balorc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     BALLIT - ???
@@ -1625,8 +2064,8 @@ SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
 
    !     compute unit growth and respiration rates for benthic algae;
    !     determine growth limiting factor
-   CALL algro(Ballit, Po4, No3, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Tam,&
-         & Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, i0, r0, r0, Limbal,&
+   CALL algro(Ballit, Po4, No3, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Tam, &
+         & Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, i0, r0, r0, Limbal, &
          & gro, res)
 
    !     calculate net growth rate of algae; grobal is expressed as
@@ -1646,7 +2085,7 @@ SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
       !       adjust growth rate to account for limitations imposed by
       !       availability of required nutrients
       grtotn = grobal
-      CALL grochk(Po4, No3, Tam, Phfg, Decfg, Co2, Cvbpc, Cvbpn, Nsfg, Nmingr, Pmingr, Cmingr, i0,&
+      CALL grochk(Po4, No3, Tam, Phfg, Decfg, Co2, Cvbpc, Cvbpn, Nsfg, Nmingr, Pmingr, Cmingr, i0, &
             & grtotn, grobal)
    END IF
 
@@ -1715,7 +2154,7 @@ END SUBROUTINE balrx
 
 SUBROUTINE grochk(Po4, No3, Tam, Phfg, Decfg, Co2, Cvbpc, Cvbpn, Nsfg, Nmingr, Pmingr, Cmingr, &
       & Nfixfg, Grtotn, Grow)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check whether computed growth rate demands too much of any
@@ -1816,10 +2255,10 @@ SUBROUTINE grochk(Po4, No3, Tam, Phfg, Decfg, Co2, Cvbpc, Cvbpn, Nsfg, Nmingr, P
 
    IF (Nfixfg/=1) THEN
       !       n-fixation is not occurring for this algal type
-      uplim = amin1(uplimp, uplimn, uplimc)
+      uplim = min(uplimp, uplimn, uplimc)
    ELSE
       !       n-fixation is occurring, nitrogen does not limit growth
-      uplim = amin1(uplimp, uplimc)
+      uplim = min(uplimp, uplimc)
    END IF
    !       reduce growth rate to limit
    IF (uplim < 0.0) Grow = Grow + uplim
@@ -1829,7 +2268,7 @@ END SUBROUTINE grochk
 
 SUBROUTINE litrch(Inlit, Extb, Extcla, Extsed, Avdepe, Baldep, Phyfg, Balfg, Phylit, Ballit, &
       & Cflit)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    REAL, PARAMETER :: LN01 = 4.60517
 
@@ -1912,7 +2351,7 @@ SUBROUTINE litrch(Inlit, Extb, Extcla, Extsed, Avdepe, Baldep, Phyfg, Balfg, Phy
          !         calculate amount of light available to phytoplankton; all
          !         phytoplankton are assumed to be at mid-depth of the reach;
          !         light is expressed as langleys per minute
-         Phylit = Inlit * exp(-extco * (0.5 * amin1(eudep, Avdepe)))
+         Phylit = Inlit * exp(-extco * (0.5 * min(eudep, Avdepe)))
          IF (Phylit < 0.0001) Phylit = 0.0
       END IF
 
@@ -1936,7 +2375,7 @@ END SUBROUTINE litrch
 
 SUBROUTINE nutrup(Grow, Nsfg, Cvbpn, Alnpr, Cvbpc, Phfg, Decfg, Nminc, Po4, Tam, No3, Alco2, &
       & Tamalg, No3alg, Po4alg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform materials balance for transformation from inorganic to
@@ -2077,7 +2516,7 @@ END SUBROUTINE nutrup
 
 
 SUBROUTINE orgbal(Dthorn, Dthorp, Dthorc, Dthbod, Orn, Orp, Orc, Bod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform materials balance for transformation from living to
@@ -2143,7 +2582,7 @@ END SUBROUTINE orgbal
 
 SUBROUTINE phydth(Nsfg, No3, Tam, Po4, Paldh, Naldh, Phycla, Claldh, Aldl, Aldh, Dox, Anaer, &
       & Oxald, Stc, Dthphy)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate phytoplankton death
@@ -2240,83 +2679,83 @@ SUBROUTINE phydth(Nsfg, No3, Tam, Po4, Paldh, Naldh, Phycla, Claldh, Aldl, Aldh,
 END SUBROUTINE phydth
 
 
-SUBROUTINE phyrx(Phylit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Nsfg, Cmmn,&
+SUBROUTINE phyrx(Phylit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Nsfg, Cmmn, &
       & Cmmlt, Delt60, Cflit, Alr20, Cvbpn, Phfg, Decfg, Cvbpc, Paldh, Naldh, Claldh, &
       & Aldl, Aldh, Anaer, Oxald, Alnpr, Cvbo, Refr, Cvnrbo, Cvpb, Cvbcl, Co2, Nmingr, &
       & Pmingr, Cmingr, Lmingr, Nminc, Phfxfg, Phmxfx, Phfxad, Po4, No3, Tam, Dox, Orn, &
       & Orp, Orc, Bod, Phyto, Limphy, Pyco2, Phycla, Dophy, Bodphy, Tamphy, No3phy, &
       & Po4phy, Phdth, Phgro, Phyorn, Phyorp, Phyorc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate behavior of phytoplankton, as standing crop, in units
    !     of umoles P per liter
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Phylit
-   REAL :: Tw
-   REAL :: Talgrl
-   REAL :: Talgrh
-   REAL :: Talgrm
-   REAL :: Malgr
-   REAL :: Cmmp
-   REAL :: Cmmnp
-   INTEGER :: Tamfg
-   INTEGER :: Amrfg
-   INTEGER :: Nsfg
-   REAL :: Cmmn
-   REAL :: Cmmlt
-   REAL :: Delt60
-   REAL :: Cflit
-   REAL :: Alr20
-   REAL :: Cvbpn
-   INTEGER :: Phfg
-   INTEGER :: Decfg
-   REAL :: Cvbpc
-   REAL :: Paldh
-   REAL :: Naldh
-   REAL :: Claldh
-   REAL :: Aldl
-   REAL :: Aldh
-   REAL :: Anaer
-   REAL :: Oxald
-   REAL :: Alnpr
+   REAL, INTENT(IN) :: Phylit
+   REAL, INTENT(IN) :: Tw
+   REAL, INTENT(IN) :: Talgrl
+   REAL, INTENT(IN) :: Talgrh
+   REAL, INTENT(IN) :: Talgrm
+   REAL, INTENT(IN) :: Malgr
+   REAL, INTENT(IN) :: Cmmp
+   REAL, INTENT(IN) :: Cmmnp
+   INTEGER, INTENT(IN) :: Tamfg
+   INTEGER, INTENT(IN) :: Amrfg
+   INTEGER, INTENT(IN) :: Nsfg
+   REAL, INTENT(IN) :: Cmmn
+   REAL, INTENT(IN) :: Cmmlt
+   REAL, INTENT(IN) :: Delt60
+   REAL, INTENT(IN) :: Cflit
+   REAL, INTENT(IN) :: Alr20
+   REAL, INTENT(IN) :: Cvbpn
+   INTEGER, INTENT(IN) :: Phfg
+   INTEGER, INTENT(IN) :: Decfg
+   REAL, INTENT(IN) :: Cvbpc
+   REAL, INTENT(IN) :: Paldh
+   REAL, INTENT(IN) :: Naldh
+   REAL, INTENT(IN) :: Claldh
+   REAL, INTENT(IN) :: Aldl
+   REAL, INTENT(IN) :: Aldh
+   REAL, INTENT(IN) :: Anaer
+   REAL, INTENT(IN) :: Oxald
+   REAL, INTENT(IN) :: Alnpr
    REAL, INTENT(IN) :: Cvbo
    REAL, INTENT(IN) :: Refr
    REAL, INTENT(IN) :: Cvnrbo
    REAL, INTENT(IN) :: Cvpb
    REAL, INTENT(IN) :: Cvbcl
-   REAL :: Co2
-   REAL :: Nmingr
-   REAL :: Pmingr
-   REAL :: Cmingr
-   REAL :: Lmingr
-   REAL :: Nminc
-   INTEGER :: Phfxfg
-   REAL :: Phmxfx
-   REAL :: Phfxad
-   REAL :: Po4
-   REAL :: No3
-   REAL :: Tam
+   REAL, INTENT(IN) :: Co2
+   REAL, INTENT(IN) :: Nmingr
+   REAL, INTENT(IN) :: Pmingr
+   REAL, INTENT(IN) :: Cmingr
+   REAL, INTENT(IN) :: Lmingr
+   REAL, INTENT(IN) :: Nminc
+   INTEGER, INTENT(IN) :: Phfxfg
+   REAL, INTENT(IN) :: Phmxfx
+   REAL, INTENT(IN) :: Phfxad
+   REAL, INTENT(INOUT) :: Po4
+   REAL, INTENT(INOUT) :: No3
+   REAL, INTENT(INOUT) :: Tam
    REAL, INTENT(INOUT) :: Dox
-   REAL :: Orn
-   REAL :: Orp
-   REAL :: Orc
-   REAL :: Bod
+   REAL, INTENT(INOUT) :: Orn
+   REAL, INTENT(INOUT) :: Orp
+   REAL, INTENT(INOUT) :: Orc
+   REAL, INTENT(INOUT) :: Bod
    REAL, INTENT(INOUT) :: Phyto
-   REAL :: Limphy
+   REAL, INTENT(OUT) :: Limphy
    REAL, INTENT(INOUT) :: Pyco2
-   REAL :: Phycla
+   REAL, INTENT(INOUT) :: Phycla
    REAL, INTENT(INOUT) :: Dophy
    REAL, INTENT(OUT) :: Bodphy
-   REAL :: Tamphy
-   REAL :: No3phy
-   REAL :: Po4phy
+   REAL, INTENT(OUT) :: Tamphy
+   REAL, INTENT(OUT) :: No3phy
+   REAL, INTENT(OUT) :: Po4phy
    REAL, INTENT(OUT) :: Phdth
    REAL, INTENT(OUT) :: Phgro
-   REAL :: Phyorn
-   REAL :: Phyorp
-   REAL :: Phyorc
+   REAL, INTENT(INOUT) :: Phyorn
+   REAL, INTENT(INOUT) :: Phyorp
+   REAL, INTENT(INOUT) :: Phyorc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     PHYLIT - ???
@@ -2414,7 +2853,7 @@ SUBROUTINE phyrx(Phylit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
 
    !     compute unit growth and respiration rates for phytoplankton;
    !     determine growth limiting factor
-   CALL algro(Phylit, Po4, No3, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Tam,&
+   CALL algro(Phylit, Po4, No3, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Tam, &
          & Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, Phfxfg, Phmxfx, &
          & Phfxad, Limphy, gro, res)
 
@@ -2495,8 +2934,28 @@ END SUBROUTINE phyrx
 
 
 SUBROUTINE plkacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhpl, ONLY: &
+         balfg, &
+         nexits, &
+         numbal, &
+         phyfg, &
+         pkcf1, &
+         pkcf10, &
+         pkcf2, &
+         pkcf3, &
+         pkcf4, &
+         pkcf5, &
+         pkcf6, &
+         pkcf7, &
+         pkcf8, &
+         pkcf9, &
+         pkif, &
+         tpkcf1, &
+         tpkcf2, &
+         tpkcf7, &
+         tpkif, &
+         zoofg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in subroutine group plank for printout
@@ -2511,9 +2970,6 @@ SUBROUTINE plkacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PLANK2 + + +
-
-   INCLUDE 'CRHPL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i3, i5
@@ -2594,8 +3050,39 @@ END SUBROUTINE plkacc
 
 
 SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhpl, ONLY: &
+         balfg, &
+         bflag, &
+         datim, &
+         nexits, &
+         numbal, &
+         pflag, &
+         phyfg, &
+         pkcf1, &
+         pkcf10, &
+         pkcf2, &
+         pkcf3, &
+         pkcf4, &
+         pkcf5, &
+         pkcf6, &
+         pkcf7, &
+         pkcf8, &
+         pkcf9, &
+         pkif, &
+         pkst1, &
+         pkst2, &
+         pkst3, &
+         pkst4, &
+         pladfg, &
+         rchno, &
+         tpkcf1, &
+         tpkcf2, &
+         tpkcf7, &
+         tpkif, &
+         zomass, &
+         zoo, &
+         zoofg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, and print
@@ -2604,13 +3091,13 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    !       in osv, except for dropping of dimension lev, where applicable
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lev
+   INTEGER, INTENT(IN) :: Lev
    INTEGER, INTENT(IN) :: Printu
-   REAL :: Facta
-   REAL :: Factb
+   REAL, INTENT(IN) :: Facta
+   REAL, INTENT(IN) :: Factb
    CHARACTER(4), INTENT(IN) :: Fluxid
-   INTEGER :: Unitfg
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEV    - current output level (2-pivl,3-day,4-mon,5-ann)
@@ -2623,9 +3110,6 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PLANK2 + + +
-
-   INCLUDE 'CRHPL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), DIMENSION(7), SAVE :: limit
@@ -3596,8 +4080,45 @@ END SUBROUTINE plkprt
 
 
 SUBROUTINE plkrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhpl, ONLY: &
+         ivl1, &
+         nexits, &
+         numbal, &
+         pkc10x, &
+         pkcf1, &
+         pkcf10, &
+         pkcf1x, &
+         pkcf2, &
+         pkcf2x, &
+         pkcf3, &
+         pkcf4, &
+         pkcf5, &
+         pkcf5x, &
+         pkcf6, &
+         pkcf6x, &
+         pkcf7, &
+         pkcf7x, &
+         pkcf8, &
+         pkcf8x, &
+         pkcf9, &
+         pkcf9x, &
+         pkif, &
+         pladdx, &
+         pladep, &
+         pladpx, &
+         pladwx, &
+         rcpkfp, &
+         rctpkx, &
+         tpkc1x, &
+         tpkc2x, &
+         tpkc7x, &
+         tpkcf1, &
+         tpkcf2, &
+         tpkcf7, &
+         tpkif
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle subroutine group plank
@@ -3608,9 +4129,6 @@ SUBROUTINE plkrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PLANK2 + + +
-
-   INCLUDE 'CRHPL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -3672,8 +4190,28 @@ END SUBROUTINE plkrb
 
 
 SUBROUTINE plkrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhpl, ONLY: &
+         baclfp, &
+         bafp, &
+         balcla, &
+         benal, &
+         ivl1, &
+         numbal, &
+         phycla, &
+         phyto, &
+         pkst3, &
+         pkst3x, &
+         pkst4, &
+         pkst4x, &
+         pyclfp, &
+         pyfp, &
+         tbalfp, &
+         tbenal, &
+         zfp, &
+         zoo
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle subroutine group plank
@@ -3684,9 +4222,6 @@ SUBROUTINE plkrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PLANK2 + + +
-
-   INCLUDE 'CRHPL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -3733,8 +4268,28 @@ END SUBROUTINE plkrp
 
 
 SUBROUTINE plkrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhpl, ONLY: &
+         balfg, &
+         nexits, &
+         numbal, &
+         phyfg, &
+         pkcf1, &
+         pkcf10, &
+         pkcf2, &
+         pkcf3, &
+         pkcf4, &
+         pkcf5, &
+         pkcf6, &
+         pkcf7, &
+         pkcf8, &
+         pkcf9, &
+         pkif, &
+         tpkcf1, &
+         tpkcf2, &
+         tpkcf7, &
+         tpkif, &
+         zoofg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for subroutine group plank
@@ -3747,9 +4302,6 @@ SUBROUTINE plkrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PLANK2 + + +
-
-   INCLUDE 'CRHPL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i3, i5
@@ -3827,7 +4379,7 @@ SUBROUTINE zorx(Zfil20, Tczfil, Tw, Phyto, Mzoeat, Zexdel, Cvpb, Zres20, Tczres,
       & Tamfg, Refr, Zfood, Zd, Oxzd, Cvbn, Cvbp, Cvbc, Cvnrbo, Cvbo, Dox, Bod, Zoo, Orn, &
       & Orp, Orc, Tam, No3, Po4, Zeat, Zco2, Dozoo, Zbod, Znit, Zpo4, Zogr, Zdth, Zorn, &
       & Zorp, Zorc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate zooplankton population balance
@@ -3844,7 +4396,7 @@ SUBROUTINE zorx(Zfil20, Tczfil, Tw, Phyto, Mzoeat, Zexdel, Cvpb, Zres20, Tczres,
    REAL, INTENT(IN) :: Tczres
    REAL, INTENT(IN) :: Anaer
    REAL, INTENT(IN) :: Zomass
-   INTEGER :: Tamfg
+   INTEGER, INTENT(IN) :: Tamfg
    REAL, INTENT(IN) :: Refr
    INTEGER, INTENT(IN) :: Zfood
    REAL, INTENT(IN) :: Zd
@@ -3855,25 +4407,25 @@ SUBROUTINE zorx(Zfil20, Tczfil, Tw, Phyto, Mzoeat, Zexdel, Cvpb, Zres20, Tczres,
    REAL, INTENT(IN) :: Cvnrbo
    REAL, INTENT(IN) :: Cvbo
    REAL, INTENT(INOUT) :: Dox
-   REAL :: Bod
+   REAL, INTENT(INOUT) :: Bod
    REAL, INTENT(INOUT) :: Zoo
-   REAL :: Orn
-   REAL :: Orp
-   REAL :: Orc
-   REAL :: Tam
-   REAL :: No3
-   REAL :: Po4
+   REAL, INTENT(INOUT) :: Orn
+   REAL, INTENT(INOUT) :: Orp
+   REAL, INTENT(INOUT) :: Orc
+   REAL, INTENT(INOUT) :: Tam
+   REAL, INTENT(INOUT) :: No3
+   REAL, INTENT(INOUT) :: Po4
    REAL, INTENT(INOUT) :: Zeat
    REAL, INTENT(OUT) :: Zco2
    REAL, INTENT(INOUT) :: Dozoo
    REAL, INTENT(INOUT) :: Zbod
-   REAL :: Znit
-   REAL :: Zpo4
+   REAL, INTENT(INOUT) :: Znit
+   REAL, INTENT(INOUT) :: Zpo4
    REAL, INTENT(INOUT) :: Zogr
    REAL, INTENT(INOUT) :: Zdth
-   REAL :: Zorn
-   REAL :: Zorp
-   REAL :: Zorc
+   REAL, INTENT(INOUT) :: Zorn
+   REAL, INTENT(INOUT) :: Zorp
+   REAL, INTENT(INOUT) :: Zorc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     ZFIL20 - ???
@@ -4098,7 +4650,7 @@ END SUBROUTINE zorx
 SUBROUTINE pksums(Phyfg, Zoofg, Tamfg, No2fg, Po4fg, Adnhfg, Adpofg, Cvbn, Cvbp, Cvbc, Cvbo, &
       & Cvnrbo, Phyto, Zoo, Orn, Orp, Orc, No3, Tam, No2, Snh41, Snh42, Snh43, Po4, &
       & Spo41, Spo42, Spo43, Bod, Torn, Torp, Torc, Potbod, Tn, Tp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Computes summaries of: total organic N, P, C; total N, P; POTBOD
@@ -4224,7 +4776,7 @@ END SUBROUTINE pksums
 SUBROUTINE algro2(Ballit, Po4, No3, Tw, Mbalgr, Cmmp, Tamfg, Tam, Nsfg, Cmmn, Balr20, Delt60, &
       & Tcbalg, Balvel, Cmmv, Bfixfg, Cslit, Cmmd1, Cmmd2, Sumba, Tcbalr, Nmingr, &
       & Pmingr, Lmingr, Nmaxfx, Grores, Nfixfg, Lim, Groba, Resba)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate unit growth and respiration rates for benthic algae
@@ -4426,7 +4978,7 @@ END SUBROUTINE algro2
 
 SUBROUTINE balrem(Crem, Sumba, Sumbal, Cmmbi, Tcgraz, Tw, Binv, Bal, Cslof1, Cslof2, Balvel, &
       & Remba)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate benthic algae removal due to macroinvertebrates and
@@ -4507,7 +5059,7 @@ END SUBROUTINE balrem
 
 SUBROUTINE nutup2(Grow, Nsfg, Cvbpn, Alnpr, Cvbpc, Phfg, Decfg, Bnpfg, Campr, Sumgrn, Nminc, Po4, &
       & Tam, No3, Alco2, Tamalg, No3alg, Po4alg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    REAL, PARAMETER :: NMGPUM = 0.0140067, CMGPUM = 0.012011, PMGPUM = 0.0309738, PRCT99 = 0.99
 
@@ -4679,7 +5231,7 @@ SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Al
       & Lmingr, Nminc, Nmaxfx, Grores, Po4, No3, Tam, Dox, Orn, Orp, Orc, Bod, Benal, &
       & Limbal, Baco2, Balcla, Dobalg, Bodbal, Tambal, No3bal, Po4bal, Balgro, Bdth, &
       & Balorn, Balorp, Balorc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    REAL, PARAMETER :: NMGPUM = 0.0140067, CMGPUM = 0.012011, PMGPUM = 0.0309738
 
@@ -4689,75 +5241,75 @@ SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Al
    !     adapted from BALRX.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Numbal
-   REAL :: Ballit
-   REAL :: Tw
-   INTEGER :: Tamfg
-   INTEGER :: Nsfg
-   REAL :: Delt60
-   REAL :: Cvbpn
-   INTEGER :: Phfg
-   INTEGER :: Decfg
-   REAL :: Cvbpc
-   REAL :: Alnpr
+   REAL, INTENT(IN) :: Ballit
+   REAL, INTENT(IN) :: Tw
+   INTEGER, INTENT(IN) :: Tamfg
+   INTEGER, INTENT(IN) :: Nsfg
+   REAL, INTENT(IN) :: Delt60
+   REAL, INTENT(IN) :: Cvbpn
+   INTEGER, INTENT(IN) :: Phfg
+   INTEGER, INTENT(IN) :: Decfg
+   REAL, INTENT(IN) :: Cvbpc
+   REAL, INTENT(IN) :: Alnpr
    REAL, INTENT(IN) :: Cvbo
    REAL, INTENT(IN) :: Refr
    REAL, INTENT(IN) :: Cvnrbo
    REAL, INTENT(IN) :: Cvpb
    REAL, INTENT(IN) :: Depcor
    REAL, INTENT(IN) :: Cvbcl
-   REAL :: Co2
-   REAL, DIMENSION(Numbal) :: Mbalgr
-   REAL, DIMENSION(Numbal) :: Cmmpb
-   REAL, DIMENSION(Numbal) :: Cmmnb
-   REAL, DIMENSION(Numbal) :: Balr20
-   REAL, DIMENSION(Numbal) :: Tcbalg
-   REAL :: Balvel
-   REAL :: Cmmv
-   INTEGER, DIMENSION(Numbal) :: Bfixfg
-   REAL, DIMENSION(Numbal) :: Cslit
-   REAL, DIMENSION(Numbal) :: Cmmd1
-   REAL, DIMENSION(Numbal) :: Cmmd2
-   REAL, DIMENSION(Numbal) :: Tcbalr
+   REAL, INTENT(IN) :: Co2
+   INTEGER, INTENT(IN) :: Numbal
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Mbalgr
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Cmmpb
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Cmmnb
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Balr20
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Tcbalg
+   REAL, INTENT(IN) :: Balvel
+   REAL, INTENT(IN) :: Cmmv
+   INTEGER, INTENT(IN), DIMENSION(Numbal) :: Bfixfg
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Cslit
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Cmmd1
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Cmmd2
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Tcbalr
    REAL, INTENT(IN) :: Frrif
    REAL, INTENT(IN) :: Cremvl
-   REAL :: Cmmbi
-   REAL :: Binv
-   REAL :: Tcgraz
-   REAL, DIMENSION(Numbal) :: Cslof1
-   REAL, DIMENSION(Numbal) :: Cslof2
+   REAL, INTENT(IN) :: Cmmbi
+   REAL, INTENT(IN) :: Binv
+   REAL, INTENT(IN) :: Tcgraz
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Cslof1
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Cslof2
    REAL, INTENT(IN) :: Minbal
    REAL, INTENT(IN) :: Fravl
-   INTEGER :: Bnpfg
-   REAL :: Campr
-   REAL :: Nmingr
-   REAL :: Pmingr
-   REAL :: Cmingr
-   REAL :: Lmingr
-   REAL :: Nminc
-   REAL :: Nmaxfx
-   REAL, DIMENSION(Numbal) :: Grores
+   INTEGER, INTENT(IN) :: Bnpfg
+   REAL, INTENT(IN) :: Campr
+   REAL, INTENT(IN) :: Nmingr
+   REAL, INTENT(IN) :: Pmingr
+   REAL, INTENT(IN) :: Cmingr
+   REAL, INTENT(IN) :: Lmingr
+   REAL, INTENT(IN) :: Nminc
+   REAL, INTENT(IN) :: Nmaxfx
+   REAL, INTENT(IN), DIMENSION(Numbal) :: Grores
    REAL, INTENT(INOUT) :: Po4
    REAL, INTENT(INOUT) :: No3
    REAL, INTENT(INOUT) :: Tam
    REAL, INTENT(INOUT) :: Dox
-   REAL :: Orn
-   REAL :: Orp
-   REAL :: Orc
-   REAL :: Bod
+   REAL, INTENT(INOUT) :: Orn
+   REAL, INTENT(INOUT) :: Orp
+   REAL, INTENT(INOUT) :: Orc
+   REAL, INTENT(INOUT) :: Bod
    REAL, INTENT(INOUT), DIMENSION(Numbal) :: Benal
-   REAL, DIMENSION(Numbal) :: Limbal
+   REAL, INTENT(OUT), DIMENSION(Numbal) :: Limbal
    REAL, INTENT(INOUT) :: Baco2
    REAL, INTENT(OUT), DIMENSION(Numbal) :: Balcla
    REAL, INTENT(INOUT) :: Dobalg
-   REAL :: Bodbal
+   REAL, INTENT(INOUT) :: Bodbal
    REAL, INTENT(INOUT) :: Tambal
    REAL, INTENT(INOUT) :: No3bal
    REAL, INTENT(INOUT) :: Po4bal
    REAL, INTENT(OUT), DIMENSION(Numbal) :: Balgro
    REAL, INTENT(OUT), DIMENSION(Numbal) :: Bdth
-   REAL :: Balorn
-   REAL :: Balorp
+   REAL, INTENT(INOUT) :: Balorn
+   REAL, INTENT(INOUT) :: Balorp
    REAL, INTENT(INOUT) :: Balorc
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -4881,7 +5433,7 @@ SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Al
       bal(i) = (Benal(i) / Cvpb) * Depcor * Frrif
 
       !       compute unit growth and respiration rates
-      CALL algro2(Ballit, Po4, No3, Tw, Mbalgr(i), Cmmpb(i), Tamfg, Tam, Nsfg, Cmmnb(i), Balr20(i)&
+      CALL algro2(Ballit, Po4, No3, Tw, Mbalgr(i), Cmmpb(i), Tamfg, Tam, Nsfg, Cmmnb(i), Balr20(i) &
             & , Delt60, Tcbalg(i), Balvel, Cmmv, Bfixfg(i), Cslit(i), Cmmd1(i), Cmmd2(i), &
             & sumba, Tcbalr(i), Nmingr, Pmingr, Lmingr, Nmaxfx, Grores(i), nfixfg, Limbal(i), &
             & groba, resba)

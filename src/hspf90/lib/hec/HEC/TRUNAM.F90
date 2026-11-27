@@ -7,7 +7,7 @@ SUBROUTINE trunam(Cpsudo, Ctru, Cnames, Inames)
    !     IF CPSUDO IS TRUE NAME, SENDS CTRU (=CPSUDO)
    !     FORTRAN 66 COMPATIABLE
 
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

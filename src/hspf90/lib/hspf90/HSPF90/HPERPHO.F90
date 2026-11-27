@@ -1,6 +1,70 @@
 SUBROUTINE pphos
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplph, ONLY: &
+         akplpm, &
+         ap, &
+         apdfc, &
+         appm, &
+         apuptm, &
+         bivlp, &
+         bnump, &
+         civlp, &
+         cnump, &
+         crpdat, &
+         crpday, &
+         crpfrc, &
+         delt60, &
+         forpfg, &
+         gppm, &
+         ip, &
+         kplp, &
+         lkplpm, &
+         lp, &
+         lpdfc, &
+         lppm, &
+         lpuptm, &
+         lsno, &
+         messu, &
+         msgfl, &
+         ncrp, &
+         nday, &
+         nitrfg, &
+         nuptfg, &
+         pcfx6, &
+         pcfx7, &
+         pecnt, &
+         pestfg, &
+         phacnm, &
+         phadfg, &
+         phafxm, &
+         phofg, &
+         phoif, &
+         pswcnt, &
+         puptfg, &
+         puptfm, &
+         puptg, &
+         pwcnt, &
+         pyldpm, &
+         skplpm, &
+         soild, &
+         soilm, &
+         sp, &
+         spdfc, &
+         sppm, &
+         spuptm, &
+         totpho, &
+         tp, &
+         tpdfc, &
+         tpho, &
+         ukplpm, &
+         up, &
+         updfc, &
+         uppm, &
+         upuptm, &
+         uunits, &
+         vputfg, &
+         wiltpt
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section phos
@@ -11,10 +75,6 @@ SUBROUTINE pphos
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHOS1 + + +
-
-   INCLUDE 'CPLPH.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    REAL, SAVE :: toler
@@ -238,7 +298,7 @@ SUBROUTINE pphos
    i2b = 143
    i4a = 4
    i4b = 1
-   CALL storge(MEssu, OUtlev, UUnits, i2a, i4a, headg, i2b, i4b, i0, i00, SP, UP, ipx, LP, AP, TP,&
+   CALL storge(MEssu, OUtlev, UUnits, i2a, i4a, headg, i2b, i4b, i0, i00, SP, UP, ipx, LP, AP, TP, &
          & TOtpho)
    IP = ipx(1)
    TPho(1) = SP(1) + SP(2) + SP(3) + SP(4)
@@ -257,8 +317,133 @@ END SUBROUTINE pphos
 
 
 SUBROUTINE phos
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplph, ONLY: &
+         agws, &
+         akplp, &
+         akplpm, &
+         alsm, &
+         ap, &
+         apdfc, &
+         appm, &
+         apputg, &
+         aprxf, &
+         apuptg, &
+         apuptm, &
+         bivlp, &
+         bnump, &
+         civlp, &
+         cnump, &
+         crpdat, &
+         crpday, &
+         crpfrc, &
+         datim, &
+         day, &
+         dayfg, &
+         delt60, &
+         forpfg, &
+         frac, &
+         fracfp, &
+         gppm, &
+         ip, &
+         itmaxp, &
+         ivl1, &
+         lgtfp, &
+         lgtmp, &
+         lip4s, &
+         lip4sx, &
+         lisdpx, &
+         lisedp, &
+         lkplp, &
+         lkplpm, &
+         llsm, &
+         lp, &
+         lpdfc, &
+         lppm, &
+         lpputg, &
+         lprxf, &
+         lpuptg, &
+         lpuptm, &
+         lsno, &
+         lzs, &
+         messu, &
+         mon, &
+         msgfl, &
+         mst, &
+         mstfp, &
+         mstlfg, &
+         ncrp, &
+         nday, &
+         ndays, &
+         nitrfg, &
+         nxtmon, &
+         orpmn, &
+         p4imb, &
+         pecnt, &
+         pestfg, &
+         phacfp, &
+         phacnm, &
+         phaddr, &
+         phadep, &
+         phadfg, &
+         phadwt, &
+         phaffp, &
+         phafxm, &
+         phoif, &
+         pmxrat, &
+         pophos, &
+         prec, &
+         precfp, &
+         pstfg, &
+         pswcnt, &
+         puptfg, &
+         puptfm, &
+         puptgt, &
+         pwcnt, &
+         sedfg, &
+         sedp, &
+         skplp, &
+         skplpm, &
+         slme, &
+         slsm, &
+         sltfp, &
+         sltmp, &
+         sosdfp, &
+         sosed, &
+         sosedp, &
+         sp, &
+         spdfc, &
+         sppm, &
+         spputg, &
+         sprxf, &
+         spuptg, &
+         spuptm, &
+         ssp4s, &
+         stfg, &
+         surs, &
+         totpho, &
+         tp, &
+         tpdfc, &
+         tpho, &
+         tsp4s, &
+         ukplp, &
+         ukplpm, &
+         ulsm, &
+         ultfp, &
+         ultmp, &
+         up, &
+         updfc, &
+         uppm, &
+         upputg, &
+         uprxf, &
+         upuptg, &
+         upuptm, &
+         uzs, &
+         vputfg, &
+         wiltpt, &
+         yr
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate phosphorus behavior in detail
@@ -269,9 +454,6 @@ SUBROUTINE phos
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHOS2 + + +
-
-   INCLUDE 'CPLPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), DIMENSION(4), SAVE :: layid
@@ -306,7 +488,7 @@ SUBROUTINE phos
    !       get time series needed for agrichemical sections
    !       the time series for the agri-chemical sections
    !       are already available
-   IF ((PEstfg == 0 .AND. NItrfg == 0) .OR. tmpfg/=0) CALL agrget(MEssu, MSgfl, DAtim, LSno, SEdfg, &
+   IF ((PEstfg == 0 .AND. NItrfg == 0) .OR. tmpfg/=0) CALL agrget(MEssu, MSgfl, DAtim, LSno, SEdfg,&
          & MStlfg, PStfg, tmpfg, IVl1, SOsdfp, MStfp, FRacfp, SLtfp, ULtfp, LGtfp, secnam, SOsed, &
          & MSt, FRac, SLtmp, ULtmp, LGtmp)
    !THJ      PREC= PAD(PRECFP+IVL1)
@@ -448,7 +630,7 @@ SUBROUTINE phos
                & PUptgt, PUptfm, SPuptm, UPuptm, LPuptm, APuptm, SPputg, &
                & UPputg, LPputg, APputg)
          CALL yuptgt(DElt60, YR, MOn, DAy, NDays, NCrp, CRpdat, CRpday, CRpfrc, PUptgt, PUptfm, &
-               & SPuptm, UPuptm, LPuptm, APuptm, SPputg, UPputg, LPputg, APputg, SPdfc, UPdfc,&
+               & SPuptm, UPuptm, LPuptm, APuptm, SPputg, UPputg, LPputg, APputg, SPdfc, UPdfc, &
                & LPdfc, APdfc, TPdfc, SPuptg, UPuptg, LPuptg, APuptg)
 
       END IF
@@ -486,7 +668,7 @@ SUBROUTINE phos
 
    !     perform reactions on phosphorus in the surface layer storage
    CALL phorxn(LSno, MSgfl, DAtim, MEssu, ITmaxp, GPpm, brxpfg, crxpfg, FOrpfg, SLtmp, MSt(1), &
-         & SLsm, SPpm, layid(1), SKplp, PUptfg, SPuptg, PMxrat, WIltpt(1), SUrs, SPdfc, PWcnt,&
+         & SLsm, SPpm, layid(1), SKplp, PUptfg, SPuptg, PMxrat, WIltpt(1), SUrs, SPdfc, PWcnt, &
          & PEcnt, SP, SPrxf)
 
    !     perform reactions on phosphorus in the upper layer
@@ -518,7 +700,7 @@ SUBROUTINE phos
    IF (FRac(8) >= 1.0) moistm = 0.0
 
    CALL phorxn(LSno, MSgfl, DAtim, MEssu, ITmaxp, GPpm, brxpfg, crxpfg, FOrpfg, LGtmp, moistm, &
-         & ALsm, APpm, layid(4), AKplp, PUptfg, APuptg, PMxrat, WIltpt(4), AGws, APdfc, PWcnt,&
+         & ALsm, APpm, layid(4), AKplp, PUptfg, APuptg, PMxrat, WIltpt(4), AGws, APdfc, PWcnt, &
          & PEcnt, AP, APrxf)
 
    !     find total phosphorus outflows due to overland flow erosion
@@ -562,8 +744,18 @@ END SUBROUTINE phos
 
 
 SUBROUTINE phoacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplph, ONLY: &
+         pcfx1, &
+         pcfx2, &
+         pcfx3, &
+         pcfx4, &
+         pcfx5, &
+         pcfx6, &
+         pcfx7, &
+         phoif, &
+         pholif, &
+         psdif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section phos
@@ -578,9 +770,6 @@ SUBROUTINE phoacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHOS2 + + +
-
-   INCLUDE 'CPLPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -637,8 +826,37 @@ END SUBROUTINE phoacc
 
 
 SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplph, ONLY: &
+         ap, &
+         bflag, &
+         datim, &
+         ip, &
+         lip4sx, &
+         lisdpx, &
+         lp, &
+         lsno, &
+         messu, &
+         msgfl, &
+         pcfx1, &
+         pcfx2, &
+         pcfx3, &
+         pcfx4, &
+         pcfx5, &
+         pcfx6, &
+         pcfx7, &
+         pdfct, &
+         pflag, &
+         phadfg, &
+         phoif, &
+         pholif, &
+         psdif, &
+         puptfg, &
+         pwcnt, &
+         sp, &
+         totp, &
+         tp, &
+         up
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quanities from internal to external units, and
@@ -665,9 +883,6 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHOS2 + + +
-
-   INCLUDE 'CPLPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1136,7 +1351,7 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       99031 FORMAT(" ", 30X, 3(1PE10.3), 10X, 2(1PE10.3))
       WRITE(Printu, 99032)
       99032 FORMAT(/, "  PO4 IMMOBILIZATION BY LAYER", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99033)
       99033 FORMAT(" ", 44X, "SP4IMB", 14X, "UP4IMB", 14X, "LP4IMB", 14X, "AP4IMB", 14X, &
@@ -1237,8 +1452,19 @@ END SUBROUTINE phoprt
 
 
 SUBROUTINE phorst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplph, ONLY: &
+         pcfx1, &
+         pcfx2, &
+         pcfx3, &
+         pcfx4, &
+         pcfx5, &
+         pcfx6, &
+         pcfx7, &
+         phoif, &
+         pholif, &
+         psdif, &
+         totp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -1252,9 +1478,6 @@ SUBROUTINE phorst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHOS2 + + +
-
-   INCLUDE 'CPLPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1313,26 +1536,26 @@ END SUBROUTINE phorst
 SUBROUTINE phorxn(Lsno, Msgfl, Datim, Messu, Itmaxp, Gppm, Brxpfg, Crxpfg, Forpfg, Tmp, Moistm, &
       & Soilm, Ppm, Layid, Kplp, Puptfg, Puptg, Pmxrat, Wiltpt, Smst, Pdefc, Pwcnt, &
       & Pecnt, Pho, Phorxf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform reactions on phosphorus forms
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lsno
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Messu
-   INTEGER :: Itmaxp
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Itmaxp
    REAL, INTENT(IN), DIMENSION(6) :: Gppm
    INTEGER, INTENT(IN) :: Brxpfg
    INTEGER, INTENT(IN) :: Crxpfg
    INTEGER, INTENT(IN) :: Forpfg
-   REAL :: Tmp
-   REAL :: Moistm
-   REAL :: Soilm
+   REAL, INTENT(IN) :: Tmp
+   REAL, INTENT(IN) :: Moistm
+   REAL, INTENT(IN) :: Soilm
    REAL, INTENT(IN), DIMENSION(8) :: Ppm
-   CHARACTER(4) :: Layid
+   CHARACTER(4), INTENT(IN) :: Layid
    REAL, INTENT(IN) :: Kplp
    INTEGER, INTENT(IN) :: Puptfg
    REAL, INTENT(IN) :: Puptg
@@ -1340,8 +1563,8 @@ SUBROUTINE phorxn(Lsno, Msgfl, Datim, Messu, Itmaxp, Gppm, Brxpfg, Crxpfg, Forpf
    REAL, INTENT(IN) :: Wiltpt
    REAL, INTENT(IN) :: Smst
    REAL, INTENT(INOUT) :: Pdefc
-   INTEGER, DIMENSION(6) :: Pwcnt
-   INTEGER, DIMENSION(1) :: Pecnt
+   INTEGER, INTENT(INOUT), DIMENSION(6) :: Pwcnt
+   INTEGER, INTENT(INOUT), DIMENSION(1) :: Pecnt
    REAL, INTENT(INOUT), DIMENSION(4) :: Pho
    REAL, INTENT(INOUT), DIMENSION(5) :: Phorxf
 
@@ -1707,8 +1930,35 @@ END SUBROUTINE phorxn
 
 
 SUBROUTINE phospb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplph, ONLY: &
+         ivl1, &
+         orpmn, &
+         orpmnx, &
+         osdpfp, &
+         p4imb, &
+         p4imbx, &
+         phaddr, &
+         phaddx, &
+         phadep, &
+         phadpx, &
+         phadwt, &
+         phadwx, &
+         phoif, &
+         phoifx, &
+         popfp, &
+         pophos, &
+         puptg, &
+         puptgx, &
+         sdpfp, &
+         sedp, &
+         sosedp, &
+         ssp4s, &
+         ssp4sx, &
+         tsp4s, &
+         tsp4sx
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PHOS.
@@ -1719,9 +1969,6 @@ SUBROUTINE phospb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHOS2 + + +
-
-   INCLUDE 'CPLPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1777,8 +2024,29 @@ END SUBROUTINE phospb
 
 
 SUBROUTINE phospt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplph, ONLY: &
+         ap, &
+         apfp, &
+         ip, &
+         ipfp, &
+         ivl1, &
+         lp, &
+         lpfp, &
+         pdfct, &
+         pdfctx, &
+         sp, &
+         spfp, &
+         totpho, &
+         tp, &
+         tpfp, &
+         tphfp, &
+         tpho, &
+         tphofp, &
+         up, &
+         upfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PHOS.
@@ -1789,9 +2057,6 @@ SUBROUTINE phospt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHOS2 + + +
-
-   INCLUDE 'CPLPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

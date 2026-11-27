@@ -1,6 +1,20 @@
 SUBROUTINE prchre(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhge, ONLY: &
+         acidfg, &
+         adfg, &
+         consfg, &
+         gqfg, &
+         htfg, &
+         hydrfg, &
+         messu, &
+         msgfl, &
+         oxfg, &
+         sedfg, &
+         uunits
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for the rchres module
@@ -23,10 +37,6 @@ SUBROUTINE prchre(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN1 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -157,8 +167,41 @@ END SUBROUTINE prchre
 
 
 SUBROUTINE prgen(Ndelt, Sdatim, Ndamon, Last)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhge, ONLY: &
+         adfg, &
+         asvec, &
+         bflag, &
+         bivl, &
+         byrend, &
+         datim, &
+         dayfg, &
+         delt, &
+         delt60, &
+         delts, &
+         hrfg, &
+         lkfg, &
+         messu, &
+         mon, &
+         msgfl, &
+         nday, &
+         ndays, &
+         nexits, &
+         nxtmon, &
+         pflag, &
+         pivl, &
+         pivlno, &
+         pyrend, &
+         rchbfg, &
+         rchid, &
+         rchno, &
+         rchpfg, &
+         spivl, &
+         spopno, &
+         stfg, &
+         unit, &
+         yr
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the general input for the rchres module
@@ -177,10 +220,6 @@ SUBROUTINE prgen(Ndelt, Sdatim, Ndamon, Last)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN1 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -414,8 +453,43 @@ END SUBROUTINE prgen
 
 
 SUBROUTINE rchres(Stivl, Width, Fstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhge, ONLY: &
+         acidfg, &
+         adfg, &
+         consfg, &
+         datim, &
+         dayfg, &
+         delt, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         gqfg, &
+         hrfg, &
+         htfg, &
+         hydrfg, &
+         ivl, &
+         ivl1, &
+         messu, &
+         msgfl, &
+         nday, &
+         ndays, &
+         nxtmon, &
+         oxfg, &
+         pivl, &
+         pivlno, &
+         pyrend, &
+         rchbfg, &
+         rchno, &
+         rchpfg, &
+         sedfg, &
+         spafp, &
+         spaknd, &
+         spivl, &
+         spnund, &
+         spopno, &
+         spout, &
+         stfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate hydrological and/or water quality processes for a
@@ -433,9 +507,6 @@ SUBROUTINE rchres(Stivl, Width, Fstcal)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN2 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp
@@ -460,7 +531,7 @@ SUBROUTINE rchres(Stivl, Width, Fstcal)
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
 
    !       put initial values of point-valued time series into INPAD
    IF (Stivl == 1) CALL rptot
@@ -523,8 +594,18 @@ END SUBROUTINE rchres
 
 
 SUBROUTINE rbarot
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhge, ONLY: &
+         acidfg, &
+         consfg, &
+         gqfg, &
+         htfg, &
+         hydrfg, &
+         nutfg, &
+         oxfg, &
+         phfg, &
+         plkfg, &
+         sedfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL acidrb, consrb, gqrb, htrb, hydrrb, nutrb, oxrb, phrb, plkrb, sedrb
 
    !  + + + PURPOSE + + +
@@ -537,9 +618,6 @@ SUBROUTINE rbarot
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN2 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -587,8 +665,18 @@ END SUBROUTINE rbarot
 
 
 SUBROUTINE rchacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhge, ONLY: &
+         acidfg, &
+         consfg, &
+         gqfg, &
+         htfg, &
+         hydrfg, &
+         nutfg, &
+         oxfg, &
+         phfg, &
+         plkfg, &
+         sedfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for output from all active sections
@@ -605,9 +693,6 @@ SUBROUTINE rchacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN2 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -668,8 +753,21 @@ END SUBROUTINE rchacc
 
 
 SUBROUTINE rchprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhge, ONLY: &
+         acidfg, &
+         bflag, &
+         consfg, &
+         gqfg, &
+         htfg, &
+         hydrfg, &
+         nutfg, &
+         oxfg, &
+         pflag, &
+         phfg, &
+         plkfg, &
+         sedfg, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform printout and continuity checks for module RCHRES.
@@ -688,9 +786,6 @@ SUBROUTINE rchprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN2 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), DIMENSION(2), SAVE :: rqflid
@@ -909,8 +1004,18 @@ END SUBROUTINE rchprt
 
 
 SUBROUTINE rchrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhge, ONLY: &
+         acidfg, &
+         consfg, &
+         gqfg, &
+         htfg, &
+         hydrfg, &
+         nutfg, &
+         oxfg, &
+         phfg, &
+         plkfg, &
+         sedfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux accumulators and state variables used in material
@@ -926,9 +1031,6 @@ SUBROUTINE rchrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN2 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -989,8 +1091,21 @@ END SUBROUTINE rchrst
 
 
 SUBROUTINE rprint
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhge, ONLY: &
+         bivl, &
+         bunit, &
+         datim, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         pivl, &
+         pivlno, &
+         punit, &
+         rchbfg, &
+         rchid, &
+         rchno, &
+         rchpfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes, produce printed output and perform
@@ -1002,9 +1117,6 @@ SUBROUTINE rprint
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN2 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1133,8 +1245,18 @@ END SUBROUTINE rprint
 
 
 SUBROUTINE rptot
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhge, ONLY: &
+         acidfg, &
+         consfg, &
+         gqfg, &
+         htfg, &
+         hydrfg, &
+         nutfg, &
+         oxfg, &
+         phfg, &
+         plkfg, &
+         sedfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL acidrp, consrp, gqrp, htrp, hydrrp, nutrp, oxrp, phrp, plkrp, sedrp
 
    !  + + + PURPOSE + + +
@@ -1147,9 +1269,6 @@ SUBROUTINE rptot
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION RGEN2 + + +
-
-   INCLUDE 'CRHGE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

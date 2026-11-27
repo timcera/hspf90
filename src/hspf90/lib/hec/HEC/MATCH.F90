@@ -1,5 +1,5 @@
 SUBROUTINE match(Cstr, Ibeg, Ilen, Clist, Nlist, Nlen, Imatch)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

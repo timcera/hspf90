@@ -1,7 +1,7 @@
 SUBROUTINE zopcat(Cdssfi, Catfil, Icunit, Lopen, Lcatlg, Lcreat, Nrec)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -19,6 +19,8 @@ SUBROUTINE zopcat(Cdssfi, Catfil, Icunit, Lopen, Lcatlg, Lcreat, Nrec)
    INTEGER :: i, ier, ierr, ilast, j, k, n, ncf, ndf
    INTEGER(KIND=INT32), EXTERNAL :: intgr
    LOGICAL :: lexist, lscrat
+
+   EXTERNAL upcase, chrlnb, ccreat
    !
    ! End of declarations
    !

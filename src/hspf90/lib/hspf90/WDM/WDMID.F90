@@ -1,7 +1,8 @@
 !
 
 SUBROUTINE wdiini
-   IMPLICIT NONE
+   USE hspf_wdm_identifier_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  initialize CWDMID common block
@@ -11,8 +12,6 @@ SUBROUTINE wdiini
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWDMID.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -36,7 +35,8 @@ END SUBROUTINE wdiini
 
 
 SUBROUTINE widadd(Wdmsfl, Mxdsn, Wdid)
-   IMPLICIT NONE
+   USE hspf_wdm_identifier_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  save information about a wdm file
@@ -52,8 +52,6 @@ SUBROUTINE widadd(Wdmsfl, Mxdsn, Wdid)
    !  WDID   - identifier of new wdm file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWDMID.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -95,15 +93,15 @@ END SUBROUTINE widadd
 
 
 SUBROUTINE wud2id(Wdmsfl, Dsn, Id)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  convert a wdm unit number and dsn to an id
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Id
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(OUT) :: Id
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - unit number of wdm file
@@ -111,8 +109,6 @@ SUBROUTINE wud2id(Wdmsfl, Dsn, Id)
    !  ID     - id for unit number and dsn
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWDMID.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -138,7 +134,8 @@ END SUBROUTINE wud2id
 
 
 SUBROUTINE wua2id(Wdmsfl, Dsn, Wdid, Id)
-   IMPLICIT NONE
+   USE hspf_wdm_identifier_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  convert a wdm unit number or 4 char id and dsn to an id
@@ -156,8 +153,6 @@ SUBROUTINE wua2id(Wdmsfl, Dsn, Wdid, Id)
    !  WDID   - wdm file identifier
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWDMID.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -199,16 +194,16 @@ END SUBROUTINE wua2id
 
 
 SUBROUTINE wid2ud(Wdflg, Id, Wdmsfl, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  convert an id to a wdm unit number and dsn
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdflg
-   INTEGER :: Id
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdflg
+   INTEGER, INTENT(IN) :: Id
+   INTEGER, INTENT(OUT) :: Wdmsfl
+   INTEGER, INTENT(OUT) :: Dsn
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDFLG  - wdm unit number flag, > 0 means id is actual dsn
@@ -242,7 +237,8 @@ END SUBROUTINE wid2ud
 
 
 SUBROUTINE wid2ua(Wdflg, Id, Wdmsfl, Dsn, Wdid)
-   IMPLICIT NONE
+   USE hspf_wdm_identifier_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  convert an id to a wdm unit number and dsn and return text id
@@ -262,8 +258,6 @@ SUBROUTINE wid2ua(Wdflg, Id, Wdmsfl, Dsn, Wdid)
    !  WDID   - character identifier for wdm file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWDMID.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -310,7 +304,8 @@ END SUBROUTINE wid2ua
 
 
 SUBROUTINE wch2ud(Wdid, Wdmsfl)
-   IMPLICIT NONE
+   USE hspf_wdm_identifier_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  given a 4 character wdm file id, find the wdm file unit number
@@ -324,8 +319,6 @@ SUBROUTINE wch2ud(Wdid, Wdmsfl)
    !  WDID   - character identifier for wdm file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWDMID.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +

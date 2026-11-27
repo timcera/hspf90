@@ -1,8 +1,8 @@
 !
 
 SUBROUTINE hspsta(Iopt, Nopns, Last, Count, Opn, Omcode, Optno)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     routine to show run status for HSPF
@@ -55,8 +55,8 @@ SUBROUTINE hspsta(Iopt, Nopns, Last, Count, Opn, Omcode, Optno)
    DATA wbuff1/"O", "P", "x", "x", "x", " ", "O", "F", "x", "x", "x", " ", " ", " ", "T", "I", &
          & "M", "E", " ", "P", "A", "D", "x", "x", "x", "x", " ", "O", "F", "x", "x", "x", "x"/
    DATA opnam, bk(1)/"P", "E", "R", "L", "N", "D", "I", "M", "P", "L", "N", "D", "R", "C", "H", &
-         &"R", "E", "S", "C", "O", "P", "Y", " ", " ", "P", "L", "T", "G", "E", "N", "D", "I", "S", &
-         &"P", "L", "Y", "D", "U", "R", "A", "N", "L", "G", "E", "N", "E", "R", " ", "M", "U", "T", &
+         &"R", "E", "S", "C", "O", "P", "Y", " ", " ", "P", "L", "T", "G", "E", "N", "D", "I", "S",&
+         &"P", "L", "Y", "D", "U", "R", "A", "N", "L", "G", "E", "N", "E", "R", " ", "M", "U", "T",&
          &"S", "I", "N", " "/
 
    !  + + + EXTERNALS + + +
@@ -88,7 +88,7 @@ SUBROUTINE hspsta(Iopt, Nopns, Last, Count, Opn, Omcode, Optno)
       !        END IF
       !       determine column width
       colwid = 66.0 / float(Last)
-      alen = colwid
+      alen = INT(colwid, KIND=KIND(alen))
       !        WRITE (99,*) 'HSPSTA skip,last,colwid,alen',
       !     #                SKIP,LAST,COLWID,ALEN
       apos = 0
@@ -130,7 +130,7 @@ SUBROUTINE hspsta(Iopt, Nopns, Last, Count, Opn, Omcode, Optno)
       !        WRITE (99,*) 'HSPSTA omcode,optno',OMCODE,OPTNO
       !        WRITE (99,*) 'HSPSTA obuff',OBUFF
       !       put completed portion in buffer
-      col1 = (Count - 1) * colwid + scol
+      col1 = INT((Count - 1) * colwid + scol, KIND=KIND(col1))
       len = col1 - scol
       IF (len > 64) len = 64
       IF (len > 0) CALL zipc(len, ch1, obuff1(scol))
@@ -168,18 +168,18 @@ END SUBROUTINE hspsta
 
 
 SUBROUTINE hdmesc(Iopt, Messfl, Sclu, Sgrp, String)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     put message with character string to aide screen
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER(KIND=INT32) :: Iopt
-   INTEGER(KIND=INT32) :: Messfl
-   INTEGER(KIND=INT32) :: Sclu
-   INTEGER(KIND=INT32) :: Sgrp
-   CHARACTER(64) :: String
+   INTEGER(KIND=INT32), INTENT(IN) :: Iopt
+   INTEGER(KIND=INT32), INTENT(IN) :: Messfl
+   INTEGER(KIND=INT32), INTENT(IN) :: Sclu
+   INTEGER(KIND=INT32), INTENT(IN) :: Sgrp
+   CHARACTER(64), INTENT(IN) :: String
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IOPT   - position to output(not used in CUI version
@@ -223,17 +223,17 @@ END SUBROUTINE hdmesc
 
 
 SUBROUTINE hdmesi(Iopt, Messfl, Sclu, Sgrp, I)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     put message with integer to aide screen
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER(KIND=INT32) :: Iopt
-   INTEGER(KIND=INT32) :: Messfl
-   INTEGER(KIND=INT32) :: Sclu
-   INTEGER(KIND=INT32) :: Sgrp
+   INTEGER(KIND=INT32), INTENT(IN) :: Iopt
+   INTEGER(KIND=INT32), INTENT(IN) :: Messfl
+   INTEGER(KIND=INT32), INTENT(IN) :: Sclu
+   INTEGER(KIND=INT32), INTENT(IN) :: Sgrp
    INTEGER(KIND=INT32), INTENT(IN) :: I
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -275,17 +275,17 @@ END SUBROUTINE hdmesi
 
 
 SUBROUTINE hdmest(Iopt, Messfl, Sclu, Sgrp)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     put message (text only) to aide screen
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER(KIND=INT32) :: Iopt
-   INTEGER(KIND=INT32) :: Messfl
-   INTEGER(KIND=INT32) :: Sclu
-   INTEGER(KIND=INT32) :: Sgrp
+   INTEGER(KIND=INT32), INTENT(IN) :: Iopt
+   INTEGER(KIND=INT32), INTENT(IN) :: Messfl
+   INTEGER(KIND=INT32), INTENT(IN) :: Sclu
+   INTEGER(KIND=INT32), INTENT(IN) :: Sgrp
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IOPT   - position to output(not used in CUI version
@@ -323,16 +323,16 @@ END SUBROUTINE hdmest
 
 
 SUBROUTINE hdmes2(Iopt, Ktyp, Occur)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     put current operation or block to screen during interp
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER(KIND=INT32) :: Iopt
-   INTEGER(KIND=INT32) :: Ktyp
-   INTEGER(KIND=INT32) :: Occur
+   INTEGER(KIND=INT32), INTENT(IN) :: Iopt
+   INTEGER(KIND=INT32), INTENT(IN) :: Ktyp
+   INTEGER(KIND=INT32), INTENT(IN) :: Occur
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IOPT    - position to output(not used in CUI version
@@ -381,15 +381,15 @@ END SUBROUTINE hdmes2
 
 
 SUBROUTINE hdmes3(Iopt, Tabnam)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     put current operation table name to screen during interp
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Iopt
-   CHARACTER(12) :: Tabnam
+   INTEGER, INTENT(IN) :: Iopt
+   CHARACTER(12), INTENT(IN) :: Tabnam
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IOPT    - position to output(not used in CUI version
@@ -433,15 +433,15 @@ END SUBROUTINE hdmes3
 
 
 SUBROUTINE hdmesn(Iopt, Optno)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     put current operation number to screen during interp
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Iopt
-   INTEGER :: Optno
+   INTEGER, INTENT(IN) :: Iopt
+   INTEGER, INTENT(IN) :: Optno
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IOPT   - position to output(not used in CUI version
@@ -496,7 +496,7 @@ END SUBROUTINE hdmesn
 
 
 FUNCTION ckuser()
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INTEGER :: ckuser
 
    !  + + + PURPOSE + + +
@@ -530,13 +530,13 @@ END FUNCTION ckuser
 
 
 SUBROUTINE sdelay(Hunsec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  delay specified amount of time - dummy for batch version
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Hunsec
+   INTEGER, INTENT(IN) :: Hunsec
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  HUNSEC - hundredths of a second to delay

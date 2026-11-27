@@ -1,9 +1,9 @@
-SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kvals, Nvals, Ibdate,&
+SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kvals, Nvals, Ibdate, &
       & Iqual, Lqual, Lqread, Cunits, Ctype, Iuhead, Kuhead, Nuhead, Inflag, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSTS.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssmz_state
+   USE hec_zdssts_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -97,7 +97,7 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
       END IF
       WRITE(MUnit, 99001) Juls, Istime, cdate1, Jule, Ietime, cdate2
       99001 FORMAT(t10, "----- ENTERING ZRITSX-----", /, t5, "Starting date and time:", 3X, 2I8, 2X&
-            , a,&
+            , a, &
             & /, t5, "Ending date and time:  ", 3X, 2I8, 2X, a)
       WRITE(MUnit, 99002) Cpath
       99002 FORMAT(t5, "Pathname: ", a)
@@ -131,7 +131,7 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
 
       Istat = 0
       kb = KLBUFF
-      CALL zreadx(Ifltab, Cpath, iihead, KIHEAD, nihead, idum, 0, n, Iuhead, Kuhead, Nuhead, BUff,&
+      CALL zreadx(Ifltab, Cpath, iihead, KIHEAD, nihead, idum, 0, n, Iuhead, Kuhead, Nuhead, BUff, &
             & kb, nb, 2, lf)
 
       lfound = lf

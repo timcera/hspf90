@@ -1,5 +1,5 @@
 SUBROUTINE ymddat(Iyr, Imon, Iday, Istyle, Cdate, Ndate, Ierr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

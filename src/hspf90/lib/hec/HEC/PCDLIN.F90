@@ -6,25 +6,20 @@
 !     END
 
 SUBROUTINE pcdlin
-   IMPLICIT NONE
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PTAB.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PNAMES.H'
-   INCLUDE 'PMENU.H'
-   INCLUDE 'PERROR.H'
-   INCLUDE 'PLINE.H'
+   USE hec_die_state, ONLY: DIe
+   USE hec_table_state, ONLY: LTabex
+   USE hec_pint_state
+   USE hec_pchar_state
+   USE hec_pnums_state
+   USE hec_pfiles_state
+   USE hec_plflag_state
+   USE hec_pnames_state
+   USE hec_pmenu_state
+   USE hec_pline_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: DIe, LBoot, LFtime, LPsetp, LTabex
-   COMMON /die / DIe
-   COMMON /gtline/ LBoot, LFtime
-   COMMON /plset / LPsetp
-   COMMON /tabexi/ LTabex
    !
    ! Local variable declarations
    !
@@ -578,7 +573,7 @@ SUBROUTINE pcdlin
 
          !       WRITE (IDSP,'(1X,A11,A3,2(5X,A,1X,I3))') 'MACRO      ',CRESP(1),
          WRITE(IDsp, "(1X,A11,A3,2(5X,A,1X,I2))") "MACRO      ", cresp(1), &
-               "buffer lines filled",&
+               "buffer lines filled", &
                & IMXMCP - IMacp, "available", IMacp
          WRITE(IDsp, "(1X,A11,A3)") "MENU       ", cresp(2)
          WRITE(IDsp, "(1X,A11,A3)") "ECHO       ", cresp(3)
@@ -1142,8 +1137,8 @@ SUBROUTINE pcdlin
          IF (.NOT.LTabex) THEN
             WRITE(IDsp, 99012)
             99012 FORMAT(/" ERROR - MENU CAN NOT BE USED WITH INVALID TABLET"/ &
-                  &" RETURN TO JCL AND SET THE  #GIN  REGISTER TO: "/&
-                  " 4014  S13F T18F T20F T06I"&
+                  &" RETURN TO JCL AND SET THE  #GIN  REGISTER TO: "/ &
+                  " 4014  S13F T18F T20F T06I" &
                   & /)
             GOTO 800
          END IF
@@ -1374,7 +1369,7 @@ SUBROUTINE pcdlin
       IF (ilngth > IFUNLN) THEN
          WRITE(IDsp, 99018) IFUNLN, ilngth
          99018 FORMAT(" FUNCTION DEFINITION MUST NOT BE GREATER THAN", i3, &
-               " CHARACTERS;  Length:",&
+               " CHARACTERS;  Length:", &
                & i4)
          GOTO 900
       END IF

@@ -1,6 +1,6 @@
 SUBROUTINE gpdump(Ky, Gpflag, Width, Delt)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Dump instruction for debugging
@@ -19,13 +19,6 @@ SUBROUTINE gpdump(Ky, Gpflag, Width, Delt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -64,7 +57,7 @@ SUBROUTINE gpdump(Ky, Gpflag, Width, Delt)
 
    WRITE(MEssu, 99003) AMode, NComps, VOlcod, FIle, DEltat, FRec, LRec, COmpr, TOtcom, FMtcls, &
          & BEgyr, TEndr, LGap, TGap, GApval, LTrnfg, VOtsb, VOlfrm, VOtfrm, BCwbti, &
-         & BCwnov, INpstr, YEar, MO, DAy, LPyrfg, NRem, TYrend, FRmtim, TZero, TLast,&
+         & BCwnov, INpstr, YEar, MO, DAy, LPyrfg, NRem, TYrend, FRmtim, TZero, TLast, &
          & UCnt, ZCnt
    99003 FORMAT(1X, 10I10, /, 1X, 4I10, 1PE10.3, 5I10, /, 1X, 10I10, /1X, 3I10)
 
@@ -109,8 +102,8 @@ END SUBROUTINE gpdump
 !     4.1.05
 
 SUBROUTINE inmod(Place)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Place workspace values at xvar onto pad according to the
@@ -124,13 +117,6 @@ SUBROUTINE inmod(Place)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -186,7 +172,7 @@ END SUBROUTINE inmod
 !     4.1.04
 
 SUBROUTINE ltran(N, A, B, Xvar)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Linear transformation of xvar using a and b
@@ -238,8 +224,8 @@ END SUBROUTINE ltran
 !     4.1.08
 
 SUBROUTINE movrow(Srow, Trow, Stivl, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Move a row of the pad to a target row on the pad.
@@ -262,13 +248,6 @@ SUBROUTINE movrow(Srow, Trow, Stivl, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -421,7 +400,7 @@ END SUBROUTINE movrow
 
 
 FUNCTION vydelt(Year)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate number of minutes in a year, accounting for leap year

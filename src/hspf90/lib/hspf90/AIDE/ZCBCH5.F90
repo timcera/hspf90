@@ -1,13 +1,13 @@
 !
 
 SUBROUTINE zcbch5(Cfld, Zerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  dummy field call backs
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cfld
+   INTEGER, INTENT(IN) :: Cfld
    INTEGER, INTENT(OUT) :: Zerr
 
    !  + + + ARGUMENT DEFINITIONS + + +

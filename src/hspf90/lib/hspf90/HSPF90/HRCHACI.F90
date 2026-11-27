@@ -1,6 +1,31 @@
 SUBROUTINE pacid
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhac, ONLY: &
+         acconc, &
+         acconv, &
+         acecnt, &
+         acflag, &
+         acflx1, &
+         acflx2, &
+         acflx3, &
+         acflxc, &
+         acflxg, &
+         acname, &
+         acparm, &
+         acph, &
+         acstor, &
+         acwcnt, &
+         messu, &
+         msgfl, &
+         ncons, &
+         ngqual, &
+         numchm, &
+         numcon, &
+         numgql, &
+         rchno, &
+         uunits, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for section acidph
@@ -10,9 +35,6 @@ SUBROUTINE pacid
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CRHAC.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -65,10 +87,10 @@ SUBROUTINE pacid
 
    !     initialize storages
    DO i = 1, 7
-      ACstor(i, 1) = ACconc(i) * VOl
+      ACstor(i, 1) = REAL(ACconc(i) * VOl, KIND=KIND(ACstor(i, 1)))
    END DO
 
-   ACph = -alog10(ACconc(5))
+   ACph = -log10(ACconc(5))
 
    !     initialize all computed fluxes
    DO i = 1, 7
@@ -119,7 +141,7 @@ END SUBROUTINE pacid
 
 
 SUBROUTINE acinit(Imethod, Nchems, Ncons, Ngqls, Inames, Molwt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize common block versions of number of chemicals, number
@@ -207,8 +229,46 @@ END SUBROUTINE acinit
 
 
 SUBROUTINE acidph(Fstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_crhac, ONLY: &
+         acconc, &
+         acconv, &
+         acecnt, &
+         acflag, &
+         acflx1, &
+         acflx2, &
+         acflx3, &
+         acinfl, &
+         acinfp, &
+         acparm, &
+         acph, &
+         acstor, &
+         acwcnt, &
+         avdep, &
+         avdfp, &
+         con, &
+         datim, &
+         eovol, &
+         erovol, &
+         htfg, &
+         hydrfg, &
+         ivl1, &
+         messu, &
+         msgfl, &
+         nexits, &
+         numchm, &
+         rchno, &
+         sovol, &
+         srovol, &
+         tw, &
+         twfp, &
+         uunits, &
+         vol, &
+         vols
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate acid-base chemistry of mine drainage-affected reaches
@@ -220,8 +280,6 @@ SUBROUTINE acidph(Fstcal)
    !     FSTCAL - flag indicating whether this is the first call to acidph
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CRHAC.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -302,7 +360,7 @@ SUBROUTINE acidph(Fstcal)
       daccnc(i) = ACconc(i)
       CALL advect(ACinfl(i, 1), VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, daccnc(i), &
             & ACflx1(i, 1), ACflx2(1, i, 1))
-      ACconc(i) = daccnc(i)
+      ACconc(i) = REAL(daccnc(i), KIND=KIND(ACconc(i)))
    END DO
 
    IF (VOl > 0.0) THEN
@@ -369,7 +427,7 @@ SUBROUTINE acidph(Fstcal)
 
          ELSE IF (ACflag(2) == 3) THEN
             !           option 3: no solid saturated and al and fe
-            CALL accal3(daccns(1), daccns(3), COn(1), COn(2), daccns(7), co2, rkal1, rkal2, rkal3,&
+            CALL accal3(daccns(1), daccns(3), COn(1), COn(2), daccns(7), co2, rkal1, rkal2, rkal3, &
                   & rkal4, rkals1, rkals2, rkalf1, rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, &
                   & rkfe1, rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, rkfef1, rkfef2, rkfef3, &
                   & rkco21, rkco22, rkh2o, twkelv, rkhco2, daccnc(5), dph, daccnc(2), aloh, &
@@ -381,7 +439,7 @@ SUBROUTINE acidph(Fstcal)
             dacpm4 = ACparm(4)
             dacpm5 = ACparm(5)
             CALL accal4(daccns(1), daccns(2), daccns(3), daccns(4), COn(1), dmolwt(1), dmolwt(2), &
-                  & dmolwt(3), dacpm4, dacpm5, daccnc(5), dph, daccnc(1), daccnc(2), daccnc(3)&
+                  & dmolwt(3), dacpm4, dacpm5, daccnc(5), dph, daccnc(1), daccnc(2), daccnc(3) &
                   & , daccnc(4))
 
          ELSE
@@ -395,21 +453,21 @@ SUBROUTINE acidph(Fstcal)
 
          !         assign fluxes, storages, and real*4 concs
          DO i = 1, NUmchm
-            ACflx3(i, 1) = (daccnc(i) - daccns(i)) * VOl
-            ACstor(i, 1) = daccnc(i) * VOl
-            ACconc(i) = daccnc(i)
+            ACflx3(i, 1) = REAL((daccnc(i) - daccns(i)) * VOl, KIND=KIND(ACflx3(i, 1)))
+            ACstor(i, 1) = REAL(daccnc(i) * VOl, KIND=KIND(ACstor(i, 1)))
+            ACconc(i) = REAL(daccnc(i), KIND=KIND(ACconc(i)))
          END DO
-         ACph = dph
+         ACph = REAL(dph, KIND=KIND(ACph))
 
       ELSE
          !         not enough water to warrant simulation of chemical processes
          !         fluxes set to zero
          DO i = 1, NUmchm
-            ACstor(i, 1) = daccnc(i) * VOl
-            ACconc(i) = daccnc(i)
+            ACstor(i, 1) = REAL(daccnc(i) * VOl, KIND=KIND(ACstor(i, 1)))
+            ACconc(i) = REAL(daccnc(i), KIND=KIND(ACconc(i)))
             ACflx3(i, 1) = 0.0
          END DO
-         ACph = -dlog10(daccnc(5))
+         ACph = REAL(-dlog10(daccnc(5)), KIND=KIND(ACph))
       END IF
    ELSE
       !       reach is dry, set concentrations, storages and fluxes appropriately
@@ -429,8 +487,9 @@ SUBROUTINE accal1(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1,
       & Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Rksp, Twkelv, Rkhco2, H, Ph, &
       & Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alk, Alkw, Alkc, Alkal, Alkfe, &
       & Tic, F1, S1, Inum)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate pH value based on total Al, Fe conc. and Gibbsite control
@@ -548,7 +607,7 @@ SUBROUTINE accal1(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1,
    !  + + + LOCAL VARIABLES + + +
    REAL(KIND=REAL64) :: a, aal0, aal1, aal2, aal3, aal4, ac0, ac1, ac2, afe0, afe1, afe2, afe3, &
          afe4, &
-         & altmax, b, c, d, e, ermax, ermin, error, f, fet, frtio1, frtio2, g, hmax, hmin,&
+         & altmax, b, c, d, e, ermax, ermin, error, f, fet, frtio1, frtio2, g, hmax, hmin, &
          & slope, slope1, srtio1, srtio2
    REAL(KIND=REAL64), DIMENSION(3) :: fetx
    INTEGER :: i, iter, max, min, nxx
@@ -722,8 +781,9 @@ SUBROUTINE accal2(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1,
       & Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Rksp, Twkelv, Rkhco2, H, Ph, &
       & Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alk, Alkw, Alkc, Alkal, Alkfe, &
       & Tic, F1, S1, Inum)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate pH value based on total Al, Fe conc. and Fe(OH)3 control
@@ -841,7 +901,7 @@ SUBROUTINE accal2(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1,
    !  + + + LOCAL VARIABLES + + +
    REAL(KIND=REAL64) :: a, aal0, aal1, aal2, aal3, aal4, ac0, ac1, ac2, afe0, afe1, afe2, afe3, &
          afe4, &
-         & alt, b, c, d, e, ermax, ermin, error, f, fetmax, frtio1, frtio2, g, hmax, hmin,&
+         & alt, b, c, d, e, ermax, ermin, error, f, fetmax, frtio1, frtio2, g, hmax, hmin, &
          & slope, slope1, srtio1, srtio2
    REAL(KIND=REAL64), DIMENSION(3) :: altx
    INTEGER :: i, iter, max, min, nxx
@@ -1013,8 +1073,9 @@ SUBROUTINE accal3(Total, Totfe, St, Ft, Alk, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rk
       & Rkfes1, Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Twkelv, Rkhco2, H, Ph, &
       & Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alkw, Alkc, Alkal, Alkfe, Tic, &
       & F1, S1, Inum)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate pH value based on total Al and Fe concs. and alkalinity
@@ -1306,10 +1367,11 @@ SUBROUTINE accal3(Total, Totfe, St, Ft, Alk, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rk
 END SUBROUTINE accal3
 
 
-SUBROUTINE accal4(Total, Totfe, Totmn, Totac, Cond, Rmlwal, Rmlwfe, Rmlwmn, Rcoefm, Rcoefh, H, Ph,&
+SUBROUTINE accal4(Total, Totfe, Totmn, Totac, Cond, Rmlwal, Rmlwfe, Rmlwmn, Rcoefm, Rcoefh, H, Ph, &
       & Newal, Newfe, Newmn, Newac)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     estimates pH value based on total Al, final ferric iron conc.
@@ -1475,7 +1537,7 @@ SUBROUTINE accal4(Total, Totfe, Totmn, Totac, Cond, Rmlwal, Rmlwfe, Rmlwmn, Rcoe
    rkpow = -rfacta * ((dsqrt(rion) / (1.0D0 + dsqrt(rion))) - rfactc * rion)
    !     use the change in conc. values
    rgamma = 10.0D0**(rkpow)
-   tmpmc = ((3.0D0 * rcfe) + (3.0D0 * rcal) + (2.0D0 * rcmn)) * rgamma * (1.0D0 - (&
+   tmpmc = ((3.0D0 * rcfe) + (3.0D0 * rcal) + (2.0D0 * rcmn)) * rgamma * (1.0D0 - ( &
          (riph + Rcoefh) / 10.0D0))
    !     new pH
    Ph = -dlog10(racth + tmpmc)
@@ -1507,8 +1569,9 @@ SUBROUTINE acdata(Twkelv, Optflg, Kspflg, Fraco2, Rkspin, Rksp, Co2, Rkhco2, Rkh
       & Rkco22, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1, Rkals2, Rkalf1, Rkalf2, Rkalf3, &
       & Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, Rkfes1, Rkfes2, Rkfef1, &
       & Rkfef2, Rkfef3)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize constants and assign temperature-dependent values to
@@ -1683,8 +1746,16 @@ END SUBROUTINE acdata
 
 
 SUBROUTINE aciacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhac, ONLY: &
+         acflx1, &
+         acflx2, &
+         acflx3, &
+         acflxc, &
+         acflxg, &
+         acinfl, &
+         nexits, &
+         numchm
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in module section ACIDPH for printout
@@ -1698,8 +1769,6 @@ SUBROUTINE aciacc(Frmrow, Torow)
    !     TOROW  - target row of flux array being accumulated
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CRHAC.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1748,8 +1817,26 @@ END SUBROUTINE aciacc
 
 
 SUBROUTINE acidrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhac, ONLY: &
+         acconv, &
+         acf1fp, &
+         acf2fp, &
+         acfcfp, &
+         acfgfp, &
+         acflx1, &
+         acflx2, &
+         acflxc, &
+         acflxg, &
+         acinfl, &
+         ivl1, &
+         nexits, &
+         numchm, &
+         numcon, &
+         numgql, &
+         rcacix
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Section ACIDPH
@@ -1760,8 +1847,6 @@ SUBROUTINE acidrb
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CRHAC.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1810,8 +1895,19 @@ END SUBROUTINE acidrb
 
 
 SUBROUTINE acidrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhac, ONLY: &
+         accnfp, &
+         acconc, &
+         acconv, &
+         acph, &
+         acphfp, &
+         acstfp, &
+         acstor, &
+         ivl1, &
+         numchm
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Section ACIDPH
@@ -1822,8 +1918,6 @@ SUBROUTINE acidrp
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CRHAC.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1855,8 +1949,28 @@ END SUBROUTINE acidrp
 
 
 SUBROUTINE aciprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhac, ONLY: &
+         acconc, &
+         acconv, &
+         acflag, &
+         acflx1, &
+         acflx2, &
+         acflx3, &
+         acinfl, &
+         acname, &
+         acph, &
+         acstor, &
+         acwcnt, &
+         bflag, &
+         datim, &
+         messu, &
+         msgfl, &
+         nexits, &
+         numchm, &
+         pflag, &
+         rchno, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
@@ -1875,8 +1989,6 @@ SUBROUTINE aciprt(Unitfg, Lev, Printu, Binu)
    !     BINU   - fortran unit number on which to write binary output
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CRHAC.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2217,8 +2329,17 @@ END SUBROUTINE aciprt
 
 
 SUBROUTINE acirst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhac, ONLY: &
+         acflx1, &
+         acflx2, &
+         acflx3, &
+         acflxc, &
+         acflxg, &
+         acinfl, &
+         acstor, &
+         nexits, &
+         numchm
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     reset state variables and fluxes for module section ACIDPH
@@ -2230,8 +2351,6 @@ SUBROUTINE acirst(Lev)
    !     LEV    - level of array being reset
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CRHAC.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2288,8 +2407,9 @@ END SUBROUTINE acirst
 
 
 SUBROUTINE conv(Hmin, Hmax, Ermin, Ermax, Error, H)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convergence algorithm for acid ph module
@@ -2367,8 +2487,9 @@ END SUBROUTINE conv
 
 
 FUNCTION newton(M, Xmax, A, B, C, D, E, F, G)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Performs Newton-Raphson solution for acid ph module

@@ -1,6 +1,29 @@
 SUBROUTINE ppwtgs
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplps, ONLY: &
+         aco2p, &
+         aco2pm, &
+         adoxp, &
+         adoxpm, &
+         csnofg, &
+         elevgc, &
+         gcvfg, &
+         gdvfg, &
+         ico2p, &
+         ico2pm, &
+         icvfg, &
+         idoxp, &
+         idoxpm, &
+         idvfg, &
+         lifac, &
+         messu, &
+         pgpm1, &
+         pgst1, &
+         pgst2, &
+         pwatfg, &
+         sedfg, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section pwtgas
@@ -11,10 +34,6 @@ SUBROUTINE ppwtgs
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWTGAS1 + + +
-
-   INCLUDE 'CPLPS.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -134,8 +153,97 @@ END SUBROUTINE ppwtgs
 !     4.2(1).6
 
 SUBROUTINE pwtgas
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplps, ONLY: &
+         aco2p, &
+         aco2pm, &
+         adoxp, &
+         adoxpm, &
+         agwli, &
+         agwo, &
+         alcofp, &
+         aldofp, &
+         alico2, &
+         alidox, &
+         alifp, &
+         alitfp, &
+         alitmp, &
+         aoco2, &
+         aoco2m, &
+         aodox, &
+         aodoxm, &
+         aofp, &
+         aoht, &
+         aotmp, &
+         csnofg, &
+         datim, &
+         day, &
+         dayfg, &
+         elevgc, &
+         gcvfg, &
+         gdvfg, &
+         ico2p, &
+         ico2pm, &
+         icvfg, &
+         idoxp, &
+         idoxpm, &
+         idvfg, &
+         ifwli, &
+         ifwo, &
+         ilcofp, &
+         ildofp, &
+         ilico2, &
+         ilidox, &
+         ilifp, &
+         ilitfp, &
+         ilitmp, &
+         ioco2, &
+         ioco2m, &
+         iodox, &
+         iodoxm, &
+         iofp, &
+         ioht, &
+         iotmp, &
+         ivl1, &
+         lgtfp, &
+         lgtmp, &
+         lifac, &
+         lsno, &
+         messu, &
+         mon, &
+         msgfl, &
+         ndays, &
+         nxtmon, &
+         poco2m, &
+         podoxm, &
+         poht, &
+         pstfg, &
+         pwatfg, &
+         slcofp, &
+         sldofp, &
+         slico2, &
+         slidox, &
+         slifp, &
+         slitfp, &
+         slitmp, &
+         sltfp, &
+         sltmp, &
+         snowfg, &
+         soco2, &
+         soco2m, &
+         sodox, &
+         sodoxm, &
+         sofp, &
+         soht, &
+         sotmp, &
+         surli, &
+         suro, &
+         ultfp, &
+         ultmp, &
+         wyfp, &
+         wyield
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate water temperature, dissolved oxygen, and carbon
@@ -148,9 +256,6 @@ SUBROUTINE pwtgas
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWTGAS2 + + +
-
-   INCLUDE 'CPLPS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -285,7 +390,7 @@ SUBROUTINE pwtgas
             reqfg = 5
             tsnam = "WYIELD"
             msecnm = "SNOW  "
-            CALL hreqts(WYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam,&
+            CALL hreqts(WYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
                   & msecnm, opfgnm, CSnofg, WYield)
             !           wyield is available from snow
          END IF
@@ -500,8 +605,10 @@ END SUBROUTINE pwtgas
 !     4.2(1).15.1.4
 
 SUBROUTINE pwgacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplps, ONLY: &
+         pgcf1, &
+         pgcf2
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section pwtgas
@@ -516,9 +623,6 @@ SUBROUTINE pwgacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWTGAS2 + + +
-
-   INCLUDE 'CPLPS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -551,8 +655,34 @@ END SUBROUTINE pwgacc
 !     4.2(1).15.2.6
 
 SUBROUTINE pwgprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplps, ONLY: &
+         alcofp, &
+         aldofp, &
+         alico2, &
+         alidox, &
+         alitfp, &
+         alitmp, &
+         bflag, &
+         datim, &
+         ilcofp, &
+         ildofp, &
+         ilico2, &
+         ilidox, &
+         ilitfp, &
+         ilitmp, &
+         lsno, &
+         pflag, &
+         pgcf1, &
+         pgcf2, &
+         pgst1, &
+         pgst2, &
+         slcofp, &
+         sldofp, &
+         slico2, &
+         slidox, &
+         slitfp, &
+         slitmp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units.
@@ -574,9 +704,6 @@ SUBROUTINE pwgprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWTGAS2 + + +
-
-   INCLUDE 'CPLPS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -919,8 +1046,10 @@ END SUBROUTINE pwgprt
 !     4.2(1).15.3.4
 
 SUBROUTINE pwgrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplps, ONLY: &
+         pgcf1, &
+         pgcf2
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -934,9 +1063,6 @@ SUBROUTINE pwgrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWTGAS2 + + +
-
-   INCLUDE 'CPLPS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -969,8 +1095,35 @@ END SUBROUTINE pwgrst
 !     4.2(1).14.4
 
 SUBROUTINE pwgspb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplps, ONLY: &
+         aocdmx, &
+         aoco2m, &
+         aodomx, &
+         aodoxm, &
+         aoht, &
+         aohtfp, &
+         iocdmx, &
+         ioco2m, &
+         iodomx, &
+         iodoxm, &
+         ioht, &
+         iohtfp, &
+         ivl1, &
+         pocdmx, &
+         poco2m, &
+         podomx, &
+         podoxm, &
+         poht, &
+         pohtfp, &
+         socdmx, &
+         soco2m, &
+         sodomx, &
+         sodoxm, &
+         soht, &
+         sohtfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PWTGAS.
@@ -981,9 +1134,6 @@ SUBROUTINE pwgspb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWTGAS2 + + +
-
-   INCLUDE 'CPLPS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1032,8 +1182,29 @@ END SUBROUTINE pwgspb
 !     4.2(1).13.6
 
 SUBROUTINE pwgspt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplps, ONLY: &
+         aocdfp, &
+         aoco2, &
+         aodofp, &
+         aodox, &
+         aotfp, &
+         aotmp, &
+         iocdfp, &
+         ioco2, &
+         iodofp, &
+         iodox, &
+         iotfp, &
+         iotmp, &
+         ivl1, &
+         socdfp, &
+         soco2, &
+         sodofp, &
+         sodox, &
+         sotfp, &
+         sotmp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PWTGAS.
@@ -1044,9 +1215,6 @@ SUBROUTINE pwgspt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWTGAS2 + + +
-
-   INCLUDE 'CPLPS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

@@ -2,7 +2,7 @@
 
 SUBROUTINE sglabl(Ndsn, Cscenm, Clocnm, Cconnm, Tu, Dtran, Which, Typind, Cntcon, Cntsen, Cntloc, &
       & Alab, Yrlab, Yllab, Titl, Clab, Ctran, Ctunit)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMAXD.INC'
    !
    ! Dummy argument declarations
@@ -206,7 +206,7 @@ END SUBROUTINE sglabl
 
 
 SUBROUTINE struni(Nstr, Str, Cnt, Ustr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -260,7 +260,7 @@ END SUBROUTINE struni
 
 
 SUBROUTINE fitlin(Npts, Bufmax, Yx, Acoef, Bcoef, Rsquar)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -324,7 +324,7 @@ SUBROUTINE fitlin(Npts, Bufmax, Yx, Acoef, Bcoef, Rsquar)
       sum1 = 0
       sum2 = 0
       DO i = 1, Npts
-         sum1 = sum1 + (&
+         sum1 = sum1 + ( &
                (Acoef * Yx(i + Npts) + Bcoef - avg1) * (Acoef * Yx(i + Npts) + Bcoef - avg1))
          sum2 = sum2 + ((Yx(i) - avg1) * (Yx(i) - avg1))
       END DO

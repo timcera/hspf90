@@ -1,5 +1,5 @@
 SUBROUTINE upcase(Cline)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,5 +1,5 @@
 SUBROUTINE pread(Iscrt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

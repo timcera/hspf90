@@ -1,9 +1,10 @@
 !
 
 SUBROUTINE gbopen(Fe)
-   USE iso_fortran_env, ONLY: INT16, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT16, &
          INT32
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGRACM.INC'
    INCLUDE 'CGRAPM.INC'
    !
@@ -68,7 +69,7 @@ END SUBROUTINE gbopen
 
 
 SUBROUTINE gpclos(Fe)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -99,7 +100,7 @@ END SUBROUTINE gpclos
 
 
 SUBROUTINE dnpltw(Iwait, Wsid, Iclos, Ic, Imet)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CGRAPM.INC'
    INCLUDE 'CPLOT.INC'
@@ -254,7 +255,7 @@ END SUBROUTINE dnpltw
 
 
 SUBROUTINE gsetup(Ic, Im, Prec, Font, Chxp, Chsp, Bcr, Bcg, Bcb, Rr, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -320,7 +321,7 @@ END SUBROUTINE gsetup
 
 
 SUBROUTINE gstupw(Ic, Imet, Prec, Font, Chxp, Chsp, Bcr, Bcg, Bcb, Rr, Wsid, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -640,7 +641,7 @@ END SUBROUTINE gstupw
 
 
 SUBROUTINE grvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !     + + + PURPOSE + + +
    !     Dummy routine to include unix what version information for the

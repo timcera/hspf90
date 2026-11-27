@@ -1,6 +1,6 @@
 SUBROUTINE bcwupd(Inpend)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Update the bcw and interpret the bcwbti (block type indicator)
@@ -17,13 +17,6 @@ SUBROUTINE bcwupd(Inpend)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -155,8 +148,8 @@ END SUBROUTINE bcwupd
 !     4.1.1.2
 
 SUBROUTINE fillws(Inpend)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Fill workspace with one time frame by moving data values from
@@ -181,20 +174,13 @@ SUBROUTINE fillws(Inpend)
    !     calendar year.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inpend
+   INTEGER, INTENT(INOUT) :: Inpend
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     INPEND - ???
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -409,8 +395,8 @@ END SUBROUTINE fillws
 !     4.1.1
 
 SUBROUTINE gettss(Delt, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get values from tss. transform them and fill a row on
@@ -429,13 +415,6 @@ SUBROUTINE gettss(Delt, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -600,8 +579,8 @@ END SUBROUTINE gettss
 !     4.1.1.1
 
 SUBROUTINE gtssrc(Addr)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get a tssfl record as needed and place in buffer.
@@ -617,13 +596,6 @@ SUBROUTINE gtssrc(Addr)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -685,14 +657,14 @@ END SUBROUTINE gtssrc
 !     1.2.17
 
 SUBROUTINE wbuff(Rec, Recl, Tssfl, Buff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Write contents of buff to rec-th record of file tssfl
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Recl
    INTEGER, INTENT(IN) :: Rec
+   INTEGER, INTENT(IN) :: Recl
    INTEGER, INTENT(IN) :: Tssfl
    REAL, INTENT(IN), DIMENSION(Recl) :: Buff
 

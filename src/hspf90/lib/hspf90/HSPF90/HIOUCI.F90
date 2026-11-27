@@ -1,5 +1,6 @@
 SUBROUTINE deluci(Ldrec)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! delete a UCI line and assoc info
@@ -11,7 +12,6 @@ SUBROUTINE deluci(Ldrec)
    ! LDREC  - record to delete, returned as previous record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -54,7 +54,8 @@ END SUBROUTINE deluci
 
 
 SUBROUTINE dmpkey
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! dump keyword info known about uci
@@ -64,7 +65,6 @@ SUBROUTINE dmpkey
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -104,7 +104,8 @@ END SUBROUTINE dmpkey
 
 
 SUBROUTINE dumper(Keyst, Keynd, Messu)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Dump a specified range of the user's control input to messu
@@ -112,7 +113,7 @@ SUBROUTINE dumper(Keyst, Keynd, Messu)
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Keyst
    INTEGER, INTENT(IN) :: Keynd
-   INTEGER :: Messu
+   INTEGER, INTENT(INOUT) :: Messu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    ! KEYST  - starting record numberending record number
@@ -120,7 +121,6 @@ SUBROUTINE dumper(Keyst, Keynd, Messu)
    ! MESSU  - ftn unit no. to be used for printout of messages
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -175,7 +175,8 @@ END SUBROUTINE dumper
 
 
 SUBROUTINE getend(Cend)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! get the end keyword
@@ -187,7 +188,6 @@ SUBROUTINE getend(Cend)
    ! CEND    - end keyword
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -211,7 +211,8 @@ END SUBROUTINE getend
 
 
 SUBROUTINE getknm(Ktyp, Krpt, Kname)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! get the next keyword associated with a type
@@ -227,7 +228,6 @@ SUBROUTINE getknm(Ktyp, Krpt, Kname)
    ! KNAME   - associated name
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -270,7 +270,8 @@ END SUBROUTINE getknm
 
 
 SUBROUTINE getse(Itype, Irpt, Srec, Erec)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! find start and end position in a uci for a type of key
@@ -288,7 +289,6 @@ SUBROUTINE getse(Itype, Irpt, Srec, Erec)
    ! EREC   - ending record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -363,15 +363,15 @@ END SUBROUTINE getse
 
 
 SUBROUTINE getuci(Ltyprc, Nrec, Ucibuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Retrieve a UCI line
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Ltyprc
-   INTEGER :: Nrec
-   CHARACTER(80) :: Ucibuf
+   INTEGER, INTENT(IN) :: Ltyprc
+   INTEGER, INTENT(INOUT) :: Nrec
+   CHARACTER(80), INTENT(OUT) :: Ucibuf
 
    !  + + + ARGUMENT DEFINITIONS + + +
    ! LTYPRC - type of record: -2:blank line,
@@ -407,7 +407,8 @@ END SUBROUTINE getuci
 
 
 SUBROUTINE getuciex(Ltyprc, Nrec, Ucibuf, Retcod)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Retrieve a UCI line, and return type of record found
@@ -428,7 +429,6 @@ SUBROUTINE getuciex(Ltyprc, Nrec, Ucibuf, Retcod)
    ! RETCOD - type of record found
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -483,7 +483,8 @@ END SUBROUTINE getuciex
 
 
 SUBROUTINE getind(Nrec, Indent)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Retrieve the number of spaces to indent a UCI line.
@@ -497,7 +498,6 @@ SUBROUTINE getind(Nrec, Indent)
    ! INDENT - number of spaces to indent line
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -527,13 +527,14 @@ END SUBROUTINE getind
 
 
 SUBROUTINE iniuci(Msgfl, Messu, Cend)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Initialize in memory uci buffer
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Msgfl
+   INTEGER, INTENT(INOUT) :: Msgfl
    INTEGER, INTENT(IN) :: Messu
    CHARACTER(4), INTENT(OUT) :: Cend
 
@@ -543,7 +544,6 @@ SUBROUTINE iniuci(Msgfl, Messu, Cend)
    ! CEND   - block delimiter string
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -604,7 +604,8 @@ END SUBROUTINE iniuci
 
 
 SUBROUTINE inikey
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Initialize keyword locations
@@ -614,7 +615,6 @@ SUBROUTINE inikey
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -640,27 +640,27 @@ END SUBROUTINE inikey
 
 
 SUBROUTINE keyuci(Nkwd, Lkwd, Pkwd, Ikwd, Irpt, Kwdlib, Kwddim, Kwdtyp, Ecnt, Kcnt)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Look for keywords in a UCI file, save results with uci
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nkwd
-   INTEGER :: Lkwd
+   INTEGER, INTENT(IN) :: Nkwd
+   INTEGER, INTENT(IN) :: Lkwd
    INTEGER, INTENT(IN) :: Pkwd
-   INTEGER :: Ikwd
-   INTEGER :: Irpt
-   CHARACTER(1), DIMENSION(*) :: Kwdlib
-   INTEGER, DIMENSION(Nkwd) :: Kwddim
-   INTEGER, DIMENSION(Nkwd) :: Kwdtyp
-   INTEGER :: Ecnt
+   INTEGER, INTENT(IN) :: Ikwd
+   INTEGER, INTENT(IN) :: Irpt
+   CHARACTER(1), INTENT(IN), DIMENSION(*) :: Kwdlib
+   INTEGER, INTENT(IN), DIMENSION(Nkwd) :: Kwddim
+   INTEGER, INTENT(IN), DIMENSION(Nkwd) :: Kwdtyp
+   INTEGER, INTENT(INOUT) :: Ecnt
    INTEGER, INTENT(INOUT) :: Kcnt
 
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(1), SAVE :: blnk
@@ -838,7 +838,8 @@ END SUBROUTINE keyuci
 
 
 SUBROUTINE putkwd(Kwddim, Kwdtyp, Knam1, Srec, Erec, Retcod)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! save info about where a keyword was found
@@ -860,7 +861,6 @@ SUBROUTINE putkwd(Kwddim, Kwdtyp, Knam1, Srec, Erec, Retcod)
    ! RETCOD - return code - 0:added ok, 1:too many
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -943,7 +943,8 @@ END SUBROUTINE putkwd
 
 
 SUBROUTINE delkwd(Kwdtyp)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! delete info about where a keyword was found because this
@@ -956,7 +957,6 @@ SUBROUTINE delkwd(Kwdtyp)
    ! KWDTYP - type of keyword
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -1003,7 +1003,8 @@ END SUBROUTINE delkwd
 
 
 SUBROUTINE putolv(Outlev)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Save output level
@@ -1015,7 +1016,6 @@ SUBROUTINE putolv(Outlev)
    ! OUTLEV - output level
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -1039,15 +1039,15 @@ END SUBROUTINE putolv
 
 
 SUBROUTINE putuci(Ucibuf, Ltyprc, Lprerc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Save a UCI line and assoc info
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(80) :: Ucibuf
-   INTEGER :: Ltyprc
-   INTEGER :: Lprerc
+   CHARACTER(80), INTENT(IN) :: Ucibuf
+   INTEGER, INTENT(IN) :: Ltyprc
+   INTEGER, INTENT(IN) :: Lprerc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    ! UCIBUF - UCI record
@@ -1084,7 +1084,8 @@ END SUBROUTINE putuci
 
 
 SUBROUTINE putucx(Ucibuf, Ltyprc, Lprerc, Indent)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Save a UCI line and assoc info
@@ -1106,7 +1107,6 @@ SUBROUTINE putucx(Ucibuf, Ltyprc, Lprerc, Indent)
    ! or -1 if no change is to be made
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -1149,7 +1149,8 @@ END SUBROUTINE putucx
 
 
 SUBROUTINE preuci(Lkey)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! given a key, return the key of the previous uci line
@@ -1161,7 +1162,6 @@ SUBROUTINE preuci(Lkey)
    ! LKEY   - uci key
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -1185,7 +1185,8 @@ END SUBROUTINE preuci
 
 
 SUBROUTINE repuci(Lrec, Ucibuf)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! replace a UCI line, no change to assoc info
@@ -1199,7 +1200,6 @@ SUBROUTINE repuci(Lrec, Ucibuf)
    ! UCIBUF - new record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -1224,7 +1224,8 @@ END SUBROUTINE repuci
 
 
 SUBROUTINE repucx(Lrec, Ucibuf, Indent)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! replace a UCI line and its indentation, no change to other info
@@ -1240,7 +1241,6 @@ SUBROUTINE repucx(Lrec, Ucibuf, Indent)
    ! INDENT - number of spaces to indent line
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -1266,7 +1266,8 @@ END SUBROUTINE repucx
 
 
 SUBROUTINE comkey(Lrec)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! comment out a UCI line
@@ -1278,7 +1279,6 @@ SUBROUTINE comkey(Lrec)
    ! LREC   - record to replace
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -1303,7 +1303,7 @@ END SUBROUTINE comkey
 
 
 SUBROUTINE uciinp(Usrfl, Msgfl, Messu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! Read a complete data set from the user's control input,
@@ -1311,8 +1311,8 @@ SUBROUTINE uciinp(Usrfl, Msgfl, Messu)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Usrfl
-   INTEGER :: Msgfl
-   INTEGER :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(IN) :: Messu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    ! USRFL  - fortran unit number of file containing hspf input
@@ -1455,7 +1455,8 @@ SUBROUTINE uciinp(Usrfl, Msgfl, Messu)
 
 
 SUBROUTINE delkwo(Kwdtyp, Kname)
-   IMPLICIT NONE
+   USE hspf_uci_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! delete info about where a keyword was found because this
@@ -1470,7 +1471,6 @@ SUBROUTINE delkwo(Kwdtyp, Kname)
    ! KNAME  - name of keyword
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CUCIM.INC'
 
    !  + + + SAVES + + +
 
@@ -1506,7 +1506,7 @@ END SUBROUTINE delkwo
 
 
 SUBROUTINE clouci
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    ! close in memory uci file - free up space - dummy for f77

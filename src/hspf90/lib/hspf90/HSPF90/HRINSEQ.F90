@@ -1,12 +1,13 @@
-SUBROUTINE seqds(Msgfl, Messu, Memn, Memsb, Syst, Gapst, Volno, Ukeyst, Ukeynd, Mxtstb, Num, Delt,&
+SUBROUTINE seqds(Msgfl, Messu, Memn, Memsb, Syst, Gapst, Volno, Ukeyst, Ukeynd, Mxtstb, Num, Delt, &
       & Unt, Nts, Gapcd, Tabl, Tablr)
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process a reference to a time series in a sequential file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Mxtstb
    INTEGER, INTENT(IN) :: Msgfl
    INTEGER, INTENT(IN) :: Messu
    CHARACTER(6), INTENT(IN) :: Memn
@@ -16,6 +17,7 @@ SUBROUTINE seqds(Msgfl, Messu, Memn, Memsb, Syst, Gapst, Volno, Ukeyst, Ukeynd, 
    INTEGER, INTENT(IN) :: Volno
    INTEGER, INTENT(IN) :: Ukeyst
    INTEGER, INTENT(IN) :: Ukeynd
+   INTEGER, INTENT(IN) :: Mxtstb
    INTEGER, INTENT(OUT) :: Num
    INTEGER, INTENT(OUT) :: Delt
    INTEGER, INTENT(OUT) :: Unt
@@ -45,9 +47,6 @@ SUBROUTINE seqds(Msgfl, Messu, Memn, Memsb, Syst, Gapst, Volno, Ukeyst, Ukeynd, 
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3 + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
 
    !  + + + SAVES + + +
 

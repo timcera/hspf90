@@ -1,6 +1,35 @@
 SUBROUTINE psed
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhse, ONLY: &
+         aux3fg, &
+         beddep, &
+         bedwid, &
+         db50, &
+         db50e, &
+         db50m, &
+         delt60, &
+         delth, &
+         delts, &
+         hydrfg, &
+         len, &
+         messu, &
+         msgfl, &
+         por, &
+         rsed, &
+         rssed, &
+         sandfg, &
+         sdecnt, &
+         sdgpm, &
+         sdpm, &
+         sdwct1, &
+         sdwct2, &
+         slope, &
+         ssed, &
+         tsed, &
+         uunits, &
+         vol, &
+         wsande
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section sedtrn of rchres application module
@@ -11,10 +40,6 @@ SUBROUTINE psed
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SED1 + + +
-
-   INCLUDE 'CRHSE.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -200,7 +225,7 @@ SUBROUTINE psed
    TSed(2) = 0.0
 
    DO j = 1, 3
-      RSed(j) = SSed(j) * VOl
+      RSed(j) = REAL(SSed(j) * VOl, KIND=KIND(RSed(j)))
       RSed(j + 6) = RSed(j) + RSed(j + 3)
       RSsed(j) = RSed(j + 6)
       RSed(10) = RSed(10) + RSed(j + 6)
@@ -231,8 +256,63 @@ END SUBROUTINE psed
 
 
 SUBROUTINE sedtrn
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhse, ONLY: &
+         avdep, &
+         avdfp, &
+         avvel, &
+         avvfp, &
+         beddep, &
+         bedwid, &
+         bedwrn, &
+         datim, &
+         db50e, &
+         db50m, &
+         depscr, &
+         eovol, &
+         erovol, &
+         hrad, &
+         hradfp, &
+         htfg, &
+         hydrfg, &
+         ised, &
+         ivl1, &
+         len, &
+         messu, &
+         msgfl, &
+         nexits, &
+         osed, &
+         por, &
+         rchno, &
+         ro, &
+         rosed, &
+         rsed, &
+         rssed, &
+         sandfg, &
+         sdecnt, &
+         sdiffp, &
+         sdpm, &
+         sdwct1, &
+         sdwct2, &
+         sedfg, &
+         slope, &
+         sovol, &
+         srovol, &
+         ssed, &
+         stcor, &
+         tau, &
+         taufp, &
+         tsed, &
+         tw, &
+         twfp, &
+         twid, &
+         twidfp, &
+         uunits, &
+         vol, &
+         vols, &
+         wsande
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate behavior of inorganic sediment
@@ -243,9 +323,6 @@ SUBROUTINE sedtrn
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SED2 + + +
-
-   INCLUDE 'CRHSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -473,8 +550,9 @@ END SUBROUTINE sedtrn
 
 
 SUBROUTINE bdexch(Avdepm, W, Tau, Taucd, Taucs, M, Vol, Frcsed, Susp, Bed, Depscr)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate deposition and scour of a cohesive sediment fraction-
@@ -543,7 +621,7 @@ SUBROUTINE bdexch(Avdepm, W, Tau, Taucd, Taucs, M, Vol, Frcsed, Susp, Bed, Depsc
       scr = Frcsed * M / Avdepm * 1000.0 * (Tau / Taucs - 1.0)
 
       !       check availability of material
-      scrmas = scr * Vol
+      scrmas = REAL(scr * Vol, KIND=KIND(scrmas))
 
       IF (scrmas > Bed) scrmas = Bed
 
@@ -563,8 +641,9 @@ END SUBROUTINE bdexch
 
 SUBROUTINE cohesv(Sedfg, Stcor, Ised, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Avdepm, &
       & Avdepe, Sdpm, Tau, Ssed, Rsed, Rosed, Osed, Depscr)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate behavior of cohesive sediments (silt and clay)
@@ -654,17 +733,16 @@ SUBROUTINE cohesv(Sedfg, Stcor, Ised, Vols, Srovol, Vol, Erovol, Sovol, Eovol, N
       dpssed(j) = Ssed(j)
       CALL advect(Ised(j), Vols, Srovol, Vol, Erovol, Sovol(1), Eovol(1), Nexits, dpssed(j), &
             & Rosed(j), Osed(1, j))
-      Ssed(j) = dpssed(j)
+      Ssed(j) = REAL(dpssed(j), KIND=KIND(Ssed(j)))
 
       !       calculate exchange between bed and suspended sediment
-      Rsed(j) = Ssed(j) * Vol
+      Rsed(j) = REAL(Ssed(j) * Vol, KIND=KIND(Rsed(j)))
 
       IF (Avdepe > 0.17) THEN
          !         consider deposition and scour
 
-         CALL bdexch(Avdepm, Sdpm(2, j), Tau, Sdpm(4, j), Sdpm(5, j), Sdpm(6, j), Vol, frcsed(j - 1&
-               ), &
-               & Rsed(j), Rsed(j + 3), Depscr(j))
+         CALL bdexch(Avdepm, Sdpm(2, j), Tau, Sdpm(4, j), Sdpm(5, j), Sdpm(6, j), Vol, &
+               frcsed(j - 1), Rsed(j), Rsed(j + 3), Depscr(j))
 
       ELSE
          !         rchres depth is less than two inches -
@@ -674,7 +752,7 @@ SUBROUTINE cohesv(Sedfg, Stcor, Ised, Vols, Srovol, Vol, Erovol, Sovol, Eovol, N
 
       IF (Vol > 0.0) THEN
          !         water is present in the rchres
-         Ssed(j) = Rsed(j) / Vol
+         Ssed(j) = REAL(Rsed(j) / Vol, KIND=KIND(Ssed(j)))
       ELSE
          !         rchres is dry
          Ssed(j) = -1.0E30
@@ -690,7 +768,7 @@ END SUBROUTINE cohesv
 
 
 SUBROUTINE colby(V, Db50m, Fhrad, Fsl, Messu, Tempr, Gsi, Ferror, D50err, Hrerr, Velerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This subroutine uses colby's method to calculate the capacity of
@@ -905,38 +983,38 @@ SUBROUTINE colby(V, Db50m, Fhrad, Fsl, Messu, Tempr, Gsi, Ferror, D50err, Hrerr,
       kk(2) = id502
       DO i = 1, 2
          i1 = ii(i)
-         xx(i) = alog10(dg(i1))
+         xx(i) = log10(dg(i1))
          DO j = 1, 2
             j1 = jj(j)
-            yy(j) = alog10(vg(j1))
+            yy(j) = log10(vg(j1))
             DO k = 1, 2
                k1 = kk(k)
-               zz(k) = alog10(d50g(k1))
+               zz(k) = log10(d50g(k1))
                IF (g(i1, j1, k1) > 0.0) THEN
-                  x(j, k) = alog10(g(i1, j1, k1))
+                  x(j, k) = log10(g(i1, j1, k1))
                ELSE
                   Loop_4_4: DO j3 = j1, 7
                      IF (g(i1, j3, k1) > 0.0) EXIT Loop_4_4
                   END DO Loop_4_4
-                  x(j, k) = alog10(g(i1, j3, k1)) + (alog10(vg(j1) / vg(j3))) &
-                        & * (alog10(g(i1, j3 + 1, k1) / g(i1, j3, k1))) &
-                        / (alog10(vg(j3 + 1) / vg(j3)))
+                  x(j, k) = log10(g(i1, j3, k1)) + (log10(vg(j1) / vg(j3))) &
+                        & * (log10(g(i1, j3 + 1, k1) / g(i1, j3, k1))) &
+                        / (log10(vg(j3 + 1) / vg(j3)))
                END IF
             END DO
          END DO
-         xd = alog10(db50) - zz(1)
+         xd = log10(db50) - zz(1)
          xn1 = x(1, 2) - x(1, 1)
          xn2 = x(2, 2) - x(2, 1)
          xdz = zz(2) - zz(1)
          xa(1) = x(1, 1) + xn1 * xd / xdz
          xa(2) = x(2, 1) + xn2 * xd / xdz
-         xv = alog10(V) - yy(1)
+         xv = log10(V) - yy(1)
          xn3 = xa(2) - xa(1)
          xdy = yy(2) - yy(1)
          xg(i) = xa(1) + xn3 * xv / xdy
       END DO
       xn4 = xg(2) - xg(1)
-      xr = alog10(Fhrad) - xx(1)
+      xr = log10(Fhrad) - xx(1)
       xdx = xx(2) - xx(1)
       gtuc = xg(1) + xn4 * xr / xdx
       gtuc = 10.0**gtuc
@@ -957,11 +1035,11 @@ SUBROUTINE colby(V, Db50m, Fhrad, Fsl, Messu, Tempr, Gsi, Ferror, D50err, Hrerr,
                EXIT Loop_1_5
             END IF
          END DO Loop_1_5
-         xt(1, 1) = alog10(t(it1, id1))
-         xt(2, 1) = alog10(t(it2, id1))
-         xt(1, 2) = alog10(t(it1, id2))
-         xt(2, 2) = alog10(t(it2, id2))
-         xnt = alog10(tmpr / temp(it1)) / alog10(temp(it2) / temp(it1))
+         xt(1, 1) = log10(t(it1, id1))
+         xt(2, 1) = log10(t(it2, id1))
+         xt(1, 2) = log10(t(it1, id2))
+         xt(2, 2) = log10(t(it2, id2))
+         xnt = log10(tmpr / temp(it1)) / log10(temp(it2) / temp(it1))
          xct(1) = xt(1, 1) + xnt * (xt(2, 1) - xt(1, 1))
          xct(2) = xt(1, 2) + xnt * (xt(2, 2) - xt(1, 2))
          cft = xct(1) + (xct(2) - xct(1)) * xr / xdx
@@ -1000,14 +1078,14 @@ SUBROUTINE colby(V, Db50m, Fhrad, Fsl, Messu, Tempr, Gsi, Ferror, D50err, Hrerr,
             if1 = 4
             if2 = 5
          END IF
-         xf(1, 1) = alog10(f(if1, id1))
-         xf(2, 2) = alog10(f(if2, id2))
-         xf(1, 2) = alog10(f(if1, id2))
-         xf(2, 1) = alog10(f(if2, id1))
+         xf(1, 1) = log10(f(if1, id1))
+         xf(2, 2) = log10(f(if2, id2))
+         xf(1, 2) = log10(f(if1, id2))
+         xf(2, 1) = log10(f(if2, id1))
          xnt = (Fsl - cf(if1)) / (cf(if2) - cf(if1))
          xct(1) = xf(1, 1) + xnt * (xf(2, 1) - xf(1, 1))
          xct(2) = xf(1, 2) + xnt * (xf(2, 2) - xf(1, 2))
-         xnt = alog10(Fhrad / df(id1)) / alog10(df(id2) / df(id1))
+         xnt = log10(Fhrad / df(id1)) / log10(df(id2) / df(id1))
          cff = xct(1) + xnt * (xct(2) - xct(1))
          cff = 10.0**cff
       ELSE
@@ -1025,9 +1103,9 @@ SUBROUTINE colby(V, Db50m, Fhrad, Fsl, Messu, Tempr, Gsi, Ferror, D50err, Hrerr,
                EXIT Loop_1_8
             END IF
          END DO Loop_1_8
-         p2 = alog10(p(ip2))
-         p1 = alog10(p(ip1))
-         xnt = alog10(db50 / dp(ip1)) / alog10(dp(ip2) / dp(ip1))
+         p2 = log10(p(ip2))
+         p1 = log10(p(ip1))
+         xnt = log10(db50 / dp(ip1)) / log10(dp(ip2) / dp(ip1))
          cfd = p1 + xnt * (p2 - p1)
          cfd = 10.0**cfd
       END IF
@@ -1043,8 +1121,9 @@ SUBROUTINE sandld(Sedfg, Stcor, Isand, Vols, Srovol, Vol, Erovol, Sovol, Eovol, 
       & Avvele, Expsnd, Rom, Sandfg, Db50e, Hrade, Slope, Tw, Wsande, Twide, Db50m, Fsl,&
       & Rchno, Messu, Msgfl, Datim, Avdepe, Sand, Rsand, Bdsand, Sdwct2, Depscr, Rosand,&
       & Osand)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate behavior of sand/gravel
@@ -1062,27 +1141,27 @@ SUBROUTINE sandld(Sedfg, Stcor, Isand, Vols, Srovol, Vol, Erovol, Sovol, Eovol, 
    REAL, INTENT(IN), DIMENSION(5) :: Eovol
    INTEGER, INTENT(IN) :: Nexits
    REAL, INTENT(IN) :: Ksand
-   REAL :: Avvele
+   REAL, INTENT(IN) :: Avvele
    REAL, INTENT(IN) :: Expsnd
    REAL, INTENT(IN) :: Rom
    INTEGER, INTENT(IN) :: Sandfg
-   REAL :: Db50e
-   REAL :: Hrade
-   REAL :: Slope
-   REAL :: Tw
-   REAL :: Wsande
+   REAL, INTENT(IN) :: Db50e
+   REAL, INTENT(IN) :: Hrade
+   REAL, INTENT(IN) :: Slope
+   REAL, INTENT(IN) :: Tw
+   REAL, INTENT(IN) :: Wsande
    REAL, INTENT(IN) :: Twide
-   REAL :: Db50m
-   REAL :: Fsl
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
+   REAL, INTENT(IN) :: Db50m
+   REAL, INTENT(IN) :: Fsl
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    REAL, INTENT(IN) :: Avdepe
    REAL, INTENT(INOUT) :: Sand
    REAL, INTENT(OUT) :: Rsand
    REAL, INTENT(INOUT) :: Bdsand
-   INTEGER, DIMENSION(2) :: Sdwct2
+   INTEGER, INTENT(INOUT), DIMENSION(2) :: Sdwct2
    REAL, INTENT(OUT) :: Depscr
    REAL, INTENT(OUT) :: Rosand
    REAL, INTENT(OUT), DIMENSION(5) :: Osand
@@ -1158,7 +1237,7 @@ SUBROUTINE sandld(Sedfg, Stcor, Isand, Vols, Srovol, Vol, Erovol, Sovol, Eovol, 
       !       calculate total amount of sand settling out during interval;
       !       this is equal to sand inflow + sand initially present
 
-      scour = -Isand - (sands * Vols)
+      scour = REAL(-Isand - (sands * Vols), KIND=KIND(scour))
 
       !       update bed storage
 
@@ -1231,7 +1310,7 @@ SUBROUTINE sandld(Sedfg, Stcor, Isand, Vols, Srovol, Vol, Erovol, Sovol, Eovol, 
       !         storage
       !         scour is expressed as qty.vol/l.ivl
 
-      pscour = (Vol * psand) - (Vols * sands) + prosnd - Isand
+      pscour = REAL((Vol * psand) - (Vols * sands) + prosnd - Isand, KIND=KIND(pscour))
 
       IF (pscour < Bdsand) THEN
          !           potential scour is satisfied by bed storage; new conc.
@@ -1239,7 +1318,7 @@ SUBROUTINE sandld(Sedfg, Stcor, Isand, Vols, Srovol, Vol, Erovol, Sovol, Eovol, 
 
          scour = pscour
          Sand = psand
-         Rsand = Sand * Vol
+         Rsand = REAL(Sand * Vol, KIND=KIND(Rsand))
          Bdsand = Bdsand - scour
       ELSE
          !           potential scour cannot be satisfied; all of the
@@ -1250,10 +1329,10 @@ SUBROUTINE sandld(Sedfg, Stcor, Isand, Vols, Srovol, Vol, Erovol, Sovol, Eovol, 
 
          !           calculate new conc. of suspended sandload
 
-         Sand = (Isand + scour + sands * (Vols - Srovol)) / (Vol + Erovol)
+         Sand = REAL((Isand + scour + sands * (Vols - Srovol)) / (Vol + Erovol), KIND=KIND(Sand))
 
          !           calculate new storage of suspended sandload
-         Rsand = Sand * Vol
+         Rsand = REAL(Sand * Vol, KIND=KIND(Rsand))
       END IF
 
       !         calculate total amount of sand leaving rchres during ivl
@@ -1272,7 +1351,7 @@ SUBROUTINE sandld(Sedfg, Stcor, Isand, Vols, Srovol, Vol, Erovol, Sovol, Eovol, 
       !         no outflow (still water) or water depth less than two inches
       Sand = 0.0
       Rsand = 0.0
-      scour = -Isand - (sands * Vols)
+      scour = REAL(-Isand - (sands * Vols), KIND=KIND(scour))
       Bdsand = Bdsand - scour
       Rosand = 0.0
       DO n = 1, 5
@@ -1291,8 +1370,13 @@ END SUBROUTINE sandld
 
 
 SUBROUTINE sedacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhse, ONLY: &
+         nexits, &
+         sdcf1, &
+         sdcf2, &
+         sdcf3, &
+         sdif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in module section sedtrn for printout
@@ -1308,9 +1392,6 @@ SUBROUTINE sedacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SED2 + + +
-
-   INCLUDE 'CRHSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1346,8 +1427,25 @@ END SUBROUTINE sedacc
 
 
 SUBROUTINE sedprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhse, ONLY: &
+         beddep, &
+         bflag, &
+         datim, &
+         messu, &
+         msgfl, &
+         nexits, &
+         pflag, &
+         rchno, &
+         rsed, &
+         sdcf1, &
+         sdcf2, &
+         sdcf3, &
+         sdif, &
+         sdst, &
+         sdwct1, &
+         ssed, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
@@ -1357,10 +1455,10 @@ SUBROUTINE sedprt(Unitfg, Lev, Printu, Binu)
    !      lev, where applicable
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
-   INTEGER :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -1370,9 +1468,6 @@ SUBROUTINE sedprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SED2 + + +
-
-   INCLUDE 'CRHSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1499,13 +1594,13 @@ SUBROUTINE sedprt(Unitfg, Lev, Printu, Binu)
 
    !     storages
 
-   prsd(1) = SDst(1, 1) * facta + factb
-   prsd(2) = SDst(2, 1) * facta + factb
-   prsd(3) = SDst(3, 1) * facta + factb
+   prsd(1) = REAL(SDst(1, 1) * facta + factb, KIND=KIND(prsd(1)))
+   prsd(2) = REAL(SDst(2, 1) * facta + factb, KIND=KIND(prsd(2)))
+   prsd(3) = REAL(SDst(3, 1) * facta + factb, KIND=KIND(prsd(3)))
 
-   prsds(1) = SDst(1, Lev) * facta + factb
-   prsds(2) = SDst(2, Lev) * facta + factb
-   prsds(3) = SDst(3, Lev) * facta + factb
+   prsds(1) = REAL(SDst(1, Lev) * facta + factb, KIND=KIND(prsds(1)))
+   prsds(2) = REAL(SDst(2, Lev) * facta + factb, KIND=KIND(prsds(2)))
+   prsds(3) = REAL(SDst(3, Lev) * facta + factb, KIND=KIND(prsds(3)))
 
    !     computed fluxes
 
@@ -1700,8 +1795,20 @@ END SUBROUTINE sedprt
 
 
 SUBROUTINE sedrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhse, ONLY: &
+         depscr, &
+         depsfp, &
+         ised, &
+         ivl1, &
+         nexits, &
+         osed, &
+         osedfp, &
+         rcsdfp, &
+         rosdfp, &
+         rosed
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section sedtrn
@@ -1712,9 +1819,6 @@ SUBROUTINE sedrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SED2 + + +
-
-   INCLUDE 'CRHSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1752,8 +1856,19 @@ END SUBROUTINE sedrb
 
 
 SUBROUTINE sedrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhse, ONLY: &
+         bddpfp, &
+         beddep, &
+         ivl1, &
+         rsed, &
+         rsedfp, &
+         ssed, &
+         ssedfp, &
+         tsed, &
+         tsedfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section sedtrn
@@ -1764,9 +1879,6 @@ SUBROUTINE sedrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SED2 + + +
-
-   INCLUDE 'CRHSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1800,8 +1912,14 @@ END SUBROUTINE sedrp
 
 
 SUBROUTINE sedrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhse, ONLY: &
+         nexits, &
+         sdcf1, &
+         sdcf2, &
+         sdcf3, &
+         sdif, &
+         sdst
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for module section sedtrn
@@ -1814,9 +1932,6 @@ SUBROUTINE sedrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SED2 + + +
-
-   INCLUDE 'CRHSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1862,7 +1977,7 @@ END SUBROUTINE sedrst
 
 
 SUBROUTINE toffal(V, Fdiam, Fhrad, Slope, Tempr, Vset, Gsi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This subroutine uses toffaleti's method to calculate the capacity

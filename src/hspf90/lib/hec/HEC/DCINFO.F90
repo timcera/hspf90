@@ -1,6 +1,8 @@
 SUBROUTINE dcinfo(Ih, Nh, Ibgelm, Nelms, Istwrd, Nwords, Ibbyte)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: &
+         NCpw
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -8,9 +10,6 @@ SUBROUTINE dcinfo(Ih, Nh, Ibgelm, Nelms, Istwrd, Nwords, Ibbyte)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(8) :: IWds
-   INTEGER :: NCmw, NCpw
-   COMMON /words / NCmw, NCpw, IWds
    !
    ! Dummy argument declarations
    !
@@ -126,7 +125,9 @@ SUBROUTINE dcinfo(Ih, Nh, Ibgelm, Nelms, Istwrd, Nwords, Ibbyte)
 
       ibyt = istbyt(i) + 2
       CALL gethol(Ih, ibyt, nbytes)
-      istbyt(i + 1) = istbyt(i) + nbytes
+      IF (i < NCHARS) THEN
+         istbyt(i + 1) = istbyt(i) + nbytes
+      END IF
 
    END DO
 

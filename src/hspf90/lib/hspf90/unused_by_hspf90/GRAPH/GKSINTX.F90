@@ -2,7 +2,7 @@
 
 SUBROUTINE ginst(Wkid, Stdnr, Lstr, Istr, Pet, Xmin, Xmax, Ymin, Ymax, Buflen, Inipos, Ldr, &
       & Datrec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -52,7 +52,7 @@ END SUBROUTINE ginst
 
 SUBROUTINE gqsts(Wkid, Stdnr, Mldr, Errind, Mode, Esw, Lostr, Istr, Pet, Earea, Buflen, Inipos, &
       & Ldr, Datrec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -104,7 +104,7 @@ END SUBROUTINE gqsts
 
 SUBROUTINE gqlcs(Wkid, Lcdnr, Type, Mldr, Errind, Mode, Esw, Tnr, Ipx, Ipy, Pet, Earea, Ldr, &
       & Datrec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -155,7 +155,7 @@ END SUBROUTINE gqlcs
 
 
 SUBROUTINE gqdlc(Wtype, Devno, N, Mldr, Errind, Dpx, Dpy, Ol, Pet, Earea, Ldr, Datrec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -204,7 +204,7 @@ END SUBROUTINE gqdlc
 
 
 SUBROUTINE gslcm(Wkid, Lcdnr, Mode, Esw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -235,7 +235,7 @@ END SUBROUTINE gslcm
 
 
 SUBROUTINE gsds(Wkid, Defmod, Regmod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -264,7 +264,7 @@ END SUBROUTINE gsds
 
 
 SUBROUTINE gspkm(Wkid, Pkdnr, Mode, Esw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -295,7 +295,7 @@ END SUBROUTINE gspkm
 
 
 SUBROUTINE gsstm(Wkid, Stdnr, Mode, Esw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -326,7 +326,7 @@ END SUBROUTINE gsstm
 
 
 SUBROUTINE grqst(Wkid, Stdnr, Stat, Lostr, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -359,7 +359,7 @@ END SUBROUTINE grqst
 
 
 SUBROUTINE gqnt(Ntnr, Errind, Window, Viewpt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -390,7 +390,7 @@ END SUBROUTINE gqnt
 
 
 SUBROUTINE gsvpip(Tnr, Rtnr, Relpri)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -416,7 +416,7 @@ END SUBROUTINE gsvpip
 
 
 SUBROUTINE gurec(Ldr, Datrec, Iil, Irl, Isl, Errind, Il, Ia, Rl, Ra, Sl, Lstr, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

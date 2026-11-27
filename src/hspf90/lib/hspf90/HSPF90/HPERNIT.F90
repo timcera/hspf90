@@ -1,6 +1,123 @@
 SUBROUTINE pnitr
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplni, ONLY: &
+         aanufm, &
+         acsatn, &
+         agpltn, &
+         akiamm, &
+         akinim, &
+         akplnm, &
+         akrbnm, &
+         aksatn, &
+         akuamm, &
+         akunim, &
+         alpnfg, &
+         amvofg, &
+         amvopm, &
+         an, &
+         andfc, &
+         anpm, &
+         anrxf, &
+         anuptm, &
+         anutf, &
+         aornpm, &
+         bivln, &
+         bnprfm, &
+         bnumn, &
+         civln, &
+         cnumn, &
+         crpdat, &
+         crpday, &
+         crpfrc, &
+         delt60, &
+         forafg, &
+         gnpm, &
+         in, &
+         kpln, &
+         kranm, &
+         kretan, &
+         kretbn, &
+         lanufm, &
+         lcsatn, &
+         littrn, &
+         lkiamm, &
+         lkinim, &
+         lkplnm, &
+         lkrbnm, &
+         lksatn, &
+         lkuamm, &
+         lkunim, &
+         ln, &
+         lndfc, &
+         lnpm, &
+         lnprfm, &
+         lnrxf, &
+         lnuptm, &
+         lornpm, &
+         lsno, &
+         messu, &
+         msgfl, &
+         ncfx10, &
+         ncfx11, &
+         ncfx12, &
+         ncrp, &
+         nday, &
+         necnt, &
+         niacnm, &
+         niadfg, &
+         niafxm, &
+         nitfg, &
+         nitif, &
+         nuptfg, &
+         nuptfm, &
+         nuptg, &
+         nwcnt, &
+         nyldpm, &
+         pestfg, &
+         pswcnt, &
+         sanufm, &
+         scsatn, &
+         skiamm, &
+         skinim, &
+         skplnm, &
+         skrbnm, &
+         skrlnm, &
+         sksatn, &
+         skuamm, &
+         skunim, &
+         sn, &
+         sndfc, &
+         snpm, &
+         snrxf, &
+         snuptm, &
+         soild, &
+         soilm, &
+         sornpm, &
+         tn, &
+         tndfc, &
+         tnit, &
+         totnit, &
+         uanufm, &
+         ucsatn, &
+         ukiamm, &
+         ukinim, &
+         ukplnm, &
+         ukrbnm, &
+         ukrlnm, &
+         uksatn, &
+         ukuamm, &
+         ukunim, &
+         un, &
+         undfc, &
+         unpm, &
+         unrxf, &
+         unuptm, &
+         uornpm, &
+         uunits, &
+         vnprfg, &
+         vnutfg, &
+         wiltpt
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section nitr
@@ -11,10 +128,6 @@ SUBROUTINE pnitr
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NITR1 + + +
-
-   INCLUDE 'CPLNI.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    REAL, SAVE :: toler
@@ -176,7 +289,7 @@ SUBROUTINE pnitr
       CALL rtable(i2a, i1, i4a, UUnits, NYldpm)
 
       !       get crop and soil parameters
-      CALL cyldpm(MEssu, MSgfl, UUnits, OUtlev, NDay, SOild, ECount, WIltpt, NCrp, CRpdat, CRpday,&
+      CALL cyldpm(MEssu, MSgfl, UUnits, OUtlev, NDay, SOild, ECount, WIltpt, NCrp, CRpdat, CRpday, &
             & CRpfrc)
 
       !       get monthly total uptake fractions - table-type mon-nupt-fr1
@@ -549,7 +662,7 @@ SUBROUTINE pnitr
    i2b = 128
    i4a = 6
    i4b = 6
-   CALL storge(MEssu, OUtlev, UUnits, i2a, i4a, headg, i2b, i4b, i0, i00, lsn, lun, lin, lln, lan,&
+   CALL storge(MEssu, OUtlev, UUnits, i2a, i4a, headg, i2b, i4b, i0, i00, lsn, lun, lin, lln, lan, &
          & ltn, ltotn)
 
    !     copy surface, upper, lower, and groundwater inorganic and plant storages
@@ -679,8 +792,218 @@ END SUBROUTINE pnitr
 
 
 SUBROUTINE nitr
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplni, ONLY: &
+         aanufm, &
+         acsatn, &
+         agpltn, &
+         agws, &
+         akiamm, &
+         akinim, &
+         akpln, &
+         akplnm, &
+         akrbnm, &
+         aksatn, &
+         akuamm, &
+         akunim, &
+         akvol, &
+         alpnfg, &
+         alsm, &
+         amimb, &
+         amnit, &
+         amupa, &
+         amupb, &
+         amvofg, &
+         amvol, &
+         an, &
+         andfc, &
+         anpm, &
+         anrxf, &
+         anuptg, &
+         anuptm, &
+         anutf, &
+         aornpm, &
+         apnutg, &
+         bivln, &
+         bnprfm, &
+         bnumn, &
+         civln, &
+         cnumn, &
+         crpdat, &
+         crpday, &
+         crpfrc, &
+         datim, &
+         day, &
+         dayfg, &
+         delt60, &
+         denif, &
+         fixnfg, &
+         forafg, &
+         frac, &
+         fracfp, &
+         gnpm, &
+         in, &
+         itmaxa, &
+         ivl1, &
+         kranm, &
+         kretan, &
+         kretbn, &
+         lanufm, &
+         lcsatn, &
+         lgtfp, &
+         lgtmp, &
+         liams, &
+         liamsx, &
+         lino3, &
+         lino3x, &
+         lisdnx, &
+         lisedn, &
+         lisln, &
+         lislnx, &
+         lisrn, &
+         lisrnx, &
+         littrn, &
+         lkiamm, &
+         lkinim, &
+         lkpln, &
+         lkplnm, &
+         lkrbnm, &
+         lksatn, &
+         lkuamm, &
+         lkunim, &
+         lkvol, &
+         llsm, &
+         ln, &
+         lndfc, &
+         lnpm, &
+         lnprfm, &
+         lnrxf, &
+         lnuptg, &
+         lnuptm, &
+         lornpm, &
+         lpnutg, &
+         lsno, &
+         lzs, &
+         messu, &
+         mon, &
+         msgfl, &
+         mst, &
+         mstfp, &
+         mstlfg, &
+         ncrp, &
+         nday, &
+         ndays, &
+         necnt, &
+         nfixfx, &
+         niacfp, &
+         niacnm, &
+         niaddr, &
+         niadep, &
+         niadfg, &
+         niadwt, &
+         niaffp, &
+         niafxm, &
+         niimb, &
+         nitif, &
+         niupa, &
+         niupb, &
+         nmxrat, &
+         nuptfg, &
+         nuptfm, &
+         nuptgt, &
+         nwcnt, &
+         nxtmon, &
+         ornmn, &
+         pestfg, &
+         ponh4, &
+         ponitr, &
+         pono3, &
+         poorn, &
+         prec, &
+         precfp, &
+         pstfg, &
+         pswcnt, &
+         refron, &
+         retagn, &
+         rtlbn, &
+         rtlln, &
+         rtrbn, &
+         rtrln, &
+         sanufm, &
+         scsatn, &
+         sedfg, &
+         sedn, &
+         skiamm, &
+         skinim, &
+         skpln, &
+         skplnm, &
+         skrbnm, &
+         skrlnm, &
+         sksatn, &
+         skuamm, &
+         skunim, &
+         skvol, &
+         slme, &
+         slsm, &
+         sltfp, &
+         sltmp, &
+         sn, &
+         sndfc, &
+         snpm, &
+         snrxf, &
+         snuptg, &
+         snuptm, &
+         sornpm, &
+         sosdfp, &
+         sosed, &
+         sosedn, &
+         spnutg, &
+         ssams, &
+         ssno3, &
+         sssln, &
+         sssrn, &
+         stfg, &
+         surs, &
+         thvol, &
+         tn, &
+         tndfc, &
+         tnit, &
+         totnit, &
+         trfvol, &
+         tsams, &
+         tsno3, &
+         tssln, &
+         tssrn, &
+         uanufm, &
+         ucsatn, &
+         ukiamm, &
+         ukinim, &
+         ukpln, &
+         ukplnm, &
+         ukrbnm, &
+         ukrlnm, &
+         uksatn, &
+         ukuamm, &
+         ukunim, &
+         ukvol, &
+         ulsm, &
+         ultfp, &
+         ultmp, &
+         un, &
+         undfc, &
+         unpm, &
+         unrxf, &
+         unuptg, &
+         unuptm, &
+         uornpm, &
+         upnutg, &
+         uzs, &
+         vnprfg, &
+         vnutfg, &
+         wiltpt, &
+         yr
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate nitrogen behavior in detail
@@ -691,9 +1014,6 @@ SUBROUTINE nitr
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NITR2 + + +
-
-   INCLUDE 'CPLNI.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), DIMENSION(4), SAVE :: layid
@@ -730,7 +1050,7 @@ SUBROUTINE nitr
    !       always do this if soil temp data is needed.
    !       the time series for the agri-chemical sections
    !       are already available
-   IF ((PEstfg == 0) .OR. (tmpfg/=0)) CALL agrget(MEssu, MSgfl, DAtim, LSno, SEdfg, MStlfg, PStfg,&
+   IF ((PEstfg == 0) .OR. (tmpfg/=0)) CALL agrget(MEssu, MSgfl, DAtim, LSno, SEdfg, MStlfg, PStfg, &
          & tmpfg, IVl1, SOsdfp, MStfp, FRacfp, SLtfp, ULtfp, LGtfp, secnam, SOsed, MSt, FRac, SLtmp&
          , &
          & ULtmp, LGtmp)
@@ -926,7 +1246,7 @@ SUBROUTINE nitr
                & NUptgt, NUptfm, SNuptm, UNuptm, LNuptm, ANuptm, SPnutg, &
                & UPnutg, LPnutg, APnutg)
          CALL yuptgt(DElt60, YR, MOn, DAy, NDays, NCrp, CRpdat, CRpday, CRpfrc, NUptgt, NUptfm, &
-               & SNuptm, UNuptm, LNuptm, ANuptm, SPnutg, UPnutg, LPnutg, APnutg, SNdfc, UNdfc,&
+               & SNuptm, UNuptm, LNuptm, ANuptm, SPnutg, UPnutg, LPnutg, APnutg, SNdfc, UNdfc, &
                & LNdfc, ANdfc, TNdfc, SNuptg, UNuptg, LNuptg, ANuptg)
 
       END IF
@@ -1209,8 +1529,40 @@ END SUBROUTINE nitr
 
 
 SUBROUTINE nitacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplni, ONLY: &
+         in, &
+         ncfx1, &
+         ncfx10, &
+         ncfx11, &
+         ncfx12, &
+         ncfx13, &
+         ncfx14, &
+         ncfx15, &
+         ncfx16, &
+         ncfx17, &
+         ncfx18, &
+         ncfx19, &
+         ncfx2, &
+         ncfx20, &
+         ncfx21, &
+         ncfx22, &
+         ncfx23, &
+         ncfx24, &
+         ncfx25, &
+         ncfx26, &
+         ncfx27, &
+         ncfx28, &
+         ncfx3, &
+         ncfx4, &
+         ncfx5, &
+         ncfx6, &
+         ncfx7, &
+         ncfx8, &
+         ncfx9, &
+         nitif, &
+         nitlif, &
+         nsdif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section nitr
@@ -1225,9 +1577,6 @@ SUBROUTINE nitacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NITR2 + + +
-
-   INCLUDE 'CPLNI.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1327,8 +1676,66 @@ END SUBROUTINE nitacc
 
 
 SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplni, ONLY: &
+         agpltn, &
+         alpnfg, &
+         amvofg, &
+         an, &
+         bflag, &
+         datim, &
+         fixnfg, &
+         in, &
+         liamsx, &
+         lino3x, &
+         lisdnx, &
+         lislnx, &
+         lisrnx, &
+         littrn, &
+         ln, &
+         lsno, &
+         messu, &
+         msgfl, &
+         ncfx1, &
+         ncfx10, &
+         ncfx11, &
+         ncfx12, &
+         ncfx13, &
+         ncfx14, &
+         ncfx15, &
+         ncfx16, &
+         ncfx17, &
+         ncfx18, &
+         ncfx19, &
+         ncfx2, &
+         ncfx20, &
+         ncfx21, &
+         ncfx22, &
+         ncfx23, &
+         ncfx24, &
+         ncfx25, &
+         ncfx26, &
+         ncfx27, &
+         ncfx28, &
+         ncfx3, &
+         ncfx4, &
+         ncfx5, &
+         ncfx6, &
+         ncfx7, &
+         ncfx8, &
+         ncfx9, &
+         ndfct, &
+         niadfg, &
+         nitif, &
+         nitlif, &
+         nsdif, &
+         nuptfg, &
+         nwcnt, &
+         pflag, &
+         sn, &
+         tn, &
+         totn, &
+         un
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, and
@@ -1354,9 +1761,6 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NITR2 + + +
-
-   INCLUDE 'CPLNI.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2071,7 +2475,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
          !         print application amount
          WRITE(Printu, 99025)
          99025 FORMAT(/, "     LATERAL INFLOWS       ", &
-               "    <---ON---><--------------------SOLUTION-",&
+               "    <---ON---><--------------------SOLUTION-", &
                &"------------------->")
          WRITE(Printu, 99026)
          99026 FORMAT(31X, "<SEDIMENT>   SURFACE     UPPER INTERFLOW", &
@@ -2406,7 +2810,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99054)
       99054 FORMAT(/, "  BELOW-GRND NH3 PLANT UPTAKE", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99055)
       99055 FORMAT(45X, "SAMUPB", 14X, "UAMUPB", 14X, "LAMUPB", 14X, "AAMUPB", 14X, "TAMUPB")
@@ -2447,7 +2851,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99058)
       99058 FORMAT(/, "  BELOW-GRND NO3 PLANT UPTAKE", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99059)
       99059 FORMAT(45X, "SNIUPB", 14X, "UNIUPB", 14X, "LNIUPB", 14X, "ANIUPB", 14X, "TNIUPB")
@@ -2467,7 +2871,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99060)
       99060 FORMAT(/, "              DENITRIFICATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99061)
       99061 FORMAT(46X, "SDENI", 15X, "UDENI", 15X, "LDENI", 15X, "ADENI", 15X, "TDENI")
@@ -2487,7 +2891,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99062)
       99062 FORMAT(/, "            NH3 NITRIFICATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99063)
       99063 FORMAT(45X, "SAMNIT", 14X, "UAMNIT", 14X, "LAMNIT", 14X, "AAMNIT", 14X, "TAMNIT")
@@ -2507,7 +2911,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99064)
       99064 FORMAT(/, "           NH3 IMMOBILIZATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99065)
       99065 FORMAT(45X, "SAMIMB", 14X, "UAMIMB", 14X, "LAMIMB", 14X, "AAMIMB", 14X, "TAMIMB")
@@ -2527,7 +2931,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99066)
       99066 FORMAT(/, "          ORGN MINERALIZATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99067)
       99067 FORMAT(45X, "SORNMN", 14X, "UORNMN", 14X, "LORNMN", 14X, "AORNMN", 14X, "TORNMN")
@@ -2547,7 +2951,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99068)
       99068 FORMAT(/, "           NO3 IMMOBILIZATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99069)
       99069 FORMAT(45X, "SNIIMB", 14X, "UNIIMB", 14X, "LNIIMB", 14X, "ANIIMB", 14X, "TNIIMB")
@@ -2567,7 +2971,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99070)
       99070 FORMAT(/, "  LABILE/REFR ORGN CONVERSION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            "LOWER",&
+            "LOWER", &
             & 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99071)
       99071 FORMAT(45X, "SREFON", 14X, "UREFON", 14X, "LREFON", 14X, "AREFON", 14X, "TREFON")
@@ -2669,15 +3073,91 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
          "TOTAL")
    99047 FORMAT(41X, 1PE10.3, 10X, 1PE10.3, 50X, 1PE10.3)
    99049 FORMAT(/, "  BELOW-GROUND PLANT N RETURN", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-         "LOWER",&
+         "LOWER", &
          & 11X, "ACTIVE GW", 15X, "TOTAL")
 
 END SUBROUTINE nitprt
 
 
 SUBROUTINE nitrpb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplni, ONLY: &
+         amimb, &
+         amimbx, &
+         amnit, &
+         amnitx, &
+         amupa, &
+         amupax, &
+         amupb, &
+         amupbx, &
+         amvol, &
+         amvolx, &
+         denif, &
+         denifx, &
+         ivl1, &
+         nfixfp, &
+         nfixfx, &
+         niaddr, &
+         niaddx, &
+         niadep, &
+         niadpx, &
+         niadwt, &
+         niadwx, &
+         niimb, &
+         niimbx, &
+         nitif, &
+         nitifx, &
+         niupa, &
+         niupax, &
+         niupb, &
+         niupbx, &
+         nuptg, &
+         nuptgx, &
+         ornmn, &
+         ornmnx, &
+         osdnfp, &
+         poamfp, &
+         ponfp, &
+         ponh4, &
+         ponifp, &
+         ponitr, &
+         pono3, &
+         poonfp, &
+         poorn, &
+         refron, &
+         retagn, &
+         rfronx, &
+         rtagnx, &
+         rtlbn, &
+         rtlbnx, &
+         rtlln, &
+         rtllnx, &
+         rtrbn, &
+         rtrbnx, &
+         rtrln, &
+         rtrlnx, &
+         sdnfp, &
+         sedn, &
+         sosedn, &
+         ssams, &
+         ssamsx, &
+         ssno3, &
+         ssno3x, &
+         sssln, &
+         ssslnx, &
+         sssrn, &
+         sssrnx, &
+         tdnifp, &
+         tsams, &
+         tsamsx, &
+         tsno3, &
+         tsno3x, &
+         tssln, &
+         tsslnx, &
+         tssrn, &
+         tssrnx
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section NITR.
@@ -2688,9 +3168,6 @@ SUBROUTINE nitrpb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NITR2 + + +
-
-   INCLUDE 'CPLNI.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2796,8 +3273,33 @@ END SUBROUTINE nitrpb
 
 
 SUBROUTINE nitrpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplni, ONLY: &
+         agplnx, &
+         agpltn, &
+         an, &
+         anfp, &
+         in, &
+         infp, &
+         ivl1, &
+         litrnx, &
+         littrn, &
+         ln, &
+         lnfp, &
+         ndfct, &
+         ndfctx, &
+         sn, &
+         snfp, &
+         tn, &
+         tnfp, &
+         tnit, &
+         tnitfp, &
+         tntfp, &
+         totnit, &
+         un, &
+         unfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section NITR.
@@ -2808,9 +3310,6 @@ SUBROUTINE nitrpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NITR2 + + +
-
-   INCLUDE 'CPLNI.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2863,8 +3362,41 @@ END SUBROUTINE nitrpt
 
 
 SUBROUTINE nitrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplni, ONLY: &
+         in, &
+         ncfx1, &
+         ncfx10, &
+         ncfx11, &
+         ncfx12, &
+         ncfx13, &
+         ncfx14, &
+         ncfx15, &
+         ncfx16, &
+         ncfx17, &
+         ncfx18, &
+         ncfx19, &
+         ncfx2, &
+         ncfx20, &
+         ncfx21, &
+         ncfx22, &
+         ncfx23, &
+         ncfx24, &
+         ncfx25, &
+         ncfx26, &
+         ncfx27, &
+         ncfx28, &
+         ncfx3, &
+         ncfx4, &
+         ncfx5, &
+         ncfx6, &
+         ncfx7, &
+         ncfx8, &
+         ncfx9, &
+         nitif, &
+         nitlif, &
+         nsdif, &
+         totn
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -2878,9 +3410,6 @@ SUBROUTINE nitrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NITR2 + + +
-
-   INCLUDE 'CPLNI.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2986,7 +3515,7 @@ SUBROUTINE nitrxn(Lsno, Msgfl, Datim, Messu, Itmaxa, Gnpm, Brxnfg, Crxnfg, Foraf
       & Soilm, Npm, Layid, Kpln, Nuptfg, Fixnfg, Alpnfg, Amvofg, Nuptg, Nmxrat, Wiltpt, &
       & Ornpm, Kvol, Thvol, Trfvol, Ksat, Csat, Kret, Kretf, Anutf, Smst, Ndefc, Nwcnt, &
       & Necnt, Agpltn, Nit, Nitrxf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform reactions on nitrogen forms
@@ -3087,7 +3616,7 @@ SUBROUTINE nitrxn(Lsno, Msgfl, Datim, Messu, Itmaxa, Gnpm, Brxnfg, Crxnfg, Foraf
    REAL :: adsam, agutf, amad, amconc, amcy, amdefc, ammif, amsu, amsulo, amvo, cmaxam, csiam, &
          & csini, csuam, csuni, deni, desam, dif35, frac, immam, immni, kadam, kam, kamk, kdni, &
          & kdnik, kdsam, kf1am, kimam, kimamk, kimni, kimnik, klon, kni, knik, konlr, konlrk, &
-         & kplnk, kron, ksiam, ksiamk, ksini, ksinik, ksuam, ksuamk, ksuni, ksunik, kvolk, maxupt,&
+         & kplnk, kron, ksiam, ksiamk, ksini, ksinik, ksuam, ksuamk, ksuni, ksunik, kvolk, maxupt, &
          & n1iam, nfix, nh4utf, niconc, nitrf, no3, no3utf, plon, pltn, pret, pretl, pretr, pron, &
          & rfon, slon, sron, tamad, tamsu, tfrac, thkada, thkam, thkdni, thkdsa, thkima, thkimn, &
          & thkni, thnlr, thpln, tlon, tnh4, tno3

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE delscn(Messfl, Cscen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -47,7 +47,7 @@ END SUBROUTINE delscn
 
 
 SUBROUTINE copscn(Cascen, Cnscen, Dsnid, Relabs)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -127,7 +127,7 @@ END SUBROUTINE copscn
 
 
 SUBROUTINE newdsn(Xtscod, Wdmid, Old, New)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -219,7 +219,7 @@ END SUBROUTINE newdsn
 
 
 SUBROUTINE newfil(Cold, Cbas)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -344,7 +344,7 @@ END SUBROUTINE newfil
 
 
 SUBROUTINE filset(Messfl, Ucifl, Wdmsfl, Files, Ecount, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -442,7 +442,7 @@ END SUBROUTINE filset
 
 
 SUBROUTINE ucisav(Outfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -497,7 +497,7 @@ END SUBROUTINE ucisav
 
 
 SUBROUTINE gtnxkw(Messfl, Init, Id, Ckwd, Kwdfg, Contfg, Retid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -657,7 +657,7 @@ END SUBROUTINE gtnxkw
 
 
 SUBROUTINE estadd(Messfl, Tclu, Tgrp, Kgrp, Operno, Addofg, Srec, Erec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -858,7 +858,7 @@ END SUBROUTINE estadd
 
 
 SUBROUTINE putglo(Sdatim, Edatim, Outlev, Spout, Resmfg, Runfg, Unit, Rninfo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -935,7 +935,7 @@ END SUBROUTINE putglo
 
 
 SUBROUTINE xblock(Blkno, Init, Retkey, Cbuff, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -982,7 +982,7 @@ END SUBROUTINE xblock
 
 
 SUBROUTINE xblockex(Blkno, Init, Retkey, Cbuff, Rectyp, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1084,7 +1084,7 @@ END SUBROUTINE xblockex
 
 
 SUBROUTINE xtable(Msgfl, Omcode, Tabno, Uunits, Init, Addfg, Occur, Retkey, Cbuff, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1143,7 +1143,7 @@ END SUBROUTINE xtable
 
 SUBROUTINE xtableex(Msgfl, Omcode, Tabno, Uunits, Init, Addfg, Occur, Retkey, Cbuff, Rectyp, &
       & Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -1320,7 +1320,7 @@ END SUBROUTINE xtableex
 
 
 SUBROUTINE xclugp(Msgfl, Omcode, Tabno, Uunits, Chkest, Sclu, Sgrp, Isect, Irept, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1472,7 +1472,7 @@ END SUBROUTINE xclugp
 
 
 SUBROUTINE rngchk(Operno, Key, Ucibf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1557,7 +1557,7 @@ END SUBROUTINE rngchk
 
 
 SUBROUTINE gmtbno(Bid, Init, Tbinfo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1655,7 +1655,7 @@ END SUBROUTINE gmtbno
 
 
 SUBROUTINE getocr(Id, Noccur)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

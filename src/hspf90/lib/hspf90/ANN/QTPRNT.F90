@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE error(Messfl, Sclu, Sgrp, Fiou)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine writes an error message to the output file FIOU,
@@ -53,7 +53,7 @@ END SUBROUTINE error
 
 
 SUBROUTINE prterr(Messfl, Wndnam, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine prints an error from the message file to the terminal.

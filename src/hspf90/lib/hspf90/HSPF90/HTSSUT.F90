@@ -1,5 +1,5 @@
 FUNCTION bcwcal(Bcwbti, Bcwnov)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate a bcw from BCWBTI, BCWNOV
@@ -39,7 +39,7 @@ END FUNCTION bcwcal
 !     1.2.24
 
 SUBROUTINE bcwspl(Bcw, Bcwbti, Bcwnov)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Split up a bcw into BCWBTI, BCWNOV
@@ -85,14 +85,14 @@ END SUBROUTINE bcwspl
 !     1.2.20
 
 SUBROUTINE mext(Reclt, Blen, Badr, Tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Move extension into buffer area as needed
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Blen
    INTEGER, INTENT(IN) :: Reclt
+   INTEGER, INTENT(IN) :: Blen
    INTEGER, INTENT(INOUT) :: Badr
    REAL, INTENT(INOUT), DIMENSION(Blen) :: Tbuff
 
@@ -135,14 +135,14 @@ END SUBROUTINE mext
 !     1.2.16
 
 SUBROUTINE rbuff(Rec, Recl, Tssfl, Buff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read rec-th record into buff from file tssfl
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Recl
    INTEGER, INTENT(IN) :: Rec
+   INTEGER, INTENT(IN) :: Recl
    INTEGER, INTENT(IN) :: Tssfl
    REAL, INTENT(OUT), DIMENSION(Recl) :: Buff
 
@@ -178,8 +178,8 @@ END SUBROUTINE rbuff
 !     4.1.01
 
 SUBROUTINE tfune
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform functional operations for the tss when the source
@@ -192,13 +192,6 @@ SUBROUTINE tfune
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -252,7 +245,7 @@ SUBROUTINE tfune
 
    IF (TEstfg >= 2) WRITE(MEssu, 99002) ZFlag, UFlag, (XVar(i), i = 1, NComps)
    99002 FORMAT(3X, "ZERO FLAG=", i6, 3X, "UNDEFINED FLAG=", i6, 3X, 4(e16.7, 2X), (/, 3X, 7(e16.7,&
-         2X))&
+         2X)) &
          & )
 
 END SUBROUTINE tfune
@@ -261,8 +254,8 @@ END SUBROUTINE tfune
 !     4.1.02
 
 SUBROUTINE tfung(Ttime, Sdt)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Functional operations for the tss when the source time
@@ -278,13 +271,6 @@ SUBROUTINE tfung(Ttime, Sdt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -347,8 +333,8 @@ END SUBROUTINE tfung
 !     4.1.03
 
 SUBROUTINE tfunl(Ttime)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Functional operations for the tss when source time
@@ -362,13 +348,6 @@ SUBROUTINE tfunl(Ttime)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- GETCOM  + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -410,12 +389,12 @@ SUBROUTINE tfunl(Ttime)
          CASE (3)
 
             !               max - 5
-            xv = amax1(xv, xn)
+            xv = max(xv, xn)
             GOTO 50
          CASE (4)
 
             !               min - 6
-            xv = amin1(xv, xn)
+            xv = min(xv, xn)
 
             GOTO 50
          END SELECT
@@ -439,12 +418,12 @@ SUBROUTINE tfunl(Ttime)
          CASE (3)
 
             !               mx - 5
-            xv = amax1(xv, xn)
+            xv = max(xv, xn)
             GOTO 50
          CASE (4)
 
             !               min - 6
-            xv = amin1(xv, xn)
+            xv = min(xv, xn)
             GOTO 50
          END SELECT
 
@@ -464,22 +443,22 @@ END SUBROUTINE tfunl
 !     4.1.09
 
 SUBROUTINE xvinit(Ncomps, File, Frmtim, Messu, Sttran, Tyrend, Year, Msgfl, Testfg, Knt, Xvar)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize the xvar values when source < target time interval
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Ncomps
-   INTEGER :: File
-   INTEGER :: Frmtim
-   INTEGER :: Messu
-   INTEGER, DIMENSION(20) :: Sttran
-   INTEGER :: Tyrend
-   INTEGER :: Year
-   INTEGER :: Msgfl
+   INTEGER, INTENT(IN) :: File
+   INTEGER, INTENT(IN) :: Frmtim
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN), DIMENSION(20) :: Sttran
+   INTEGER, INTENT(IN) :: Tyrend
+   INTEGER, INTENT(IN) :: Year
+   INTEGER, INTENT(IN) :: Msgfl
    INTEGER, INTENT(IN) :: Testfg
-   INTEGER :: Knt
+   INTEGER, INTENT(INOUT) :: Knt
    REAL, INTENT(OUT), DIMENSION(20) :: Xvar
 
    !  + + + ARGUMENT DEFINITIONS + + +

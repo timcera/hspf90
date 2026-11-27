@@ -1,11 +1,11 @@
 SUBROUTINE vatt(Iatt)
-   IMPLICIT NONE
+   USE hec_lansi_state, ONLY: &
+         IVunit, &
+         LAnsi
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER :: IVunit
-   LOGICAL :: LAnsi, LCrt, LFirst
-   COMMON /lansi / LAnsi, LFirst, LCrt, IVunit
    !
    ! Dummy argument declarations
    !

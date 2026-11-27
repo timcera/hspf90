@@ -1,5 +1,5 @@
 SUBROUTINE clines(Nlines)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

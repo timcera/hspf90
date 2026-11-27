@@ -1,11 +1,10 @@
 SUBROUTINE zdebug(Munit, Iarray, Iadd, Ilen)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: IWord
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Dummy argument declarations
    !

@@ -1,13 +1,12 @@
 SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval, Ih, Nh, Kh, &
       & Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: &
+         NCpw
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(8) :: IWds
-   INTEGER :: NCmw, NCpw
-   COMMON /words / NCmw, NCpw, IWds
    !
    ! Dummy argument declarations
    !
@@ -143,7 +142,7 @@ SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval
 
    nelms = Nr
 
-   CALL dhinit(Base, ibase, nbase, Ih, Nh, Iprec, Isize, Iskm, nbits, nbytes, nelms, Istat, Lbase,&
+   CALL dhinit(Base, ibase, nbase, Ih, Nh, Iprec, Isize, Iskm, nbits, nbytes, nelms, Istat, Lbase, &
          & ldelta, lsigdt)
 
    ! --- NOW START DATA COMPRESSION. IF THE REPEAT METHOD IS REQUESTED,
@@ -234,7 +233,7 @@ SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval
       ibbyte = 1
 
       IF (lrpeat) THEN
-         CALL dcdltr(real(Icmval), nr2, Iprec, Base, Lbase, Icmval, Ncmval, Kcmval, ibbyte, Isize,&
+         CALL dcdltr(real(Icmval), nr2, Iprec, Base, Lbase, Icmval, Ncmval, Kcmval, ibbyte, Isize, &
                & Istat)
       ELSE
          CALL dcdltr(R, Nr, Iprec, Base, Lbase, Icmval, Ncmval, Kcmval, ibbyte, Isize, Istat)

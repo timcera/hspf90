@@ -1,6 +1,6 @@
 SUBROUTINE gtword(Addr, Word)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get a word from the tss dataset at the given address.
@@ -18,13 +18,6 @@ SUBROUTINE gtword(Addr, Word)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -90,8 +83,8 @@ END SUBROUTINE gtword
 !     4.3.1.2
 
 SUBROUTINE bufint(Vtsb, Vtfrm)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize the buffer/extension from the tss
@@ -106,13 +99,6 @@ SUBROUTINE bufint(Vtsb, Vtfrm)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -238,8 +224,8 @@ END SUBROUTINE bufint
 !     4.3.1.3.3.1
 
 SUBROUTINE clstsb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Close a tsb.
@@ -250,13 +236,6 @@ SUBROUTINE clstsb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -312,15 +291,15 @@ END SUBROUTINE clstsb
 !     4.3.1.3
 
 SUBROUTINE filtss(Comp, Nts)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Put xvar into the tss with all its ramifications.
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Comp
-   INTEGER :: Nts
+   INTEGER, INTENT(IN) :: Nts
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     COMP   - ???
@@ -328,13 +307,6 @@ SUBROUTINE filtss(Comp, Nts)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -492,8 +464,8 @@ END SUBROUTINE filtss
 !     4.3.1.3.3
 
 SUBROUTINE finis
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Close tsbs as needed and update labels and control words.
@@ -504,13 +476,6 @@ SUBROUTINE finis
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -629,8 +594,8 @@ END SUBROUTINE finis
 !     4.3.1.4
 
 SUBROUTINE hframe(Delt)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute initial frame from inpad for puttss.
@@ -645,13 +610,6 @@ SUBROUTINE hframe(Delt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -710,8 +668,8 @@ END SUBROUTINE hframe
 !     4.3.1.3.3.3
 
 SUBROUTINE newtsb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Create the bcw and update control values for a new
@@ -723,13 +681,6 @@ SUBROUTINE newtsb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -790,28 +741,21 @@ END SUBROUTINE newtsb
 !     4.3.1.1
 
 SUBROUTINE ptfram(Vofrm)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Update any point values in the frame given by vofrm taking
    !     values from xvar.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Vofrm
+   INTEGER, INTENT(IN) :: Vofrm
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     VOFRM  - ???
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -856,8 +800,8 @@ END SUBROUTINE ptfram
 !     4.3.1.03
 
 SUBROUTINE ptval(N, Off, Val, Vo)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Put one or more values into the buffer/extension and write
@@ -877,13 +821,6 @@ SUBROUTINE ptval(N, Off, Val, Vo)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1021,8 +958,8 @@ END SUBROUTINE ptval
 !     4.3.1
 
 SUBROUTINE puttss(Fstcal, Lstcal, Delt, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Take time frames from the pad, perform functional
@@ -1031,7 +968,7 @@ SUBROUTINE puttss(Fstcal, Lstcal, Delt, Width)
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Fstcal
    INTEGER, INTENT(IN) :: Lstcal
-   INTEGER :: Delt
+   INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(IN) :: Width
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1042,13 +979,6 @@ SUBROUTINE puttss(Fstcal, Lstcal, Delt, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1297,15 +1227,15 @@ END SUBROUTINE puttss
 !     4.3.1.3.1
 
 SUBROUTINE replc(Off, Nts)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Store values for replace access mode.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(20) :: Off
-   INTEGER :: Nts
+   INTEGER, INTENT(IN), DIMENSION(20) :: Off
+   INTEGER, INTENT(IN) :: Nts
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     OFF    - ???
@@ -1313,13 +1243,6 @@ SUBROUTINE replc(Off, Nts)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1413,8 +1336,8 @@ END SUBROUTINE replc
 !     4.3.1.01
 
 SUBROUTINE rget(Vo, Word)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get a word from the dataset at vo.  word should be in current
@@ -1431,13 +1354,6 @@ SUBROUTINE rget(Vo, Word)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1513,8 +1429,8 @@ END SUBROUTINE rget
 !     4.3.1.3.1.2
 
 SUBROUTINE rinit
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize a tsb for replace processing.
@@ -1525,13 +1441,6 @@ SUBROUTINE rinit
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1584,8 +1493,8 @@ END SUBROUTINE rinit
 !     4.3.1.02
 
 SUBROUTINE rput(N, Off, Val, Vo)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Put n values in val into the buffer at offsets in off from
@@ -1607,13 +1516,6 @@ SUBROUTINE rput(N, Off, Val, Vo)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1686,8 +1588,8 @@ END SUBROUTINE rput
 !     4.3.1.3.5
 
 SUBROUTINE squish(Cnt, Bti)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compress an uncompressed tsb.
@@ -1702,13 +1604,6 @@ SUBROUTINE squish(Cnt, Bti)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1782,8 +1677,13 @@ END SUBROUTINE squish
 !     4.3.1.3.3.2
 
 SUBROUTINE updlab(Bcw, Reclt, Frec, Tssfl, Year)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ctslx, ONLY: baseyr, &
+         keys, &
+         lastyr, &
+         tbuff, &
+         vofrwd, &
+         voyear
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Label data structure declared overlaid on tbuff.
@@ -1792,9 +1692,9 @@ SUBROUTINE updlab(Bcw, Reclt, Frec, Tssfl, Year)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Bcw
-   INTEGER :: Reclt
-   INTEGER :: Frec
-   INTEGER :: Tssfl
+   INTEGER, INTENT(IN) :: Reclt
+   INTEGER, INTENT(IN) :: Frec
+   INTEGER, INTENT(IN) :: Tssfl
    INTEGER, INTENT(IN) :: Year
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1806,9 +1706,6 @@ SUBROUTINE updlab(Bcw, Reclt, Frec, Tssfl, Year)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM1 + + +
-
-   INCLUDE 'CTSLX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1844,8 +1741,8 @@ END SUBROUTINE updlab
 !     4.3.1.5
 
 SUBROUTINE wfbuff
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Write final buffer/extension
@@ -1856,13 +1753,6 @@ SUBROUTINE wfbuff
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1907,7 +1797,7 @@ END SUBROUTINE wfbuff
 !     4.3.1.3.2
 
 SUBROUTINE xvexp(Ncomps, Totcom, Gapval, Xvar, Offset)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Expand xvar so that all totcom components have proper values
@@ -1968,8 +1858,8 @@ END SUBROUTINE xvexp
 !     4.3.1.3.4
 
 SUBROUTINE xvput
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Place xvar in the current tsb and update control values.
@@ -1980,13 +1870,6 @@ SUBROUTINE xvput
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

@@ -1,5 +1,5 @@
 SUBROUTINE ljstr(Cstr1, Nbeg1, Nlen1, Cstr2, Nbeg2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

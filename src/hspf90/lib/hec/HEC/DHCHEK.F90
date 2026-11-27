@@ -1,12 +1,9 @@
 SUBROUTINE dhchek(Istbyt, Ih, Nh, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(8) :: IWds
-   INTEGER :: NCmw, NCpw
-   COMMON /words / NCmw, NCpw, IWds
    !
    ! Dummy argument declarations
    !

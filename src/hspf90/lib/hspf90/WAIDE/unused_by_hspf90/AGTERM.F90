@@ -1,7 +1,7 @@
 !
 
 FUNCTION gtsyix(Idx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -28,7 +28,7 @@ END FUNCTION gtsyix
 
 
 FUNCTION gtptix(Idx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -55,7 +55,7 @@ END FUNCTION gtptix
 
 
 FUNCTION gtlnix(Idx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -82,7 +82,7 @@ END FUNCTION gtlnix
 
 
 FUNCTION gtclix(Idx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -109,7 +109,7 @@ END FUNCTION gtclix
 
 
 FUNCTION gtsyiz(Idx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -136,7 +136,7 @@ END FUNCTION gtsyiz
 
 
 FUNCTION gtptiz(Idx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -163,7 +163,7 @@ END FUNCTION gtptiz
 
 
 FUNCTION gtlniz(Idx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -190,7 +190,7 @@ END FUNCTION gtlniz
 
 
 FUNCTION gtcliz(Idx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

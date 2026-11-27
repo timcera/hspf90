@@ -3,15 +3,16 @@
 !    * CUNITS, CTYPE, IPLAN, ISTAT)
 
 SUBROUTINE zsrts(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Cunits, Ctype, Iplan, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdss_compression_state, ONLY: JComp, &
+         BAsev, &
+         LBasev, &
+         LDhigh, &
+         NPrec
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   REAL :: BAsev
-   INTEGER :: JComp, NPrec
-   LOGICAL :: LBasev, LDhigh
-   COMMON /zdsscp/ JComp, BAsev, LBasev, LDhigh, NPrec
    !
    ! Dummy argument declarations
    !

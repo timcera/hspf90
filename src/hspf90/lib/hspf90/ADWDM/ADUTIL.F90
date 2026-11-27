@@ -1,7 +1,8 @@
 !
 
 SUBROUTINE zstcma(icmd, iav)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set command availability
@@ -15,7 +16,6 @@ SUBROUTINE zstcma(icmd, iav)
    !  IAV    - availability code =0 - NO, 1 - YES
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -44,7 +44,8 @@ END SUBROUTINE zstcma
 
 
 SUBROUTINE zscini
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  initialize screen for a new menu
@@ -54,7 +55,6 @@ SUBROUTINE zscini
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -121,17 +121,27 @@ END SUBROUTINE zscini
 
 
 SUBROUTINE gstglv(gloid, flen, ilen, strin1, icnt, ival)
-   IMPLICIT NONE
+   USE hspf_global_response_state, ONLY: &
+         mxasvl, &
+         zglcnt, &
+         zglpos, &
+         zgllen, &
+         zglfln, &
+         zglfct, &
+         zglavl, &
+         zglnam, &
+         zglval
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set global responses for use in a number of aide screens
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: ilen
-   INTEGER, INTENT(IN) :: icnt
    CHARACTER(8), INTENT(IN) :: gloid
    INTEGER, INTENT(IN) :: flen
+   INTEGER, INTENT(IN) :: ilen
    CHARACTER(1), INTENT(IN), DIMENSION(ilen) :: strin1
+   INTEGER, INTENT(IN) :: icnt
    INTEGER, INTENT(IN), DIMENSION(icnt) :: ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -143,7 +153,6 @@ SUBROUTINE gstglv(gloid, flen, ilen, strin1, icnt, ival)
    !  IVAL   - values associated with global response
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CZGLVL.INC'
 
    !  + + + SAVES + + +
 
@@ -231,7 +240,14 @@ END SUBROUTINE gstglv
 
 
 SUBROUTINE ggtglv(flen, isglvl, strin1, ilen)
-   IMPLICIT NONE
+   USE hspf_global_response_state, ONLY: &
+         zglcnt, &
+         zglpos, &
+         zglfln, &
+         zglfct, &
+         zglnam, &
+         zglval
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get global responses for a given id
@@ -249,7 +265,6 @@ SUBROUTINE ggtglv(flen, isglvl, strin1, ilen)
    !  STRIN1 - this global response
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CZGLVL.INC'
 
    !  + + + SAVES + + +
 
@@ -333,7 +348,11 @@ END SUBROUTINE ggtglv
 
 
 SUBROUTINE ggtgla(glnam, glind, glaval)
-   IMPLICIT NONE
+   USE hspf_global_response_state, ONLY: &
+         zglcnt, &
+         zglavl, &
+         zglnam
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get global response associated value for a given id and index
@@ -349,7 +368,6 @@ SUBROUTINE ggtgla(glnam, glind, glaval)
    !  GLAVAL - global value assoc value
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CZGLVL.INC'
 
    !  + + + SAVES + + +
 
@@ -389,7 +407,7 @@ END SUBROUTINE ggtgla
 
 
 FUNCTION zchkst(ilen, icnt, obuff, lrspst)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  check a string, using a global value if needed
@@ -447,7 +465,7 @@ END FUNCTION zchkst
 
 
 SUBROUTINE zcnter(zbn, zhllen, zmnnli, zmntxt, zmnlen, zhllin, zhlcol, zclen, zcwid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  center menu text

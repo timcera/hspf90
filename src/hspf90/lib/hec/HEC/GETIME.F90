@@ -1,6 +1,6 @@
 SUBROUTINE getime(Cin, Ibline, Lenlin, Juls, Istime, Jule, Ietime, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

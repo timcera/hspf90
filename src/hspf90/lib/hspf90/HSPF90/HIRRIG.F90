@@ -1,13 +1,13 @@
 SUBROUTINE ppirrg(Msgfl, Nopns, Opntab)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_irrigation_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize irrigation common block and OSV addresses.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nopns
    INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Nopns
    INTEGER, INTENT(IN), DIMENSION(20, Nopns) :: Opntab
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -16,7 +16,6 @@ SUBROUTINE ppirrg(Msgfl, Nopns, Opntab)
    !     OPNTAB - table of operation information
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIRRIG.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i1, mosv
@@ -109,8 +108,73 @@ END SUBROUTINE ppirrg
 
 
 SUBROUTINE pirrig
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_cplpw, ONLY: &
+         agws, &
+         arzi, &
+         awc, &
+         capris, &
+         crdep, &
+         crdepm, &
+         crpawd, &
+         crpdat, &
+         crprdp, &
+         crpstg, &
+         datim, &
+         dayfg, &
+         delt, &
+         fdcap, &
+         fldcap, &
+         gwel, &
+         gwvs, &
+         hwtfg, &
+         ifws, &
+         irafac, &
+         irawd, &
+         irawdm, &
+         irdate, &
+         irdraw, &
+         irdura, &
+         ireff, &
+         iropfg, &
+         irosvk, &
+         irrapp, &
+         irrate, &
+         irrdem, &
+         irrgfg, &
+         irrinp, &
+         irrsrc, &
+         irrtgt, &
+         irshrt, &
+         lelv, &
+         llgws, &
+         lzs, &
+         messu, &
+         msgfl, &
+         ncrp, &
+         nday, &
+         ndays, &
+         nsked, &
+         nxtmon, &
+         pcw, &
+         pgw, &
+         rzws, &
+         rzwsc, &
+         selv, &
+         soild, &
+         surs, &
+         szonfg, &
+         tgws, &
+         uelv, &
+         ulgws, &
+         upgw, &
+         uzs, &
+         vawdfg, &
+         vcrdfg, &
+         wiltp, &
+         wiltpt
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate irrigation demand, actual application, and, as
@@ -122,9 +186,6 @@ SUBROUTINE pirrig
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -155,7 +216,7 @@ SUBROUTINE pirrig
       IRrdem = IRrinp
    ELSE IF (IRrgfg == 2) THEN
       !       irrigation demand is based on allowable water depletion
-      CALL pirawd(SZonfg, VCrdfg, VAwdfg, DAtim, MEssu, MSgfl, NDay, DAyfg, NXtmon, NDays, CRdepm,&
+      CALL pirawd(SZonfg, VCrdfg, VAwdfg, DAtim, MEssu, MSgfl, NDay, DAyfg, NXtmon, NDays, CRdepm, &
             & IRawdm, NCrp, CRpdat, CRpstg, CRpawd, CRprdp, SOild, WIltp, WIltpt, FLdcap, &
             & FDcap, AWc, HWtfg, IRopfg, SUrs, UZs, IFws, LZs, GWel, SElv, UElv, LElv, UPgw, &
             & PGw, PCw, AGws, TGws, ULgws, LLgws, IReff, ARzi, CRdep, IRawd, RZwsc, RZws, &
@@ -234,9 +295,10 @@ SUBROUTINE pirrig
                ELSE
                   !                 take all available
                   !                   compute reach shortfall
-                  IF (isrc == 3) rshort = rshort + (srcdem(isrc) - avail(isrc)) * IRafac
-                  IRdraw(isrc) = IRdraw(isrc) + avail(isrc)
-                  remdem = remdem - avail(isrc)
+                  IF (isrc == 3) rshort = REAL(rshort + (srcdem(isrc) - avail(isrc)) * IRafac, KIND&
+                        =KIND(rshort))
+                  IRdraw(isrc) = REAL(IRdraw(isrc) + avail(isrc), KIND=KIND(IRdraw(isrc)))
+                  remdem = REAL(remdem - avail(isrc), KIND=KIND(remdem))
                   avail(isrc) = 0.0
                END IF
                !                 set reach demand
@@ -334,18 +396,18 @@ END SUBROUTINE pirrig
 
 
 SUBROUTINE pirskd(Datim, Delt, Nday, Nsked, Irdate, Irdura, Irrate, Irrdem)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine irrigation demand based on user-specified
    !     schedule.  Annual events may not cross a year boundary.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nsked
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    REAL, INTENT(IN) :: Delt
-   INTEGER, DIMENSION(12) :: Nday
-   INTEGER, DIMENSION(5, Nsked) :: Irdate
+   INTEGER, INTENT(IN), DIMENSION(12) :: Nday
+   INTEGER, INTENT(IN) :: Nsked
+   INTEGER, INTENT(IN), DIMENSION(5, Nsked) :: Irdate
    INTEGER, INTENT(IN), DIMENSION(Nsked) :: Irdura
    REAL, INTENT(IN), DIMENSION(Nsked) :: Irrate
    REAL, INTENT(INOUT) :: Irrdem
@@ -392,7 +454,7 @@ SUBROUTINE pirskd(Datim, Delt, Nday, Nsked, Irdate, Irdura, Irrate, Irrdem)
 
       !       determine time difference to current date
       CALL diftim(ldate, Datim, Nday, dmin)
-      idelt = Delt
+      idelt = INT(Delt, KIND=KIND(idelt))
       n = max(idelt, Irdura(i))
       !         in middle of application
       IF ((dmin >= 0) .AND. (dmin < n)) Irrdem = Irrdem + Irrate(i)
@@ -402,8 +464,10 @@ END SUBROUTINE pirskd
 
 
 SUBROUTINE pirgtr(Irosvk, Rchavl, Rchwdl, Rchdem, Rshort)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_irrigation_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Retrieve storage and irrigation withdrawal commitments from
@@ -427,7 +491,6 @@ SUBROUTINE pirgtr(Irosvk, Rchavl, Rchwdl, Rchdem, Rshort)
    !              interval
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIRRIG.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: mosv
@@ -521,8 +584,10 @@ END SUBROUTINE pirgtr
 
 
 SUBROUTINE pirstr(Irosvk, Rchwdl, Rchdem, Rshort)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_irrigation_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Set new value of water committed for withdrawals in RCHRES OSV.
@@ -543,7 +608,6 @@ SUBROUTINE pirstr(Irosvk, Rchwdl, Rchdem, Rshort)
    !              interval
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIRRIG.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: mosv
@@ -610,8 +674,8 @@ END SUBROUTINE pirstr
 
 
 SUBROUTINE pirstf(Irflag)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_irrigation_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Set global irrigation flag
@@ -623,7 +687,6 @@ SUBROUTINE pirstf(Irflag)
    !     IROSVK - global irrigation flag
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIRRIG.INC'
 
    !  + + + SAVES + + +
 
@@ -647,8 +710,8 @@ END SUBROUTINE pirstf
 
 
 SUBROUTINE pirgtf(Irflag)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_irrigation_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Set global irrigation flag
@@ -660,7 +723,6 @@ SUBROUTINE pirgtf(Irflag)
    !     IROSVK - global irrigation flag
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIRRIG.INC'
 
    !  + + + SAVES + + +
 
@@ -683,33 +745,33 @@ SUBROUTINE pirgtf(Irflag)
 END SUBROUTINE pirgtf
 
 
-SUBROUTINE pirawd(Szonfg, Vcrdfg, Vawdfg, Datim, Messu, Msgfl, Nday, Dayfg, Nxtmon, Ndays, Crdepm,&
+SUBROUTINE pirawd(Szonfg, Vcrdfg, Vawdfg, Datim, Messu, Msgfl, Nday, Dayfg, Nxtmon, Ndays, Crdepm, &
       & Irawdm, Ncrp, Crpdat, Crpstg, Crpawd, Crprdp, Soild, Wiltp, Wiltpt, Fldcap, &
       & Fdcap, Awc, Hwtfg, Iropfg, Surs, Uzs, Ifws, Lzs, Gwel, Selv, Uelv, Lelv, Upgw, &
       & Pgw, Pcw, Agws, Tgws, Ulgws, Llgws, Ireff, Arzi, Crdep, Irawd, Rzwsc, Rzws, &
       & Irrdem, Subdem)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine irrigation demand based on a crop demand algorithm based
    !     on the AFSIRS model.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Ncrp
    INTEGER, INTENT(IN) :: Szonfg
    INTEGER, INTENT(IN) :: Vcrdfg
    INTEGER, INTENT(IN) :: Vawdfg
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(12) :: Nday
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(12) :: Nday
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Ndays
-   REAL, DIMENSION(12) :: Crdepm
-   REAL, DIMENSION(12) :: Irawdm
-   INTEGER, DIMENSION(4, Ncrp) :: Crpdat
-   REAL, DIMENSION(4, Ncrp) :: Crpstg
+   INTEGER, INTENT(IN) :: Ndays
+   REAL, INTENT(IN), DIMENSION(12) :: Crdepm
+   REAL, INTENT(IN), DIMENSION(12) :: Irawdm
+   INTEGER, INTENT(IN) :: Ncrp
+   INTEGER, INTENT(IN), DIMENSION(4, Ncrp) :: Crpdat
+   REAL, INTENT(IN), DIMENSION(4, Ncrp) :: Crpstg
    REAL, INTENT(IN), DIMENSION(4, Ncrp) :: Crpawd
    REAL, INTENT(IN), DIMENSION(2, Ncrp) :: Crprdp
    REAL, INTENT(IN), DIMENSION(4) :: Soild
@@ -1091,7 +1153,7 @@ END SUBROUTINE pirawd
 
 
 SUBROUTINE stgsel(Ncrp, Icrop, Datim, Messu, Msgfl, Nday, Crpdat, Crpstg, Seastg, Stgfrc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine which stage of the current crop season that the current
@@ -1100,10 +1162,10 @@ SUBROUTINE stgsel(Ncrp, Icrop, Datim, Messu, Msgfl, Nday, Crpdat, Crpstg, Seastg
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Ncrp
    INTEGER, INTENT(IN) :: Icrop
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(12) :: Nday
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(12) :: Nday
    INTEGER, INTENT(IN), DIMENSION(4, Ncrp) :: Crpdat
    REAL, INTENT(IN), DIMENSION(4, Ncrp) :: Crpstg
    INTEGER, INTENT(INOUT) :: Seastg

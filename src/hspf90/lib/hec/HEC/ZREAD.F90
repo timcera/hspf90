@@ -3,14 +3,13 @@
 !    * IDATA, NDATA, IPLAN, LFOUND)
 
 SUBROUTINE zread(Ifltab, Cpath, Npath, Ihead, Nhead, Idata, Ndata, Iplan, Lfound)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: IWord
+   USE hec_zdsskz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Dummy argument declarations
    !
@@ -57,7 +56,7 @@ SUBROUTINE zread(Ifltab, Cpath, Npath, Ihead, Nhead, Idata, Ndata, Iplan, Lfound
    !ADD C.ZDSSKZ
 
    CALL chrlnb(Cpath(1:Npath), np)
-   CALL zreadx(Ifltab, Cpath(1:np), iihead, 2, nihead, Ihead, 0, i, Ihead, 0, jh, Idata, 0, jd, 0,&
+   CALL zreadx(Ifltab, Cpath(1:np), iihead, 2, nihead, Ihead, 0, i, Ihead, 0, jh, Idata, 0, jd, 0, &
          & Lfound)
 
    IF (Lfound) THEN

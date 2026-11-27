@@ -1,6 +1,42 @@
 SUBROUTINE ppest
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplpe, ONLY: &
+         acvfg, &
+         adopfg, &
+         aps, &
+         apspm, &
+         axst, &
+         delt60, &
+         gpspm, &
+         ips, &
+         lcvfg, &
+         lps, &
+         lpspm, &
+         lsno, &
+         lxst, &
+         messu, &
+         msgfl, &
+         npst, &
+         peacnm, &
+         peadfg, &
+         peafxm, &
+         pscfx5, &
+         pscfx6, &
+         psflag, &
+         pswcnt, &
+         scvfg, &
+         soilm, &
+         sps, &
+         spspm, &
+         sxst, &
+         totpst, &
+         tps, &
+         ucvfg, &
+         ups, &
+         upspm, &
+         uunits, &
+         uxst
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section pest
@@ -11,10 +47,6 @@ SUBROUTINE ppest
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PEST1 + + +
-
-   INCLUDE 'CPLPE.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -152,7 +184,7 @@ SUBROUTINE ppest
          i2a = 91
          i2b = 92
          CALL svalp(OUtlev, MEssu, UUnits, i2a, l, i2b, subbas, GPspm(8, l), SPspm(3, l), UPspm(3, &
-               l)&
+               l) &
                & , LPspm(3, l), APspm(3, l))
 
       ELSE IF (adopf4 == 3) THEN
@@ -184,7 +216,7 @@ SUBROUTINE ppest
       i4a = 3
       i4b = 1
       CALL storge(MEssu, OUtlev, UUnits, i2a, i4a, headg, i2b, i4b, sub, subi, SPs(1, l), UPs(1, l)&
-            ,&
+            , &
             & IPs(l), LPs(1, l), APs(1, l), TPs(1, l), TOtpst(l))
 
       IF (ADopfg(l) == 1) THEN
@@ -228,8 +260,92 @@ END SUBROUTINE ppest
 
 
 SUBROUTINE pest
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpe, ONLY: &
+         acvfg, &
+         adopfg, &
+         alsm, &
+         aps, &
+         apspm, &
+         axjct, &
+         axst, &
+         datim, &
+         day, &
+         dayfg, &
+         degps, &
+         frac, &
+         fracfp, &
+         gpspm, &
+         ips, &
+         itmxps, &
+         ivl1, &
+         lcvfg, &
+         lgtfp, &
+         lgtmp, &
+         lipss, &
+         lipssx, &
+         lisdps, &
+         lisdpx, &
+         llsm, &
+         lps, &
+         lpspm, &
+         lsno, &
+         lxjct, &
+         lxst, &
+         messu, &
+         mon, &
+         msgfl, &
+         mst, &
+         mstfp, &
+         mstlfg, &
+         ndays, &
+         npst, &
+         nxtmon, &
+         peacfp, &
+         peacnm, &
+         peaddr, &
+         peadep, &
+         peadfg, &
+         peadwt, &
+         peaffp, &
+         peafxm, &
+         popst, &
+         prec, &
+         precfp, &
+         psecnt, &
+         pstfg, &
+         pswcnt, &
+         scvfg, &
+         sdps, &
+         sedfg, &
+         slme, &
+         slsm, &
+         sltfp, &
+         sltmp, &
+         sopest, &
+         sosdfp, &
+         sosdps, &
+         sosed, &
+         sps, &
+         spspm, &
+         sspss, &
+         sxjct, &
+         sxst, &
+         topst, &
+         totpst, &
+         tps, &
+         tpst, &
+         tspss, &
+         ucvfg, &
+         ulsm, &
+         ultfp, &
+         ultmp, &
+         ups, &
+         upspm, &
+         uxjct, &
+         uxst
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate pesticide behavior in detail
@@ -240,9 +356,6 @@ SUBROUTINE pest
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PEST2 + + +
-
-   INCLUDE 'CPLPE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(4), DIMENSION(4), SAVE :: layid
@@ -492,7 +605,7 @@ END SUBROUTINE pest
 
 SUBROUTINE nonsvp(Outlev, Messu, Uunits, Gnum, Gsub, Num, Subbas, Gparm, Sparm, Uparm, Lparm, &
       & Aparm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process parameters required for non-single-valued freundlich
@@ -598,7 +711,7 @@ END SUBROUTINE nonsvp
 
 
 SUBROUTINE nsvtab(Tnum, Tsub, Uunits, Cmax, Parm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process a table containing non-single-valued freundlich reaction
@@ -663,7 +776,7 @@ END SUBROUTINE nsvtab
 !     4.2(1).9.5.4
 
 SUBROUTINE degras(Degcon, Cmad, Cmcy, Cmsu, Degcm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Degrade chemical by a simple degradation constant
@@ -746,33 +859,33 @@ END SUBROUTINE degras
 
 SUBROUTINE nonsv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Msgfl, Datim, N2i, &
       & Itmax, Cmid, Xst, Layid, Cmsu, Crv1fg, Ecnt, Xjct, Cmcy, Cmad)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the adsorption/desorption of chemicals by the
    !     non-single value freundlich method
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Moistm
-   REAL :: Soilm
-   REAL :: Tcm
-   REAL :: Xfix
+   REAL, INTENT(IN) :: Moistm
+   REAL, INTENT(IN) :: Soilm
+   REAL, INTENT(IN) :: Tcm
+   REAL, INTENT(IN) :: Xfix
    REAL, INTENT(IN) :: Cmax
    REAL, INTENT(IN) :: Xmax
-   REAL :: Kf1
-   REAL :: N1i
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   REAL :: N2i
-   INTEGER :: Itmax
-   CHARACTER(4), DIMENSION(5) :: Cmid
+   REAL, INTENT(IN) :: Kf1
+   REAL, INTENT(IN) :: N1i
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   REAL, INTENT(IN) :: N2i
+   INTEGER, INTENT(IN) :: Itmax
+   CHARACTER(4), INTENT(IN), DIMENSION(5) :: Cmid
    REAL, INTENT(IN) :: Xst
-   CHARACTER(4) :: Layid
+   CHARACTER(4), INTENT(IN) :: Layid
    REAL, INTENT(INOUT) :: Cmsu
    INTEGER, INTENT(INOUT) :: Crv1fg
-   INTEGER :: Ecnt
+   INTEGER, INTENT(INOUT) :: Ecnt
    REAL, INTENT(INOUT) :: Xjct
    REAL, INTENT(OUT) :: Cmcy
    REAL, INTENT(INOUT) :: Cmad
@@ -970,21 +1083,48 @@ END SUBROUTINE nonsv
 !     4.2(1).15.2.9
 
 SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpe, ONLY: &
+         aps, &
+         bflag, &
+         datim, &
+         gpspm, &
+         ips, &
+         lipssx, &
+         lisdpx, &
+         lps, &
+         lsno, &
+         messu, &
+         msgfl, &
+         npst, &
+         peadfg, &
+         pflag, &
+         pscfx1, &
+         pscfx2, &
+         pscfx3, &
+         pscfx4, &
+         pscfx5, &
+         pscfx6, &
+         pssif, &
+         pswcnt, &
+         sdpsif, &
+         sps, &
+         totps, &
+         tps, &
+         ups
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, and
    !     produce printout
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lev
-   INTEGER :: Printu
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
    CHARACTER(8), INTENT(IN) :: Agmaid
-   REAL :: Mfacta
-   REAL :: Mfactb
-   INTEGER :: Unitfg
-   INTEGER :: Binu
+   REAL, INTENT(IN) :: Mfacta
+   REAL, INTENT(IN) :: Mfactb
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEV    - current output level (2-pivl,3-day,4-mon,5-ann)
@@ -996,9 +1136,6 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PEST2 + + +
-
-   INCLUDE 'CPLPE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1265,7 +1402,7 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
             WRITE(Printu, 99014)
             99014 FORMAT(31X, "       DRY       WET     TOTAL       DRY", &
                   &"       WET     TOTAL       DRY       WET     TOTAL")
-            WRITE(Printu, 99015) pcflx5(1), pcflx6(1), padtot(1), pcflx5(2), pcflx6(2), padtot(2)&
+            WRITE(Printu, 99015) pcflx5(1), pcflx6(1), padtot(1), pcflx5(2), pcflx6(2), padtot(2) &
                   & , pcflx5(3), pcflx6(3), padtot(3)
             99015 FORMAT(31X, 9(1PE10.3))
          END IF
@@ -1407,7 +1544,7 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
 
          WRITE(Printu, 99028)
          99028 FORMAT(" ", 4X, "DEGRADATION BY LAYER", 19X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-               "LOWER",&
+               "LOWER", &
                & 11X, "ACTIVE GW", 15X, "TOTAL")
          WRITE(Printu, 99029)
          99029 FORMAT(" ", 44X, "SDEGPS", 14X, "UDEGPS", 14X, "LDEGPS", 14X, "ADEGPS", 14X, &
@@ -1487,8 +1624,38 @@ END SUBROUTINE pesprt
 !     4.2(1).14.6
 
 SUBROUTINE pestpb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpe, ONLY: &
+         adegfp, &
+         degps, &
+         ivl1, &
+         ldegfp, &
+         npst, &
+         osdpsx, &
+         peaddr, &
+         peaddx, &
+         peadep, &
+         peadpx, &
+         peadwt, &
+         peadwx, &
+         popsfp, &
+         popst, &
+         sdegfp, &
+         sdps, &
+         sdpsfp, &
+         sopest, &
+         sopsfp, &
+         sosdps, &
+         sspss, &
+         sspssx, &
+         tdegfp, &
+         topsfp, &
+         topst, &
+         tspss, &
+         tspssx, &
+         udegfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PEST.
@@ -1499,9 +1666,6 @@ SUBROUTINE pestpb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PEST2 + + +
-
-   INCLUDE 'CPLPE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1565,8 +1729,28 @@ END SUBROUTINE pestpb
 !     4.2(1).13.9
 
 SUBROUTINE pestpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpe, ONLY: &
+         aps, &
+         apsfp, &
+         ips, &
+         ipsfp, &
+         ivl1, &
+         lps, &
+         lpsfp, &
+         npst, &
+         sps, &
+         spsfp, &
+         totpst, &
+         tpesfp, &
+         tps, &
+         tpsfp, &
+         tpst, &
+         tpstfp, &
+         ups, &
+         upsfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PEST.
@@ -1577,9 +1761,6 @@ SUBROUTINE pestpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PEST2 + + +
-
-   INCLUDE 'CPLPE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1629,32 +1810,32 @@ END SUBROUTINE pestpt
 
 SUBROUTINE pstrxn(Lsno, Dayfg, Messu, Msgfl, Datim, Tmp, Moistm, Soilm, Layid, Adopfg, Itmxps, &
       & Gpspm, Pspm, Pswcnt, Psecnt, Crv1fg, Xjct, Xst, Pst, Degps)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform reactions on pesticide
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lsno
+   INTEGER, INTENT(IN) :: Lsno
    INTEGER, INTENT(IN) :: Dayfg
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   REAL :: Tmp
-   REAL :: Moistm
-   REAL :: Soilm
-   CHARACTER(4) :: Layid
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   REAL, INTENT(IN) :: Tmp
+   REAL, INTENT(IN) :: Moistm
+   REAL, INTENT(IN) :: Soilm
+   CHARACTER(4), INTENT(IN) :: Layid
    INTEGER, INTENT(IN) :: Adopfg
-   INTEGER :: Itmxps
+   INTEGER, INTENT(IN) :: Itmxps
    REAL, INTENT(IN), DIMENSION(8) :: Gpspm
    REAL, INTENT(IN), DIMENSION(8) :: Pspm
-   INTEGER, DIMENSION(5) :: Pswcnt
-   INTEGER, DIMENSION(1) :: Psecnt
-   INTEGER :: Crv1fg
-   REAL :: Xjct
-   REAL :: Xst
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Pswcnt
+   INTEGER, INTENT(INOUT), DIMENSION(1) :: Psecnt
+   INTEGER, INTENT(INOUT) :: Crv1fg
+   REAL, INTENT(INOUT) :: Xjct
+   REAL, INTENT(INOUT) :: Xst
    REAL, INTENT(INOUT), DIMENSION(3) :: Pst
-   REAL :: Degps
+   REAL, INTENT(OUT) :: Degps
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LSNO   - line number in the opn sequence block of uci
@@ -1683,7 +1864,7 @@ SUBROUTINE pstrxn(Lsno, Dayfg, Messu, Msgfl, Datim, Tmp, Moistm, Soilm, Layid, A
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   REAL :: adsps, cmax, degcon, desps, frac, kadps, kdsps, kf1, n1i, n2i, psad, pscy, pssu, tfrac,&
+   REAL :: adsps, cmax, degcon, desps, frac, kadps, kdsps, kf1, n1i, n2i, psad, pscy, pssu, tfrac, &
          & thadps, thdsps, tps, tpsad, tpssu, xfix, xmax
    CHARACTER(4) :: chstr, ctmp
    CHARACTER(1), DIMENSION(4) :: chstr1
@@ -1883,8 +2064,17 @@ END SUBROUTINE pstrxn
 !     4.2(1).15.1.6
 
 SUBROUTINE pstacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpe, ONLY: &
+         npst, &
+         pscfx1, &
+         pscfx2, &
+         pscfx3, &
+         pscfx4, &
+         pscfx5, &
+         pscfx6, &
+         pssif, &
+         sdpsif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section pest
@@ -1899,9 +2089,6 @@ SUBROUTINE pstacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PEST2 + + +
-
-   INCLUDE 'CPLPE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1954,8 +2141,18 @@ END SUBROUTINE pstacc
 !     4.2(1).15.3.6
 
 SUBROUTINE pstrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpe, ONLY: &
+         npst, &
+         pscfx1, &
+         pscfx2, &
+         pscfx3, &
+         pscfx4, &
+         pscfx5, &
+         pscfx6, &
+         pssif, &
+         sdpsif, &
+         totps
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -1969,9 +2166,6 @@ SUBROUTINE pstrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PEST2 + + +
-
-   INCLUDE 'CPLPE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

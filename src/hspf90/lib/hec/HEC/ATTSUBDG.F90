@@ -1,5 +1,5 @@
 SUBROUTINE attsub(Cdfalt, Cdfsub, Ndfalt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

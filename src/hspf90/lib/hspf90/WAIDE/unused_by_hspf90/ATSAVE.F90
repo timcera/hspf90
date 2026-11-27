@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE svatr1(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Rtcmnd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -111,7 +111,7 @@ END SUBROUTINE svatr1
 
 SUBROUTINE svatr2(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, &
       & Rtcmnd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -222,9 +222,9 @@ SUBROUTINE svatr2(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, At
 END SUBROUTINE svatr2
 
 
-SUBROUTINE svatr3(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, Attr3,&
+SUBROUTINE svatr3(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, Attr3, &
       & Rtcmnd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -342,7 +342,7 @@ END SUBROUTINE svatr3
 
 SUBROUTINE svati2(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, &
       & Rtcmnd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -454,9 +454,9 @@ SUBROUTINE svati2(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, At
 END SUBROUTINE svati2
 
 
-SUBROUTINE svati4(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, Attr3,&
+SUBROUTINE svati4(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, Attr3, &
       & Attr4, Rtcmnd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -579,7 +579,7 @@ END SUBROUTINE svati4
 
 
 SUBROUTINE svatc1(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Lena, Rtcmnd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -693,7 +693,7 @@ END SUBROUTINE svatc1
 
 
 SUBROUTINE svatrm(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntatr, Dsn, Index, Atname, Attrm, Rtcmnd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

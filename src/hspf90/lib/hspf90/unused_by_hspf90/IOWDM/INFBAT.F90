@@ -1,8 +1,8 @@
 !
 
-SUBROUTINE tsflat(wdmsfl, dsn, sfile, ihead, dafmt, beflg, ts, tu, qc, ov, tsfill, bsdate, bedate,&
+SUBROUTINE tsflat(wdmsfl, dsn, sfile, ihead, dafmt, beflg, ts, tu, qc, ov, tsfill, bsdate, bedate, &
       & retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -227,7 +227,7 @@ END SUBROUTINE tsflat
 
 
 SUBROUTINE gfmval(cfmt, buff, valtyp, ival, nrval, rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -495,7 +495,7 @@ END SUBROUTINE gfmval
 
 
 SUBROUTINE fldsep(donfg, parflg, ipos, curfmt, parfmt, parrpt, tfmt, nskip, buff, flen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -594,7 +594,7 @@ END SUBROUTINE fldsep
 
 
 SUBROUTINE parfnd(tfmt, parpos, parfmt, parrpt, parlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

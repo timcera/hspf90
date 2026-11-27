@@ -1,8 +1,9 @@
 !
 
 SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -14,7 +15,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
    !
    ! Local variable declarations
    !
-   INTEGER :: begend, buflen, cnum, delfg, err, flines, fullfg, funit, i, i0, i1, i78, ilen, inum,&
+   INTEGER :: begend, buflen, cnum, delfg, err, flines, fullfg, funit, i, i0, i1, i78, ilen, inum, &
          & iret, j, k, knt, left, lknt, lort, maxatr, olen, pnt, resp, sclu, sgrp, slines, torf
    CHARACTER(1), DIMENSION(1) :: blnk, dash
    INTEGER, DIMENSION(3, 3) :: cval
@@ -26,7 +27,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
    CHARACTER(1), DIMENSION(6, 40) :: sanam
    CHARACTER(1), DIMENSION(118) :: tbuff
    CHARACTER(1), DIMENSION(120) :: txt
-   EXTERNAL chrchr, ctrstr, lensat, prntxi, prntxt, qfclos, qfopen, qrescz, qresp, tbaadd, tbadef,&
+   EXTERNAL chrchr, ctrstr, lensat, prntxi, prntxt, qfclos, qfopen, qrescz, qresp, tbaadd, tbadef, &
          & tbaexc, tbalis, tbalst, tbaout, wmsgtt, zgtret, zipc, zipi, zquiet, zstadq, zstcma
    !
    ! End of declarations
@@ -328,7 +329,7 @@ END SUBROUTINE prwmlv
 
 SUBROUTINE tbadef(Messfl, Sclu, Sgrp, Maxatr, Knt, Pnt, Begend, Saind, Sanam, Salng, Satyp, Sgfd, &
       & Dpla)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -416,7 +417,7 @@ END SUBROUTINE tbadef
 
 SUBROUTINE tbaadd(Messfl, Sclu, Buflen, Maxatr, Begend, Lort, Knt, Pnt, Saind, Sanam, Salng, &
       & Satyp, Sgfd, Dpla)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -566,7 +567,7 @@ END SUBROUTINE tbaadd
 
 SUBROUTINE tbaexc(Messfl, Sclu, Maxatr, Buflen, Lort, Knt, Pnt, Begend, Saind, Sanam, Salng, &
       & Satyp, Sgfd, Dpla)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -693,7 +694,7 @@ SUBROUTINE tbaexc(Messfl, Sclu, Maxatr, Buflen, Lort, Knt, Pnt, Begend, Saind, S
                END DO Loop_2_1
             END IF
             !           show current attributes being tabled in Status
-            CALL tbalst(Messfl, Sclu, Buflen, Maxatr, Knt, Pnt, Lort, Begend, Saind, Sanam, Salng,&
+            CALL tbalst(Messfl, Sclu, Buflen, Maxatr, Knt, Pnt, Lort, Begend, Saind, Sanam, Salng, &
                   & Satyp)
          ELSE
             !           back to main Contents menu
@@ -717,7 +718,7 @@ END SUBROUTINE tbaexc
 
 SUBROUTINE tbalst(Messfl, Sclu, Buflen, Maxatr, Knt, Pnt, Lort, Begend, Saind, Sanam, Salng, &
       & Satyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -924,7 +925,7 @@ END SUBROUTINE tbalst
 
 
 SUBROUTINE lensat(Type, Index, Length, Width)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -984,7 +985,7 @@ END SUBROUTINE lensat
 
 SUBROUTINE tbaout(Wdmsfl, Funit, Torf, Buflen, Begend, Maxatr, Slines, Flines, Head, Knt, Dsncnt, &
       & Dsnbuf, Saind, Satyp, Salng, Sawid, Sapnt, Sgfd, Dpla)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1217,7 +1218,7 @@ END SUBROUTINE tbaout
 
 SUBROUTINE tbalis(Messfl, Sclu, Wdmsfl, Dsncnt, Dsnbuf, Fullfg, Knt, Maxatr, Begend, Saind, Torf, &
       & Funit, Headr, Slines, Flines)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

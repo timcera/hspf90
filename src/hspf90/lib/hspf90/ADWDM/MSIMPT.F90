@@ -1,16 +1,16 @@
 !
 
 SUBROUTINE prwmsi(wdmsfl, sucifl, clu, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Import message file clusters (data sets)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: sucifl
-   INTEGER :: clu
-   INTEGER :: retcod
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: sucifl
+   INTEGER, INTENT(IN) :: clu
+   INTEGER, INTENT(OUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -46,7 +46,7 @@ SUBROUTINE prwmsi(wdmsfl, sucifl, clu, retcod)
    DATA i4, i5, i40/4, 5, 40/
    DATA blnk, cgrou/" ", "#", "G", "R", "O", "U"/
    DATA chtyp, chclas/"T", "Y", "P", "E", "C", "L", "A", "S", "S"/
-   DATA cltyp/"P", "R", "M", "1", "P", "R", "M", "2", "T", "E", "X", "T", "M", "E", "N", "U", "F",&
+   DATA cltyp/"P", "R", "M", "1", "P", "R", "M", "2", "T", "E", "X", "T", "M", "E", "N", "U", "F", &
          &"I", "L", "E"/
 
    !  + + + EXTERNALS + + +
@@ -187,17 +187,17 @@ END SUBROUTINE prwmsi
 
 
 SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Import 1-dimensional and 2-dimensional type groups.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: clu
-   INTEGER :: gnum
-   INTEGER :: sucifl
-   INTEGER :: class
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: clu
+   INTEGER, INTENT(IN) :: gnum
+   INTEGER, INTENT(IN) :: sucifl
+   INTEGER, INTENT(IN) :: class
    CHARACTER(40), INTENT(OUT) :: obuff
    INTEGER, INTENT(OUT) :: cont
    INTEGER, INTENT(INOUT) :: retcod
@@ -783,7 +783,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                   END IF
                END IF
             ELSE IF (ibuff(1:6) == "_ONOFF" .OR. ibuff(1:5) == "_ONON" .OR. ibuff(1:6) == &
-                     "_OFFON" .OR.&
+                     "_OFFON" .OR. &
                      & ibuff(1:7) == "_OFFOFF") THEN
                !              option conditionals for other option fields
                IF (ftyp/=5) THEN
@@ -1283,16 +1283,16 @@ END SUBROUTINE prmspa
 
 
 SUBROUTINE prmsti(wdmsfl, clu, gnum, sucifl, obuff, cont, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Import text type group.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: clu
-   INTEGER :: gnum
-   INTEGER :: sucifl
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: clu
+   INTEGER, INTENT(IN) :: gnum
+   INTEGER, INTENT(IN) :: sucifl
    CHARACTER(40), INTENT(OUT) :: obuff
    INTEGER, INTENT(OUT) :: cont
    INTEGER, INTENT(OUT) :: retcod
@@ -1416,16 +1416,16 @@ END SUBROUTINE prmsti
 
 
 SUBROUTINE prmsmi(wdmsfl, clu, gnum, sucifl, obuff, cont, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Import menu type group.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: clu
-   INTEGER :: gnum
-   INTEGER :: sucifl
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: clu
+   INTEGER, INTENT(IN) :: gnum
+   INTEGER, INTENT(IN) :: sucifl
    CHARACTER(40), INTENT(OUT) :: obuff
    INTEGER, INTENT(OUT) :: cont
    INTEGER, INTENT(OUT) :: retcod
@@ -1567,7 +1567,7 @@ SUBROUTINE prmsmi(wdmsfl, clu, gnum, sucifl, obuff, cont, retcod)
                   WRITE(99, 99002) tbuff
                   WRITE(99, 99003) lnlin
                   99003 FORMAT(" the $SCREEN directive.  The following ", &
-                        "directive appears in line ",&
+                        "directive appears in line ", &
                         & i4)
                   tbuff = "Directive is >> " // ibuff(1:62)
                   WRITE(99, 99002) tbuff
@@ -1808,16 +1808,16 @@ END SUBROUTINE prmsmi
 
 
 SUBROUTINE prmsfi(wdmsfl, clu, gnum, sucifl, obuff, cont, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Import file type group.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: clu
-   INTEGER :: gnum
-   INTEGER :: sucifl
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: clu
+   INTEGER, INTENT(IN) :: gnum
+   INTEGER, INTENT(IN) :: sucifl
    CHARACTER(40), INTENT(OUT) :: obuff
    INTEGER, INTENT(OUT) :: cont
    INTEGER, INTENT(OUT) :: retcod
@@ -2031,20 +2031,20 @@ END SUBROUTINE prmsfi
 
 
 SUBROUTINE prmsit(sucifl, wdmsfl, clu, gnum, class, id, order, ilen, ibuf1, nxtfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Put text from any ID of information on WDM file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: ilen
    INTEGER, INTENT(IN) :: sucifl
-   INTEGER :: wdmsfl
-   INTEGER :: clu
-   INTEGER :: gnum
-   INTEGER :: class
-   INTEGER :: id
-   INTEGER :: order
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: clu
+   INTEGER, INTENT(IN) :: gnum
+   INTEGER, INTENT(IN) :: class
+   INTEGER, INTENT(IN) :: id
+   INTEGER, INTENT(IN) :: order
+   INTEGER, INTENT(IN) :: ilen
    CHARACTER(1), INTENT(INOUT), DIMENSION(ilen) :: ibuf1
    INTEGER, INTENT(INOUT) :: nxtfg
 
@@ -2100,7 +2100,7 @@ SUBROUTINE prmsit(sucifl, wdmsfl, clu, gnum, class, id, order, ilen, ibuf1, nxtf
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(256A1)
       IF (ibuf1(1) == "$" .OR. ibuf1(1) == "#" .OR. ibuf1(1) == "_" .OR. strfnd(i10, ibuf1, i5, &
-            cend)/=0)&
+            cend)/=0) &
             & THEN
          !        done with this info
          nxtfg = 1
@@ -2115,14 +2115,14 @@ END SUBROUTINE prmsit
 
 
 SUBROUTINE fspars(fsptxt, cstat, cacces, cform, irecl, names, wdmflg, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Parse _VALID subdirective for a File type data field
    !  into file elements needed to perform Open.
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(*) :: fsptxt
+   CHARACTER(*), INTENT(IN) :: fsptxt
    CHARACTER(7), INTENT(OUT) :: cstat
    CHARACTER(10), INTENT(INOUT) :: cacces
    CHARACTER(11), INTENT(OUT) :: cform

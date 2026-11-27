@@ -1,15 +1,15 @@
 !
 
 SUBROUTINE prntxt(Umesfl, Sclu, Sgrp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -45,7 +45,7 @@ END SUBROUTINE prntxt
 
 
 SUBROUTINE pmxtxt(Umesfl, Sclu, Sgrp, Maxlin, Scnini)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
@@ -53,11 +53,11 @@ SUBROUTINE pmxtxt(Umesfl, Sclu, Sgrp, Maxlin, Scnini)
    !  to continue.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Maxlin
-   INTEGER :: Scnini
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Maxlin
+   INTEGER, INTENT(IN) :: Scnini
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -94,17 +94,17 @@ END SUBROUTINE pmxtxt
 
 
 SUBROUTINE prtxlc(Umesfl, Sclu, Sgrp, Lincnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
    !  It also returns LINCNT, the number of lines printed.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Lincnt
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(INOUT) :: Lincnt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -141,7 +141,7 @@ END SUBROUTINE prtxlc
 
 
 SUBROUTINE pmxcnt(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Lincnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
@@ -149,12 +149,12 @@ SUBROUTINE pmxcnt(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Lincnt)
    !  to continue.  It also returns the number of lines printed.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Maxlin
-   INTEGER :: Scnini
-   INTEGER :: Lincnt
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Maxlin
+   INTEGER, INTENT(IN) :: Scnini
+   INTEGER, INTENT(INOUT) :: Lincnt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -194,7 +194,7 @@ END SUBROUTINE pmxcnt
 
 
 SUBROUTINE pmxcnw(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Lincnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
@@ -202,10 +202,10 @@ SUBROUTINE pmxcnw(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Lincnt)
    !  to continue.  It also returns the number of lines printed.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Maxlin
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Maxlin
    INTEGER, INTENT(IN) :: Scnini
    INTEGER, INTENT(IN) :: Iwrt
    INTEGER, INTENT(INOUT) :: Lincnt
@@ -287,16 +287,16 @@ END SUBROUTINE pmxcnw
 
 
 SUBROUTINE prntxi(Umesfl, Sclu, Sgrp, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal with
    !  an integer value appended to the end of the first line.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
    INTEGER, INTENT(IN) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -338,8 +338,8 @@ END SUBROUTINE prntxi
 
 
 SUBROUTINE pmxtxi(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Inum, Ival)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
@@ -348,14 +348,14 @@ SUBROUTINE pmxtxi(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Inum, Ival)
    !  to continue.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Maxlin
+   INTEGER, INTENT(IN) :: Scnini
+   INTEGER, INTENT(IN) :: Iwrt
    INTEGER, INTENT(IN) :: Inum
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Maxlin
-   INTEGER :: Scnini
-   INTEGER :: Iwrt
-   INTEGER, DIMENSION(Inum) :: Ival
+   INTEGER, DIMENSION(Inum), INTENT(IN) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -410,16 +410,16 @@ END SUBROUTINE pmxtxi
 
 
 SUBROUTINE prntxr(Umesfl, Sclu, Sgrp, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal with
    !  an decimal value appended to the end of the first line.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
    REAL, INTENT(IN) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -461,8 +461,8 @@ END SUBROUTINE prntxr
 
 
 SUBROUTINE pmxtxr(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Rnum, Rval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
@@ -471,14 +471,14 @@ SUBROUTINE pmxtxr(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Rnum, Rval)
    !  to continue.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Maxlin
+   INTEGER, INTENT(IN) :: Scnini
+   INTEGER, INTENT(IN) :: Iwrt
    INTEGER, INTENT(IN) :: Rnum
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Maxlin
-   INTEGER :: Scnini
-   INTEGER :: Iwrt
-   REAL, DIMENSION(Rnum) :: Rval
+   REAL, DIMENSION(Rnum), INTENT(IN) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -532,17 +532,17 @@ END SUBROUTINE pmxtxr
 
 
 SUBROUTINE prntxd(Umesfl, Sclu, Sgrp, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal with
    !  a double precision value appended to the end of the first line.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
    REAL(KIND=REAL64), INTENT(IN) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -584,8 +584,8 @@ END SUBROUTINE prntxd
 
 
 SUBROUTINE pmxtxd(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Dnum, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
@@ -594,14 +594,14 @@ SUBROUTINE pmxtxd(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Dnum, Dval)
    !  to continue.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Maxlin
+   INTEGER, INTENT(IN) :: Scnini
+   INTEGER, INTENT(IN) :: Iwrt
    INTEGER, INTENT(IN) :: Dnum
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Maxlin
-   INTEGER :: Scnini
-   INTEGER :: Iwrt
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Dval
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(IN) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -655,7 +655,7 @@ END SUBROUTINE pmxtxd
 
 
 SUBROUTINE prntxa(Umesfl, Sclu, Sgrp, Clen, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal
@@ -663,11 +663,11 @@ SUBROUTINE prntxa(Umesfl, Sclu, Sgrp, Clen, Cval)
    !  end of the first line.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
    INTEGER, INTENT(IN) :: Clen
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   CHARACTER(1), DIMENSION(Clen) :: Cval
+   CHARACTER(1), DIMENSION(Clen), INTENT(IN) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -709,8 +709,8 @@ END SUBROUTINE prntxa
 
 
 SUBROUTINE pmxtxa(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Cnum, Clen, Cval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
@@ -719,15 +719,15 @@ SUBROUTINE pmxtxa(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Iwrt, Cnum, Clen, Cval)
    !  to continue.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Maxlin
+   INTEGER, INTENT(IN) :: Scnini
+   INTEGER, INTENT(IN) :: Iwrt
    INTEGER, INTENT(IN) :: Cnum
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Maxlin
-   INTEGER :: Scnini
-   INTEGER :: Iwrt
-   INTEGER, DIMENSION(Cnum) :: Clen
-   CHARACTER(1), DIMENSION(*) :: Cval
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   CHARACTER(1), DIMENSION(*), INTENT(IN) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing text to print
@@ -782,8 +782,8 @@ END SUBROUTINE pmxtxa
 
 SUBROUTINE pmxtxm(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Onum, Otyp, Iwrt, Ival, Rval, Dval, Clen, &
       & Cval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a terminal.
@@ -792,19 +792,19 @@ SUBROUTINE pmxtxm(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Onum, Otyp, Iwrt, Ival, Rv
    !  MAXLIN lines to be sure its ok to continue.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Onum
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Maxlin
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Maxlin
    INTEGER, INTENT(IN) :: Scnini
-   INTEGER, DIMENSION(Onum) :: Otyp
+   INTEGER, INTENT(IN) :: Onum
+   INTEGER, DIMENSION(Onum), INTENT(IN) :: Otyp
    INTEGER, INTENT(IN) :: Iwrt
-   INTEGER, DIMENSION(*) :: Ival
-   REAL, DIMENSION(*) :: Rval
-   REAL(KIND=REAL64), DIMENSION(*) :: Dval
-   INTEGER, DIMENSION(*) :: Clen
-   CHARACTER(1), DIMENSION(*) :: Cval
+   INTEGER, DIMENSION(*), INTENT(IN) :: Ival
+   REAL, DIMENSION(*), INTENT(IN) :: Rval
+   REAL(KIND=REAL64), DIMENSION(*), INTENT(IN) :: Dval
+   INTEGER, DIMENSION(*), INTENT(IN) :: Clen
+   CHARACTER(1), DIMENSION(*), INTENT(IN) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number for WDM file
@@ -901,18 +901,18 @@ END SUBROUTINE pmxtxm
 
 
 SUBROUTINE pmxupd(Messfl, Sclu, Sgrp, Init, Ilen, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  display update of a screen generated by PMXTXI
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
    INTEGER, INTENT(IN) :: Init
-   INTEGER, DIMENSION(2) :: Ilen
-   INTEGER, DIMENSION(2) :: Ival
+   INTEGER, DIMENSION(2), INTENT(IN) :: Ilen
+   INTEGER, DIMENSION(2), INTENT(IN) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file
@@ -982,7 +982,7 @@ SUBROUTINE pmxupd(Messfl, Sclu, Sgrp, Init, Ilen, Ival)
       CALL zbldwr(len, tbuff, i1, i1, j)
       IF (len < 78) THEN
          !        offset integer positions for centering
-         ioff = (78 - len) / 2 + 1.51
+         ioff = INT((78 - len) / 2 + 1.51, KIND=KIND(ioff))
          ip1 = ip1 + ioff
          ip2 = ip2 + ioff
       END IF

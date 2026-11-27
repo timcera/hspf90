@@ -1,5 +1,5 @@
 SUBROUTINE wait(I1, I2, I3)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

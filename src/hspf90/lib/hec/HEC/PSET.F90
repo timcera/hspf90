@@ -1,15 +1,14 @@
 SUBROUTINE pset(Cinstr, Cpram, Npram)
-   IMPLICIT NONE
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PINT.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
+   USE hec_plot_state, ONLY: LPsetp
+   USE hec_pchar_state
+   USE hec_pint_state
+   USE hec_plflag_state
+   USE hec_pnums_state
+   USE hec_pfiles_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: LPsetp
-   COMMON /plset / LPsetp
    !
    ! Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE gisrea(File, Rdbfg, Expfg, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    INCLUDE 'CGISIN.INC'
    !
@@ -316,7 +316,7 @@ SUBROUTINE gisrea(File, Rdbfg, Expfg, Retcod)
 
 
 SUBROUTINE rdbexp(Itype, Chr1, Chr120)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -467,7 +467,7 @@ END SUBROUTINE rdbexp
 
 SUBROUTINE setuci(Ioutle, Iresmf, Irunfg, Ispout, Iunit, Isdati, Iedati, Irninf, Iwdmfl, Iscen, &
       & Iwname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -533,7 +533,7 @@ END SUBROUTINE setuci
 
 
 SUBROUTINE setrat(Fin1)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -592,7 +592,7 @@ SUBROUTINE setrat(Fin1)
          !           use new record if array of MAXROW not reached
          READ(line, *, ERR=100)(RAt(i, j, k), k = 1, 4)
          IF (j == 1 .AND. RAt(i, j, 4) > 1E-9) WRITE(99, *) &
-               "WARNING: Discharge for first row should"&
+               "WARNING: Discharge for first row should" &
                & , " be zero for HSPF FTABLEs."
          NUmrow(i) = j
          j = j + 1
@@ -610,7 +610,7 @@ END SUBROUTINE setrat
 
 
 SUBROUTINE ucrini
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Local variable declarations
@@ -727,7 +727,7 @@ END SUBROUTINE ucrini
 
 
 SUBROUTINE ucpext(Inumex, Iextsr, Iraext, Icexts)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -774,7 +774,7 @@ END SUBROUTINE ucpext
 
 
 SUBROUTINE ucplin(Indsni, Idsnin, Iareai)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -817,7 +817,7 @@ END SUBROUTINE ucplin
 
 
 SUBROUTINE ucpout(Inr, Iout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -858,7 +858,7 @@ END SUBROUTINE ucpout
 
 SUBROUTINE ucprch(Inr, Icrch, Irchme, Ilen, Idelth, Iupele, Idnele, Iuplat, Iuplon, Idnlat, &
       & Idnlon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -924,7 +924,7 @@ END SUBROUTINE ucprch
 
 
 SUBROUTINE ucpcon(Inrc, Ir2r)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -964,7 +964,7 @@ END SUBROUTINE ucpcon
 
 
 SUBROUTINE ucplan(Inlu, Icland, Ilandp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -1006,7 +1006,7 @@ END SUBROUTINE ucplan
 
 
 SUBROUTINE ucpare(Inlu, Inr, Iarea)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -1048,7 +1048,7 @@ END SUBROUTINE ucpare
 
 
 SUBROUTINE ucpmet(Inmet, Inevap, Ipe, Icmets)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -1093,7 +1093,7 @@ END SUBROUTINE ucpmet
 
 
 SUBROUTINE ucprat(Imxrow, Inrat, Inumr, Iarea, Irat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations

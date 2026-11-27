@@ -1,16 +1,15 @@
 !     SUBROUTINE ZCLOS6 ( IFLTAB)
 
 SUBROUTINE zclose(Ifltab)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSBZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: IWord
+   USE hec_zdsskz_state
+   USE hec_zdssbz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Dummy argument declarations
    !
@@ -86,7 +85,7 @@ SUBROUTINE zclose(Ifltab)
          & deads
    99002 FORMAT(t5, "-----DSS---ZCLOSE Unit:", i4, ",   File: ", a, /, t16, &
          "Pointer Utilization:", &
-         & f6.2, /, t16, "Number of Records:", i7, /, t16, "File Size:", f9.1, 2X, "Kbytes", /,&
+         & f6.2, /, t16, "Number of Records:", i7, /, t16, "File Size:", f9.1, 2X, "Kbytes", /, &
          & t16, "Percent Inactive: ", f5.1)
 
    !     Close the file

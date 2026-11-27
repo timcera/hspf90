@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE uciwrt(Outfl, Wrtfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,9 +1,9 @@
 SUBROUTINE zspd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2type, Values, &
       & Clabel, Label, Iuhead, Nuhead, Iplan, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSBF.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssmz_state
+   USE hec_zdssbf_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

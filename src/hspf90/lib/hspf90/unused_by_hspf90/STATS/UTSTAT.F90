@@ -2,7 +2,7 @@
 !
 
 FUNCTION srmax(Nval, X)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -44,7 +44,7 @@ END FUNCTION srmax
 !!proprietary or closed source code
 
 FUNCTION srmin(Nval, X)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -86,7 +86,7 @@ END FUNCTION srmin
 !!proprietary or closed source code
 
 FUNCTION simax(Nval, Ix)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -127,7 +127,7 @@ END FUNCTION simax
 !!proprietary or closed source code
 
 FUNCTION simin(Nval, Ix)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -168,8 +168,9 @@ END FUNCTION simin
 !!proprietary or closed source code
 
 FUNCTION sdmax(Nval, Dx)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -211,8 +212,9 @@ END FUNCTION sdmax
 !!proprietary or closed source code
 
 FUNCTION sdmin(Nval, Dx)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -254,7 +256,7 @@ END FUNCTION sdmin
 !!proprietary or closed source code
 
 FUNCTION wilfrt(Sku, Zeta, Errflg)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -344,7 +346,7 @@ END FUNCTION wilfrt
 !!proprietary or closed source code
 
 SUBROUTINE wilfrv(Sku, Zeta, Nz, Errflg)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -434,7 +436,7 @@ END SUBROUTINE wilfrv
 !!proprietary or closed source code
 
 SUBROUTINE wilfrs(Sk, G, H, A, B, Errflg)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -488,9 +490,9 @@ SUBROUTINE wilfrs(Sk, G, H, A, B, Errflg)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA nroz/40/
-   DATA half1/0.0, 0.250000, 0.500000, 0.750000, 1.000000, 1.250000, 1.500000, 1.750000, 2.000000,&
-         & 2.250000, 2.500000, 2.750000, 3.000000, 3.250000, 3.500000, 3.750000, 4.000000, 4.250000&
-         , &
+   DATA half1/0.0, 0.250000, 0.500000, 0.750000, 1.000000, 1.250000, 1.500000, 1.750000, 2.000000, &
+         2.250000, &
+         & 2.500000, 2.750000, 3.000000, 3.250000, 3.500000, 3.750000, 4.000000, 4.250000, &
          & 4.500000, 4.750000, 5.000000, 5.250000, 5.500000, 5.750000, 6.000000, 6.250000, 6.500000&
          , &
          & 6.750000, 7.000000, 7.250000, 7.500000, 7.750000, 8.000000, 8.250000, 8.500000, 8.750000&
@@ -501,18 +503,18 @@ SUBROUTINE wilfrs(Sk, G, H, A, B, Errflg)
          & -0.017528, -0.025476, -0.033609, -0.042434, -0.050525, -0.058192, -0.065221, &
          & -0.071410, -0.076638, -0.080655, -0.083349, -0.084584, -0.084203, -0.082089, &
          & -0.078126, -0.072165, -0.064188, -0.054059, -0.041633, -0.027005, -0.010188/
-   DATA half2/0.0, 0.004614, 0.009159, 0.013553, 0.017753, 0.021764, 0.025834, 0.030406, 0.035710,&
-         & 0.041730, 0.048321, 0.055309, 0.062538, 0.069873, 0.077334, 0.084682, 0.091926, 0.099028&
-         , &
+   DATA half2/0.0, 0.004614, 0.009159, 0.013553, 0.017753, 0.021764, 0.025834, 0.030406, 0.035710, &
+         0.041730, &
+         & 0.048321, 0.055309, 0.062538, 0.069873, 0.077334, 0.084682, 0.091926, 0.099028, &
          & 0.105967, 0.112695, 0.119245, 0.106551, 0.095488, 0.085671, 0.076990, 0.069290, 0.062443&
          , &
          & 0.056349, 0.050908, 0.046047, 0.041702, 0.037815, 0.034339, 0.031229, 0.028445, 0.025964&
          , &
          & 0.023753, 0.021782, 0.020043, 0.018528, 0.0, 0.0, -0.000001, -0.000004, -0.000021, &
          & -0.000075, -0.000190, -0.000326, -0.000317, 0.000116, 0.000434, 0.000116, &
-         & -0.000464, -0.000981, -0.001165, -0.000743, 0.000435, 0.002479, 0.005462, 0.009353,&
-         & 0.014206, 0.019964, 0.026829, 0.034307, 0.042495, 0.051293, 0.060593, 0.070324, 0.080332&
-         , &
+         & -0.000464, -0.000981, -0.001165, -0.000743, 0.000435, 0.002479, 0.005462, 0.009353, &
+         0.014206, &
+         0.019964, 0.026829, 0.034307, 0.042495, 0.051293, 0.060593, 0.070324, 0.080332, &
          & 0.090532, 0.100831, 0.111114, 0.121283, 0.131245, 0.140853, 0.150120, 0.158901, 0.167085&
          , &
          & 0.174721, 0.181994/
@@ -565,7 +567,7 @@ END SUBROUTINE wilfrs
 !!proprietary or closed source code
 
 FUNCTION stutp(X, Ndf)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -684,7 +686,7 @@ END FUNCTION stutp
 !!proprietary or closed source code
 
 FUNCTION hartp1(Shk, V)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -764,7 +766,7 @@ END FUNCTION hartp1
 !!proprietary or closed source code
 
 FUNCTION hartak(P, V)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -835,7 +837,7 @@ END FUNCTION hartak
 !!proprietary or closed source code
 
 FUNCTION hartap(Shk, V)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -906,7 +908,7 @@ END FUNCTION hartap
 !!proprietary or closed source code
 
 SUBROUTINE stvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
 
    !     + + + PURPOSE + + +
    !     Dummy routine to include unix what version information for the
@@ -925,7 +927,7 @@ END SUBROUTINE stvrsn
 !!proprietary or closed source code
 
 FUNCTION hartp(Shk, V)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -971,7 +973,7 @@ END FUNCTION hartp
 !!proprietary or closed source code
 
 FUNCTION hartp2(Shk, V)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

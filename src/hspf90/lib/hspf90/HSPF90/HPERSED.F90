@@ -1,6 +1,35 @@
 SUBROUTINE psedmt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplse, ONLY: &
+         affix, &
+         cover, &
+         coverm, &
+         crvfg, &
+         csnofg, &
+         delt, &
+         delt60, &
+         dets, &
+         drydfg, &
+         jger, &
+         jrer, &
+         jser, &
+         kger, &
+         krer, &
+         kser, &
+         messu, &
+         ncanpy, &
+         nvsi, &
+         nvsim, &
+         pwatfg, &
+         sdif, &
+         sdopfg, &
+         sedpm1, &
+         smpf, &
+         stcap, &
+         surs, &
+         uunits, &
+         vsivfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for section sedmnt
@@ -11,10 +40,6 @@ SUBROUTINE psedmt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SEDMNT1 + + +
-
-   INCLUDE 'CPLSE.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -136,8 +161,60 @@ END SUBROUTINE psedmt
 !     4.2(1).4
 
 SUBROUTINE sedmnt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplse, ONLY: &
+         affix, &
+         cover, &
+         coverm, &
+         covmfp, &
+         crvfg, &
+         csnofg, &
+         datim, &
+         day, &
+         dayfg, &
+         delt, &
+         delt60, &
+         det, &
+         dets, &
+         drydfg, &
+         ivl1, &
+         jger, &
+         jrer, &
+         jser, &
+         kger, &
+         krer, &
+         kser, &
+         lsno, &
+         messu, &
+         mon, &
+         msgfl, &
+         ncanpy, &
+         ndays, &
+         nvsi, &
+         nvsim, &
+         nxtmon, &
+         precfp, &
+         pwatfg, &
+         rainf, &
+         rnffp, &
+         scrsd, &
+         sdopfg, &
+         slsdfp, &
+         slsed, &
+         smpf, &
+         snocfp, &
+         snocov, &
+         snowfg, &
+         sofp, &
+         sosed, &
+         ssfp, &
+         stcap, &
+         suro, &
+         surs, &
+         vsivfg, &
+         wssd
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Produce and remove sediment from the land surface
@@ -148,9 +225,6 @@ SUBROUTINE sedmnt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SEDMNT2 + + +
-
-   INCLUDE 'CPLSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -301,7 +375,7 @@ END SUBROUTINE sedmnt
 !     4.2(1).4.4
 
 SUBROUTINE atach(Affix, Dets)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate attachment or compaction of detached sediment on the
@@ -349,7 +423,7 @@ END SUBROUTINE atach
 
 SUBROUTINE detach(Dayfg, Crvfg, Coverm, Mon, Nxtmon, Day, Ndays, Rain, Csnofg, Snocov, Delt60, &
       & Smpf, Krer, Jrer, Ncanpy, Cover, Dets, Det)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Detach soil by rainfall
@@ -467,8 +541,12 @@ END SUBROUTINE detach
 !     4.2(1).15.1.3
 
 SUBROUTINE sdacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplse, ONLY: &
+         sdcf1, &
+         sdcf3, &
+         sdif, &
+         slsdfp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section sedmnt
@@ -483,9 +561,6 @@ SUBROUTINE sdacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SEDMNT2 + + +
-
-   INCLUDE 'CPLSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -520,8 +595,20 @@ END SUBROUTINE sdacc
 !     4.2(1).15.2.4
 
 SUBROUTINE sdprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplse, ONLY: &
+         bflag, &
+         cover, &
+         datim, &
+         dets, &
+         lsno, &
+         ncanpy, &
+         pflag, &
+         sdcf1, &
+         sdcf3, &
+         sdif, &
+         slsdfp, &
+         sosed
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units
@@ -531,10 +618,10 @@ SUBROUTINE sdprt(Unitfg, Lev, Printu, Binu)
    !     sdcf3 apart from dropping the dimension lev for fluxes
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
    INTEGER, INTENT(IN) :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -544,9 +631,6 @@ SUBROUTINE sdprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SEDMNT2 + + +
-
-   INCLUDE 'CPLSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -773,8 +857,12 @@ END SUBROUTINE sdprt
 !     4.2(1).15.3.3
 
 SUBROUTINE sdrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplse, ONLY: &
+         sdcf1, &
+         sdcf3, &
+         sdif, &
+         slsdfp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -788,9 +876,6 @@ SUBROUTINE sdrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SEDMNT2 + + +
-
-   INCLUDE 'CPLSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -825,7 +910,7 @@ END SUBROUTINE sdrst
 !     4.2(1).4.2
 
 SUBROUTINE sosed1(Suro, Surs, Delt60, Kser, Jser, Kger, Jger, Dets, Wssd, Scrsd, Sosed, Stcap)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Warning,  this method of computing sediment removal contains a
@@ -929,7 +1014,7 @@ END SUBROUTINE sosed1
 !     4.2(1).4.3
 
 SUBROUTINE sosed2(Suro, Delt60, Kser, Jser, Kger, Jger, Dets, Wssd, Scrsd, Sosed, Stcap)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Warning,  this method of computing sediment removal has not
@@ -1021,8 +1106,21 @@ END SUBROUTINE sosed2
 !     4.2(1).14.3
 
 SUBROUTINE sedtpb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplse, ONLY: &
+         csdfp, &
+         det, &
+         detfp, &
+         ivl1, &
+         nvsi, &
+         nvsifp, &
+         scrsd, &
+         sosdfp, &
+         sosed, &
+         wsdfp, &
+         wssd
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section SEDMNT.
@@ -1033,9 +1131,6 @@ SUBROUTINE sedtpb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SEDMNT2 + + +
-
-   INCLUDE 'CPLSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1070,8 +1165,18 @@ END SUBROUTINE sedtpb
 !     4.2(1).13.4
 
 SUBROUTINE sedtpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplse, ONLY: &
+         cover, &
+         covrfp, &
+         dets, &
+         detsfp, &
+         ivl1, &
+         ncanpy, &
+         stcap, &
+         stcfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section SEDMNT.
@@ -1082,9 +1187,6 @@ SUBROUTINE sedtpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SEDMNT2 + + +
-
-   INCLUDE 'CPLSE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

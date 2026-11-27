@@ -1,26 +1,26 @@
 SUBROUTINE firstp(Outlev, Uunits, Delt60, Gnum, Gsub, Gnvals, Num, Subbas, Nvals, Cnum, Bnum, &
       & Lsno, Messu, Msgfl, Wcount, Gparm, Sparm, Uparm, Lparm, Aparm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process reaction parameters required for first-order kinetics
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Gnvals
-   INTEGER, INTENT(IN) :: Nvals
    INTEGER, INTENT(IN) :: Outlev
    INTEGER, INTENT(IN) :: Uunits
    REAL, INTENT(IN) :: Delt60
    INTEGER, INTENT(IN) :: Gnum
    INTEGER, INTENT(IN) :: Gsub
+   INTEGER, INTENT(IN) :: Gnvals
    INTEGER, INTENT(IN) :: Num
    INTEGER, INTENT(IN) :: Subbas
+   INTEGER, INTENT(IN) :: Nvals
    INTEGER, INTENT(IN) :: Cnum
    INTEGER, INTENT(IN) :: Bnum
    INTEGER, INTENT(IN) :: Lsno
    INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Msgfl
-   INTEGER, INTENT(IN) :: Wcount
+   INTEGER, INTENT(INOUT) :: Wcount
    REAL, INTENT(IN), DIMENSION(Gnvals) :: Gparm
    REAL, INTENT(INOUT), DIMENSION(Nvals) :: Sparm
    REAL, INTENT(INOUT), DIMENSION(Nvals) :: Uparm
@@ -124,24 +124,24 @@ END SUBROUTINE firstp
 
 SUBROUTINE fsttab(Tnum, Tsub, Nvals, Uunits, Delt60, Cnum, Bnum, Lsno, Messu, Msgfl, Layid, &
       & Wcount, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process a table containing first-order reaction parameters
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nvals
-   INTEGER :: Tnum
-   INTEGER :: Tsub
-   INTEGER :: Uunits
+   INTEGER, INTENT(IN) :: Tnum
+   INTEGER, INTENT(IN) :: Tsub
+   INTEGER, INTENT(IN) :: Nvals
+   INTEGER, INTENT(IN) :: Uunits
    REAL, INTENT(IN) :: Delt60
    INTEGER, INTENT(IN) :: Cnum
    INTEGER, INTENT(IN) :: Bnum
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
    CHARACTER(4), INTENT(IN) :: Layid
-   INTEGER :: Wcount
+   INTEGER, INTENT(INOUT) :: Wcount
    REAL, INTENT(INOUT), DIMENSION(Nvals) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -240,7 +240,7 @@ END SUBROUTINE fsttab
 
 SUBROUTINE plntpm(Messu, Vutfg, Num1, Uunits, Delt60, Outlev, Num2, Kpl, Skplm, Ukplm, Lkplm, &
       & Akplm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process plant uptake parameters
@@ -248,11 +248,11 @@ SUBROUTINE plntpm(Messu, Vutfg, Num1, Uunits, Delt60, Outlev, Num2, Kpl, Skplm, 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Vutfg
-   INTEGER :: Num1
-   INTEGER :: Uunits
+   INTEGER, INTENT(IN) :: Num1
+   INTEGER, INTENT(IN) :: Uunits
    REAL, INTENT(IN) :: Delt60
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Num2
+   INTEGER, INTENT(IN) :: Num2
    REAL, INTENT(INOUT), DIMENSION(4) :: Kpl
    REAL, INTENT(INOUT), DIMENSION(12) :: Skplm
    REAL, INTENT(INOUT), DIMENSION(12) :: Ukplm
@@ -339,7 +339,7 @@ END SUBROUTINE plntpm
 
 SUBROUTINE svalp(Outlev, Messu, Uunits, Gnum, Gsub, Num, Subbas, Gparm, Sparm, Uparm, Lparm, &
       & Aparm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process parameters required for single-valued freundlich
@@ -348,16 +348,16 @@ SUBROUTINE svalp(Outlev, Messu, Uunits, Gnum, Gsub, Num, Subbas, Gparm, Sparm, U
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Outlev
    INTEGER, INTENT(IN) :: Messu
-   INTEGER :: Uunits
-   INTEGER :: Gnum
-   INTEGER :: Gsub
-   INTEGER :: Num
+   INTEGER, INTENT(IN) :: Uunits
+   INTEGER, INTENT(IN) :: Gnum
+   INTEGER, INTENT(IN) :: Gsub
+   INTEGER, INTENT(IN) :: Num
    INTEGER, INTENT(IN) :: Subbas
-   REAL, DIMENSION(1) :: Gparm
-   REAL, DIMENSION(4) :: Sparm
-   REAL, DIMENSION(4) :: Uparm
-   REAL, DIMENSION(4) :: Lparm
-   REAL, DIMENSION(4) :: Aparm
+   REAL, INTENT(INOUT), DIMENSION(1) :: Gparm
+   REAL, INTENT(INOUT), DIMENSION(4) :: Sparm
+   REAL, INTENT(INOUT), DIMENSION(4) :: Uparm
+   REAL, INTENT(INOUT), DIMENSION(4) :: Lparm
+   REAL, INTENT(INOUT), DIMENSION(4) :: Aparm
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     OUTLEV - run interpreter output level
@@ -445,16 +445,16 @@ END SUBROUTINE svalp
 
 
 SUBROUTINE svtab(Tnum, Tsub, Uunits, Cmax, Parm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process a table containing single-valued freundlich reaction
    !     parameters
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Tnum
-   INTEGER :: Tsub
-   INTEGER :: Uunits
+   INTEGER, INTENT(IN) :: Tnum
+   INTEGER, INTENT(IN) :: Tsub
+   INTEGER, INTENT(IN) :: Uunits
    REAL, INTENT(IN) :: Cmax
    REAL, INTENT(INOUT), DIMENSION(4) :: Parm
 
@@ -505,13 +505,13 @@ END SUBROUTINE svtab
 
 
 SUBROUTINE soldat(Uunits, Soilm, Soild)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get data on properties of soil - table-type soil-data
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Uunits
+   INTEGER, INTENT(IN) :: Uunits
    REAL, INTENT(INOUT), DIMENSION(5) :: Soilm
    REAL, INTENT(INOUT), DIMENSION(4) :: Soild
 
@@ -573,27 +573,27 @@ END SUBROUTINE soldat
 
 SUBROUTINE storge(Messu, Outlev, Uunits, Num, Nvals, Headg, Numi, Nvalsi, Sub, Subi, Smat, Umat, &
       & Imat, Lmat, Amat, Tmat, Totmat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input of the initial storages of a material in the soil
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nvals
-   INTEGER :: Nvalsi
    INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER :: Uunits
-   INTEGER :: Num
+   INTEGER, INTENT(IN) :: Uunits
+   INTEGER, INTENT(IN) :: Num
+   INTEGER, INTENT(IN) :: Nvals
    CHARACTER(60), INTENT(IN) :: Headg
-   INTEGER :: Numi
+   INTEGER, INTENT(IN) :: Numi
+   INTEGER, INTENT(IN) :: Nvalsi
    INTEGER, INTENT(INOUT) :: Sub
    INTEGER, INTENT(INOUT) :: Subi
-   REAL, DIMENSION(Nvals) :: Smat
-   REAL, DIMENSION(Nvals) :: Umat
-   REAL, DIMENSION(Nvalsi) :: Imat
-   REAL, DIMENSION(Nvals) :: Lmat
-   REAL, DIMENSION(Nvals) :: Amat
+   REAL, INTENT(INOUT), DIMENSION(Nvals) :: Smat
+   REAL, INTENT(INOUT), DIMENSION(Nvals) :: Umat
+   REAL, INTENT(INOUT), DIMENSION(Nvalsi) :: Imat
+   REAL, INTENT(INOUT), DIMENSION(Nvals) :: Lmat
+   REAL, INTENT(INOUT), DIMENSION(Nvals) :: Amat
    REAL, INTENT(INOUT), DIMENSION(Nvals) :: Tmat
    REAL, INTENT(INOUT) :: Totmat
 
@@ -711,7 +711,7 @@ END SUBROUTINE storge
 
 
 SUBROUTINE topmov(Frac, Sscm, Uscm, Iscm, Tscm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Move solutes with the water in the topsoil (surface and
@@ -834,32 +834,33 @@ END SUBROUTINE topmov
 
 SUBROUTINE agrget(Messu, Msgfl, Datim, Lsno, Sedfg, Mstlfg, Pstfg, Tmpfg, Ivl1, Sosdfp, Mstfp, &
       & Fracfp, Sltfp, Ultfp, Lgtfp, Secnam, Sosed, Mst, Frac, Sltmp, Ultmp, Lgtmp)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get time series required by agri-chemical sections
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Lsno
    INTEGER, INTENT(IN) :: Sedfg
    INTEGER, INTENT(IN) :: Mstlfg
    INTEGER, INTENT(IN) :: Pstfg
    INTEGER, INTENT(IN) :: Tmpfg
-   INTEGER :: Ivl1
-   INTEGER :: Sosdfp
-   INTEGER, DIMENSION(5) :: Mstfp
-   INTEGER, DIMENSION(8) :: Fracfp
+   INTEGER, INTENT(IN) :: Ivl1
+   INTEGER, INTENT(IN) :: Sosdfp
+   INTEGER, INTENT(IN), DIMENSION(5) :: Mstfp
+   INTEGER, INTENT(IN), DIMENSION(8) :: Fracfp
    INTEGER, INTENT(IN) :: Sltfp
    INTEGER, INTENT(IN) :: Ultfp
    INTEGER, INTENT(IN) :: Lgtfp
-   CHARACTER(6) :: Secnam
-   REAL :: Sosed
-   REAL, DIMENSION(5) :: Mst
-   REAL, DIMENSION(8) :: Frac
+   CHARACTER(6), INTENT(IN) :: Secnam
+   REAL, INTENT(OUT) :: Sosed
+   REAL, INTENT(OUT), DIMENSION(5) :: Mst
+   REAL, INTENT(OUT), DIMENSION(8) :: Frac
    REAL, INTENT(OUT) :: Sltmp
    REAL, INTENT(OUT) :: Ultmp
    REAL, INTENT(OUT) :: Lgtmp
@@ -889,8 +890,6 @@ SUBROUTINE agrget(Messu, Msgfl, Datim, Lsno, Sedfg, Mstlfg, Pstfg, Tmpfg, Ivl1, 
    !     LGTMP  - ???
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CMDUM.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp
@@ -961,29 +960,29 @@ END SUBROUTINE agrget
 
 SUBROUTINE iter(Tcm, Moistm, Soilm, Kf, Ni, Xfix, Itmax, Cmid, Layid, Lsno, Messu, Msgfl, Datim, &
       & Fixcap, C, Ecnt, X)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Iterate until a sufficiently close approximation for the adsorbed
    !     and solution values on the freundlich isotherm is reached
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Tcm
-   REAL :: Moistm
-   REAL :: Soilm
+   REAL, INTENT(IN) :: Tcm
+   REAL, INTENT(IN) :: Moistm
+   REAL, INTENT(IN) :: Soilm
    REAL, INTENT(IN) :: Kf
    REAL, INTENT(IN) :: Ni
    REAL, INTENT(IN) :: Xfix
    INTEGER, INTENT(IN) :: Itmax
    CHARACTER(4), INTENT(IN), DIMENSION(5) :: Cmid
    CHARACTER(4), INTENT(IN) :: Layid
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    REAL, INTENT(IN) :: Fixcap
    REAL, INTENT(INOUT) :: C
-   INTEGER :: Ecnt
+   INTEGER, INTENT(INOUT) :: Ecnt
    REAL, INTENT(INOUT) :: X
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1105,7 +1104,7 @@ END SUBROUTINE iter
 
 
 SUBROUTINE sdfrac(Sosed, Slme, Lsno, Datim, Messu, Msgfl, Wcnt1, Wcnt2, Fsd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the fraction of the surface layer that is eroding -
@@ -1113,14 +1112,14 @@ SUBROUTINE sdfrac(Sosed, Slme, Lsno, Datim, Messu, Msgfl, Wcnt1, Wcnt2, Fsd)
    !     tons/acre for the amount of surface layer soil, slme
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Sosed
-   REAL :: Slme
-   INTEGER :: Lsno
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Wcnt1
-   INTEGER :: Wcnt2
+   REAL, INTENT(IN) :: Sosed
+   REAL, INTENT(IN) :: Slme
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Wcnt1
+   INTEGER, INTENT(INOUT) :: Wcnt2
    REAL, INTENT(INOUT) :: Fsd
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1190,7 +1189,7 @@ END SUBROUTINE sdfrac
 
 
 SUBROUTINE submov(Upcm, Flp, Fldp, Fao, Lscm, Ascm, Sscm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Move solutes with the water in the subsurface layers (lower
@@ -1297,30 +1296,30 @@ END SUBROUTINE submov
 
 SUBROUTINE sv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Msgfl, Datim, Itmax, &
       & Cmid, Layid, Cmsu, Ecnt, Cmcy, Cmad)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the adsorption/desorption of chemicals by the
    !     single value freundlich method
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Moistm
-   REAL :: Soilm
-   REAL :: Tcm
-   REAL :: Xfix
+   REAL, INTENT(IN) :: Moistm
+   REAL, INTENT(IN) :: Soilm
+   REAL, INTENT(IN) :: Tcm
+   REAL, INTENT(IN) :: Xfix
    REAL, INTENT(IN) :: Cmax
    REAL, INTENT(IN) :: Xmax
-   REAL :: Kf1
-   REAL :: N1i
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Itmax
-   CHARACTER(4), DIMENSION(5) :: Cmid
-   CHARACTER(4) :: Layid
+   REAL, INTENT(IN) :: Kf1
+   REAL, INTENT(IN) :: N1i
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Itmax
+   CHARACTER(4), INTENT(IN), DIMENSION(5) :: Cmid
+   CHARACTER(4), INTENT(IN) :: Layid
    REAL, INTENT(INOUT) :: Cmsu
-   INTEGER :: Ecnt
+   INTEGER, INTENT(INOUT) :: Ecnt
    REAL, INTENT(OUT) :: Cmcy
    REAL, INTENT(INOUT) :: Cmad
 
@@ -1443,7 +1442,7 @@ END SUBROUTINE sv
 
 
 SUBROUTINE firord(Tmp, Moistm, Kds, Kad, Thkds, Thkad, Cmsu, Cmad, Ads, Des)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the adsorption and desorption fluxes using
@@ -1527,7 +1526,7 @@ END SUBROUTINE firord
 
 
 SUBROUTINE sedmov(Fsd, Sscm, Sdcm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Move the chemical on/with sediment from the land surface
@@ -1579,27 +1578,27 @@ SUBROUTINE sedmov(Fsd, Sscm, Sdcm)
 END SUBROUTINE sedmov
 
 
-SUBROUTINE cyldpm(Messu, Msgfl, Uunits, Outlev, Nday, Soild, Ecount, Wiltpt, Ncrp, Crpdat, Crpday,&
+SUBROUTINE cyldpm(Messu, Msgfl, Uunits, Outlev, Nday, Soild, Ecount, Wiltpt, Ncrp, Crpdat, Crpday, &
       & Crpfrc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read tables needed for yield-based plant uptake and compute
    !     fractions of each month's uptake for each crop.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Uunits
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Uunits
    INTEGER, INTENT(IN) :: Outlev
-   INTEGER, DIMENSION(12) :: Nday
+   INTEGER, INTENT(IN), DIMENSION(12) :: Nday
    REAL, INTENT(IN), DIMENSION(4) :: Soild
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
    REAL, INTENT(INOUT), DIMENSION(4) :: Wiltpt
-   INTEGER :: Ncrp
-   INTEGER, DIMENSION(4, 3) :: Crpdat
+   INTEGER, INTENT(INOUT) :: Ncrp
+   INTEGER, INTENT(INOUT), DIMENSION(4, 3) :: Crpdat
    INTEGER, INTENT(INOUT), DIMENSION(13, 3) :: Crpday
-   REAL, DIMENSION(13, 3) :: Crpfrc
+   REAL, INTENT(OUT), DIMENSION(13, 3) :: Crpfrc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MESSU  - ftn unit no. to be used for printout of messages
@@ -1726,7 +1725,7 @@ END SUBROUTINE cyldpm
 
 
 SUBROUTINE ckcrdt(Date1, Date2, Flag)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check two dates in month/day format to determine order.
@@ -1789,10 +1788,10 @@ SUBROUTINE ckcrdt(Date1, Date2, Flag)
 END SUBROUTINE ckcrdt
 
 
-SUBROUTINE yuptgt(Delt60, Yr, Mon, Day, Ndays, Ncrp, Crpdat, Crpday, Crpfrc, Tuptgt, Uptfm, Suptm,&
+SUBROUTINE yuptgt(Delt60, Yr, Mon, Day, Ndays, Ncrp, Crpdat, Crpday, Crpfrc, Tuptgt, Uptfm, Suptm, &
       & Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg, Sdfc, Udfc, Ldfc, Adfc, Tdfc, &
       & Suptg, Uuptg, Luptg, Auptg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculates daily yield-based plant uptake targets for each soil
@@ -1800,34 +1799,34 @@ SUBROUTINE yuptgt(Delt60, Yr, Mon, Day, Ndays, Ncrp, Crpdat, Crpday, Crpfrc, Tup
    !     target and a trapezoidal function to interpolate between months.
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Delt60
-   INTEGER :: Yr
-   INTEGER :: Mon
-   INTEGER :: Day
-   INTEGER :: Ndays
-   INTEGER :: Ncrp
-   INTEGER, DIMENSION(4, 3) :: Crpdat
-   INTEGER, DIMENSION(13, 3) :: Crpday
-   REAL, DIMENSION(13, 3) :: Crpfrc
-   REAL :: Tuptgt
-   REAL, DIMENSION(12) :: Uptfm
-   REAL, DIMENSION(12) :: Suptm
-   REAL, DIMENSION(12) :: Uuptm
-   REAL, DIMENSION(12) :: Luptm
-   REAL, DIMENSION(12) :: Auptm
-   REAL :: Sputg
-   REAL :: Uputg
-   REAL :: Lputg
-   REAL :: Aputg
+   REAL, INTENT(IN) :: Delt60
+   INTEGER, INTENT(IN) :: Yr
+   INTEGER, INTENT(IN) :: Mon
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
+   INTEGER, INTENT(IN) :: Ncrp
+   INTEGER, INTENT(IN), DIMENSION(4, 3) :: Crpdat
+   INTEGER, INTENT(IN), DIMENSION(13, 3) :: Crpday
+   REAL, INTENT(IN), DIMENSION(13, 3) :: Crpfrc
+   REAL, INTENT(IN) :: Tuptgt
+   REAL, INTENT(IN), DIMENSION(12) :: Uptfm
+   REAL, INTENT(IN), DIMENSION(12) :: Suptm
+   REAL, INTENT(IN), DIMENSION(12) :: Uuptm
+   REAL, INTENT(IN), DIMENSION(12) :: Luptm
+   REAL, INTENT(IN), DIMENSION(12) :: Auptm
+   REAL, INTENT(INOUT) :: Sputg
+   REAL, INTENT(INOUT) :: Uputg
+   REAL, INTENT(INOUT) :: Lputg
+   REAL, INTENT(INOUT) :: Aputg
    REAL, INTENT(OUT) :: Sdfc
    REAL, INTENT(OUT) :: Udfc
    REAL, INTENT(OUT) :: Ldfc
    REAL, INTENT(OUT) :: Adfc
    REAL, INTENT(OUT) :: Tdfc
-   REAL :: Suptg
-   REAL :: Uuptg
-   REAL :: Luptg
-   REAL :: Auptg
+   REAL, INTENT(INOUT) :: Suptg
+   REAL, INTENT(INOUT) :: Uuptg
+   REAL, INTENT(INOUT) :: Luptg
+   REAL, INTENT(INOUT) :: Auptg
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DELT60 - simulation time interval in hours
@@ -1938,7 +1937,7 @@ END SUBROUTINE yuptgt
 
 SUBROUTINE yuplay(Delt60, Lpyrfg, Mon, Day, Curday, Ndays, Icrop, Crpdat, Crpday, Crpfrc, Tuptgt, &
       & Uptfm, Uptm, Putg, Uptg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculates daily yield-based plant uptake targets for a soil
@@ -1993,7 +1992,7 @@ SUBROUTINE yuplay(Delt60, Lpyrfg, Mon, Day, Curday, Ndays, Icrop, Crpdat, Crpday
    !  + + + INTRINSICS + + +
 
    !  + + + DATA INITIALIZATIONS + + +
-   DATA sumday/1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210,&
+   DATA sumday/1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, &
          & 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496/
 
    !  + + + EXTERNALS + + +
@@ -2039,32 +2038,32 @@ END SUBROUTINE yuplay
 
 SUBROUTINE yupini(Delt60, Yr, Mon, Day, Nday, Ncrp, Crpdat, Crpday, Crpfrc, Tuptgt, Uptfm, Suptm, &
       & Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate initial values of the daily plant uptake target on
    !     last day of previous month.
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Delt60
+   REAL, INTENT(IN) :: Delt60
    INTEGER, INTENT(IN) :: Yr
-   INTEGER :: Mon
-   INTEGER :: Day
+   INTEGER, INTENT(IN) :: Mon
+   INTEGER, INTENT(IN) :: Day
    INTEGER, INTENT(IN), DIMENSION(12) :: Nday
-   INTEGER :: Ncrp
-   INTEGER, DIMENSION(4, 3) :: Crpdat
-   INTEGER, DIMENSION(13, 3) :: Crpday
-   REAL, DIMENSION(13, 3) :: Crpfrc
-   REAL :: Tuptgt
-   REAL, DIMENSION(12) :: Uptfm
-   REAL, DIMENSION(12) :: Suptm
-   REAL, DIMENSION(12) :: Uuptm
-   REAL, DIMENSION(12) :: Luptm
-   REAL, DIMENSION(12) :: Auptm
-   REAL :: Sputg
-   REAL :: Uputg
-   REAL :: Lputg
-   REAL :: Aputg
+   INTEGER, INTENT(IN) :: Ncrp
+   INTEGER, INTENT(IN), DIMENSION(4, 3) :: Crpdat
+   INTEGER, INTENT(IN), DIMENSION(13, 3) :: Crpday
+   REAL, INTENT(IN), DIMENSION(13, 3) :: Crpfrc
+   REAL, INTENT(IN) :: Tuptgt
+   REAL, INTENT(IN), DIMENSION(12) :: Uptfm
+   REAL, INTENT(IN), DIMENSION(12) :: Suptm
+   REAL, INTENT(IN), DIMENSION(12) :: Uuptm
+   REAL, INTENT(IN), DIMENSION(12) :: Luptm
+   REAL, INTENT(IN), DIMENSION(12) :: Auptm
+   REAL, INTENT(INOUT) :: Sputg
+   REAL, INTENT(INOUT) :: Uputg
+   REAL, INTENT(INOUT) :: Lputg
+   REAL, INTENT(INOUT) :: Aputg
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DELT60 - simulation time interval in hours
@@ -2168,7 +2167,7 @@ SUBROUTINE yupini(Delt60, Yr, Mon, Day, Nday, Ncrp, Crpdat, Crpday, Crpfrc, Tupt
                lday = 28
             END IF
             CALL yuptgt(Delt60, year, mth, lday, lday, Ncrp, Crpdat, Crpday, Crpfrc, Tuptgt, &
-                  & Uptfm, Suptm, Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg, sdfc, udfc,&
+                  & Uptfm, Suptm, Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg, sdfc, udfc, &
                   & ldfc, adfc, tdfc, suptg, uuptg, luptg, auptg)
          END IF
          !       end do-until
@@ -2181,7 +2180,7 @@ END SUBROUTINE yupini
 
 
 SUBROUTINE crpsel(Mon, Day, Crpdat, Ncrp, Icrop)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determines which, if any, of the current crop seasons
@@ -2272,14 +2271,14 @@ END SUBROUTINE crpsel
 
 
 SUBROUTINE solda2(Uunits, Wiltpt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get soil wilting points - table-type soil-data2
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Uunits
-   REAL, DIMENSION(4) :: Wiltpt
+   INTEGER, INTENT(IN) :: Uunits
+   REAL, INTENT(OUT), DIMENSION(4) :: Wiltpt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UUNITS - system of units   1-english, 2-metric
@@ -2314,14 +2313,14 @@ END SUBROUTINE solda2
 
 
 SUBROUTINE solda3(Uunits, Fdcap)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get soil field capacities - table-type soil-data3
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Uunits
-   REAL, DIMENSION(4) :: Fdcap
+   INTEGER, INTENT(IN) :: Uunits
+   REAL, INTENT(OUT), DIMENSION(4) :: Fdcap
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UUNITS - system of units   1-english, 2-metric
@@ -2356,18 +2355,18 @@ END SUBROUTINE solda3
 
 
 SUBROUTINE cropdt(Messu, Msgfl, Uunits, Ecount, Ncrp, Crpdat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read dates for cropping seasons
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Uunits
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Uunits
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT) :: Ncrp
-   INTEGER, DIMENSION(4, 3) :: Crpdat
+   INTEGER, INTENT(INOUT), DIMENSION(4, 3) :: Crpdat
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MESSU  - ftn unit no. to be used for printout of messages

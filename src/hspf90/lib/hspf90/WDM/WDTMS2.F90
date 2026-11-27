@@ -1,19 +1,22 @@
 !
 
 SUBROUTINE wtfndt(Wdmsfl, Dsn, Gpflg, Tdsfrc, Sdat, Edat, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determine starting and ending dates of data in data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Gpflg
-   INTEGER :: Tdsfrc
-   INTEGER, DIMENSION(6) :: Sdat
-   INTEGER, DIMENSION(6) :: Edat
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Gpflg
+   INTEGER, INTENT(OUT) :: Tdsfrc
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Sdat
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Edat
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -31,7 +34,6 @@ SUBROUTINE wtfndt(Wdmsfl, Dsn, Gpflg, Tdsfrc, Sdat, Edat, Retcod)
    !  -85 - trying to write to a read-only data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -219,23 +221,25 @@ END SUBROUTINE wtfndt
 
 
 SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  copy from a data set to another any timeseries data between
    !  start and end dates
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nrval
-   INTEGER :: Swdsfl
-   INTEGER :: Sdsn
-   INTEGER :: Twdsfl
-   INTEGER :: Tdsn
+   INTEGER, INTENT(IN) :: Swdsfl
+   INTEGER, INTENT(IN) :: Sdsn
+   INTEGER, INTENT(IN) :: Twdsfl
+   INTEGER, INTENT(IN) :: Tdsn
    INTEGER, INTENT(IN) :: Uptfl
-   INTEGER, DIMENSION(6) :: Gsdat
-   INTEGER, DIMENSION(6) :: Gedat
-   REAL, DIMENSION(Nrval) :: Rval
+   INTEGER, DIMENSION(6), INTENT(IN) :: Gsdat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Gedat
+   INTEGER, INTENT(IN) :: Nrval
+   REAL, DIMENSION(Nrval), INTENT(OUT) :: Rval
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -261,12 +265,11 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
    !  -85 - trying to write to a read-only data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: addafg, alterd, badjfg, carflg, chk, compfg, cqua, ctst, ctun, donfg, gpflg, ltstep,&
+   INTEGER :: addafg, alterd, badjfg, carflg, chk, compfg, cqua, ctst, ctun, donfg, gpflg, ltstep, &
          & ltunit, luptfl, oqua, otst, otun, rcnt, remtst, remtun, rind, sbks, scmp, sdsfrc, &
          & sgpind, sgpsen, sngrp, spos, squa, srec, stgrp, stspt, stst, stun, tbks, tcmp, &
          & tcode, tdsfrc, tgpind, tgpsen, timflg, tlstgp, tngrp, tpos, tqua, trec, tsform, &
@@ -342,7 +345,7 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
          IF (sgpind == sgpsen) CALL wdatcp(Gedat, sgpedt)
          !        skip values in source dsn, dont need source VBTIME since
          addafg = 0
-         CALL wtskvl(Swdsfl, sgpind, sgpsdt, csdat, sdsfrc, stsfil, stgrp, badjfg, addafg, addafg,&
+         CALL wtskvl(Swdsfl, sgpind, sgpsdt, csdat, sdsfrc, stsfil, stgrp, badjfg, addafg, addafg, &
                & srec, sbks, spos, snov, sval, xval, stst, stun, scmp, squa, scnt, scdat, &
                & Retcod)
          sngrp = 0
@@ -485,7 +488,7 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
             END IF
          END IF
          IF (sngrp == 0) THEN
-            CALL wtgtnv(Swdsfl, scnt, snov, scmp, srec, sbks, stst, stun, squa, spos, scdat, sval,&
+            CALL wtgtnv(Swdsfl, scnt, snov, scmp, srec, sbks, stst, stun, squa, spos, scdat, sval, &
                   & xdat)
             CALL wdatcp(xdat, scdat)
          END IF
@@ -523,19 +526,22 @@ END SUBROUTINE wtdscu
 
 
 SUBROUTINE wtddel(Wdmsfl, Dsn, Deldat, Allflg, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  delete all data following a specified date in the given
    !  data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER, DIMENSION(6) :: Deldat
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, DIMENSION(6), INTENT(IN) :: Deldat
    INTEGER, INTENT(IN) :: Allflg
-   INTEGER :: Retcod
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -556,7 +562,6 @@ SUBROUTINE wtddel(Wdmsfl, Dsn, Deldat, Allflg, Retcod)
    !  -85 - trying to write to a read-only data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -710,14 +715,14 @@ END SUBROUTINE wtddel
 
 
 SUBROUTINE wtegrp(Dat, Tgroup, Egrdat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determines end of group which contains a given date,
    !  if at group boundary, returns date of end of group
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Dat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Dat
    INTEGER, INTENT(IN) :: Tgroup
    INTEGER, INTENT(INOUT), DIMENSION(6) :: Egrdat
 
@@ -848,14 +853,14 @@ END SUBROUTINE wtegrp
 
 
 SUBROUTINE wtsgrp(Dat, Tgroup, Sgrdat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determines start of group which contains given date,
    !  if at group boundary, returns given date
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Dat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Dat
    INTEGER, INTENT(IN) :: Tgroup
    INTEGER, INTENT(INOUT), DIMENSION(6) :: Sgrdat
 
@@ -989,7 +994,7 @@ END SUBROUTINE wtsgrp
 
 
 SUBROUTINE wdatcp(Odat, Ndat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1023,19 +1028,19 @@ END SUBROUTINE wdatcp
 
 
 SUBROUTINE wtdate(Wdmfl, Dsncnt, Dsn, Cmmxfg, Sdate, Edate, Errcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Find common or maximum period with data from a list of
    !  time-series data sets on a WDM file.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Wdmfl
    INTEGER, INTENT(IN) :: Dsncnt
-   INTEGER :: Wdmfl
-   INTEGER, DIMENSION(Dsncnt) :: Dsn
+   INTEGER, DIMENSION(Dsncnt), INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Cmmxfg
-   INTEGER, DIMENSION(6) :: Sdate
-   INTEGER, DIMENSION(6) :: Edate
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Sdate
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Edate
    INTEGER, INTENT(INOUT) :: Errcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1127,17 +1132,17 @@ END SUBROUTINE wtdate
 
 
 SUBROUTINE wdatim(Wdmsfl, Dsn, Strt, Stop, Tstep, Tcode, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Gets the start and end dates of the data in a time series data set
    !  and the time step of the data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER, DIMENSION(6) :: Strt
-   INTEGER, DIMENSION(6) :: Stop
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Strt
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Stop
    INTEGER, INTENT(OUT) :: Tstep
    INTEGER, INTENT(OUT) :: Tcode
    INTEGER, INTENT(INOUT) :: Retcod
@@ -1232,22 +1237,22 @@ END SUBROUTINE wdatim
 
 
 SUBROUTINE wdainf(Wdmsfl, Dsn, Numi, Numr, Indxi, Indxr, Dates, Atribi, Atribr, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine gets general atribute information about a time-series
    !  data set.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Numi
-   INTEGER :: Numr
-   INTEGER, DIMENSION(*) :: Indxi
-   INTEGER, DIMENSION(*) :: Indxr
-   INTEGER, DIMENSION(6, 2) :: Dates
-   INTEGER, DIMENSION(*) :: Atribi
-   REAL, DIMENSION(*) :: Atribr
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Numi
+   INTEGER, INTENT(IN) :: Numr
+   INTEGER, DIMENSION(*), INTENT(IN) :: Indxi
+   INTEGER, DIMENSION(*), INTENT(IN) :: Indxr
+   INTEGER, DIMENSION(6, 2), INTENT(OUT) :: Dates
+   INTEGER, DIMENSION(*), INTENT(OUT) :: Atribi
+   REAL, DIMENSION(*), INTENT(OUT) :: Atribr
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +

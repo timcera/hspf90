@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -24,7 +24,7 @@ SUBROUTINE prwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf)
    INTEGER, DIMENSION(MXDSN) :: deciml, dtran, flowfg, sigdig
    INTEGER, DIMENSION(6) :: edate, sdate
    INTEGER, DIMENSION(6, MXDSN) :: end, start
-   INTEGER :: endmon, fout, i, i1, i6, ilen, init, lparm, n, nm, resp, retcod, saind, salen, sclu,&
+   INTEGER :: endmon, fout, i, i1, i6, ilen, init, lparm, n, nm, resp, retcod, saind, salen, sclu, &
          & sgrp, stmon, tsform, yrcnt
    REAL, DIMENSION(366) :: qm
    INTEGER, DIMENSION(6), SAVE :: tdate
@@ -214,7 +214,7 @@ SUBROUTINE prwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf)
             !     write (99,*) '****              sdate =', sdate
             !     write (99,*) '****              edate =', edate
             CALL getdat(Messfl, sclu, Wdmsfl, Dsnbuf(n), yrcnt, start(1, n), end(1, n), nm, dtran(n&
-                  )&
+                  ) &
                   & , sdate, edate, tdate, qm, retcod)
             WRITE(99, *) "**** <-- getdat: retdoc =", retcod
             !     write (99,*) '****              tdate =', tdate
@@ -262,7 +262,7 @@ END SUBROUTINE prwmtt
 
 
 SUBROUTINE getfil(Messfl, Sclu, Pthnam, Fout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -356,10 +356,11 @@ SUBROUTINE getfil(Messfl, Sclu, Pthnam, Fout)
 END SUBROUTINE getfil
 
 
-SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, Totmon, Start, End,&
+SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, Totmon, Start, End, &
       & Dtran)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -433,7 +434,7 @@ SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, T
    !     + + + DATA INITIALIZATIONS + + +
    DATA period/1/
    DATA cmon/"J", "A", "N", "F", "E", "B", "M", "A", "R", "A", "P", "R", "M", "A", "Y", "J", "U", &
-         &"N", "J", "U", "L", "A", "U", "G", "S", "E", "P", "O", "C", "T", "N", "O", "V", "D", "E", &
+         &"N", "J", "U", "L", "A", "U", "G", "S", "E", "P", "O", "C", "T", "N", "O", "V", "D", "E",&
          &"C"/
 
    !     + + + END SPECIFICATIONS + + +
@@ -682,7 +683,7 @@ END SUBROUTINE tbstim
 
 
 SUBROUTINE tbspec(Messfl, Sclu, Dsncnt, Dsnbuf, Sigdig, Deciml, Bad, Title)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -793,7 +794,7 @@ END SUBROUTINE tbspec
 
 
 SUBROUTINE tbstat(Messfl, Sclu, Datset, Endyr, Totmon, Init)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -871,9 +872,9 @@ SUBROUTINE tbstat(Messfl, Sclu, Datset, Endyr, Totmon, Init)
 END SUBROUTINE tbstat
 
 
-SUBROUTINE getdat(Messfl, Sclu, Wdmsfl, Datset, Yrcnt, Start, End, Nm, Dtran, Sdate, Edate, Tdate,&
+SUBROUTINE getdat(Messfl, Sclu, Wdmsfl, Datset, Yrcnt, Start, End, Nm, Dtran, Sdate, Edate, Tdate, &
       & Qm, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -991,9 +992,9 @@ SUBROUTINE getdat(Messfl, Sclu, Wdmsfl, Datset, Yrcnt, Start, End, Nm, Dtran, Sd
 END SUBROUTINE getdat
 
 
-SUBROUTINE wtdtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decpla, Title, Flowfg,&
+SUBROUTINE wtdtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decpla, Title, Flowfg, &
       & Bad)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,13 +1,14 @@
 SUBROUTINE workio(Rwfg, Len, Key, Rec, Mxky)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cwork, ONLY: &
+         wrkspa
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform i/o to workfl core equivalent
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Len
    INTEGER, INTENT(IN) :: Rwfg
+   INTEGER, INTENT(IN) :: Len
    INTEGER, INTENT(IN) :: Key
    INTEGER, INTENT(INOUT), DIMENSION(Len) :: Rec
    INTEGER, INTENT(INOUT) :: Mxky
@@ -20,8 +21,6 @@ SUBROUTINE workio(Rwfg, Len, Key, Rec, Mxky)
    !     MXKY   - ???
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWORK.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: lmxky

@@ -1,5 +1,5 @@
 FUNCTION celsus(Ftemp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert temperature in Fahrenheit to Celsius.

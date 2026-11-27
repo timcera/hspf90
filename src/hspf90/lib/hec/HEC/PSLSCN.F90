@@ -1,16 +1,15 @@
 SUBROUTINE pslscn(Lresp)
-   IMPLICIT NONE
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PINT.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PSCNCH.H'
+   USE hec_lansi_state, ONLY: &
+         LCrt
+   USE hec_pchar_state
+   USE hec_pint_state
+   USE hec_pnums_state
+   USE hec_plflag_state
+   USE hec_pscnch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER :: IVunit
-   LOGICAL :: LAnsi, LCrt, LFrst
-   COMMON /lansi / LAnsi, LFrst, LCrt, IVunit
    !
    ! Dummy argument declarations
    !
@@ -24,7 +23,7 @@ SUBROUTINE pslscn(Lresp)
    CHARACTER(66), SAVE :: cnm
    CHARACTER(8) :: ctmp
    INTEGER :: i, i901, i901e, i901s, ib19, ib20, ib21, ib22, ib26, ib27, ib28, ib30, icc, ii, im, &
-         & imc, imr, instat, ipc, ipr, ipstat, is, isatt, itmp, itr, j, jatt, jc, jnchr, jr, k,&
+         & imc, imr, instat, ipc, ipr, ipstat, is, isatt, itmp, itr, j, jatt, jc, jnchr, jr, k, &
          & katt, ml, mlx, n901, nch, nerror, nl, nlx, nmessy, nprmt
    LOGICAL :: labbr, labort, latt, lcasey, lend, lflush, lmessy, lshow, ltmp
    LOGICAL, EXTERNAL :: lbtest

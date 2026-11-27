@@ -1,8 +1,9 @@
 !
 
 SUBROUTINE indsfn(Wdmfl, Dstype, Tstype, Staid, Istaid, Tsstep, Tcode, Dsnmax, Dsnfnd, Dsnknt)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -159,7 +160,7 @@ END SUBROUTINE indsfn
 
 
 SUBROUTINE wdbsgl(Wdmsfl, Dsn, Lat, Lng, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

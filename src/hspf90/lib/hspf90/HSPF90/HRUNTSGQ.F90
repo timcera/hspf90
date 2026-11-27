@@ -1,6 +1,6 @@
-SUBROUTINE chkseq(Olddat, Oldnum, Newnum, Oldoff, Datlen, Maxcrd, Begyr, File, Msgfl, Messu, Year,&
+SUBROUTINE chkseq(Olddat, Oldnum, Newnum, Oldoff, Datlen, Maxcrd, Begyr, File, Msgfl, Messu, Year, &
       & Knt, Eflag, Newdat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check validity of the date,newdat, and card number,
@@ -183,8 +183,8 @@ END SUBROUTINE chkseq
 !     4.1.2.1.2
 
 SUBROUTINE dacrd(Endmin, Maxcnt, Min, Tloc)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a card with a hydrocomp daily format and calculate the
@@ -195,7 +195,7 @@ SUBROUTINE dacrd(Endmin, Maxcnt, Min, Tloc)
    INTEGER, INTENT(INOUT) :: Endmin
    INTEGER, INTENT(INOUT) :: Maxcnt
    INTEGER, INTENT(INOUT) :: Min
-   REAL, DIMENSION(12) :: Tloc
+   REAL, INTENT(IN), DIMENSION(12) :: Tloc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     ENDMIN - ???
@@ -206,23 +206,14 @@ SUBROUTINE dacrd(Endmin, Maxcnt, Min, Tloc)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER, DIMENSION(3) :: crddat
    INTEGER :: crdnum, crdyr, datlen, dy, eflag, i, i4, lpyrf1, maxcrd, numval, sclu, sgrp
    INTEGER, DIMENSION(5) :: datim
-   REAL, DIMENSION(11) :: crdval
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -391,8 +382,8 @@ END SUBROUTINE dacrd
 !     4.1.2.1.6
 
 SUBROUTINE fifcrd(Endmin, Maxcnt, Min, Tloc)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a card with a hydrocomp 15-minute format and calculate the
@@ -403,7 +394,7 @@ SUBROUTINE fifcrd(Endmin, Maxcnt, Min, Tloc)
    INTEGER, INTENT(INOUT) :: Endmin
    INTEGER, INTENT(INOUT) :: Maxcnt
    INTEGER, INTENT(INOUT) :: Min
-   REAL, DIMENSION(12) :: Tloc
+   REAL, INTENT(IN), DIMENSION(12) :: Tloc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     ENDMIN - ???
@@ -414,22 +405,13 @@ SUBROUTINE fifcrd(Endmin, Maxcnt, Min, Tloc)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER, DIMENSION(3) :: crddat
    INTEGER :: crdnum, crdyr, datlen, eflag, i, maxcrd, numval, sclu
-   REAL, DIMENSION(12) :: crdval
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -528,8 +510,8 @@ END SUBROUTINE fifcrd
 !     4.1.2.1.5
 
 SUBROUTINE fivcrd(Endmin, Maxcnt, Min, Tloc)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a card with a hydrocomp 15-minute format and calculate the
@@ -540,7 +522,7 @@ SUBROUTINE fivcrd(Endmin, Maxcnt, Min, Tloc)
    INTEGER, INTENT(INOUT) :: Endmin
    INTEGER, INTENT(INOUT) :: Maxcnt
    INTEGER, INTENT(INOUT) :: Min
-   REAL, DIMENSION(12) :: Tloc
+   REAL, INTENT(IN), DIMENSION(12) :: Tloc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     ENDMIN - ???
@@ -551,22 +533,13 @@ SUBROUTINE fivcrd(Endmin, Maxcnt, Min, Tloc)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER, DIMENSION(3) :: crddat
    INTEGER :: crdnum, crdyr, datlen, eflag, i, maxcrd, numval, sclu
-   REAL, DIMENSION(36) :: crdval
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -665,14 +638,14 @@ END SUBROUTINE fivcrd
 !     4.1.2
 
 SUBROUTINE getseq(Delt, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get values from a sequential file and fill a row of the inpad
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Delt
+   INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(IN) :: Width
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -681,13 +654,6 @@ SUBROUTINE getseq(Delt, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -832,8 +798,8 @@ END SUBROUTINE getseq
 !     4.1.2.1.1
 
 SUBROUTINE hrcrd(Endmin, Maxcnt, Min, Tloc)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a card with a hydrocomp hourly format and calculate the
@@ -844,7 +810,7 @@ SUBROUTINE hrcrd(Endmin, Maxcnt, Min, Tloc)
    INTEGER, INTENT(INOUT) :: Endmin
    INTEGER, INTENT(INOUT) :: Maxcnt
    INTEGER, INTENT(INOUT) :: Min
-   REAL, DIMENSION(12) :: Tloc
+   REAL, INTENT(IN), DIMENSION(12) :: Tloc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     ENDMIN - ???
@@ -855,22 +821,13 @@ SUBROUTINE hrcrd(Endmin, Maxcnt, Min, Tloc)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER, DIMENSION(3) :: crddat
    INTEGER :: crdnum, crdyr, datlen, eflag, i, maxcrd, numval, sclu
-   REAL, DIMENSION(12) :: crdval
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -973,8 +930,8 @@ END SUBROUTINE hrcrd
 !     4.1.2.1.4
 
 SUBROUTINE mocrd(Endmin, Maxcnt, Min, Tloc)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a card with hydrocomp monthly format and calculate the
@@ -985,7 +942,7 @@ SUBROUTINE mocrd(Endmin, Maxcnt, Min, Tloc)
    INTEGER, INTENT(INOUT) :: Endmin
    INTEGER, INTENT(INOUT) :: Maxcnt
    INTEGER, INTENT(INOUT) :: Min
-   REAL, DIMENSION(12) :: Tloc
+   REAL, INTENT(INOUT), DIMENSION(12) :: Tloc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     ENDMIN - ???
@@ -996,22 +953,13 @@ SUBROUTINE mocrd(Endmin, Maxcnt, Min, Tloc)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER, DIMENSION(3) :: crddat
    INTEGER :: crdnum, crdyr, datlen, dy, eflag, i, lpyrf1, maxcrd, numval, sclu
-   REAL, DIMENSION(366) :: crdval
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -1137,8 +1085,8 @@ END SUBROUTINE mocrd
 !     4.1.2.1.4.1
 
 SUBROUTINE moval(Lpyrf1, Tloc)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Place monthly data values in crdval(*) after disaggregating
@@ -1155,21 +1103,12 @@ SUBROUTINE moval(Lpyrf1, Tloc)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: i, j, pt
-   REAL, DIMENSION(366) :: crdval
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -1257,8 +1196,8 @@ END SUBROUTINE moval
 !     4.1.2.1
 
 SUBROUTINE seqinp(Delt, Inpend, subnam, Inptim)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a sequential file using proper format,
@@ -1279,23 +1218,14 @@ SUBROUTINE seqinp(Delt, Inpend, subnam, Inptim)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: crdcnt, endmin, i1, maxcnt, min, npts, sclu, sgrp
    INTEGER, DIMENSION(5) :: datim
    REAL, DIMENSION(12) :: tloc
-   REAL, DIMENSION(545) :: crdval
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -1460,8 +1390,8 @@ END SUBROUTINE seqinp
 !     4.1.2.1.3
 
 SUBROUTINE smocrd(Endmin, Maxcnt, Min, Tloc)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a card with hydrocomp semi-monthly format and calculate the
@@ -1472,8 +1402,7 @@ SUBROUTINE smocrd(Endmin, Maxcnt, Min, Tloc)
    INTEGER, INTENT(INOUT) :: Endmin
    INTEGER, INTENT(INOUT) :: Maxcnt
    INTEGER, INTENT(INOUT) :: Min
-   REAL, DIMENSION(12) :: Tloc
-   REAL, DIMENSION(184) :: crdval
+   REAL, INTENT(INOUT), DIMENSION(12) :: Tloc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     ENDMIN - ???
@@ -1484,13 +1413,6 @@ SUBROUTINE smocrd(Endmin, Maxcnt, Min, Tloc)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -1498,7 +1420,6 @@ SUBROUTINE smocrd(Endmin, Maxcnt, Min, Tloc)
    INTEGER :: crdnum, crdyr, datlen, dy, eflag, i, lpyrf1, maxcrd, numval, sclu
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -1640,8 +1561,8 @@ END SUBROUTINE smocrd
 !     4.1.2.1.3.1
 
 SUBROUTINE smoval(Lpyrf1, Tloc)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Place semi-monthly data values in crdval(*) after
@@ -1658,21 +1579,12 @@ SUBROUTINE smoval(Lpyrf1, Tloc)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +
 
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: i, j, pt
-   REAL, DIMENSION(184) :: crdval
 
    !  + + + EQUIVALENCES + + +
-   EQUIVALENCE(crdval(1), TBuff(1))
 
    !  + + + FUNCTIONS + + +
 
@@ -1794,7 +1706,7 @@ END SUBROUTINE smoval
 
 SUBROUTINE seqrd(Pvar, File, Datlen, Numval, Sclu, Messu, Msgfl, Knt, Endf, Crddat, Crdnum, &
       & Crdval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a line from a sequential timeseries file and check for
@@ -1805,14 +1717,14 @@ SUBROUTINE seqrd(Pvar, File, Datlen, Numval, Sclu, Messu, Msgfl, Knt, Endf, Crdd
    !     the year is updated.
 
    !  + + + DUMMY ARGUMENTS + + +
+   REAL, INTENT(IN), DIMENSION(20) :: Pvar
+   INTEGER, INTENT(IN) :: File
    INTEGER, INTENT(IN) :: Datlen
    INTEGER, INTENT(IN) :: Numval
-   REAL, INTENT(IN), DIMENSION(20) :: Pvar
-   INTEGER :: File
-   INTEGER :: Sclu
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Knt
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Knt
    INTEGER, INTENT(OUT) :: Endf
    INTEGER, INTENT(INOUT), DIMENSION(Datlen) :: Crddat
    INTEGER, INTENT(OUT) :: Crdnum

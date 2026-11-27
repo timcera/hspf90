@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ucimod(Messfl, Hspmfl, Pthnam, Dpraqf, Emfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -17,7 +17,7 @@ SUBROUTINE ucimod(Messfl, Hspmfl, Pthnam, Dpraqf, Emfg)
    INTEGER, DIMENSION(1) :: unit
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
-   EXTERNAL qresp, umblck, umform, umftab, umglob, ummltb, umoper, umopns, umspec, zstcma, zwnset,&
+   EXTERNAL qresp, umblck, umform, umftab, umglob, ummltb, umoper, umopns, umspec, zstcma, zwnset, &
          & zwnsop
    !
    ! End of declarations
@@ -197,7 +197,7 @@ END SUBROUTINE ucimod
 
 
 SUBROUTINE umglob(Messfl, Sclu, Pthnam, Emfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -331,7 +331,7 @@ END SUBROUTINE umglob
 
 
 SUBROUTINE umopns(Messfl, Sclu, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -341,7 +341,7 @@ SUBROUTINE umopns(Messfl, Sclu, Pthnam)
    !
    ! Local variable declarations
    !
-   INTEGER :: back, brow, contfg, erec, i, i0, i1, i78, iret, key, lpth, nrow, oplen, ops, rptflg,&
+   INTEGER :: back, brow, contfg, erec, i, i0, i1, i78, iret, key, lpth, nrow, oplen, ops, rptflg, &
          & sgrp, srec, tmpkey, totrow
    INTEGER, DIMENSION(1, 200) :: cval
    INTEGER, DIMENSION(2) :: hrmin, opval
@@ -351,7 +351,7 @@ SUBROUTINE umopns(Messfl, Sclu, Pthnam)
    CHARACTER(80) :: tmpbf, ucibf
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
-   EXTERNAL carvar, comuci, cvarar, deluci, getse, getuci, prntxt, putuci, q1edit, q1init, q2edit,&
+   EXTERNAL carvar, comuci, cvarar, deluci, getse, getuci, prntxt, putuci, q1edit, q1init, q2edit, &
          & q2gtco, q2init, qgeti, qgetop, qgtbfb, qseti, qsetop, qstbfb, repuci, zwnset, zwnsop
    !
    ! End of declarations
@@ -557,7 +557,7 @@ END SUBROUTINE umopns
 
 
 SUBROUTINE umoper(Messfl, Sclu, Pthnam, Emfg, Operno, Dpraqf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -909,7 +909,7 @@ END SUBROUTINE umoper
 
 
 SUBROUTINE modopn(Messfl, Tclu, Sclu, Sgrp, Operno, Grpbas, Emfg, Mxtbad, Wndnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -937,7 +937,7 @@ SUBROUTINE modopn(Messfl, Tclu, Sclu, Sgrp, Operno, Grpbas, Emfg, Mxtbad, Wndnam
    CHARACTER(78) :: tbuf78
    CHARACTER(1), DIMENSION(78, 1) :: tbuff
    CHARACTER(1), DIMENSION(12, 136) :: tnmbuf
-   EXTERNAL adjlen, carvar, chkadj, chrchr, cvarar, estchk, getse, getuci, pmxtxa, q1edit, q1init,&
+   EXTERNAL adjlen, carvar, chkadj, chrchr, cvarar, estchk, getse, getuci, pmxtxa, q1edit, q1init, &
          & q2edit, q2init, qgetop, qgtbfb, qsetop, qstbfb, repuci, rngchk, wmsgtt, zipi, zmnsst, &
          & zstcma, zwnset
    !
@@ -1105,7 +1105,7 @@ END SUBROUTINE modopn
 
 
 SUBROUTINE estchk(Messfl, Sclu, Tclu, Tgrp, Kgrp, Operno, Tnmbuf, Iprmpt, Srec, Erec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1185,7 +1185,7 @@ END SUBROUTINE estchk
 
 
 SUBROUTINE umform(Messfl, Sclu, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1242,7 +1242,7 @@ END SUBROUTINE umform
 
 
 SUBROUTINE umblck(Messfl, Sclu, Blkcod, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1262,7 +1262,7 @@ SUBROUTINE umblck(Messfl, Sclu, Blkcod, Pthnam)
    CHARACTER(80) :: ucibf
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
-   EXTERNAL addblk, carvar, comuci, cvarar, delblk, delkwd, deluci, getse, getuci, putuci, q2edit,&
+   EXTERNAL addblk, carvar, comuci, cvarar, delblk, delkwd, deluci, getse, getuci, putuci, q2edit, &
          & q2gtco, q2init, qgtbfb, qstbfb, repuci, zstcma, zwnset, zwnsop
    !
    ! End of declarations
@@ -1631,7 +1631,7 @@ END SUBROUTINE umblck
 
 
 SUBROUTINE addblk(Messfl, Sclu, Tgrp, Idno, Iprmpt, Srec, Erec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1730,7 +1730,7 @@ END SUBROUTINE addblk
 
 
 SUBROUTINE umspec(Messfl, Sclu, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -1745,7 +1745,7 @@ SUBROUTINE umspec(Messfl, Sclu, Pthnam)
    ! Local variable declarations
    !
    INTEGER :: adrcty, anorow, brow, count, donfg, erec, found, i, i0, i1, i3, i4, i5, i78, id, &
-         & indent, iret, key, key1, lkey, lpth, nrow, prvrow, repflg, resp, sgrp, srec, totrow,&
+         & indent, iret, key, key1, lkey, lpth, nrow, prvrow, repflg, resp, sgrp, srec, totrow, &
          & trow
    INTEGER, DIMENSION(1, MXSPEC) :: cval
    CHARACTER(1) :: space
@@ -1754,8 +1754,8 @@ SUBROUTINE umspec(Messfl, Sclu, Pthnam)
    CHARACTER(80) :: ucibf
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
-   EXTERNAL addblk, carvar, chrins, comuci, cvarar, delblk, delkwd, deluci, getind, getse, getuci,&
-         & mlcchk, preuci, prntxt, putuci, q2edit, q2gtco, q2init, qgtbfb, qresp, qstbfb, repuci,&
+   EXTERNAL addblk, carvar, chrins, comuci, cvarar, delblk, delkwd, deluci, getind, getse, getuci, &
+         & mlcchk, preuci, prntxt, putuci, q2edit, q2gtco, q2init, qgtbfb, qresp, qstbfb, repuci, &
          & umspad, umspmd, umspna, zstcma, zwnset, zwnsop
    !
    ! End of declarations
@@ -2136,7 +2136,7 @@ END SUBROUTINE umspec
 
 
 SUBROUTINE umspad(Messfl, Sclu, Wndnam, Key)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2223,7 +2223,7 @@ END SUBROUTINE umspad
 
 
 SUBROUTINE mlcchk(Nrow, Tbuff, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2336,7 +2336,7 @@ END SUBROUTINE mlcchk
 
 
 SUBROUTINE umspmd(Messfl, Sclu, Wndnam, Key)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -2374,7 +2374,7 @@ SUBROUTINE umspmd(Messfl, Sclu, Wndnam, Key)
    CHARACTER(1), DIMENSION(38) :: txt
    CHARACTER(80) :: ucibf
    EXTERNAL carvar, cvarar, deluci, getind, getuci, lftstr, preuci, prntxt, putucx, q1edit, &
-         & q1init, q2edit, q2gctb, q2gtco, q2init, q2sctb, q2stco, qgetct, qgeti, qgetop, qsetct,&
+         & q1init, q2edit, q2gctb, q2gtco, q2init, q2sctb, q2stco, qgetct, qgeti, qgetop, qsetct, &
          & qseti, qsetop, repucx, spitem, zipc, zwnset
    !
    ! End of declarations
@@ -2881,7 +2881,7 @@ END SUBROUTINE umspmd
 
 
 SUBROUTINE umspna(Messfl, Sclu, Wndnam, Key)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -3114,7 +3114,7 @@ SUBROUTINE umspna(Messfl, Sclu, Wndnam, Key)
                WRITE(ucibf, 99007) udname, count, vname(i - 1), csub(1, i - 1), csub(2, i - 1), &
                      & csub(3, i - 1), rval(i - 1), acode(i - 1), vname(i), csub(1, i), &
                      & csub(2, i), csub(3, i), rval(i), acode(i)
-               99007 FORMAT("  UVNAME", 2X, a6, i3, 1X, a6, 3A3, 1X, f5.3, 1X, a4, 4X, a6, 3A3, 1X,    &
+               99007 FORMAT("  UVNAME", 2X, a6, i3, 1X, a6, 3A3, 1X, f5.3, 1X, a4, 4X, a6, 3A3, 1X,&
                      & f5.3, 1X, a4)
             ELSE
                WRITE(ucibf, 99004) vname(i - 1), csub(1, i - 1), csub(2, i - 1), csub(3, i - 1), &
@@ -3191,7 +3191,7 @@ END SUBROUTINE umspna
 
 
 SUBROUTINE ummltb(Messfl, Sclu, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3216,7 +3216,7 @@ SUBROUTINE ummltb(Messfl, Sclu, Pthnam)
    CHARACTER(1), DIMENSION(78, 1) :: tbuff
    CHARACTER(80) :: tmpbf, ucibf
    CHARACTER(48) :: wndnam
-   EXTERNAL carvar, comuci, cvarar, deluci, getse, getuci, intchr, prntxt, putuci, q1edit, q1init,&
+   EXTERNAL carvar, comuci, cvarar, deluci, getse, getuci, intchr, prntxt, putuci, q1edit, q1init, &
          & q2edit, q2gtco, q2init, qgetco, qgtbfb, qscstv, qsetco, qstbfb, repuci, zipc, zwnset, &
          & zwnsop
    !
@@ -3425,7 +3425,7 @@ END SUBROUTINE ummltb
 
 
 SUBROUTINE umftab(Messfl, Sclu, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3454,7 +3454,7 @@ SUBROUTINE umftab(Messfl, Sclu, Pthnam)
    CHARACTER(1), DIMENSION(80, 30) :: tbuff
    CHARACTER(80) :: tmpbf, ucibf
    CHARACTER(48) :: wndnam
-   EXTERNAL carvar, cvarar, getse, getuci, prntxt, q2edit, q2init, qgtbfb, qrescx, qstbfb, repuci,&
+   EXTERNAL carvar, cvarar, getse, getuci, prntxt, q2edit, q2init, qgtbfb, qrescx, qstbfb, repuci, &
          & zgtret, zipc, zipi, zwnset, zwnsop
    !
    ! End of declarations
@@ -3626,7 +3626,7 @@ SUBROUTINE umftab(Messfl, Sclu, Pthnam)
                                  END DO
                                  !                 write headers for each row to common
                                  CALL carvar(i80, headr, i80, ucibf)
-                                 IF ((zlntxt(ucibf) > 0) .AND. (strfnd(i80, ucibf, i3, cmnt) == 0))    &
+                                 IF ((zlntxt(ucibf) > 0) .AND. (strfnd(i80, ucibf, i3, cmnt) == 0))&
                                        & THEN
                                     !                   this is a header line and no comment marks
                                     ! appear,

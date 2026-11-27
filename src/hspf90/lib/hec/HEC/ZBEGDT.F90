@@ -1,6 +1,6 @@
 SUBROUTINE zbegdt(Jul, Intl, Iyr, Imon, Iday, Iblock)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,10 +1,9 @@
 SUBROUTINE hol2ch(Ihol, Chr, Nwords)
-   IMPLICIT NONE
+   USE hec_word_state, ONLY: IWord
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Dummy argument declarations
    !

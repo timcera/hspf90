@@ -1,14 +1,14 @@
 !
 
 SUBROUTINE zcbchr(Ccbid, Cfld, Zerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Perform AIDE character response callback.
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Ccbid
-   INTEGER :: Cfld
+   INTEGER, INTENT(IN) :: Cfld
    INTEGER, INTENT(INOUT) :: Zerr
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -70,14 +70,14 @@ END SUBROUTINE zcbchr
 
 
 SUBROUTINE zcbfld(Fcbid, Cfld, Zerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Perform AIDE field change callback.
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Fcbid
-   INTEGER :: Cfld
+   INTEGER, INTENT(IN) :: Cfld
    INTEGER, INTENT(INOUT) :: Zerr
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -139,7 +139,7 @@ END SUBROUTINE zcbfld
 
 
 SUBROUTINE zcbext(Xcbid, Zerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Perform AIDE screen exit callback.
@@ -206,20 +206,21 @@ END SUBROUTINE zcbext
 
 
 SUBROUTINE zcbsst(Lclbst)
-   IMPLICIT NONE
+   USE hspf_callback_state, ONLY: &
+         clbstr
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set common block string containing needed
    !  information for callback routines.
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(1), DIMENSION(80) :: Lclbst
+   CHARACTER(1), DIMENSION(80), INTENT(IN) :: Lclbst
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  LCLBST - character array containing information
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CCLBAK.INC'
 
    !  + + + SAVES + + +
 
@@ -246,20 +247,21 @@ END SUBROUTINE zcbsst
 
 
 SUBROUTINE zcbgst(Lclbst)
-   IMPLICIT NONE
+   USE hspf_callback_state, ONLY: &
+         clbstr
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get common block string containing needed
    !  information for callback routines.
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(1), DIMENSION(80) :: Lclbst
+   CHARACTER(1), DIMENSION(80), INTENT(OUT) :: Lclbst
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  LCLBST - character array containing information
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CCLBAK.INC'
 
    !  + + + SAVES + + +
 
@@ -286,7 +288,11 @@ END SUBROUTINE zcbgst
 
 
 SUBROUTINE qsetcb(Lcbcid, Lcbfid, Lcbxid)
-   IMPLICIT NONE
+   USE hspf_callback_state, ONLY: &
+         cbchid, &
+         cbflid, &
+         cbexid
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set common block callback IDs for character response,
@@ -303,7 +309,6 @@ SUBROUTINE qsetcb(Lcbcid, Lcbfid, Lcbxid)
    !  LCBXID - screen exit event callback ID
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CCLBAK.INC'
 
    !  + + + SAVES + + +
 

@@ -1,6 +1,20 @@
 SUBROUTINE psolid(Outlev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilsl, ONLY: &
+         accsdm, &
+         accsdp, &
+         drydfg, &
+         jeim, &
+         keim, &
+         messu, &
+         remsdm, &
+         remsdp, &
+         sldif, &
+         sldpm1, &
+         slds, &
+         uunits, &
+         vasdfg, &
+         vrsdfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for section solids1
@@ -13,9 +27,6 @@ SUBROUTINE psolid(Outlev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SOLIDS1 + + +
-
-   INCLUDE 'CILSL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -102,8 +113,42 @@ END SUBROUTINE psolid
 
 
 SUBROUTINE solids
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilsl, ONLY: &
+         accsdm, &
+         accsdp, &
+         datim, &
+         day, &
+         dayfg, &
+         delt60, &
+         drydfg, &
+         ivl1, &
+         iwatfg, &
+         jeim, &
+         keim, &
+         lsno, &
+         messu, &
+         mon, &
+         msgfl, &
+         ndays, &
+         nxtmon, &
+         prec, &
+         precfp, &
+         remsdm, &
+         remsdp, &
+         sdopfg, &
+         slds, &
+         slsdfp, &
+         slsld, &
+         sofp, &
+         sosld, &
+         ssfp, &
+         suro, &
+         surs, &
+         vasdfg, &
+         vrsdfg
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate and remove solids from the impervious land segment
@@ -114,9 +159,6 @@ SUBROUTINE solids
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SOLIDS2 + + +
-
-   INCLUDE 'CILSL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -189,7 +231,7 @@ END SUBROUTINE solids
 
 SUBROUTINE accum(Dayfg, Prec, Vasdfg, Accsdm, Remsdm, Vrsdfg, Mon, Nxtmon, Day, Ndays, Drydfg, &
       & Accsdp, Remsdp, Slds)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate and remove solids independent of runoff.
@@ -200,13 +242,13 @@ SUBROUTINE accum(Dayfg, Prec, Vasdfg, Accsdm, Remsdm, Vrsdfg, Mon, Nxtmon, Day, 
    INTEGER, INTENT(IN) :: Dayfg
    REAL, INTENT(IN) :: Prec
    INTEGER, INTENT(IN) :: Vasdfg
-   REAL, DIMENSION(12) :: Accsdm
-   REAL, DIMENSION(12) :: Remsdm
+   REAL, INTENT(IN), DIMENSION(12) :: Accsdm
+   REAL, INTENT(IN), DIMENSION(12) :: Remsdm
    INTEGER, INTENT(IN) :: Vrsdfg
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
    INTEGER, INTENT(INOUT) :: Drydfg
    REAL, INTENT(INOUT) :: Accsdp
    REAL, INTENT(INOUT) :: Remsdp
@@ -293,8 +335,11 @@ END SUBROUTINE accum
 
 
 SUBROUTINE sldacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilsl, ONLY: &
+         sdcf1, &
+         sldif, &
+         slsdfp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section solids
@@ -309,9 +354,6 @@ SUBROUTINE sldacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SOLIDS2 + + +
-
-   INCLUDE 'CILSL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -338,8 +380,13 @@ END SUBROUTINE sldacc
 
 
 SUBROUTINE sldib
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilsl, ONLY: &
+         ivl1, &
+         sosdfp, &
+         sosld
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section solids
@@ -350,9 +397,6 @@ SUBROUTINE sldib
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SOLIDS2 + + +
-
-   INCLUDE 'CILSL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -376,8 +420,13 @@ END SUBROUTINE sldib
 
 
 SUBROUTINE sldip
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilsl, ONLY: &
+         ivl1, &
+         slds, &
+         sldsfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section solids
@@ -388,9 +437,6 @@ SUBROUTINE sldip
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SOLIDS2 + + +
-
-   INCLUDE 'CILSL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -414,8 +460,16 @@ END SUBROUTINE sldip
 
 
 SUBROUTINE sldprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilsl, ONLY: &
+         bflag, &
+         datim, &
+         lsno, &
+         pflag, &
+         sdcf1, &
+         sldif, &
+         slds, &
+         slsdfp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units
@@ -425,10 +479,10 @@ SUBROUTINE sldprt(Unitfg, Lev, Printu, Binu)
    !     dimension lev for fluxes
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
    INTEGER, INTENT(IN) :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -438,9 +492,6 @@ SUBROUTINE sldprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SOLIDS2 + + +
-
-   INCLUDE 'CILSL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -596,8 +647,11 @@ END SUBROUTINE sldprt
 
 
 SUBROUTINE sldrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilsl, ONLY: &
+         sdcf1, &
+         sldif, &
+         slsdfp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -611,9 +665,6 @@ SUBROUTINE sldrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SOLIDS2 + + +
-
-   INCLUDE 'CILSL.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -642,7 +693,7 @@ END SUBROUTINE sldrst
 
 
 SUBROUTINE sosld1(Suro, Surs, Delt60, Keim, Jeim, Slds, Sosld)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Warning: this method of computing solids washoff contains a
@@ -718,7 +769,7 @@ END SUBROUTINE sosld1
 
 
 SUBROUTINE sosld2(Suro, Delt60, Keim, Jeim, Slds, Sosld)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Warning: this method of computing solids washoff has not

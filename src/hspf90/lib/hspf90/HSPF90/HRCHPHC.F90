@@ -1,6 +1,19 @@
 SUBROUTINE pphcar
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhph, ONLY: &
+         alkcon, &
+         brco2, &
+         delt60, &
+         messu, &
+         msgfl, &
+         ncons, &
+         phecnt, &
+         phpm1, &
+         phpm2, &
+         phst, &
+         rchno, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section phcarb of rchres application module
@@ -11,10 +24,6 @@ SUBROUTINE pphcar
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHCARB1 + + +
-
-   INCLUDE 'CRHPH.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -89,8 +98,64 @@ END SUBROUTINE pphcar
 
 
 SUBROUTINE phcarb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_crhph, ONLY: &
+         alkcon, &
+         anaer, &
+         avdepe, &
+         baco2, &
+         balco2, &
+         benco2, &
+         benrfg, &
+         bodco2, &
+         brco2, &
+         cfcinv, &
+         cfpres, &
+         cnfp, &
+         co2, &
+         con, &
+         consfg, &
+         datim, &
+         decco2, &
+         depcor, &
+         dox, &
+         eovol, &
+         erovol, &
+         icdfp, &
+         ico2, &
+         iicfp, &
+         invco2, &
+         itic, &
+         ivl1, &
+         korea, &
+         messu, &
+         msgfl, &
+         nexits, &
+         oco2, &
+         otic, &
+         ph, &
+         phcnt, &
+         phecnt, &
+         phyco2, &
+         pyco2, &
+         rchno, &
+         roco2, &
+         rotic, &
+         satco2, &
+         scrfac, &
+         sovol, &
+         srovol, &
+         tic, &
+         totco2, &
+         tw, &
+         vol, &
+         vols, &
+         zoco2, &
+         zooco2
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate ph, carbon dioxide, total inorganic carbon,
@@ -102,9 +167,6 @@ SUBROUTINE phcarb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHCARB2 + + +
-
-   INCLUDE 'CRHPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: msecnm, optyp, secnam
@@ -149,12 +211,12 @@ SUBROUTINE phcarb
    !     advect total inorganic carbon
    dtic = TIc
    CALL advect(ITic, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dtic, ROtic, OTic)
-   TIc = dtic
+   TIc = REAL(dtic, KIND=KIND(TIc))
 
    !     advect carbon dioxide
    dco2 = CO2
    CALL advect(ICo2, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dco2, ROco2, OCo2)
-   CO2 = dco2
+   CO2 = REAL(dco2, KIND=KIND(CO2))
 
    IF (VOl > 0.0) THEN
 
@@ -169,7 +231,7 @@ SUBROUTINE phcarb
          !         con(alkcon) is available from section cons
       END IF
 
-      alk = COn(ALkcon)
+      alk = REAL(COn(ALkcon), KIND=KIND(alk))
       twkelv = TW + 273.16
 
       !       convert tic, co2, and alk to molar concentrations for
@@ -323,7 +385,7 @@ END SUBROUTINE phcarb
 
 SUBROUTINE phcalc(Phdbfg, Phcnt, Coeff1, Coeff2, Coeff3, Coeff4, Messu, Hest, Hllim, Hulim, Ph, &
       & Convfg, Hplus)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate ph
@@ -444,7 +506,7 @@ SUBROUTINE phcalc(Phdbfg, Phcnt, Coeff1, Coeff2, Coeff3, Coeff4, Messu, Hest, Hl
       IF (count > Phcnt .OR. Convfg == 1) THEN
 
          !     calculate ph
-         Ph = -alog10(Hplus)
+         Ph = -log10(Hplus)
          EXIT Loop_1_1
       END IF
    END DO Loop_1_1
@@ -454,8 +516,13 @@ END SUBROUTINE phcalc
 
 
 SUBROUTINE phacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhph, ONLY: &
+         nexits, &
+         phcf1, &
+         phcf2, &
+         phcf3, &
+         phif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in subroutine group phcarb for printout
@@ -470,9 +537,6 @@ SUBROUTINE phacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHCARB2 + + +
-
-   INCLUDE 'CRHPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -510,8 +574,18 @@ END SUBROUTINE phacc
 
 
 SUBROUTINE phprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhph, ONLY: &
+         bflag, &
+         datim, &
+         nexits, &
+         pflag, &
+         phcf1, &
+         phcf2, &
+         phcf3, &
+         phif, &
+         phst, &
+         rchno
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units and print
@@ -537,9 +611,6 @@ SUBROUTINE phprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHCARB2 + + +
-
-   INCLUDE 'CRHPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -740,8 +811,20 @@ END SUBROUTINE phprt
 
 
 SUBROUTINE phrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhph, ONLY: &
+         ivl1, &
+         nexits, &
+         phcf1, &
+         phcf1x, &
+         phcf2, &
+         phcf2x, &
+         phcf3, &
+         phcf3x, &
+         phif, &
+         rcphfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle subroutine group phcarb
@@ -752,9 +835,6 @@ SUBROUTINE phrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHCARB2 + + +
-
-   INCLUDE 'CRHPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -794,8 +874,15 @@ END SUBROUTINE phrb
 
 
 SUBROUTINE phrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhph, ONLY: &
+         ivl1, &
+         phst, &
+         phstx, &
+         satcfp, &
+         satco2
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle subroutine group phcarb
@@ -806,9 +893,6 @@ SUBROUTINE phrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PHCARB2 + + +
-
-   INCLUDE 'CRHPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -836,8 +920,13 @@ END SUBROUTINE phrp
 
 
 SUBROUTINE phrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhph, ONLY: &
+         nexits, &
+         phcf1, &
+         phcf2, &
+         phcf3, &
+         phif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for subroutine group phcarb
@@ -850,9 +939,6 @@ SUBROUTINE phrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- scrtch, version phcarb2 + + +
-
-   INCLUDE 'CRHPH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

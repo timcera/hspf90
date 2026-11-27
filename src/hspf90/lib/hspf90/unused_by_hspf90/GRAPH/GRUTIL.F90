@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE scalit(Itype, Mmin, Mmax, Plmn, Plmx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -137,7 +137,7 @@ END SUBROUTINE scalit
 
 SUBROUTINE sizaxe(Xpage, Ypage, Ncrv, Ctype, Ytype, Nlt, Nlx, Nly, Xlen, Ylen, Sizel, Xphys, &
       & Yphys)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -245,7 +245,7 @@ END SUBROUTINE sizaxe
 
 
 SUBROUTINE trnsda(Transf, X, Err)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -298,7 +298,7 @@ END SUBROUTINE trnsda
 
 
 SUBROUTINE ichour(Dt, Chour)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -352,7 +352,7 @@ END SUBROUTINE ichour
 
 
 SUBROUTINE dtstrg(Dt, Iopt, Space, Sizel, Len, Cstr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -410,14 +410,14 @@ SUBROUTINE dtstrg(Dt, Iopt, Space, Sizel, Len, Cstr)
    DATA l1, l2, l4, l9, l18/1, 2, 4, 9, 18/
    DATA blnk/" "/, bk/" "/
    DATA mon/"J", "A", "N", " ", "F", "E", "B", " ", "M", "A", "R", " ", "A", "P", "R", " ", "M", &
-         &"A", "Y", " ", "J", "U", "N", "E", "J", "U", "L", "Y", "A", "U", "G", " ", "S", "E", "P", &
+         &"A", "Y", " ", "J", "U", "N", "E", "J", "U", "L", "Y", "A", "U", "G", " ", "S", "E", "P",&
          &"T", "O", "C", "T", " ", "N", "O", "V", " ", "D", "E", "C", " "/
-   DATA month/"J", "A", "N", "U", "A", "R", "Y", " ", " ", "F", "E", "B", "R", "U", "A", "R", "Y",&
-         &" ", "M", "A", "R", "C", "H", " ", " ", " ", " ", "A", "P", "R", "I", "L", " ", " ", " ", &
-         &" ", "M", "A", "Y", " ", " ", " ", " ", " ", " ", "J", "U", "N", "E", " ", " ", " ", " ", &
-         &" ", "J", "U", "L", "Y", " ", " ", " ", " ", " ", "A", "U", "G", "U", "S", "T", " ", " ", &
-         &" ", "S", "E", "P", "T", "E", "M", "B", "E", "R", "O", "C", "T", "O", "B", "E", "R", " ", &
-         &" ", "N", "O", "V", "E", "M", "B", "E", "R", " ", "D", "E", "C", "E", "M", "B", "E", "R", &
+   DATA month/"J", "A", "N", "U", "A", "R", "Y", " ", " ", "F", "E", "B", "R", "U", "A", "R", "Y", &
+         &" ", "M", "A", "R", "C", "H", " ", " ", " ", " ", "A", "P", "R", "I", "L", " ", " ", " ",&
+         &" ", "M", "A", "Y", " ", " ", " ", " ", " ", " ", "J", "U", "N", "E", " ", " ", " ", " ",&
+         &" ", "J", "U", "L", "Y", " ", " ", " ", " ", " ", "A", "U", "G", "U", "S", "T", " ", " ",&
+         &" ", "S", "E", "P", "T", "E", "M", "B", "E", "R", "O", "C", "T", "O", "B", "E", "R", " ",&
+         &" ", "N", "O", "V", "E", "M", "B", "E", "R", " ", "D", "E", "C", "E", "M", "B", "E", "R",&
          &" "/
 
    !     + + + END SPECIFICATIONS + + +
@@ -500,7 +500,7 @@ END SUBROUTINE dtstrg
 
 
 SUBROUTINE clnsft(Len, Iflg, Title, Olen, Decpla)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -624,7 +624,7 @@ END SUBROUTINE clnsft
 
 
 SUBROUTINE logcyc(Pmin, Pmax, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -699,7 +699,7 @@ END SUBROUTINE logcyc
 
 
 FUNCTION rndlow(Px)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

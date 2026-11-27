@@ -1,17 +1,19 @@
 SUBROUTINE pttach(Iunit, Ckey, Cdef, Contrl, Cstr, Istat)
-   IMPLICIT NONE
+   USE hec_pfiles_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !     --- This routine allows the the PREAD utility to use the
    !         command line parameters without opening the actual
    !         files associated with them.
 
    !ADD C.PFILES
-   INCLUDE 'PFILES.H'
 
    INTEGER, INTENT(IN) :: Iunit
    INTEGER, INTENT(INOUT) :: Istat
    CHARACTER(LEN=1) :: Ckey*(*), Cdef*(*), Contrl*(*), Cstr*(*)
    CHARACTER(LEN=6) :: ctrl
+
+   EXTERNAL attach
 
    ENTRY pattch(Iunit, Ckey, Cdef, Contrl, Cstr, Istat)
 

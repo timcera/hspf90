@@ -1,7 +1,7 @@
 !     aninit.f 2.1 9/4/91
 
 SUBROUTINE aninit(Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Initialize environment for ANNIE application and open the
@@ -9,7 +9,7 @@ SUBROUTINE aninit(Wdmsfl)
    !  message file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM message file
@@ -44,7 +44,7 @@ END SUBROUTINE aninit
 
 
 SUBROUTINE aninix(Wdmsfl, Wdname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Initialize environment for ANNIE application and open the
@@ -52,8 +52,8 @@ SUBROUTINE aninix(Wdmsfl, Wdname)
    !  for the message file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   CHARACTER(64) :: Wdname
+   INTEGER, INTENT(IN) :: Wdmsfl
+   CHARACTER(64), INTENT(INOUT) :: Wdname
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM message file
@@ -86,7 +86,10 @@ END SUBROUTINE aninix
 
 
 SUBROUTINE aniniz(Wdmsfl, Wdname, Appnam)
-   IMPLICIT NONE
+   USE hspf_terminal_file_state, ONLY: terifl, &
+         tempfl, &
+         logfl
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Initialize environment for ANNIE application and open the
@@ -95,9 +98,9 @@ SUBROUTINE aniniz(Wdmsfl, Wdname, Appnam)
    !  for the base name of the log file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   CHARACTER(64) :: Wdname
-   CHARACTER(8) :: Appnam
+   INTEGER, INTENT(IN) :: Wdmsfl
+   CHARACTER(64), INTENT(INOUT) :: Wdname
+   CHARACTER(8), INTENT(IN) :: Appnam
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM message file
@@ -105,8 +108,6 @@ SUBROUTINE aniniz(Wdmsfl, Wdname, Appnam)
    !  APPNAM - base name for log file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTERIF.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -211,14 +212,14 @@ END SUBROUTINE aniniz
 
 
 SUBROUTINE anclos(Messfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  close message file and scratch pad file,
    !  write out scratch pad file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
+   INTEGER, INTENT(INOUT) :: Messfl
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file
@@ -319,7 +320,7 @@ END SUBROUTINE anclos
 
 
 SUBROUTINE getpth(Pthtyp, Pthnam, Pthlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXSAV = 5
 
@@ -434,7 +435,7 @@ END SUBROUTINE getpth
 
 
 SUBROUTINE bldfnm(Pthlen, Pthnam, Iflnam, Filnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Given a path and an input file name,

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE hgetia(Itmnam, Num, Idno, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -45,7 +45,7 @@ END SUBROUTINE hgetia
 
 
 SUBROUTINE hgeti(Itmnam, Idno, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -88,7 +88,7 @@ END SUBROUTINE hgeti
 
 
 SUBROUTINE hgetra(Itmnam, Num, Idno, Idum, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -134,7 +134,7 @@ END SUBROUTINE hgetra
 
 
 SUBROUTINE hgetr(Itmnam, Idno, Idum, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -180,7 +180,7 @@ END SUBROUTINE hgetr
 
 
 SUBROUTINE hgetca(Itmnam, Num, Idno, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -224,7 +224,7 @@ END SUBROUTINE hgetca
 
 
 SUBROUTINE hgetc(Itmnam, Idno, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -266,7 +266,7 @@ END SUBROUTINE hgetc
 
 
 SUBROUTINE hputia(Itmnam, Num, Idno, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -310,7 +310,7 @@ END SUBROUTINE hputia
 
 
 SUBROUTINE hputi(Itmnam, Idno, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -356,7 +356,7 @@ END SUBROUTINE hputi
 
 
 SUBROUTINE hputra(Itmnam, Num, Idno, Idum, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -402,7 +402,7 @@ END SUBROUTINE hputra
 
 
 SUBROUTINE hputr(Itmnam, Idno, Idum, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -451,7 +451,7 @@ END SUBROUTINE hputr
 
 
 SUBROUTINE hputca(Itmnam, Num, Idno, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -495,7 +495,7 @@ END SUBROUTINE hputca
 
 
 SUBROUTINE hputc(Itmnam, Idno, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -538,7 +538,7 @@ END SUBROUTINE hputc
 
 
 SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMESFL.INC'
    !
    ! Dummy argument declarations
@@ -565,7 +565,7 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
    REAL :: rtmp
    INTEGER, DIMENSION(10) :: sedat
    CHARACTER(12) :: tname
-   EXTERNAL addbat, carvar, cvarar, decchr, delblk, delkwd, deluci, getse, getuci, hgetlc, intchr,&
+   EXTERNAL addbat, carvar, cvarar, decchr, delblk, delkwd, deluci, getse, getuci, hgetlc, intchr, &
          & preuci, putuci, repuci, wid2ua
    !
    ! End of declarations
@@ -1026,7 +1026,7 @@ END SUBROUTINE hput
 
 
 SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMESFL.INC'
    !
    ! Dummy argument declarations
@@ -1048,7 +1048,7 @@ SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
    CHARACTER(6) :: coper, opname
    CHARACTER(1), DIMENSION(80) :: cstr1, ctmp1
    CHARACTER(80) :: ctmp, rninfo, ucibf
-   INTEGER :: dsn, found, i, i0, i1, i4, i5, id, ifield, ifrst, istart, itmp, itmp2, j, just, key,&
+   INTEGER :: dsn, found, i, i0, i1, i4, i5, id, ifield, ifrst, istart, itmp, itmp2, j, just, key, &
          & nflds, nmhdrw, retcod, sclu, serec, sgrp, ssrec, terec, tkey, tlen, tsrec
    CHARACTER(1), DIMENSION(30) :: ftyp
    CHARACTER(1), DIMENSION(78, 5) :: hdrbuf
@@ -1680,7 +1680,7 @@ END SUBROUTINE hget
 
 
 SUBROUTINE rtschk(Key, Ucibf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1771,7 +1771,7 @@ END SUBROUTINE rtschk
 
 
 SUBROUTINE hgetlc(Itmnam, Blkid, Operno, Len, Stpos, Cdef, Itab, Sgrp, Ifield)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2030,7 +2030,7 @@ END SUBROUTINE hgetlc
 
 
 SUBROUTINE hdelop(Operno, Idno)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2157,7 +2157,7 @@ END SUBROUTINE hdelop
 
 
 SUBROUTINE hdel(Blkid, Len, Cstr1)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2260,7 +2260,7 @@ END SUBROUTINE hdel
 
 
 SUBROUTINE hdelft(Idno, Nth)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2351,7 +2351,7 @@ END SUBROUTINE hdelft
 
 
 SUBROUTINE haddop(Operno, Idno, Downst, Upst, Likeop)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2391,7 +2391,7 @@ END SUBROUTINE haddop
 
 
 SUBROUTINE harops(Operno, Idno, Downst, Upst)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2530,7 +2530,7 @@ END SUBROUTINE harops
 
 
 SUBROUTINE haddft(Idno, Likeop)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2653,7 +2653,7 @@ END SUBROUTINE haddft
 
 
 SUBROUTINE haddff(Idno, Funit, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2773,7 +2773,7 @@ END SUBROUTINE haddff
 
 
 SUBROUTINE hadd(Operno, Idno, Likeop)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2873,7 +2873,7 @@ END SUBROUTINE hadd
 
 
 SUBROUTINE getseo(Operno, Srec, Erec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2916,7 +2916,7 @@ SUBROUTINE getseo(Operno, Srec, Erec)
       CALL preuci(key)
       CALL getuci(i1, key, ucibf)
       IF ((Operno == 1 .AND. ucibf(1:6) == "PERLND") .OR. (Operno == 3 .AND. ucibf(1:6) == &
-            "RCHRES") .OR.&
+            "RCHRES") .OR. &
             & (Operno == 10 .AND. ucibf(1:6) == "BMPRAC") .OR. (Operno == 11 .AND. ucibf(1:6) == &
             "REPORT")) &
             & THEN
@@ -2933,7 +2933,7 @@ END SUBROUTINE getseo
 
 
 SUBROUTINE haopsq(Copno, Idno, Cb4op, B4id)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3027,7 +3027,7 @@ END SUBROUTINE haopsq
 
 
 SUBROUTINE haddts(Operno, Idno, Likeid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3090,7 +3090,7 @@ END SUBROUTINE haddts
 
 
 SUBROUTINE hcopts(Blkid, Len, Lstr1, Nstr1)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

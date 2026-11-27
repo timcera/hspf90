@@ -1,5 +1,5 @@
 SUBROUTINE lflnb(Cline, Nbeg, Nlen, Ibegnb, Ilennb)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

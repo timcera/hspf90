@@ -1,9 +1,9 @@
 SUBROUTINE zbdump(Ifltab, Ibgbuf)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSBZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssbz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -165,7 +165,7 @@ SUBROUTINE zbdump(Ifltab, Ibgbuf)
    !     No - some other error
    100 WRITE(MUnit, 99009) Ifltab(KUnit), JCrec(i), istat, jstat, JCrec
    99009 FORMAT(///, " ********* DSS ********* ERROR ON WRITE REQUEST", /, &
-         &" ROUTINE ZBDUMP, UNIT, RECORD =", 2I8, "  STATUS =", 2I8, /, "  Current Records: ",&
+         &" ROUTINE ZBDUMP, UNIT, RECORD =", 2I8, "  STATUS =", 2I8, /, "  Current Records: ", &
          & 8I8)
 
    Ifltab(1) = JCrec(i)

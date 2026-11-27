@@ -1,5 +1,5 @@
 SUBROUTINE parsli(Cline, Maxf, Nfield, Ibf, Ief, Ilf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

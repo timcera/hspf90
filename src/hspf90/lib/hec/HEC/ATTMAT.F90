@@ -1,12 +1,12 @@
 SUBROUTINE attmat(Ckyary, Ckywrd, Ien, Jks, Ks, Jsub)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
-   INTEGER, INTENT(INOUT) :: Jks
    CHARACTER(1), INTENT(IN), DIMENSION(Jks) :: Ckyary
    CHARACTER(*), INTENT(IN) :: Ckywrd
    INTEGER, INTENT(INOUT) :: Ien
+   INTEGER, INTENT(INOUT) :: Jks
    INTEGER, INTENT(IN) :: Ks
    INTEGER, INTENT(OUT) :: Jsub
    !

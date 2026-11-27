@@ -1,7 +1,10 @@
 !
 
 SUBROUTINE chkdss(Messu, Msgfl, Ecount)
-   IMPLICIT NONE
+   USE hspf_dss_file_state, ONLY: maxdss, &
+         dssopn, &
+         ifltab
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
 
@@ -18,7 +21,6 @@ SUBROUTINE chkdss(Messu, Msgfl, Ecount)
    !     ECOUNT - count of errors
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
 
@@ -62,7 +64,7 @@ END SUBROUTINE chkdss
 
 
 SUBROUTINE tim2ch(Sdate, Cdate, Ctime, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     converts an HSPF-style date to a DSS-style character
@@ -121,7 +123,7 @@ END SUBROUTINE tim2ch
 
 
 SUBROUTINE ch2tim(Cdate, Ctime, Hdate, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     converts a DSS-style character date to an HSPF-style
@@ -180,7 +182,7 @@ END SUBROUTINE ch2tim
 
 
 SUBROUTINE addcdt(Delt, Nvals, Cdate, Ctime)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Increments a DSS-style character date and time by a given number
@@ -238,7 +240,10 @@ END SUBROUTINE addcdt
 
 
 SUBROUTINE dssclo
-   IMPLICIT NONE
+   USE hspf_dss_file_state, ONLY: maxdss, &
+         dssopn, &
+         ifltab
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
 
@@ -250,7 +255,6 @@ SUBROUTINE dssclo
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
 

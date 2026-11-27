@@ -1,6 +1,25 @@
 SUBROUTINE pperln(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplpg, ONLY: &
+         agfg, &
+         airtfg, &
+         messu, &
+         msgfl, &
+         mstlfg, &
+         nitrfg, &
+         pestfg, &
+         phosfg, &
+         pqalfg, &
+         pstfg, &
+         pwatfg, &
+         pwgfg, &
+         sedfg, &
+         snowfg, &
+         tracfg, &
+         uunits
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for the perlnd module
@@ -23,10 +42,6 @@ SUBROUTINE pperln(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN1 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -212,8 +227,39 @@ END SUBROUTINE pperln
 
 
 SUBROUTINE ppgen(Ndelt, Sdatim, Ndamon)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplpg, ONLY: &
+         agfg, &
+         asvec, &
+         bflag, &
+         bivl, &
+         byrend, &
+         datim, &
+         dayfg, &
+         delt, &
+         delt5, &
+         delt60, &
+         hrfg, &
+         lsid, &
+         lsno, &
+         messu, &
+         mon, &
+         msgfl, &
+         nday, &
+         ndays, &
+         nxtmon, &
+         perbfg, &
+         perpfg, &
+         pflag, &
+         pivl, &
+         pivlno, &
+         pyrend, &
+         spivl, &
+         spopno, &
+         stfg, &
+         unit, &
+         yr
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the general input for the PERLND module
@@ -221,7 +267,7 @@ SUBROUTINE ppgen(Ndelt, Sdatim, Ndamon)
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Ndelt
    INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     NDELT  - simulation time interval in minutes
@@ -230,10 +276,6 @@ SUBROUTINE ppgen(Ndelt, Sdatim, Ndamon)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN1 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -435,8 +477,48 @@ END SUBROUTINE ppgen
 
 
 SUBROUTINE perlnd(Stivl, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpg, ONLY: &
+         agfg, &
+         airtfg, &
+         datim, &
+         dayfg, &
+         delt, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         hrfg, &
+         ivl, &
+         ivl1, &
+         lsno, &
+         messu, &
+         msgfl, &
+         mstlfg, &
+         nday, &
+         ndays, &
+         nitrfg, &
+         nxtmon, &
+         perbfg, &
+         perpfg, &
+         pestfg, &
+         phosfg, &
+         pivl, &
+         pivlno, &
+         pqalfg, &
+         pstfg, &
+         pwatfg, &
+         pwgfg, &
+         pyrend, &
+         sedfg, &
+         snowfg, &
+         spafp, &
+         spaknd, &
+         spivl, &
+         spnund, &
+         spopno, &
+         spout, &
+         stfg, &
+         tracfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate hydrological and/or water quality processes for a
@@ -452,9 +534,6 @@ SUBROUTINE perlnd(Stivl, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN2 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp
@@ -479,7 +558,7 @@ SUBROUTINE perlnd(Stivl, Width)
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
 
    !       put initial values of point-valued time series into INPAD
    IF (Stivl == 1) CALL pptot
@@ -557,8 +636,18 @@ END SUBROUTINE perlnd
 
 
 SUBROUTINE pbarot
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpg, ONLY: &
+         agfg, &
+         nitrfg, &
+         pestfg, &
+         phosfg, &
+         pqalfg, &
+         pwatfg, &
+         pwgfg, &
+         sedfg, &
+         snowfg, &
+         tracfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL nitrpb, pestpb, phospb, pqalpb, pwatpb, pwgspb, sedtpb, snowpb, tracpb
 
    !  + + + PURPOSE + + +
@@ -571,9 +660,6 @@ SUBROUTINE pbarot
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN2 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -616,8 +702,18 @@ END SUBROUTINE pbarot
 
 
 SUBROUTINE peracc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpg, ONLY: &
+         agfg, &
+         nitrfg, &
+         pestfg, &
+         phosfg, &
+         pqalfg, &
+         pwatfg, &
+         pwgfg, &
+         sedfg, &
+         snowfg, &
+         tracfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for output
@@ -625,8 +721,8 @@ SUBROUTINE peracc(Frmrow, Torow)
    !        jlk 4/28/2005)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Frmrow
-   INTEGER :: Torow
+   INTEGER, INTENT(IN) :: Frmrow
+   INTEGER, INTENT(IN) :: Torow
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     FRMROW - row containing incremental flux accumulation
@@ -634,9 +730,6 @@ SUBROUTINE peracc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN2 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -694,15 +787,31 @@ END SUBROUTINE peracc
 
 
 SUBROUTINE perprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpg, ONLY: &
+         agfg, &
+         airtfg, &
+         bflag, &
+         mstlfg, &
+         nitrfg, &
+         pestfg, &
+         pflag, &
+         phosfg, &
+         pqalfg, &
+         pstfg, &
+         pwatfg, &
+         pwgfg, &
+         sedfg, &
+         snowfg, &
+         tracfg, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform printout and continuity checks for module PERLND.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
    INTEGER, INTENT(IN) :: Printu
    INTEGER, INTENT(IN) :: Binu
 
@@ -714,9 +823,6 @@ SUBROUTINE perprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN2 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(8), DIMENSION(2), SAVE :: agunit
@@ -972,8 +1078,18 @@ END SUBROUTINE perprt
 
 
 SUBROUTINE perrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpg, ONLY: &
+         agfg, &
+         nitrfg, &
+         pestfg, &
+         phosfg, &
+         pqalfg, &
+         pwatfg, &
+         pwgfg, &
+         sedfg, &
+         snowfg, &
+         tracfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables used
@@ -982,16 +1098,13 @@ SUBROUTINE perrst(Lev)
    !        just reset them for all active sections, jlk 4/28/2005)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lev
+   INTEGER, INTENT(IN) :: Lev
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEV    - current output level (2-pivl,3-day,4-mon,5-ann)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN2 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1049,8 +1162,21 @@ END SUBROUTINE perrst
 
 
 SUBROUTINE pprint
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpg, ONLY: &
+         bivl, &
+         bunit, &
+         datim, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         lsid, &
+         lsno, &
+         perbfg, &
+         perpfg, &
+         pivl, &
+         pivlno, &
+         punit
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes, produce printed output and perform
@@ -1062,9 +1188,6 @@ SUBROUTINE pprint
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN2 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1190,9 +1313,22 @@ END SUBROUTINE pprint
 
 
 SUBROUTINE pptot
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
-   EXTERNAL airtpt, mstlpt, nitrpt, pestpt, phospt, pqalpt, pstpt, pwatpt, pwgspt, sedtpt, snowpt,&
+   USE hspf_scratch_cplpg, ONLY: &
+         agfg, &
+         airtfg, &
+         mstlfg, &
+         nitrfg, &
+         pestfg, &
+         phosfg, &
+         pqalfg, &
+         pstfg, &
+         pwatfg, &
+         pwgfg, &
+         sedfg, &
+         snowfg, &
+         tracfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
+   EXTERNAL airtpt, mstlpt, nitrpt, pestpt, phospt, pqalpt, pstpt, pwatpt, pwgspt, sedtpt, snowpt, &
          & tracpt
 
    !  + + + PURPOSE + + +
@@ -1205,9 +1341,6 @@ SUBROUTINE pptot
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PGEN2 + + +
-
-   INCLUDE 'CPLPG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

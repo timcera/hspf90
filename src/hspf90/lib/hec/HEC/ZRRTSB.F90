@@ -1,12 +1,12 @@
-SUBROUTINE zrrtsb(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Nldata, Nadata, Nvals, Values, Jqual,&
+SUBROUTINE zrrtsb(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Nldata, Nadata, Nvals, Values, Jqual, &
       & Lqblok, Lqual, Jcomp, Lfound, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSTS.H'
-   INCLUDE 'ZDSSDC.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   USE hec_zdssts_state
+   USE hec_zdssdc_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -35,7 +35,6 @@ SUBROUTINE zrrtsb(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Nldata, Nadata, Nva
    INTEGER, EXTERNAL :: nopers
    EXTERNAL dureal, juldat, zgtrec
 
-   REAL :: IDch_real(KDCH)
    !
    ! End of declarations
    !
@@ -60,8 +59,6 @@ SUBROUTINE zrrtsb(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Nldata, Nadata, Nva
    !ADD C.ZDSSTS
 
    !ADD C.ZDSSDC
-
-   EQUIVALENCE(IDch, IDch_real)
 
    IF (MLevel >= 9) WRITE(MUnit, 99001) Ifltab(KUnit)
    99001 FORMAT(t8, "----DSS---Debug:  Enter ZRRTSB;  Unit:", i4)
@@ -94,7 +91,7 @@ SUBROUTINE zrrtsb(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Nldata, Nadata, Nva
                & Lqual
          99003 FORMAT(t10, "NSTART:", i5, t25, "NVALS:", i5, t40, "JULS:", i8, t55, "ISTIME:", i6, &
                /, &
-               & t10, "NLDATA:", i5, t25, "JULSD:", i8, /, t10, "JULS: ", a, t30, "JULSD: ", a, /,&
+               & t10, "NLDATA:", i5, t25, "JULSD:", i8, /, t10, "JULS: ", a, t30, "JULSD: ", a, /, &
                & t10, "Quality Read: ", l1, ",  Quality Requested:", l2)
 
          WRITE(MUnit, 99004) npos, Nldata, nread, ilim

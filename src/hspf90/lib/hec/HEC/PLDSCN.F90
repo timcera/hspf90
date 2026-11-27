@@ -1,10 +1,10 @@
 SUBROUTINE pldscn(Cscrn)
-   IMPLICIT NONE
-   INCLUDE 'PINT.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PSCNCH.H'
+   USE hec_pint_state
+   USE hec_pfiles_state
+   USE hec_pnums_state
+   USE hec_plflag_state
+   USE hec_pscnch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

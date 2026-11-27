@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwmse(Messfl, Wdmsfl, Maxdsn, Pthnam, Dsn, Dsncnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -367,7 +367,7 @@ END SUBROUTINE prwmse
 
 
 SUBROUTINE prwmba(Messfl, Sclu, Wdmsfl, Numdsn, Dsntmp, Maxdsn, Dsncnt, Dsn, Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -477,7 +477,7 @@ END SUBROUTINE prwmba
 
 
 SUBROUTINE prwmbd(Messfl, Sclu, Wdmsfl, Numdsn, Dsntmp, Maxdsn, Dsncnt, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -563,8 +563,9 @@ END SUBROUTINE prwmbd
 
 
 SUBROUTINE prwmlf(Messfl, Wdmsfl, Sclu, Maxdsn, Dsn, Dsncnt)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CPARAM.INC'
    !
    ! Dummy argument declarations
@@ -588,7 +589,7 @@ SUBROUTINE prwmlf(Messfl, Wdmsfl, Sclu, Maxdsn, Dsn, Dsncnt)
    CHARACTER(1), DIMENSION(80) :: obuff
    INTEGER(KIND=INT32), DIMENSION(30) :: saval
    CHARACTER(1), DIMENSION(12) :: typstr
-   EXTERNAL prntxt, prwfds, prwfls, q1edit, q1init, qgetco, qgetib, qgetrb, qgtcob, qgtctf, qresp,&
+   EXTERNAL prntxt, prwfds, prwfls, q1edit, q1init, qgetco, qgetib, qgetrb, qgtcob, qgtctf, qresp, &
          & qresps, qstctf, wdsagx, zipc, zipi
    !
    ! End of declarations
@@ -799,7 +800,7 @@ SUBROUTINE prwmlf(Messfl, Wdmsfl, Sclu, Maxdsn, Dsn, Dsncnt)
             & sarmin, sarmax, sacond, saor, dsnmin(1), dsnmax(1), typstr, retcod)
 
       !           do search
-      IF (retcod == 0) CALL prwfds(Wdmsfl, type, sacnt, saind, satyp, sabeg, saval, salen, saimin,&
+      IF (retcod == 0) CALL prwfds(Wdmsfl, type, sacnt, saind, satyp, sabeg, saval, salen, saimin, &
             & saimax, sarmin, sarmax, sacond, saor, Messfl, Sclu, Maxdsn, &
             & dsnmin(1), dsnmax(1), Dsn, Dsncnt, dsbful)
    END IF
@@ -810,8 +811,9 @@ END SUBROUTINE prwmlf
 
 SUBROUTINE prwfls(Messfl, Sclu, Type, Sacnt, Sanam, Satyp, Sabeg, Saval, Salen, Saimin, Saimax, &
       & Sarmin, Sarmax, Sacond, Saor, Dsnmin, Dsnmax, Typstr, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1023,8 +1025,9 @@ END SUBROUTINE prwfls
 
 SUBROUTINE prwfds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin, Saimax, Sarmin, &
       & Sarmax, Sacond, Saor, Messfl, Sclu, Maxdsn, Dsnmin, Dsnmax, Dsn, Dsncnt, Dsbful)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDRLOC.INC'
    INCLUDE 'CFBUFF.INC'
    !
@@ -1152,8 +1155,8 @@ SUBROUTINE prwfds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin
          IF (retc == 0) THEN
             rind = wdrcgo(Wdmsfl, rrec)
             CALL prwfck(dsntmp, WIbuff(1, rind), WRbuff(1, rind), Sacnt, Saind, Satyp, Sabeg, Saval&
-                  ,&
-                  & Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Messfl, Sclu, Maxdsn,&
+                  , &
+                  & Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Messfl, Sclu, Maxdsn, &
                   & nosa, nomat, nochk, noadd, Dsn, Dsncnt, Dsbful)
          END IF
          dsntmp = dsntmp + 1
@@ -1234,8 +1237,9 @@ END SUBROUTINE prwfds
 SUBROUTINE prwfck(Dsntmp, Tibuff, Trbuff, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin, &
       & Saimax, Sarmin, Sarmax, Sacond, Saor, Messfl, Sclu, Maxdsn, Nosa, Nomat, Nochk, &
       & Noadd, Dsn, Dsncnt, Dsbful)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1435,7 +1439,7 @@ END SUBROUTINE prwfck
 
 
 SUBROUTINE scanwd(Messfl, Sclu, Wdmsfl, Ihow, Maxdsn, Pthnam, Dsn, Dsncnt, Goback)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1731,7 +1735,7 @@ END SUBROUTINE scanwd
 
 
 SUBROUTINE scanbf(Messfl, Sclu, Wdmsfl, Ihow, Maxdsn, Pthnam, Dsn, Dsncnt, Goback)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1845,7 +1849,7 @@ SUBROUTINE scanbf(Messfl, Sclu, Wdmsfl, Ihow, Maxdsn, Pthnam, Dsn, Dsncnt, Gobac
                CALL qgtcob(l1, k, yorn)
                !             reverse sign of dsn value: if >0 and user spec'd. NO, make
                !             dsn negative; if <0 and user spec'd. YES, make positive
-               IF ((yorn(1) == ino(1) .AND. Dsn(j) > 0) .OR. (yorn(1) == iyes(1) .AND. Dsn(j) < 0)) &
+               IF ((yorn(1) == ino(1) .AND. Dsn(j) > 0) .OR. (yorn(1) == iyes(1) .AND. Dsn(j) < 0))&
                      THEN
                   Dsn(j) = -(Dsn(j))
                END IF
@@ -1899,7 +1903,7 @@ END SUBROUTINE scanbf
 
 
 SUBROUTINE scntxt(Messfl, Wdmsfl, Dsn, Ihow, Obuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1949,7 +1953,7 @@ SUBROUTINE scntxt(Messfl, Wdmsfl, Dsn, Ihow, Obuff)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA blnk/" "/, l2, l5, l8, l20, l73/2, 5, 8, 20, 73/
-   DATA ctype/"T", "S", "T", "B", "S", "C", "P", "R", "V", "E", "R", "A", "S", "T", "A", "T", "M",&
+   DATA ctype/"T", "S", "T", "B", "S", "C", "P", "R", "V", "E", "R", "A", "S", "T", "A", "T", "M", &
          &"S"/
 
    !     + + + END SPECIFICATIONS + + +
@@ -2087,7 +2091,7 @@ END SUBROUTINE scntxt
 
 
 SUBROUTINE scnfit(Messfl, Wdmsfl, Dsn, Id, Space, Buff, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2190,7 +2194,7 @@ END SUBROUTINE scnfit
 
 
 SUBROUTINE wavrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !     + + + PURPOSE + + +
    !     Dummy routine to include unix what version information for the

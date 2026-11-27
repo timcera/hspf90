@@ -1,6 +1,6 @@
 MODULE win32
    USE iso_c_binding
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    PUBLIC overlapped_t
    TYPE, BIND(c) :: overlapped_t
@@ -14,7 +14,7 @@ MODULE win32
    INTERFACE
       FUNCTION getstdhandle(nstdhandle) BIND(c, name="GetStdHandle")
          USE iso_c_binding
-         IMPLICIT NONE
+         IMPLICIT NONE(TYPE, EXTERNAL)
          INTEGER(KIND=c_intptr_t) :: getstdhandle
          INTEGER(KIND=c_long), VALUE :: nstdhandle
       END FUNCTION getstdhandle
@@ -30,7 +30,7 @@ MODULE win32
       FUNCTION peeknamedpipe(hnamedpipe, lpbuffer, nbuffersize, lpbytesread, lptotalbytesavail, &
             & lpbytesleftthismessage) BIND(c, name="PeekNamedPipe")
          USE iso_c_binding
-         IMPLICIT NONE
+         IMPLICIT NONE(TYPE, EXTERNAL)
          !DEC$ ATTRIBUTES STDCALL :: PeekNamedPipe
          INTEGER(KIND=c_long) :: peeknamedpipe
          INTEGER(KIND=c_intptr_t), INTENT(IN), VALUE :: hnamedpipe
@@ -49,7 +49,7 @@ MODULE win32
 
          USE iso_c_binding
          IMPORT overlapped_t
-         IMPLICIT NONE
+         IMPLICIT NONE(TYPE, EXTERNAL)
          !DEC$ ATTRIBUTES STDCALL :: WriteFile
          INTEGER(KIND=c_intptr_t), VALUE :: hfile
          CHARACTER(KIND=c_char) :: lpbuffer(*)
@@ -66,7 +66,7 @@ MODULE win32
 
          USE iso_c_binding
          IMPORT overlapped_t
-         IMPLICIT NONE
+         IMPLICIT NONE(TYPE, EXTERNAL)
          !DEC$ ATTRIBUTES STDCALL :: ReadFile
          INTEGER(KIND=c_intptr_t), VALUE :: hfile
          CHARACTER(KIND=c_char) :: lpbuffer(*)

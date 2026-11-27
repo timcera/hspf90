@@ -2,13 +2,14 @@
 
 PROGRAM wdimex
    IMPLICIT NONE
+   !     + + + PURPOSE + + +
+   !     Import/export data sets of all types to/from a WDM file.
+   !     Create a message file from scratch if one does not exist.
    !
-   ! PARAMETER definitions
-   !
+   !     + + + PARAMETERS + + +
    INTEGER, PARAMETER :: MAXATT = 9
    !
-   ! Local variable declarations
-   !
+   !     + + + LOCAL VARIABLES + + +
    INTEGER :: amisfg, atmsfl, donflg, dsn, dstyp, eflg, errflg, i, iflg, rdoflg, retcod, seqfil, &
          & wdmsfl
    CHARACTER(64) :: atfnam, flname, pthnam, versn
@@ -17,18 +18,6 @@ PROGRAM wdimex
    CHARACTER(256) :: wdname
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL wdbopn, wdflcl, wdmex, wdmim, wdschk
-   !
-   ! End of declarations
-   !
-   INCLUDE 'FVERSN.INC'
-
-   !     + + + PURPOSE + + +
-   !     Import/export data sets of all types to/from a WDM file.
-   !     Create a message file from scratch if one does not exist.
-
-   !     + + + PARAMETERS + + +
-
-   !     + + + LOCAL VARIABLES + + +
 
    !     + + + FUNCTIONS + + +
 
@@ -37,6 +26,8 @@ PROGRAM wdimex
    !     + + + DATA INITIALIZATIONS + + +
    DATA attfil/"attr001.seq", "attr051.seq", "attr101.seq", "attr151.seq", "attr201.seq", &
          &"attr251.seq", "attr301.seq", "attr351.seq", "attr401.seq"/
+
+   INCLUDE 'FVERSN.INC'
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -640,7 +631,11 @@ END SUBROUTINE wdmim
 
 
 SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
-   USE iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   USE hspf_wdm_file_location_state, ONLY: &
+         ptsnum
    IMPLICIT NONE
 
    !  + + + PURPOSE + + +
@@ -657,8 +652,6 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
    !     ATMSFL - Fortran unit number of WDM file containing attributes
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), SAVE :: blnk
@@ -670,7 +663,7 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: ans, clmxtp, clu, cluind, clunxt, clutyp, dind, donfg, drec, dsaind, dsfrec, ftgrp, &
-         & ftsbyr, i, j, jw, k, l, l1, l2, len, pfclu, psa, psaval, psind, retcod, rndp, rtgrp,&
+         & ftsbyr, i, j, jw, k, l, l1, l2, len, pfclu, psa, psaval, psind, retcod, rndp, rtgrp, &
          & rtsbyr, salen, samax, satyp, updatr, wrtfg
    CHARACTER(1), DIMENSION(80) :: buff, cclu
    CHARACTER(4) :: cdum
@@ -691,7 +684,7 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
          &"S", "S"/
    DATA blnk/" "/
    DATA cstr/"W", "D", "M", "S", "F", "L", " ", " ", "D", "A", "T", "E", " ", " ", " ", " ", "S", &
-         &"Y", "S", "T", "E", "M", " ", " ", "C", "O", "M", "M", "E", "N", "T", " ", "L", "A", "B", &
+         &"Y", "S", "T", "E", "M", " ", " ", "C", "O", "M", "M", "E", "N", "T", " ", "L", "A", "B",&
          &"E", "L", " ", " ", " ", "P", "O", "I", "N", "T", " ", " ", " ", "E", "N", "D", " "/
    DATA chclu, cdsn, chtyp/"C", "L", "U", "D", "S", "N", "T", "Y", "P", "E"/
    DATA cndn, cnup/"N", "D", "N", "N", "U", "P"/
@@ -807,7 +800,7 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
                            IF (updatr <= 1) THEN
                               !               update ATTRs and PTRs (Yes,No,All,Xnone)
                               WRITE(*, 99015)
-                              99015 FORMAT(/, " Do you want to update attributes and pointers?", /,    &
+                              99015 FORMAT(/, " Do you want to update attributes and pointers?", /,&
                                     &"      Yes - update for this data set,", /, &
                                     &"       No - not for this data set,", /, &
                                     &"      All - update all data sets, do not ask again,", /, &

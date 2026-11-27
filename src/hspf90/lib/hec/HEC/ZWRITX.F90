@@ -1,11 +1,11 @@
 SUBROUTINE zwritx(Ifltab, Cpath, Npath, Iihead, Nihead, Ichead, Nchead, Iuhead, Nuhead, Idata, &
       & Ndata, Jtype, Iplan, Istat, Lfound)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdsslz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

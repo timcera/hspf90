@@ -1,8 +1,18 @@
 !     utwdmd.f 2.1 9/4/91
 
 FUNCTION wdrcgo(wdmsfl, rrec)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         conrec, &
+         recno, &
+         wdmfun, &
+         nxtpos, &
+         prepos, &
+         frepos, &
+         wdmcnt, &
+         wdmopn, &
+         maxrec, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine the index of the user requested record within
@@ -22,7 +32,6 @@ FUNCTION wdrcgo(wdmsfl, rrec)
    !  RREC   - record number to find and place in buffer
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: badcnt
@@ -146,8 +155,15 @@ END FUNCTION wdrcgo
 
 
 SUBROUTINE wdflck(wdmsfl, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         pmxrec
+   USE hspf_shared_buffer_state, ONLY: &
+         mxwdm, &
+         wdmcnt, &
+         wdmopn, &
+         maxrec, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check directory of WDM for major errors.  Checks version number
@@ -167,8 +183,6 @@ SUBROUTINE wdflck(wdmsfl, retcod)
    !     -88 - no room for another WDM file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -246,15 +260,18 @@ END SUBROUTINE wdflck
 
 
 SUBROUTINE wdflcl(wdmsfl, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wdmcnt, &
+         wdmopn, &
+         maxrec
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Remove a WDM file from the open WDM buffer and adjust
    !  buffer accordingly.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(OUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -264,7 +281,6 @@ SUBROUTINE wdflcl(wdmsfl, retcod)
    !     -87 - can't remove message WDM file from buffer
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -340,8 +356,11 @@ END SUBROUTINE wdflcl
 
 
 SUBROUTINE wdflnu(wdmsfl)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         conrec, &
+         recno, &
+         wdmfun
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  mark records in buffer as not usable
@@ -353,7 +372,6 @@ SUBROUTINE wdflnu(wdmsfl)
    !  WDMSFL - Fortran unit number of WDM file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -385,8 +403,11 @@ END SUBROUTINE wdflnu
 
 
 SUBROUTINE wdrcup(wdmsfl, rind)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Write record index number RIND from the buffer of records
@@ -401,13 +422,12 @@ SUBROUTINE wdrcup(wdmsfl, rind)
    !  RIND   - buffer index number of record to write
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: i, rrec
-   INTEGER(kind=int32) :: ios
+   INTEGER(KIND=INT32) :: ios
 
    !  + + + FUNCTIONS + + +
 
@@ -432,8 +452,11 @@ END SUBROUTINE wdrcup
 
 
 FUNCTION wdrcgn(wdmsfl, prprrc, scprrc)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         pfrrec
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the next free record from the WDM file and add it to
@@ -453,8 +476,6 @@ FUNCTION wdrcgn(wdmsfl, prprrc, scprrc)
    !  SCPRRC - secondary record pointer
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -564,7 +585,7 @@ END FUNCTION wdrcgn
 
 
 FUNCTION wdrcgx(wdmsfl, prprrc, scprrc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the next free record from the WDM file. If no free records
@@ -621,8 +642,16 @@ END FUNCTION wdrcgx
 
 
 SUBROUTINE wdrcad(wdmsfl, numadd, frerec)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         pmxrec, &
+         pfrrec
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wdmcnt, &
+         wdmopn, &
+         maxrec, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Add NUMADD records to the WDM file.  Update directory
@@ -630,7 +659,7 @@ SUBROUTINE wdrcad(wdmsfl, numadd, frerec)
    !  of the first free record in the WDM file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: numadd
    INTEGER, INTENT(INOUT) :: frerec
 
@@ -640,8 +669,6 @@ SUBROUTINE wdrcad(wdmsfl, numadd, frerec)
    !  FREREC - record number of first free record in the WDM file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -713,8 +740,12 @@ END SUBROUTINE wdrcad
 
 
 FUNCTION wddrrc(wdmsfl, dsn, opt)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         pdirpt
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Determine WDM file directory record number for data-set
@@ -734,8 +765,6 @@ FUNCTION wddrrc(wdmsfl, dsn, opt)
    !     other (0) - neither
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -788,19 +817,19 @@ END FUNCTION wddrrc
 
 
 SUBROUTINE wdschk(wdmsfl, dsn, dstyp, lrec, grcnt, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check WDM data set existance and type.  Return first
    !  record number and number of groups in data set.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: dstyp
-   INTEGER :: lrec
-   INTEGER :: grcnt
-   INTEGER :: retcod
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: dstyp
+   INTEGER, INTENT(OUT) :: lrec
+   INTEGER, INTENT(OUT) :: grcnt
+   INTEGER, INTENT(OUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
@@ -852,19 +881,20 @@ END SUBROUTINE wdschk
 
 
 SUBROUTINE wdscha(wdmsfl, dsn, dstyp, gpflg, lrec, grcnt, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check WDM data set existence, type and ability to update.
    !  Return first record number and number of groups in data set.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: dstyp
    INTEGER, INTENT(IN) :: gpflg
-   INTEGER :: lrec
+   INTEGER, INTENT(OUT) :: lrec
    INTEGER, INTENT(OUT) :: grcnt
    INTEGER, INTENT(INOUT) :: retcod
 
@@ -892,7 +922,6 @@ SUBROUTINE wdscha(wdmsfl, dsn, dstyp, gpflg, lrec, grcnt, retcod)
    !     -85 - trying to write to a read-only data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -946,8 +975,9 @@ END SUBROUTINE wdscha
 
 
 FUNCTION wdckdt(wdmsfl, dsn)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check data set for existance and type, returns:
@@ -968,7 +998,6 @@ FUNCTION wdckdt(wdmsfl, dsn)
    !  DSN    - data-set number to be checked
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1006,16 +1035,17 @@ END FUNCTION wdckdt
 
 
 SUBROUTINE wddsck(wdmsfl, dsn, drec, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check data set for existence and return record number of
    !  first record in data set (contains label)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(INOUT) :: drec
    INTEGER, INTENT(INOUT) :: retcod
 
@@ -1029,7 +1059,6 @@ SUBROUTINE wddsck(wdmsfl, dsn, drec, retcod)
    !     -84 - data set number out of range
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1088,8 +1117,23 @@ END SUBROUTINE wddsck
 
 
 SUBROUTINE wdbfin
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: pfname, &
+         pmxrec, &
+         pfrrec, &
+         ptsnum, &
+         pdirpt
+   USE hspf_shared_buffer_state, ONLY: &
+         conrec, &
+         mxwdm, &
+         recno, &
+         wdmfun, &
+         nxtpos, &
+         prepos, &
+         frepos, &
+         wdmcnt, &
+         wdmopn, &
+         maxrec
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Initialize pointers and counters for WDM buffer of records.
@@ -1099,8 +1143,6 @@ SUBROUTINE wdbfin
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -1147,21 +1189,25 @@ END SUBROUTINE wdbfin
 
 
 SUBROUTINE wdcrea(wdmsfl)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         pmxrec
+   USE hspf_shared_buffer_state, ONLY: &
+         wdmcnt, &
+         wdmopn, &
+         maxrec, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Adds directory record and 19 empty records to a new WDM file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -1221,8 +1267,8 @@ END SUBROUTINE wdcrea
 
 
 FUNCTION wdsasv(saind, tibuff)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determines where values for particular search attribute
@@ -1231,7 +1277,7 @@ FUNCTION wdsasv(saind, tibuff)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: saind
-   INTEGER(kind=int32), INTENT(IN), DIMENSION(512) :: tibuff
+   INTEGER(KIND=INT32), INTENT(IN), DIMENSION(512) :: tibuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  SAIND  - index of particular search attribute
@@ -1278,8 +1324,9 @@ END FUNCTION wdsasv
 
 
 FUNCTION wdgivl(wdmsfl, rec, pos)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Returns the integer value stored in the WDM
@@ -1296,7 +1343,6 @@ FUNCTION wdgivl(wdmsfl, rec, pos)
    !  POS    - position within record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1332,8 +1378,9 @@ END FUNCTION wdgivl
 
 
 FUNCTION wdgrvl(wdmsfl, rec, pos)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Returns the real value stored in the WDM
@@ -1350,7 +1397,6 @@ FUNCTION wdgrvl(wdmsfl, rec, pos)
    !  POS    - position within record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1387,8 +1433,9 @@ END FUNCTION wdgrvl
 
 
 FUNCTION wdgcvl(wdmsfl, rec, pos)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Returns the character value stored in the WDM
@@ -1405,7 +1452,6 @@ FUNCTION wdgcvl(wdmsfl, rec, pos)
    !  POS    - position within record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1446,7 +1492,9 @@ END FUNCTION wdgcvl
 
 
 SUBROUTINE wdgdrt(lptsnm)
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         ptsnum
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  returns pointer to position where count of timeseries datasets
@@ -1459,7 +1507,6 @@ SUBROUTINE wdgdrt(lptsnm)
    !  LPTSNM - value of pointer
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -1483,15 +1530,15 @@ END SUBROUTINE wdgdrt
 
 
 SUBROUTINE wddsnx(wdmsfl, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calls WDDSNP to search for the next data set greater than
    !  or equal to DSN.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(INOUT) :: dsn
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
@@ -1529,7 +1576,7 @@ END SUBROUTINE wddsnx
 
 
 SUBROUTINE awvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Dummy routine to include unix what version information for the
@@ -1563,8 +1610,9 @@ END SUBROUTINE awvrsn
 
 
 SUBROUTINE wddsnp(wdmsfl, incr, dsn)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Checks the wdm file directory records for existing data sets.
@@ -1575,7 +1623,7 @@ SUBROUTINE wddsnp(wdmsfl, incr, dsn)
    !  is found, a value of -1 is returned for DSN.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: incr
    INTEGER, INTENT(INOUT) :: dsn
 
@@ -1591,7 +1639,6 @@ SUBROUTINE wddsnp(wdmsfl, incr, dsn)
    !     or, -1 if no data sets >= (or <=) the input DSN exist
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 

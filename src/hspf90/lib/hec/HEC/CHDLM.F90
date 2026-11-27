@@ -1,5 +1,5 @@
 SUBROUTINE chdlm(Itype, Cstrng, Ibeg, Numb, Itbl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

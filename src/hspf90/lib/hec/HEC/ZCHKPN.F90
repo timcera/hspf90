@@ -1,6 +1,6 @@
 SUBROUTINE zchkpn(Cpath, Npath, Istat)
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

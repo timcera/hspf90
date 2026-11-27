@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE inwatz(infl, fe, ktrec, id, record, agency, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -69,7 +69,7 @@ END SUBROUTINE inwatz
 
 
 SUBROUTINE inwhdr(infl, fe, sta, ktrec, id, record, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! Dummy argument declarations
@@ -196,7 +196,7 @@ END SUBROUTINE inwhdr
 
 
 SUBROUTINE inwath(record)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! Dummy argument declarations
@@ -295,7 +295,7 @@ SUBROUTINE inwath(record)
 
 
 SUBROUTINE inwat2(infl, fe, ktrec, id, record, sta, parmst, new, aival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -403,7 +403,7 @@ END SUBROUTINE inwat2
 
 
 SUBROUTINE inwat3(infl, fe, id, record, sta, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    !
    ! Dummy argument declarations
@@ -532,7 +532,7 @@ END SUBROUTINE inwat3
 
 
 SUBROUTINE inwatb(infl, fe, id, record, sta, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    !
    ! Dummy argument declarations
@@ -675,7 +675,7 @@ END SUBROUTINE inwatb
 
 
 SUBROUTINE inwat1(infl, fe, ktrec, id, record, sta, new, aival, acval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -770,7 +770,7 @@ END SUBROUTINE inwat1
 
 
 SUBROUTINE inwatc(infl, fe, ktrec, id, record, sta, new, abval, index, kndx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -857,7 +857,7 @@ END SUBROUTINE inwatc
 
 
 SUBROUTINE inwtp1(infl, fe, calnd, id, record, sta, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    !
    ! Dummy argument declarations
@@ -991,7 +991,7 @@ END SUBROUTINE inwtp1
 
 
 SUBROUTINE inwtp2(infl, fe, ktrec, id, record, sta, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWTB.INC'
    !
    ! Dummy argument declarations
@@ -1091,7 +1091,7 @@ END SUBROUTINE inwtp2
 
 
 SUBROUTINE inwhl2(infl, fe, ktrec, id, record, sesn, ndys, loc, year, flag, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! Dummy argument declarations
@@ -1239,7 +1239,7 @@ END SUBROUTINE inwhl2
 
 
 SUBROUTINE inwhl3(infl, fe, id, record, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    !
    ! Dummy argument declarations
@@ -1328,7 +1328,7 @@ END SUBROUTINE inwhl3
 
 
 SUBROUTINE inwrec(infl, ktrec, id, record, new)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1408,7 +1408,7 @@ END SUBROUTINE inwrec
 
 
 SUBROUTINE rdvalu(len, string, value, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

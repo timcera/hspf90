@@ -1,8 +1,9 @@
 !
 
 SUBROUTINE mapseg(Messfl, Sclu, Wdmpfl, Dpldsn)
-   USE iso_fortran_env, ONLY:INT16
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT16
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXSEG.INC'
    INCLUDE 'PMXANI.INC'
    INCLUDE 'CMPSEG.INC'
@@ -206,8 +207,9 @@ END SUBROUTINE mapseg
 
 
 SUBROUTINE paumen(Messfl, Sclu, Int2)
-   USE iso_fortran_env, ONLY:INT16
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT16
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

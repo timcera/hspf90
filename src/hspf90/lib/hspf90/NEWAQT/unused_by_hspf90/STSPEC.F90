@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE stspec(Messfl, Lsennm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -46,8 +46,8 @@ SUBROUTINE stspec(Messfl, Lsennm)
    INTEGER, EXTERNAL :: lenstr, zcmdon
    REAL :: tdef, tmax, tmin
    CHARACTER(1), DIMENSION(5000) :: urspst
-   EXTERNAL carvar, cvarar, getfun, getse, pmxcnw, prntxt, q1edit, q1init, qgetco, qgetct, qgetop,&
-         & qresp, qrspin, qscstv, qsetco, qsetct, qsetop, qupcas, stspar, stspfa, stspgr, stspmo,&
+   EXTERNAL carvar, cvarar, getfun, getse, pmxcnw, prntxt, q1edit, q1init, qgetco, qgetct, qgetop, &
+         & qresp, qrspin, qscstv, qsetco, qsetct, qsetop, qupcas, stspar, stspfa, stspgr, stspmo, &
          & uvq2ws, ws2uvn, zgtret, zipc, zstcma, zwrscr
    !
    ! End of declarations
@@ -141,7 +141,7 @@ SUBROUTINE stspec(Messfl, Lsennm)
 
                   !               call routine to find all occurrances of this UVQUAN
                   CALL stspfa(srec, erec, intfg, uvquan, uvname, desc1, tmin, tmax, tdef, MXUVQ, &
-                        & nrow, datflg, conflg, akey, aval, amin, amax, adef, aint, cac, auvq,&
+                        & nrow, datflg, conflg, akey, aval, amin, amax, adef, aint, cac, auvq, &
                         & cdesc, acond)
                END IF
             END IF
@@ -434,7 +434,7 @@ END SUBROUTINE stspec
 
 SUBROUTINE stspar(Messfl, Sclu, Nrow, Chead, Datflg, Conflg, Akey, Aval, Amin, Amax, Adef, Aint, &
       & Cac, Auvq, Cdesc, Acond)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -562,7 +562,7 @@ END SUBROUTINE stspar
 
 SUBROUTINE stspmo(Messfl, Sclu, Datflg, Conflg, Akey, Aval, Amin, Amax, Adef, Aint, Cac, Auvq, &
       & Cdesc, Acond)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

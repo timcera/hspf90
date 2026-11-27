@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwdst(Messfl, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CDSN.INC'
    !
    ! Dummy argument declarations
@@ -162,7 +162,7 @@ END SUBROUTINE prwdst
 !TMP      END
 
 SUBROUTINE prwmld(Messfl, Wdmsfl, Sclu, Dsnbmx, Dsncnt, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -310,7 +310,7 @@ END SUBROUTINE prwmld
 
 
 SUBROUTINE prwmre(Messfl, Wdmsfl, Sclu, Dsnbmx, Dsncnt, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -425,7 +425,7 @@ END SUBROUTINE prwmre
 
 
 SUBROUTINE anvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !     + + + PURPOSE + + +
    !     Dummy routine to include unix what version information for the

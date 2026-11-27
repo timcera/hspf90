@@ -1,6 +1,6 @@
 SUBROUTINE getbin(Jwords, Nbytes, Crepr)
 
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

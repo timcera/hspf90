@@ -1,5 +1,5 @@
 SUBROUTINE pmcsub(Mastxt, Partxt, Parcnt, Parstr, Parlen, Subtxt, Subcnt, Substr, Sublen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

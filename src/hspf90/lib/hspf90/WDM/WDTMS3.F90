@@ -1,25 +1,27 @@
 !
 
 SUBROUTINE wdtgtq(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Qval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Gets timeseries information from the WDMSFL.  Returns the time-
    !  series data values and the associated array of quality codes.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nval
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Delt
-   INTEGER, DIMENSION(6) :: Dates
-   INTEGER :: Dtran
-   INTEGER :: Qualfg
+   INTEGER, DIMENSION(6), INTENT(IN) :: Dates
+   INTEGER, INTENT(IN) :: Nval
+   INTEGER, INTENT(IN) :: Dtran
+   INTEGER, INTENT(IN) :: Qualfg
    INTEGER, INTENT(IN) :: Tunits
-   REAL, DIMENSION(Nval) :: Rval
-   INTEGER, DIMENSION(Nval) :: Qval
-   INTEGER :: Retcod
+   REAL, DIMENSION(Nval), INTENT(OUT) :: Rval
+   INTEGER, DIMENSION(Nval), INTENT(OUT) :: Qval
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -48,7 +50,6 @@ SUBROUTINE wdtgtq(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Q
    !  -84 - data set number out of range
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -87,7 +88,7 @@ SUBROUTINE wdtgtq(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Q
    !  check the user supplied parameters
    CALL wtpmck(gpflg, Dtran, Dates, Nval, Qualfg, ltstep, ltunit, Retcod)
    !       check the data set and figure out which groups have been req.
-   IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill,&
+   IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill, &
          & tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
    !  fill in RVAL with defaults
    defval = tsfill
@@ -136,33 +137,34 @@ END SUBROUTINE wdtgtq
 
 SUBROUTINE wtgtvq(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat, Tdsfrc, Tsfill, &
       & Tgroup, Getqk, Getqra, Vbtime, Rval, Qval, Getdat, Gpsdat, Gpind, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_current_timeseries_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  fills in RVAL array with data values from WDMS DSN
    !  in parallel with QVAL which contains quality codes
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nval
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Gposen
-   INTEGER :: Gttun
-   INTEGER :: Gttst
+   INTEGER, INTENT(IN) :: Nval
+   INTEGER, INTENT(IN) :: Gttun
+   INTEGER, INTENT(IN) :: Gttst
    INTEGER, INTENT(IN) :: Gttrn
    INTEGER, INTENT(IN) :: Qualfg
-   INTEGER, DIMENSION(6) :: Enddat
-   INTEGER :: Tdsfrc
-   REAL :: Tsfill
-   INTEGER :: Tgroup
+   INTEGER, DIMENSION(6), INTENT(IN) :: Enddat
+   INTEGER, INTENT(IN) :: Tdsfrc
+   REAL, INTENT(IN) :: Tsfill
+   INTEGER, INTENT(IN) :: Tgroup
    INTEGER, INTENT(INOUT) :: Getqk
    REAL, INTENT(IN) :: Getqra
-   INTEGER :: Vbtime
+   INTEGER, INTENT(IN) :: Vbtime
    REAL, INTENT(INOUT), DIMENSION(Nval) :: Rval
    INTEGER, INTENT(OUT), DIMENSION(Nval) :: Qval
-   INTEGER, DIMENSION(6) :: Getdat
-   INTEGER, DIMENSION(6) :: Gpsdat
+   INTEGER, DIMENSION(6), INTENT(INOUT) :: Getdat
+   INTEGER, DIMENSION(6), INTENT(INOUT) :: Gpsdat
    INTEGER, INTENT(INOUT) :: Gpind
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -192,8 +194,6 @@ SUBROUTINE wtgtvq(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat
    !  -21 - date from WDM doesn't match expected date
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWTSDS.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -446,7 +446,7 @@ SUBROUTINE wtgtvq(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat
                END IF
             ELSE
                !              dsn interval greater than user requested
-               icnt = Getqra
+               icnt = INT(Getqra, KIND=KIND(icnt))
                !              may not start of wdm data boundary
                i = Getqk
                rtmp = CUrval
@@ -492,25 +492,27 @@ END SUBROUTINE wtgtvq
 
 
 SUBROUTINE wdtgqr(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfl, Qualfh, Tunits, Rval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Gets timeseries information from the WDMSFL.  Returns the time-
    !  series values for a range of quality codes.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nval
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Delt
-   INTEGER, DIMENSION(6) :: Dates
-   INTEGER :: Dtran
-   INTEGER :: Qualfl
-   INTEGER :: Qualfh
+   INTEGER, DIMENSION(6), INTENT(IN) :: Dates
+   INTEGER, INTENT(IN) :: Nval
+   INTEGER, INTENT(IN) :: Dtran
+   INTEGER, INTENT(IN) :: Qualfl
+   INTEGER, INTENT(IN) :: Qualfh
    INTEGER, INTENT(IN) :: Tunits
-   REAL, DIMENSION(Nval) :: Rval
-   INTEGER :: Retcod
+   REAL, DIMENSION(Nval), INTENT(OUT) :: Rval
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -539,7 +541,6 @@ SUBROUTINE wdtgqr(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfl, Qualfh, Tunits,
    !  -84 - data set number out of range
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -577,7 +578,7 @@ SUBROUTINE wdtgqr(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfl, Qualfh, Tunits,
    !  check the user supplied parameters
    CALL wtpmck(gpflg, Dtran, Dates, Nval, Qualfh, ltstep, ltunit, Retcod)
    !       check the data set and figure out which groups have been req.
-   IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill,&
+   IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill, &
          & tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
    !  fill in RVAL with defaults
    defval = tsfill
@@ -625,32 +626,33 @@ END SUBROUTINE wdtgqr
 
 SUBROUTINE wtgtqr(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfl, Qualfh, Enddat, Tdsfrc, &
       & Tsfill, Tgroup, Getqk, Getqra, Vbtime, Rval, Getdat, Gpsdat, Gpind, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_current_timeseries_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Fills in RVAL array with data values from WDMS DSN.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nval
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Gposen
-   INTEGER :: Gttun
-   INTEGER :: Gttst
+   INTEGER, INTENT(IN) :: Nval
+   INTEGER, INTENT(IN) :: Gttun
+   INTEGER, INTENT(IN) :: Gttst
    INTEGER, INTENT(IN) :: Gttrn
    INTEGER, INTENT(IN) :: Qualfl
    INTEGER, INTENT(IN) :: Qualfh
-   INTEGER, DIMENSION(6) :: Enddat
-   INTEGER :: Tdsfrc
-   REAL :: Tsfill
-   INTEGER :: Tgroup
+   INTEGER, DIMENSION(6), INTENT(IN) :: Enddat
+   INTEGER, INTENT(IN) :: Tdsfrc
+   REAL, INTENT(IN) :: Tsfill
+   INTEGER, INTENT(IN) :: Tgroup
    INTEGER, INTENT(INOUT) :: Getqk
    REAL, INTENT(IN) :: Getqra
-   INTEGER :: Vbtime
+   INTEGER, INTENT(IN) :: Vbtime
    REAL, INTENT(INOUT), DIMENSION(Nval) :: Rval
-   INTEGER, DIMENSION(6) :: Getdat
-   INTEGER, DIMENSION(6) :: Gpsdat
+   INTEGER, DIMENSION(6), INTENT(INOUT) :: Getdat
+   INTEGER, DIMENSION(6), INTENT(INOUT) :: Gpsdat
    INTEGER, INTENT(INOUT) :: Gpind
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -680,8 +682,6 @@ SUBROUTINE wtgtqr(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfl, Qualfh
    !  -21 - date from WDM doesn't match expected date
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWTSDS.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -907,7 +907,7 @@ SUBROUTINE wtgtqr(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfl, Qualfh
                END IF
             ELSE
                !              dsn interval greater than user requested
-               icnt = Getqra
+               icnt = INT(Getqra, KIND=KIND(icnt))
                !              may not start of wdm data boundary
                i = Getqk
                rtmp = CUrval
@@ -953,14 +953,14 @@ END SUBROUTINE wtgtqr
 
 
 SUBROUTINE wtgpsu(Wdmsfl, Ofl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  summarize data pointer space and amount used for WDM datasets
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Ofl
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Ofl
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
@@ -1000,15 +1000,16 @@ END SUBROUTINE wtgpsu
 
 
 SUBROUTINE wtgprv(Wdmsfl, Dsn, Ofl, Rtsbyr, Rtgrp, Rndp)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  recommend rev to TSBYR, TGROUP and NDP
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Ofl
    INTEGER, INTENT(OUT) :: Rtsbyr
    INTEGER, INTENT(INOUT) :: Rtgrp
@@ -1023,7 +1024,6 @@ SUBROUTINE wtgprv(Wdmsfl, Dsn, Ofl, Rtsbyr, Rtgrp, Rndp)
    !  RNDP   - Recommended NDP
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 

@@ -1,15 +1,15 @@
 !
 
 SUBROUTINE wdbcrl(Wdmsfl, Dsn, Dstype, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  add a label to a wdmsfl
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Dstype
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Dstype
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -57,19 +57,20 @@ END SUBROUTINE wdbcrl
 
 
 SUBROUTINE wdbsgc(Wdmsfl, Dsn, Saind, Salen, Saval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  gets values of character search attribute for a dsn
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Saind
    INTEGER, INTENT(IN) :: Salen
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Saind
    CHARACTER(1), INTENT(OUT), DIMENSION(Salen) :: Saval
-   INTEGER :: Retcod
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -83,7 +84,6 @@ SUBROUTINE wdbsgc(Wdmsfl, Dsn, Saind, Salen, Saval, Retcod)
    !  -107 - attribute not present on this data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -139,19 +139,20 @@ END SUBROUTINE wdbsgc
 
 
 SUBROUTINE wdbsgi(Wdmsfl, Dsn, Saind, Salen, Saval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  gets the values of integer search attribute for a dsn
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Saind
    INTEGER, INTENT(IN) :: Salen
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Saind
    INTEGER, INTENT(OUT), DIMENSION(Salen) :: Saval
-   INTEGER :: Retcod
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -165,7 +166,6 @@ SUBROUTINE wdbsgi(Wdmsfl, Dsn, Saind, Salen, Saval, Retcod)
    !  -107 - attribute not present on this data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -213,19 +213,21 @@ END SUBROUTINE wdbsgi
 
 
 SUBROUTINE wdbsgr(Wdmsfl, Dsn, Saind, Salen, Saval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values of real search attribute for a data set.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Saind
    INTEGER, INTENT(IN) :: Salen
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Saind
    REAL, INTENT(OUT), DIMENSION(Salen) :: Saval
-   INTEGER :: Retcod
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -239,7 +241,6 @@ SUBROUTINE wdbsgr(Wdmsfl, Dsn, Saind, Salen, Saval, Retcod)
    !  -107 - attribute not present on this data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -287,16 +288,19 @@ END SUBROUTINE wdbsgr
 
 
 SUBROUTINE wddsrn(Wdmsfl, Odsn, Ndsn, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         ptsnum
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  routine to renumber data sets with no user interaction
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Odsn
-   INTEGER :: Ndsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Odsn
+   INTEGER, INTENT(IN) :: Ndsn
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -309,8 +313,6 @@ SUBROUTINE wddsrn(Wdmsfl, Odsn, Ndsn, Retcod)
    !  -73 - new data set already exists
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CDRLOC.INC'
 
    !  + + + SAVES + + +
 
@@ -393,17 +395,19 @@ END SUBROUTINE wddsrn
 
 
 SUBROUTINE wddscl(Owdmfl, Odsn, Nwdmfl, Ndsn, Ntype, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  copies an old data-set label into a new data-set label
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Owdmfl
-   INTEGER :: Odsn
-   INTEGER :: Nwdmfl
-   INTEGER :: Ndsn
+   INTEGER, INTENT(IN) :: Owdmfl
+   INTEGER, INTENT(IN) :: Odsn
+   INTEGER, INTENT(IN) :: Nwdmfl
+   INTEGER, INTENT(IN) :: Ndsn
    INTEGER, INTENT(IN) :: Ntype
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -421,7 +425,6 @@ SUBROUTINE wddscl(Owdmfl, Odsn, Nwdmfl, Ndsn, Ntype, Retcod)
    !  -63 - data-set type out of range
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -522,7 +525,7 @@ END SUBROUTINE wddscl
 
 
 SUBROUTINE wdlbad(Wdmsfl, Dsn, Dstype, Psa)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  ** not normally called by applications, use WDBCRL **
@@ -530,10 +533,10 @@ SUBROUTINE wdlbad(Wdmsfl, Dsn, Dstype, Psa)
    !  use default label sizing
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Dstype
-   INTEGER :: Psa
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Dstype
+   INTEGER, INTENT(OUT) :: Psa
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number

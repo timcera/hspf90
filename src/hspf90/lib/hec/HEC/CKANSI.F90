@@ -1,5 +1,5 @@
 SUBROUTINE ckansi(Iunit, Lansi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

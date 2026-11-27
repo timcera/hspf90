@@ -1,15 +1,15 @@
 !
 
 SUBROUTINE qseti(Inum, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all integer fields on a
    !  1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER, DIMENSION(Inum) :: Ival
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, DIMENSION(Inum), INTENT(INOUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to set values
@@ -42,16 +42,16 @@ END SUBROUTINE qseti
 
 
 SUBROUTINE qsetib(Inum, Ibas, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for integer fields, starting at integer
    !  field IBAS, on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Ibas
-   INTEGER, DIMENSION(Inum) :: Ival
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Ibas
+   INTEGER, DIMENSION(Inum), INTENT(INOUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to set values
@@ -85,16 +85,16 @@ END SUBROUTINE qsetib
 
 
 SUBROUTINE q2seti(Inum, Nrow, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all integer fields and all data rows
    !  on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(INOUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to set values
@@ -128,17 +128,17 @@ END SUBROUTINE q2seti
 
 
 SUBROUTINE q2stib(Inum, Ibas, Nrow, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for integer fields, starting at integer field IBAS,
    !  and all data rows on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Nrow
-   INTEGER :: Ibas
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Ibas
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(INOUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to set values
@@ -173,8 +173,9 @@ END SUBROUTINE q2stib
 
 
 SUBROUTINE q2sibr(Inum, Ibas, Nrow, Brow, Ival)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for integer fields, starting at integer field IBAS
@@ -182,10 +183,10 @@ SUBROUTINE q2sibr(Inum, Ibas, Nrow, Brow, Ival)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Inum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Ibas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(INOUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to set values
@@ -198,8 +199,6 @@ SUBROUTINE q2sibr(Inum, Ibas, Nrow, Brow, Ival)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -253,15 +252,15 @@ END SUBROUTINE q2sibr
 
 
 SUBROUTINE qgeti(Inum, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all integer fields on a
    !  1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER, DIMENSION(Inum) :: Ival
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, DIMENSION(Inum), INTENT(OUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to get values
@@ -294,16 +293,16 @@ END SUBROUTINE qgeti
 
 
 SUBROUTINE qgetib(Inum, Ibas, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for integer fields, starting at integer
    !  field IBAS, on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Ibas
-   INTEGER, DIMENSION(Inum) :: Ival
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Ibas
+   INTEGER, DIMENSION(Inum), INTENT(OUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to get values
@@ -337,16 +336,16 @@ END SUBROUTINE qgetib
 
 
 SUBROUTINE q2geti(Inum, Nrow, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all integer fields and all data rows
    !  on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(OUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to get values
@@ -380,17 +379,17 @@ END SUBROUTINE q2geti
 
 
 SUBROUTINE q2gtib(Inum, Ibas, Nrow, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for integer fields, starting at integer field IBAS,
    !  and all data rows on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Inum
-   INTEGER :: Nrow
-   INTEGER :: Ibas
-   INTEGER, DIMENSION(Inum, Nrow) :: Ival
+   INTEGER, INTENT(IN) :: Inum
+   INTEGER, INTENT(IN) :: Ibas
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Inum, Nrow), INTENT(OUT) :: Ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INUM   - number of integer fields for which to get values
@@ -425,8 +424,9 @@ END SUBROUTINE q2gtib
 
 
 SUBROUTINE q2gibr(Inum, Ibas, Nrow, Brow, Ival)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for integer fields, starting at integer field IBAS
@@ -434,8 +434,8 @@ SUBROUTINE q2gibr(Inum, Ibas, Nrow, Brow, Ival)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Inum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Ibas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
    INTEGER, INTENT(OUT), DIMENSION(Inum, Nrow) :: Ival
 
@@ -450,8 +450,6 @@ SUBROUTINE q2gibr(Inum, Ibas, Nrow, Brow, Ival)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(4), SAVE :: cnone
@@ -525,15 +523,15 @@ END SUBROUTINE q2gibr
 
 
 SUBROUTINE qsetr(Rnum, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all real fields on a
    !  1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rnum
-   REAL, DIMENSION(Rnum) :: Rval
+   INTEGER, INTENT(IN) :: Rnum
+   REAL, DIMENSION(Rnum), INTENT(INOUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to set values
@@ -566,16 +564,16 @@ END SUBROUTINE qsetr
 
 
 SUBROUTINE qsetrb(Rnum, Rbas, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for real fields, starting at real
    !  field RBAS, on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rnum
-   INTEGER :: Rbas
-   REAL, DIMENSION(Rnum) :: Rval
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Rbas
+   REAL, DIMENSION(Rnum), INTENT(INOUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to set values
@@ -609,16 +607,16 @@ END SUBROUTINE qsetrb
 
 
 SUBROUTINE q2setr(Rnum, Nrow, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all real fields and all data rows
    !  on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rnum
-   INTEGER :: Nrow
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Nrow
+   REAL, DIMENSION(Rnum, Nrow), INTENT(INOUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to set values
@@ -652,17 +650,17 @@ END SUBROUTINE q2setr
 
 
 SUBROUTINE q2strb(Rnum, Rbas, Nrow, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for real fields, starting at real field RBAS,
    !  and all data rows on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rnum
-   INTEGER :: Nrow
-   INTEGER :: Rbas
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Rbas
+   INTEGER, INTENT(IN) :: Nrow
+   REAL, DIMENSION(Rnum, Nrow), INTENT(INOUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to set values
@@ -697,9 +695,10 @@ END SUBROUTINE q2strb
 
 
 SUBROUTINE q2srbr(Rnum, Rbas, Nrow, Brow, Rval)
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for real fields, starting at real field RBAS
@@ -707,10 +706,10 @@ SUBROUTINE q2srbr(Rnum, Rbas, Nrow, Brow, Rval)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Rnum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Rbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
+   REAL, DIMENSION(Rnum, Nrow), INTENT(INOUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to set values
@@ -725,9 +724,6 @@ SUBROUTINE q2srbr(Rnum, Rbas, Nrow, Brow, Rval)
    !  numeric constants
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -781,15 +777,15 @@ END SUBROUTINE q2srbr
 
 
 SUBROUTINE qgetr(Rnum, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all real fields on a
    !  1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rnum
-   REAL, DIMENSION(Rnum) :: Rval
+   INTEGER, INTENT(IN) :: Rnum
+   REAL, DIMENSION(Rnum), INTENT(OUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to get values
@@ -822,16 +818,16 @@ END SUBROUTINE qgetr
 
 
 SUBROUTINE qgetrb(Rnum, Rbas, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for real fields, starting at real
    !  field IBAS, on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rnum
-   INTEGER :: Rbas
-   REAL, DIMENSION(Rnum) :: Rval
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Rbas
+   REAL, DIMENSION(Rnum), INTENT(OUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to get values
@@ -865,16 +861,16 @@ END SUBROUTINE qgetrb
 
 
 SUBROUTINE q2getr(Rnum, Nrow, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all real fields and all data rows
    !  on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rnum
-   INTEGER :: Nrow
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Nrow
+   REAL, DIMENSION(Rnum, Nrow), INTENT(OUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to get values
@@ -908,17 +904,17 @@ END SUBROUTINE q2getr
 
 
 SUBROUTINE q2gtrb(Rnum, Rbas, Nrow, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for real fields, starting at real field RBAS,
    !  and all data rows on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rnum
-   INTEGER :: Nrow
-   INTEGER :: Rbas
-   REAL, DIMENSION(Rnum, Nrow) :: Rval
+   INTEGER, INTENT(IN) :: Rnum
+   INTEGER, INTENT(IN) :: Rbas
+   INTEGER, INTENT(IN) :: Nrow
+   REAL, DIMENSION(Rnum, Nrow), INTENT(OUT) :: Rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RNUM   - number of real fields for which to get values
@@ -953,8 +949,9 @@ END SUBROUTINE q2gtrb
 
 
 SUBROUTINE q2grbr(Rnum, Rbas, Nrow, Brow, Rval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for real fields, starting at real field RBAS
@@ -962,8 +959,8 @@ SUBROUTINE q2grbr(Rnum, Rbas, Nrow, Brow, Rval)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Rnum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Rbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
    REAL, INTENT(OUT), DIMENSION(Rnum, Nrow) :: Rval
 
@@ -978,8 +975,6 @@ SUBROUTINE q2grbr(Rnum, Rbas, Nrow, Brow, Rval)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(4), SAVE :: cnone
@@ -1055,16 +1050,16 @@ END SUBROUTINE q2grbr
 
 
 SUBROUTINE qsetd(Dnum, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all double precision fields on a
    !  1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dnum
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Dval
+   INTEGER, INTENT(IN) :: Dnum
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(INOUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to set values
@@ -1097,17 +1092,17 @@ END SUBROUTINE qsetd
 
 
 SUBROUTINE qsetdb(Dnum, Dbas, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for double precision fields, starting at dble prec
    !  field DBAS, on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dnum
-   INTEGER :: Dbas
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Dval
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Dbas
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(INOUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to set values
@@ -1141,17 +1136,17 @@ END SUBROUTINE qsetdb
 
 
 SUBROUTINE q2setd(Dnum, Nrow, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all double precision fields and all data rows
    !  on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dnum
-   INTEGER :: Nrow
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Nrow
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(INOUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to set values
@@ -1185,18 +1180,18 @@ END SUBROUTINE q2setd
 
 
 SUBROUTINE q2stdb(Dnum, Dbas, Nrow, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for dble prec fields, starting at dble prec field DBAS,
    !  and all data rows on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dnum
-   INTEGER :: Nrow
-   INTEGER :: Dbas
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Dbas
+   INTEGER, INTENT(IN) :: Nrow
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(INOUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to set values
@@ -1231,9 +1226,12 @@ END SUBROUTINE q2stdb
 
 
 SUBROUTINE q2sdbr(Dnum, Dbas, Nrow, Brow, Dval)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for dble prec fields, starting at dble prec field DBAS
@@ -1241,10 +1239,10 @@ SUBROUTINE q2sdbr(Dnum, Dbas, Nrow, Brow, Dval)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Dnum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Dbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(INOUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to set values
@@ -1259,9 +1257,6 @@ SUBROUTINE q2sdbr(Dnum, Dbas, Nrow, Brow, Dval)
    !  numeric constants
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -1315,16 +1310,16 @@ END SUBROUTINE q2sdbr
 
 
 SUBROUTINE qgetd(Dnum, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all double precision fields on a
    !  1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dnum
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Dval
+   INTEGER, INTENT(IN) :: Dnum
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(OUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to get values
@@ -1357,17 +1352,17 @@ END SUBROUTINE qgetd
 
 
 SUBROUTINE qgetdb(Dnum, Dbas, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for double precision fields, starting at dble prec
    !  field IBAS, on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dnum
-   INTEGER :: Dbas
-   REAL(KIND=REAL64), DIMENSION(Dnum) :: Dval
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Dbas
+   REAL(KIND=REAL64), DIMENSION(Dnum), INTENT(OUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to get values
@@ -1401,17 +1396,17 @@ END SUBROUTINE qgetdb
 
 
 SUBROUTINE q2getd(Dnum, Nrow, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all double precision fields and all data rows
    !  on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dnum
-   INTEGER :: Nrow
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Nrow
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(OUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to get values
@@ -1445,18 +1440,18 @@ END SUBROUTINE q2getd
 
 
 SUBROUTINE q2gtdb(Dnum, Dbas, Nrow, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for dble prec fields, starting at dble prec field DBAS,
    !  and all data rows on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Dnum
-   INTEGER :: Nrow
-   INTEGER :: Dbas
-   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow) :: Dval
+   INTEGER, INTENT(IN) :: Dnum
+   INTEGER, INTENT(IN) :: Dbas
+   INTEGER, INTENT(IN) :: Nrow
+   REAL(KIND=REAL64), DIMENSION(Dnum, Nrow), INTENT(OUT) :: Dval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DNUM   - number of double precision fields for which to get values
@@ -1491,8 +1486,10 @@ END SUBROUTINE q2gtdb
 
 
 SUBROUTINE q2gdbr(Dnum, Dbas, Nrow, Brow, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for dble prec fields, starting at dble prec field DBAS
@@ -1500,8 +1497,8 @@ SUBROUTINE q2gdbr(Dnum, Dbas, Nrow, Brow, Dval)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Dnum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Dbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
    REAL(KIND=REAL64), INTENT(OUT), DIMENSION(Dnum, Nrow) :: Dval
 
@@ -1516,8 +1513,6 @@ SUBROUTINE q2gdbr(Dnum, Dbas, Nrow, Brow, Dval)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(4), SAVE :: cnone
@@ -1593,15 +1588,15 @@ END SUBROUTINE q2gdbr
 
 
 SUBROUTINE qsetco(Cnum, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all character fields with valid
    !  responses on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER, DIMENSION(Cnum) :: Cval
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(INOUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -1634,16 +1629,16 @@ END SUBROUTINE qsetco
 
 
 SUBROUTINE qstcob(Cnum, Cbas, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for character fields w/valids, starting at character
    !  field CBAS, on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Cbas
-   INTEGER, DIMENSION(Cnum) :: Cval
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Cbas
+   INTEGER, DIMENSION(Cnum), INTENT(INOUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -1677,16 +1672,16 @@ END SUBROUTINE qstcob
 
 
 SUBROUTINE q2stco(Cnum, Nrow, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all character fields w/valids and all data rows
    !  on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Cnum, Nrow) :: Cval
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Cnum, Nrow), INTENT(INOUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -1720,7 +1715,7 @@ END SUBROUTINE q2stco
 
 
 SUBROUTINE q2scob(Cnum, Cbas, Nrow, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for character fields w/valids,
@@ -1728,10 +1723,10 @@ SUBROUTINE q2scob(Cnum, Cbas, Nrow, Cval)
    !  rows on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER :: Cbas
-   INTEGER, DIMENSION(Cnum, Nrow) :: Cval
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Cbas
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Cnum, Nrow), INTENT(INOUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -1766,8 +1761,9 @@ END SUBROUTINE q2scob
 
 
 SUBROUTINE q2scox(Cnum, Cbas, Nrow, Brow, Cval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for character fields w/valids,
@@ -1776,8 +1772,8 @@ SUBROUTINE q2scox(Cnum, Cbas, Nrow, Brow, Cval)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Cnum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Cbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
    INTEGER, INTENT(INOUT), DIMENSION(Cnum, Nrow) :: Cval
 
@@ -1792,8 +1788,6 @@ SUBROUTINE q2scox(Cnum, Cbas, Nrow, Brow, Cval)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(4), SAVE :: cnone
@@ -1868,17 +1862,17 @@ END SUBROUTINE q2scox
 
 
 SUBROUTINE qsetct(Cnum, Clen, Tlen, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all character fields with no valid responses
    !  (plain text) on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Tlen
-   INTEGER, DIMENSION(Cnum) :: Clen
-   CHARACTER(1), DIMENSION(Tlen) :: Ctxt
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
+   CHARACTER(1), DIMENSION(Tlen), INTENT(IN) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -1913,16 +1907,16 @@ END SUBROUTINE qsetct
 
 
 SUBROUTINE qstctf(Cind, Clen, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for one character field with no valid responses
    !  (plain text) on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Cind
    INTEGER, INTENT(IN) :: Clen
-   INTEGER :: Cind
-   CHARACTER(1), DIMENSION(Clen) :: Ctxt
+   CHARACTER(1), DIMENSION(Clen), INTENT(IN) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CIND   - character field number for which to set value
@@ -1959,7 +1953,7 @@ END SUBROUTINE qstctf
 
 
 SUBROUTINE qstctb(Cnum, Clen, Tlen, Cbas, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for character fields with no valid responses
@@ -1967,11 +1961,11 @@ SUBROUTINE qstctb(Cnum, Clen, Tlen, Cbas, Ctxt)
    !  on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Tlen
-   INTEGER, DIMENSION(Cnum) :: Clen
-   INTEGER :: Cbas
-   CHARACTER(1), DIMENSION(Tlen) :: Ctxt
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, INTENT(IN) :: Cbas
+   CHARACTER(1), DIMENSION(Tlen), INTENT(IN) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -2007,7 +2001,7 @@ END SUBROUTINE qstctb
 
 
 SUBROUTINE q2stct(Cnum, Clen, Tlen, Nrow, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for all character fields with no
@@ -2015,11 +2009,11 @@ SUBROUTINE q2stct(Cnum, Clen, Tlen, Nrow, Ctxt)
    !  on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Tlen
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Cnum) :: Clen
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Ctxt
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(IN) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -2055,7 +2049,7 @@ END SUBROUTINE q2stct
 
 
 SUBROUTINE q2sctf(Cind, Clen, Nrow, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for one character field with no
@@ -2063,10 +2057,10 @@ SUBROUTINE q2sctf(Cind, Clen, Nrow, Ctxt)
    !  on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Cind
    INTEGER, INTENT(IN) :: Clen
-   INTEGER :: Nrow
-   INTEGER :: Cind
-   CHARACTER(1), DIMENSION(Clen, Nrow) :: Ctxt
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(1), DIMENSION(Clen, Nrow), INTENT(IN) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CIND   - charracter field number for which to set values
@@ -2104,7 +2098,7 @@ END SUBROUTINE q2sctf
 
 
 SUBROUTINE q2sctb(Cnum, Clen, Tlen, Cbas, Nrow, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for character fields with no valid
@@ -2112,12 +2106,12 @@ SUBROUTINE q2sctb(Cnum, Clen, Tlen, Cbas, Nrow, Ctxt)
    !  and all data rows on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Tlen
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Cnum) :: Clen
-   INTEGER :: Cbas
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Ctxt
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, INTENT(IN) :: Cbas
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(IN) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -2154,8 +2148,9 @@ END SUBROUTINE q2sctb
 
 
 SUBROUTINE q2sctx(Cnum, Clen, Tlen, Cbas, Nrow, Brow, Ctxt)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the values for character fields with no valid responses
@@ -2164,12 +2159,12 @@ SUBROUTINE q2sctx(Cnum, Clen, Tlen, Cbas, Nrow, Brow, Ctxt)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Cnum
-   INTEGER, INTENT(IN) :: Tlen
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN), DIMENSION(Cnum) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
    INTEGER, INTENT(IN) :: Cbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Ctxt
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(IN) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -2184,8 +2179,6 @@ SUBROUTINE q2sctx(Cnum, Clen, Tlen, Cbas, Nrow, Brow, Ctxt)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -2260,15 +2253,15 @@ END SUBROUTINE q2sctx
 
 
 SUBROUTINE qgetco(Cnum, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all character fields with valid
    !  responses on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER, DIMENSION(Cnum) :: Cval
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(OUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to get values
@@ -2301,16 +2294,16 @@ END SUBROUTINE qgetco
 
 
 SUBROUTINE qgtcob(Cnum, Cbas, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for character fields w/valids, starting at character
    !  field CBAS, on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Cbas
-   INTEGER, DIMENSION(Cnum) :: Cval
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Cbas
+   INTEGER, DIMENSION(Cnum), INTENT(OUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to get values
@@ -2344,16 +2337,16 @@ END SUBROUTINE qgtcob
 
 
 SUBROUTINE q2gtco(Cnum, Nrow, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all character fields w/valids and all data rows
    !  on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Cnum, Nrow) :: Cval
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Cnum, Nrow), INTENT(OUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to get values
@@ -2387,7 +2380,7 @@ END SUBROUTINE q2gtco
 
 
 SUBROUTINE q2gcob(Cnum, Cbas, Nrow, Cval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for character fields w/valids,
@@ -2395,10 +2388,10 @@ SUBROUTINE q2gcob(Cnum, Cbas, Nrow, Cval)
    !  rows on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Nrow
-   INTEGER :: Cbas
-   INTEGER, DIMENSION(Cnum, Nrow) :: Cval
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, INTENT(IN) :: Cbas
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Cnum, Nrow), INTENT(OUT) :: Cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to get values
@@ -2433,8 +2426,9 @@ END SUBROUTINE q2gcob
 
 
 SUBROUTINE q2gcox(Cnum, Cbas, Nrow, Brow, Cval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for character fields w/valids,
@@ -2443,8 +2437,8 @@ SUBROUTINE q2gcox(Cnum, Cbas, Nrow, Brow, Cval)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Cnum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Cbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
    INTEGER, INTENT(OUT), DIMENSION(Cnum, Nrow) :: Cval
 
@@ -2459,8 +2453,6 @@ SUBROUTINE q2gcox(Cnum, Cbas, Nrow, Brow, Cval)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -2524,17 +2516,17 @@ END SUBROUTINE q2gcox
 
 
 SUBROUTINE qgetct(Cnum, Clen, Tlen, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all character fields with no valid responses
    !  (plain text) on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Tlen
-   INTEGER, DIMENSION(Cnum) :: Clen
-   CHARACTER(1), DIMENSION(Tlen) :: Ctxt
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
+   CHARACTER(1), DIMENSION(Tlen), INTENT(OUT) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to get values
@@ -2569,16 +2561,16 @@ END SUBROUTINE qgetct
 
 
 SUBROUTINE qgtctf(Cind, Clen, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for one character field with no valid responses
    !  (plain text) on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Cind
    INTEGER, INTENT(IN) :: Clen
-   INTEGER :: Cind
-   CHARACTER(1), DIMENSION(Clen) :: Ctxt
+   CHARACTER(1), DIMENSION(Clen), INTENT(OUT) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CIND   - character field number for which to get value
@@ -2615,7 +2607,7 @@ END SUBROUTINE qgtctf
 
 
 SUBROUTINE qgtctb(Cnum, Clen, Tlen, Cbas, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for character fields with no valid responses
@@ -2623,11 +2615,11 @@ SUBROUTINE qgtctb(Cnum, Clen, Tlen, Cbas, Ctxt)
    !  on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Tlen
-   INTEGER, DIMENSION(Cnum) :: Clen
-   INTEGER :: Cbas
-   CHARACTER(1), DIMENSION(Tlen) :: Ctxt
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, INTENT(IN) :: Cbas
+   CHARACTER(1), DIMENSION(Tlen), INTENT(OUT) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to get values
@@ -2663,7 +2655,7 @@ END SUBROUTINE qgtctb
 
 
 SUBROUTINE q2gtct(Cnum, Clen, Tlen, Nrow, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for all character fields with no
@@ -2671,11 +2663,11 @@ SUBROUTINE q2gtct(Cnum, Clen, Tlen, Nrow, Ctxt)
    !  on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Tlen
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Cnum) :: Clen
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Ctxt
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(OUT) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to get values
@@ -2711,7 +2703,7 @@ END SUBROUTINE q2gtct
 
 
 SUBROUTINE q2gctf(Cind, Clen, Nrow, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for one character field with no
@@ -2719,10 +2711,10 @@ SUBROUTINE q2gctf(Cind, Clen, Nrow, Ctxt)
    !  on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Cind
    INTEGER, INTENT(IN) :: Clen
-   INTEGER :: Nrow
-   INTEGER :: Cind
-   CHARACTER(1), DIMENSION(Clen, Nrow) :: Ctxt
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(1), DIMENSION(Clen, Nrow), INTENT(OUT) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CIND   - charracter field number for which to get values
@@ -2760,7 +2752,7 @@ END SUBROUTINE q2gctf
 
 
 SUBROUTINE q2gctb(Cnum, Clen, Tlen, Cbas, Nrow, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for character fields with no valid
@@ -2768,12 +2760,12 @@ SUBROUTINE q2gctb(Cnum, Clen, Tlen, Cbas, Nrow, Ctxt)
    !  and all data rows on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Cnum
-   INTEGER :: Tlen
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Cnum) :: Clen
-   INTEGER :: Cbas
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Ctxt
+   INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, INTENT(IN) :: Cbas
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(OUT) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to get values
@@ -2810,8 +2802,9 @@ END SUBROUTINE q2gctb
 
 
 SUBROUTINE q2gctx(Cnum, Clen, Tlen, Cbas, Nrow, Brow, Ctxt)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the values for character fields with no valid responses
@@ -2820,12 +2813,12 @@ SUBROUTINE q2gctx(Cnum, Clen, Tlen, Cbas, Nrow, Brow, Ctxt)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Cnum
+   INTEGER, DIMENSION(Cnum), INTENT(IN) :: Clen
    INTEGER, INTENT(IN) :: Tlen
-   INTEGER, INTENT(IN) :: Nrow
-   INTEGER, DIMENSION(Cnum) :: Clen
    INTEGER, INTENT(IN) :: Cbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Ctxt
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(OUT) :: Ctxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CNUM   - number of character fields for which to set values
@@ -2840,8 +2833,6 @@ SUBROUTINE q2gctx(Cnum, Clen, Tlen, Cbas, Nrow, Brow, Ctxt)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -2898,8 +2889,21 @@ END SUBROUTINE q2gctx
 
 
 SUBROUTINE qsetop(Opcnt, Oplen, Mxsel, Mnsel, Opval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_option_field_state, ONLY: &
+         opset, &
+         opstno, &
+         opmxsl, &
+         opmnsl, &
+         opsval, &
+         cursel
+   USE hspf_hidden_field_state, ONLY: &
+         numhid, &
+         hidval, &
+         hidtfl, &
+         hidflg
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set common block parameters for option type data fields
@@ -2907,7 +2911,7 @@ SUBROUTINE qsetop(Opcnt, Oplen, Mxsel, Mnsel, Opval)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Opcnt
-   INTEGER :: Oplen
+   INTEGER, INTENT(IN) :: Oplen
    INTEGER, INTENT(IN), DIMENSION(Opcnt) :: Mxsel
    INTEGER, INTENT(IN), DIMENSION(Opcnt) :: Mnsel
    INTEGER, INTENT(IN), DIMENSION(Oplen) :: Opval
@@ -2923,10 +2927,6 @@ SUBROUTINE qsetop(Opcnt, Oplen, Mxsel, Mnsel, Opval)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CZOPTN.INC'
-   INCLUDE 'CZHIDE.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -3032,7 +3032,9 @@ END SUBROUTINE qsetop
 
 
 SUBROUTINE qgetop(Oplen, Opval)
-   IMPLICIT NONE
+   USE hspf_option_field_state, ONLY: &
+         opsval
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get options selected array values from common and
@@ -3050,7 +3052,6 @@ SUBROUTINE qgetop(Oplen, Opval)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CZOPTN.INC'
 
    !  + + + SAVES + + +
 
@@ -3078,7 +3079,7 @@ END SUBROUTINE qgetop
 
 
 SUBROUTINE flseti(Idef, Flen, Ival, Fldstr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Given a current and default value for an integer data field,
@@ -3086,10 +3087,10 @@ SUBROUTINE flseti(Idef, Flen, Ival, Fldstr)
    !  field text string.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Flen
    INTEGER, INTENT(IN) :: Idef
+   INTEGER, INTENT(IN) :: Flen
    INTEGER, INTENT(INOUT) :: Ival
-   CHARACTER(1), DIMENSION(Flen) :: Fldstr
+   CHARACTER(1), DIMENSION(Flen), INTENT(OUT) :: Fldstr
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  IDEF   - default value for field
@@ -3145,9 +3146,8 @@ END SUBROUTINE flseti
 
 
 SUBROUTINE flsetr(Rdef, Flen, Rval, Fldstr)
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Given a current and default value for an real data field,
@@ -3155,10 +3155,10 @@ SUBROUTINE flsetr(Rdef, Flen, Rval, Fldstr)
    !  field text string.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Flen
    REAL, INTENT(IN) :: Rdef
+   INTEGER, INTENT(INOUT) :: Flen
    REAL, INTENT(INOUT) :: Rval
-   CHARACTER(1), DIMENSION(Flen) :: Fldstr
+   CHARACTER(1), DIMENSION(Flen), INTENT(OUT) :: Fldstr
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  RDEF   - default value for field
@@ -3167,7 +3167,6 @@ SUBROUTINE flsetr(Rdef, Flen, Rval, Fldstr)
    !  FLDSTR - data field text string
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(4), SAVE :: cnone
@@ -3216,9 +3215,10 @@ END SUBROUTINE flsetr
 
 
 SUBROUTINE flsetd(Ddef, Flen, Dval, Fldstr)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Given a current and default value for an double precision data field,
@@ -3226,10 +3226,10 @@ SUBROUTINE flsetd(Ddef, Flen, Dval, Fldstr)
    !  field text string.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Flen
    REAL(KIND=REAL64), INTENT(IN) :: Ddef
+   INTEGER, INTENT(INOUT) :: Flen
    REAL(KIND=REAL64), INTENT(INOUT) :: Dval
-   CHARACTER(1), DIMENSION(Flen) :: Fldstr
+   CHARACTER(1), DIMENSION(Flen), INTENT(OUT) :: Fldstr
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  DDEF   - default value for field
@@ -3238,7 +3238,6 @@ SUBROUTINE flsetd(Ddef, Flen, Dval, Fldstr)
    !  FLDSTR - data field text string
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(4), SAVE :: cnone
@@ -3287,7 +3286,7 @@ END SUBROUTINE flsetd
 
 
 SUBROUTINE flsetc(Cdef, Flen, Fdval, Lmxrsl, Rspstr, Cval, Fldstr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Given a current and default value for a character data field
@@ -3295,13 +3294,13 @@ SUBROUTINE flsetc(Cdef, Flen, Fdval, Lmxrsl, Rspstr, Cval, Fldstr)
    !  and fill in the data field text string.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Flen
-   INTEGER :: Lmxrsl
    INTEGER, INTENT(IN) :: Cdef
-   INTEGER :: Fdval
-   CHARACTER(1), DIMENSION(Lmxrsl) :: Rspstr
+   INTEGER, INTENT(IN) :: Flen
+   INTEGER, INTENT(IN) :: Fdval
+   INTEGER, INTENT(IN) :: Lmxrsl
+   CHARACTER(1), DIMENSION(Lmxrsl), INTENT(IN) :: Rspstr
    INTEGER, INTENT(INOUT) :: Cval
-   CHARACTER(1), DIMENSION(Flen) :: Fldstr
+   CHARACTER(1), DIMENSION(Flen), INTENT(INOUT) :: Fldstr
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  CDEF   - default response value for field
@@ -3355,15 +3354,15 @@ END SUBROUTINE flsetc
 
 
 SUBROUTINE qsetfn(Fnum, Flname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the file names for all file type data fields on a
    !  1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Fnum
-   CHARACTER(64), DIMENSION(Fnum) :: Flname
+   INTEGER, INTENT(IN) :: Fnum
+   CHARACTER(64), DIMENSION(Fnum), INTENT(IN) :: Flname
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to set file names
@@ -3396,16 +3395,16 @@ END SUBROUTINE qsetfn
 
 
 SUBROUTINE qstfnb(Fnum, Fbas, Flname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the file names for file type data fields, starting at file
    !  field FBAS, on a 1-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Fnum
-   INTEGER :: Fbas
-   CHARACTER(64), DIMENSION(Fnum) :: Flname
+   INTEGER, INTENT(IN) :: Fnum
+   INTEGER, INTENT(IN) :: Fbas
+   CHARACTER(64), DIMENSION(Fnum), INTENT(IN) :: Flname
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to set file names
@@ -3439,16 +3438,16 @@ END SUBROUTINE qstfnb
 
 
 SUBROUTINE q2stfn(Fnum, Nrow, Flname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the file names for all file fields and all data rows
    !  on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Fnum
-   INTEGER :: Nrow
-   CHARACTER(64), DIMENSION(Fnum, Nrow) :: Flname
+   INTEGER, INTENT(IN) :: Fnum
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(64), DIMENSION(Fnum, Nrow), INTENT(IN) :: Flname
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to set file names
@@ -3482,17 +3481,17 @@ END SUBROUTINE q2stfn
 
 
 SUBROUTINE q2sfnb(Fnum, Fbas, Nrow, Flname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the file names for file fields, starting at file field FBAS,
    !  and all data rows on a 2-dimensional data screen prior to editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Fnum
-   INTEGER :: Nrow
-   INTEGER :: Fbas
-   CHARACTER(64), DIMENSION(Fnum, Nrow) :: Flname
+   INTEGER, INTENT(IN) :: Fnum
+   INTEGER, INTENT(IN) :: Fbas
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(64), DIMENSION(Fnum, Nrow), INTENT(IN) :: Flname
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to set file names
@@ -3527,8 +3526,9 @@ END SUBROUTINE q2sfnb
 
 
 SUBROUTINE q2sfnx(Fnum, Fbas, Nrow, Brow, Flname)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the file names for file fields, starting at file field FBAS
@@ -3536,10 +3536,10 @@ SUBROUTINE q2sfnx(Fnum, Fbas, Nrow, Brow, Flname)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Fnum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Fbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
-   CHARACTER(64), DIMENSION(Fnum, Nrow) :: Flname
+   CHARACTER(64), DIMENSION(Fnum, Nrow), INTENT(IN) :: Flname
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to set file names
@@ -3552,8 +3552,6 @@ SUBROUTINE q2sfnx(Fnum, Fbas, Nrow, Brow, Flname)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -3614,15 +3612,15 @@ END SUBROUTINE q2sfnx
 
 
 SUBROUTINE qgetf(Fnum, Filun)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the unit numbers for all file type data fields on a
    !  1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Fnum
-   INTEGER, DIMENSION(Fnum) :: Filun
+   INTEGER, INTENT(IN) :: Fnum
+   INTEGER, DIMENSION(Fnum), INTENT(OUT) :: Filun
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to get unit numbers
@@ -3655,16 +3653,16 @@ END SUBROUTINE qgetf
 
 
 SUBROUTINE qgetfb(Fnum, Fbas, Filun)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the unit numbers for file type data fields, starting at file
    !  field FBAS, on a 1-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Fnum
-   INTEGER :: Fbas
-   INTEGER, DIMENSION(Fnum) :: Filun
+   INTEGER, INTENT(IN) :: Fnum
+   INTEGER, INTENT(IN) :: Fbas
+   INTEGER, DIMENSION(Fnum), INTENT(OUT) :: Filun
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to get unit numbers
@@ -3698,16 +3696,16 @@ END SUBROUTINE qgetfb
 
 
 SUBROUTINE q2getf(Fnum, Nrow, Filun)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the unit numbers for all file fields and all data rows
    !  on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Fnum
-   INTEGER :: Nrow
-   INTEGER, DIMENSION(Fnum, Nrow) :: Filun
+   INTEGER, INTENT(IN) :: Fnum
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Fnum, Nrow), INTENT(OUT) :: Filun
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to unit numbers
@@ -3741,17 +3739,17 @@ END SUBROUTINE q2getf
 
 
 SUBROUTINE q2gtfb(Fnum, Fbas, Nrow, Filun)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the unit numbers for file fields, starting at file field FBAS,
    !  and all data rows on a 2-dimensional data screen after editing.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Fnum
-   INTEGER :: Nrow
-   INTEGER :: Fbas
-   INTEGER, DIMENSION(Fnum, Nrow) :: Filun
+   INTEGER, INTENT(IN) :: Fnum
+   INTEGER, INTENT(IN) :: Fbas
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, DIMENSION(Fnum, Nrow), INTENT(OUT) :: Filun
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  FNUM   - number of file fields for which to get unit numbers
@@ -3786,8 +3784,9 @@ END SUBROUTINE q2gtfb
 
 
 SUBROUTINE q2gfbr(Fnum, Fbas, Nrow, Brow, Filun)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the unit numbers for file fields, starting at file field FBAS
@@ -3795,8 +3794,8 @@ SUBROUTINE q2gfbr(Fnum, Fbas, Nrow, Brow, Filun)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Fnum
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Fbas
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
    INTEGER, INTENT(OUT), DIMENSION(Fnum, Nrow) :: Filun
 
@@ -3811,8 +3810,6 @@ SUBROUTINE q2gfbr(Fnum, Fbas, Nrow, Brow, Filun)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -3860,7 +3857,7 @@ END SUBROUTINE q2gfbr
 
 
 SUBROUTINE qstbuf(Tlen, Nrow, Tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the initial values for all fields on a 1 or 2-dimensional
@@ -3871,9 +3868,9 @@ SUBROUTINE qstbuf(Tlen, Nrow, Tbuff)
    !  packed together based on field widths.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Tlen
-   INTEGER :: Nrow
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Tbuff
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(IN) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  TLEN   - length of text buffer rows
@@ -3907,8 +3904,10 @@ END SUBROUTINE qstbuf
 
 
 SUBROUTINE qstbfb(Tlen, Nrow, Brow, Tbuff)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the initial values for all fields on a 1 or 2-dimensional
@@ -3922,7 +3921,7 @@ SUBROUTINE qstbfb(Tlen, Nrow, Brow, Tbuff)
    INTEGER, INTENT(IN) :: Tlen
    INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Tbuff
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(IN) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  TLEN   - length of text buffer rows
@@ -3934,8 +3933,6 @@ SUBROUTINE qstbfb(Tlen, Nrow, Brow, Tbuff)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -4015,7 +4012,7 @@ END SUBROUTINE qstbfb
 
 
 SUBROUTINE qgtbuf(Tlen, Nrow, Tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the edited values for all fields on a 1 or 2-dimensional
@@ -4026,9 +4023,9 @@ SUBROUTINE qgtbuf(Tlen, Nrow, Tbuff)
    !  packed together based on field widths.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Tlen
-   INTEGER :: Nrow
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Tbuff
+   INTEGER, INTENT(IN) :: Tlen
+   INTEGER, INTENT(IN) :: Nrow
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  TLEN   - length of text buffer rows
@@ -4062,8 +4059,9 @@ END SUBROUTINE qgtbuf
 
 
 SUBROUTINE qgtbfb(Tlen, Nrow, Brow, Tbuff)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get the edited values for all fields on a 1 or 2-dimensional
@@ -4077,7 +4075,7 @@ SUBROUTINE qgtbfb(Tlen, Nrow, Brow, Tbuff)
    INTEGER, INTENT(IN) :: Tlen
    INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Brow
-   CHARACTER(1), DIMENSION(Tlen, Nrow) :: Tbuff
+   CHARACTER(1), DIMENSION(Tlen, Nrow), INTENT(INOUT) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  TLEN   - length of text buffer rows
@@ -4089,8 +4087,6 @@ SUBROUTINE qgtbfb(Tlen, Nrow, Brow, Tbuff)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 

@@ -1,5 +1,5 @@
 SUBROUTINE zirdow(Icur, Npairs, Ndown, Imult, Buff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

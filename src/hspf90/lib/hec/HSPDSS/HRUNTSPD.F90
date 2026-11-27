@@ -1,6 +1,6 @@
 SUBROUTINE putdss(Delt, Width, Fstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
 
@@ -18,12 +18,6 @@ SUBROUTINE putdss(Delt, Width, Fstcal)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PUTCOM + + +
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -272,7 +266,9 @@ END SUBROUTINE putdss
 
 SUBROUTINE dssput(File, Cpath, Cunits, Cdtype, Delt, Deltat, Sdate, Stime, Nvals, Dtran, Rval, &
       & Nrem, Aggval, Aggrfg, Retcod)
-   IMPLICIT NONE
+   USE hspf_dss_file_state, ONLY: &
+         ifltab
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
 
@@ -280,12 +276,21 @@ SUBROUTINE dssput(File, Cpath, Cunits, Cdtype, Delt, Deltat, Sdate, Stime, Nvals
    !     get timeseries data from a DSS data record
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: File, Delt, Deltat, Nvals, Dtran, Nrem, Aggrfg, Retcod
-   REAL :: Rval(Nvals), Aggval
-   CHARACTER(LEN=4) :: Stime
-   CHARACTER(LEN=8) :: Cunits, Cdtype
-   CHARACTER(LEN=20) :: Sdate
+   INTEGER :: File
    CHARACTER(LEN=80) :: Cpath
+   CHARACTER(LEN=8) :: Cunits
+   CHARACTER(LEN=8) :: Cdtype
+   INTEGER :: Delt
+   INTEGER :: Deltat
+   CHARACTER(LEN=20) :: Sdate
+   CHARACTER(LEN=4) :: Stime
+   INTEGER :: Nvals
+   INTEGER :: Dtran
+   REAL :: Rval(Nvals)
+   INTEGER :: Nrem
+   REAL :: Aggval
+   INTEGER :: Aggrfg
+   INTEGER :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     FILE   - DSS file index number assigned in FILES block
@@ -315,7 +320,6 @@ SUBROUTINE dssput(File, Cpath, Cunits, Cdtype, Delt, Deltat, Sdate, Stime, Nvals
    PARAMETER(MXARRY=1440)
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
 

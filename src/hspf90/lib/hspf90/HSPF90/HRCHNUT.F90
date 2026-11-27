@@ -1,6 +1,79 @@
 SUBROUTINE pnutrx
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhnu, ONLY: &
+         adnh4, &
+         adnhfg, &
+         adpo4, &
+         adpofg, &
+         amvfg, &
+         benrfg, &
+         bnh4, &
+         bpcntc, &
+         bpo4, &
+         cvbn, &
+         cvbo, &
+         cvbp, &
+         cvbpc, &
+         cvbpn, &
+         cvoc, &
+         cvon, &
+         cvop, &
+         delt60, &
+         dnust, &
+         dnust2, &
+         dsnh4, &
+         dspo4, &
+         kno220, &
+         kno320, &
+         ktam20, &
+         messu, &
+         msgfl, &
+         nexits, &
+         no2fg, &
+         nuacnm, &
+         nuadfg, &
+         nuadpm, &
+         nuafxm, &
+         nucf1, &
+         nucf11, &
+         nucf12, &
+         nucf3, &
+         nucf4, &
+         nucf5, &
+         nucf6, &
+         nucf7, &
+         nucf8, &
+         nuecnt, &
+         nupm1, &
+         nupm2, &
+         nupm3, &
+         nupm4, &
+         nupm5, &
+         nust, &
+         nuwcnt, &
+         ono2, &
+         opo4, &
+         osnh4, &
+         ospo4, &
+         otam, &
+         phflag, &
+         phval, &
+         phvalm, &
+         plkfg, &
+         po4fg, &
+         rchno, &
+         rosnh4, &
+         rospo4, &
+         rsed, &
+         rsnh4, &
+         rspo4, &
+         sedfg, &
+         snh4, &
+         spo4, &
+         tamfg, &
+         uunits, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for the nutrx section of rchres application module
@@ -11,10 +84,6 @@ SUBROUTINE pnutrx
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERISON NUTRX1 + + +
-
-   INCLUDE 'CRHNU.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -214,16 +283,16 @@ SUBROUTINE pnutrx
    !     assign concentrations and initialize nutrient mass storages
    DO i = 1, 4
       DNust(i) = rval(i)
-      DNust2(i) = DNust(i) * VOl
+      DNust2(i) = REAL(DNust(i) * VOl, KIND=KIND(DNust2(i)))
    END DO
    IF (TAmfg == 1) THEN
       !       do the tam-associated initial values (nh4 nh3 phval)
       PHval = rval(5)
       !       assume nh4 and nh3 are 0.99 x tam and 0.01 x tam respectively
       DNust(5) = 0.99 * DNust(2)
-      DNust2(5) = DNust(5) * VOl
+      DNust2(5) = REAL(DNust(5) * VOl, KIND=KIND(DNust2(5)))
       DNust(6) = 0.01 * DNust(2)
-      DNust2(6) = DNust(6) * VOl
+      DNust2(6) = REAL(DNust(6) * VOl, KIND=KIND(DNust2(6)))
    END IF
 
    IF ((TAmfg == 1 .AND. ADnhfg == 1) .OR. (PO4fg == 1 .AND. ADpofg == 1)) THEN
@@ -343,8 +412,158 @@ END SUBROUTINE pnutrx
 !     4.2(3).7.2
 
 SUBROUTINE nutrx
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_crhnu, ONLY: &
+         adnh4, &
+         adnhfg, &
+         adnhpm, &
+         adpo4, &
+         adpofg, &
+         adpopm, &
+         amvfg, &
+         anaer, &
+         avdepe, &
+         bendox, &
+         benrfg, &
+         bnh4, &
+         bnrbod, &
+         bnrpo4, &
+         bnrtam, &
+         boddox, &
+         bodno3, &
+         bodox, &
+         bodpo4, &
+         bodtam, &
+         bpo4, &
+         brpo4, &
+         brtam, &
+         cvoc, &
+         cvon, &
+         cvop, &
+         datim, &
+         day, &
+         dayfg, &
+         decbod, &
+         decco2, &
+         delt60, &
+         delts, &
+         denbod, &
+         denfg, &
+         denno3, &
+         denoxt, &
+         depcor, &
+         depscr, &
+         dox, &
+         dsnh4, &
+         dspo4, &
+         eovol, &
+         erovol, &
+         expnvg, &
+         expnvl, &
+         hydrfg, &
+         ino2, &
+         ino2fp, &
+         ino3, &
+         ino3fp, &
+         ipo4, &
+         ipo4fp, &
+         isnh4, &
+         isnhfp, &
+         ispo4, &
+         ispofp, &
+         itam, &
+         itamfp, &
+         ivl1, &
+         kno220, &
+         kno320, &
+         korea, &
+         ktam20, &
+         messu, &
+         mon, &
+         msgfl, &
+         ndays, &
+         nexits, &
+         nh3, &
+         nh4, &
+         nitdox, &
+         nitno2, &
+         nitno3, &
+         nittam, &
+         no2, &
+         no2fg, &
+         no3, &
+         nuacfp, &
+         nuacnm, &
+         nuaddr, &
+         nuadep, &
+         nuadfg, &
+         nuadwt, &
+         nuaffp, &
+         nuafxm, &
+         nuecnt, &
+         nutfg, &
+         nxtmon, &
+         ono2, &
+         ono3, &
+         opo4, &
+         osed, &
+         osnh4, &
+         ospo4, &
+         otam, &
+         ph, &
+         phfg, &
+         phflag, &
+         phval, &
+         phvalm, &
+         phvfp, &
+         po4, &
+         po4fg, &
+         prec, &
+         precfp, &
+         rchno, &
+         readox, &
+         rono2, &
+         rono3, &
+         ropo4, &
+         rosed, &
+         rosnh4, &
+         rospo4, &
+         rotam, &
+         rsed, &
+         rsnh4, &
+         rspo4, &
+         safp, &
+         sarea, &
+         scrfac, &
+         sedfg, &
+         snh4, &
+         snkbod, &
+         sovol, &
+         spo4, &
+         srovol, &
+         stcor, &
+         tam, &
+         tamfg, &
+         tcden, &
+         tcnit, &
+         tnucf1, &
+         tnucf2, &
+         tnuif, &
+         totbod, &
+         totdox, &
+         totno3, &
+         totpo4, &
+         tottam, &
+         tw, &
+         vol, &
+         volnh3, &
+         vols, &
+         wdfp, &
+         wind
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine primary inorganic nitrogen and phosphorus balances
@@ -355,9 +574,6 @@ SUBROUTINE nutrx
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NUTRX2 + + +
-
-   INCLUDE 'CRHNU.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(20), DIMENSION(2), SAVE :: nutid
@@ -391,7 +607,7 @@ SUBROUTINE nutrx
 
    !     single precision version of vol
 
-   volsp = VOl
+   volsp = REAL(VOl, KIND=KIND(volsp))
 
    !     get time series
    IF (PRecfp >= 1) THEN
@@ -468,7 +684,7 @@ SUBROUTINE nutrx
    !     advect nitrate
    dno3 = NO3
    CALL advect(inno3, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dno3, ROno3, ONo3)
-   NO3 = dno3
+   NO3 = REAL(dno3, KIND=KIND(NO3))
    TNucf1(1) = ROno3
    IF (NExits > 1) THEN
       DO n = 1, NExits
@@ -488,7 +704,7 @@ SUBROUTINE nutrx
       !       advect total ammonia
       dtam = TAm
       CALL advect(intam, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dtam, ROtam, OTam)
-      TAm = dtam
+      TAm = REAL(dtam, KIND=KIND(TAm))
    END IF
 
    IF (NO2fg/=0) THEN
@@ -502,7 +718,7 @@ SUBROUTINE nutrx
       !       advect nitrite
       dno2 = NO2
       CALL advect(INo2, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dno2, ROno2, ONo2)
-      NO2 = dno2
+      NO2 = REAL(dno2, KIND=KIND(NO2))
       TNucf1(3) = ROno2
       IF (NExits > 1) THEN
          DO n = 1, NExits
@@ -523,7 +739,7 @@ SUBROUTINE nutrx
       !       advect ortho-phosphorus
       dpo4 = PO4
       CALL advect(inpo4, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, dpo4, ROpo4, OPo4)
-      PO4 = dpo4
+      PO4 = REAL(dpo4, KIND=KIND(PO4))
    END IF
 
    IF (ADpofg/=0) THEN
@@ -731,7 +947,7 @@ SUBROUTINE nutrx
 
          !         calculate amount of nitrification; nitrification does not
          !         take place if the do concentration is less than 2.0 mg/l
-         CALL nitrif(KTam20, TCnit, TW, NO2fg, KNo220, TAm, NO2, NO3, DOx, dodemd, tamnit, no2ntc,&
+         CALL nitrif(KTam20, TCnit, TW, NO2fg, KNo220, TAm, NO2, NO3, DOx, dodemd, tamnit, no2ntc, &
                & no3nit)
 
          !         compute nitrification fluxes
@@ -892,7 +1108,7 @@ END SUBROUTINE nutrx
 !     4.2(3).7.2.8
 
 SUBROUTINE addsnu(Vol, Rsed, Adpm, Dnut, Snut, Dnutxx, Adnut)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate exchange of nutrient (phosphate or ammonium) between the
@@ -1011,7 +1227,7 @@ END SUBROUTINE addsnu
 
 SUBROUTINE advnut(Isnut, Rsed, Bsed, Depscr, Rosed, Osed, Nexits, Rchno, Messu, Msgfl, Datim, &
       & Nutid, J, Rsnuts, Rbnuts, Bnut, Ecnt, Snut, Dsnut, Rosnut, Osnut)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the advective processes, including deposition and
@@ -1019,23 +1235,23 @@ SUBROUTINE advnut(Isnut, Rsed, Bsed, Depscr, Rosed, Osed, Nexits, Rchno, Messu, 
    !     fraction
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Isnut
+   REAL, INTENT(IN) :: Isnut
    REAL, INTENT(IN) :: Rsed
    REAL, INTENT(IN) :: Bsed
    REAL, INTENT(IN) :: Depscr
    REAL, INTENT(IN) :: Rosed
    REAL, INTENT(IN), DIMENSION(5) :: Osed
    INTEGER, INTENT(IN) :: Nexits
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    CHARACTER(20), INTENT(IN) :: Nutid
-   INTEGER :: J
-   REAL :: Rsnuts
-   REAL :: Rbnuts
+   INTEGER, INTENT(IN) :: J
+   REAL, INTENT(IN) :: Rsnuts
+   REAL, INTENT(IN) :: Rbnuts
    REAL, INTENT(IN) :: Bnut
-   INTEGER, DIMENSION(2) :: Ecnt
+   INTEGER, INTENT(INOUT), DIMENSION(2) :: Ecnt
    REAL, INTENT(INOUT) :: Snut
    REAL, INTENT(INOUT) :: Dsnut
    REAL, INTENT(INOUT) :: Rosnut
@@ -1219,7 +1435,7 @@ END SUBROUTINE advnut
 !     4.2(3).7.2.3
 
 SUBROUTINE ammion(Tw, Ph, Tam, Nh3, Nh4)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate ionization of ammonia to ammonium using empirical relationships
@@ -1300,7 +1516,7 @@ END SUBROUTINE ammion
 !     4.2(3).7.2.6
 
 SUBROUTINE denit(Kno320, Tcden, Tw, Dox, Denoxt, No3, Denno3)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate amount of denitrification; denitrification does not
@@ -1374,7 +1590,7 @@ END SUBROUTINE denit
 !     4.2(3).7.2.4.1
 
 SUBROUTINE hcintp(Phval, Tw, Hcnh3)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate Henry's constant for ammonia based on pH and water
@@ -1494,18 +1710,19 @@ END SUBROUTINE hcintp
 !     4.2(3).7.2.4.1.1
 
 SUBROUTINE intrp1(Xarr, Yarr, Len, Xval, Yval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform one-dimensional interpolation of Henry's constant values
    !     for ammonia (based on p. 82 of Numerical Recipes)
 
    !  + + + DUMMY ARGUMENTS + + +
+   REAL, INTENT(IN) :: Xarr
+   REAL, INTENT(IN) :: Yarr
    INTEGER, INTENT(IN) :: Len
-   REAL, INTENT(IN), DIMENSION(Len) :: Xarr
-   REAL, INTENT(IN), DIMENSION(Len) :: Yarr
    REAL, INTENT(IN) :: Xval
    REAL, INTENT(INOUT) :: Yval
+   DIMENSION Xarr(Len), Yarr(Len)
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     XARR  - one-dimensional array of independent variable values for
@@ -1587,7 +1804,7 @@ END SUBROUTINE intrp1
 
 SUBROUTINE nh3vol(Expnvg, Expnvl, Korea, Wind, Delt60, Delts, Avdepm, Twkelv, Tw, Phval, Tam, &
       & Nh3vlt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     calculate ammonia volatilization using two-layer theory
@@ -1601,8 +1818,8 @@ SUBROUTINE nh3vol(Expnvg, Expnvl, Korea, Wind, Delt60, Delts, Avdepm, Twkelv, Tw
    REAL, INTENT(IN) :: Delts
    REAL, INTENT(IN) :: Avdepm
    REAL, INTENT(IN) :: Twkelv
-   REAL :: Tw
-   REAL :: Phval
+   REAL, INTENT(IN) :: Tw
+   REAL, INTENT(IN) :: Phval
    REAL, INTENT(INOUT) :: Tam
    REAL, INTENT(INOUT) :: Nh3vlt
 
@@ -1712,7 +1929,7 @@ END SUBROUTINE nh3vol
 
 SUBROUTINE nitrif(Ktam20, Tcnit, Tw, No2fg, Kno220, Tam, No2, No3, Dox, Dodemd, Tamnit, No2ntc, &
       & No3nit)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate amount of nitrification; nitrification does not
@@ -1857,8 +2074,28 @@ END SUBROUTINE nitrif
 !     4.2(3).10.1.7
 
 SUBROUTINE nutacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhnu, ONLY: &
+         adnhfg, &
+         adpofg, &
+         nexits, &
+         no2fg, &
+         nucf1, &
+         nucf10, &
+         nucf11, &
+         nucf12, &
+         nucf2, &
+         nucf3, &
+         nucf4, &
+         nucf5, &
+         nucf6, &
+         nucf7, &
+         nucf8, &
+         nucf9, &
+         nuif1, &
+         nuif2, &
+         po4fg, &
+         tamfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in subroutine group nutrx for printout
@@ -1873,9 +2110,6 @@ SUBROUTINE nutacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NUTRX2 + + +
-
-   INCLUDE 'CRHNU.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1981,21 +2215,56 @@ END SUBROUTINE nutacc
 !     4.2(3).10.2.7
 
 SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhnu, ONLY: &
+         adnhfg, &
+         adpofg, &
+         bflag, &
+         datim, &
+         dnust, &
+         dnust2, &
+         messu, &
+         msgfl, &
+         nexits, &
+         no2fg, &
+         nuadfg, &
+         nucf1, &
+         nucf10, &
+         nucf11, &
+         nucf12, &
+         nucf2, &
+         nucf3, &
+         nucf4, &
+         nucf5, &
+         nucf6, &
+         nucf7, &
+         nucf8, &
+         nucf9, &
+         nuif1, &
+         nuif2, &
+         nust, &
+         nuwcnt, &
+         pflag, &
+         po4fg, &
+         rchno, &
+         rsnh4, &
+         rspo4, &
+         snh4, &
+         spo4, &
+         tamfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units,
    !     and print out results
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lev
-   INTEGER :: Printu
-   REAL :: Facta
-   REAL :: Factb
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
+   REAL, INTENT(IN) :: Facta
+   REAL, INTENT(IN) :: Factb
    CHARACTER(4), INTENT(IN) :: Fluxid
-   INTEGER :: Unitfg
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEV    - current output level (2-pivl,3-day,4-mon,5-ann)
@@ -2008,9 +2277,6 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NUTRX2 + + +
-
-   INCLUDE 'CRHNU.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2351,7 +2617,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          END IF
 
          WRITE(Printu, 99007) Fluxid, prtam
-         99007 FORMAT(/, "     DISSOLVED STORAGE", 2X, "(", a3, ")", 12X, 1PE10.3, 2X, 1PE10.3, 2X,    &
+         99007 FORMAT(/, "     DISSOLVED STORAGE", 2X, "(", a3, ")", 12X, 1PE10.3, 2X, 1PE10.3, 2X,&
                & 1PE10.3)
 
          IF (ADnhfg == 1) THEN
@@ -3105,8 +3371,48 @@ END SUBROUTINE nutprt
 !     4.2(3).9.7
 
 SUBROUTINE nutrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhnu, ONLY: &
+         ivl1, &
+         nexits, &
+         nuaddx, &
+         nuadep, &
+         nuadpx, &
+         nuadwx, &
+         nuc10x, &
+         nucf1, &
+         nucf10, &
+         nucf11, &
+         nucf12, &
+         nucf1x, &
+         nucf2, &
+         nucf2x, &
+         nucf3, &
+         nucf3x, &
+         nucf4, &
+         nucf4x, &
+         nucf5, &
+         nucf5x, &
+         nucf6, &
+         nucf6x, &
+         nucf7, &
+         nucf7x, &
+         nucf8, &
+         nucf8x, &
+         nucf9, &
+         nucf9x, &
+         nuif1, &
+         nuif2, &
+         rcdnux, &
+         rcsnux, &
+         tnuc1x, &
+         tnuc2x, &
+         tnucf1, &
+         tnucf2, &
+         tnuif, &
+         tnuifx
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle subroutine group nutrx
@@ -3117,9 +3423,6 @@ SUBROUTINE nutrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NUTRX2 + + +
-
-   INCLUDE 'CRHNU.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -3199,8 +3502,25 @@ END SUBROUTINE nutrb
 !     4.2(3).8.7
 
 SUBROUTINE nutrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhnu, ONLY: &
+         dnus2x, &
+         dnust, &
+         dnust2, &
+         dnustx, &
+         ivl1, &
+         nust, &
+         nustx, &
+         rsnh4, &
+         rsnh4x, &
+         rspo4, &
+         rspo4x, &
+         snh4, &
+         snh4x, &
+         spo4, &
+         spo4x
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle subroutine group nutrx
@@ -3211,9 +3531,6 @@ SUBROUTINE nutrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NUTRX2 + + +
-
-   INCLUDE 'CRHNU.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -3257,8 +3574,29 @@ END SUBROUTINE nutrp
 !     4.2(3).10.3.7
 
 SUBROUTINE nutrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhnu, ONLY: &
+         adnhfg, &
+         adpofg, &
+         nexits, &
+         no2fg, &
+         nucf1, &
+         nucf10, &
+         nucf11, &
+         nucf12, &
+         nucf2, &
+         nucf3, &
+         nucf4, &
+         nucf5, &
+         nucf6, &
+         nucf7, &
+         nucf8, &
+         nucf9, &
+         nuif1, &
+         nuif2, &
+         nust, &
+         po4fg, &
+         tamfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for subroutine group nutrx
@@ -3271,9 +3609,6 @@ SUBROUTINE nutrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION NUTRX2 + + +
-
-   INCLUDE 'CRHNU.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

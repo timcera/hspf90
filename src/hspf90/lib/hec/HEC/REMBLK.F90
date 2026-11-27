@@ -1,5 +1,5 @@
 SUBROUTINE remblk(Cin, Cout, Nout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

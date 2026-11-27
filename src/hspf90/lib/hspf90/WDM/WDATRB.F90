@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wdsagy(Messfl, Saind, Sanam, Dptr, Satyp, Salen, Sarqwd, Saupfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: DSNMAX = 10
 
@@ -9,14 +9,14 @@ SUBROUTINE wdsagy(Messfl, Saind, Sanam, Dptr, Satyp, Salen, Sarqwd, Saupfg)
    !  gets general detail information about specified attribute
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Saind
-   CHARACTER(1), DIMENSION(6) :: Sanam
-   INTEGER :: Dptr
-   INTEGER :: Satyp
-   INTEGER :: Salen
-   INTEGER :: Sarqwd
-   INTEGER :: Saupfg
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Saind
+   CHARACTER(1), DIMENSION(6), INTENT(IN) :: Sanam
+   INTEGER, INTENT(OUT) :: Dptr
+   INTEGER, INTENT(OUT) :: Satyp
+   INTEGER, INTENT(OUT) :: Salen
+   INTEGER, INTENT(OUT) :: Sarqwd
+   INTEGER, INTENT(OUT) :: Saupfg
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - message file unit number
@@ -92,8 +92,9 @@ END SUBROUTINE wdsagy
 
 
 SUBROUTINE wdbsac(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MLEN = 300
 
@@ -101,12 +102,12 @@ SUBROUTINE wdbsac(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
    !  adds (or modifies) character search attribute on given dsn
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Salen
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Messfl
-   INTEGER :: Saind
-   CHARACTER(1), DIMENSION(Salen) :: Saval
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Saind
+   INTEGER, INTENT(IN) :: Salen
+   CHARACTER(1), DIMENSION(Salen), INTENT(IN) :: Saval
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -128,7 +129,6 @@ SUBROUTINE wdbsac(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -205,19 +205,20 @@ END SUBROUTINE wdbsac
 
 
 SUBROUTINE wdbsai(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  adds (or modifies) integer search attribute on given dsn
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Salen
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Messfl
-   INTEGER :: Saind
-   INTEGER, DIMENSION(Salen) :: Saval
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Saind
+   INTEGER, INTENT(IN) :: Salen
+   INTEGER, DIMENSION(Salen), INTENT(IN) :: Saval
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -237,7 +238,6 @@ SUBROUTINE wdbsai(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
    !  -108 - incorrect integer value for attribute
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -268,8 +268,8 @@ SUBROUTINE wdbsai(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
    CALL wdsagy(Messfl, Saind, tbuff, dptr, i, i, sarqwd, saupfg)
    !  get min, max, default for attribute
    CALL wadgra(Messfl, dptr, satyp, rmin, rmax)
-   imin = rmin
-   imax = rmax
+   imin = INT(rmin, KIND=KIND(imin))
+   imax = INT(rmax, KIND=KIND(imax))
    DO i = 1, Salen
       CALL chkint(imin, imax, i0, Saval(i), ichk)
       !         bad value for integer attribute
@@ -305,19 +305,21 @@ END SUBROUTINE wdbsai
 
 
 SUBROUTINE wdbsar(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  adds (or modifies) real search attribute on given dsn
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Salen
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Messfl
-   INTEGER :: Saind
-   REAL, DIMENSION(Salen) :: Saval
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Saind
+   INTEGER, INTENT(IN) :: Salen
+   REAL, DIMENSION(Salen), INTENT(IN) :: Saval
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -337,7 +339,6 @@ SUBROUTINE wdbsar(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
    !  -109 - incorrect real value for attribute
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -400,18 +401,19 @@ END SUBROUTINE wdbsar
 
 
 SUBROUTINE wdbsad(Wdmsfl, Dsn, Saind, Saupfg, Sarqwd, Salen, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  deletes search attribute on given dsn
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Saind
-   INTEGER :: Saupfg
-   INTEGER :: Sarqwd
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Saind
+   INTEGER, INTENT(OUT) :: Saupfg
+   INTEGER, INTENT(OUT) :: Sarqwd
    INTEGER, INTENT(IN) :: Salen
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -430,7 +432,6 @@ SUBROUTINE wdbsad(Wdmsfl, Dsn, Saind, Saupfg, Sarqwd, Salen, Retcod)
    !  -107 - attribute not present on this data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -512,8 +513,8 @@ END SUBROUTINE wdbsad
 
 
 SUBROUTINE wdsafl(Saind, Tibuff, Sapos, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determines where values for particular search attribute
@@ -521,8 +522,8 @@ SUBROUTINE wdsafl(Saind, Tibuff, Sapos, Retcod)
    !  not present
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Saind
-   INTEGER(KIND=INT32), DIMENSION(512) :: Tibuff
+   INTEGER, INTENT(IN) :: Saind
+   INTEGER(KIND=INT32), DIMENSION(512), INTENT(IN) :: Tibuff
    INTEGER, INTENT(INOUT) :: Sapos
    INTEGER, INTENT(OUT) :: Retcod
 
@@ -563,18 +564,18 @@ END SUBROUTINE wdsafl
 
 
 SUBROUTINE wddpar(Rrec, Sarqwd, Saupfg, Tibuff, Delfg, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determines if either data is present and attribute can't be updated
    !  or attribute is not allowed for this dataset type
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rrec
-   INTEGER :: Sarqwd
+   INTEGER, INTENT(IN) :: Rrec
+   INTEGER, INTENT(IN) :: Sarqwd
    INTEGER, INTENT(IN) :: Saupfg
-   INTEGER(KIND=INT32), DIMENSION(512) :: Tibuff
+   INTEGER(KIND=INT32), DIMENSION(512), INTENT(IN) :: Tibuff
    INTEGER, INTENT(IN) :: Delfg
    INTEGER, INTENT(OUT) :: Retcod
 
@@ -637,7 +638,7 @@ END SUBROUTINE wddpar
 
 
 SUBROUTINE wdsafi(Messfl, Safnam, Saind, Sanam, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXSAT = 480, MAXDSN = 10
 
@@ -648,10 +649,10 @@ SUBROUTINE wdsafi(Messfl, Safnam, Saind, Sanam, Retcod)
    !  also matches SAFNAM, if one exists.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   CHARACTER(1), DIMENSION(6) :: Safnam
+   INTEGER, INTENT(IN) :: Messfl
+   CHARACTER(1), DIMENSION(6), INTENT(IN) :: Safnam
    INTEGER, INTENT(INOUT) :: Saind
-   CHARACTER(1), DIMENSION(6) :: Sanam
+   CHARACTER(1), DIMENSION(6), INTENT(IN) :: Sanam
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -817,18 +818,18 @@ END SUBROUTINE wdsafi
 
 
 SUBROUTINE wdbsgx(Messfl, Sanam, Saind, Satyp, Salen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  routine gets information about search attribute from
    !  message file, returns 0 if name is not an attribute
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   CHARACTER(1), DIMENSION(6) :: Sanam
+   INTEGER, INTENT(IN) :: Messfl
+   CHARACTER(1), DIMENSION(6), INTENT(IN) :: Sanam
    INTEGER, INTENT(INOUT) :: Saind
-   INTEGER :: Satyp
-   INTEGER :: Salen
+   INTEGER, INTENT(OUT) :: Satyp
+   INTEGER, INTENT(OUT) :: Salen
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - message file unit number
@@ -878,34 +879,39 @@ END SUBROUTINE wdbsgx
 
 SUBROUTINE wdfnds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin, Saimax, Sarmin, &
       & Sarmax, Sacond, Saor, Maxdsn, Dsnmin, Dsnmax, Dsn, Dsncnt, Dsbful)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_wdm_file_location_state, ONLY: &
+         ptsnum
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  search WDM file for datasets matching search criteria
    !  This is a non-interactive version of PRWFDS.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxdsn
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Type
-   INTEGER :: Sacnt
-   INTEGER, DIMENSION(*) :: Saind
-   INTEGER, DIMENSION(*) :: Satyp
-   INTEGER, DIMENSION(*) :: Sabeg
-   INTEGER(KIND=INT32), DIMENSION(30) :: Saval
-   INTEGER, DIMENSION(*) :: Salen
-   INTEGER, DIMENSION(*) :: Saimin
-   INTEGER, DIMENSION(*) :: Saimax
-   REAL, DIMENSION(*) :: Sarmin
-   REAL, DIMENSION(*) :: Sarmax
-   INTEGER, DIMENSION(*) :: Sacond
-   INTEGER, DIMENSION(*) :: Saor
+   INTEGER, INTENT(IN) :: Sacnt
+   INTEGER, DIMENSION(*), INTENT(IN) :: Saind
+   INTEGER, DIMENSION(*), INTENT(IN) :: Satyp
+   INTEGER, DIMENSION(*), INTENT(IN) :: Sabeg
+   INTEGER(KIND=INT32), DIMENSION(30), INTENT(IN) :: Saval
+   INTEGER, DIMENSION(*), INTENT(IN) :: Salen
+   INTEGER, DIMENSION(*), INTENT(IN) :: Saimin
+   INTEGER, DIMENSION(*), INTENT(IN) :: Saimax
+   REAL, DIMENSION(*), INTENT(IN) :: Sarmin
+   REAL, DIMENSION(*), INTENT(IN) :: Sarmax
+   INTEGER, DIMENSION(*), INTENT(IN) :: Sacond
+   INTEGER, DIMENSION(*), INTENT(IN) :: Saor
+   INTEGER, INTENT(IN) :: Maxdsn
    INTEGER, INTENT(IN) :: Dsnmin
    INTEGER, INTENT(IN) :: Dsnmax
    INTEGER, INTENT(INOUT), DIMENSION(Maxdsn) :: Dsn
    INTEGER, INTENT(INOUT) :: Dsncnt
-   INTEGER :: Dsbful
+   INTEGER, INTENT(OUT) :: Dsbful
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
@@ -937,8 +943,6 @@ SUBROUTINE wdfnds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin
    !  1 - yes
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CDRLOC.INC'
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -999,7 +1003,7 @@ SUBROUTINE wdfnds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin
          IF (retc == 0) THEN
             rind = wdrcgo(Wdmsfl, rrec)
             CALL wdfnck(dsntmp, WIbuff(1, rind), WRbuff(1, rind), Sacnt, Saind, Satyp, Sabeg, Saval&
-                  ,&
+                  , &
                   & Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, nosa, nomat, &
                   & nochk, noadd, Dsn, Dsncnt, Dsbful)
          END IF
@@ -1043,20 +1047,19 @@ END SUBROUTINE wdfnds
 SUBROUTINE wdfnck(Dsntmp, Tibuff, Trbuff, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin, &
       & Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, Nosa, Nomat, Nochk, Noadd, Dsn, &
       & Dsncnt, Dsbful)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  checks datasets for match of specified search attributes
    !  This is a non-interactive version of PRWFCK.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxdsn
    INTEGER, INTENT(IN) :: Dsntmp
-   INTEGER(KIND=INT32), DIMENSION(512) :: Tibuff
+   INTEGER(KIND=INT32), DIMENSION(512), INTENT(IN) :: Tibuff
    REAL, INTENT(IN), DIMENSION(512) :: Trbuff
    INTEGER, INTENT(IN) :: Sacnt
-   INTEGER, DIMENSION(*) :: Saind
+   INTEGER, DIMENSION(*), INTENT(IN) :: Saind
    INTEGER, INTENT(IN), DIMENSION(*) :: Satyp
    INTEGER, INTENT(IN), DIMENSION(*) :: Sabeg
    INTEGER(KIND=INT32), INTENT(IN), DIMENSION(30) :: Saval
@@ -1067,6 +1070,7 @@ SUBROUTINE wdfnck(Dsntmp, Tibuff, Trbuff, Sacnt, Saind, Satyp, Sabeg, Saval, Sal
    REAL, INTENT(IN), DIMENSION(*) :: Sarmax
    INTEGER, INTENT(IN), DIMENSION(*) :: Sacond
    INTEGER, INTENT(IN), DIMENSION(*) :: Saor
+   INTEGER, INTENT(IN) :: Maxdsn
    INTEGER, INTENT(INOUT) :: Nosa
    INTEGER, INTENT(INOUT) :: Nomat
    INTEGER, INTENT(INOUT) :: Nochk
@@ -1223,7 +1227,7 @@ END SUBROUTINE wdfnck
 
 
 SUBROUTINE wdvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Dummy routine to include unix what version information for the

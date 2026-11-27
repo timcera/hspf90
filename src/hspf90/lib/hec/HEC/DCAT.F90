@@ -1,5 +1,5 @@
 SUBROUTINE dcat(Eax, Ah, Al)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

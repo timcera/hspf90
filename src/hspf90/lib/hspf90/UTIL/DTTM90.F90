@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wdsysd(Idate)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Fetch system date and time for DSN creation/modification
@@ -49,7 +49,7 @@ END SUBROUTINE wdsysd
 
 
 SUBROUTINE sydatm(Yr, Mo, Dy, Hr, Mn, Sc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Returns the current date and time.  Calls the Fortran 90
@@ -108,7 +108,7 @@ END SUBROUTINE sydatm
 
 
 SUBROUTINE sydate(Yr, Mo, Da)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This subroutine is used to retrieve the system date.
@@ -156,7 +156,7 @@ END SUBROUTINE sydate
 
 
 SUBROUTINE sytime(Hr, Mn, Sc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This subroutine is used to retrieve the system time.

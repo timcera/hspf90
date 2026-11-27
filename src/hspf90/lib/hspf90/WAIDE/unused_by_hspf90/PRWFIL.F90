@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwfil(Messfl, Pthnam, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -40,8 +40,9 @@ END SUBROUTINE prwfil
 
 
 SUBROUTINE prwfle(Messfl, Bldopt, Pthnam, Wdmsfl)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -205,7 +206,7 @@ END SUBROUTINE prwfle
 
 
 SUBROUTINE prwopn(Messfl, Sclu, Newfg, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -282,8 +283,9 @@ END SUBROUTINE prwopn
 
 
 SUBROUTINE prwmsu(Messfl, Wdmsfl, Sclu)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    INCLUDE 'CDRLOC.INC'
    !
@@ -296,7 +298,7 @@ SUBROUTINE prwmsu(Messfl, Wdmsfl, Sclu)
    ! Local variable declarations
    !
    CHARACTER(1), DIMENSION(1) :: bk
-   INTEGER :: count, dirmax, dirmin, dsctyp, dsnmax, dsnmin, i, i0, i1, i12, idstyp, iflg, im1, j,&
+   INTEGER :: count, dirmax, dirmin, dsctyp, dsnmax, dsnmin, i, i0, i1, i12, idstyp, iflg, im1, j, &
          & k, l, lincnt, maxln, rind, rrec, sgrp
    CHARACTER(1), DIMENSION(12, 10) :: dsntyp
    CHARACTER(64) :: fname

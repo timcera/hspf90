@@ -1,14 +1,26 @@
 !     z4util.f 2.1 9/4/91
 
 SUBROUTINE zslmnn(Numb, Width, Clen, Ans, Id, Iret)
-   IMPLICIT NONE
+   USE hspf_response_state, ONLY: &
+         nans, &
+         lans, &
+         dans, &
+         quinit, &
+         rsinit, &
+         zoplin, &
+         zopcol, &
+         zoplen, &
+         tans, &
+         uans
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  To perform menu selection for given template file.
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Numb
-   INTEGER :: Width
+   INTEGER, INTENT(IN) :: Width
    INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(INOUT) :: Ans
    CHARACTER(*), INTENT(OUT) :: Id
@@ -26,9 +38,6 @@ SUBROUTINE zslmnn(Numb, Width, Clen, Ans, Id, Iret)
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'CQRSP.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -429,7 +438,7 @@ END SUBROUTINE zslmnn
 
 
 SUBROUTINE z4pos(Zclen, Zcwid, Oplin, Opcol, Oplen, Zhllin, Zhlcol, Zhllen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

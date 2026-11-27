@@ -1,5 +1,5 @@
 FUNCTION nscan(Cstr1, Nbeg1, Nlen1, Cstr2, Nbeg2, Nlen2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

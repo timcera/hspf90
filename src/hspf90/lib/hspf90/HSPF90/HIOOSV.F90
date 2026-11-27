@@ -1,14 +1,16 @@
 SUBROUTINE getosv(Keyst, Keynd, Maxosv, Osv)
-   IMPLICIT NONE
+   USE hspf_osv_state, ONLY: &
+         osvm
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'POSVM.INC'
 
    !  + + + PURPOSE + + +
    !     Move an osv from osvfl into memory
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxosv
    INTEGER, INTENT(IN) :: Keyst
    INTEGER, INTENT(IN) :: Keynd
+   INTEGER, INTENT(IN) :: Maxosv
    INTEGER, INTENT(OUT), DIMENSION(Maxosv) :: Osv
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -19,7 +21,6 @@ SUBROUTINE getosv(Keyst, Keynd, Maxosv, Osv)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COSVM.INC'
 
    !  + + + SAVES + + +
 
@@ -56,17 +57,19 @@ END SUBROUTINE getosv
 
 
 SUBROUTINE putosv(Keyst, Keynd, Maxosv, Osv)
-   IMPLICIT NONE
+   USE hspf_osv_state, ONLY: &
+         osvm
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'POSVM.INC'
 
    !  + + + PURPOSE + + +
    !     Move an osv from memory to osvfl
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxosv
    INTEGER, INTENT(IN) :: Keyst
    INTEGER, INTENT(IN) :: Keynd
-   INTEGER, DIMENSION(Maxosv) :: Osv
+   INTEGER, INTENT(IN) :: Maxosv
+   INTEGER, INTENT(IN), DIMENSION(Maxosv) :: Osv
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     KEYST  - starting record number
@@ -76,7 +79,6 @@ SUBROUTINE putosv(Keyst, Keynd, Maxosv, Osv)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COSVM.INC'
 
    !  + + + SAVES + + +
 
@@ -113,7 +115,9 @@ END SUBROUTINE putosv
 
 
 SUBROUTINE gtosvi(Record, Offset, Ival)
-   IMPLICIT NONE
+   USE hspf_osv_state, ONLY: &
+         osvm
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'POSVM.INC'
 
    !  + + + PURPOSE + + +
@@ -132,7 +136,6 @@ SUBROUTINE gtosvi(Record, Offset, Ival)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COSVM.INC'
 
    !  + + + SAVES + + +
 
@@ -156,7 +159,9 @@ END SUBROUTINE gtosvi
 
 
 SUBROUTINE ptosvi(Record, Offset, Ival)
-   IMPLICIT NONE
+   USE hspf_osv_state, ONLY: &
+         osvm
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'POSVM.INC'
 
    !  + + + PURPOSE + + +
@@ -175,7 +180,6 @@ SUBROUTINE ptosvi(Record, Offset, Ival)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COSVM.INC'
 
    !  + + + SAVES + + +
 
@@ -199,7 +203,9 @@ END SUBROUTINE ptosvi
 
 
 SUBROUTINE gtosvr(Record, Offset, Rval)
-   IMPLICIT NONE
+   USE hspf_osv_state, ONLY: &
+         osvm
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'POSVM.INC'
 
    !  + + + PURPOSE + + +
@@ -218,7 +224,6 @@ SUBROUTINE gtosvr(Record, Offset, Rval)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COSVM.INC'
 
    !  + + + SAVES + + +
 
@@ -248,7 +253,9 @@ END SUBROUTINE gtosvr
 
 
 SUBROUTINE ptosvr(Record, Offset, Rval)
-   IMPLICIT NONE
+   USE hspf_osv_state, ONLY: &
+         osvm
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'POSVM.INC'
 
    !  + + + PURPOSE + + +
@@ -267,7 +274,6 @@ SUBROUTINE ptosvr(Record, Offset, Rval)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COSVM.INC'
 
    !  + + + SAVES + + +
 

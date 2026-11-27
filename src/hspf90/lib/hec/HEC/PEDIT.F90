@@ -1,15 +1,14 @@
 SUBROUTINE pedit
-   IMPLICIT NONE
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PNAMES.H'
-   INCLUDE 'PNUMS.H'
+   USE hec_macro_state, ONLY: NEwind
+   USE hec_pint_state
+   USE hec_pchar_state
+   USE hec_pfiles_state
+   USE hec_pnames_state
+   USE hec_pnums_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: NEwind
-   COMMON /maccom/ NEwind
    !
    ! Local variable declarations
    !

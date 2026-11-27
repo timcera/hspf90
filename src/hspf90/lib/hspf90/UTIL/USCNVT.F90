@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE scclal
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     homes the cursor and clears the screen
@@ -51,7 +51,7 @@ END SUBROUTINE scclal
 
 
 SUBROUTINE scclr
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     clears the screen
@@ -96,15 +96,15 @@ END SUBROUTINE scclr
 
 
 SUBROUTINE sccumv(Crow, Ccol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     moves cursor to the absolute row and column specified
    !     *** ASCII STANDARD- TESTED ON VT100 ***
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Crow
-   INTEGER :: Ccol
+   INTEGER, INTENT(IN) :: Crow
+   INTEGER, INTENT(IN) :: Ccol
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     CROW   - row to move cursor to
@@ -162,7 +162,7 @@ END SUBROUTINE sccumv
 
 
 SUBROUTINE sccurm(Crow, Ccol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     moves the cursor to the relative row and column specified

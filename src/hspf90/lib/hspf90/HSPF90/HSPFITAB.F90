@@ -1,13 +1,18 @@
 SUBROUTINE itable(Tabno, Tabsub, Nvals, Uunits, Ival)
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_interpreter_table_state, ONLY: &
+         tabnam, &
+         tabnm1, &
+         optyp1
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process information normally in table containing integer values
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nvals
    INTEGER, INTENT(IN) :: Tabno
    INTEGER, INTENT(IN) :: Tabsub
+   INTEGER, INTENT(IN) :: Nvals
    INTEGER, INTENT(IN) :: Uunits
    INTEGER, INTENT(OUT), DIMENSION(Nvals) :: Ival
 
@@ -24,8 +29,6 @@ SUBROUTINE itable(Tabno, Tabsub, Nvals, Uunits, Ival)
    !     + + + COMMON BLOCKS- INTERP2 + + +
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CRIN2C.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: tabcod, wrncnt
@@ -363,7 +366,12 @@ END SUBROUTINE itable
 
 
 SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_interpreter_table_state, ONLY: &
+         tabnam, &
+         tabnm1, &
+         optyp1
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXCNV = 100
 
@@ -371,9 +379,9 @@ SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
    !     Process information normally in table containing real values
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nvals
    INTEGER, INTENT(IN) :: Tabno
    INTEGER, INTENT(IN) :: Tabsub
+   INTEGER, INTENT(IN) :: Nvals
    INTEGER, INTENT(IN) :: Uunits
    REAL, INTENT(OUT), DIMENSION(Nvals) :: Rval
 
@@ -390,8 +398,6 @@ SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
    !     + + + COMMON BLOCKS- INTERP2 + + +
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CRIN2C.INC'
 
    !  + + + SAVES + + +
    REAL, DIMENSION(MXCNV), SAVE :: cnvadd, cnvmlt
@@ -713,7 +719,7 @@ SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
                      END IF
 
                      IF ((errfg == 1) .AND. (abs(Rval(ipos)) < 1.0E-30) .AND. (abs(ldef + l999) > &
-                           1.0E-5)&
+                           1.0E-5) &
                            & ) THEN
                         !               value was zero, which is out of range - use default
                         Rval(ipos) = ldef
@@ -852,13 +858,14 @@ END SUBROUTINE rtable
 
 
 SUBROUTINE mdatbl(Mdatno, Mthval, Retcod)
-   IMPLICIT NONE
+   USE hspf_crintp_v1
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process an MONTH-DATA table referred to in an input module.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mdatno
+   INTEGER, INTENT(IN) :: Mdatno
    REAL, INTENT(INOUT), DIMENSION(12) :: Mthval
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -869,8 +876,6 @@ SUBROUTINE mdatbl(Mdatno, Mthval, Retcod)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP1 + + +
-
-   INCLUDE 'CRIN1.INC'
 
    !  + + + SAVES + + +
 

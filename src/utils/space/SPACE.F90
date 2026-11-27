@@ -77,7 +77,8 @@ END PROGRAM SPACE
 
 
 SUBROUTINE mkdsn(wdmsfl, dsn, dsntyp, messfl, retcod)
-   USE iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
    IMPLICIT NONE
 
    INTEGER, INTENT(INOUT) :: wdmsfl
@@ -93,8 +94,6 @@ SUBROUTINE mkdsn(wdmsfl, dsn, dsntyp, messfl, retcod)
 
    EXTERNAL wdrcgo
    INTEGER :: wdrcgo
-
-   INCLUDE 'CFBUFF.INC'
 
    !     call wdbcrl(wdmsfl,dsn,dsntyp,
    !    o            retcod)

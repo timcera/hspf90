@@ -1,5 +1,7 @@
 SUBROUTINE gettsi(Ilen, Key, Instr)
-   IMPLICIT NONE
+   USE hspf_timeseries_instruction_state, ONLY: &
+         tsgpm
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Retrieve a time series instruction
@@ -15,7 +17,6 @@ SUBROUTINE gettsi(Ilen, Key, Instr)
    !     INSTR  - time series instruction
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTSGPM.INC'
 
    !  + + + SAVES + + +
 
@@ -40,15 +41,17 @@ END SUBROUTINE gettsi
 
 
 SUBROUTINE puttsi(Ilen, Key, Instr)
-   IMPLICIT NONE
+   USE hspf_timeseries_instruction_state, ONLY: &
+         tsgpm
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Store a time series instruction
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Ilen
+   INTEGER, INTENT(IN) :: Ilen
    INTEGER, INTENT(IN) :: Key
-   INTEGER, DIMENSION(Ilen) :: Instr
+   INTEGER, INTENT(IN), DIMENSION(Ilen) :: Instr
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     ILEN   - length of record - max 200
@@ -56,7 +59,6 @@ SUBROUTINE puttsi(Ilen, Key, Instr)
    !     INSTR  - time series instruction
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTSGPM.INC'
 
    !  + + + SAVES + + +
 

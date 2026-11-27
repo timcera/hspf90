@@ -1,8 +1,9 @@
 !     qtnumb.f 2.1 9/4/91
 
 SUBROUTINE qrspui(Umesfl, Sclu, Sgrp, Imin, Imax, Idef, Ival)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -68,8 +69,9 @@ END SUBROUTINE qrspui
 
 
 SUBROUTINE qrespi(Umesfl, Sclu, Sgrp, Ival)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXFLD.INC'
    INCLUDE 'CSCREN.INC'
    INCLUDE 'ZCNTRL.INC'
@@ -160,8 +162,9 @@ END SUBROUTINE qrespi
 
 
 SUBROUTINE qrspur(Umesfl, Sclu, Sgrp, Rmin, Rmax, Rdef, Rval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -225,8 +228,9 @@ END SUBROUTINE qrspur
 
 
 SUBROUTINE qrespr(Umesfl, Sclu, Sgrp, Rval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXFLD.INC'
    INCLUDE 'CSCREN.INC'
    INCLUDE 'ZCNTRL.INC'
@@ -318,8 +322,9 @@ END SUBROUTINE qrespr
 
 
 SUBROUTINE qrspud(Umesfl, Sclu, Sgrp, Dmin, Dmax, Ddef, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -383,8 +388,9 @@ END SUBROUTINE qrspud
 
 
 SUBROUTINE qrespd(Umesfl, Sclu, Sgrp, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXFLD.INC'
    INCLUDE 'CSCREN.INC'
    INCLUDE 'ZCNTRL.INC'
@@ -476,7 +482,7 @@ END SUBROUTINE qrespd
 
 
 SUBROUTINE qrespo(Messfl, Sclu, Sgrp, Opcnt, Oplen, Mxsel, Mnsel, Opval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

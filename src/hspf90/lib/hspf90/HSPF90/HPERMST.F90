@@ -1,6 +1,19 @@
 SUBROUTINE pmstla
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplms, ONLY: &
+         cfinma, &
+         frac, &
+         lzsn, &
+         messu, &
+         mst, &
+         mstpm, &
+         pwatfg, &
+         surs, &
+         uunits, &
+         uzsn, &
+         uzsnm, &
+         vuzfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section mstlay
@@ -11,10 +24,6 @@ SUBROUTINE pmstla
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION MSTLAY1 + + +
-
-   INCLUDE 'CPLMS.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -131,8 +140,60 @@ END SUBROUTINE pmstla
 
 
 SUBROUTINE mstlay
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplms, ONLY: &
+         agwi, &
+         agwo, &
+         agws, &
+         agwsfp, &
+         aifp, &
+         aofp, &
+         cfinma, &
+         datim, &
+         day, &
+         dayfg, &
+         frac, &
+         ifwi, &
+         ifwo, &
+         ifws, &
+         igifp, &
+         igwi, &
+         iifp, &
+         inffp, &
+         infil, &
+         iofp, &
+         isfp, &
+         ivl1, &
+         llpf, &
+         lsno, &
+         lzs, &
+         lzsfp, &
+         lzsn, &
+         messu, &
+         mon, &
+         msgfl, &
+         mst, &
+         ndays, &
+         nxtmon, &
+         pcfp, &
+         perc, &
+         pwatfg, &
+         slmpf, &
+         sofp, &
+         ssfp, &
+         suri, &
+         surifp, &
+         suro, &
+         surs, &
+         surss, &
+         ulpf, &
+         uzi, &
+         uzifp, &
+         uzs, &
+         uzsfp, &
+         uzsn, &
+         uzsnm, &
+         vuzfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate the moisture storages and solute fluxes as
@@ -144,9 +205,6 @@ SUBROUTINE mstlay
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION MSTLAY2 + + +
-
-   INCLUDE 'CPLMS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: msecnm, optyp, secnam
@@ -263,8 +321,15 @@ END SUBROUTINE mstlay
 
 
 SUBROUTINE mstlpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplms, ONLY: &
+         frac, &
+         fracfp, &
+         ivl1, &
+         mst, &
+         mstfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section MSTLAY.
@@ -275,9 +340,6 @@ SUBROUTINE mstlpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION MSTLAY2 + + +
-
-   INCLUDE 'CPLMS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -311,8 +373,14 @@ END SUBROUTINE mstlpt
 !     4.2(1).15.2.8
 
 SUBROUTINE mstprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplms, ONLY: &
+         bflag, &
+         datim, &
+         frac, &
+         lsno, &
+         mst, &
+         pflag
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quanities from internal to external units and print out
@@ -338,9 +406,6 @@ SUBROUTINE mstprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION MSTLAY2 + + +
-
-   INCLUDE 'CPLMS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -465,7 +530,7 @@ END SUBROUTINE mstprt
 !     4.2(1).8.2
 
 SUBROUTINE sublay(Lzs, Igwi, Agwi, Cfinma, Lzsn, Llpf, Agws, Agwo, Mst, Frac)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate the moisture and the fraction of solutes being
@@ -585,9 +650,9 @@ END SUBROUTINE sublay
 
 !     4.2(1).8.1
 
-SUBROUTINE toplay(Surss, Suri, Cfinma, Suro, Infil, Ifwi, Uzi, Slmpf, Uzs, Ulpf, Perc, Uzsn, Ifws,&
+SUBROUTINE toplay(Surss, Suri, Cfinma, Suro, Infil, Ifwi, Uzi, Slmpf, Uzs, Ulpf, Perc, Uzsn, Ifws, &
       & Ifwo, Mst, Frac)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate the moisture and the fraction of solutes being

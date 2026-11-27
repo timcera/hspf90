@@ -1,17 +1,17 @@
 !     qtchar.f 2.1 9/4/91
 
 SUBROUTINE gettxt(Umesfl, Sclu, Sgrp, Olen, Obuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  reads text from the message file into a buffer.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Olen
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   CHARACTER(1), DIMENSION(Olen) :: Obuff
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(INOUT) :: Olen
+   CHARACTER(1), DIMENSION(Olen), INTENT(OUT) :: Obuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - message file containing string to read
@@ -52,19 +52,20 @@ END SUBROUTINE gettxt
 
 
 SUBROUTINE qtstr(Umesfl, Sclu, Sgrp, Len, Str)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine, after prompting the user, reads text from the
    !  terminal into the buffer.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   CHARACTER(1), DIMENSION(Len) :: Str
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Len
+   CHARACTER(1), DIMENSION(Len), INTENT(INOUT) :: Str
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number for WDM file
@@ -77,8 +78,6 @@ SUBROUTINE qtstr(Umesfl, Sclu, Sgrp, Len, Str)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -122,7 +121,12 @@ END SUBROUTINE qtstr
 
 
 SUBROUTINE qrspin(Inans, Ilans, Ctans)
-   IMPLICIT NONE
+   USE hspf_response_state, ONLY: &
+         nans, &
+         lans, &
+         rsinit, &
+         tans
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  routine to set responses in common for QRESP (menu) type question
@@ -130,7 +134,7 @@ SUBROUTINE qrspin(Inans, Ilans, Ctans)
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Inans
    INTEGER, INTENT(IN) :: Ilans
-   CHARACTER(1), DIMENSION(Ilans, Inans) :: Ctans
+   CHARACTER(1), DIMENSION(Ilans, Inans), INTENT(IN) :: Ctans
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  INANS - number of valid responses
@@ -138,7 +142,6 @@ SUBROUTINE qrspin(Inans, Ilans, Ctans)
    !  CTANS - buffer of valid responses
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CQRSP.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), SAVE :: blnk
@@ -179,7 +182,7 @@ END SUBROUTINE qrspin
 
 
 SUBROUTINE qresp(Umesfl, Sclu, Sgrp, Resp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts the user for a response with a question from
@@ -189,9 +192,9 @@ SUBROUTINE qresp(Umesfl, Sclu, Sgrp, Resp)
    !  character strings.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
    INTEGER, INTENT(INOUT) :: Resp
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -243,7 +246,12 @@ END SUBROUTINE qresp
 
 
 SUBROUTINE qresps(Umesfl, Sclu, Sgrp, Strlen, Just, Str, Strnum)
-   IMPLICIT NONE
+   USE hspf_response_state, ONLY: &
+         nans, &
+         lans, &
+         dans, &
+         tans
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prompts the user for a response with a question from
@@ -253,12 +261,12 @@ SUBROUTINE qresps(Umesfl, Sclu, Sgrp, Strlen, Just, Str, Strnum)
    !  character strings.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Strlen
-   INTEGER :: Umesfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
-   INTEGER :: Just
-   CHARACTER(1), DIMENSION(Strlen) :: Str
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Strlen
+   INTEGER, INTENT(IN) :: Just
+   CHARACTER(1), DIMENSION(Strlen), INTENT(INOUT) :: Str
    INTEGER, INTENT(INOUT) :: Strnum
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -273,7 +281,6 @@ SUBROUTINE qresps(Umesfl, Sclu, Sgrp, Strlen, Just, Str, Strnum)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CQRSP.INC'
    INCLUDE 'PMESFL.INC'
 
    !  + + + SAVES + + +
@@ -335,18 +342,23 @@ END SUBROUTINE qresps
 
 
 SUBROUTINE chkans(Ulen, Str, Blnk, Umesfl, Gptr, Hptr, Resp)
-   IMPLICIT NONE
+   USE hspf_response_state, ONLY: &
+         nans, &
+         lans, &
+         tans, &
+         obuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine checks character answers supplied by the user.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Ulen
-   CHARACTER(1), DIMENSION(Ulen) :: Str
-   CHARACTER(1) :: Blnk
-   INTEGER :: Umesfl
-   INTEGER :: Gptr
-   INTEGER, DIMENSION(*) :: Hptr
+   INTEGER, INTENT(IN) :: Ulen
+   CHARACTER(1), DIMENSION(Ulen), INTENT(INOUT) :: Str
+   CHARACTER(1), INTENT(IN) :: Blnk
+   INTEGER, INTENT(IN) :: Umesfl
+   INTEGER, INTENT(IN) :: Gptr
+   INTEGER, DIMENSION(*), INTENT(IN) :: Hptr
    INTEGER, INTENT(OUT) :: Resp
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -361,7 +373,6 @@ SUBROUTINE chkans(Ulen, Str, Blnk, Umesfl, Gptr, Hptr, Resp)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CQRSP.INC'
    INCLUDE 'PMESFL.INC'
 
    !  + + + SAVES + + +
@@ -441,19 +452,19 @@ END SUBROUTINE chkans
 
 
 SUBROUTINE chkanq(Nans, Lans, Ulen, Tlen, Tans, Str, Tresp, Cresp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine checks character answers supplied by the user.
    !  It also returns the number of a conflicting answer if it exists.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Ulen
-   INTEGER, INTENT(IN) :: Tlen
    INTEGER, INTENT(IN) :: Nans
    INTEGER, INTENT(IN) :: Lans
+   INTEGER, INTENT(IN) :: Ulen
+   INTEGER, INTENT(IN) :: Tlen
    CHARACTER(1), INTENT(IN), DIMENSION(Tlen) :: Tans
-   CHARACTER(1), DIMENSION(Ulen) :: Str
+   CHARACTER(1), DIMENSION(Ulen), INTENT(INOUT) :: Str
    INTEGER, INTENT(INOUT) :: Tresp
    INTEGER, INTENT(INOUT) :: Cresp
 
@@ -548,18 +559,18 @@ END SUBROUTINE chkanq
 
 
 SUBROUTINE prtans(Blnk, Tlen, Lans, Nans, Tans, Obuff, Lincnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  prints the valid character responses for a particular question
 
    !  + + + DUMMY ARGUMENTS + + +
+   CHARACTER(1), INTENT(IN) :: Blnk
    INTEGER, INTENT(IN) :: Tlen
-   CHARACTER(1) :: Blnk
-   INTEGER :: Lans
+   INTEGER, INTENT(IN) :: Lans
    INTEGER, INTENT(IN) :: Nans
-   CHARACTER(1), DIMENSION(Tlen) :: Tans
-   CHARACTER(1), DIMENSION(80) :: Obuff
+   CHARACTER(1), DIMENSION(Tlen), INTENT(IN) :: Tans
+   CHARACTER(1), DIMENSION(80), INTENT(INOUT) :: Obuff
    INTEGER, INTENT(INOUT) :: Lincnt
 
    !  + + + ARGUMENT DEFINITIONS + + +

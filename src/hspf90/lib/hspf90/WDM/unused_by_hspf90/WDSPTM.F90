@@ -2,8 +2,9 @@
 
 SUBROUTINE wstfgp(Wdmsfl, Dsn, Stdat, Rwflg, Grec, Gpos, Grpind, Drec, Dpos, Frac, Dimx, Dimy, &
       & Dimz, Dimdat, Dtype, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -255,8 +256,9 @@ END SUBROUTINE wstfgp
 
 
 SUBROUTINE wstfdt(Wdmsfl, Grec, Gpos, Goff, Erec, Epos, Drec, Dpos)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -332,8 +334,9 @@ END SUBROUTINE wstfdt
 
 
 SUBROUTINE wstagp(Wdmsfl, Dsn, Ngpdat, Ngptun, Ngptst, Ngpnov, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -348,7 +351,7 @@ SUBROUTINE wstagp(Wdmsfl, Dsn, Ngpdat, Ngptun, Ngptst, Ngpnov, Retcod)
    !
    ! Local variable declarations
    !
-   INTEGER :: dind, dpos, drec, dstyp, eind, epos, erec, grpcnt, grpnov, grptst, grptun, i, j, j1,&
+   INTEGER :: dind, dpos, drec, dstyp, eind, epos, erec, grpcnt, grpnov, grptst, grptun, i, j, j1, &
          & j2, lind, lpos, lrec, mxgrp, pdat, pdatv, sapos, sdfree, tsprec
    INTEGER, DIMENSION(6) :: grpdat, grpedt, ngpedt
    INTEGER, EXTERNAL :: timchk, wdatcl, wdptcl, wdrcgo, wdrcgx, wdsasv, wstgcl
@@ -551,8 +554,9 @@ END SUBROUTINE wstagp
 
 
 SUBROUTINE wstdgp(Wdmsfl, Dsn, Stdate, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -565,7 +569,7 @@ SUBROUTINE wstdgp(Wdmsfl, Dsn, Stdate, Retcod)
    ! Local variable declarations
    !
    INTEGER :: blkcnt, dimdat, dimx, dimy, dimz, gind, gpos, grec, grpcnt, grpind, grpmin, grpnov, &
-         & grpsec, grptst, grptun, i, j, lind, lrec, ltype, nxtrec, pdat, rwflg, sapos, totlen,&
+         & grpsec, grptst, grptun, i, j, lind, lrec, ltype, nxtrec, pdat, rwflg, sapos, totlen, &
          & tsprec
    INTEGER, DIMENSION(2) :: dpos, drec
    REAL, DIMENSION(2) :: frac
@@ -608,7 +612,7 @@ SUBROUTINE wstdgp(Wdmsfl, Dsn, Stdate, Retcod)
 
    rwflg = 1
    !  does group exist?
-   CALL wstfgp(Wdmsfl, Dsn, Stdate, rwflg, grec, gpos, grpind, drec, dpos, frac, dimx, dimy, dimz,&
+   CALL wstfgp(Wdmsfl, Dsn, Stdate, rwflg, grec, gpos, grpind, drec, dpos, frac, dimx, dimy, dimz, &
          & dimdat, ltype, Retcod)
    IF (Retcod == 0 .OR. Retcod == -41) THEN
       !     group exists
@@ -668,7 +672,7 @@ END SUBROUTINE wstdgp
 
 
 SUBROUTINE wstdim(Ibuff, Dimx, Dimy, Dimz, Dimdat, Dtype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -770,8 +774,9 @@ END SUBROUTINE wstdim
 
 
 SUBROUTINE wstgsu(Wdmsfl, Dsn, Grpind, Gsdat, Gedat, Gtun, Gtst, Gnov, Gfrac, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -859,8 +864,9 @@ END SUBROUTINE wstgsu
 
 SUBROUTINE wstwnt(Wdmsfl, Dsn, Stdat, Rwflg, Dtype, Ndim, Numn, Basn, Skpn, Dpos, Dind, Dblk, &
       & Frac, Donfg, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -944,7 +950,7 @@ SUBROUTINE wstwnt(Wdmsfl, Dsn, Stdat, Rwflg, Dtype, Ndim, Numn, Basn, Skpn, Dpos
 
    IF (Dblk == 0) THEN
       !     first time through
-      CALL wstfgp(Wdmsfl, Dsn, Stdat, Rwflg, grec, gpos, gind, drec, Dpos, Frac, dimx, dimy, dimz,&
+      CALL wstfgp(Wdmsfl, Dsn, Stdat, Rwflg, grec, gpos, gind, drec, Dpos, Frac, dimx, dimy, dimz, &
             & dimdat, ltype, Retcod)
       !         oops, types dont match
       IF (Dtype/=ltype) Retcod = -45
@@ -1088,8 +1094,9 @@ END SUBROUTINE wstwnt
 
 
 SUBROUTINE wstgti(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Ibuff, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -1174,8 +1181,9 @@ END SUBROUTINE wstgti
 
 
 SUBROUTINE wstgtr(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Rbuff, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -1260,9 +1268,10 @@ END SUBROUTINE wstgtr
 
 
 SUBROUTINE wstgtd(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Dbuff, Retcod)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32, &
          REAL64
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -1357,8 +1366,9 @@ END SUBROUTINE wstgtd
 
 
 SUBROUTINE wstpti(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Ibuff, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -1448,8 +1458,9 @@ END SUBROUTINE wstpti
 
 
 SUBROUTINE wstptr(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Rbuff, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -1539,9 +1550,10 @@ END SUBROUTINE wstptr
 
 
 SUBROUTINE wstptd(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Dbuff, Retcod)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32, &
          REAL64
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -1640,7 +1652,7 @@ END SUBROUTINE wstptd
 
 SUBROUTINE wstscp(Dirfg, Wdmsfl, Stdsn, Ntmdsn, Tmdsn, Stdat, Tunit, Tstep, Nov, Qualfg, Ndim, &
       & Numn, Basn, Skpn, Bufmax, Sbuff, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ckspac(messfl, lpth, pthnam, nsa, nsp, ndp, ndn, nup, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -76,7 +76,7 @@ END SUBROUTINE ckspac
 
 
 SUBROUTINE ckspce(nsa, nsp, ndp, ndn, nup, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

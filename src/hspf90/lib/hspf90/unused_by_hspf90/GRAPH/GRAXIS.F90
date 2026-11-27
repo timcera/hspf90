@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE tmaxis(Xlen, Ymlen, Alen, Sizel, Ncrv, Tstep, Tunits, Sdatim, Edatim, Dtype, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -135,7 +135,7 @@ END SUBROUTINE tmaxis
 
 
 SUBROUTINE miaxis(Xlen, Ylen, Tsmin, Npts, Sizel, Sdatim, Alen, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -483,7 +483,7 @@ END SUBROUTINE miaxis
 
 
 SUBROUTINE dyaxis(Xlen, Ylen, Npts, Sizel, Alen, Ly, Lm, Ld, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -795,7 +795,7 @@ END SUBROUTINE dyaxis
 
 
 SUBROUTINE moaxis(Xlen, Ylen, Npts, Sizel, Alen, Ly, Lm, Ndays, Tstype, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1005,7 +1005,7 @@ END SUBROUTINE moaxis
 
 
 SUBROUTINE yraxis(Xlen, Ylen, Npts, Sizel, Yr, Alen, Tstype, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1112,7 +1112,7 @@ END SUBROUTINE yraxis
 
 
 SUBROUTINE tmtics(Xp, Ylen, Sizel, Fract, Alen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1184,7 +1184,7 @@ END SUBROUTINE tmtics
 
 
 SUBROUTINE lgaxis(Xlen, Ylen, Lbaxis, Sizel, Miny, Maxy, Lftrt, Aux)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1348,7 +1348,7 @@ END SUBROUTINE lgaxis
 
 
 SUBROUTINE araxis(Xlen, Ylen, Lbaxis, Sizel, Ymin, Ymax, Lftrt, Aux, Tics)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1497,7 +1497,7 @@ END SUBROUTINE araxis
 
 
 SUBROUTINE lxaxis(Xlen, Ylen, Lbaxis, Sizel, Minx, Maxx, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1651,7 +1651,7 @@ END SUBROUTINE lxaxis
 
 
 SUBROUTINE axaxis(Xlen, Ylen, Lbaxis, Sizel, Xmin, Xmax, Tics, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1808,7 +1808,7 @@ END SUBROUTINE axaxis
 
 
 SUBROUTINE rhtbdr(Transf, Tics, Xlen, Ylen, Sizel, Minx, Maxx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1906,7 +1906,7 @@ END SUBROUTINE rhtbdr
 
 
 SUBROUTINE pbaxis(Xlen, Ylen, Lbaxis, Sizel, Stdev, Porr, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1963,7 +1963,7 @@ SUBROUTINE pbaxis(Xlen, Ylen, Lbaxis, Sizel, Stdev, Porr, Botom)
    !     + + + EXTERNALS + + +
 
    !     + + + DATA INITIALIZATIONS + + +
-   DATA pct/99.9, 99.8, 99.5, 99.0, 98.0, 95.0, 90.0, 80.0, 70.0, 50.0, 30.0, 20.0, 10.0, 5.0, 2.0, &
+   DATA pct/99.9, 99.8, 99.5, 99.0, 98.0, 95.0, 90.0, 80.0, 70.0, 50.0, 30.0, 20.0, 10.0, 5.0, 2.0,&
          1.0, 0.5, &
          & 0.2, 0.1/
    DATA rtp/1.001, 1.002, 1.005, 1.01, 1.02, 1.05, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0, 20.0, &
@@ -2083,7 +2083,7 @@ END SUBROUTINE pbaxis
 
 
 SUBROUTINE hvxlin(Xlen, Ylen, Tbflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2154,7 +2154,7 @@ END SUBROUTINE hvxlin
 
 
 SUBROUTINE hvylin(Xlen, Ylen, Lrflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

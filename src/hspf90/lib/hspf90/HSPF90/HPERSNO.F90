@@ -1,6 +1,53 @@
 SUBROUTINE psnow
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplsn, ONLY: &
+         albedo, &
+         compct, &
+         covind, &
+         covinx, &
+         delt, &
+         dewtmp, &
+         dryfg, &
+         dull, &
+         gmeltr, &
+         hr, &
+         hr6fg, &
+         icefg, &
+         kmelt, &
+         kmeltm, &
+         lat, &
+         messu, &
+         mgmelt, &
+         mneghs, &
+         mon, &
+         mostht, &
+         msgfl, &
+         neght, &
+         neghts, &
+         pack, &
+         packf, &
+         packi, &
+         packw, &
+         packwc, &
+         paktmp, &
+         pdepth, &
+         rdenpf, &
+         skyclr, &
+         snecnt, &
+         snocov, &
+         snopfg, &
+         snotmp, &
+         snowep, &
+         snpm1, &
+         snpm2, &
+         snwcnt, &
+         svp, &
+         tsnow, &
+         uunits, &
+         vap, &
+         vkmfg, &
+         xlnmlt
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for snow section of module perlnd or implnd
@@ -11,10 +58,6 @@ SUBROUTINE psnow
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SNOW1 + + +
-
-   INCLUDE 'CPLSN.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -224,8 +267,93 @@ END SUBROUTINE psnow
 
 
 SUBROUTINE snow(Optyp)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplsn, ONLY: &
+         airtfg, &
+         airtfp, &
+         airtmp, &
+         albedo, &
+         ccfact, &
+         ccfp, &
+         compct, &
+         covind, &
+         covinx, &
+         datim, &
+         day, &
+         dayfg, &
+         delt, &
+         delt60, &
+         dewtmp, &
+         dryfg, &
+         dtgfp, &
+         dtmpg, &
+         dull, &
+         gmeltr, &
+         hr, &
+         hr6fg, &
+         hrfg, &
+         icefg, &
+         iregfg, &
+         ivl1, &
+         kmelt, &
+         kmeltm, &
+         lat, &
+         lsno, &
+         melev, &
+         melt, &
+         messu, &
+         mgmelt, &
+         mneghs, &
+         mon, &
+         mostht, &
+         msgfl, &
+         mwater, &
+         ndays, &
+         neght, &
+         neghts, &
+         nxtmon, &
+         pack, &
+         packf, &
+         packi, &
+         packw, &
+         packwc, &
+         pakdif, &
+         pakin, &
+         paktmp, &
+         pdepth, &
+         prain, &
+         prec, &
+         precfp, &
+         rainf, &
+         rainfg, &
+         rdcsn, &
+         rdenpf, &
+         rdnsn, &
+         shade, &
+         skyclr, &
+         snecnt, &
+         snocov, &
+         snoevp, &
+         snoffg, &
+         snopfg, &
+         snotmp, &
+         snowcf, &
+         snowe, &
+         snowep, &
+         snowf, &
+         solrad, &
+         solrfp, &
+         svp, &
+         tbase, &
+         tsnow, &
+         vap, &
+         vkmfg, &
+         winmfp, &
+         winmov, &
+         wyield, &
+         xlnmlt
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the accumulation and melting of snow and ice,
@@ -239,9 +367,6 @@ SUBROUTINE snow(Optyp)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SNOW2 + + +
-
-   INCLUDE 'CPLSN.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: msecnm, secnam
@@ -370,7 +495,7 @@ SUBROUTINE snow(Optyp)
       IF (IRegfg/=0) THEN
          IF (SNopfg == 0) THEN
             !           energy balance approach
-            CALL hexchr(CCfact, WInmov, VAp, AIrtmp, MElev, MOn, LAt, DUll, SOlrad, SHade, DElt60,&
+            CALL hexchr(CCfact, WInmov, VAp, AIrtmp, MElev, MOn, LAt, DUll, SOlrad, SHade, DElt60, &
                   & SKyclr, MOstht, ALbedo)
          ELSE
             !           degree-day approach
@@ -497,7 +622,7 @@ END SUBROUTINE snow
 
 
 SUBROUTINE compac(Iregfg, Delt60, Packf, Pdepth, Compct)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate compaction of the pack.
@@ -555,7 +680,7 @@ END SUBROUTINE compac
 
 
 SUBROUTINE cooler(Iregfg, Airtmp, Packf, Paktmp, Delt60, Sumht, Mneghs, Neght, Neghts)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate loss of heat from the pack.
@@ -638,7 +763,7 @@ END SUBROUTINE cooler
 
 SUBROUTINE effprc(Snopfg, Snoffg, Snowf, Rainfg, Rainf, Rdnsn, Covind, Delt60, Snocov, Covinx, &
       & Packf, Pdepth, Dull, Prain)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine the effect of precipitation on the pack.
@@ -745,7 +870,7 @@ END SUBROUTINE effprc
 
 
 SUBROUTINE gmelt(Iregfg, Paktmp, Mgmelt, Packf, Wyield, Packw, Pdepth, Packi, Gmeltr, Neghts)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Melt the pack using heat from the ground.
@@ -838,7 +963,7 @@ END SUBROUTINE gmelt
 
 SUBROUTINE hexchr(Ccfact, Winmov, Vap, Airtmp, Melev, Mon, Lat, Dull, Solrad, Shade, Delt60, &
       & Skyclr, Mostht, Albedo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate rate of heat exchange (except components supplied
@@ -854,15 +979,15 @@ SUBROUTINE hexchr(Ccfact, Winmov, Vap, Airtmp, Melev, Mon, Lat, Dull, Solrad, Sh
    REAL, INTENT(IN) :: Vap
    REAL, INTENT(IN) :: Airtmp
    REAL, INTENT(IN) :: Melev
-   INTEGER :: Mon
-   REAL :: Lat
-   REAL :: Dull
+   INTEGER, INTENT(IN) :: Mon
+   REAL, INTENT(IN) :: Lat
+   REAL, INTENT(IN) :: Dull
    REAL, INTENT(IN) :: Solrad
    REAL, INTENT(IN) :: Shade
    REAL, INTENT(IN) :: Delt60
    REAL, INTENT(IN) :: Skyclr
    REAL, INTENT(OUT) :: Mostht
-   REAL :: Albedo
+   REAL, INTENT(INOUT) :: Albedo
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     CCFACT - ???
@@ -952,7 +1077,7 @@ END SUBROUTINE hexchr
 
 
 SUBROUTINE icing(Hr, Snocov, Airtmp, Hr6fg, Xlnmlt, Wyield, Packf, Packi, Pdepth)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the occurrence of frozen ground - ice (PACKI) is regarded
@@ -1055,7 +1180,7 @@ END SUBROUTINE icing
 
 SUBROUTINE liquid(Iregfg, Pdepth, Mwater, Packf, Melt, Prain, Rnfrz, Delt60, Packw, Packwc, &
       & Wyield)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle liquid water in the pack.
@@ -1149,7 +1274,7 @@ END SUBROUTINE liquid
 
 
 SUBROUTINE melter(Sumht, Packf, Packi, Pdepth, Melt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Use any remainder of SUMHT to melt the pack.
@@ -1210,8 +1335,9 @@ END SUBROUTINE melter
 
 SUBROUTINE meteor(Snopfg, Prec, Hrfg, Airtmp, Tsnow, Dtmpg, Snowcf, Rdcsn, Delt, Ccfp, Ivl1, &
       & Snotmp, Dryfg, Skyclr, Dewtmp, Snoffg, Snowf, Rainfg, Rainf, Rdnsn)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate meteorological conditions.
@@ -1263,8 +1389,6 @@ SUBROUTINE meteor(Snopfg, Prec, Hrfg, Airtmp, Tsnow, Dtmpg, Snowcf, Rdcsn, Delt,
    !     RDNSN  - ???
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CMDUM.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1391,7 +1515,7 @@ END SUBROUTINE meteor
 SUBROUTINE nopack(Snopfg, Covind, Hr6fg, Packf, Packi, Packw, Pack, Pdepth, Rdenpf, Covinx, &
       & Snocov, Dull, Albedo, Xlnmlt, Mneghs, Paktmp, Neghts, Packwc, Neght, Gmeltr, &
       & Compct, Snowep, Mostht, Vap)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset state variables when snowpack disappears.
@@ -1498,8 +1622,11 @@ END SUBROUTINE nopack
 
 
 SUBROUTINE snoacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplsn, ONLY: &
+         sncf1, &
+         sncf2, &
+         snif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section SNOW.
@@ -1514,9 +1641,6 @@ SUBROUTINE snoacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SNOW2 + + +
-
-   INCLUDE 'CPLSN.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1549,30 +1673,30 @@ END SUBROUTINE snoacc
 
 SUBROUTINE snowev(Iregfg, Svp, Dewtmp, Airtmp, Snocov, Snoevp, Winmov, Lsno, Messu, Msgfl, Datim, &
       & Snowep, Packf, Pdepth, Packi, Ecnt1, Snowe, Vap)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate vapor pressures and rate of evaporation from snow.
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Iregfg
-   REAL, DIMENSION(40) :: Svp
-   REAL :: Dewtmp
-   REAL :: Airtmp
+   REAL, INTENT(IN), DIMENSION(40) :: Svp
+   REAL, INTENT(IN) :: Dewtmp
+   REAL, INTENT(IN) :: Airtmp
    REAL, INTENT(IN) :: Snocov
    REAL, INTENT(IN) :: Snoevp
    REAL, INTENT(IN) :: Winmov
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    REAL, INTENT(INOUT) :: Snowep
    REAL, INTENT(INOUT) :: Packf
    REAL, INTENT(INOUT) :: Pdepth
    REAL, INTENT(INOUT) :: Packi
-   INTEGER :: Ecnt1
+   INTEGER, INTENT(INOUT) :: Ecnt1
    REAL, INTENT(OUT) :: Snowe
-   REAL :: Vap
+   REAL, INTENT(INOUT) :: Vap
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IREGFG - irreqular calc needed flag
@@ -1599,6 +1723,7 @@ SUBROUTINE snowev(Iregfg, Svp, Dewtmp, Airtmp, Snocov, Snoevp, Winmov, Lsno, Mes
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
+   INTEGER :: errors_before
    REAL :: dummy, satvap
 
    !  + + + FUNCTIONS + + +
@@ -1616,9 +1741,21 @@ SUBROUTINE snowev(Iregfg, Svp, Dewtmp, Airtmp, Snocov, Snoevp, Winmov, Lsno, Mes
 
    IF (Iregfg == 1) THEN
       !       it is time to estimate - vapor press is in millibars
+      errors_before = Ecnt1
       CALL vapor(Svp, Dewtmp, Lsno, Messu, Msgfl, Datim, Ecnt1, Vap)
+      IF (Ecnt1 > errors_before) THEN
+         Snowep = 0.0
+         Snowe = 0.0
+         RETURN
+      END IF
 
+      errors_before = Ecnt1
       CALL vapor(Svp, Airtmp, Lsno, Messu, Msgfl, Datim, Ecnt1, satvap)
+      IF (Ecnt1 > errors_before) THEN
+         Snowep = 0.0
+         Snowe = 0.0
+         RETURN
+      END IF
 
       !       estimate rate of evap from pack - inches water equiv/ivl
       IF (Vap >= 6.108) THEN
@@ -1653,7 +1790,9 @@ END SUBROUTINE snowev
 
 
 SUBROUTINE vapor(Svp, Tmp, Lsno, Messu, Msgfl, Datim, Ecnt1, Vap)
-   IMPLICIT NONE
+   USE, INTRINSIC :: ieee_arithmetic, ONLY: &
+         ieee_is_finite
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the saturation vapor pressure (millibars)
@@ -1661,12 +1800,12 @@ SUBROUTINE vapor(Svp, Tmp, Lsno, Messu, Msgfl, Datim, Ecnt1, Vap)
 
    !  + + + DUMMY ARGUMENTS + + +
    REAL, INTENT(IN), DIMENSION(40) :: Svp
-   REAL :: Tmp
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Ecnt1
+   REAL, INTENT(IN) :: Tmp
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(INOUT) :: Ecnt1
    REAL, INTENT(OUT) :: Vap
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1686,6 +1825,7 @@ SUBROUTINE vapor(Svp, Tmp, Lsno, Messu, Msgfl, Datim, Ecnt1, Vap)
    !  + + + LOCAL VARIABLES + + +
    REAL :: index, remain
    INTEGER :: lower, sclu, sgrp, upper
+   LOGICAL :: valid
 
    !  + + + FUNCTIONS + + +
 
@@ -1702,9 +1842,16 @@ SUBROUTINE vapor(Svp, Tmp, Lsno, Messu, Msgfl, Datim, Ecnt1, Vap)
 
    sclu = 302
    !     find the elements of SVP(*) which bracket this temperature
-   index = (Tmp + 100.0) * 0.2
-   lower = ifix(index)
-   IF (lower < 1) THEN
+   Vap = 0.0
+   valid = .FALSE.
+   IF (ieee_is_finite(Tmp)) THEN
+      index = (Tmp + 100.0) * 0.2
+      valid = index >= 1.0 .AND. index < 40.0
+   ELSE
+      index = Tmp
+   END IF
+
+   IF (.NOT.valid) THEN
       !       saturation vapor pressure array is out of bounds
       CALL omstd(Datim)
       CALL omsti(Lsno)
@@ -1712,19 +1859,11 @@ SUBROUTINE vapor(Svp, Tmp, Lsno, Messu, Msgfl, Datim, Ecnt1, Vap)
       CALL omstr(Tmp)
       sgrp = 2
       CALL omsg(Messu, Msgfl, sclu, sgrp, Ecnt1)
+      RETURN
    END IF
 
+   lower = int(index)
    upper = lower + 1
-   IF (upper > 40) THEN
-      !       saturation vapor pressure array is out of bounds
-      CALL omstd(Datim)
-      CALL omsti(Lsno)
-      CALL omstr(index)
-      CALL omstr(Tmp)
-      sgrp = 2
-      CALL omsg(Messu, Msgfl, sclu, sgrp, Ecnt1)
-   END IF
-
    remain = index - real(lower)
 
    !     do linear interpolation
@@ -1734,7 +1873,7 @@ END SUBROUTINE vapor
 
 
 SUBROUTINE warmup(Prain, Sumht, Neghts, Pdepth, Packf, Rnfrz)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Warm the pack to as much as 32 deg F, if possible
@@ -1820,8 +1959,23 @@ END SUBROUTINE warmup
 
 
 SUBROUTINE snoprt(Unitfg, Lev, Printu, Operfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplsn, ONLY: &
+         bflag, &
+         datim, &
+         lsno, &
+         messu, &
+         msgfl, &
+         pflag, &
+         sncf1, &
+         sncf2, &
+         snif, &
+         snopfg, &
+         snst1, &
+         snst2, &
+         snst3, &
+         snst4, &
+         snwcnt
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
@@ -1830,11 +1984,11 @@ SUBROUTINE snoprt(Unitfg, Lev, Printu, Operfg, Binu)
    !     the OSV, apart from dropping the dimension LEV, for fluxes
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
-   INTEGER :: Printu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
    INTEGER, INTENT(IN) :: Operfg
-   INTEGER :: Binu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -1845,9 +1999,6 @@ SUBROUTINE snoprt(Unitfg, Lev, Printu, Operfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS-SCRTCH, VERSION SNOW2 + + +
-
-   INCLUDE 'CPLSN.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2158,8 +2309,12 @@ END SUBROUTINE snoprt
 
 
 SUBROUTINE snorst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplsn, ONLY: &
+         sncf1, &
+         sncf2, &
+         snif, &
+         snst4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -2173,9 +2328,6 @@ SUBROUTINE snorst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SNOW2 + + +
-
-   INCLUDE 'CPLSN.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2214,8 +2366,23 @@ END SUBROUTINE snorst
 
 
 SUBROUTINE snowpb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplsn, ONLY: &
+         ivl1, &
+         melt, &
+         meltfp, &
+         prain, &
+         prnfp, &
+         rainf, &
+         rnffp, &
+         snefp, &
+         snffp, &
+         snowe, &
+         snowf, &
+         wyfp, &
+         wyield
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section SNOW.
@@ -2226,9 +2393,6 @@ SUBROUTINE snowpb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION SNOW2 + + +
-
-   INCLUDE 'CPLSN.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2262,8 +2426,43 @@ END SUBROUTINE snowpb
 
 
 SUBROUTINE snowpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplsn, ONLY: &
+         albedo, &
+         albfp, &
+         covinx, &
+         covxfp, &
+         dewtfp, &
+         dewtmp, &
+         dull, &
+         dullfp, &
+         ivl1, &
+         neghts, &
+         nhtsfp, &
+         pack, &
+         packf, &
+         packfp, &
+         packi, &
+         packw, &
+         paktfp, &
+         paktmp, &
+         pdepfp, &
+         pdepth, &
+         pffp, &
+         pifp, &
+         pwfp, &
+         rdenpf, &
+         rdpffp, &
+         skycfp, &
+         skyclr, &
+         snocfp, &
+         snocov, &
+         snotfp, &
+         snotmp, &
+         xlnmfp, &
+         xlnmlt
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section SNOW.
@@ -2274,9 +2473,6 @@ SUBROUTINE snowpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH VERSION SNOW2 + + +
-
-   INCLUDE 'CPLSN.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2330,7 +2526,7 @@ END SUBROUTINE snowpt
 
 
 SUBROUTINE albed(Mon, Lat, Dull, Albedo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate albedo from dullness index.  The equation used depends
@@ -2395,7 +2591,7 @@ END SUBROUTINE albed
 
 
 SUBROUTINE degday(Airtmp, Tbase, Dayfg, Vkmfg, Kmeltm, Mon, Day, Nxtmon, Ndays, Kmelt, Mostht)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Approximate rate of heat exchange (except components supplied
@@ -2406,13 +2602,13 @@ SUBROUTINE degday(Airtmp, Tbase, Dayfg, Vkmfg, Kmeltm, Mon, Day, Nxtmon, Ndays, 
    !  + + + DUMMY ARGUMENTS + + +
    REAL, INTENT(IN) :: Airtmp
    REAL, INTENT(IN) :: Tbase
-   INTEGER :: Dayfg
+   INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vkmfg
-   REAL, DIMENSION(12) :: Kmeltm
+   REAL, INTENT(IN), DIMENSION(12) :: Kmeltm
    INTEGER, INTENT(IN) :: Mon
-   INTEGER :: Day
+   INTEGER, INTENT(IN) :: Day
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(INOUT) :: Kmelt
    REAL, INTENT(OUT) :: Mostht
 

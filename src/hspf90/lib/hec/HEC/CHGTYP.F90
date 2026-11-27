@@ -1,5 +1,5 @@
 SUBROUTINE chgtyp(R1, R2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

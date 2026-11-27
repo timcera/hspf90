@@ -1,10 +1,7 @@
 SUBROUTINE psfscn(Ival)
-   IMPLICIT NONE
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PINT.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PLFLAG.H'
+   USE hec_pchar_state
+   USE hec_pint_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

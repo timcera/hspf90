@@ -1,5 +1,5 @@
 SUBROUTINE getnxt(Optyp, Opid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CRIN1.INC'
    !
    ! Dummy argument declarations
@@ -59,7 +59,7 @@ END SUBROUTINE getnxt
 
 
 SUBROUTINE addopn(Optyp, Opid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CRIN1.INC'
    !
    ! Dummy argument declarations
@@ -91,7 +91,7 @@ END SUBROUTINE addopn
 
 
 SUBROUTINE delopn(Optyp, Opid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CRIN1.INC'
    !
    ! Dummy argument declarations

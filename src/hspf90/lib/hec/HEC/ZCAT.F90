@@ -5,13 +5,12 @@
 !     END
 
 SUBROUTINE zcat(Ifltab, Icunit, Icdunt, Inunit, Cinstr, Labrev, Ldosrt, Lcdcat, Norecs)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSCA.H'
-   INCLUDE 'ZDSSCC.H'
-   INCLUDE 'ZDSSCM.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssca_state
+   USE hec_zdsscm_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -79,7 +78,7 @@ SUBROUTINE zcat(Ifltab, Icunit, Icdunt, Inunit, Cinstr, Labrev, Ldosrt, Lcdcat, 
       IF (n == 0) n = 1
       WRITE(MUnit, 99001) Icunit, Icdunt, Inunit, Labrev, Ldosrt, Lcdcat, ninst, cinst(1:n)
       99001 FORMAT(t6, "-----DSS---Debug:  Enter ZCAT"/, t11, "ICUNIT:", i4, ",  ICDUNT:", i4, &
-            &",  INUNIT:", i4, /, t11, "LABREV:", l4, ",  LDOSRT:", l4, ",  LCDCAT:", l4, /, t11,&
+            &",  INUNIT:", i4, /, t11, "LABREV:", l4, ",  LDOSRT:", l4, ",  LCDCAT:", l4, /, t11, &
             &"NINST: ", i4, ",  Instructions: ", a)
    END IF
 
@@ -264,7 +263,7 @@ SUBROUTINE zcat(Ifltab, Icunit, Icdunt, Inunit, Cinstr, Labrev, Ldosrt, Lcdcat, 
       !     CALL CASSIG (ISUNIT(I), CSFILE(I), IERR)
       !     IF (IERR.NE.0) THEN
       !     WRITE (MUNIT,200) IERR, ISUNIT(I), CSFILE(I)
-      99003 FORMAT(" *** ERROR - ZCAT:  Unable to Access Needed Scratch", " Files for Sort ***", /, &
+      99003 FORMAT(" *** ERROR - ZCAT:  Unable to Access Needed Scratch", " Files for Sort ***", /,&
             &" The Catalog is NOT Sorted;  Error:", i5, /, " Unit:", i5, "  File: ", a, /)
       !     LSORT = .FALSE.
       !     DO 220 J=1,I

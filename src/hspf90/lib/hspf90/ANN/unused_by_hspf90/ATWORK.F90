@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwmsl(Messfl, Wdmsfl, Maxdsn, Dsn, Dsncnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -94,8 +94,9 @@ END SUBROUTINE prwmsl
 
 
 SUBROUTINE prwmlm(Messfl, Wdmsfl, Sclu, Dsncnt, Dsn, Wndnam)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -225,8 +226,9 @@ END SUBROUTINE prwmlm
 
 
 SUBROUTINE prwmad(Messfl, Wdmsfl, Sclu, Dsncnt, Dsn)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -317,9 +319,10 @@ END SUBROUTINE prwmad
 
 
 SUBROUTINE wdsaam(Messfl, Saind, Sanam, Satyp, Salen, Dptr, Wndnam, Tibuff, Trbuff, Errflg)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32, &
          REAL64
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXFLD.INC'
    INCLUDE 'CSCREN.INC'
    INCLUDE 'ZCNTRL.INC'

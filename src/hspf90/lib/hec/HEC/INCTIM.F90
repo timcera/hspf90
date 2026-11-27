@@ -1,6 +1,6 @@
 FUNCTION inctim(Intrvl, Minday, Nper, Juls, Istime, Jule, Ietime)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

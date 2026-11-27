@@ -1,11 +1,10 @@
 SUBROUTINE zselca(Cpath, Npath, Cctag, Ccprog, Ccdate, Cctime, Cdtype, Irvers, Ndata, Nhead, &
       & Jnpath, Lselca, Lmatch, Lcdcat, Lerr)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSCA.H'
-   INCLUDE 'ZDSSCC.H'
-   INCLUDE 'ZDSSCM.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssca_state
+   USE hec_zdsscm_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

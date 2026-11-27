@@ -1,6 +1,40 @@
 SUBROUTINE piqual(Messfl, Outlev, Ecount)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliq, ONLY: &
+         acqop, &
+         acqopm, &
+         delt60, &
+         iqacnm, &
+         iqadfg, &
+         iqafxm, &
+         iqcf3, &
+         iqcf4, &
+         iwgfg, &
+         lifac, &
+         messu, &
+         msgfl, &
+         mxqal2, &
+         mxqual, &
+         nqof, &
+         nqsd, &
+         nqual, &
+         potfw, &
+         potfwm, &
+         qsdfg, &
+         qsdfp, &
+         qsofg, &
+         qsofp, &
+         qtyid, &
+         qualid, &
+         remqom, &
+         remqop, &
+         soqo, &
+         soqs, &
+         sqo, &
+         uunits, &
+         vpfwfg, &
+         vqofg, &
+         wsfac
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section iqual
@@ -17,9 +51,6 @@ SUBROUTINE piqual(Messfl, Outlev, Ecount)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IQUAL1 + + +
-
-   INCLUDE 'CILIQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -263,8 +294,65 @@ END SUBROUTINE piqual
 !     4.2(2).6
 
 SUBROUTINE iqual
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliq, ONLY: &
+         acqop, &
+         acqopm, &
+         datim, &
+         day, &
+         dayfg, &
+         delt60, &
+         iqacfp, &
+         iqacnm, &
+         iqaddr, &
+         iqadep, &
+         iqadfg, &
+         iqadwt, &
+         iqaffp, &
+         iqafxm, &
+         ivl1, &
+         iwatfg, &
+         lifac, &
+         lsno, &
+         messu, &
+         mon, &
+         msgfl, &
+         ndays, &
+         nqual, &
+         nxtmon, &
+         potfw, &
+         potfwm, &
+         prec, &
+         precfp, &
+         qsdfg, &
+         qsdfp, &
+         qsofg, &
+         qsofp, &
+         remqom, &
+         remqop, &
+         sldfg, &
+         sliqo, &
+         sliqox, &
+         sliqsp, &
+         sliqsx, &
+         slsdfp, &
+         slsld, &
+         sofp, &
+         soqc, &
+         soqo, &
+         soqoc, &
+         soqs, &
+         soqsp, &
+         soqual, &
+         sosdfp, &
+         sosld, &
+         sqo, &
+         suro, &
+         vpfwfg, &
+         vqofg, &
+         wsfac
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate quality constituents (other than sediment, heat, dox,
@@ -276,9 +364,6 @@ SUBROUTINE iqual
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IQUAL2 + + +
-
-   INCLUDE 'CILIQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -375,7 +460,7 @@ SUBROUTINE iqual
             msecnm = "IWATER"
             opfgnm = "QSOFG "
             tsnam = "SURO  "
-            CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam,&
+            CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
                   & msecnm, opfgnm, QSofg(n), SUro)
             !           suro is available from iwater
          END IF
@@ -474,8 +559,14 @@ END SUBROUTINE iqual
 !     4.2(2).9.1.5
 
 SUBROUTINE iqacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliq, ONLY: &
+         iqcf1, &
+         iqcf2, &
+         iqcf3, &
+         iqcf4, &
+         iqif, &
+         mxqual
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section iqual
@@ -492,9 +583,6 @@ SUBROUTINE iqacc(Frmrow, Torow)
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IQUAL2 + + +
 
    !     + + + LOCAL VARIABLES +
-
-   INCLUDE 'CILIQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -530,8 +618,32 @@ END SUBROUTINE iqacc
 !     4.2(2).8.4
 
 SUBROUTINE iqalib
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliq, ONLY: &
+         iqaddr, &
+         iqaddx, &
+         iqadep, &
+         iqadpx, &
+         iqadwt, &
+         iqadwx, &
+         ivl1, &
+         nqual, &
+         qsdfg, &
+         qsdfp, &
+         qsofg, &
+         qsofp, &
+         soqc, &
+         soqcfp, &
+         soqfp, &
+         soqo, &
+         soqoc, &
+         soqocx, &
+         soqofp, &
+         soqs, &
+         soqsfp, &
+         soqual
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section iqual
@@ -542,9 +654,6 @@ SUBROUTINE iqalib
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IQUAL2 + + +
-
-   INCLUDE 'CILIQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -598,8 +707,20 @@ END SUBROUTINE iqalib
 !     4.2(2).7.4
 
 SUBROUTINE iqalip
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliq, ONLY: &
+         ivl1, &
+         nqual, &
+         qsdfg, &
+         qsdfp, &
+         qsofg, &
+         qsofp, &
+         soqsp, &
+         soqspx, &
+         sqo, &
+         sqofp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section iqual
@@ -610,9 +731,6 @@ SUBROUTINE iqalip
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IQUAL2 + + +
-
-   INCLUDE 'CILIQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -653,8 +771,32 @@ END SUBROUTINE iqalip
 !     4.2(2).9.2.6
 
 SUBROUTINE iqprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliq, ONLY: &
+         bflag, &
+         datim, &
+         iqadfg, &
+         iqcf1, &
+         iqcf2, &
+         iqcf3, &
+         iqcf4, &
+         iqif, &
+         lsno, &
+         nqual, &
+         pflag, &
+         qsdfg, &
+         qsdfp, &
+         qsofg, &
+         qsofp, &
+         qtyid, &
+         qualid, &
+         sliqox, &
+         sliqsp, &
+         sliqsx, &
+         soqc, &
+         soqoc, &
+         soqsp, &
+         sqo
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units,
@@ -664,10 +806,10 @@ SUBROUTINE iqprt(Unitfg, Lev, Printu, Binu)
    !     the osv apart from dropping the dimension lev for fluxes
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
    INTEGER, INTENT(IN) :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -677,9 +819,6 @@ SUBROUTINE iqprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IQUAL2 + + +
-
-   INCLUDE 'CILIQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    REAL, SAVE :: undef
@@ -1067,8 +1206,14 @@ END SUBROUTINE iqprt
 !     4.2(2).9.3.5
 
 SUBROUTINE iqrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliq, ONLY: &
+         iqcf1, &
+         iqcf2, &
+         iqcf3, &
+         iqcf4, &
+         iqif, &
+         mxqual
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators in section iqual
@@ -1081,9 +1226,6 @@ SUBROUTINE iqrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IQUAL2 + + +
-
-   INCLUDE 'CILIQ.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1121,7 +1263,7 @@ END SUBROUTINE iqrst
 SUBROUTINE washof(Dayfg, Vqofg, Acqopm, Remqom, Suro, Wsfac, Mon, Nxtmon, Day, Ndays, Prec, &
       & Adfxfg, Adcnfg, Adfxmn, Adcnmn, Adflx, Adcnc, Sliqo, Delt60, Qsofg, Acqop, &
       & Remqop, Sqo, Soqo, Soqoc, Adfxfx, Adcnfx, Adtot)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate accumulation of a quality constituent on the land
@@ -1131,19 +1273,19 @@ SUBROUTINE washof(Dayfg, Vqofg, Acqopm, Remqom, Suro, Wsfac, Mon, Nxtmon, Day, N
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vqofg
-   REAL, DIMENSION(12) :: Acqopm
-   REAL, DIMENSION(12) :: Remqom
+   REAL, INTENT(IN), DIMENSION(12) :: Acqopm
+   REAL, INTENT(IN), DIMENSION(12) :: Remqom
    REAL, INTENT(IN) :: Suro
    REAL, INTENT(IN) :: Wsfac
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(IN) :: Prec
    INTEGER, INTENT(IN) :: Adfxfg
    INTEGER, INTENT(IN) :: Adcnfg
-   REAL, DIMENSION(12) :: Adfxmn
-   REAL, DIMENSION(12) :: Adcnmn
+   REAL, INTENT(IN), DIMENSION(12) :: Adfxmn
+   REAL, INTENT(IN), DIMENSION(12) :: Adcnmn
    REAL, INTENT(IN) :: Adflx
    REAL, INTENT(IN) :: Adcnc
    REAL, INTENT(IN) :: Sliqo
@@ -1309,7 +1451,7 @@ END SUBROUTINE washof
 
 SUBROUTINE washsd(Dayfg, Vpfwfg, Sosld, Lifac, Sliqsp, Potfwm, Mon, Nxtmon, Day, Ndays, Potfw, &
       & Soqs, Soqsp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate washoff of a quality constituent from the land surface
@@ -1321,11 +1463,11 @@ SUBROUTINE washsd(Dayfg, Vpfwfg, Sosld, Lifac, Sliqsp, Potfwm, Mon, Nxtmon, Day,
    REAL, INTENT(IN) :: Sosld
    REAL, INTENT(IN) :: Lifac
    REAL, INTENT(IN) :: Sliqsp
-   REAL, DIMENSION(12) :: Potfwm
+   REAL, INTENT(IN), DIMENSION(12) :: Potfwm
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(INOUT) :: Potfw
    REAL, INTENT(OUT) :: Soqs
    REAL, INTENT(INOUT) :: Soqsp

@@ -1,19 +1,16 @@
 SUBROUTINE zinit
-
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSBZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE hec_word_state, ONLY: IWord
+   USE hec_zdsskz_state
+   USE hec_zdssbz_state
+   USE hec_zdsslz_state
+   USE hec_zdsscz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Local variable declarations
    !
@@ -718,134 +715,3 @@ SUBROUTINE zinit
    99002 FORMAT(t5, "-----DSS---ZINIT:  Exit")
 
 END SUBROUTINE zinit
-BLOCKDATA zbkdat
-   USE iso_fortran_env, ONLY: INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSCM.H'
-   !
-   ! COMMON variable declarations
-   !
-   INTEGER, DIMENSION(10) :: IWord
-   LOGICAL :: LDcdbg, LFirst
-   INTEGER :: MDcunt
-   COMMON /dcdbug/ LDcdbg, MDcunt
-   COMMON /words / IWord
-   COMMON /zdssfz/ LFirst
-   !
-   ! End of declarations
-   !
-   !  SUBROUTINE ZBKDAT
-
-   !  Written by Bill Charley at HEC, 1988.
-
-   !ADD C.ZDSSKZ
-
-   !ADD C.ZDSSLZ
-
-   !ADD C.ZDSSCZ
-
-   !ADD C.ZDSSNZ
-
-   !ADD C.ZDSSIZ
-
-   !ADD C.ZDSSMZ
-
-   !ADD C.ZDSSCM
-
-   !  DO NOT CHANGE THE STYLE OF THE FIRST TWO CHARACTERS OF CVERS
-   !  THE FIRST CHARACTER IDENTIFIES THE VERSION NUMBER (4,5,6, ETC)
-   !  THE SECOND CHARACTER IDENTIFIES THE FILE AS A DSS FILE.
-
-   DATA CVers/"6-GY    "/
-
-   DATA MLevel/4/
-   DATA MUnit/6/
-
-   DATA LDcdbg/.FALSE./
-   DATA MDcunt/6/
-
-   DATA LFirst/.TRUE./
-   DATA LRead/.FALSE./
-   DATA LWrite/.FALSE./
-   DATA LUndel/.FALSE./
-   DATA LMap/.FALSE./
-   DATA LCcdat/.FALSE./
-   DATA LExcl/.FALSE./
-   DATA LWlock/.FALSE./
-   DATA LProtc/.FALSE./
-   DATA LReado/.FALSE./
-   DATA LCofil/.FALSE./
-   DATA LTol/.FALSE./
-
-   !  FIRST UNIT TO OPEN LESS ONE
-   DATA NUnit/70/
-   DATA NFiles/0/
-
-   !  Default hash size
-   DATA IHsize/0/
-
-   !  Default data precision
-   DATA IPrec/0/
-
-   !  ALTERNATIVE UNIT NUMBER (LDUNIT)
-   DATA LDunit/.FALSE./
-   DATA IDunit/0/
-
-   DATA CProg/"Undefi"/
-   DATA CTag/" "/
-   DATA CRntag/" "/
-   DATA CKpath/" "/
-
-   !  LOGICAL NUMBER OF DATA.  IF -1, USE NDATA BY DEFAULT
-   DATA NLdata/ -1/
-
-   !  132 COLUMN OUTPUT BY DEFAULT;  80 COL MUST BE SET
-   DATA L80col/.FALSE./
-
-   !  FILE SIZE PARAMETERS - SET TO DEFAULT
-   DATA LSzset/.FALSE./
-   DATA LStabl/.FALSE./
-   DATA LTscmp/.FALSE./
-   DATA LCatst/.FALSE./
-   DATA LSqsta/.FALSE./
-
-   !  Variables for INTEGER*6 on Harris
-   DATA IZero/0/
-
-   !  IWORD(1) - NCMW - NUMBER OF CHAR PER MACHINE WORD
-   !  IWORD(2) - NCPW - NUMBER OF CHAR PER LOGICAL WORD
-   !  IWORD(3) - NBCH - NUMBER OF BITS PER CHARACTER
-   !  IWORD(4) - MASKA - CHARACTER MASK
-   !  IWORD(5) - MAS - COMPLEMENT OF MASKA
-   !  IWORD(6) - NBMW - NUMBER OF BITS PER MACHINE WORD
-   !  IWORD(7) - NCMW - NUMBER OF CHARACTERS PER MACHINE WORD
-   !  IWORD(8) - INTEGD - NUMBER OF SINGLE INTEGER WORDS IN
-   !  DOUBLE INTEGER WORD
-   !  IWORD(9) - IREALS - NUMBER OF SINGLE INTEGER WORDS IN
-   !  SINGLE REAL WORD
-   !  IWORD(10) - IREALD - NUMBER OF SINGLE INTEGER WORDS IN
-   !  DOUBLE REAL WORD
-
-   !  DATA FOR HARRIS
-   !  DATA IWORD/3,6,8,'377,'77777400,24,3,2,2,4/
-   !  DATA FOR CDC
-   !  DATA IWORD/10,10,6,77B,77777777777777777700B,60,10,1,1,2/
-   !  DATA FOR HEWLETT PACKARD 9000
-   !  DATA IWORD/4,4,8,0,0,32,4,1,1,2/
-   !  DATA FOR IBM-PC USING MS DOS WITH 4 BYTE WORDS
-   !  Green Hills and LPI fortran has words set in subroutine BKDATW
-   !  DATA IWORD/4,4,8,0,0,32,4,1,1,2/
-   !  DATA FOR IBM-PC USING MS FORTRAN WITH 2 BYTE WORDS
-   !  DATA IWORD/2,4,8,0,0,16,2,2,2,4/
-   !  DATA FOR IBM
-   !  DATA IWORD/4,4,8,ZFF,ZFFFFFF00,32,4,1,1,2/
-
-   !  RETURN
-
-END BLOCKDATA zbkdat

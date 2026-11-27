@@ -1,9 +1,9 @@
-SUBROUTINE zmovbk(Values, Iqual, Lqvals, Lqblok, Nstart, Nvals, Juls, Istime, Intl, Block, Iblock,&
+SUBROUTINE zmovbk(Values, Iqual, Lqvals, Lqblok, Nstart, Nvals, Juls, Istime, Intl, Block, Iblock, &
       & Ndata, Julsd, Istat, Iflag)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSLZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssmz_state
+   USE hec_zdsslz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -79,7 +79,7 @@ SUBROUTINE zmovbk(Values, Iqual, Lqvals, Lqblok, Nstart, Nvals, Juls, Istime, In
       CALL juldat(Julsd, 114, cdate2, n)
       WRITE(MUnit, 99002) Juls, Istime, npos, Julsd, cdate1, cdate2
       99002 FORMAT(//, " ***** ERROR - ZMOVBK - Illegal Starting Date", 4(2X, i6)/, &
-            " Start Date: "&
+            " Start Date: " &
             , a, &
             &"  Block Date: ", a/)
       Istat = 21

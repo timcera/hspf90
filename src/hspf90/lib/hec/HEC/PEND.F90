@@ -1,14 +1,11 @@
 SUBROUTINE pend
-   IMPLICIT NONE
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PERROR.H'
-   INCLUDE 'PTAB.H'
+   USE hec_pfiles_state
+   USE hec_pnums_state
+   USE hec_ptab_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: LTabex
-   COMMON /tabexi/ LTabex
    EXTERNAL chrfl1, chrwt, waits
    !
    ! End of declarations

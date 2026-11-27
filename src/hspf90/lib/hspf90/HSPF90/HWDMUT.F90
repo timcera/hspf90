@@ -1,5 +1,5 @@
 SUBROUTINE chkwdm(Wdmsfl, Messu, Msgfl, Ecount)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Initialize arrays needed for wdmsfl routines

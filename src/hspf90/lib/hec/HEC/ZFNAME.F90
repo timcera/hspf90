@@ -1,5 +1,5 @@
 SUBROUTINE zfname(Cin, Cname, Nname, Lexist)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

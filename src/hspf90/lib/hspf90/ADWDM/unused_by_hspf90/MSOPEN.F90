@@ -1,12 +1,12 @@
 !
 
 SUBROUTINE wmsgop(Wdmsfl, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
-   INTEGER :: Wdmsfl
-   INTEGER :: Retcod
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(OUT) :: Retcod
    !
    ! Local variable declarations
    !

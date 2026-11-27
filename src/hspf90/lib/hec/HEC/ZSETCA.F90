@@ -1,9 +1,8 @@
 SUBROUTINE zsetca(Cinstr, Lselca)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSCA.H'
-   INCLUDE 'ZDSSCC.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE hec_zdssca_state
+   USE hec_zdsscc_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

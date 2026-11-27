@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wdplot(Messfl, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -153,7 +153,7 @@ END SUBROUTINE wdplot
 
 
 SUBROUTINE wdpinp(Messfl, Sclu, Wdmsfl, Inpfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PWDPLT.INC'
    !
    ! PARAMETER definitions
@@ -176,7 +176,7 @@ SUBROUTINE wdpinp(Messfl, Sclu, Wdmsfl, Inpfg)
    INTEGER, EXTERNAL :: lenstr
    CHARACTER(1), DIMENSION(13, MAXVAR), SAVE :: sanam
    CHARACTER(1), DIMENSION(13, MAXVAR) :: varnam
-   EXTERNAL anprgt, chrchr, chrdel, ggncrv, gpdvcd, gpinit, prntxt, qresp, wdatrb, wdpini, wdtime,&
+   EXTERNAL anprgt, chrchr, chrdel, ggncrv, gpdvcd, gpinit, prntxt, qresp, wdatrb, wdpini, wdtime, &
          & wdxypl
    !
    ! End of declarations
@@ -282,7 +282,7 @@ END SUBROUTINE wdpinp
 
 
 SUBROUTINE wdtime(Messfl, Sclu, Wdmsfl, Ptype, Mxcrv, Dsn, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PWDPLT.INC'
@@ -429,7 +429,7 @@ END SUBROUTINE wdtime
 
 
 SUBROUTINE wdxypl(Messfl, Sclu, Wdmsfl, Ptype, Varmax, Dsn, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PWDPLT.INC'
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
@@ -543,7 +543,7 @@ SUBROUTINE wdxypl(Messfl, Sclu, Wdmsfl, Ptype, Varmax, Dsn, Retc)
             sgrp = 19
             i1 = 1
             CALL pmxcnw(Messfl, Sclu, sgrp, i1, i1, i1, i)
-            CALL wdptdx(Wdmsfl, nvar, ncrv, Dsn, sdatim, edatim, tstep, tunits, dtran, BUFMAX, yx,&
+            CALL wdptdx(Wdmsfl, nvar, ncrv, Dsn, sdatim, edatim, tstep, tunits, dtran, BUFMAX, yx, &
                   & bufpos, retcod)
             IF (retcod == 0) THEN
                !         put in common block
@@ -572,7 +572,7 @@ END SUBROUTINE wdxypl
 
 
 SUBROUTINE wdatrb(Messfl, Sclu, Wdmsfl, Dmax, Varmax, Dsn, Dsncnt, Sanam, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    !
@@ -701,7 +701,7 @@ SUBROUTINE wdatrb(Messfl, Sclu, Wdmsfl, Dmax, Varmax, Dsn, Dsncnt, Sanam, Retc)
                & salen, rowarr, ncrv, nvar, retcod)
          scinit = retcod
          !           get the data values
-         IF (nvar > 0) CALL wdpadt(Messfl, Sclu, Wdmsfl, saind, satyp, salen, BUFMAX, Dsncnt, Dsn,&
+         IF (nvar > 0) CALL wdpadt(Messfl, Sclu, Wdmsfl, saind, satyp, salen, BUFMAX, Dsncnt, Dsn, &
                & opty, optx, rowarr, nvar, ncrv, scinit, Sanam, yx, bufpos, &
                & which, wchvr)
 
@@ -756,9 +756,9 @@ SUBROUTINE wdatrb(Messfl, Sclu, Wdmsfl, Dmax, Varmax, Dsn, Dsncnt, Sanam, Retc)
 END SUBROUTINE wdatrb
 
 
-SUBROUTINE chkatr(Messfl, Sclu, Nrow, Cval, Tbuff, Varmax, Sanam, Opty, Optx, Saind, Satyp, Salen,&
+SUBROUTINE chkatr(Messfl, Sclu, Nrow, Cval, Tbuff, Varmax, Sanam, Opty, Optx, Saind, Satyp, Salen, &
       & Rowarr, Ncrv, Nvar, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -928,7 +928,7 @@ END SUBROUTINE chkatr
 
 
 SUBROUTINE wdpcdt(Messfl, Sclu, Wdmsfl, Mxvar, Ptype, Ival, Nvar, Dsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1086,8 +1086,9 @@ END SUBROUTINE wdpcdt
 
 SUBROUTINE wdpstn(Messfl, Sclu, Wdmsfl, Ptype, Nvar, Dsn, Bufmax, Sdatim, Edatim, Ts, Tu, Dtran, &
       & Ncrv, Retcod)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1301,7 +1302,7 @@ END SUBROUTINE wdpstn
 
 
 SUBROUTINE wdptdt(Wdmsfl, Nvar, Dsn, Sdatim, Edatim, Ts, Tu, Dtran, Bufmax, Yx, Bufpos, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1391,7 +1392,7 @@ END SUBROUTINE wdptdt
 
 SUBROUTINE wdptdx(Wdmsfl, Nvar, Ncrv, Dsn, Sdatim, Edatim, Ts, Tu, Dtran, Bufmax, Yx, Bufpos, &
       & Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1491,7 +1492,7 @@ END SUBROUTINE wdptdx
 
 SUBROUTINE wdpadt(Messfl, Sclu, Wdmsfl, Saind, Satyp, Salen, Bufmax, Dsncnt, Dsn, Opty, Optx, &
       & Rowarr, Nvar, Ncrv, Init, Sanam, Yx, Bufpos, Which, Wchvr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1639,8 +1640,9 @@ END SUBROUTINE wdpadt
 
 SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind, Satyp, Salen, &
       & Vrindx, Scinit, Tempyx, Totvls, Errflg)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1808,7 +1810,7 @@ SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind,
          IF (Saind(2, Vrindx + 1)/=0) THEN
             !           optional attribute to be combined w/ 2nd attrib. in pair
             CALL getval(Wdmsfl, Dsn(dsno), Saind(2, Vrindx + 1), Satyp(2, Vrindx + 1), Salen(2, &
-                  Vrindx + 1)&
+                  Vrindx + 1) &
                   & , optvl2, operr2)
             IF (operr2/=0) operr2 = -10
          ELSE
@@ -1949,7 +1951,7 @@ SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind,
          clen(2) = atrln2
          CALL chrchr(atrln1, atrnm1(1), cval(1))
          CALL chrchr(atrln2, atrnm2(1), cval(atrln1 + 1))
-         CALL pmxtxm(Messfl, Sclu, sgrp, mxline, Scinit, numvar, vartyp, wrtflg, ival, rval, dval,&
+         CALL pmxtxm(Messfl, Sclu, sgrp, mxline, Scinit, numvar, vartyp, wrtflg, ival, rval, dval, &
                & clen, cval)
          Scinit = -1
       END IF
@@ -1983,7 +1985,7 @@ SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind,
             CALL chrchr(optln2, optnm2, cval)
             sgrp = 38
          END IF
-         CALL pmxtxm(Messfl, Sclu, sgrp, mxline, Scinit, numvar, vartyp, wrtflg, ival, rval, dval,&
+         CALL pmxtxm(Messfl, Sclu, sgrp, mxline, Scinit, numvar, vartyp, wrtflg, ival, rval, dval, &
                & clen, cval)
          Scinit = -1
       END IF
@@ -1995,7 +1997,7 @@ END SUBROUTINE filtmp
 
 
 SUBROUTINE getval(Wdmsfl, Datset, Atrind, Atrtyp, Atrlen, Val, Errcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2055,7 +2057,7 @@ END SUBROUTINE getval
 
 
 SUBROUTINE wdpini(Wdmsfl, Lnvar, Dsn, Sanam, Ptype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    !
@@ -2089,7 +2091,7 @@ SUBROUTINE wdpini(Wdmsfl, Lnvar, Dsn, Sanam, Ptype)
    INTEGER, DIMENSION(2) :: ytype
    REAL, DIMENSION(BUFMAX) :: yx
    EXTERNAL chrchr, cvarar, ggatxb, ggatyl, ggatyr, ggbvfg, ggcolr, ggctyp, ggdatx, gglnty, &
-         & ggncrv, ggpatn, ggsymb, ggtran, ggvwch, ggwcxy, gpcurv, gplabl, gplbxb, gpscle, gpvar,&
+         & ggncrv, ggpatn, ggsymb, ggtran, ggvwch, ggwcxy, gpcurv, gplabl, gplbxb, gpscle, gpvar, &
          & gpwcxs, intchr, scalit, wdbsgc, zipc, zipi, zipr
    !
    ! End of declarations
@@ -2463,8 +2465,9 @@ END SUBROUTINE wdpini
 
 
 SUBROUTINE chkatx(Messfl, Sclu, Curve, Init, Name, Indx, Type, Length)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2556,7 +2559,7 @@ END SUBROUTINE chkatx
 
 
 SUBROUTINE movtmp(Option, Tempyx, Totvls, Dsncnt, Ipos, Yx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2644,7 +2647,7 @@ END SUBROUTINE movtmp
 
 
 SUBROUTINE wdpstx(Messfl, Sclu, Wdmsfl, Nvar, Dsn, Ncrv, Sdatim, Edatim, Ts, Tu, Dtran, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PWDPLT.INC'
    INCLUDE 'PBFMAX.INC'
    !
@@ -2874,7 +2877,7 @@ END SUBROUTINE wdpstx
 
 
 SUBROUTINE wdpstm(Messfl, Sclu, Wdmsfl, Nvar, Dsn, Ncrv, Sdatim, Edatim, Ts, Tu, Dtran, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PWDPLT.INC'
    INCLUDE 'PBFMAX.INC'
    !

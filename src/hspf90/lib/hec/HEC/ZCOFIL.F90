@@ -3,14 +3,14 @@
 !    * LRCDEL, LRETAG)
 
 SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSNZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdsscz_state
+   USE hec_zdssiz_state
+   USE hec_zdsslz_state
+   USE hec_zdssmz_state
+   USE hec_zdssnz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -31,7 +31,7 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
    INTEGER(KIND=INT32) :: iadd, ichadd, idadd, iihadd, irec, iuhadd, nrecs
    INTEGER(KIND=INT32), DIMENSION(30) :: infoco
    LOGICAL :: lfound, lprot2
-   EXTERNAL chrwt, holchr, zcatfi, zcheck, zcorec, zgetad, zgetrw, zgtrec, zmultu, znwrit, zowrit,&
+   EXTERNAL chrwt, holchr, zcatfi, zcheck, zcorec, zgetad, zgetrw, zgtrec, zmultu, znwrit, zowrit, &
          & zptrec
    !
    ! End of declarations
@@ -227,7 +227,7 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
 
                         IF ((idadd < 100) .OR. (idadd >= Iftold(KFsize))) THEN
                            IF (MLevel >= 1) WRITE(MUnit, 99008) idadd, cpath(1:npath)
-                           99008 FORMAT(&
+                           99008 FORMAT( &
                                  " -----DSS*** ZCOFIL;  Error: Data Address out of Range", &
                                  &/" Unable to Copy Record.  Data Address:", i12, /, &
                                  &" Pathname: ", a)

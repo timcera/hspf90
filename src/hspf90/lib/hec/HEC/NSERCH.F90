@@ -1,5 +1,5 @@
 SUBROUTINE nserch(Cnam, Loc, Cnames, Inames)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

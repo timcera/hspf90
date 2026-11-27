@@ -1,6 +1,19 @@
 SUBROUTINE ptracr
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cpltr, ONLY: &
+         delt60, &
+         messu, &
+         tracid, &
+         tracnm, &
+         tradfg, &
+         trafxm, &
+         trcfx3, &
+         trcfx4, &
+         trst1, &
+         trsu, &
+         trwcnt, &
+         uunits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section tracer
@@ -11,10 +24,6 @@ SUBROUTINE ptracr
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION TRACER1 + + +
-
-   INCLUDE 'CPLTR.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -144,8 +153,48 @@ END SUBROUTINE ptracr
 !     4.2(1).12
 
 SUBROUTINE tracer
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cpltr, ONLY: &
+         atrsu, &
+         datim, &
+         day, &
+         frac, &
+         fracfp, &
+         itrsu, &
+         ivl1, &
+         litrs, &
+         litrsx, &
+         lsno, &
+         ltrsu, &
+         messu, &
+         mon, &
+         msgfl, &
+         mst, &
+         mstfp, &
+         mstlfg, &
+         ndays, &
+         nitrfg, &
+         nxtmon, &
+         pestfg, &
+         phosfg, &
+         potrs, &
+         prec, &
+         precfp, &
+         sstrs, &
+         strsu, &
+         tracfp, &
+         tracnm, &
+         traddr, &
+         tradep, &
+         tradfg, &
+         tradwt, &
+         traffp, &
+         trafxm, &
+         trsu, &
+         tstrs, &
+         utrsu
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate movement of a tracer
@@ -156,9 +205,6 @@ SUBROUTINE tracer
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION TRACER2 + + +
-
-   INCLUDE 'CPLTR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: msecnm, optyp, secnam
@@ -285,8 +331,13 @@ END SUBROUTINE tracer
 !     4.2(1).15.1.9
 
 SUBROUTINE tracc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cpltr, ONLY: &
+         trcfx1, &
+         trcfx2, &
+         trcfx3, &
+         trcfx4, &
+         trlif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section tracer
@@ -301,9 +352,6 @@ SUBROUTINE tracc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION TRACER2 + + +
-
-   INCLUDE 'CPLTR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -343,8 +391,23 @@ END SUBROUTINE tracc
 !     4.2(1).14.9
 
 SUBROUTINE tracpb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cpltr, ONLY: &
+         ivl1, &
+         potrfp, &
+         potrs, &
+         sstrfp, &
+         sstrs, &
+         traddr, &
+         traddx, &
+         tradep, &
+         tradpx, &
+         tradwt, &
+         tradwx, &
+         tstrfp, &
+         tstrs
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section TRACER.
@@ -355,9 +418,6 @@ SUBROUTINE tracpb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION TRACER2 + + +
-
-   INCLUDE 'CPLTR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -399,8 +459,23 @@ END SUBROUTINE tracpb
 !     4.2(1).13.12
 
 SUBROUTINE tracpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cpltr, ONLY: &
+         atrsfp, &
+         atrsu, &
+         itrsfp, &
+         itrsu, &
+         ivl1, &
+         ltrsfp, &
+         ltrsu, &
+         strsfp, &
+         strsu, &
+         trsu, &
+         trsufp, &
+         utrsfp, &
+         utrsu
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section TRACER.
@@ -411,9 +486,6 @@ SUBROUTINE tracpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION TRACER2 + + +
-
-   INCLUDE 'CPLTR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -450,8 +522,25 @@ END SUBROUTINE tracpt
 !     4.2(1).15.2.12
 
 SUBROUTINE traprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cpltr, ONLY: &
+         bflag, &
+         datim, &
+         litrsx, &
+         lsno, &
+         messu, &
+         msgfl, &
+         pflag, &
+         tottr, &
+         tracid, &
+         tradfg, &
+         trcfx1, &
+         trcfx2, &
+         trcfx3, &
+         trcfx4, &
+         trlif, &
+         trst1, &
+         trwcnt
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, and
@@ -477,9 +566,6 @@ SUBROUTINE traprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION TRACER2 + + +
-
-   INCLUDE 'CPLTR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -735,8 +821,14 @@ END SUBROUTINE traprt
 !     4.2(1).15.3.9
 
 SUBROUTINE trrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cpltr, ONLY: &
+         tottr, &
+         trcfx1, &
+         trcfx2, &
+         trcfx3, &
+         trcfx4, &
+         trlif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variablesc
@@ -750,9 +842,6 @@ SUBROUTINE trrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION TRACER2 + + +
-
-   INCLUDE 'CPLTR.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

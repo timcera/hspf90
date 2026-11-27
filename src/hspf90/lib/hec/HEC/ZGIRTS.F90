@@ -1,7 +1,7 @@
 SUBROUTINE zgirts(Ifltab, Cpath, Npath, Juls, Istime, Jule, Ietime, Ibuff, Kbuff, Idum, Ndum, &
       & Kvals, Dates, Values, Nvals, Bdate, Cunits, Ctype, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

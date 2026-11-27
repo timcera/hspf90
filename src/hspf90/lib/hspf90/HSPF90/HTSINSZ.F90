@@ -1,5 +1,5 @@
 SUBROUTINE crtp(Start, Endr, Messu, Outlev, Begyr, Fmin, Lpyrfg, Inpstr, Stime, Tyrend, Tendr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute critical time values for the tsget/tsput
@@ -7,13 +7,13 @@ SUBROUTINE crtp(Start, Endr, Messu, Outlev, Begyr, Fmin, Lpyrfg, Inpstr, Stime, 
    !     start and endr and do not depend on the source/target
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(5) :: Start
-   INTEGER, DIMENSION(5) :: Endr
+   INTEGER, INTENT(IN), DIMENSION(5) :: Start
+   INTEGER, INTENT(IN), DIMENSION(5) :: Endr
    INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Outlev
    INTEGER, INTENT(INOUT) :: Begyr
-   INTEGER :: Fmin
-   INTEGER :: Lpyrfg
+   INTEGER, INTENT(INOUT) :: Fmin
+   INTEGER, INTENT(INOUT) :: Lpyrfg
    INTEGER, INTENT(INOUT) :: Inpstr
    INTEGER, INTENT(INOUT) :: Stime
    INTEGER, INTENT(INOUT) :: Tyrend
@@ -105,7 +105,8 @@ END SUBROUTINE crtp
 
 
 SUBROUTINE tinout(Inkey, Getf)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Output a tsget/tsput instruction to echo file
@@ -120,8 +121,6 @@ SUBROUTINE tinout(Inkey, Getf)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -160,7 +159,7 @@ SUBROUTINE tinout(Inkey, Getf)
       WRITE(MEssu, 99003) AMode, NComps, VOlcod, FIle, DEltat, (CTypi(j), j = 1, 2), GApval, LTrnfg
       99003 FORMAT(1X, 5I10, 2X, 2A4, 1PE10.3, i10)
    ELSE
-      WRITE(MEssu, 99004) AMode, NComps, VOlcod, FIle, DEltat, FRec, LRec, COmpr, TOtcom, FMtcls,&
+      WRITE(MEssu, 99004) AMode, NComps, VOlcod, FIle, DEltat, FRec, LRec, COmpr, TOtcom, FMtcls, &
             & BEgyr, TEndr, LGap, TGap, GApval, LTrnfg, VOtsb, VOlfrm, VOtfrm, &
             & BCwbti, BCwnov, INpstr, YEar, MO, DAy, LPyrfg, NRem, TYrend, FRmtim, &
             & TZero, TLast, UCnt, ZCnt
@@ -206,17 +205,18 @@ END SUBROUTINE tinout
 
 
 SUBROUTINE tinstr(Start, Endr, Opst, Opnd, Gpkey)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Generate the tsget/tsput instructions
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(5) :: Start
-   INTEGER, DIMENSION(5) :: Endr
+   INTEGER, INTENT(IN), DIMENSION(5) :: Start
+   INTEGER, INTENT(IN), DIMENSION(5) :: Endr
    INTEGER, INTENT(IN) :: Opst
    INTEGER, INTENT(IN) :: Opnd
-   INTEGER :: Gpkey
+   INTEGER, INTENT(INOUT) :: Gpkey
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     START  - ???
@@ -227,8 +227,6 @@ SUBROUTINE tinstr(Start, Endr, Opst, Opnd, Gpkey)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 

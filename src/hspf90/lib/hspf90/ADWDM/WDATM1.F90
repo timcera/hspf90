@@ -1,8 +1,9 @@
 !
 
 SUBROUTINE wadqck(messfl, dsn, atind, atchk)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  given attribute offset for this data set check to see
@@ -10,10 +11,10 @@ SUBROUTINE wadqck(messfl, dsn, atind, atchk)
    !  0 if not exist, otherwise return absolute index number
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: messfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: messfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: atind
-   INTEGER :: atchk
+   INTEGER, INTENT(OUT) :: atchk
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for WDM message file
@@ -23,7 +24,6 @@ SUBROUTINE wadqck(messfl, dsn, atind, atchk)
    !     0 - doesnt exist, 1 - exists, (-) - bad return code value
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -72,7 +72,7 @@ END SUBROUTINE wadqck
 
 
 SUBROUTINE wadnsa(messfl, dsinit, saind)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: maxdsn = 10
 
@@ -82,7 +82,7 @@ SUBROUTINE wadnsa(messfl, dsinit, saind)
    !  index or value of 0 for no more attributes
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: messfl
+   INTEGER, INTENT(IN) :: messfl
    INTEGER, INTENT(IN) :: dsinit
    INTEGER, INTENT(INOUT) :: saind
 
@@ -154,20 +154,22 @@ END SUBROUTINE wadnsa
 
 
 SUBROUTINE wadadi(messfl, dsn, atind, id, ilen, ibuff, inum, ival)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  put attribute data set information on WDM message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: ilen
-   INTEGER, INTENT(IN) :: inum
-   INTEGER :: messfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: messfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: atind
-   INTEGER :: id
-   CHARACTER(1), DIMENSION(ilen) :: ibuff
+   INTEGER, INTENT(IN) :: id
+   INTEGER, INTENT(IN) :: ilen
+   CHARACTER(1), INTENT(IN), DIMENSION(ilen) :: ibuff
+   INTEGER, INTENT(IN) :: inum
    INTEGER, INTENT(IN), DIMENSION(inum) :: ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -181,7 +183,6 @@ SUBROUTINE wadadi(messfl, dsn, atind, id, ilen, ibuff, inum, ival)
    !  IVAL   - input buffer of integer parameters to store
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: batind, brec, grcnt, lid, lrec, pdat, pdatvl, tlen
@@ -322,23 +323,24 @@ END SUBROUTINE wadadi
 
 
 SUBROUTINE wadgtl(messfl, dsn, atind, atnam, dptr, attyp, atlen, atuswd, atupd)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  given attribute index, get type, length, data set usage,
    !  and update flag as well as starting pos of other data
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: messfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: messfl
+   INTEGER, INTENT(IN) :: dsn
    INTEGER, INTENT(IN) :: atind
    CHARACTER(1), INTENT(OUT), DIMENSION(6) :: atnam
    INTEGER, INTENT(OUT) :: dptr
-   INTEGER :: attyp
-   INTEGER :: atlen
-   INTEGER :: atuswd
-   INTEGER :: atupd
+   INTEGER, INTENT(OUT) :: attyp
+   INTEGER, INTENT(OUT) :: atlen
+   INTEGER, INTENT(OUT) :: atuswd
+   INTEGER, INTENT(OUT) :: atupd
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for WDM message file
@@ -352,7 +354,6 @@ SUBROUTINE wadgtl(messfl, dsn, atind, atnam, dptr, attyp, atlen, atuswd, atupd)
    !  ATUPD  - attribute update flag
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -411,16 +412,19 @@ END SUBROUTINE wadgtl
 
 
 SUBROUTINE waddsi(messfl, dsnmax, dsncnt, dsn, attind)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         ptsnum
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determine the data-set numbers containing the attribute data sets
    !  and the first and last attributes on each data set
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: messfl
    INTEGER :: dsnmax
-   INTEGER :: messfl
    INTEGER, INTENT(INOUT) :: dsncnt
    INTEGER, INTENT(INOUT), DIMENSION(dsnmax) :: dsn
    INTEGER, INTENT(INOUT), DIMENSION(2, dsnmax) :: attind
@@ -433,8 +437,6 @@ SUBROUTINE waddsi(messfl, dsnmax, dsncnt, dsn, attind)
    !  ATTIND - array of first and last attributes on each data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CDRLOC.INC'
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -543,14 +545,14 @@ END SUBROUTINE waddsi
 
 
 SUBROUTINE wdcrdt(wdmsfl, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set 16-character DSN creation date attribute
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -586,14 +588,14 @@ END SUBROUTINE wdcrdt
 
 
 SUBROUTINE wdmodt(wdmsfl, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set 16-character DSN modification date attribute
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -628,16 +630,17 @@ END SUBROUTINE wdmodt
 
 
 SUBROUTINE wdsetd(wdmsfl, dsn, saind, date)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set 16-character date attribute
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: saind
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: saind
    INTEGER, INTENT(IN), DIMENSION(4) :: date
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -647,7 +650,6 @@ SUBROUTINE wdsetd(wdmsfl, dsn, saind, date)
    !  DATE   - integer array containing character representation of date
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 

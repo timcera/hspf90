@@ -1,7 +1,8 @@
 !scnmod
 SUBROUTINE f90_scndbg(Lev)
-   USE scenmod, ONLY:m_setdbg
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_setdbg
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -17,8 +18,9 @@ END SUBROUTINE f90_scndbg
 
 
 SUBROUTINE f90_spiph(Hin, Hout)
-   USE scenmod, ONLY:m_spiph
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_spiph
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -37,8 +39,9 @@ END SUBROUTINE f90_spiph
 
 
 SUBROUTINE f90_actscn(Mkfils, Wdmfl, Msgfl, Retcod, Cscen)
-   USE scenmod, ONLY:m_actscn
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_actscn
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -61,8 +64,9 @@ END SUBROUTINE f90_actscn
 
 !scnmod
 SUBROUTINE f90_simscn(Retcod)
-   USE scenmod, ONLY:m_simscn
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_simscn
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -80,8 +84,9 @@ END SUBROUTINE f90_simscn
 
 !hspf:hringen
 SUBROUTINE f90_globlk_xx(Sdatim, Edatim, Outlev, Spout, Runfg, Emfg, Info)
-   USE scenmod, ONLY:m_globlk
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_globlk
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -109,8 +114,9 @@ END SUBROUTINE f90_globlk_xx
 
 !hspf:hringen
 SUBROUTINE f90_gloprmi(Ival, Parmname)
-   USE scenmod, ONLY:m_globlk
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_globlk
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -141,7 +147,7 @@ END SUBROUTINE f90_gloprmi
 
 !newaqt:scnutl
 SUBROUTINE f90_putglo(Sdatim, Edatim, Outlev, Spout, Runfg, Emfg, Info)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -174,8 +180,9 @@ END SUBROUTINE f90_putglo
 
 !newaqt:scnutl
 SUBROUTINE f90_gtnxkw_xx(Init, Id, Ikwd, Kwdfg, Contfg, Retid)
-   USE scenmod, ONLY:m_gtnxkw
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_gtnxkw
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -198,8 +205,9 @@ END SUBROUTINE f90_gtnxkw_xx
 
 !newaqt:scnutl
 SUBROUTINE f90_xblock_xx(Blkno, Init, Retkey, Cbuff, Retcod)
-   USE scenmod, ONLY:m_xblock
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_xblock
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -221,8 +229,9 @@ END SUBROUTINE f90_xblock_xx
 
 !newaqt:scnutl
 SUBROUTINE f90_xblockex_xx(Blkno, Init, Retkey, Cbuff, Rectyp, Retcod)
-   USE scenmod, ONLY:m_xblockex
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_xblockex
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -245,8 +254,9 @@ END SUBROUTINE f90_xblockex_xx
 
 !newaqt:scnutl
 SUBROUTINE f90_xtable_xx(Omcode, Tabno, Uunits, Init, Addfg, Occur, Retkey, Cbuff, Retcod)
-   USE scenmod, ONLY:m_xtable
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_xtable
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -273,8 +283,9 @@ END SUBROUTINE f90_xtable_xx
 !newaqt:scnutl
 SUBROUTINE f90_xtableex_xx(Omcode, Tabno, Uunits, Init, Addfg, Occur, Retkey, Cbuff, Rectyp, &
       & Retcod)
-   USE scenmod, ONLY:m_xtableex
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_xtableex
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -301,10 +312,11 @@ END SUBROUTINE f90_xtableex_xx
 
 !newaqt:scnutl
 SUBROUTINE f90_xtinfo_xx(Omcode, Tabno, Uunits, Chkest, Lnflds, Lscol, Lflen, Ilftyp, Lapos, &
-      & Limin, Limax, Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect,&
+      & Limin, Limax, Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect, &
       & Irept, Retcod)
-   USE scenmod, ONLY:m_xtinfo
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_xtinfo
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -335,7 +347,7 @@ SUBROUTINE f90_xtinfo_xx(Omcode, Tabno, Uunits, Chkest, Lnflds, Lscol, Lflen, Il
    !       return info about specified table
    !        DLL_EXPORT F90_XTINFO_XX
 
-   CALL m_xtinfo(Omcode, Tabno, Uunits, Chkest, Lnflds, Lscol, Lflen, Ilftyp, Lapos, Limin, Limax,&
+   CALL m_xtinfo(Omcode, Tabno, Uunits, Chkest, Lnflds, Lscol, Lflen, Ilftyp, Lapos, Limin, Limax, &
          & Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect, Irept, Retcod)
 
    IF (Omcode == 8) THEN
@@ -350,8 +362,9 @@ END SUBROUTINE f90_xtinfo_xx
 
 !newaqt:ztwdmf
 SUBROUTINE f90_wmsgtw_xx(Id, Iwinam)
-   USE scenmod, ONLY:m_wmsgtw
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_wmsgtw
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -370,8 +383,9 @@ END SUBROUTINE f90_wmsgtw_xx
 
 !newaqt:ztwdmf
 SUBROUTINE f90_wmsgth(Ghelp, Fhelp)
-   USE scenmod, ONLY:m_wmsgth
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_wmsgth
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -390,8 +404,9 @@ END SUBROUTINE f90_wmsgth
 
 !newaqt:scnutl
 SUBROUTINE f90_delscn(Cscen)
-   USE scenmod, ONLY:m_delscn
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_delscn
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -409,8 +424,9 @@ END SUBROUTINE f90_delscn
 
 !newaqt:scnutl
 SUBROUTINE f90_copscn(Dsnid, Relabs, Cascen, Cnscen)
-   USE scenmod, ONLY:m_copscn
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_copscn
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -431,8 +447,9 @@ END SUBROUTINE f90_copscn
 
 !newaqt:scnutl
 SUBROUTINE f90_newfil(Cascen, Cnscen)
-   USE scenmod, ONLY:m_newfil
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_newfil
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -451,8 +468,9 @@ END SUBROUTINE f90_newfil
 
 !newaqt:scnutl
 SUBROUTINE f90_newdsn(Wdmid, Odsn, Ndsn)
-   USE scenmod, ONLY:m_newdsn
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_newdsn
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -472,8 +490,9 @@ END SUBROUTINE f90_newdsn
 
 !newaqt:scnutl
 SUBROUTINE f90_ucisav
-   USE scenmod, ONLY:m_ucisav
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_ucisav
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !       Write out a UCI file to disk
    !        DLL_EXPORT F90_UCISAV
 
@@ -484,8 +503,9 @@ END SUBROUTINE f90_ucisav
 
 !hspf:hiouci
 SUBROUTINE f90_repuci(Key, Ucibf)
-   USE scenmod, ONLY:m_repuci
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_repuci
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -504,8 +524,9 @@ END SUBROUTINE f90_repuci
 
 !hspf:hiouci
 SUBROUTINE f90_deluci(Key)
-   USE scenmod, ONLY:m_deluci
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_deluci
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -523,8 +544,9 @@ END SUBROUTINE f90_deluci
 
 !hspf:hiouci
 SUBROUTINE f90_putuci(Key, Type, Ucibf)
-   USE scenmod, ONLY:m_putuci
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_putuci
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -544,8 +566,9 @@ END SUBROUTINE f90_putuci
 
 !newaqt:hget
 SUBROUTINE f90_hgeti(Itmnam, Idno, Ival)
-   USE scenmod, ONLY:m_hgeti
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_hgeti
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -565,8 +588,9 @@ END SUBROUTINE f90_hgeti
 
 !newaqt:hget
 SUBROUTINE f90_hgetc_xx(Itmnam, Idno, Ictxt)
-   USE scenmod, ONLY:m_hgetc
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_hgetc
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -586,8 +610,9 @@ END SUBROUTINE f90_hgetc_xx
 
 !newaqt:hget
 SUBROUTINE f90_hputc(Itmnam, Idno, Ctxt)
-   USE scenmod, ONLY:m_hputc
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_hputc
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -607,8 +632,9 @@ END SUBROUTINE f90_hputc
 
 !newaqt:ucibat
 SUBROUTINE f90_gtins_xx(Init, Idno, Rorb, Ictxt, Rarea)
-   USE scenmod, ONLY:m_gtins
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_gtins
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -630,8 +656,9 @@ END SUBROUTINE f90_gtins_xx
 
 !newaqt:ucibat
 SUBROUTINE f90_pbmpar(Cin, Inid, Rarea, Cout, Outid, Retcod)
-   USE scenmod, ONLY:m_pbmpar
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_pbmpar
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -654,8 +681,9 @@ END SUBROUTINE f90_pbmpar
 
 !newaqt:ucibat
 SUBROUTINE f90_delbmp(Bmpid)
-   USE scenmod, ONLY:m_delbmp
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_delbmp
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -672,8 +700,9 @@ END SUBROUTINE f90_delbmp
 
 
 SUBROUTINE f90_msgunit(Msgfl)
-   USE scenmod, ONLY:m_msgunit
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_msgunit
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -690,8 +719,9 @@ END SUBROUTINE f90_msgunit
 
 
 SUBROUTINE f90_filsta(Msg)
-   USE scenmod, ONLY:m_filsta
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_filsta
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -707,8 +737,9 @@ END SUBROUTINE f90_filsta
 
 
 SUBROUTINE f90_set_driver(Integ_flag, Integ_timestep, Integ_filename)
-   USE scenmod, ONLY:m_set_driver
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         m_set_driver
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -2,7 +2,7 @@
 
 SUBROUTINE umakpr(Cscen, Outlev, Resmfg, Runfg, Spout, Unit, Sdatim, Edatim, Rninfo, Expfg, &
       & Wdmnam, Wdmsfl, Uftab, Files, Rdbfg, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -101,7 +101,7 @@ END SUBROUTINE umakpr
 
 
 SUBROUTINE umakdo(Messfl, Messu, Outfl, Expfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -153,7 +153,7 @@ END SUBROUTINE umakdo
 
 
 SUBROUTINE gissim(Xord, Xperc, Xsmall, Funrch, Funare, Funcon, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    INCLUDE 'CGISIN.INC'
    !
@@ -208,7 +208,7 @@ SUBROUTINE gissim(Xord, Xperc, Xsmall, Funrch, Funare, Funcon, Retcod)
 
    !     calculate cumulative areas and reduce stream network
    dbglev = 5
-   CALL simnet(MXRCH, MXLAND, NLandu, dbglev, Xord, Xperc, Xsmall, ARealr, NReach, NRconn, R2rcon,&
+   CALL simnet(MXRCH, MXLAND, NLandu, dbglev, Xord, Xperc, Xsmall, ARealr, NReach, NRconn, R2rcon, &
          & CRch, LArea, UParea, nr, xncon1, xrconn, xname, xlarea, xtarea, xlaa, xtaa, otaa, &
          & newid, xdown, xup, rank, Retcod)
    OPEN(UNIT = 90, FILE="revrch.txt")
@@ -248,7 +248,7 @@ SUBROUTINE gissim(Xord, Xperc, Xsmall, Funrch, Funare, Funcon, Retcod)
       END IF
    END DO
    !       output new version of tables
-   IF (Retcod == 0) CALL giswrt(MXRCH, MXLAND, newid, nr, NLandu, xlaa, xname, xdown, xup, xncon1,&
+   IF (Retcod == 0) CALL giswrt(MXRCH, MXLAND, newid, nr, NLandu, xlaa, xname, xdown, xup, xncon1, &
          & xrconn, Funrch, Funare, Funcon)
    CLOSE(UNIT = 90)
 
@@ -256,7 +256,7 @@ END SUBROUTINE gissim
 
 
 SUBROUTINE ucidsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    INCLUDE 'CGISIN.INC'
    !
@@ -413,7 +413,7 @@ END SUBROUTINE ucidsn
 
 
 SUBROUTINE ucsdsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    INCLUDE 'CGISIN.INC'
    !
@@ -510,7 +510,7 @@ END SUBROUTINE ucsdsn
 
 
 SUBROUTINE makdsn(Messfl, Expfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -627,7 +627,7 @@ END SUBROUTINE makdsn
 
 
 SUBROUTINE cuarea
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Local variable declarations
@@ -694,7 +694,7 @@ END SUBROUTINE cuarea
 
 
 SUBROUTINE chkrch(Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations

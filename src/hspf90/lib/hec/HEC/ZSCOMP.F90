@@ -1,13 +1,14 @@
 SUBROUTINE zscomp(Icomp, Base, Lbase, Lhigh, Npre)
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
+   USE hec_zdss_compression_state, ONLY: JComp, &
+         BAsev, &
+         LBasev, &
+         LDhigh, &
+         NPrec
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   REAL :: BAsev
-   INTEGER :: JComp, NPrec
-   LOGICAL :: LBasev, LDhigh
-   COMMON /zdsscp/ JComp, BAsev, LBasev, LDhigh, NPrec
    !
    ! Dummy argument declarations
    !

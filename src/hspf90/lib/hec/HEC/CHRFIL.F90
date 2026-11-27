@@ -1,5 +1,5 @@
 SUBROUTINE chrfil(Cline, Chr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

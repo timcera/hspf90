@@ -13,6 +13,7 @@ add_subdirectory(AIDE)
 add_subdirectory(ANN)
 add_subdirectory(HSPF90)
 add_subdirectory(NEWAQT)
+add_subdirectory(SWMM5_DYNAMIC_WAVE)
 add_subdirectory(UTIL)
 add_subdirectory(WAIDE)
 add_subdirectory(WDM)
@@ -27,6 +28,7 @@ if(UNIX)
     ${AIDE_SRCS}
     ${ANN_SRCS}
     ${NEWAQT_SRCS}
+    ${SWMM5_DYNAMIC_WAVE_SRCS}
     ${WAIDE_SRCS})
 else()
   add_library(
@@ -38,9 +40,11 @@ else()
     ${AIDE_SRCS}
     ${ANN_SRCS}
     ${NEWAQT_SRCS}
+    ${SWMM5_DYNAMIC_WAVE_SRCS}
     ${WAIDE_SRCS})
 endif()
 
 target_link_libraries(hspf90_lib hec)
+target_link_libraries(hspf90_lib hspf_shared_state)
 
 install(TARGETS hspf90_lib DESTINATION lib)

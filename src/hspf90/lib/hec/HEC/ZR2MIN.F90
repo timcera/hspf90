@@ -1,6 +1,6 @@
 SUBROUTINE zr2min(Idates, Dates, Jdate, Nvals)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -33,7 +33,7 @@ SUBROUTINE zr2min(Idates, Dates, Jdate, Nvals)
    i1440 = 1440
 
    DO i = 1, Nvals
-      jul = Dates(i)
+      jul = INT(Dates(i), KIND=KIND(jul))
       rmin = Dates(i) - float(jul)
       rmin = (rmin * 1440.0) + 0.7
       min = int(rmin)

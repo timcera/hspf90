@@ -1,13 +1,9 @@
 SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
-   IMPLICIT NONE
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PTAB.H'
-   INCLUDE 'PCCDEF.H'
+   USE hec_ptab_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: LTabex
-   COMMON /tabexi/ LTabex
    !
    ! Dummy argument declarations
    !
@@ -50,7 +46,7 @@ SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
          Ix = ((ichar(Ctabin(5:5)) - 32) * 128 + (ichar(Ctabin(6:6)) - 32) * 4 &
                + mod(ichar(Ctabin(3:3)), 4))
          Iy = ((ichar(Ctabin(2:2)) - 32) * 128 + (ichar(Ctabin(4:4)) - 32) * 4 &
-               + mod((ichar(Ctabin(3:3)) / 4), 4)&
+               + mod((ichar(Ctabin(3:3)) / 4), 4) &
                & )
          RETURN
       ELSE
@@ -151,7 +147,7 @@ SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
          Ix = ((ichar(Ctabin(5:5)) - 32) * 128 + (ichar(Ctabin(6:6)) - 32) * 4 &
                + mod(ichar(Ctabin(3:3)), 4))
          Iy = ((ichar(Ctabin(2:2)) - 32) * 128 + (ichar(Ctabin(4:4)) - 32) * 4 &
-               + mod((ichar(Ctabin(3:3)) / 4), 4)&
+               + mod((ichar(Ctabin(3:3)) / 4), 4) &
                & )
       END IF
       RETURN

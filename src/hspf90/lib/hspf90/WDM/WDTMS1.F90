@@ -1,23 +1,25 @@
 !
 
 SUBROUTINE wdtget(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  gets timeseries information from the WDMSFL
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nval
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Delt
-   INTEGER, DIMENSION(6) :: Dates
-   INTEGER :: Dtran
-   INTEGER :: Qualfg
+   INTEGER, DIMENSION(6), INTENT(IN) :: Dates
+   INTEGER, INTENT(IN) :: Nval
+   INTEGER, INTENT(IN) :: Dtran
+   INTEGER, INTENT(IN) :: Qualfg
    INTEGER, INTENT(IN) :: Tunits
-   REAL, DIMENSION(Nval) :: Rval
-   INTEGER :: Retcod
+   REAL, DIMENSION(Nval), INTENT(OUT) :: Rval
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -45,7 +47,6 @@ SUBROUTINE wdtget(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, R
    !  -84 - data set number out of range
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -127,7 +128,7 @@ END SUBROUTINE wdtget
 
 
 SUBROUTINE wtscsc(Tunits, Tsstep, Tspsec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  converts the given time units and time step to seconds
@@ -181,7 +182,7 @@ END SUBROUTINE wtscsc
 
 
 SUBROUTINE wtpmck(Gpflg, Dxx, Dates, Nval, Qualvl, Ltstep, Ltunit, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  checks the parameters supplied to either WDTPUT or WDTGET
@@ -274,10 +275,13 @@ SUBROUTINE wtpmck(Gpflg, Dxx, Dates, Nval, Qualvl, Ltstep, Ltunit, Retcod)
 END SUBROUTINE wtpmck
 
 
-SUBROUTINE wtfndg(Wdmsfl, Dsn, Gpflg, Dates, Ltstep, Ltunit, I4nval, Tdsfrc, Tsfill, Tgroup, Tolr,&
+SUBROUTINE wtfndg(Wdmsfl, Dsn, Gpflg, Dates, Ltstep, Ltunit, I4nval, Tdsfrc, Tsfill, Tgroup, Tolr, &
       & Tsptad, Gposst, Gposen, Gpsdat, Enddat, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  check the data set,
@@ -285,22 +289,22 @@ SUBROUTINE wtfndg(Wdmsfl, Dsn, Gpflg, Dates, Ltstep, Ltunit, I4nval, Tdsfrc, Tsf
    !  number of values to skip in first group
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Gpflg
-   INTEGER, DIMENSION(6) :: Dates
-   INTEGER :: Ltstep
-   INTEGER :: Ltunit
-   INTEGER(KIND=INT32) :: I4nval
-   INTEGER :: Tdsfrc
-   REAL :: Tsfill
-   INTEGER :: Tgroup
-   REAL :: Tolr
-   INTEGER :: Tsptad
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Gpflg
+   INTEGER, DIMENSION(6), INTENT(IN) :: Dates
+   INTEGER, INTENT(IN) :: Ltstep
+   INTEGER, INTENT(IN) :: Ltunit
+   INTEGER(KIND=INT32), INTENT(IN) :: I4nval
+   INTEGER, INTENT(OUT) :: Tdsfrc
+   REAL, INTENT(OUT) :: Tsfill
+   INTEGER, INTENT(OUT) :: Tgroup
+   REAL, INTENT(OUT) :: Tolr
+   INTEGER, INTENT(OUT) :: Tsptad
    INTEGER, INTENT(OUT) :: Gposst
    INTEGER, INTENT(OUT) :: Gposen
-   INTEGER, DIMENSION(6) :: Gpsdat
-   INTEGER, DIMENSION(6) :: Enddat
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Gpsdat
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Enddat
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -331,7 +335,6 @@ SUBROUTINE wtfndg(Wdmsfl, Dsn, Gpflg, Dates, Ltstep, Ltunit, I4nval, Tdsfrc, Tsf
    !  -85 - trying to write to a read-only data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -411,19 +414,19 @@ END SUBROUTINE wtfndg
 
 
 SUBROUTINE wtdspm(Wdmsfl, Tibuff, Trbuff, Tsfill, Tgroup, Tolr, Tbsdat, Tsptad)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  obtains values for a variety of TIMSER parms from labels
    !  or defaults
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER(KIND=INT32), DIMENSION(512) :: Tibuff
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER(KIND=INT32), DIMENSION(512), INTENT(IN) :: Tibuff
    REAL, INTENT(IN), DIMENSION(512) :: Trbuff
    REAL, INTENT(OUT) :: Tsfill
-   INTEGER :: Tgroup
+   INTEGER, INTENT(OUT) :: Tgroup
    REAL, INTENT(OUT) :: Tolr
    INTEGER, INTENT(INOUT), DIMENSION(6) :: Tbsdat
    INTEGER, INTENT(OUT) :: Tsptad
@@ -526,16 +529,17 @@ END SUBROUTINE wtdspm
 
 
 SUBROUTINE wtbyfx(Wdmsfl, Dsn, Tgroup, Tbsyr)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  add base year attribute to a timeseries data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Tgroup
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Tgroup
    INTEGER, INTENT(INOUT) :: Tbsyr
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -545,7 +549,6 @@ SUBROUTINE wtbyfx(Wdmsfl, Dsn, Tgroup, Tbsyr)
    !  TBSYR  - base year
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -636,15 +639,15 @@ END SUBROUTINE wtbyfx
 
 
 SUBROUTINE wtdspx(Tibuff, Compfg, Tsform, Vbtime, Tsstep, Tcode)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  obtains values for a variety of timeseries parms from labels
    !  or defaults
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER(KIND=INT32), DIMENSION(512) :: Tibuff
+   INTEGER(KIND=INT32), DIMENSION(512), INTENT(IN) :: Tibuff
    INTEGER, INTENT(OUT) :: Compfg
    INTEGER, INTENT(OUT) :: Tsform
    INTEGER, INTENT(OUT) :: Vbtime
@@ -741,8 +744,8 @@ END SUBROUTINE wtdspx
 SUBROUTINE wtskvl(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, Addafg, Vbtime, &
       & Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
       & Curcnt, Curdat, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  skips values within a WDMSFL timeseries group, also
@@ -750,29 +753,29 @@ SUBROUTINE wtskvl(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, 
    !  end of group date
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Gpind
-   INTEGER, DIMENSION(6) :: Gpsdat
-   INTEGER, DIMENSION(6) :: Stdat
-   INTEGER :: Tdsfrc
-   REAL :: Tsfill
-   INTEGER :: Tgroup
-   INTEGER :: Badjfg
-   INTEGER :: Addafg
-   INTEGER :: Vbtime
-   INTEGER :: Currec
-   INTEGER :: Curbks
-   INTEGER :: Curpos
-   INTEGER(KIND=INT32) :: Curnov
-   REAL :: Curval
-   REAL :: Preval
-   INTEGER :: Curtst
-   INTEGER :: Curtun
-   INTEGER :: Curcmp
-   INTEGER :: Curqua
-   INTEGER(KIND=INT32) :: Curcnt
-   INTEGER, DIMENSION(6) :: Curdat
-   INTEGER :: Retcod
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Gpind
+   INTEGER, DIMENSION(6), INTENT(IN) :: Gpsdat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Stdat
+   INTEGER, INTENT(IN) :: Tdsfrc
+   REAL, INTENT(IN) :: Tsfill
+   INTEGER, INTENT(IN) :: Tgroup
+   INTEGER, INTENT(IN) :: Badjfg
+   INTEGER, INTENT(IN) :: Addafg
+   INTEGER, INTENT(IN) :: Vbtime
+   INTEGER, INTENT(OUT) :: Currec
+   INTEGER, INTENT(INOUT) :: Curbks
+   INTEGER, INTENT(INOUT) :: Curpos
+   INTEGER(KIND=INT32), INTENT(OUT) :: Curnov
+   REAL, INTENT(OUT) :: Curval
+   REAL, INTENT(OUT) :: Preval
+   INTEGER, INTENT(OUT) :: Curtst
+   INTEGER, INTENT(OUT) :: Curtun
+   INTEGER, INTENT(INOUT) :: Curcmp
+   INTEGER, INTENT(INOUT) :: Curqua
+   INTEGER(KIND=INT32), INTENT(INOUT) :: Curcnt
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Curdat
+   INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -835,8 +838,12 @@ END SUBROUTINE wtskvl
 SUBROUTINE wtskvx(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, Addafg, Vbtime, &
       & Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
       & Curcnt, Curdat, Retcod, Blsdat, Bledat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  skips values within a WDMSFL TIMESERIES group, also
@@ -844,31 +851,31 @@ SUBROUTINE wtskvx(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, 
    !  can fill an empty group with dummy data if ADDAFG=1
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Gpind
-   INTEGER, DIMENSION(6) :: Gpsdat
-   INTEGER, DIMENSION(6) :: Stdat
-   INTEGER :: Tdsfrc
+   INTEGER, DIMENSION(6), INTENT(IN) :: Gpsdat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Stdat
+   INTEGER, INTENT(IN) :: Tdsfrc
    REAL, INTENT(IN) :: Tsfill
-   INTEGER :: Tgroup
+   INTEGER, INTENT(IN) :: Tgroup
    INTEGER, INTENT(IN) :: Badjfg
    INTEGER, INTENT(IN) :: Addafg
    INTEGER, INTENT(IN) :: Vbtime
-   INTEGER :: Currec
+   INTEGER, INTENT(OUT) :: Currec
    INTEGER, INTENT(INOUT) :: Curbks
    INTEGER, INTENT(INOUT) :: Curpos
-   INTEGER(KIND=INT32) :: Curnov
+   INTEGER(KIND=INT32), INTENT(OUT) :: Curnov
    REAL, INTENT(OUT) :: Curval
    REAL, INTENT(OUT) :: Preval
-   INTEGER :: Curtst
-   INTEGER :: Curtun
+   INTEGER, INTENT(OUT) :: Curtst
+   INTEGER, INTENT(OUT) :: Curtun
    INTEGER, INTENT(INOUT) :: Curcmp
    INTEGER, INTENT(INOUT) :: Curqua
    INTEGER(KIND=INT32), INTENT(INOUT) :: Curcnt
-   INTEGER, DIMENSION(6) :: Curdat
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Curdat
    INTEGER, INTENT(INOUT) :: Retcod
-   INTEGER, DIMENSION(6) :: Blsdat
-   INTEGER, DIMENSION(6) :: Bledat
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Blsdat
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Bledat
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -904,7 +911,6 @@ SUBROUTINE wtskvx(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, 
    !  BLEDAT - block end date
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1131,16 +1137,18 @@ END SUBROUTINE wtskvx
 
 
 SUBROUTINE wdskbk(Wdmsfl, Numskp, Currec, Curpos)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  skips to next WDMSFL block
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER(KIND=INT32), INTENT(IN) :: Numskp
-   INTEGER :: Currec
+   INTEGER, INTENT(INOUT) :: Currec
    INTEGER, INTENT(INOUT) :: Curpos
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1150,7 +1158,6 @@ SUBROUTINE wdskbk(Wdmsfl, Numskp, Currec, Curpos)
    !  CURPOS - current position within record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1189,31 +1196,32 @@ END SUBROUTINE wdskbk
 
 SUBROUTINE wtgtvl(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat, Tdsfrc, Tsfill, &
       & Tgroup, Getqk, Getqra, Vbtime, Rval, Getdat, Gpsdat, Gpind, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_current_timeseries_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  fills in RVAL array with data values from WDMS DSN
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nval
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Gposen
-   INTEGER :: Gttun
-   INTEGER :: Gttst
+   INTEGER, INTENT(IN) :: Nval
+   INTEGER, INTENT(IN) :: Gttun
+   INTEGER, INTENT(IN) :: Gttst
    INTEGER, INTENT(IN) :: Gttrn
    INTEGER, INTENT(IN) :: Qualfg
-   INTEGER, DIMENSION(6) :: Enddat
-   INTEGER :: Tdsfrc
-   REAL :: Tsfill
-   INTEGER :: Tgroup
+   INTEGER, DIMENSION(6), INTENT(IN) :: Enddat
+   INTEGER, INTENT(IN) :: Tdsfrc
+   REAL, INTENT(IN) :: Tsfill
+   INTEGER, INTENT(IN) :: Tgroup
    INTEGER, INTENT(INOUT) :: Getqk
    REAL, INTENT(IN) :: Getqra
-   INTEGER :: Vbtime
+   INTEGER, INTENT(IN) :: Vbtime
    REAL, INTENT(INOUT), DIMENSION(Nval) :: Rval
-   INTEGER, DIMENSION(6) :: Getdat
-   INTEGER, DIMENSION(6) :: Gpsdat
+   INTEGER, DIMENSION(6), INTENT(INOUT) :: Getdat
+   INTEGER, DIMENSION(6), INTENT(INOUT) :: Gpsdat
    INTEGER, INTENT(INOUT) :: Gpind
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -1242,8 +1250,6 @@ SUBROUTINE wtgtvl(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat
    !  -21 - date from WDM doesn't match expected date
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWTSDS.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -1465,7 +1471,7 @@ SUBROUTINE wtgtvl(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat
                END IF
             ELSE
                !              dsn interval greater than user requested
-               icnt = Getqra
+               icnt = INT(Getqra, KIND=KIND(icnt))
                !              may not start of wdm data boundary
                i = Getqk
                rtmp = CUrval
@@ -1512,26 +1518,29 @@ END SUBROUTINE wtgtvl
 
 SUBROUTINE wtgtnv(Wdmsfl, Curcnt, Curnov, Curcmp, Currec, Curbks, Curtst, Curtun, Curqua, Curpos, &
       & Curdat, Curval, Curnxt)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  routine to get the next value from a WDS timeseries DSN
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER(KIND=INT32), INTENT(INOUT) :: Curcnt
-   INTEGER(KIND=INT32) :: Curnov
-   INTEGER :: Curcmp
-   INTEGER :: Currec
-   INTEGER :: Curbks
-   INTEGER :: Curtst
-   INTEGER :: Curtun
-   INTEGER :: Curqua
+   INTEGER(KIND=INT32), INTENT(INOUT) :: Curnov
+   INTEGER, INTENT(INOUT) :: Curcmp
+   INTEGER, INTENT(INOUT) :: Currec
+   INTEGER, INTENT(INOUT) :: Curbks
+   INTEGER, INTENT(INOUT) :: Curtst
+   INTEGER, INTENT(INOUT) :: Curtun
+   INTEGER, INTENT(INOUT) :: Curqua
    INTEGER, INTENT(INOUT) :: Curpos
-   INTEGER, DIMENSION(6) :: Curdat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Curdat
    REAL, INTENT(INOUT) :: Curval
-   INTEGER, DIMENSION(6) :: Curnxt
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Curnxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number
@@ -1549,7 +1558,6 @@ SUBROUTINE wtgtnv(Wdmsfl, Curcnt, Curnov, Curcmp, Currec, Curbks, Curtst, Curtun
    !  CURNXT - internal end date array
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1608,8 +1616,11 @@ END SUBROUTINE wtgtnv
 
 
 SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_current_timeseries_state
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  puts timeseries information into the WDMSFL.  This routine
@@ -1618,15 +1629,15 @@ SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, 
    !  a work-around for it.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nval
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Delt
-   INTEGER, DIMENSION(6) :: Dates
-   INTEGER :: Dtovwr
-   INTEGER :: Qualfg
+   INTEGER, DIMENSION(6), INTENT(IN) :: Dates
+   INTEGER, INTENT(IN) :: Nval
+   INTEGER, INTENT(IN) :: Dtovwr
+   INTEGER, INTENT(IN) :: Qualfg
    INTEGER, INTENT(IN) :: Tunits
-   REAL, DIMENSION(Nval) :: Rval
+   REAL, DIMENSION(Nval), INTENT(IN) :: Rval
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1659,9 +1670,6 @@ SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, 
    !  -85 - trying to write to a read-only data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CWTSDS.INC'
-   INCLUDE 'CFBUFF.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -1696,7 +1704,7 @@ SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, 
    !  check the user supplied parameters
    CALL wtpmck(gpflg, Dtovwr, Dates, Nval, Qualfg, ltstep, ltunit, Retcod)
    !       check the data set and figure out which groups have been req.
-   IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill,&
+   IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill, &
          & tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
    IF (Retcod == 0) THEN
       !     get additional parameters
@@ -1756,35 +1764,37 @@ END SUBROUTINE wdtpfx
 SUBROUTINE wtgpck(Wdmsfl, Gpind, Gpsdat, Datnow, Ltunit, Tdsfrc, Tsfill, Tgroup, Vbtime, Currec, &
       & Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, Curcnt, &
       & Curdat, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  checks information related to a group, skip to starting
    !  value, fill in current information
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Gpind
-   INTEGER, DIMENSION(6) :: Gpsdat
-   INTEGER, DIMENSION(6) :: Datnow
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Gpind
+   INTEGER, DIMENSION(6), INTENT(IN) :: Gpsdat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Datnow
    INTEGER, INTENT(IN) :: Ltunit
-   INTEGER :: Tdsfrc
-   REAL :: Tsfill
-   INTEGER :: Tgroup
-   INTEGER :: Vbtime
-   INTEGER :: Currec
-   INTEGER :: Curbks
-   INTEGER :: Curpos
-   INTEGER(KIND=INT32) :: Curnov
-   REAL :: Curval
-   REAL :: Preval
-   INTEGER :: Curtst
-   INTEGER :: Curtun
-   INTEGER :: Curcmp
-   INTEGER :: Curqua
-   INTEGER(KIND=INT32) :: Curcnt
-   INTEGER, DIMENSION(6) :: Curdat
+   INTEGER, INTENT(IN) :: Tdsfrc
+   REAL, INTENT(IN) :: Tsfill
+   INTEGER, INTENT(IN) :: Tgroup
+   INTEGER, INTENT(IN) :: Vbtime
+   INTEGER, INTENT(OUT) :: Currec
+   INTEGER, INTENT(INOUT) :: Curbks
+   INTEGER, INTENT(INOUT) :: Curpos
+   INTEGER(KIND=INT32), INTENT(OUT) :: Curnov
+   REAL, INTENT(OUT) :: Curval
+   REAL, INTENT(OUT) :: Preval
+   INTEGER, INTENT(OUT) :: Curtst
+   INTEGER, INTENT(OUT) :: Curtun
+   INTEGER, INTENT(INOUT) :: Curcmp
+   INTEGER, INTENT(INOUT) :: Curqua
+   INTEGER(KIND=INT32), INTENT(INOUT) :: Curcnt
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Curdat
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1817,12 +1827,11 @@ SUBROUTINE wtgpck(Wdmsfl, Gpind, Gpsdat, Datnow, Ltunit, Tdsfrc, Tsfill, Tgroup,
    !  -21 - date from WDM doesn't match expected date
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: addafg, badjfg, dind, drec, i, jx, jy, jz, orec, pdat, sind, spos, squa, srec, tpos,&
+   INTEGER :: addafg, badjfg, dind, drec, i, jx, jy, jz, orec, pdat, sind, spos, squa, srec, tpos, &
          & trec
    INTEGER(KIND=INT32) :: i4tmp, snov, tdfree
 
@@ -1908,28 +1917,31 @@ END SUBROUTINE wtgpck
 SUBROUTINE wtptvl(Wdmsfl, Nval, Ltunit, Ltstep, Tdsfrc, Tsfill, Tolr, Qualfg, Rval, Tval, Tsptad, &
       & Gpedat, Compfg, Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, &
       & Curcmp, Curqua, Curdat, Dpos, Remtun, Remtst, Remval)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  writes all or part of a WDMS group into a WDMS timeseries data set
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Nval
-   INTEGER :: Wdmsfl
-   INTEGER :: Ltunit
-   INTEGER :: Ltstep
-   INTEGER :: Tdsfrc
+   INTEGER, INTENT(IN) :: Ltunit
+   INTEGER, INTENT(IN) :: Ltstep
+   INTEGER, INTENT(IN) :: Tdsfrc
    REAL, INTENT(IN) :: Tsfill
    REAL, INTENT(IN) :: Tolr
-   INTEGER :: Qualfg
+   INTEGER, INTENT(IN) :: Qualfg
    REAL, INTENT(IN), DIMENSION(Nval) :: Rval
-   INTEGER(KIND=INT32) :: Tval
+   INTEGER(KIND=INT32), INTENT(IN) :: Tval
    INTEGER, INTENT(IN) :: Tsptad
-   INTEGER, DIMENSION(6) :: Gpedat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Gpedat
    INTEGER, INTENT(IN) :: Compfg
-   INTEGER :: Currec
-   INTEGER :: Curbks
+   INTEGER, INTENT(INOUT) :: Currec
+   INTEGER, INTENT(INOUT) :: Curbks
    INTEGER, INTENT(INOUT) :: Curpos
    INTEGER(KIND=INT32), INTENT(INOUT) :: Curnov
    REAL, INTENT(INOUT) :: Curval
@@ -1938,7 +1950,7 @@ SUBROUTINE wtptvl(Wdmsfl, Nval, Ltunit, Ltstep, Tdsfrc, Tsfill, Tolr, Qualfg, Rv
    INTEGER, INTENT(INOUT) :: Curtun
    INTEGER, INTENT(INOUT) :: Curcmp
    INTEGER, INTENT(INOUT) :: Curqua
-   INTEGER, DIMENSION(6) :: Curdat
+   INTEGER, DIMENSION(6), INTENT(INOUT) :: Curdat
    INTEGER(KIND=INT32), INTENT(INOUT) :: Dpos
    INTEGER, INTENT(INOUT) :: Remtun
    INTEGER, INTENT(INOUT) :: Remtst
@@ -1979,7 +1991,6 @@ SUBROUTINE wtptvl(Wdmsfl, Nval, Ltunit, Ltstep, Tdsfrc, Tsfill, Tolr, Qualfg, Rv
    !  REMVAL - remaining data value across group border
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -2226,15 +2237,16 @@ END SUBROUTINE wtptvl
 
 
 SUBROUTINE wtnwbk(Wdmsfl, Currec, Curpos, Curbks)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  starts a new WDMS timeseries block, on a new record if req.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Currec
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(INOUT) :: Currec
    INTEGER, INTENT(INOUT) :: Curpos
    INTEGER, INTENT(OUT) :: Curbks
 
@@ -2245,7 +2257,6 @@ SUBROUTINE wtnwbk(Wdmsfl, Currec, Curpos, Curbks)
    !  CURBKS - starting position of current block within current record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -2285,23 +2296,23 @@ END SUBROUTINE wtnwbk
 
 
 SUBROUTINE wdtput(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Puts time series data into a WDM file.  This routine traps the
    !  problem with overwritting existing data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nval
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Delt
-   INTEGER, DIMENSION(6) :: Dates
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Delt
+   INTEGER, DIMENSION(6), INTENT(IN) :: Dates
+   INTEGER, INTENT(IN) :: Nval
    INTEGER, INTENT(IN) :: Dtovwr
-   INTEGER :: Qualfg
-   INTEGER :: Tunits
-   REAL, DIMENSION(Nval) :: Rval
-   INTEGER :: Retcod
+   INTEGER, INTENT(IN) :: Qualfg
+   INTEGER, INTENT(IN) :: Tunits
+   REAL, DIMENSION(Nval), INTENT(IN) :: Rval
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - watershed data management file unit number

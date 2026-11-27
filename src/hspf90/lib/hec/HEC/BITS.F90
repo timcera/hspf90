@@ -1,11 +1,8 @@
 SUBROUTINE bits(Iarray, Ibitno, Iset, Lget)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(8) :: IWds
-   INTEGER :: NCmw, NCpw
-   COMMON /words / NCmw, NCpw, IWds
    !
    ! Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 SUBROUTINE zcatit(Ifltab, Iunit, Lselca, Lcdcat, Cinstr, Lerr)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSCA.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssca_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

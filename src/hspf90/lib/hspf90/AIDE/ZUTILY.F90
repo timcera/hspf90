@@ -1,7 +1,8 @@
 !
 
 SUBROUTINE ztutor(Terifl, Iback, Group, Code, Scrcnt, Errflg, Donlog, Ilen, Inbuff)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  tutorial handling
@@ -29,7 +30,6 @@ SUBROUTINE ztutor(Terifl, Iback, Group, Code, Scrcnt, Errflg, Donlog, Ilen, Inbu
    !  INBUFF - current input record
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0, xlen, xpos, ylen, ypos
@@ -118,7 +118,7 @@ SUBROUTINE ztutor(Terifl, Iback, Group, Code, Scrcnt, Errflg, Donlog, Ilen, Inbu
          !        refresh screen
          CALL zrfrsh(i0)
       ELSE IF (pgroup == 0 .OR. (pgroup == Group .AND. pcode == Code) .OR. (Code == Iback .AND. &
-               Scrcnt > 0)&
+               Scrcnt > 0) &
                & ) THEN
          !        met desired response or backing up when allowed
          donfg = 1
@@ -179,7 +179,8 @@ END SUBROUTINE ztutor
 
 
 SUBROUTINE zrfrsh(Refopt)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  refresh all or part of screen
@@ -191,7 +192,6 @@ SUBROUTINE zrfrsh(Refopt)
    !  REFOPT - what to refresh - 0:all, 1:box1, 2:box2, 3:box3
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -244,8 +244,14 @@ END SUBROUTINE zrfrsh
 
 
 SUBROUTINE zmvmse(Mrow, Mcol, Nfld)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_response_state, ONLY: &
+         nans, &
+         zoplin, &
+         zopcol, &
+         zoplen
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  find field based on input from mouse
@@ -267,9 +273,6 @@ SUBROUTINE zmvmse(Mrow, Mcol, Nfld)
    !  screen control parameters
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CQRSP.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -329,7 +332,8 @@ END SUBROUTINE zmvmse
 
 
 SUBROUTINE zcmmse(Mcol, Ncmd)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  find command based on input from mouse
@@ -343,7 +347,6 @@ SUBROUTINE zcmmse(Mcol, Ncmd)
    !  NCMD   - 0:no match, > 0: matched live command
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 

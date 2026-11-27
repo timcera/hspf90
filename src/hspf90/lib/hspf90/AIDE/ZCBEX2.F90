@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE zcbex2(Zerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  dummy exit call backs

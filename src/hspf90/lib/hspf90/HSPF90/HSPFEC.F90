@@ -1,13 +1,14 @@
 SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the blocks which deal with time series
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxmlk
    INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
    INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(IN) :: Maxmlk
    INTEGER, INTENT(IN), DIMENSION(Maxmlk, 3) :: Mslinx
    INTEGER, INTENT(IN) :: Nmltbs
    INTEGER, INTENT(IN) :: Runwid
@@ -24,8 +25,6 @@ SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3 + + +
-
-   INCLUDE 'CRIN3.INC'
 
    !  + + + SAVES + + +
 
@@ -373,9 +372,9 @@ END SUBROUTINE timser
 
 
 SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Svolno, Sgrpn, &
-      & Smemn, Smemsb, Ssyst, Sgapst, Mfactr, Tran, Tvol, Tvolno, Topfst, Toplst, Tgrpn,&
+      & Smemn, Smemsb, Ssyst, Sgapst, Mfactr, Tran, Tvol, Tvolno, Topfst, Toplst, Tgrpn, &
       & Tmemn, Tmemsb, Tsyst, Agg, Amdst, Gtcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get an entry from time series blocks data structure.
@@ -383,12 +382,12 @@ SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Sv
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Tsbkcd
    INTEGER, INTENT(IN) :: Keynd
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Bgrp
-   INTEGER :: Key
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Bgrp
+   INTEGER, INTENT(INOUT) :: Key
+   INTEGER, INTENT(INOUT) :: Ecount
    CHARACTER(6), INTENT(INOUT) :: Svol
    INTEGER, INTENT(OUT) :: Svolno
    CHARACTER(6), INTENT(OUT) :: Sgrpn
@@ -396,7 +395,7 @@ SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Sv
    INTEGER, INTENT(INOUT), DIMENSION(2) :: Smemsb
    CHARACTER(4), INTENT(OUT) :: Ssyst
    CHARACTER(4), INTENT(OUT) :: Sgapst
-   REAL :: Mfactr
+   REAL, INTENT(INOUT) :: Mfactr
    CHARACTER(4), INTENT(OUT) :: Tran
    CHARACTER(6), INTENT(INOUT) :: Tvol
    INTEGER, INTENT(OUT) :: Tvolno
@@ -516,7 +515,7 @@ SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Sv
       Gtcod = 1
    ELSE IF (Tsbkcd == 2) THEN
       !         network
-      READ(ucibf, 99002, ERR=150) Svol, Svolno, Sgrpn, Smemn, csmsub, cmfact, Tran, Tvol, Topfst,&
+      READ(ucibf, 99002, ERR=150) Svol, Svolno, Sgrpn, Smemn, csmsub, cmfact, Tran, Tvol, Topfst, &
             & Toplst, Tgrpn, Tmemn, ctmsub
       99002 FORMAT(a6, i4, 2(1X, a6), 2A2, a10, a4, 1X, a6, 2(1X, i3), 2(1X, a6), 2A2)
       GOTO 200
@@ -532,7 +531,7 @@ SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Sv
       Gtcod = 2
    ELSE IF (Tsbkcd == 3) THEN
       !         external targets
-      READ(ucibf, 99003, ERR=250) Svol, Svolno, Sgrpn, Smemn, csmsub, cmfact, Tran, Tvol, Tvolno,&
+      READ(ucibf, 99003, ERR=250) Svol, Svolno, Sgrpn, Smemn, csmsub, cmfact, Tran, Tvol, Tvolno, &
             & Tmemn, ctmsub(1), Tsyst, Agg, Amdst
       99003 FORMAT(a6, i4, 2(1X, a6), 2A2, a10, a4, 1X, a6, i4, 1X, a6, a2, 3(1X, a4))
       GOTO 300
@@ -578,7 +577,7 @@ END SUBROUTINE gttmrc
 SUBROUTINE pschem(Msgfl, Messu, Maxopn, Opntab, Opst, Opnd, Svol, Svolno, Tvol, Tvolno, Area, &
       & Maxmlk, Mslinx, Nmltbs, Mslktb, Maxcnx, Ecount, Sgpnam, Smmnam, Smmsub, Mfct, &
       & Conv, Transf, Tgpnam, Tmmnam, Tmmsub, Numcon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Expand an entry in the schematic block by using either default
@@ -586,33 +585,33 @@ SUBROUTINE pschem(Msgfl, Messu, Maxopn, Opntab, Opst, Opnd, Svol, Svolno, Tvol, 
    !     user-defined connections from a mass link block
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Maxopn
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(IN) :: Maxopn
+   INTEGER, INTENT(IN), DIMENSION(20, Maxopn) :: Opntab
+   INTEGER, INTENT(IN) :: Opst
+   INTEGER, INTENT(IN) :: Opnd
+   CHARACTER(6), INTENT(IN) :: Svol
+   INTEGER, INTENT(IN) :: Svolno
+   CHARACTER(6), INTENT(IN) :: Tvol
+   INTEGER, INTENT(IN) :: Tvolno
+   REAL, INTENT(IN) :: Area
    INTEGER, INTENT(IN) :: Maxmlk
-   INTEGER :: Maxcnx
-   INTEGER :: Msgfl
-   INTEGER :: Messu
-   INTEGER, DIMENSION(20, Maxopn) :: Opntab
-   INTEGER :: Opst
-   INTEGER :: Opnd
-   CHARACTER(6) :: Svol
-   INTEGER :: Svolno
-   CHARACTER(6) :: Tvol
-   INTEGER :: Tvolno
-   REAL :: Area
    INTEGER, INTENT(IN), DIMENSION(Maxmlk, 3) :: Mslinx
    INTEGER, INTENT(IN) :: Nmltbs
-   INTEGER :: Mslktb
-   INTEGER :: Ecount
-   CHARACTER(6), DIMENSION(Maxcnx) :: Sgpnam
+   INTEGER, INTENT(IN) :: Mslktb
+   INTEGER, INTENT(IN) :: Maxcnx
+   INTEGER, INTENT(INOUT) :: Ecount
+   CHARACTER(6), INTENT(OUT), DIMENSION(Maxcnx) :: Sgpnam
    CHARACTER(6), INTENT(INOUT), DIMENSION(Maxcnx) :: Smmnam
-   INTEGER, DIMENSION(2, Maxcnx) :: Smmsub
-   REAL, DIMENSION(Maxcnx) :: Mfct
-   REAL, DIMENSION(Maxcnx) :: Conv
-   CHARACTER(4), DIMENSION(Maxcnx) :: Transf
-   CHARACTER(6), DIMENSION(Maxcnx) :: Tgpnam
+   INTEGER, INTENT(INOUT), DIMENSION(2, Maxcnx) :: Smmsub
+   REAL, INTENT(OUT), DIMENSION(Maxcnx) :: Mfct
+   REAL, INTENT(INOUT), DIMENSION(Maxcnx) :: Conv
+   CHARACTER(4), INTENT(OUT), DIMENSION(Maxcnx) :: Transf
+   CHARACTER(6), INTENT(OUT), DIMENSION(Maxcnx) :: Tgpnam
    CHARACTER(6), INTENT(INOUT), DIMENSION(Maxcnx) :: Tmmnam
-   INTEGER, DIMENSION(2, Maxcnx) :: Tmmsub
-   INTEGER :: Numcon
+   INTEGER, INTENT(INOUT), DIMENSION(2, Maxcnx) :: Tmmsub
+   INTEGER, INTENT(INOUT) :: Numcon
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MSGFL  - fortran unit number of message file
@@ -785,7 +784,9 @@ END SUBROUTINE pschem
 
 SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Ukeyst, Ukeynd, &
       & Trflag, Mxtstb, Ihmfg, Num, Delt, Unt, Grpn, Nts, Amdcd, Frc, Gapcd, Tabl, Tablr)
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     check and expand a reference to a group of time series or a
@@ -793,30 +794,30 @@ SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Uk
    !     trflag=1 if external target is being processed
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mxtstb
-   CHARACTER(6) :: Memn
-   INTEGER, DIMENSION(2) :: Memsb
-   CHARACTER(4) :: Syst
-   CHARACTER(4) :: Amdst
-   CHARACTER(4) :: Gapst
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
+   CHARACTER(6), INTENT(IN) :: Memn
+   INTEGER, INTENT(IN), DIMENSION(2) :: Memsb
+   CHARACTER(4), INTENT(INOUT) :: Syst
+   CHARACTER(4), INTENT(INOUT) :: Amdst
+   CHARACTER(4), INTENT(INOUT) :: Gapst
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Edatim
    CHARACTER(6), INTENT(IN) :: Vol
-   INTEGER :: Volno
-   INTEGER :: Ukeyst
-   INTEGER :: Ukeynd
-   INTEGER :: Trflag
-   INTEGER :: Ihmfg
-   INTEGER :: Num
-   INTEGER :: Delt
-   INTEGER :: Unt
+   INTEGER, INTENT(INOUT) :: Volno
+   INTEGER, INTENT(IN) :: Ukeyst
+   INTEGER, INTENT(IN) :: Ukeynd
+   INTEGER, INTENT(INOUT) :: Trflag
+   INTEGER, INTENT(IN) :: Mxtstb
+   INTEGER, INTENT(IN) :: Ihmfg
+   INTEGER, INTENT(INOUT) :: Num
+   INTEGER, INTENT(INOUT) :: Delt
+   INTEGER, INTENT(INOUT) :: Unt
    CHARACTER(6), INTENT(OUT) :: Grpn
-   INTEGER :: Nts
-   INTEGER :: Amdcd
-   INTEGER :: Frc
-   INTEGER :: Gapcd
-   INTEGER, DIMENSION(10, Mxtstb) :: Tabl
-   REAL, DIMENSION(10, Mxtstb) :: Tablr
+   INTEGER, INTENT(INOUT) :: Nts
+   INTEGER, INTENT(INOUT) :: Amdcd
+   INTEGER, INTENT(OUT) :: Frc
+   INTEGER, INTENT(INOUT) :: Gapcd
+   INTEGER, INTENT(INOUT), DIMENSION(10, Mxtstb) :: Tabl
+   REAL, INTENT(INOUT), DIMENSION(10, Mxtstb) :: Tablr
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MEMN   - ???
@@ -846,9 +847,6 @@ SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Uk
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3 + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
 
    !  + + + SAVES + + +
 
@@ -926,7 +924,7 @@ SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Uk
       !       seq
       IF (Trflag == 0) THEN
          !         sequential input - process it
-         CALL seqds(msgfl, messu, Memn, Memsb(1), Syst, Gapst, Volno, Ukeyst, Ukeynd, Mxtstb, Num,&
+         CALL seqds(msgfl, messu, Memn, Memsb(1), Syst, Gapst, Volno, Ukeyst, Ukeynd, Mxtstb, Num, &
                & Delt, Unt, Nts, Gapcd, Tabl, Tablr)
       ELSE
          !         sequential output not allowed
@@ -969,7 +967,7 @@ END SUBROUTINE extts
 
 
 SUBROUTINE rdmfac(Cmfact, Messu, Msgfl, Sclu, Ecount, Mfactr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PHCAT.INC'
 
    !  + + + PURPOSE + + +
@@ -978,10 +976,10 @@ SUBROUTINE rdmfac(Cmfact, Messu, Msgfl, Sclu, Ecount, Mfactr)
 
    !  + + + DUMMY ARGUMENTS + + +
    CHARACTER(10), INTENT(IN) :: Cmfact
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(INOUT) :: Ecount
    REAL, INTENT(INOUT) :: Mfactr
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -993,7 +991,6 @@ SUBROUTINE rdmfac(Cmfact, Messu, Msgfl, Sclu, Ecount, Mfactr)
    !     MFACTR - time series multiplication factor
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHCAT.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0, i1, i10

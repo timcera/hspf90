@@ -1,6 +1,6 @@
 !
 PROGRAM hspfbat
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Batch HSPF, file management and system dependent stuff here,

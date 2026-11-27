@@ -1,5 +1,5 @@
 !
-SUBROUTINE prwmxo(Messfl, Wdmsfl, Dsn, Ltbnam, Ltbind, Allfg, Outfl, Lsttyp, Asscfg, Amsfil, Ilin,&
+SUBROUTINE prwmxo(Messfl, Wdmsfl, Dsn, Ltbnam, Ltbind, Allfg, Outfl, Lsttyp, Asscfg, Amsfil, Ilin, &
       & Retcod)
    IMPLICIT NONE
 

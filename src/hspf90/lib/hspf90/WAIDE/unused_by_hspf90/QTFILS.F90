@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE optout(Messfl, Wndnam, Torf, Lines, Width, Fout, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -96,7 +96,7 @@ END SUBROUTINE optout
 
 
 SUBROUTINE reopen(Messfl, Sclu, Sgrp1, Sgrp2, Fout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -183,7 +183,7 @@ END SUBROUTINE reopen
 
 
 SUBROUTINE stflop(Messfl, Sclu, Sgrp, Fout, Newfil, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

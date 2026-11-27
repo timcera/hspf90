@@ -1,6 +1,10 @@
 SUBROUTINE osuper(Files, Retcod)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_osup_state, ONLY: &
+         osupm
+   USE hspf_scratch_cmosv, ONLY: &
+         maxosv, &
+         osv
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This module is the operations supervisor.  it calls the various
@@ -19,10 +23,6 @@ SUBROUTINE osuper(Files, Retcod)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION OSV + + +
-
-   INCLUDE 'CMOSV.INC'
-   INCLUDE 'CMPAD.INC'
-   INCLUDE 'COSUPM.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0, i1, i11, i2, i4, i5, i6, i8, i9
@@ -49,7 +49,7 @@ SUBROUTINE osuper(Files, Retcod)
          & (inginf(4), wlast), (inginf(5), delt), (inginf(6), nopns), (inginf(7), runwid), &
          & (inginf(8), exupfg), (inginf(9), extwid)
 
-   EQUIVALENCE(opinf(1), omcode), (opinf(2), optno), (opinf(3), tsgkst), (opinf(4), tsgknd)&
+   EQUIVALENCE(opinf(1), omcode), (opinf(2), optno), (opinf(3), tsgkst), (opinf(4), tsgknd) &
          & , (opinf(5), tspkst), (opinf(6), tspknd), (opinf(7), osvkst), (opinf(8), osvknd)
 
    !  + + + FUNCTIONS + + +

@@ -1,5 +1,5 @@
 SUBROUTINE qfclos(Ifl, I)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

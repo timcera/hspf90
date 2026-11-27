@@ -1,5 +1,5 @@
 SUBROUTINE zfpn(Ca, Na, Cb, Nb, Cc, Nc, Cd, Nd, Ce, Ne, Cf, Nf, Cpath, Npath)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE gscr(Wkid, Ci, Cr, Cg, Cb)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -22,7 +22,7 @@ END SUBROUTINE gscr
 
 
 SUBROUTINE gstxci(Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -39,7 +39,7 @@ END SUBROUTINE gstxci
 
 
 SUBROUTINE gsasf(Lasf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -57,7 +57,7 @@ END SUBROUTINE gsasf
 
 
 SUBROUTINE gsfaci(Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -74,7 +74,7 @@ END SUBROUTINE gsfaci
 
 
 SUBROUTINE gsmksc(Mszsf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -91,7 +91,7 @@ END SUBROUTINE gsmksc
 
 
 SUBROUTINE gstxp(Txp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -108,7 +108,7 @@ END SUBROUTINE gstxp
 
 
 SUBROUTINE gtx(Px, Py, Chars)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -127,7 +127,7 @@ END SUBROUTINE gtx
 
 
 SUBROUTINE gswn(Tnr, Xmin, Xmax, Ymin, Ymax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -148,7 +148,7 @@ END SUBROUTINE gswn
 
 
 SUBROUTINE gqln(Errind, Ltype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -167,7 +167,7 @@ END SUBROUTINE gqln
 
 
 SUBROUTINE gqchh(Errind, Chh)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -185,7 +185,7 @@ END SUBROUTINE gqchh
 
 
 SUBROUTINE gqcf(Wtype, Errind, Ncoli, Cola, Npci)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -206,7 +206,7 @@ END SUBROUTINE gqcf
 
 
 SUBROUTINE gqdsp(Devcod, Err, Dcunit, Rx, Ry, Lx, Ly)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -229,7 +229,7 @@ END SUBROUTINE gqdsp
 
 
 SUBROUTINE gselnt(Tnr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -247,7 +247,7 @@ END SUBROUTINE gselnt
 
 
 SUBROUTINE gfa(N, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -266,7 +266,7 @@ END SUBROUTINE gfa
 
 
 SUBROUTINE gacwk(Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -283,7 +283,7 @@ END SUBROUTINE gacwk
 
 
 SUBROUTINE grqlc(Wkid, Lcdnr, Stat, Tnr, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -305,7 +305,7 @@ END SUBROUTINE grqlc
 
 
 SUBROUTINE gsfai(Index)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -322,7 +322,7 @@ END SUBROUTINE gsfai
 
 
 SUBROUTINE gsfais(Ints)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -339,7 +339,7 @@ END SUBROUTINE gsfais
 
 
 SUBROUTINE gsfasi(Styli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -356,7 +356,7 @@ END SUBROUTINE gsfasi
 
 
 SUBROUTINE gswkwn(Wkid, Xmin, Xmax, Ymin, Ymax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -378,7 +378,7 @@ END SUBROUTINE gswkwn
 
 
 SUBROUTINE gqchxp(Errind, Chxp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -396,7 +396,7 @@ END SUBROUTINE gqchxp
 
 
 SUBROUTINE gqlwsc(Errind, Lwidth)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -415,7 +415,7 @@ END SUBROUTINE gqlwsc
 
 
 SUBROUTINE gqpmci(Errind, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -433,7 +433,7 @@ END SUBROUTINE gqpmci
 
 
 SUBROUTINE gschh(Chh)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -460,7 +460,7 @@ END SUBROUTINE gschh
 
 
 SUBROUTINE gswkvp(Wkid, Xmin, Xmax, Ymin, Ymax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -481,7 +481,7 @@ END SUBROUTINE gswkvp
 
 
 SUBROUTINE gqtxfp(Errind, Font, Prec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -500,7 +500,7 @@ END SUBROUTINE gqtxfp
 
 
 SUBROUTINE gqmksc(Errind, Mszsf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -518,7 +518,7 @@ END SUBROUTINE gqmksc
 
 
 SUBROUTINE gopwk(Wkid, Conid, Wtype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -538,7 +538,7 @@ END SUBROUTINE gopwk
 
 
 SUBROUTINE gqplci(Errind, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -556,7 +556,7 @@ END SUBROUTINE gqplci
 
 
 SUBROUTINE gsln(Ltyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -573,7 +573,7 @@ END SUBROUTINE gsln
 
 
 SUBROUTINE gqtxx(Wkid, Px, Py, Str, Errind, Cpx, Cpy, Txexpx, Txexpy)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -600,7 +600,7 @@ END SUBROUTINE gqtxx
 
 
 SUBROUTINE gclwk(Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -618,7 +618,7 @@ END SUBROUTINE gclwk
 
 
 SUBROUTINE gclks
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !     + + + PURPOSE + + +
    !     stop working with GKS
@@ -626,7 +626,7 @@ END SUBROUTINE gclks
 
 
 SUBROUTINE gslwsc(Lwid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -643,7 +643,7 @@ END SUBROUTINE gslwsc
 
 
 SUBROUTINE gclrwk(Wkid, Cofl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -661,7 +661,7 @@ END SUBROUTINE gclrwk
 
 
 SUBROUTINE gqacwk(N, Errind, Ol, Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -681,7 +681,7 @@ END SUBROUTINE gqacwk
 
 
 SUBROUTINE gqwks(Wkid, Errind, State)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -700,7 +700,7 @@ END SUBROUTINE gqwks
 
 
 SUBROUTINE gsplci(Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -717,7 +717,7 @@ END SUBROUTINE gsplci
 
 
 SUBROUTINE gspmci(Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -734,7 +734,7 @@ END SUBROUTINE gspmci
 
 
 SUBROUTINE gqops(Opsta)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -751,7 +751,7 @@ END SUBROUTINE gqops
 
 
 SUBROUTINE gdawk(Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -769,7 +769,7 @@ END SUBROUTINE gdawk
 
 
 SUBROUTINE gsvp(Tnr, Xmin, Xmax, Ymin, Ymax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -793,7 +793,7 @@ END SUBROUTINE gsvp
 
 
 SUBROUTINE gschxp(Chxp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -810,7 +810,7 @@ END SUBROUTINE gschxp
 
 
 SUBROUTINE gopks(Errfil, Bufa)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -828,7 +828,7 @@ END SUBROUTINE gopks
 
 
 SUBROUTINE gesc(Fctid, Lidr, Idr, Modr, Lodr, Odr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -850,7 +850,7 @@ END SUBROUTINE gesc
 
 
 SUBROUTINE gqchsp(Errind, Chsp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -868,7 +868,7 @@ END SUBROUTINE gqchsp
 
 
 SUBROUTINE gschsp(Chsp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -886,7 +886,7 @@ END SUBROUTINE gschsp
 
 
 SUBROUTINE gpl(N, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -905,7 +905,7 @@ END SUBROUTINE gpl
 
 
 SUBROUTINE gschup(Chux, Chuy)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -923,7 +923,7 @@ END SUBROUTINE gschup
 
 
 SUBROUTINE gstxal(Txalh, Txalv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -941,7 +941,7 @@ END SUBROUTINE gstxal
 
 
 SUBROUTINE gstxfp(Font, Prec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -959,7 +959,7 @@ END SUBROUTINE gstxfp
 
 
 SUBROUTINE gqfais(Errind, Ints)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -978,7 +978,7 @@ END SUBROUTINE gqfais
 
 
 SUBROUTINE gqfaci(Errind, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -997,7 +997,7 @@ END SUBROUTINE gqfaci
 
 
 SUBROUTINE ginlc(Wkid, Lcdnr, Tnr, Ipx, Ipy, Pet, Xmin, Xmax, Ymin, Ymax, Ldr, Datrec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1025,7 +1025,7 @@ END SUBROUTINE ginlc
 
 
 SUBROUTINE gsclip(Clsw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

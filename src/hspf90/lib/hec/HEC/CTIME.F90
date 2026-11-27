@@ -1,5 +1,5 @@
 SUBROUTINE ctimex(Carray)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

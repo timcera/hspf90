@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE inwiox(intflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    !
    ! Dummy argument declarations
@@ -30,7 +30,7 @@ END SUBROUTINE inwiox
 
 
 SUBROUTINE insvts(wdmfl, dsn, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    !
    ! Dummy argument declarations
@@ -81,7 +81,7 @@ SUBROUTINE insvts(wdmfl, dsn, retc)
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(1X, "Warning:  problem writing to wdm file    (insvts)", /, 1X, &
-            "            dsn =",&
+            "            dsn =", &
             & i5, /, 1X, "          start =", i5, 5I3, /, 1X, "           nval =", i5, /, 1X, &
             &"           retc =", i5)
    END IF
@@ -90,7 +90,7 @@ END SUBROUTINE insvts
 
 
 SUBROUTINE infree(wdmfl, dstype, dsn, dsninc, dsnf, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -211,7 +211,7 @@ END SUBROUTINE infree
 
 
 SUBROUTINE wdtptq(wdmfl, dsn, delt, date, nval, dtovwr, qual, tunits, valu, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

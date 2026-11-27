@@ -1,6 +1,6 @@
 SUBROUTINE addtim(Dmin, Nday, Pivl, Pyrend, Datim, Pivlno, Ndays, Nxtmon, Hrfg, Dayfg, Edayfg, &
       & Emonfg, Epyrfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Add a specified interval (day/hour/min) to a given date/time to
@@ -145,7 +145,7 @@ END SUBROUTINE addtim
 !     1.2.10
 
 FUNCTION daymnh(Yr, Mon, Ndamon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find the no. of days in a given year and month, allowing for the
@@ -211,16 +211,16 @@ END FUNCTION daymnh
 !     1.2.22
 
 SUBROUTINE diftim(Sdatim, Edatim, Ndamon, Difmin)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find the difference, in minutes, between an ending and a starting
    !     date/time (both given in internal format)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
-   INTEGER, DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
    INTEGER, INTENT(INOUT) :: Difmin
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -288,7 +288,7 @@ END SUBROUTINE diftim
 !     1.2.21
 
 FUNCTION dypmon(Year, Mon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Return days per month
@@ -347,17 +347,17 @@ END FUNCTION dypmon
 !     3.01.3
 
 SUBROUTINE endate(Ndamon, Messu, Msgfl, Ecount, Edatim)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check that a supplied ending date/time is valid and convert it to
    !     internal form
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(12) :: Ndamon
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT), DIMENSION(5) :: Edatim
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -470,7 +470,7 @@ END SUBROUTINE endate
 
 
 SUBROUTINE hdatin(Yr, Mon, Day, Hr, Min)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     convert date to hspf internal format
@@ -541,7 +541,7 @@ END SUBROUTINE hdatin
 !     1.2.15
 
 SUBROUTINE exdate(Idatim, Exdat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a date/time from internal to standard external format.
@@ -589,14 +589,14 @@ END SUBROUTINE exdate
 !     4.1.07
 
 SUBROUTINE fdatim(Time, Year, Tyrend, Datim)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find date/time from time
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Time
-   INTEGER :: Year
+   INTEGER, INTENT(IN) :: Year
    INTEGER, INTENT(IN) :: Tyrend
    INTEGER, INTENT(OUT), DIMENSION(5) :: Datim
 
@@ -699,7 +699,7 @@ END SUBROUTINE fdatim
 !     3.5.8.1.1
 
 SUBROUTINE firint(Dt, Start, Strint)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute the date/time,strint, of the interval of length dt
@@ -784,7 +784,7 @@ END SUBROUTINE firint
 !     1.2.18
 
 SUBROUTINE lpyear(Year, Lpyrfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Returns a leap year flag, lpyrfg, that is on if the year is a
@@ -842,17 +842,17 @@ END SUBROUTINE lpyear
 !     3.01.2
 
 SUBROUTINE stdate(Ndamon, Messu, Msgfl, Ecount, Sdatim)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check that a supplied starting date/time is valid and convert it
    !     to internal form.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(12) :: Ndamon
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT), DIMENSION(5) :: Sdatim
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -965,7 +965,7 @@ END SUBROUTINE stdate
 !     1.2.19
 
 SUBROUTINE tdif(Byri, Yri, Mni, Dyi, Diff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute difference in minutes from the start of
@@ -1026,14 +1026,14 @@ END SUBROUTINE tdif
 
 
 SUBROUTINE timhtw(Messu, Msgfl, Datim)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert hspf internal time to wdms time
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
    INTEGER, INTENT(INOUT), DIMENSION(6) :: Datim
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1089,7 +1089,7 @@ END SUBROUTINE timhtw
 !     3.01.1
 
 SUBROUTINE yrmins(Datim, Ndamon, Yroff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find the offset (in mins) of a given date/time from the start of
@@ -1097,7 +1097,7 @@ SUBROUTINE yrmins(Datim, Ndamon, Yroff)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN), DIMENSION(5) :: Datim
-   INTEGER, DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
    INTEGER, INTENT(INOUT) :: Yroff
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1149,14 +1149,14 @@ END SUBROUTINE yrmins
 !     3.5.8.03
 
 SUBROUTINE yroff(Datim, Toff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute offset in minutes from start of calendar year
    !     given by datim(1) to the date/time given by datim
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    INTEGER, INTENT(INOUT) :: Toff
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1191,15 +1191,15 @@ END SUBROUTINE yroff
 
 
 SUBROUTINE tdifx(Byri, Datei, Diff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute difference in minutes from the start of
    !     the base year until the start of the given date
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Byri
-   INTEGER, DIMENSION(5) :: Datei
+   INTEGER, INTENT(IN) :: Byri
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datei
    INTEGER, INTENT(INOUT) :: Diff
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1235,15 +1235,16 @@ END SUBROUTINE tdifx
 
 
 SUBROUTINE mjdate(Exdat, Jtime, Dyfrac)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert external format integer date to modified julian date and
    !     fraction of the day.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(5) :: Exdat
+   INTEGER, INTENT(IN), DIMENSION(5) :: Exdat
    REAL(KIND=REAL64), INTENT(OUT) :: Jtime
    REAL(KIND=REAL64), INTENT(INOUT) :: Dyfrac
 

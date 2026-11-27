@@ -1,7 +1,7 @@
 !
 
 FUNCTION cnvtdg(Latlng)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

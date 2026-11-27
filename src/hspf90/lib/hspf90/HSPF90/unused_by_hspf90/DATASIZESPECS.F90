@@ -1,5 +1,5 @@
 MODULE datasizespecs
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

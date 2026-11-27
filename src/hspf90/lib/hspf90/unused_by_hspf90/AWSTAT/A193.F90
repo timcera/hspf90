@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE pra193(Messfl, Wdmfl, Igr, Apnam, Dsncnt, Dsnbmx, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -21,7 +21,7 @@ SUBROUTINE pra193(Messfl, Wdmfl, Igr, Apnam, Dsncnt, Dsnbmx, Dsnbuf)
    CHARACTER(64) :: flname
    CHARACTER(8), DIMENSION(1) :: lpthnm
    CHARACTER(8) :: pthnam
-   EXTERNAL anprgt, getfun, gpdevc, gpinit, lgpfit, pdnplt, praopt, prntxt, prwmse, qfclos, qresp,&
+   EXTERNAL anprgt, getfun, gpdevc, gpinit, lgpfit, pdnplt, praopt, prntxt, prwmse, qfclos, qresp, &
          & zwnsop
    !
    ! End of declarations
@@ -146,7 +146,7 @@ END SUBROUTINE pra193
 
 SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Logarh, Chgdat, &
       & Nbyr, Neyr, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PA193.INC'
    !
    ! Dummy argument declarations
@@ -295,7 +295,7 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          !         n-day flow statistics
          WRITE(Fprt, 99004) month(nsm), nsd, month(nem), ned, Nbyr, Neyr
          99004 FORMAT(15X, a9, 1X, i2, " - start of season", /, 15X, a9, 1X, i2, &
-               " - end of season", /,&
+               " - end of season", /, &
                & 15X, i5, " -", i5, " - time period")
          IF (ilh == 1) THEN
             !           high flow
@@ -316,8 +316,8 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          99008 FORMAT(15X, i6, "-month", " - parameter")
       END IF
       WRITE(Fprt, 99009) npos, nzi, nneg, (y(i), i = 1, npos)
-      99009 FORMAT(15X, 9X, i3, " - non-zero values", /, 15X, 9X, i3, " - zero values", /, 15X, 9X, &
-            i3,&
+      99009 FORMAT(15X, 9X, i3, " - non-zero values", /, 15X, 9X, i3, " - zero values", /, 15X, 9X,&
+            i3, &
             &" - negative values (ignored)", //, (5X, 5F12.3))
 
       IF (npos < 3) THEN
@@ -521,7 +521,7 @@ END SUBROUTINE lgpfit
 
 
 SUBROUTINE lgpst1(Fprt, Y, Logarh, N, Xbar, Var, Std, Skew, Seskew, Scc, Cvr, X, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PA193.INC'
    !
    ! Dummy argument declarations
@@ -668,9 +668,9 @@ SUBROUTINE lgpst1(Fprt, Y, Logarh, N, Xbar, Var, Std, Skew, Seskew, Scc, Cvr, X,
 END SUBROUTINE lgpst1
 
 
-SUBROUTINE lgpst2(N, Nzi, Numons, Nqs, Xbar, Std, Skew, Logarh, Ilh, Se, C, Ccpa, P, Q, Adp, Qnew,&
+SUBROUTINE lgpst2(N, Nzi, Numons, Nqs, Xbar, Std, Skew, Logarh, Ilh, Se, C, Ccpa, P, Q, Adp, Qnew, &
       & Ri, Rsout, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -897,7 +897,7 @@ END SUBROUTINE lgpst2
 
 SUBROUTINE lgpplt(Messfl, Sclu, Statn, N, Nzi, Nmdays, Logarh, Ilh, Nsm, Nem, C, Ccpa, Se, X, &
       & Devtyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PA193.INC'
    !
    ! Dummy argument declarations
@@ -929,7 +929,7 @@ SUBROUTINE lgpplt(Messfl, Sclu, Statn, N, Nzi, Nmdays, Logarh, Ilh, Nsm, Nem, C,
    CHARACTER(8), DIMENSION(1) :: lpthnm
    REAL, DIMENSION(MXYRS) :: sz
    CHARACTER(8), DIMENSION(2) :: wndnam
-   EXTERNAL anprgt, fplot, getfun, gettxt, ggatxb, ggmtfl, gplbxb, pdnplt, pltone, proplt, pstupw,&
+   EXTERNAL anprgt, fplot, getfun, gettxt, ggatxb, ggmtfl, gplbxb, pdnplt, pltone, proplt, pstupw, &
          & qresp, rank, ranklw, zwnsop
    !
    ! End of declarations

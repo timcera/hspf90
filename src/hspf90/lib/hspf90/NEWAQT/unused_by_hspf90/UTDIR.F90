@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE tsdrre(Wdmsfl, Datopt, Dostus)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -12,7 +12,7 @@ SUBROUTINE tsdrre(Wdmsfl, Datopt, Dostus)
    !
    ! Local variable declarations
    !
-   INTEGER :: barcnt, dsfrec, dsn, dstype, i, i0, i6, j, jpos, ldsn, lwdmfl, retcod, saind, salen,&
+   INTEGER :: barcnt, dsfrec, dsn, dstype, i, i0, i6, j, jpos, ldsn, lwdmfl, retcod, saind, salen, &
          & status
    CHARACTER(1), DIMENSION(12) :: ctmp1
    CHARACTER(8) :: ctmp8
@@ -206,7 +206,7 @@ END SUBROUTINE tsdrre
 
 
 SUBROUTINE tsebse(Tsbds)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -234,7 +234,7 @@ END SUBROUTINE tsebse
 
 
 SUBROUTINE tsdspc(Dsn, Lscenm, Lrchnm, Lconnm, Tu, Ts, Sdate, Edate, Grpsiz)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -326,7 +326,7 @@ END SUBROUTINE tsdspc
 
 
 SUBROUTINE tsespc(Spsen, Sploc, Spcon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -360,7 +360,7 @@ END SUBROUTINE tsespc
 
 
 SUBROUTINE tsespa(Spava)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -388,7 +388,7 @@ END SUBROUTINE tsespa
 
 
 SUBROUTINE tsparf(Parfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -418,7 +418,7 @@ END SUBROUTINE tsparf
 
 
 SUBROUTINE tsdsm(Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -522,7 +522,7 @@ END SUBROUTINE tsdsm
 
 
 SUBROUTINE tsdsma(Basdsn, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -593,7 +593,7 @@ END SUBROUTINE tsdsma
 
 
 SUBROUTINE tsdsmd
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Local variable declarations
@@ -631,7 +631,7 @@ END SUBROUTINE tsdsmd
 
 
 SUBROUTINE tsdscl(Messfl, Adfg, Dlfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -710,7 +710,7 @@ END SUBROUTINE tsdscl
 
 
 SUBROUTINE tsdsvl(Wdmsfl, Mxloc, Dostus, Ucipth, Nloc, Lat, Lng, Mkstat, Lcid, Lcname, Clocid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -975,7 +975,7 @@ END SUBROUTINE tsdsvl
 
 
 SUBROUTINE tsiden(Locid, Nmatch, Connam, Scennm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1039,7 +1039,7 @@ END SUBROUTINE tsiden
 
 
 SUBROUTINE tsretn(Dsn, Csen, Cloc, Ccon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1076,7 +1076,7 @@ END SUBROUTINE tsretn
 
 
 SUBROUTINE tsaput(Dsn, Csen, Cloc, Ccon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1115,7 +1115,7 @@ END SUBROUTINE tsaput
 
 
 SUBROUTINE tsdsac(Dsn, Actflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1149,7 +1149,7 @@ END SUBROUTINE tsdsac
 
 
 SUBROUTINE tsdsas(Dsn, Actflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1179,7 +1179,7 @@ END SUBROUTINE tsdsas
 
 
 SUBROUTINE tsdslc(Dsn, Locid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1209,7 +1209,7 @@ END SUBROUTINE tsdslc
 
 
 SUBROUTINE gtadsn(Mxdsn, Ndsn, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    !
    ! Dummy argument declarations
@@ -1296,7 +1296,7 @@ END SUBROUTINE gtadsn
 
 
 SUBROUTINE tsdssc(Old, Dsn, Sennam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1337,7 +1337,7 @@ END SUBROUTINE tsdssc
 
 
 SUBROUTINE tsdsgn(Wdmsfl, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1466,7 +1466,7 @@ END SUBROUTINE tsdsgn
 
 
 SUBROUTINE tsdsav(Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1521,7 +1521,7 @@ END SUBROUTINE tsdsav
 
 
 SUBROUTINE tsdsex(Dsn, Exflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1555,7 +1555,7 @@ END SUBROUTINE tsdsex
 
 
 SUBROUTINE tsdsct(Lntloc, Lntsen, Lntcon, Lntdsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations
@@ -1592,7 +1592,7 @@ END SUBROUTINE tsdsct
 
 
 SUBROUTINE tsdsun(Lunloc, Lunsen, Luncon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSDIR.INC'
    !
    ! Dummy argument declarations

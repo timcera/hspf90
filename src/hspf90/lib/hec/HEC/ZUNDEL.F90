@@ -1,11 +1,11 @@
 SUBROUTINE zundel(Ifltab, Cpath, Npath, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdsslz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -77,8 +77,8 @@ SUBROUTINE zundel(Ifltab, Cpath, Npath, Istat)
          !     Make sure the status flag is set to delete
          IF (IPnbin(JPnbin + KBstat)/=2) THEN
             IF (MLevel >= 2) WRITE(MUnit, 99002) Ifltab(KUnit), Cpath(1:Npath)
-            99002 FORMAT(" -----DSS***ZUNDEL Unit", i4, ":  Record Already Exists;", /&
-                  " Pathname: "&
+            99002 FORMAT(" -----DSS***ZUNDEL Unit", i4, ":  Record Already Exists;", / &
+                  " Pathname: " &
                   , a)
             Istat = 2
             GOTO 100
@@ -119,7 +119,7 @@ SUBROUTINE zundel(Ifltab, Cpath, Npath, Istat)
 
          !     That record was not found!
          IF (MLevel >= 2) WRITE(MUnit, 99004) Ifltab(KUnit), Cpath(1:Npath)
-         99004 FORMAT(" -----DSS***ZUNDEL Unit", i4, ":  Unable to Find Record;", /&
+         99004 FORMAT(" -----DSS***ZUNDEL Unit", i4, ":  Unable to Find Record;", / &
                " Pathname: ", a)
          Istat = 1
 

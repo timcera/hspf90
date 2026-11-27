@@ -1,5 +1,5 @@
 FUNCTION lgtner(X, Y, Tol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

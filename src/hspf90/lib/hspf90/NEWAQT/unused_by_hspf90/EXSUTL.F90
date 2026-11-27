@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE hsxini(Mxsite, Isubjc, Rertrm, Statdn, Rhsdt1)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXSEG.INC'
    !
@@ -167,11 +167,11 @@ END SUBROUTINE hsxini
 
 
 SUBROUTINE hsxget(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Emfg, Plclr, Plntyp, &
-      & Psymbl, Ppatrn, Arhlog, Mapcov, Rlat, Rlng, Ucipth, Ivar, Rparm1, Rparm2, Rderr,&
+      & Psymbl, Ppatrn, Arhlog, Mapcov, Rlat, Rlng, Ucipth, Ivar, Rparm1, Rparm2, Rderr, &
       & Varcnt, Uncald, Rchnge, Rerror, Ipctfg, Isubjc, Rertrm, Nstats, Stat1, Sitenm, &
       & Calinm, Barea, Nsite, Cursit, Datcnt, Nwdm, Dcnvfg, Ststrm, Enstrm, Statdn, &
       & Sitnam, Pltpre, Lwdid, Lwdnam, Ccal, Dsn, Tcnv, Rhsdt1, Nanal, Adsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXSEG.INC'
    INCLUDE 'PMXWIN.INC'
@@ -623,11 +623,11 @@ END SUBROUTINE hsxget
 
 
 SUBROUTINE hsxput(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Plclr, Plntyp, Psymbl, &
-      & Ppatrn, Arhlog, Mapcov, Rlat, Rlng, Ucipth, Ivar, Rparm1, Rparm2, Rderr, Varcnt,&
+      & Ppatrn, Arhlog, Mapcov, Rlat, Rlng, Ucipth, Ivar, Rparm1, Rparm2, Rderr, Varcnt, &
       & Uncald, Rchnge, Rerror, Ipctfg, Isubjc, Rertrm, Nstats, Stat1, Sitenm, Calinm, &
       & Barea, Nsite, Cursit, Datcnt, Nwdm, Dcnvfg, Ststrm, Enstrm, Statdn, Sitnam, &
       & Pltpre, Lwdid, Lwdnam, Ccal, Nanal, Adsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXWIN.INC'
    !
@@ -936,7 +936,7 @@ SUBROUTINE hsxput(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Plclr
       DO i = 1, nseg
          !         write map segment details
          CALL getseg(j, i, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, idsn, wid1, wid2, wid3)
-         WRITE(Ifl, 99021, ERR=100) atmaj, atmin, clr1, clr2, clr3, idsn, rmin, rmax, wid1, wid2,&
+         WRITE(Ifl, 99021, ERR=100) atmaj, atmin, clr1, clr2, clr3, idsn, rmin, rmax, wid1, wid2, &
                & wid3
          99021 FORMAT(6I5, 5F10.3)
       END DO
@@ -963,7 +963,7 @@ END SUBROUTINE hsxput
 
 
 SUBROUTINE exsnew(Nstats, Rchnge, Rerror, Ivar, Dcnvfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1014,7 +1014,7 @@ END SUBROUTINE exsnew
 
 SUBROUTINE cmstrm(Start, Enddt, Nstrm, Lstrm, Fstrm, Bufmax, Yx, Ts, Tu, Nvals, Indx, Cstrm, &
       & Ststrm, Enstrm, Trstrm, Strmpk, Avstvl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

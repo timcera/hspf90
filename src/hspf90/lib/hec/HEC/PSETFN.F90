@@ -1,10 +1,9 @@
 SUBROUTINE psetfn(Cinkey, Cstrng, Nstrng)
-   IMPLICIT NONE
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PINT.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PLFLAG.H'
+   USE hec_pchar_state
+   USE hec_pint_state
+   USE hec_pnums_state
+   USE hec_pfiles_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

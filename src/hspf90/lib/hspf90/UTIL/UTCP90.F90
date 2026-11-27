@@ -1,8 +1,8 @@
 !
 
 SUBROUTINE copyd(Len, Zip, X)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Copy the double precision array ZIP of size LEN
@@ -42,7 +42,7 @@ END SUBROUTINE copyd
 
 
 SUBROUTINE copyi(Len, Zip, X)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Copy the integer array ZIP of size LEN to
@@ -82,7 +82,7 @@ END SUBROUTINE copyi
 
 
 SUBROUTINE copyr(Len, Zip, X)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Copy the real array ZIP of size LEN to the
@@ -122,7 +122,7 @@ END SUBROUTINE copyr
 
 
 SUBROUTINE zipc(Len, Zip, X)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -151,8 +151,8 @@ END SUBROUTINE zipc
 
 
 SUBROUTINE zipd(Len, Zip, X)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Fill the double precision array X of size LEN
@@ -192,7 +192,7 @@ END SUBROUTINE zipd
 
 
 SUBROUTINE zipi(Len, Zip, X)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Fill the integer array X of size LEN with
@@ -232,7 +232,7 @@ END SUBROUTINE zipi
 
 
 SUBROUTINE zipr(Len, Zip, X)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Fill the real array X of size LEN with the

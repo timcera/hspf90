@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE sgwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf, Cscenm, Clocnm, Cconnm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -242,7 +242,7 @@ END SUBROUTINE sgwmtt
 
 
 SUBROUTINE sgspec(Messfl, Sclu, Dsncnt, Dsnbuf, Sigdig, Deciml, Title)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -344,9 +344,9 @@ SUBROUTINE sgspec(Messfl, Sclu, Dsncnt, Dsnbuf, Sigdig, Deciml, Title)
 END SUBROUTINE sgspec
 
 
-SUBROUTINE sgwtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decpla, Title, Flowfg,&
+SUBROUTINE sgwtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decpla, Title, Flowfg, &
       & Cscenm, Clocnm, Cconnm, Dtran)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

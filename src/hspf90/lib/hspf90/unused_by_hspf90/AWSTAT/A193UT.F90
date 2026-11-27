@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ranklw(N, X)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PA193.INC'
    !
    ! Dummy argument declarations
@@ -68,7 +68,7 @@ END SUBROUTINE ranklw
 
 
 SUBROUTINE rank(N, X)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PA193.INC'
    !
    ! Dummy argument declarations
@@ -133,7 +133,7 @@ END SUBROUTINE rank
 
 
 SUBROUTINE fillp(Plus)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -359,7 +359,7 @@ END SUBROUTINE fillp
 
 
 SUBROUTINE filln(Fneg)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -585,7 +585,7 @@ END SUBROUTINE filln
 
 
 SUBROUTINE fillgn(Gn)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -625,7 +625,7 @@ END SUBROUTINE fillgn
 
 
 SUBROUTINE fillgp(Gp)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -661,7 +661,7 @@ END SUBROUTINE fillgp
 
 
 SUBROUTINE inters(Skew, Plus, Gp, Fk, K)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -710,7 +710,7 @@ END SUBROUTINE inters
 
 
 SUBROUTINE intern(Skew, Fneg, Gn, Fk, K)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -763,7 +763,7 @@ END SUBROUTINE intern
 
 
 SUBROUTINE fillpl(Sp)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -801,7 +801,7 @@ END SUBROUTINE fillpl
 
 
 SUBROUTINE cpa193(Xin, N, N0, N1, Xout)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -897,7 +897,7 @@ END SUBROUTINE cpa193
 
 
 SUBROUTINE calcqp(Logarh, Ilh, C, Qcpa, Nzi, Numons, Nqs, Se, Q, Qnew, P)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

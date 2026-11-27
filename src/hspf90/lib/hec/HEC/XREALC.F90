@@ -1,5 +1,5 @@
 SUBROUTINE xrealc(Xnumb, Cline, Nbeg, Nlen, Ndec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

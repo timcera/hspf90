@@ -1,6 +1,152 @@
 SUBROUTINE phydr
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_crintp_v2
+   USE hspf_category_state, ONLY: &
+         ncat, &
+         catnam
+   USE hspf_scratch_crhhd, ONLY: &
+         akappa, &
+         aux1fg, &
+         aux2fg, &
+         aux3fg, &
+         avdep, &
+         avsect, &
+         avvel, &
+         categ, &
+         cdfvol, &
+         cevap, &
+         cevapc, &
+         cevapf, &
+         cevapp, &
+         cfvol, &
+         cfvolc, &
+         cfvolf, &
+         cfvolp, &
+         cgeom1, &
+         cgeom2, &
+         cgeom3, &
+         cgeom4, &
+         clenth, &
+         cmann, &
+         cnode1, &
+         cnode2, &
+         coff1, &
+         coff2, &
+         cogtc, &
+         cogte, &
+         cogtp, &
+         coks, &
+         colind, &
+         convf, &
+         convfm, &
+         cotdgt, &
+         cprec, &
+         cprecc, &
+         cprecf, &
+         cq0, &
+         cshape, &
+         cvol, &
+         datim, &
+         day, &
+         db50, &
+         delth, &
+         delts, &
+         dep, &
+         dts, &
+         dwdeca, &
+         dwhead, &
+         dwunit, &
+         dwwqfg, &
+         dwwqnm, &
+         dwwqun, &
+         facta1, &
+         gam, &
+         grav, &
+         hrad, &
+         hydrfg, &
+         hyecnt, &
+         hypm1, &
+         hywcnt, &
+         irexit, &
+         irminv, &
+         ks, &
+         len, &
+         lkfg, &
+         messu, &
+         mon, &
+         msgfl, &
+         mxcat, &
+         mxcusr, &
+         mxexit, &
+         ncats, &
+         ncogt, &
+         ncols, &
+         ncond, &
+         ndays, &
+         ndinit, &
+         ndmax, &
+         ndsurc, &
+         ndwqin, &
+         nelev, &
+         nexits, &
+         nlocin, &
+         nnode, &
+         nodex, &
+         nodfv, &
+         nodgt, &
+         norif, &
+         nponda, &
+         nrows, &
+         nweir, &
+         nxtmon, &
+         ocd, &
+         odfvfg, &
+         odgtfg, &
+         oflap, &
+         ogeom1, &
+         ogeom2, &
+         ogeom3, &
+         ogeom4, &
+         onode1, &
+         onode2, &
+         ooff, &
+         orat, &
+         oshape, &
+         otype, &
+         outdgt, &
+         rchno, &
+         rchtab, &
+         rirdem, &
+         rirsht, &
+         rirwdl, &
+         ro, &
+         rowpt, &
+         sarea, &
+         slope, &
+         stage, &
+         stcor, &
+         tau, &
+         twid, &
+         ustar, &
+         uunits, &
+         vconfg, &
+         vol, &
+         vzerpt, &
+         wcd, &
+         wcd2, &
+         wec, &
+         wflap, &
+         wgeom1, &
+         wgeom2, &
+         wgeom3, &
+         wgeom4, &
+         wnode1, &
+         wnode2, &
+         woff, &
+         wshape, &
+         wtype
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input to the hydr section of the rchres module
@@ -11,11 +157,6 @@ SUBROUTINE phydr
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR1 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CHCAT.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: bgrp, i1, i2, i20, i4
@@ -115,8 +256,8 @@ SUBROUTINE phydr
    tbsb = 1
    nval = 7
    CALL rtable(tbno, tbsb, nval, UUnits, rval(1))
-   ftbdsn = rval(1)
-   ftabno = rval(2)
+   ftbdsn = INT(rval(1), KIND=KIND(ftbdsn))
+   ftabno = INT(rval(2), KIND=KIND(ftabno))
    LEn = rval(3)
    DElth = rval(4)
    STcor = rval(5)
@@ -186,7 +327,7 @@ SUBROUTINE phydr
    tbsb = 1
    nval = 2
    CALL rtable(tbno, tbsb, nval, UUnits, rval(1))
-   IRexit = rval(1)
+   IRexit = INT(rval(1), KIND=KIND(IRexit))
    IRminv = rval(2)
 
    IF (IRexit >= 1) THEN
@@ -298,7 +439,7 @@ SUBROUTINE phydr
          END DO
          IF (sumfrc <= 0.0) THEN
             !           divide equally among all listed categories
-            eqvol = -VOl / (float(icat))
+            eqvol = REAL(-VOl / (float(icat)), KIND=KIND(eqvol))
             DO i = 1, -icat
                CVol(ic) = eqvol
             END DO
@@ -310,7 +451,7 @@ SUBROUTINE phydr
          END IF
       ELSE
          !         assume equal volumes
-         eqvol = VOl / (float(NCats))
+         eqvol = REAL(VOl / (float(NCats)), KIND=KIND(eqvol))
          DO ic = 1, NCats
             CVol(ic) = eqvol
          END DO
@@ -362,7 +503,7 @@ SUBROUTINE phydr
                CALL omsti(i)
                CALL omsg(MEssu, MSgfl, sclu, sgrp, ECount)
             END IF
-            CEvapp(i) = rval(i * 3 - 1)
+            CEvapp(i) = INT(rval(i * 3 - 1), KIND=KIND(CEvapp(i)))
             CEvapf(i) = rval(i * 3)
          END DO
 
@@ -419,7 +560,7 @@ SUBROUTINE phydr
          nval = n * 4
          CALL rtable(tbno, tbsb, nval, UUnits, rval(1))
          DO i = 1, n
-            ix = rval(i * 4 - 2)
+            ix = INT(rval(i * 4 - 2), KIND=KIND(ix))
             WRITE(ctag4, 99004) rval(i * 4 - 3)
             oecnt = ECount
             CALL tagval(ctag4(3:4), i1, MEssu, MSgfl, sclu, bgrp, ECount, CFvolc(i, ix))
@@ -855,7 +996,7 @@ SUBROUTINE phydr
             ctag4 = adjustl(ctag4)
             IF (trim(ctag4) == "YES") WFlap(i) = 1
             ic = ic + 1
-            WEc(i) = rvald(ic)
+            WEc(i) = INT(rvald(ic), KIND=KIND(WEc(i)))
             ic = ic + 1
             WCd2(i) = rvald(ic)
          END DO
@@ -1051,12 +1192,12 @@ SUBROUTINE phydr
          END IF
          IF (icat > 0) THEN
             !           echo initial storage for single category category
-            pcvol = CVol(icat) / vfact
+            pcvol = REAL(CVol(icat) / vfact, KIND=KIND(pcvol))
             WRITE(MEssu, 99010) CAtnam(icat), pcvol
          ELSE IF (icat < 0) THEN
             !           echo initial storage for each listed category
             DO i = 1, -icat
-               pcvol = CVol(cinit(i)) / vfact
+               pcvol = REAL(CVol(cinit(i)) / vfact, KIND=KIND(pcvol))
                WRITE(MEssu, 99010) CAtnam(cinit(i)), pcvol
             END DO
          ELSE
@@ -1104,8 +1245,8 @@ SUBROUTINE phydr
             !           find initial values of average velocity and cross section
             IF (VOl > 0.0) THEN
                !             water in reach
-               AVvel = LEn * RO / VOl
-               AVsect = VOl / LEn
+               AVvel = REAL(LEn * RO / VOl, KIND=KIND(AVvel))
+               AVsect = REAL(VOl / LEn, KIND=KIND(AVsect))
             ELSE
                !             reach dry
                AVvel = 0.0
@@ -1173,8 +1314,9 @@ END SUBROUTINE phydr
 
 
 SUBROUTINE catfrc(Outvol, Ncats, Nfrac, Mxusrc, Catf, Prifrc, Fracs, Cvolt, Cfrac, Covol)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PHCAT.INC'
 
    !  + + + PURPOSE + + +
@@ -1182,10 +1324,10 @@ SUBROUTINE catfrc(Outvol, Ncats, Nfrac, Mxusrc, Catf, Prifrc, Fracs, Cvolt, Cfra
    !     user-specified fractions, and/or current storage fractions.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Ncats
-   INTEGER, INTENT(IN) :: Mxusrc
    REAL, INTENT(IN) :: Outvol
+   INTEGER, INTENT(IN) :: Ncats
    INTEGER, INTENT(IN) :: Nfrac
+   INTEGER, INTENT(IN) :: Mxusrc
    INTEGER, INTENT(IN), DIMENSION(Mxusrc) :: Catf
    INTEGER, INTENT(IN), DIMENSION(Mxusrc) :: Prifrc
    REAL, INTENT(IN), DIMENSION(Mxusrc) :: Fracs
@@ -1240,12 +1382,12 @@ SUBROUTINE catfrc(Outvol, Ncats, Nfrac, Mxusrc, Catf, Prifrc, Fracs, Cvolt, Cfra
       IF (lovol <= Cvolt(Nfrac)) THEN
          !         can take all from category
          Cvolt(Nfrac) = Cvolt(Nfrac) - lovol
-         Covol(Nfrac) = Covol(Nfrac) + lovol
+         Covol(Nfrac) = REAL(Covol(Nfrac) + lovol, KIND=KIND(Covol(Nfrac)))
          lovol = 0.0
       ELSE
          !         take all of storage and get rest later from remaining categories
          lovol = lovol - Cvolt(Nfrac)
-         Covol(Nfrac) = Covol(Nfrac) + Cvolt(Nfrac)
+         Covol(Nfrac) = REAL(Covol(Nfrac) + Cvolt(Nfrac), KIND=KIND(Covol(Nfrac)))
          Cvolt(Nfrac) = 0.0
       END IF
    ELSE IF (Nfrac < 0) THEN
@@ -1309,13 +1451,13 @@ SUBROUTINE catfrc(Outvol, Ncats, Nfrac, Mxusrc, Catf, Prifrc, Fracs, Cvolt, Cfra
                      END IF
                      IF (Cvolt(ic) > take) THEN
                         !                 take all of this category's share
-                        Covol(ic) = Covol(ic) + take
+                        Covol(ic) = REAL(Covol(ic) + take, KIND=KIND(Covol(ic)))
                         avail = avail - take
                         total = total + take
                         Cvolt(ic) = Cvolt(ic) - take
                      ELSE
                         !                 take whatever is there
-                        Covol(ic) = Covol(ic) + Cvolt(ic)
+                        Covol(ic) = REAL(Covol(ic) + Cvolt(ic), KIND=KIND(Covol(ic)))
                         avail = avail - Cvolt(ic)
                         total = total + Cvolt(ic)
                         Cvolt(ic) = 0.0
@@ -1362,11 +1504,11 @@ SUBROUTINE catfrc(Outvol, Ncats, Nfrac, Mxusrc, Catf, Prifrc, Fracs, Cvolt, Cfra
             take = lovol * Cfrac(ic)
             IF (Cvolt(ic) > take) THEN
                !             take all
-               Covol(ic) = Covol(ic) + take
+               Covol(ic) = REAL(Covol(ic) + take, KIND=KIND(Covol(ic)))
                Cvolt(ic) = Cvolt(ic) - take
             ELSE
                !             take what is there
-               Covol(ic) = Covol(ic) + Cvolt(ic)
+               Covol(ic) = REAL(Covol(ic) + Cvolt(ic), KIND=KIND(Covol(ic)))
                Cvolt(ic) = 0.0
             END IF
          END IF
@@ -1377,7 +1519,7 @@ END SUBROUTINE catfrc
 
 
 SUBROUTINE catsrt(Nval, Sortfg, Cats, Ival, Rval, Pos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Sort category priorities together.  Algorithm is modified from ASRT*.
@@ -1519,8 +1661,50 @@ END SUBROUTINE catsrt
 
 
 SUBROUTINE disch(Sclu, Outlev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_category_state, ONLY: &
+         catnam
+   USE hspf_scratch_crhhd, ONLY: &
+         cfvol, &
+         cfvolc, &
+         cfvolf, &
+         cfvolp, &
+         co, &
+         cogtc, &
+         cogte, &
+         colind, &
+         convf, &
+         corel, &
+         cotdgt, &
+         cro, &
+         cvol, &
+         datim, &
+         delts, &
+         funct, &
+         hywcnt, &
+         irexit, &
+         messu, &
+         msgfl, &
+         mxcat, &
+         mxcusr, &
+         mxexit, &
+         ncats, &
+         ncogt, &
+         ncols, &
+         nexits, &
+         nodfv, &
+         nrows, &
+         o, &
+         odfvfg, &
+         odgtfg, &
+         outdgt, &
+         rchno, &
+         rchtab, &
+         ro, &
+         rowpt, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find the discharge rate(s) at the start of the run, based on
@@ -1537,10 +1721,6 @@ SUBROUTINE disch(Sclu, Outlev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR2 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
-   INCLUDE 'CHCAT.INC'
 
    !  + + + SAVES + + +
    REAL, SAVE :: r0
@@ -1587,7 +1767,7 @@ SUBROUTINE disch(Sclu, Outlev)
             & MXCAT, NCats, MXEXIT, COtdgt, VOl, DElts, od2, rod2)
 
       !       interpolate
-      a1 = (v2 - VOl) / (v2 - v1)
+      a1 = REAL((v2 - VOl) / (v2 - v1), KIND=KIND(a1))
       a2 = 1.0 - a1
       DO ix = 1, NExits
          O(ix) = a1 * od1(ix) + a2 * od2(ix)
@@ -1692,7 +1872,8 @@ END SUBROUTINE disch
 
 
 SUBROUTINE ftable(Ftabno, Afact, Vfact, Nrows, Ncols, Rchtab, Vzerpt, Retcod)
-   IMPLICIT NONE
+   USE hspf_crintp_v1
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process an FTABLE referred to in the input to the HYDR section
@@ -1720,8 +1901,6 @@ SUBROUTINE ftable(Ftabno, Afact, Vfact, Nrows, Ncols, Rchtab, Vzerpt, Retcod)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION INTERP1 + + +
-
-   INCLUDE 'CRIN1.INC'
 
    !  + + + SAVES + + +
 
@@ -1991,7 +2170,8 @@ END SUBROUTINE ftable
 
 
 SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vzerpt, Retcod)
-   IMPLICIT NONE
+   USE hspf_crintp_v1
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process a wdms ftable referred to in the input to the hydr section
@@ -2023,8 +2203,6 @@ SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vz
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION INTERP1 + + +
-
-   INCLUDE 'CRIN1.INC'
 
    !  + + + SAVES + + +
    CHARACTER(16), SAVE :: tabnam
@@ -2317,8 +2495,184 @@ END SUBROUTINE ftbwdm
 
 
 SUBROUTINE hydr
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_crhhd, ONLY: &
+         akappa, &
+         aux1fg, &
+         aux2fg, &
+         aux3fg, &
+         avdep, &
+         avsect, &
+         avvel, &
+         cdfvol, &
+         cevap, &
+         cevapc, &
+         cevapf, &
+         cevapp, &
+         cfvol, &
+         cfvolc, &
+         cfvolf, &
+         cfvolp, &
+         cgeom1, &
+         cgeom2, &
+         cgeom3, &
+         cgeom4, &
+         civlfp, &
+         civol, &
+         clenth, &
+         cmann, &
+         cnode1, &
+         cnode2, &
+         co, &
+         codgtx, &
+         coff1, &
+         coff2, &
+         cogtc, &
+         cogte, &
+         cogtp, &
+         coks, &
+         colifp, &
+         colind, &
+         convf, &
+         convfm, &
+         corel, &
+         cotdgt, &
+         covol, &
+         cprec, &
+         cprecc, &
+         cprecf, &
+         cq0, &
+         cqic, &
+         cro, &
+         crovol, &
+         cshape, &
+         cvol, &
+         datim, &
+         day, &
+         dayfg, &
+         db50, &
+         delts, &
+         dep, &
+         dts, &
+         dwdeca, &
+         dwhead, &
+         dwunit, &
+         dwwqfg, &
+         dwwqnm, &
+         dwwqun, &
+         facta1, &
+         funct, &
+         gam, &
+         grav, &
+         hrad, &
+         hydrfg, &
+         hyecnt, &
+         hywcnt, &
+         idwfp, &
+         idwqfp, &
+         idwwq, &
+         irexit, &
+         irminv, &
+         ivl1, &
+         ivol, &
+         ivoldw, &
+         ivolfp, &
+         ks, &
+         len, &
+         lkfg, &
+         messu, &
+         mon, &
+         msgfl, &
+         mxcat, &
+         mxcusr, &
+         mxexit, &
+         ncats, &
+         ncogt, &
+         ncols, &
+         ncond, &
+         ndays, &
+         ndinit, &
+         ndmax, &
+         ndsurc, &
+         ndwqin, &
+         nelev, &
+         nexits, &
+         nlocin, &
+         nnode, &
+         nodex, &
+         nodfv, &
+         norif, &
+         nponda, &
+         nqin, &
+         nrows, &
+         nweir, &
+         nxtmon, &
+         o, &
+         ocd, &
+         odfvfg, &
+         odgtfg, &
+         odgtfp, &
+         oflap, &
+         ogeom1, &
+         ogeom2, &
+         ogeom3, &
+         ogeom4, &
+         onode1, &
+         onode2, &
+         ooff, &
+         orat, &
+         os, &
+         oshape, &
+         otype, &
+         outdgt, &
+         ovol, &
+         pevfp, &
+         potev, &
+         prec, &
+         precfp, &
+         previ2, &
+         previn, &
+         prevw2, &
+         prevwq, &
+         prsupy, &
+         rchno, &
+         rchtab, &
+         rirwdl, &
+         ro, &
+         rodwwq, &
+         ros, &
+         rovol, &
+         rowpt, &
+         sarea, &
+         slope, &
+         stage, &
+         stcor, &
+         tau, &
+         twid, &
+         ustar, &
+         uunits, &
+         vconfg, &
+         vol, &
+         volev, &
+         vols, &
+         vzerpt, &
+         wcd, &
+         wcd2, &
+         wec, &
+         wflap, &
+         wgeom1, &
+         wgeom2, &
+         wgeom3, &
+         wgeom4, &
+         wnode1, &
+         wnode2, &
+         woff, &
+         wshape, &
+         wtype
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the hydraulic behavior of a reach or mixed reservoir
@@ -2329,10 +2683,6 @@ SUBROUTINE hydr
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR2 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -2421,7 +2771,7 @@ SUBROUTINE hydr
             END DO
 
             !           now do actual allocation
-            rtmp = RIrwdl
+            rtmp = REAL(RIrwdl, KIND=KIND(rtmp))
             CALL catfrc(rtmp, NCats, CFvol(IRexit), MXCUSR, CFvolc(1, IRexit), CFvolp(1, IRexit), &
                   & CFvolf(1, IRexit), CVol, cfrac, cirrwd)
          END IF
@@ -2434,12 +2784,12 @@ SUBROUTINE hydr
             CALL fndrow(NRows, NCols, RChtab, VOl, RChno, MEssu, MSgfl, sclu, DAtim, ROwpt, &
                   & HYwcnt)
             rowadd = (ROwpt - 1) * NCols + 1
-            CALL auxil(HYdrfg, NCols, RChtab, rowadd, VOl, STcor, LEn, RChno, MEssu, MSgfl, DAtim,&
+            CALL auxil(HYdrfg, NCols, RChtab, rowadd, VOl, STcor, LEn, RChno, MEssu, MSgfl, DAtim, &
                   & sclu, AUx1fg, HYecnt, DEp, STage, SArea, AVdep, TWid, HRad)
          END IF
 
          !         set outflow demand for irrigation exit
-         irrdem = RIrwdl / DElts
+         irrdem = REAL(RIrwdl / DElts, KIND=KIND(irrdem))
       ELSE
          !         no irrigation withdrawal
          irrdem = 0.0
@@ -2577,7 +2927,7 @@ SUBROUTINE hydr
       volpev = POtev(1) * sas
       IF (volpev >= volt) THEN
          !         evap has emptied the reach, all current volume to evap
-         VOlev = volt
+         VOlev = REAL(volt, KIND=KIND(VOlev))
          volt = 0.0
          IF (NCats >= 1) THEN
             !           all categories empty
@@ -2638,7 +2988,7 @@ SUBROUTINE hydr
          !         at least one outflow demand depends on volume
          !         thus, hydraulic routing is required
          CALL route(DAyfg, VConfg, NExits, MXEXIT, COnvfm, DElts, KS, COks, OS, ROs, volt, NRows, &
-               & NCols, RChtab, VZerpt, FActa1, FUnct, MOn, NXtmon, DAy, NDays, ODfvfg, ODgtfg,&
+               & NCols, RChtab, VZerpt, FActa1, FUnct, MOn, NXtmon, DAy, NDays, ODfvfg, ODgtfg, &
                & COlind, OUtdgt, COtdgt, RChno, MEssu, MSgfl, sclu, DAtim, MXCAT, NCats, &
                & MXCUSR, NCogt, COgtc, COgte, CFvol, CFvolc, CFvolp, CFvolf, IRexit, irrdem, &
                & cirrwd, corels, cvolt, cfrac, COnvf, ROwpt, HYecnt, HYwcnt, VOl, O, RO, OVol, &
@@ -2683,7 +3033,7 @@ SUBROUTINE hydr
             & NXtmon, DAy, NDays, RChno, MEssu, MSgfl, sclu, DAtim, NOdex, CNode1, CNode2, &
             & CShape, NElev, NDmax, NDsurc, NPonda, NLocin, NDwqin, CLenth, CMann, COff1, &
             & COff2, CGeom1, CGeom2, CGeom3, CGeom4, NWeir, WNode1, WNode2, WType, WOff, WCd, &
-            & WFlap, WEc, WCd2, WShape, WGeom1, WGeom2, WGeom3, WGeom4, NOrif, ONode1, ONode2,&
+            & WFlap, WEc, WCd2, WShape, WGeom1, WGeom2, WGeom3, WGeom4, NOrif, ONode1, ONode2, &
             & OType, OOff, OCd, OFlap, ORat, OShape, OGeom1, OGeom2, OGeom3, OGeom4, DWwqfg, &
             & DWwqnm, DWwqun, DWdeca, HYecnt, HYwcnt, NDinit, CQ0, DWhead, PRevin, PRevi2, &
             & PRevwq, PRevw2, NQin, CQic, VOl, O(1), RO, OVol(1), ROvol, ROdwwq)
@@ -2719,11 +3069,11 @@ SUBROUTINE hydr
                !             error - category error too high
                CALL omstd(DAtim)
                CALL omsti(RChno)
-               rtmp = VOl
+               rtmp = REAL(VOl, KIND=KIND(rtmp))
                CALL omstr(rtmp)
-               rtmp = ckvol
+               rtmp = REAL(ckvol, KIND=KIND(rtmp))
                CALL omstr(rtmp)
-               rtmp = ccorr
+               rtmp = REAL(ccorr, KIND=KIND(rtmp))
                CALL omstr(rtmp)
                sgrp = 7
                CALL omsg(MEssu, MSgfl, sclu, sgrp, HYecnt(3))
@@ -2736,9 +3086,9 @@ SUBROUTINE hydr
             !           error - cannot correct
             CALL omstd(DAtim)
             CALL omsti(RChno)
-            rtmp = VOl
+            rtmp = REAL(VOl, KIND=KIND(rtmp))
             CALL omstr(rtmp)
-            rtmp = ckvol
+            rtmp = REAL(ckvol, KIND=KIND(rtmp))
             CALL omstr(rtmp)
             sgrp = 8
             CALL omsg(MEssu, MSgfl, sclu, sgrp, HYecnt(6))
@@ -2768,7 +3118,7 @@ SUBROUTINE hydr
       !       compute depth, surface area, average depth and topwidth
       !       get vol in single precision
       rowadd = (ROwpt - 1) * NCols + 1
-      CALL auxil(HYdrfg, NCols, RChtab, rowadd, VOl, STcor, LEn, RChno, MEssu, MSgfl, DAtim, sclu,&
+      CALL auxil(HYdrfg, NCols, RChtab, rowadd, VOl, STcor, LEn, RChno, MEssu, MSgfl, DAtim, sclu, &
             & AUx1fg, HYecnt, DEp, STage, SArea, AVdep, TWid, HRad)
 
       IF (AUx2fg == 1) THEN
@@ -2788,9 +3138,9 @@ SUBROUTINE hydr
                END DO
             END IF
             !           av velocity
-            AVvel = LEn * lrovel / VOl
+            AVvel = REAL(LEn * lrovel / VOl, KIND=KIND(AVvel))
             !           av cross section
-            AVsect = VOl / LEn
+            AVsect = REAL(VOl / LEn, KIND=KIND(AVsect))
          ELSE
             !           no water, no velocity or av cross section
             AVvel = 0.0
@@ -2808,8 +3158,9 @@ END SUBROUTINE hydr
 
 SUBROUTINE demand(Ncols, Tabrow, Nexits, Odfvfg, Odgtfg, Convf, Colind, Outdgt, Funct, Mxcat, &
       & Ncats, Maxex, Corel, Volt, Delts, Od, Rod)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXEXI.INC'
 
    !  + + + PURPOSE + + +
@@ -2817,17 +3168,17 @@ SUBROUTINE demand(Ncols, Tabrow, Nexits, Odfvfg, Odgtfg, Convf, Colind, Outdgt, 
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Ncols
-   INTEGER, INTENT(IN) :: Nexits
-   INTEGER, INTENT(IN) :: Mxcat
-   INTEGER, INTENT(IN) :: Maxex
    REAL, INTENT(IN), DIMENSION(Ncols) :: Tabrow
+   INTEGER, INTENT(IN) :: Nexits
    INTEGER, INTENT(IN), DIMENSION(Nexits) :: Odfvfg
    INTEGER, INTENT(IN), DIMENSION(Nexits) :: Odgtfg
    REAL, INTENT(IN) :: Convf
    REAL, INTENT(IN), DIMENSION(Nexits) :: Colind
    REAL, INTENT(IN), DIMENSION(Nexits) :: Outdgt
    INTEGER, INTENT(IN), DIMENSION(Nexits) :: Funct
+   INTEGER, INTENT(IN) :: Mxcat
    INTEGER, INTENT(IN) :: Ncats
+   INTEGER, INTENT(IN) :: Maxex
    REAL, INTENT(IN), DIMENSION(Maxex, Mxcat) :: Corel
    REAL(KIND=REAL64), INTENT(IN) :: Volt
    REAL, INTENT(IN) :: Delts
@@ -2953,7 +3304,7 @@ SUBROUTINE demand(Ncols, Tabrow, Nexits, Odfvfg, Odgtfg, Convf, Colind, Outdgt, 
             !              2) the difference between the actual volume and
             !                 the target volume.
 
-            rtmp = (Volt - odgt(ix)) / Delts
+            rtmp = REAL((Volt - odgt(ix)) / Delts, KIND=KIND(rtmp))
             Od(ix) = max(odfv(ix), rtmp)
          ELSE IF (Funct(ix) == 3) THEN
             !             case sum
@@ -2979,8 +3330,9 @@ END SUBROUTINE demand
 SUBROUTINE catadj(Nexits, Mxcats, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, Fvfg, Cvolt, Cfrac, &
       & Mxusrc, Cfvol, Cfvolc, Cfvolp, Cfvolf, Ncogt, Cogtc, Cogte, Odgtfg, Corels, &
       & Oseff, Roseff, Corel)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXEXI.INC'
    INCLUDE 'PHCAT.INC'
 
@@ -2989,22 +3341,22 @@ SUBROUTINE catadj(Nexits, Mxcats, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, Fvfg, C
    !     is not sufficient.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nexits
+   INTEGER, INTENT(IN) :: Nexits
    INTEGER, INTENT(IN) :: Mxcats
+   INTEGER, INTENT(IN) :: Ncats
    INTEGER, INTENT(IN) :: Maxex
-   INTEGER :: Mxusrc
-   INTEGER :: Ncats
    REAL, INTENT(IN), DIMENSION(Maxex, Mxcats) :: Cotdgt
    REAL, INTENT(IN) :: Ks
    REAL, INTENT(IN) :: Coks
    REAL, INTENT(IN) :: Delts
    INTEGER, INTENT(IN) :: Fvfg
-   REAL(KIND=REAL64), DIMENSION(Mxcats) :: Cvolt
-   REAL(KIND=REAL64), DIMENSION(Mxcats) :: Cfrac
-   INTEGER, DIMENSION(Nexits) :: Cfvol
-   INTEGER, DIMENSION(Mxusrc, Nexits) :: Cfvolc
-   INTEGER, DIMENSION(Mxusrc, Nexits) :: Cfvolp
-   REAL, DIMENSION(Mxusrc, Nexits) :: Cfvolf
+   REAL(KIND=REAL64), INTENT(IN), DIMENSION(Mxcats) :: Cvolt
+   REAL(KIND=REAL64), INTENT(OUT), DIMENSION(Mxcats) :: Cfrac
+   INTEGER, INTENT(IN) :: Mxusrc
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Cfvol
+   INTEGER, INTENT(IN), DIMENSION(Mxusrc, Nexits) :: Cfvolc
+   INTEGER, INTENT(IN), DIMENSION(Mxusrc, Nexits) :: Cfvolp
+   REAL, INTENT(IN), DIMENSION(Mxusrc, Nexits) :: Cfvolf
    INTEGER, INTENT(IN) :: Ncogt
    INTEGER, INTENT(IN), DIMENSION(Mxusrc) :: Cogtc
    INTEGER, INTENT(IN), DIMENSION(Mxusrc) :: Cogte
@@ -3012,7 +3364,7 @@ SUBROUTINE catadj(Nexits, Mxcats, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, Fvfg, C
    REAL, INTENT(INOUT), DIMENSION(Maxex, Mxcats) :: Corels
    REAL, INTENT(INOUT), DIMENSION(Nexits) :: Oseff
    REAL, INTENT(INOUT) :: Roseff
-   REAL, DIMENSION(Maxex, Mxcats) :: Corel
+   REAL, INTENT(OUT), DIMENSION(Maxex, Mxcats) :: Corel
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     NEXITS - number of exits from the operation
@@ -3103,7 +3455,7 @@ SUBROUTINE catadj(Nexits, Mxcats, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, Fvfg, C
          DO ix = 1, Nexits
             fovol = fos(ix) * Ks * Delts
             CALL catfrc(fovol, Ncats, Cfvol(ix), Mxusrc, Cfvolc(1, ix), Cfvolp(1, ix), Cfvolf(1, ix&
-                  ),&
+                  ), &
                   & cvint, Cfrac, fcov)
          END DO
       END IF
@@ -3115,7 +3467,7 @@ SUBROUTINE catadj(Nexits, Mxcats, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, Fvfg, C
          fg = abs(Odgtfg(ix))
 
          !         determine maximum ks demand rate
-         coint = cvint(ic) / ksf
+         coint = REAL(cvint(ic) / ksf, KIND=KIND(coint))
 
          IF (coint < Corels(fg, ic)) THEN
             !           reduce effective starting flow rates
@@ -3143,7 +3495,7 @@ SUBROUTINE catadj(Nexits, Mxcats, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, Fvfg, C
       fg = abs(Odgtfg(ix))
 
       !       determine maximum coks rate
-      coint = cvint(ic) / coksf
+      coint = REAL(cvint(ic) / coksf, KIND=KIND(coint))
       IF (coint <= Cotdgt(fg, ic)) THEN
          !         not enough water for coks demand
          cvint(ic) = 0.0
@@ -3162,10 +3514,11 @@ END SUBROUTINE catadj
 
 
 SUBROUTINE catall(Nexits, Maxex, Oseff, O, Ks, Coks, Delts, Mxcats, Ncats, Cvolt, Corels, Corel, &
-      & Fvfg, Cfvol, Mxusrc, Cfvolc, Cfvolp, Cfvolf, Odgtfg, Ncogt, Cogtc, Cogte, Funct,&
+      & Fvfg, Cfvol, Mxusrc, Cfvolc, Cfvolp, Cfvolf, Odgtfg, Ncogt, Cogtc, Cogte, Funct, &
       & Irexit, Cfrac, Cvol, Co, Cro, Covol, Crovol)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXEXI.INC'
    INCLUDE 'PHCAT.INC'
 
@@ -3174,31 +3527,31 @@ SUBROUTINE catall(Nexits, Maxex, Oseff, O, Ks, Coks, Delts, Mxcats, Ncats, Cvolt
    !     categories.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nexits
+   INTEGER, INTENT(IN) :: Nexits
    INTEGER, INTENT(IN) :: Maxex
-   INTEGER, INTENT(IN) :: Mxcats
-   INTEGER :: Mxusrc
-   REAL, DIMENSION(Nexits) :: Oseff
-   REAL, DIMENSION(Nexits) :: O
+   REAL, INTENT(IN), DIMENSION(Nexits) :: Oseff
+   REAL, INTENT(IN), DIMENSION(Nexits) :: O
    REAL, INTENT(IN) :: Ks
    REAL, INTENT(IN) :: Coks
    REAL, INTENT(IN) :: Delts
-   INTEGER :: Ncats
-   REAL(KIND=REAL64), DIMENSION(Mxcats) :: Cvolt
+   INTEGER, INTENT(IN) :: Mxcats
+   INTEGER, INTENT(IN) :: Ncats
+   REAL(KIND=REAL64), INTENT(IN), DIMENSION(Mxcats) :: Cvolt
    REAL, INTENT(IN), DIMENSION(Maxex, Mxcats) :: Corels
    REAL, INTENT(INOUT), DIMENSION(Maxex, Mxcats) :: Corel
    INTEGER, INTENT(IN) :: Fvfg
-   INTEGER, DIMENSION(Nexits) :: Cfvol
-   INTEGER, DIMENSION(Mxusrc, Nexits) :: Cfvolc
-   INTEGER, DIMENSION(Mxusrc, Nexits) :: Cfvolp
-   REAL, DIMENSION(Mxusrc, Nexits) :: Cfvolf
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Cfvol
+   INTEGER, INTENT(IN) :: Mxusrc
+   INTEGER, INTENT(IN), DIMENSION(Mxusrc, Nexits) :: Cfvolc
+   INTEGER, INTENT(IN), DIMENSION(Mxusrc, Nexits) :: Cfvolp
+   REAL, INTENT(IN), DIMENSION(Mxusrc, Nexits) :: Cfvolf
    INTEGER, INTENT(IN), DIMENSION(Nexits) :: Odgtfg
    INTEGER, INTENT(IN) :: Ncogt
    INTEGER, INTENT(IN), DIMENSION(Mxusrc) :: Cogtc
    INTEGER, INTENT(IN), DIMENSION(Mxusrc) :: Cogte
    INTEGER, INTENT(IN), DIMENSION(Nexits) :: Funct
    INTEGER, INTENT(IN) :: Irexit
-   REAL(KIND=REAL64), DIMENSION(Mxcats) :: Cfrac
+   REAL(KIND=REAL64), INTENT(OUT), DIMENSION(Mxcats) :: Cfrac
    REAL(KIND=REAL64), INTENT(INOUT), DIMENSION(Mxcats) :: Cvol
    REAL, INTENT(INOUT), DIMENSION(Maxex, Mxcats) :: Co
    REAL, INTENT(INOUT), DIMENSION(Mxcats) :: Cro
@@ -3372,8 +3725,9 @@ END SUBROUTINE catall
 
 
 SUBROUTINE fndrow(Nrows, Ncols, Rchtab, Vol, Rchno, Messu, Msgfl, Sclu, Datim, Rowpt, Hywcnt)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Search RCHTAB, starting at the row indicated by ROWPT, until
@@ -3384,17 +3738,17 @@ SUBROUTINE fndrow(Nrows, Ncols, Rchtab, Vol, Rchno, Messu, Msgfl, Sclu, Datim, R
    !     Nrows-1.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nrows
+   INTEGER, INTENT(IN) :: Nrows
    INTEGER, INTENT(IN) :: Ncols
    REAL, INTENT(IN), DIMENSION(1000) :: Rchtab
    REAL(KIND=REAL64), INTENT(IN) :: Vol
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    INTEGER, INTENT(INOUT) :: Rowpt
-   INTEGER, DIMENSION(2) :: Hywcnt
+   INTEGER, INTENT(INOUT), DIMENSION(2) :: Hywcnt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     NROWS  - number of rows in ftable
@@ -3430,7 +3784,7 @@ SUBROUTINE fndrow(Nrows, Ncols, Rchtab, Vol, Rchno, Messu, Msgfl, Sclu, Datim, R
 
    !  + + + END SPECIFICATIONS + + +
 
-   volsp = Vol
+   volsp = REAL(Vol, KIND=KIND(volsp))
    Loop_1_1: DO
 
       !     dountil MOVE=0
@@ -3481,8 +3835,9 @@ SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt,
       & Aux1fg, Nrows, Ncols, Rchtab, Rchno, Messu, Msgfl, Sclu, Datim, Ncats, Ncogt, &
       & Cogtc, Cogte, Irexit, Irrdem, Cirrwd, Corels, Cvolt, Cfrac, Rowpt, Hywcnt, Vol, &
       & O, Ro, Ovol, Rovol, Corel, Cvol, Co, Cro, Covol, Crovol)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXEXI.INC'
    INCLUDE 'PHCAT.INC'
 
@@ -3494,50 +3849,51 @@ SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt,
    !     depend on VOL.  Hence, hydraulic routing is not required.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nexits
-   INTEGER :: Maxex
-   INTEGER :: Ncats
-   INTEGER :: Ncogt
-   REAL(KIND=REAL64) :: Volt
-   REAL :: Ks
-   REAL :: Coks
-   REAL, DIMENSION(Nexits) :: Os
+   REAL(KIND=REAL64), INTENT(IN) :: Volt
+   REAL, INTENT(IN) :: Ks
+   REAL, INTENT(IN) :: Coks
+   REAL, INTENT(IN) :: Os
    REAL, INTENT(IN) :: Ros
-   REAL :: Delts
-   INTEGER, DIMENSION(Nexits) :: Odgtfg
-   REAL, DIMENSION(Nexits) :: Outdgt
-   REAL, DIMENSION(Maxex, Ncats) :: Cotdgt
+   REAL, INTENT(IN) :: Delts
+   INTEGER, INTENT(IN) :: Nexits
+   INTEGER, INTENT(IN) :: Maxex
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Odgtfg
+   REAL, INTENT(IN), DIMENSION(Nexits) :: Outdgt
+   REAL, INTENT(IN) :: Cotdgt
    INTEGER, INTENT(IN) :: Vzerpt
    INTEGER, INTENT(IN) :: Aux1fg
-   INTEGER :: Nrows
-   INTEGER :: Ncols
-   REAL, DIMENSION(1000) :: Rchtab
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER, DIMENSION(Ncogt) :: Cogtc
-   INTEGER, DIMENSION(Ncogt) :: Cogte
-   INTEGER :: Irexit
+   INTEGER, INTENT(IN) :: Nrows
+   INTEGER, INTENT(IN) :: Ncols
+   REAL, INTENT(IN), DIMENSION(1000) :: Rchtab
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Ncats
+   INTEGER, INTENT(IN) :: Ncogt
+   INTEGER, INTENT(IN), DIMENSION(Ncogt) :: Cogtc
+   INTEGER, INTENT(IN), DIMENSION(Ncogt) :: Cogte
+   INTEGER, INTENT(IN) :: Irexit
    REAL, INTENT(IN) :: Irrdem
    REAL, INTENT(IN), DIMENSION(Ncats) :: Cirrwd
-   REAL, DIMENSION(Maxex, Ncats) :: Corels
-   REAL(KIND=REAL64), DIMENSION(Ncats) :: Cvolt
-   REAL(KIND=REAL64), DIMENSION(Ncats) :: Cfrac
-   INTEGER :: Rowpt
-   INTEGER, DIMENSION(2) :: Hywcnt
+   REAL, INTENT(INOUT), DIMENSION(Maxex, Ncats) :: Corels
+   REAL(KIND=REAL64), INTENT(IN), DIMENSION(Ncats) :: Cvolt
+   REAL(KIND=REAL64), INTENT(OUT), DIMENSION(Ncats) :: Cfrac
+   INTEGER, INTENT(INOUT) :: Rowpt
+   INTEGER, INTENT(INOUT), DIMENSION(2) :: Hywcnt
    REAL(KIND=REAL64), INTENT(INOUT) :: Vol
    REAL, INTENT(INOUT), DIMENSION(Nexits) :: O
    REAL, INTENT(INOUT) :: Ro
    REAL, INTENT(OUT), DIMENSION(Nexits) :: Ovol
    REAL, INTENT(INOUT) :: Rovol
-   REAL, DIMENSION(Maxex, Ncats) :: Corel
-   REAL(KIND=REAL64), DIMENSION(Ncats) :: Cvol
-   REAL, DIMENSION(Maxex, Ncats) :: Co
+   REAL, INTENT(INOUT), DIMENSION(Maxex, Ncats) :: Corel
+   REAL(KIND=REAL64), INTENT(INOUT), DIMENSION(Ncats) :: Cvol
+   REAL, INTENT(INOUT), DIMENSION(Maxex, Ncats) :: Co
    REAL, INTENT(INOUT), DIMENSION(Ncats) :: Cro
-   REAL, DIMENSION(Maxex, Ncats) :: Covol
+   REAL, INTENT(INOUT), DIMENSION(Maxex, Ncats) :: Covol
    REAL, INTENT(INOUT), DIMENSION(Ncats) :: Crovol
+   DIMENSION Os(Nexits), Cotdgt(Maxex, Ncats)
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     VOLT   - volume in the reach after inflow, precip and evap
@@ -3642,7 +3998,7 @@ SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt,
       Vol = 0.0
       Ro = 0.0
       CALL zipr(Nexits, r0, O)
-      Rovol = Volt
+      Rovol = REAL(Volt, KIND=KIND(Rovol))
       DO ix = 1, Nexits
          IF (roseff > 0.0) THEN
             !           prorate by starting flow rates
@@ -3656,7 +4012,7 @@ SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt,
       !       case 1 or 2
       !       find intercept of eq 4 on the o axis
       oint = volint / (Delts * Coks)
-      ointsp = oint
+      ointsp = REAL(oint, KIND=KIND(ointsp))
 
       !       find the outflow demands
       CALL demand(Ncols, Rchtab, Nexits, ifive, Odgtfg, r1, rfive, Outdgt, ifive, MXCAT, Ncats, &
@@ -3740,8 +4096,9 @@ SUBROUTINE route(Dayfg, Vconfg, Nexits, Maxex, Convfm, Delts, Ks, Coks, Os, Ros,
       & Ncogt, Cogtc, Cogte, Cfvol, Cfvolc, Cfvolp, Cfvolf, Irexit, Irrdem, Cirrwd, &
       & Corels, Cvolt, Cfrac, Convf, Rowpt, Hyecnt, Hywcnt, Vol, O, Ro, Ovol, Rovol, &
       & Corel, Cvol, Co, Cro, Covol, Crovol)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXEXI.INC'
 
    !  + + + PURPOSE + + +
@@ -3750,68 +4107,69 @@ SUBROUTINE route(Dayfg, Vconfg, Nexits, Maxex, Convfm, Delts, Ks, Coks, Os, Ros,
    !     of the outflow demands depend on VOL.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nexits
-   INTEGER :: Maxex
-   INTEGER :: Mxcat
-   INTEGER :: Ncats
-   INTEGER :: Mxcusr
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vconfg
-   REAL, DIMENSION(12) :: Convfm
-   REAL :: Delts
-   REAL :: Ks
-   REAL :: Coks
-   REAL, DIMENSION(Nexits) :: Os
+   INTEGER, INTENT(IN) :: Nexits
+   INTEGER, INTENT(IN) :: Maxex
+   REAL, INTENT(IN), DIMENSION(12) :: Convfm
+   REAL, INTENT(IN) :: Delts
+   REAL, INTENT(IN) :: Ks
+   REAL, INTENT(IN) :: Coks
+   REAL, INTENT(IN), DIMENSION(Nexits) :: Os
    REAL, INTENT(IN) :: Ros
-   REAL(KIND=REAL64) :: Volt
-   INTEGER :: Nrows
-   INTEGER :: Ncols
-   REAL, DIMENSION(1000) :: Rchtab
+   REAL(KIND=REAL64), INTENT(IN) :: Volt
+   INTEGER, INTENT(IN) :: Nrows
+   INTEGER, INTENT(IN) :: Ncols
+   REAL, INTENT(IN), DIMENSION(1000) :: Rchtab
    INTEGER, INTENT(IN) :: Vzerpt
-   REAL :: Facta1
-   INTEGER, DIMENSION(Nexits) :: Funct
+   REAL, INTENT(IN) :: Facta1
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Funct
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
-   INTEGER, DIMENSION(Nexits) :: Odfvfg
-   INTEGER, DIMENSION(Nexits) :: Odgtfg
-   REAL, DIMENSION(Nexits) :: Colind
-   REAL, DIMENSION(Nexits) :: Outdgt
-   REAL, DIMENSION(Maxex, Mxcat) :: Cotdgt
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Ncogt
-   INTEGER, DIMENSION(Mxcusr) :: Cogtc
-   INTEGER, DIMENSION(Mxcusr) :: Cogte
-   INTEGER, DIMENSION(Nexits) :: Cfvol
-   INTEGER, DIMENSION(Mxcusr, Nexits) :: Cfvolc
-   INTEGER, DIMENSION(Mxcusr, Nexits) :: Cfvolp
-   REAL, DIMENSION(Mxcusr, Nexits) :: Cfvolf
-   INTEGER :: Irexit
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Odfvfg
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Odgtfg
+   REAL, INTENT(IN), DIMENSION(Nexits) :: Colind
+   REAL, INTENT(IN), DIMENSION(Nexits) :: Outdgt
+   REAL, INTENT(IN) :: Cotdgt
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Mxcat
+   INTEGER, INTENT(IN) :: Ncats
+   INTEGER, INTENT(IN) :: Mxcusr
+   INTEGER, INTENT(IN) :: Ncogt
+   INTEGER, INTENT(IN), DIMENSION(Mxcusr) :: Cogtc
+   INTEGER, INTENT(IN), DIMENSION(Mxcusr) :: Cogte
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Cfvol
+   INTEGER, INTENT(IN), DIMENSION(Mxcusr, Nexits) :: Cfvolc
+   INTEGER, INTENT(IN), DIMENSION(Mxcusr, Nexits) :: Cfvolp
+   REAL, INTENT(IN), DIMENSION(Mxcusr, Nexits) :: Cfvolf
+   INTEGER, INTENT(IN) :: Irexit
    REAL, INTENT(IN) :: Irrdem
    REAL, INTENT(IN), DIMENSION(Ncats) :: Cirrwd
-   REAL, DIMENSION(Maxex, Mxcat) :: Corels
-   REAL(KIND=REAL64), DIMENSION(Mxcat) :: Cvolt
-   REAL(KIND=REAL64), DIMENSION(Mxcat) :: Cfrac
-   REAL :: Convf
-   INTEGER :: Rowpt
-   INTEGER, DIMENSION(5) :: Hyecnt
-   INTEGER, DIMENSION(2) :: Hywcnt
-   REAL(KIND=REAL64) :: Vol
+   REAL, INTENT(INOUT), DIMENSION(Maxex, Mxcat) :: Corels
+   REAL(KIND=REAL64), INTENT(IN), DIMENSION(Mxcat) :: Cvolt
+   REAL(KIND=REAL64), INTENT(OUT), DIMENSION(Mxcat) :: Cfrac
+   REAL, INTENT(INOUT) :: Convf
+   INTEGER, INTENT(INOUT) :: Rowpt
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Hyecnt
+   INTEGER, INTENT(INOUT), DIMENSION(2) :: Hywcnt
+   REAL(KIND=REAL64), INTENT(INOUT) :: Vol
    REAL, INTENT(INOUT), DIMENSION(Nexits) :: O
    REAL, INTENT(INOUT) :: Ro
    REAL, INTENT(OUT), DIMENSION(Nexits) :: Ovol
    REAL, INTENT(INOUT) :: Rovol
-   REAL, DIMENSION(Maxex, Mxcat) :: Corel
-   REAL(KIND=REAL64), DIMENSION(Mxcat) :: Cvol
-   REAL, DIMENSION(Maxex, Mxcat) :: Co
+   REAL, INTENT(INOUT), DIMENSION(Maxex, Mxcat) :: Corel
+   REAL(KIND=REAL64), INTENT(INOUT), DIMENSION(Mxcat) :: Cvol
+   REAL, INTENT(INOUT), DIMENSION(Maxex, Mxcat) :: Co
    REAL, INTENT(INOUT), DIMENSION(Mxcat) :: Cro
-   REAL, DIMENSION(Maxex, Mxcat) :: Covol
+   REAL, INTENT(INOUT), DIMENSION(Maxex, Mxcat) :: Covol
    REAL, INTENT(INOUT), DIMENSION(Mxcat) :: Crovol
+   DIMENSION Cotdgt(Maxex, Mxcat)
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DAYFG  - flag for first day or day change
@@ -3944,7 +4302,7 @@ SUBROUTINE route(Dayfg, Vconfg, Nexits, Maxex, Convfm, Delts, Ks, Coks, Os, Ros,
       Vol = 0.0
       Ro = 0.0
       CALL zipr(Nexits, r0, O)
-      Rovol = Volt
+      Rovol = REAL(Volt, KIND=KIND(Rovol))
       DO ix = 1, Nexits
          IF (roseff > 0.0) THEN
             !           prorate by starting flow rates
@@ -3959,7 +4317,7 @@ SUBROUTINE route(Dayfg, Vconfg, Nexits, Maxex, Convfm, Delts, Ks, Coks, Os, Ros,
       !       case 1 or 2 -- solve simultaneous equations
       !       find intercept on o axis (coks is 1.0 - ks)
       oint = volint / (Delts * Coks)
-      ointsp = oint
+      ointsp = REAL(oint, KIND=KIND(ointsp))
 
       !       find outflow demand for zero volume
       rowad = (Vzerpt - 1) * Ncols + 1
@@ -4035,10 +4393,12 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
       & Nxtmon, Day, Ndays, Rchno, Messu, Msgfl, Sclu, Datim, Nodex, Cnode1, Cnode2, &
       & Cshape, Nelev, Ndmax, Ndsurc, Nponda, Nlocin, Ndwqin, Clenth, Cmann, Coff1, &
       & Coff2, Cgeom1, Cgeom2, Cgeom3, Cgeom4, Nweir, Wnode1, Wnode2, Wtype, Woff, Wcd, &
-      & Wflap, Wec, Wcd2, Wshape, Wgeom1, Wgeom2, Wgeom3, Wgeom4, Norif, Onode1, Onode2,&
+      & Wflap, Wec, Wcd2, Wshape, Wgeom1, Wgeom2, Wgeom3, Wgeom4, Norif, Onode1, Onode2, &
       & Otype, Ooff, Ocd, Oflap, Orat, Oshape, Ogeom1, Ogeom2, Ogeom3, Ogeom4, Dwwqfg, &
       & Dwwqnm, Dwwqun, Dwdeca, Hyecnt, Hywcnt, Ndinit, Cq0, Dwhead, Previn, Previn2, &
       & Prevwq, Prevwq2, Qin, Qic, Vol, O, Ro, Ovol, Rovol, Rodwwq)
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
    USE headers
    USE consts
    USE enums
@@ -4047,8 +4407,7 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
    USE modxsect
    USE modlink
    USE output
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Use dynamic wave routing algorithm to
@@ -4058,38 +4417,36 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
    !
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nnode
-   INTEGER, INTENT(IN) :: Ncond
-   INTEGER, INTENT(IN) :: Nweir
-   INTEGER, INTENT(IN) :: Norif
    REAL, INTENT(IN) :: Delts
    INTEGER, INTENT(IN) :: Uunits
+   INTEGER, INTENT(IN) :: Nnode
+   INTEGER, INTENT(IN) :: Ncond
    INTEGER, INTENT(IN) :: Dts
-   INTEGER :: Dwunit
-   REAL :: Os
+   INTEGER, INTENT(IN) :: Dwunit
+   REAL, INTENT(IN) :: Os
    REAL, INTENT(IN) :: Ros
    REAL(KIND=REAL64), INTENT(IN) :: Volt
    REAL, INTENT(IN), DIMENSION(Nnode) :: Ivoldw
    REAL, INTENT(IN), DIMENSION(Nnode) :: Idwwq
-   INTEGER :: Mon
-   INTEGER :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Mon
+   INTEGER, INTENT(IN) :: Nxtmon
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    REAL, INTENT(IN), DIMENSION(Nnode) :: Nodex
-   INTEGER, DIMENSION(Ncond) :: Cnode1
-   INTEGER, DIMENSION(Ncond) :: Cnode2
-   INTEGER, DIMENSION(Ncond) :: Cshape
+   INTEGER, INTENT(IN), DIMENSION(Ncond) :: Cnode1
+   INTEGER, INTENT(IN), DIMENSION(Ncond) :: Cnode2
+   INTEGER, INTENT(IN), DIMENSION(Ncond) :: Cshape
    REAL, INTENT(IN), DIMENSION(Nnode) :: Nelev
    REAL, INTENT(IN), DIMENSION(Nnode) :: Ndmax
    REAL, INTENT(IN), DIMENSION(Nnode) :: Ndsurc
    REAL, INTENT(IN), DIMENSION(Nnode) :: Nponda
-   REAL, DIMENSION(Nnode) :: Nlocin
-   REAL, DIMENSION(Nnode) :: Ndwqin
+   REAL, INTENT(IN), DIMENSION(Nnode) :: Nlocin
+   REAL, INTENT(IN), DIMENSION(Nnode) :: Ndwqin
    REAL, INTENT(IN), DIMENSION(Ncond) :: Clenth
    REAL, INTENT(IN), DIMENSION(Ncond) :: Cmann
    REAL, INTENT(IN), DIMENSION(Ncond) :: Coff1
@@ -4098,27 +4455,29 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
    REAL, INTENT(IN), DIMENSION(Ncond) :: Cgeom2
    REAL, INTENT(IN), DIMENSION(Ncond) :: Cgeom3
    REAL, INTENT(IN), DIMENSION(Ncond) :: Cgeom4
-   INTEGER, DIMENSION(Nweir) :: Wnode1
-   INTEGER, DIMENSION(Nweir) :: Wnode2
+   INTEGER, INTENT(IN) :: Nweir
+   INTEGER, INTENT(IN), DIMENSION(Nweir) :: Wnode1
+   INTEGER, INTENT(IN), DIMENSION(Nweir) :: Wnode2
    INTEGER, INTENT(IN), DIMENSION(Nweir) :: Wtype
    REAL, INTENT(IN), DIMENSION(Nweir) :: Woff
    REAL, INTENT(IN), DIMENSION(Nweir) :: Wcd
    INTEGER, INTENT(IN), DIMENSION(Nweir) :: Wflap
    INTEGER, INTENT(IN), DIMENSION(Nweir) :: Wec
    REAL, INTENT(IN), DIMENSION(Nweir) :: Wcd2
-   INTEGER, DIMENSION(Nweir) :: Wshape
+   INTEGER, INTENT(IN), DIMENSION(Nweir) :: Wshape
    REAL, INTENT(IN), DIMENSION(Nweir) :: Wgeom1
    REAL, INTENT(IN), DIMENSION(Nweir) :: Wgeom2
    REAL, INTENT(IN), DIMENSION(Nweir) :: Wgeom3
    REAL, INTENT(IN), DIMENSION(Nweir) :: Wgeom4
-   INTEGER, DIMENSION(Norif) :: Onode1
-   INTEGER, DIMENSION(Norif) :: Onode2
+   INTEGER, INTENT(IN) :: Norif
+   INTEGER, INTENT(IN), DIMENSION(Norif) :: Onode1
+   INTEGER, INTENT(IN), DIMENSION(Norif) :: Onode2
    INTEGER, INTENT(IN), DIMENSION(Norif) :: Otype
    REAL, INTENT(IN), DIMENSION(Norif) :: Ooff
    REAL, INTENT(IN), DIMENSION(Norif) :: Ocd
    INTEGER, INTENT(IN), DIMENSION(Norif) :: Oflap
    REAL, INTENT(IN), DIMENSION(Norif) :: Orat
-   INTEGER, DIMENSION(Norif) :: Oshape
+   INTEGER, INTENT(IN), DIMENSION(Norif) :: Oshape
    REAL, INTENT(IN), DIMENSION(Norif) :: Ogeom1
    REAL, INTENT(IN), DIMENSION(Norif) :: Ogeom2
    REAL, INTENT(IN), DIMENSION(Norif) :: Ogeom3
@@ -4127,8 +4486,8 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
    REAL, INTENT(IN), DIMENSION(2) :: Dwwqnm
    REAL, INTENT(IN) :: Dwwqun
    REAL, INTENT(IN) :: Dwdeca
-   INTEGER, DIMENSION(5) :: Hyecnt
-   INTEGER, DIMENSION(2) :: Hywcnt
+   INTEGER, INTENT(IN), DIMENSION(5) :: Hyecnt
+   INTEGER, INTENT(IN), DIMENSION(2) :: Hywcnt
    REAL, INTENT(INOUT), DIMENSION(Nnode) :: Ndinit
    REAL, INTENT(INOUT), DIMENSION(Ncond) :: Cq0
    INTEGER, INTENT(INOUT) :: Dwhead
@@ -4136,8 +4495,8 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
    REAL, INTENT(INOUT), DIMENSION(Nnode) :: Previn2
    REAL, INTENT(INOUT), DIMENSION(Nnode) :: Prevwq
    REAL, INTENT(INOUT), DIMENSION(Nnode) :: Prevwq2
-   REAL, DIMENSION(Nnode) :: Qin
-   REAL, DIMENSION(Ncond) :: Qic
+   REAL, INTENT(INOUT), DIMENSION(Nnode) :: Qin
+   REAL, INTENT(INOUT), DIMENSION(Ncond) :: Qic
    REAL(KIND=REAL64), INTENT(OUT) :: Vol
    REAL, INTENT(INOUT) :: O
    REAL, INTENT(OUT) :: Ro
@@ -4449,7 +4808,7 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
          xx(2) = Wgeom2(j)
          xx(3) = Wgeom3(j)
          xx(4) = Wgeom4(j)
-         isok = xsect_setparams(ARrlink(j + Ncond)%xsect, Wshape(j), xx, REAL(ucf(LENGTH), KIND=&
+         isok = xsect_setparams(ARrlink(j + Ncond)%xsect, Wshape(j), xx, REAL(ucf(LENGTH), KIND= &
                KIND(xx)))
          ARrlink(j + Ncond)%rptflag = .TRUE. !this is was done in report_readoption
       END DO
@@ -4481,9 +4840,9 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
    STarttime = datetime_encodetime(0, 0, 0) !datetime_strToTime
 
    IF (Dwhead == 0) THEN
-      deltsi = Delts
+      deltsi = INT(Delts, KIND=KIND(deltsi))
    ELSE
-      deltsi = Delts * 2 !run for twice as long as needed to allow for spin up time
+      deltsi = INT(Delts * 2, KIND=KIND(deltsi))!run for twice as long as needed to allow for spin up time
    END IF
    ENddate = datetime_encodedate(1900, 1, 1) !datetime_strToDate
    ENdtime = datetime_encodetime(0, 0, deltsi) !datetime_strToTime
@@ -4507,7 +4866,7 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
    WEtstep = 900 ! Runoff wet time step (secs)
    DRystep = 3600 ! Runoff dry time step (secs)
    ROutestep = Dts !20
-   REportstep = Delts ! Reporting time step (secs)
+   REportstep = INT(Delts, KIND=KIND(REportstep))! Reporting time step (secs)
    STartdrydays = 0.0 ! Antecedent dry days, DRY_DAYS
 
    FOrcemaineqn = D_W !ForceMainType
@@ -4578,7 +4937,7 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
    DO j = 1, Nnode - 1
       inflows(j)%param = -1 !flow
       inflows(j)%datatype = FLOW_INFLOW !or EXTERNAL_INFLOW, user-supplied external inflow
-      inflows(j)%TSeries = j
+      inflows(j)%TSeries = INT(j, KIND=KIND(inflows(j)%TSeries))
       inflows(j)%basepat = 1
       inflows(j)%cfactor = 1.0
       inflows(j)%sfactor = 1.0
@@ -4657,7 +5016,7 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
       DO j = 1, Nnode - 1
          inflowswq(j)%param = 1
          inflowswq(j)%datatype = CONCEN_INFLOW
-         inflowswq(j)%TSeries = j
+         inflowswq(j)%TSeries = INT(j, KIND=KIND(inflowswq(j)%TSeries))
          inflowswq(j)%basepat = -1
          inflowswq(j)%cfactor = 1.0
          inflowswq(j)%sfactor = 1.0
@@ -4803,10 +5162,10 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
             !           set initial depth in each node
             !           write(messu,*) 'DWROUT: reset node depth ',
             !     1                      j,NDINIT(j),onodes(j)%odepth(1)
-            Ndinit(j) = ONodes(j)%odepth(1)
+            Ndinit(j) = REAL(ONodes(j)%odepth(1), KIND=KIND(Ndinit(j)))
             !            write(messu,*) 'node depth ',ndinit(j)
             !             wq flag is on, save initial condition for next time
-            IF (Dwwqfg > 0) Qin(j) = ONodes(j)%oqual1(1)
+            IF (Dwwqfg > 0) Qin(j) = REAL(ONodes(j)%oqual1(1), KIND=KIND(Qin(j)))
          END DO
 
          !         CQ0(NCOND)    -- real, initial flow in conduit, cfs or cms
@@ -4814,10 +5173,10 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
             !           set initial flow in each conduit
             !            write(messu,*) 'DWROUT: reset conduit flow ',
             !     1                      j,CQ0(J),olinks(j)%oflow(1)
-            Cq0(j) = OLinks(j)%oflow(1)
+            Cq0(j) = REAL(OLinks(j)%oflow(1), KIND=KIND(Cq0(j)))
             !            write(messu,*) 'conduit flow ',cq0(j)
             !             wq flag is on, save initial condition for next time
-            IF (Dwwqfg > 0) Qic(j) = OLinks(j)%oqual1(1)
+            IF (Dwwqfg > 0) Qic(j) = REAL(OLinks(j)%oqual1(1), KIND=KIND(Qic(j)))
          END DO
       END IF
 
@@ -4839,9 +5198,9 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
       !       return volume of water coming out bottom node
       !        write(messu,*) 'in dwrout nnode ',nnode
       IF (Dwhead == 0) THEN
-         Ovol = ((0.5 * Ros) + (0.5 * ONodes(Nnode)%oflow(1))) * Delts
+         Ovol = REAL(((0.5 * Ros) + (0.5 * ONodes(Nnode)%oflow(1))) * Delts, KIND=KIND(Ovol))
       ELSE
-         Ovol = ((0.5 * Ros) + (0.5 * ONodes(Nnode)%oflow(2))) * Delts
+         Ovol = REAL(((0.5 * Ros) + (0.5 * ONodes(Nnode)%oflow(2))) * Delts, KIND=KIND(Ovol))
       END IF
       !        write(messu,*) 'DWROUT: ovol ',ovol,IVOLDW(NNODE)
       Ovol = Ovol + Ivoldw(Nnode)
@@ -4852,9 +5211,9 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
       !       return flow rate out of bottom node
       O = Ivoldw(Nnode) / Delts
       IF (Dwhead == 0) THEN
-         O = O + ONodes(Nnode)%oflow(1)
+         O = REAL(O + ONodes(Nnode)%oflow(1), KIND=KIND(O))
       ELSE
-         O = O + ONodes(Nnode)%oflow(2)
+         O = REAL(O + ONodes(Nnode)%oflow(2), KIND=KIND(O))
       END IF
 
       !       only 1 exit here
@@ -4866,9 +5225,9 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
          !         dw wq is on
          !         return conc of wq coming out bottom node
          IF (Dwhead == 0) THEN
-            Rodwwq = ONodes(Nnode)%oqual1(1)
+            Rodwwq = REAL(ONodes(Nnode)%oqual1(1), KIND=KIND(Rodwwq))
          ELSE
-            Rodwwq = ONodes(Nnode)%oqual1(2)
+            Rodwwq = REAL(ONodes(Nnode)%oqual1(2), KIND=KIND(Rodwwq))
          END IF
       END IF
 
@@ -4898,8 +5257,9 @@ END SUBROUTINE dwrout
 SUBROUTINE solve(Nrows, Ncols, Rchtab, Facta1, Oint, Nexits, Odfvfg, Odgtfg, Convf, Colind, &
       & Outdgt, Funct, Mxcat, Ncats, Maxex, Corel, Rchno, Messu, Msgfl, Sclu, Datim, &
       & Volt, Delts, Rowpt, Hyecnt, Hywcnt, Vol, O, Ro)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXEXI.INC'
 
    !  + + + PURPOSE + + +
@@ -4908,32 +5268,32 @@ SUBROUTINE solve(Nrows, Ncols, Rchtab, Facta1, Oint, Nexits, Odfvfg, Odgtfg, Con
    !     segment of the O vs VOL curve.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nexits
-   INTEGER :: Mxcat
-   INTEGER, INTENT(IN) :: Maxex
-   INTEGER :: Nrows
-   INTEGER :: Ncols
-   REAL, DIMENSION(1000) :: Rchtab
+   INTEGER, INTENT(IN) :: Nrows
+   INTEGER, INTENT(IN) :: Ncols
+   REAL, INTENT(IN), DIMENSION(1000) :: Rchtab
    REAL, INTENT(IN) :: Facta1
    REAL(KIND=REAL64), INTENT(IN) :: Oint
-   INTEGER, DIMENSION(Nexits) :: Odfvfg
-   INTEGER, DIMENSION(Nexits) :: Odgtfg
-   REAL :: Convf
-   REAL, DIMENSION(Nexits) :: Colind
-   REAL, DIMENSION(Nexits) :: Outdgt
-   INTEGER, DIMENSION(Nexits) :: Funct
-   INTEGER :: Ncats
-   REAL, DIMENSION(Maxex, Mxcat) :: Corel
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
-   INTEGER, DIMENSION(5) :: Datim
-   REAL(KIND=REAL64) :: Volt
-   REAL :: Delts
+   INTEGER, INTENT(IN) :: Nexits
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Odfvfg
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Odgtfg
+   REAL, INTENT(IN) :: Convf
+   REAL, INTENT(IN), DIMENSION(Nexits) :: Colind
+   REAL, INTENT(IN), DIMENSION(Nexits) :: Outdgt
+   INTEGER, INTENT(IN), DIMENSION(Nexits) :: Funct
+   INTEGER, INTENT(IN) :: Mxcat
+   INTEGER, INTENT(IN) :: Ncats
+   INTEGER, INTENT(IN) :: Maxex
+   REAL, INTENT(IN), DIMENSION(Maxex, Mxcat) :: Corel
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   REAL(KIND=REAL64), INTENT(IN) :: Volt
+   REAL, INTENT(IN) :: Delts
    INTEGER, INTENT(INOUT) :: Rowpt
-   INTEGER, DIMENSION(5) :: Hyecnt
-   INTEGER, DIMENSION(2) :: Hywcnt
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Hyecnt
+   INTEGER, INTENT(INOUT), DIMENSION(2) :: Hywcnt
    REAL(KIND=REAL64), INTENT(INOUT) :: Vol
    REAL, INTENT(OUT), DIMENSION(Nexits) :: O
    REAL, INTENT(INOUT) :: Ro
@@ -5059,7 +5419,7 @@ SUBROUTINE solve(Nrows, Ncols, Rchtab, Facta1, Oint, Nexits, Odfvfg, Odgtfg, Con
             CALL omstr(v1)
             CALL omstr(v2)
             !           need real version of v for message routine
-            vr4 = v
+            vr4 = REAL(v, KIND=KIND(vr4))
             CALL omstr(vr4)
             sgrp = 6
             CALL omsg(Messu, Msgfl, Sclu, sgrp, Hywcnt(1))
@@ -5096,11 +5456,11 @@ SUBROUTINE solve(Nrows, Ncols, Rchtab, Facta1, Oint, Nexits, Odfvfg, Odgtfg, Con
 
          !     found the solution
          Vol = v
-         Ro = Oint - Facta1 * Vol
+         Ro = REAL(Oint - Facta1 * Vol, KIND=KIND(Ro))
          IF (Vol < 1.0E-5) THEN
             !       avoid underflow
             !thj    next line added to make material balance correct
-            Ro = Oint
+            Ro = REAL(Oint, KIND=KIND(Ro))
             Vol = 0.0
          END IF
 
@@ -5113,7 +5473,7 @@ SUBROUTINE solve(Nrows, Ncols, Rchtab, Facta1, Oint, Nexits, Odfvfg, Odgtfg, Con
                O(j) = 0.0
             END DO
          ELSE
-            diff = Vol - v1
+            diff = REAL(Vol - v1, KIND=KIND(diff))
             IF (diff < 0.01 .AND. abs(v2 - v1) > 1000.0) THEN
                !         avoid underflow
                factr = 0.0
@@ -5135,10 +5495,11 @@ SUBROUTINE solve(Nrows, Ncols, Rchtab, Facta1, Oint, Nexits, Odfvfg, Odgtfg, Con
 END SUBROUTINE solve
 
 
-SUBROUTINE auxil(Hydrfg, Ncols, Rchtab, Rowadd, Vol, Stcor, Len, Rchno, Messu, Msgfl, Datim, Sclu,&
+SUBROUTINE auxil(Hydrfg, Ncols, Rchtab, Rowadd, Vol, Stcor, Len, Rchno, Messu, Msgfl, Datim, Sclu, &
       & Aux1fg, Hyecnt, Dep, Stage, Sarea, Avdep, Twid, Hrad)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute depth, stage, surface area, average depth, topwidth,
@@ -5152,13 +5513,13 @@ SUBROUTINE auxil(Hydrfg, Ncols, Rchtab, Rowadd, Vol, Stcor, Len, Rchno, Messu, M
    REAL(KIND=REAL64), INTENT(IN) :: Vol
    REAL, INTENT(IN) :: Stcor
    REAL, INTENT(IN) :: Len
-   INTEGER :: Rchno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Rchno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Aux1fg
-   INTEGER, DIMENSION(5) :: Hyecnt
+   INTEGER, INTENT(INOUT), DIMENSION(5) :: Hyecnt
    REAL, INTENT(INOUT) :: Dep
    REAL, INTENT(OUT) :: Stage
    REAL, INTENT(INOUT) :: Sarea
@@ -5222,7 +5583,7 @@ SUBROUTINE auxil(Hydrfg, Ncols, Rchtab, Rowadd, Vol, Stcor, Len, Rchno, Messu, M
       b = 2.0 * sa1
       vol1 = Rchtab(Rowadd + 2)
       vol2 = Rchtab(Rowadd + 2 + Ncols)
-      c = -(Vol - vol1) / (vol2 - vol1) * (b + a)
+      c = REAL(-(Vol - vol1) / (vol2 - vol1) * (b + a), KIND=KIND(c))
 
       !       search using newton's method
       rdep2 = 0.5
@@ -5276,7 +5637,7 @@ SUBROUTINE auxil(Hydrfg, Ncols, Rchtab, Rowadd, Vol, Stcor, Len, Rchno, Messu, M
             Sarea = sa1 + a * rdep2
 
             !       average depth calculation, manual eq (39)
-            Avdep = Vol / Sarea
+            Avdep = REAL(Vol / Sarea, KIND=KIND(Avdep))
 
             !       top-width calculation, manual eq (40)
             Twid = Sarea / Len
@@ -5308,7 +5669,7 @@ END SUBROUTINE auxil
 
 
 SUBROUTINE shear(Lkfg, Avdep, Avvel, Hrad, Db50, Akappa, Gam, Grav, Slope, Ustar, Tau)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate bed shear stress and shear velocity
@@ -5365,7 +5726,7 @@ SUBROUTINE shear(Lkfg, Avdep, Avvel, Hrad, Db50, Akappa, Gam, Grav, Slope, Ustar
    ELSE IF (Lkfg == 1) THEN
       !         use formula appropriate to a lake- from "hydraulics
       !         of sediment transport", by w.h. graf- eq.8.49, manual eq (42)
-      Ustar = Avvel / (17.66 + (alog10(Avdep / (96.5 * Db50))) * 2.3 / Akappa)
+      Ustar = Avvel / (17.66 + (log10(Avdep / (96.5 * Db50))) * 2.3 / Akappa)
       !         manual eq (43)
       Tau = Gam * (Ustar**2) / Grav
    ELSE
@@ -5379,8 +5740,21 @@ END SUBROUTINE shear
 
 
 SUBROUTINE hydacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhhd, ONLY: &
+         hycf1, &
+         hycf1c, &
+         hycf2, &
+         hycf2c, &
+         hyif, &
+         hyifc, &
+         hyircf, &
+         irexit, &
+         mxcat, &
+         ncats, &
+         nexits, &
+         pevfp, &
+         potev
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in module group HYDR for printout.
@@ -5395,9 +5769,6 @@ SUBROUTINE hydacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR2 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -5457,18 +5828,60 @@ END SUBROUTINE hydacc
 
 
 SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_category_state, ONLY: &
+         catnam, &
+         cattag
+   USE hspf_scratch_crhhd, ONLY: &
+         aux1fg, &
+         aux2fg, &
+         aux3fg, &
+         avsect, &
+         avvel, &
+         bflag, &
+         bunit, &
+         co, &
+         cro, &
+         cvol, &
+         datim, &
+         hycf1, &
+         hycf1c, &
+         hycf2, &
+         hycf2c, &
+         hyif, &
+         hyifc, &
+         hyircf, &
+         hyst, &
+         hywcnt, &
+         irexit, &
+         messu, &
+         msgfl, &
+         mxcat, &
+         mxexit, &
+         ncats, &
+         nexits, &
+         o, &
+         pevfp, &
+         pflag, &
+         potev, &
+         prevol, &
+         rchno, &
+         ro, &
+         sarea, &
+         tau, &
+         ustar, &
+         uunits, &
+         volume
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
    !     materials balance and print out results.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
-   INTEGER :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -5478,10 +5891,6 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR2 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
-   INCLUDE 'CHCAT.INC'
 
    !  + + + SAVES + + +
    !     LASTOP - last operation printed
@@ -5496,7 +5905,7 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
    CHARACTER(10), DIMENSION(MXEXIT) :: ccflx2, cstat2
    CHARACTER(10), DIMENSION(MXCAT, 2) :: ccst
    CHARACTER(10), DIMENSION(MXEXIT, MXCAT) :: ccst2
-   CHARACTER(256), DIMENSION(21 + (2 * MXEXIT) + (4 * MXCAT) + (2 * MXCAT * MXEXIT)) :: chead
+   CHARACTER(256), ALLOCATABLE, DIMENSION(:) :: chead
    INTEGER, DIMENSION(21 + (2 * MXEXIT) + (4 * MXCAT) + (2 * MXCAT * MXEXIT)) :: clen
    CHARACTER(10), DIMENSION(5) :: cstat
    CHARACTER(1), DIMENSION(2) :: cstr
@@ -5533,6 +5942,8 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
 
    !     Note: local arrays have same dimensions as corresponding arrays in
    !           osv, except for dropping of dimension lev, where applicable
+
+   ALLOCATE(chead(21 + (2 * MXEXIT) + (4 * MXCAT) + (2 * MXCAT * MXEXIT)))
 
    i0 = 0
    i1 = 1
@@ -5643,8 +6054,8 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
    !     convert variables to external units
 
    !     rchres-wide variables - state variables and storages
-   pvol = VOlume(1) * vfacta
-   pvols = PRevol(Lev - 1) * vfacta
+   pvol = REAL(VOlume(1) * vfacta, KIND=KIND(pvol))
+   pvols = REAL(PRevol(Lev - 1) * vfacta, KIND=KIND(pvols))
    pro = RO * sfacta * lfacta
    IF (NExits > 1) THEN
       DO ix = 1, NExits
@@ -5681,7 +6092,7 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
       !       calculate printout category variables
       DO ic = 1, NCats
          !         category volume
-         pcst(ic, 1) = CVol(ic) * vfacta
+         pcst(ic, 1) = REAL(CVol(ic) * vfacta, KIND=KIND(pcst(ic, 1)))
          !         category outflow rate
          pcst(ic, 2) = CRo(ic) * sfacta * lfacta
          IF (NExits > 1) THEN
@@ -6425,8 +6836,34 @@ END SUBROUTINE hydprt
 
 
 SUBROUTINE hydrrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhhd, ONLY: &
+         civol, &
+         covfp, &
+         covol, &
+         crovfp, &
+         crovol, &
+         dwwqfg, &
+         hycf1, &
+         hycf1x, &
+         hydrfg, &
+         irexit, &
+         ivl1, &
+         ivol, &
+         ncats, &
+         nexits, &
+         ovfp, &
+         ovol, &
+         rccvfp, &
+         rcvfp, &
+         rirdem, &
+         rirdmx, &
+         rirsht, &
+         rirshx, &
+         rodwwq, &
+         rowqfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     mean valued timeseries from section HYDR
@@ -6437,9 +6874,6 @@ SUBROUTINE hydrrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR2 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -6514,8 +6948,39 @@ END SUBROUTINE hydrrb
 
 
 SUBROUTINE hydrrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhhd, ONLY: &
+         avsect, &
+         avsfp, &
+         avvel, &
+         avvfp, &
+         cdfvfp, &
+         cdfvol, &
+         co, &
+         cofp, &
+         cro, &
+         crofp, &
+         cvol, &
+         cvolfp, &
+         hyst, &
+         hystx, &
+         ivl1, &
+         ncats, &
+         nexits, &
+         o, &
+         ofp, &
+         ro, &
+         rofp, &
+         safp, &
+         sarea, &
+         tau, &
+         taufp, &
+         ustar, &
+         ustfp, &
+         vol, &
+         volfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     point valued timeseries from section HYDR
@@ -6526,9 +6991,6 @@ SUBROUTINE hydrrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR2 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -6548,7 +7010,7 @@ SUBROUTINE hydrrp
    !  + + + END SPECIFICATIONS + + +
 
    !       volume of water
-   IF (VOlfp > 0) PAd(VOlfp + IVl1) = VOl
+   IF (VOlfp > 0) PAd(VOlfp + IVl1) = REAL(VOl, KIND=KIND(PAd(VOlfp + IVl1)))
 
    DO i = 1, 5
       !         1:dep,2:stage,3:avdep,4:twid,5:hydraulic radius
@@ -6585,7 +7047,8 @@ SUBROUTINE hydrrp
       !       might have category timeseries to output
       DO ic = 1, NCats
          !           volume of water in category
-         IF (CVolfp(ic) > 0) PAd(CVolfp(ic) + IVl1) = CVol(ic)
+         IF (CVolfp(ic) > 0) PAd(CVolfp(ic) + IVl1) = REAL(CVol(ic), &
+               & KIND=KIND(PAd(CVolfp(ic) + IVl1)))
          !           rate of outflow from category
          IF (CRofp(ic) > 0) PAd(CRofp(ic) + IVl1) = CRo(ic)
          DO ix = 1, NExits
@@ -6604,8 +7067,22 @@ END SUBROUTINE hydrrp
 
 
 SUBROUTINE hydrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhhd, ONLY: &
+         hycf1, &
+         hycf1c, &
+         hycf2, &
+         hycf2c, &
+         hyif, &
+         hyifc, &
+         hyircf, &
+         irexit, &
+         mxcat, &
+         ncats, &
+         nexits, &
+         potev, &
+         prevol, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for module section HYDR.
@@ -6618,9 +7095,6 @@ SUBROUTINE hydrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR2 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -6681,8 +7155,11 @@ END SUBROUTINE hydrst
 
 
 SUBROUTINE hyirst
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhhd, ONLY: &
+         rirdem, &
+         rirsht, &
+         rirwdl
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset irrigation variables
@@ -6693,9 +7170,6 @@ SUBROUTINE hyirst
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HYDR2 + + +
-
-   INCLUDE 'CRHHD.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

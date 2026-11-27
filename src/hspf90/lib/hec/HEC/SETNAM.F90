@@ -1,5 +1,5 @@
 SUBROUTINE setnam(Cpsudo, Ctrue, Max, Cnames, Inames, Ilistl, Istat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

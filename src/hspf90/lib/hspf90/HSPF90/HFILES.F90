@@ -1,5 +1,14 @@
 SUBROUTINE filblk(Usrfl, Files, Retcod)
-   IMPLICIT NONE
+   USE hspf_file_block_state, ONLY: &
+         numfil, &
+         funit, &
+         ftype, &
+         fname
+   USE hspf_dss_file_state, ONLY: &
+         maxdss, &
+         dssopn, &
+         ifltab
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process HSPF Files Block.
@@ -15,8 +24,6 @@ SUBROUTINE filblk(Usrfl, Files, Retcod)
    !     RETCOD  - error return code
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFILBK.INC'
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: cmessu, cmlevl, cmunit, cnop, ctss, cunit, prgnam
@@ -327,7 +334,7 @@ END SUBROUTINE filblk
 
 
 SUBROUTINE filopn(Acc, Frm, Rcl, Stat, Unitno, Filnam, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Open a file for HSPF.
@@ -397,7 +404,7 @@ SUBROUTINE filopn(Acc, Frm, Rcl, Stat, Unitno, Filnam, Retcod)
          "**************************************", &
          & /, "* ERROR OPENING FOLLOWING FILE:", 44X, "*", /, "*", 74X, "*", /, "* UNIT   = ", &
          & i10, 54X, "*", /, "* FILE   = ", a65, "*", /, "* STATUS = ", a12, 52X, "*", /, &
-         &"* ACCESS = ", a12, 52X, "*", /, "* FORMAT = ", a12, 52X, "*", /, "* RECLEN = ", i5,&
+         &"* ACCESS = ", a12, 52X, "*", /, "* FORMAT = ", a12, 52X, "*", /, "* RECLEN = ", i5, &
          & 59X, "*", /, "* IOS    = ", i5, 59X, "*", /, &
          &"**************************************", "**************************************")
 
@@ -405,7 +412,7 @@ END SUBROUTINE filopn
 
 
 SUBROUTINE hsckfl(Unitno)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check whether a file encountered in the run interpreter
@@ -445,7 +452,7 @@ END SUBROUTINE hsckfl
 
 
 SUBROUTINE hsckflx(Rcl, Unitno)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check whether a file encountered in the run interpreter
@@ -536,7 +543,7 @@ END SUBROUTINE hsckflx
 
 
 SUBROUTINE rdflbk(Usrfl, Messfl, Filfnd, Numfil, Ftype, Fname, Funit, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read HSPF Files Block and store entries in arrays.
@@ -658,7 +665,11 @@ END SUBROUTINE rdflbk
 
 
 SUBROUTINE filclo
-   IMPLICIT NONE
+   USE hspf_file_block_state, ONLY: &
+         numfil, &
+         funit, &
+         ftype
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Close files in HSPF Files Block (except wdm files)
@@ -668,8 +679,6 @@ SUBROUTINE filclo
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFILBK.INC'
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
 
@@ -706,7 +715,12 @@ END SUBROUTINE filclo
 
 
 SUBROUTINE filtsf
-   IMPLICIT NONE
+   USE hspf_file_block_state, ONLY: &
+         numfil, &
+         funit, &
+         ftype, &
+         fname
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Close and reopen tsf files
@@ -716,8 +730,6 @@ SUBROUTINE filtsf
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFILBK.INC'
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
 
@@ -755,7 +767,9 @@ END SUBROUTINE filtsf
 
 
 SUBROUTINE repfil(Oldfil, Newfil)
-   IMPLICIT NONE
+   USE hspf_file_block_state, ONLY: &
+         fname
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Replace a file name in common block with a new name from a new
@@ -771,7 +785,6 @@ SUBROUTINE repfil(Oldfil, Newfil)
    !     NEWFIL  - name of file in new scenario
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFILBK.INC'
 
    !  + + + SAVES + + +
 
@@ -806,7 +819,7 @@ END SUBROUTINE repfil
 
 
 SUBROUTINE hsvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Dummy routine to include unix what version information for the

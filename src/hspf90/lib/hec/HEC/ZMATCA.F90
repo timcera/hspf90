@@ -1,9 +1,9 @@
 SUBROUTINE zmatca(Cpath, Ibpart, Iepart, Ilpart, Ccdate, Ccprog, Lmatch)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSCA.H'
-   INCLUDE 'ZDSSCC.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssca_state
+   USE hec_zdsscc_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

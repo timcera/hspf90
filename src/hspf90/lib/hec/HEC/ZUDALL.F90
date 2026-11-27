@@ -1,10 +1,10 @@
 SUBROUTINE zudall(Ifltab, Junit)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -111,7 +111,7 @@ SUBROUTINE zudall(Ifltab, Junit)
          IF (INfo(KIflag)/=-9753) THEN
             WRITE(MUnit, 99003) cpath(1:npath)
             99003 FORMAT(/, " -----DSS---ZUNDEL  ERROR:  Bad Address Detected", /, &
-                  " Pathname: ", a&
+                  " Pathname: ", a &
                   , /)
             GOTO 150
          ELSE

@@ -1,7 +1,79 @@
 !     utchar.f 2.1 9/4/91
 
+MODULE hspf_numeric_format_functions
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
+   INTERFACE fpart
+      MODULE PROCEDURE fpart_real, fpart_real64
+   END INTERFACE fpart
+
+
+   INTERFACE nonzer
+      MODULE PROCEDURE nonzer_real, nonzer_real64
+   END INTERFACE nonzer
+
+
+   INTERFACE nzfrac
+      MODULE PROCEDURE nzfrac_real, nzfrac_real64
+   END INTERFACE nzfrac
+
+
+   INTERFACE rnop
+      MODULE PROCEDURE rnop_real, rnop_real64
+   END INTERFACE rnop
+   PUBLIC :: fpart, nzfrac, rnop
+CONTAINS
+   REAL FUNCTION fpart_real(x)
+      REAL, INTENT(IN) :: x
+      fpart_real = abs(x) - abs(aint(x))
+   END FUNCTION fpart_real
+
+
+   REAL(KIND=REAL64) FUNCTION fpart_real64(x)
+      REAL(KIND=REAL64), INTENT(IN) :: x
+      fpart_real64 = abs(x) - abs(aint(x))
+   END FUNCTION fpart_real64
+
+
+   LOGICAL FUNCTION nonzer_real(x)
+      REAL, INTENT(IN) :: x
+      nonzer_real = x > 0.0
+   END FUNCTION nonzer_real
+
+
+   LOGICAL FUNCTION nonzer_real64(x)
+      REAL(KIND=REAL64), INTENT(IN) :: x
+      nonzer_real64 = x > 0.0
+   END FUNCTION nonzer_real64
+
+
+   LOGICAL FUNCTION nzfrac_real(x)
+      REAL, INTENT(IN) :: x
+      nzfrac_real = nonzer(fpart(x))
+   END FUNCTION nzfrac_real
+
+
+   LOGICAL FUNCTION nzfrac_real64(x)
+      REAL(KIND=REAL64), INTENT(IN) :: x
+      nzfrac_real64 = nonzer(fpart(x))
+   END FUNCTION nzfrac_real64
+
+
+   REAL FUNCTION rnop_real(x)
+      REAL, INTENT(IN) :: x
+      rnop_real = x
+   END FUNCTION rnop_real
+
+
+   REAL(KIND=REAL64) FUNCTION rnop_real64(x)
+      REAL(KIND=REAL64), INTENT(IN) :: x
+      rnop_real64 = x
+   END FUNCTION rnop_real64
+END MODULE hspf_numeric_format_functions
+
 SUBROUTINE carvar(Lena, Cary, Lenv, Cvar)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character*1 array of size LENA
@@ -60,9 +132,8 @@ END SUBROUTINE carvar
 
 
 SUBROUTINE chdece(Len, Str, Rval, Errflg)
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character array to its real equivalent.  The
@@ -71,8 +142,8 @@ SUBROUTINE chdece(Len, Str, Rval, Errflg)
    !     '0' - '9', '+', '-', '.', 'D', and 'E'.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
-   CHARACTER(1), DIMENSION(Len) :: Str
+   INTEGER, INTENT(IN) :: Len
+   CHARACTER(1), INTENT(IN), DIMENSION(Len) :: Str
    REAL, INTENT(INOUT) :: Rval
    INTEGER, INTENT(OUT) :: Errflg
 
@@ -86,8 +157,6 @@ SUBROUTINE chdece(Len, Str, Rval, Errflg)
 
    !  + + + COMMON BLOCKS + + +
    !     numeric constants
-
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -121,7 +190,7 @@ END SUBROUTINE chdece
 
 
 SUBROUTINE chinte(Len, Str, Ival, Errflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character array to its integer equivalent.
@@ -193,7 +262,7 @@ END SUBROUTINE chinte
 
 
 FUNCTION chkstr(Len, Nstr, Str1, Str2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -247,7 +316,7 @@ END FUNCTION chkstr
 
 
 SUBROUTINE chrchr(Len, Str1, Str2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Copy LEN characters from array STR1 to array STR2.
@@ -289,9 +358,9 @@ END SUBROUTINE chrchr
 
 
 FUNCTION chrdec(Len, Str)
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_format_functions, ONLY: rnop
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character array to its real equivalent.  Return
@@ -310,8 +379,6 @@ FUNCTION chrdec(Len, Str)
    !  + + + COMMON BLOCKS + + +
    !     numeric constants
 
-   INCLUDE 'CONST.INC'
-
    !  + + + SAVES + + +
    INTEGER, DIMENSION(6, 6), SAVE :: chkord
 
@@ -319,8 +386,6 @@ FUNCTION chrdec(Len, Str)
    REAL :: decsgn, errrea, expon, expsgn, frc, sum, ten, tval
    CHARACTER(1) :: dig
    INTEGER :: erflg, expflg, frcflg, kind, okind, pos
-   REAL :: rnop
-
    !  + + + FUNCTIONS + + +
    REAL :: chrdec
    INTEGER, EXTERNAL :: chrdig
@@ -329,15 +394,11 @@ FUNCTION chrdec(Len, Str)
 
    !  + + + DATA INITIALIZATIONS + + +
    !                   DOWN OKIND, ACROSS KIND
-   DATA chkord/1, 2, 0, 4, 0, 6, 1, 2, 0, 4, 0, 6, 1, 2, 3, 0, 0, 6, 0, 0, 3, 4, 0, 6, 1, 2, 0, 0,&
+   DATA chkord/1, 2, 0, 4, 0, 6, 1, 2, 0, 4, 0, 6, 1, 2, 3, 0, 0, 6, 0, 0, 3, 4, 0, 6, 1, 2, 0, 0, &
          & 0, 6, 0, 0, 0, 0, 0, 0/
 
    !  + + + EXTERNALS + + +
    EXTERNAL numini
-
-   !     + + + STATEMENT FUNCTION DEFINITIONS + + +
-   !     No OPperation, used to keep Ryan/McFarland optimization honest
-   rnop(errrea) = errrea
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -462,9 +523,10 @@ END FUNCTION chrdec
 
 
 FUNCTION chrdpr(Len, Str)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character array to its double precision equivalent.
@@ -482,8 +544,6 @@ FUNCTION chrdpr(Len, Str)
 
    !  + + + COMMON BLOCKS + + +
    !     numeric constants
-
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
    INTEGER, DIMENSION(6, 6), SAVE :: chkord
@@ -504,7 +564,7 @@ FUNCTION chrdpr(Len, Str)
 
    !  + + + EXTERNALS + + +
    !                   DOWN OKIND, ACROSS KIND
-   DATA chkord/1, 2, 0, 4, 0, 6, 1, 2, 0, 4, 0, 6, 1, 2, 3, 0, 0, 6, 0, 0, 3, 4, 0, 6, 1, 2, 0, 0,&
+   DATA chkord/1, 2, 0, 4, 0, 6, 1, 2, 0, 4, 0, 6, 1, 2, 3, 0, 0, 6, 0, 0, 3, 4, 0, 6, 1, 2, 0, 0, &
          & 0, 6, 0, 0, 0, 0, 0, 0/
 
    EXTERNAL numini
@@ -631,7 +691,7 @@ END FUNCTION chrdpr
 
 
 SUBROUTINE chrdel(Len, Pos, String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Delete the character in array position POS and shift
@@ -682,7 +742,7 @@ END SUBROUTINE chrdel
 
 
 FUNCTION chrdig(Chr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -724,7 +784,7 @@ END FUNCTION chrdig
 
 
 SUBROUTINE chrins(Len, Col, Char, String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Insert the character CHAR into position COL in the
@@ -782,7 +842,7 @@ END SUBROUTINE chrins
 
 
 FUNCTION chrint(Len, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character array to its integer equivalent.  Return
@@ -826,7 +886,7 @@ END FUNCTION chrint
 
 
 FUNCTION cknblk(Len, Cbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check character array CBUF for all blanks.  Return
@@ -873,7 +933,7 @@ END FUNCTION cknblk
 
 
 SUBROUTINE copyc(Len, Zip, X)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Copy the character array ZIP of size LEN to
@@ -916,8 +976,8 @@ END SUBROUTINE copyc
 
 
 FUNCTION crinte(Errint, Len, Str)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character array to its integer equivalent.
@@ -1008,7 +1068,7 @@ END FUNCTION crinte
 
 
 FUNCTION crintx(Len, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character array to its integer equivalent.
@@ -1053,7 +1113,7 @@ END FUNCTION crintx
 
 
 SUBROUTINE ctrstr(Len, Title)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Center the characters within the array TITLE.
@@ -1128,16 +1188,16 @@ END SUBROUTINE ctrstr
 
 
 SUBROUTINE cvarar(Lenv, Cvar, Lena, Cary)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a character variable of length LENV to
    !     a character array of size LENA.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Lena
    INTEGER, INTENT(IN) :: Lenv
    CHARACTER(*), INTENT(IN) :: Cvar
+   INTEGER, INTENT(IN) :: Lena
    CHARACTER(1), INTENT(OUT), DIMENSION(Lena) :: Cary
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1187,17 +1247,17 @@ END SUBROUTINE cvarar
 
 
 SUBROUTINE datchr(Yr, Mo, Dy, Olen, Dbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Put a date into a character array.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Yr
-   INTEGER :: Mo
-   INTEGER :: Dy
+   INTEGER, INTENT(IN) :: Yr
+   INTEGER, INTENT(IN) :: Mo
+   INTEGER, INTENT(IN) :: Dy
    INTEGER, INTENT(INOUT) :: Olen
-   CHARACTER(1), DIMENSION(10) :: Dbuff
+   CHARACTER(1), INTENT(OUT), DIMENSION(10) :: Dbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     YR     - year
@@ -1255,7 +1315,7 @@ END SUBROUTINE datchr
 
 
 SUBROUTINE datlst(Date, Dstrng, Len, Errcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Put DATE into the character array DSTRNG in the
@@ -1264,7 +1324,7 @@ SUBROUTINE datlst(Date, Dstrng, Len, Errcod)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(INOUT), DIMENSION(6) :: Date
-   CHARACTER(1), DIMENSION(21) :: Dstrng
+   CHARACTER(1), INTENT(OUT), DIMENSION(21) :: Dstrng
    INTEGER, INTENT(INOUT) :: Len
    INTEGER, INTENT(INOUT) :: Errcod
 
@@ -1400,9 +1460,11 @@ END SUBROUTINE datlst
 
 
 SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_format_functions, ONLY: fpart, &
+         nzfrac, &
+         rnop
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine converts a real number to a character string.
@@ -1411,8 +1473,8 @@ SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
    !     otherwise it is left justified.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Length
    REAL, INTENT(IN) :: Reain
+   INTEGER, INTENT(IN) :: Length
    INTEGER, INTENT(INOUT) :: Just
    INTEGER, INTENT(INOUT) :: Jlen
    CHARACTER(1), INTENT(OUT), DIMENSION(Length) :: Str
@@ -1430,8 +1492,6 @@ SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
    !  + + + COMMON BLOCKS + + +
    !     numeric constants
 
-   INCLUDE 'CONST.INC'
-
    !  + + + SAVES + + +
    CHARACTER(1), SAVE :: blnk, point, star, zero
    INTEGER, SAVE :: i0, i1, i2
@@ -1444,9 +1504,6 @@ SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
    LOGICAL :: float, frac, kill, neg, nofit
    CHARACTER(12) :: fmt
    CHARACTER(1), DIMENSION(12) :: fmtbuf
-   REAL :: fpart, rnop
-   LOGICAL :: nonzer, nzfrac
-
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(buf, bufstr)
    EQUIVALENCE(fmt, fmtbuf)
@@ -1469,20 +1526,10 @@ SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
    !              digits representable by the machine); for real values
    !              greater than or equal to 1.0, NOCNT = 0
 
-   !     + + + STATEMENT FUNCTION DEFINITIONS + + +
-   !     absolute value of the FRACtional PART (of a real number)
-   fpart(x) = abs(x) - abs(aint(x))
-   !     NON-ZERo real number? - true or false  N.B. X should not be < 0.0
-   nonzer(x) = x > 0.0
-   !     Non-Zero FRACtional part of a real number? - true or false
-   nzfrac(x) = nonzer(fpart(x))
    !     number of Whole DIGitS - for X > 0;
    !     double precision needed in the following to ensure correct calc.
    !     of log for DG/UX
-   !myg  WDIGS(X)  = IDINT(DLOG10(DBLE(X*RP1MIN))) + 1
-   !     to keep Ryan/McFarland optimization honest
-   rnop(x) = x
-
+   !myg  WDIGS(X)  = int(log10(DBLE(X*RP1MIN))) + 1
    !  + + + STATEMENT INCLUDES + + +
 
    !  + + + END SPECIFICATIONS + + +
@@ -1513,7 +1560,7 @@ SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
 
       !        using scientific notation, how many digits will be in the exponent?
       !        the answer will be in EXDIGS.
-      r1 = alog10(artmp * RP1min)
+      r1 = log10(artmp * RP1min)
       !        (RNOP must be used to keep Ryan/McFarland optimization from causing
       !        problems.  If RNOP is not used, and RM optimization is turned on,
       !        then R1 is left on the stack as an 80-bit number instead of being
@@ -1526,7 +1573,7 @@ SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
       IF (expo == 0) THEN
          exdigs = 1
       ELSE
-         exdigs = int(alog10(real(iabs(expo)) * RP1min)) + 1
+         exdigs = int(log10(real(iabs(expo)) * RP1min)) + 1
       END IF
 
       !        how many digits in the whole part of the number?
@@ -1565,7 +1612,7 @@ SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
                !                 how many consecutive zeros immediately follow the decimal
                !                 point?  The NOCNT (no count) zeros don't count against the
                !                 precision available.
-               r1 = abs(alog10(artmp * RP1min))
+               r1 = abs(log10(artmp * RP1min))
                IF (nzfrac(r1)) THEN
                   nocnt = int(r1)
                ELSE
@@ -1853,9 +1900,12 @@ END SUBROUTINE decchr
 
 
 SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_format_functions, ONLY: fpart, &
+         nzfrac
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine converts a double precision number to a
@@ -1864,8 +1914,8 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
    !     an exponent, otherwise it is left justified.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Length
    REAL(KIND=REAL64), INTENT(IN) :: Dprin
+   INTEGER, INTENT(IN) :: Length
    INTEGER, INTENT(INOUT) :: Just
    INTEGER, INTENT(INOUT) :: Jlen
    CHARACTER(1), INTENT(OUT), DIMENSION(Length) :: Str
@@ -1883,8 +1933,6 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
    !  + + + COMMON BLOCKS + + +
    !     numeric constants
 
-   INCLUDE 'CONST.INC'
-
    !  + + + SAVES + + +
    CHARACTER(1), SAVE :: blnk, point, star, zero
    INTEGER, SAVE :: i0, i1, i2
@@ -1897,9 +1945,6 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
    LOGICAL :: float, frac, kill, neg, nofit
    CHARACTER(12) :: fmt
    CHARACTER(1), DIMENSION(12) :: fmtbuf
-   REAL(KIND=REAL64) :: fpart
-   LOGICAL :: nonzer, nzfrac
-
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(buf, bufstr)
    EQUIVALENCE(fmt, fmtbuf)
@@ -1922,15 +1967,8 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
    !              digits representable by the machine); for values
    !              greater than or equal to 1.0, NOCNT = 0
 
-   !     + + + STATEMENT FUNCTION DEFINITIONS + + +
-   !     absolute value of the FRACtional PART (of a real number)
-   fpart(x) = dabs(x) - dabs(dint(x))
-   !     NON-ZERo real number? - true or false  N.B. X should not be < 0.0
-   nonzer(x) = x > 0.0
-   !     Non-Zero FRACtional part of a real number? - true or false
-   nzfrac(x) = nonzer(fpart(x))
    !     number of Whole DIGitS - for X > 0
-   !myg  WDIGS(X)  = IDINT(DLOG10(X*DP1MIN)) + 1
+   !myg  WDIGS(X)  = int(log10(X*DP1MIN)) + 1
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -1940,7 +1978,7 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
    CALL numini
 
    !     save time with the common case of DPRIN .eq. 0
-   IF (dabs(Dprin) > D0min) THEN
+   IF (abs(Dprin) > D0min) THEN
 
       !        the number of decimal digits of precision offered can be found
       !        in the variable DPREC of the ICONST common block.
@@ -1958,19 +1996,19 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
       END IF
 
       !        this copy of the absolute value of the number is used frequently
-      artmp = dabs(Dprin)
+      artmp = abs(Dprin)
 
       !        using scientific notation, how many digits will be in the exponent?
       !        the answer will be in EXDIGS.
-      r1 = dlog10(artmp * DP1min)
-      expo = idint(r1)
+      r1 = log10(artmp * DP1min)
+      expo = int(r1)
       IF (r1 < 0.0) THEN
          IF (nzfrac(r1)) expo = expo - 1
       END IF
       IF (expo == 0) THEN
          exdigs = 1
       ELSE
-         exdigs = idint(dlog10(dble(iabs(expo)) * DP1min)) + 1
+         exdigs = int(log10(dble(iabs(expo)) * DP1min)) + 1
       END IF
 
       !        how many digits in the whole part of the number?
@@ -1998,7 +2036,7 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
          IF (frac) THEN
             !              if the fractional part were rounded, would the number of
             !              of whole digits increase?  (EXtra whole DIGitS)
-            IF (dnint(fpart(Dprin)) > 0.0) THEN
+            IF (int(fpart(Dprin)) > 0.0) THEN
                !                  IF ((ARTMP+DBLE(1.0)) .GE. 1.0) THEN
                IF (dwdigs(artmp + dble(1.0)) > whdigs) exdigs = 1
                !                  END IF
@@ -2009,11 +2047,11 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
                !                 how many consecutive zeros immediately follow the decimal
                !                 point?  The NOCNT (no count) zeros don't count against the
                !                 precision available.
-               r1 = dabs(dlog10(artmp * DP1min))
+               r1 = abs(log10(artmp * DP1min))
                IF (nzfrac(r1)) THEN
-                  nocnt = idint(r1)
+                  nocnt = int(r1)
                ELSE
-                  nocnt = idint(r1) - 1
+                  nocnt = int(r1) - 1
                END IF
             END IF
          END IF
@@ -2049,10 +2087,10 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
                   WRITE(99, *) "FDIGS =", fdigs
                   WRITE(99, *) "DBLE(10.0)**FDIGS =", dble(10.0)**fdigs
                   WRITE(99, *) "ARTMP*DBLE(10.0)**FDIGS =", artmp * dble(10.0)**fdigs
-                  WRITE(99, *) "DNINT(ARTMP*DBLE(10.0)**FDIGS) =", dnint(artmp * dble(10.0)**fdigs)
+                  WRITE(99, *) "int(ARTMP*DBLE(10.0)**FDIGS) =", int(artmp * dble(10.0)**fdigs)
                   WRITE(99, *) "--"
                   WRITE(99, *) " "
-                  r1 = dnint(artmp * dble(10.0)**fdigs)
+                  r1 = int(artmp * dble(10.0)**fdigs)
                   !                    r2 gets a fraction representing digits which we had
                   !                    not planned to display and r3 is that fraction times 10.
                   r2 = (artmp * dble(10.0)**fdigs) - r1
@@ -2072,7 +2110,7 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
                   !                    but if the extra digit is non-zero, the negative sign
                   !                    will be displayed and the zero before the decimal will
                   !                    be lost.
-                  IF (idnint(r3)/=0 .OR. (neg .AND. r1 <= 1.0D-20)) fdigs = fdigs + 1
+                  IF (nint(r3)/=0 .OR. (neg .AND. r1 <= 1.0D-20)) fdigs = fdigs + 1
                END IF
                !                 if nocnt, the number of zero digits immediately
                !                 following the decimal point (which don't count against the
@@ -2094,13 +2132,13 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
             CALL intchr(Length, i2, i0, klen, fmtbuf(3))
             CALL intchr(fdigs, i2, i0, klen, fmtbuf(6))
          ELSE IF (fdigs == 0) THEN
-            rsub = dnint(rsub)
+            rsub = int(rsub)
             !               expensive internal write replaced, but this is what it did
             !               WRITE(FMT,96) LENGTH,FDIGS
             CALL intchr(Length, i2, i0, klen, fmtbuf(3))
             CALL intchr(fdigs, i2, i0, klen, fmtbuf(6))
          ELSE IF (fdigs == -1) THEN
-            rsub = dnint(rsub)
+            rsub = int(rsub)
             fdigs = 0
             !               expensive internal write replaced, but this is what it did
             !               WRITE(FMT,96) LENGTH+1,FDIGS
@@ -2304,7 +2342,7 @@ END SUBROUTINE dprchr
 
 
 FUNCTION rwdigs(Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determines number of whole digits in input argument.  Used
@@ -2336,7 +2374,7 @@ FUNCTION rwdigs(Rval)
 
    !  + + + END SPECIFICATIONS + + +
 
-   logval = int(alog10(Rval))
+   logval = int(log10(Rval))
    IF (Rval < 10.0**logval .OR. Rval >= 10.0**(logval + 1)) logval = logval + 1
 
    rwdigs = logval + 1
@@ -2345,8 +2383,8 @@ END FUNCTION rwdigs
 
 
 FUNCTION dwdigs(Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determines number of whole digits in input argument.  Used
@@ -2378,7 +2416,7 @@ FUNCTION dwdigs(Dval)
 
    !  + + + END SPECIFICATIONS + + +
 
-   logval = idint(dlog10(Dval))
+   logval = int(log10(Dval))
    IF (Dval < 10.0D0**logval .OR. Dval >= 10.0D0**(logval + 1)) logval = logval + 1
 
    dwdigs = logval + 1
@@ -2387,7 +2425,7 @@ END FUNCTION dwdigs
 
 
 SUBROUTINE decchx(Reain, Len, Sigdig, Decpla, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Right justifies the real number REAIN into the
@@ -2397,11 +2435,11 @@ SUBROUTINE decchx(Reain, Len, Sigdig, Decpla, Str)
    !     will be output using an exponent.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
    REAL, INTENT(IN) :: Reain
+   INTEGER, INTENT(IN) :: Len
    INTEGER, INTENT(IN) :: Sigdig
    INTEGER, INTENT(IN) :: Decpla
-   CHARACTER(1), DIMENSION(Len) :: Str
+   CHARACTER(1), INTENT(OUT), DIMENSION(Len) :: Str
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     REAIN  - real value to be converted to a character array
@@ -2576,7 +2614,7 @@ END SUBROUTINE decchx
 
 
 FUNCTION digchr(Dig)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -2619,8 +2657,8 @@ END FUNCTION digchr
 
 
 SUBROUTINE intchr(Intin, Lena, Just, Jlen, Strng)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert the integer number INTIN to a character array.
@@ -2628,11 +2666,11 @@ SUBROUTINE intchr(Intin, Lena, Just, Jlen, Strng)
    !     flag JUST is zero, otherwise is will be left justified.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lena
    INTEGER, INTENT(IN) :: Intin
+   INTEGER, INTENT(IN) :: Lena
    INTEGER, INTENT(IN) :: Just
    INTEGER, INTENT(INOUT) :: Jlen
-   CHARACTER(1), DIMENSION(Lena) :: Strng
+   CHARACTER(1), INTENT(OUT), DIMENSION(Lena) :: Strng
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     INTIN  - integer value to be converted to a character array
@@ -2682,7 +2720,7 @@ SUBROUTINE intchr(Intin, Lena, Just, Jlen, Strng)
       !hnb  guess what, the integral portion of the log base 10 of a number
       !hnb  like 9,999,999 is different than that for 9,999,999*1.00001
       !hnb  (therefore, the following code won't work!)
-      numchr = int(alog10(real(inttmp) * 1.00001))
+      numchr = int(log10(real(inttmp) * 1.00001))
       IF (Just == 0) THEN
          Jlen = len
       ELSE
@@ -2746,7 +2784,7 @@ END SUBROUTINE intchr
 
 
 FUNCTION lenstr(Len, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -2793,7 +2831,7 @@ END FUNCTION lenstr
 
 
 SUBROUTINE lftstr(Len, Title)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Left justify characters in the array TITLE.
@@ -2858,20 +2896,20 @@ END SUBROUTINE lftstr
 
 
 SUBROUTINE prtlin(Date, Numdsn, Data, Wdth, Sgfd, Dpla, Thrsh, Olen, Tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert DATE and an array of real numbers into a character array.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(INOUT), DIMENSION(6) :: Date
    INTEGER, INTENT(IN) :: Numdsn
-   INTEGER, DIMENSION(6) :: Date
-   REAL, DIMENSION(Numdsn) :: Data
+   REAL, INTENT(IN), DIMENSION(Numdsn) :: Data
    INTEGER, INTENT(IN) :: Wdth
-   INTEGER :: Sgfd
-   INTEGER :: Dpla
+   INTEGER, INTENT(IN) :: Sgfd
+   INTEGER, INTENT(IN) :: Dpla
    REAL, INTENT(IN), DIMENSION(2) :: Thrsh
-   INTEGER :: Olen
+   INTEGER, INTENT(INOUT) :: Olen
    CHARACTER(1), INTENT(INOUT), DIMENSION(250) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -2949,20 +2987,20 @@ END SUBROUTINE prtlin
 
 
 SUBROUTINE prtlno(Date, Numdsn, Data, Wdth, Sgfd, Dpla, Dtfg, Olen, Tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert DATE and an array of real numbers into a character array.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(INOUT), DIMENSION(6) :: Date
    INTEGER, INTENT(IN) :: Numdsn
-   INTEGER, DIMENSION(6) :: Date
-   REAL, DIMENSION(Numdsn) :: Data
-   INTEGER :: Wdth
-   INTEGER :: Sgfd
-   INTEGER :: Dpla
+   REAL, INTENT(IN), DIMENSION(Numdsn) :: Data
+   INTEGER, INTENT(IN) :: Wdth
+   INTEGER, INTENT(IN) :: Sgfd
+   INTEGER, INTENT(IN) :: Dpla
    INTEGER, INTENT(IN), DIMENSION(Numdsn) :: Dtfg
-   INTEGER :: Olen
+   INTEGER, INTENT(INOUT) :: Olen
    CHARACTER(1), INTENT(INOUT), DIMENSION(250) :: Tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -3035,7 +3073,7 @@ END SUBROUTINE prtlno
 
 
 FUNCTION strfnd(Len, Str, Flen, Fstr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -3091,7 +3129,7 @@ END FUNCTION strfnd
 
 
 FUNCTION strlnx(Npts, Buff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -3146,7 +3184,7 @@ END FUNCTION strlnx
 
 
 SUBROUTINE zljust(String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Remove leading blanks from a character variable.
@@ -3201,15 +3239,15 @@ END SUBROUTINE zljust
 
 
 SUBROUTINE prtstr(Funit, Len, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Write a character array to the given file unit.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
    INTEGER, INTENT(IN) :: Funit
-   CHARACTER(1), DIMENSION(Len) :: Str
+   INTEGER, INTENT(IN) :: Len
+   CHARACTER(1), INTENT(IN), DIMENSION(Len) :: Str
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     FUNIT  - Fortran unit number for output
@@ -3252,7 +3290,7 @@ END SUBROUTINE prtstr
 
 
 FUNCTION zlntxt(String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine length of text in a character variable,
@@ -3309,7 +3347,7 @@ END FUNCTION zlntxt
 
 
 SUBROUTINE ztrim(String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Remove embeded blanks in a character variable
@@ -3357,7 +3395,7 @@ END SUBROUTINE ztrim
 
 
 SUBROUTINE qupcas(Len, String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     To convert a character string from lower case to upper case
@@ -3400,7 +3438,7 @@ END SUBROUTINE qupcas
 
 
 FUNCTION cknblv(Len, Cbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check character array CBUF for all blanks.  Return
@@ -3453,7 +3491,7 @@ END FUNCTION cknblv
 
 
 SUBROUTINE rhtstr(Len, Title)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Right justify characters in the array TITLE.
@@ -3516,7 +3554,7 @@ END SUBROUTINE rhtstr
 
 
 SUBROUTINE adcoma(Len, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXTMP = 50
 
@@ -3527,8 +3565,8 @@ SUBROUTINE adcoma(Len, Str)
    !     string is returned as it was entered.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
-   CHARACTER(1), DIMENSION(Len) :: Str
+   INTEGER, INTENT(IN) :: Len
+   CHARACTER(1), INTENT(INOUT), DIMENSION(Len) :: Str
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEN    - length of the string

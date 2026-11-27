@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE inflat(messfl, wdmfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -209,7 +209,7 @@ END SUBROUTINE inflat
 
 SUBROUTINE atflat(messfl, sclu, wdmsfl, sfile, ihead, intfg, sorc, fdsn, rplcfg, maxat, sanams, &
       & afmt, iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -467,7 +467,7 @@ SUBROUTINE atflat(messfl, sclu, wdmsfl, sfile, ihead, intfg, sorc, fdsn, rplcfg,
                   CALL wdbsgr(wdmsfl, cdsn, saind(icnt), salen(icnt), trval, retcod)
                   !                   ok to store attribute on data set
                   IF (retcod == -107 .OR. rplcfg == 1) CALL wdbsar(wdmsfl, cdsn, messfl, saind(icnt&
-                        )&
+                        ) &
                         & , salen(icnt), rval(rpos), retcod)
                   rpos = rpos + salen(icnt)
                ELSE IF (satyp(icnt) == 3) THEN
@@ -510,7 +510,7 @@ END SUBROUTINE atflat
 
 
 SUBROUTINE atnuds(messfl, sclu, wdmfl, dsn, intfg, iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

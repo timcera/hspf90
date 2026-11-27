@@ -1,6 +1,6 @@
 SUBROUTINE pnxtln(K, Iss, Nl, Nlx, Ml, Mlx, Clinx, Lend)
-   IMPLICIT NONE
-   INCLUDE 'PSCNCH.H'
+   USE hec_pscnch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

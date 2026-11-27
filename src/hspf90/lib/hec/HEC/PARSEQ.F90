@@ -1,5 +1,5 @@
 SUBROUTINE parseq(Cline, Maxf, Nfield, Clettr, Ibf, Ief, Ilf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -2,7 +2,7 @@
 
 SUBROUTINE ucggen(Ooutle, Oresmf, Orunfg, Ospout, Ounit, Osdati, Oedati, Orninf, Owdmfl, Oscen, &
       & Owname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -68,7 +68,7 @@ END SUBROUTINE ucggen
 
 
 SUBROUTINE ucgnex(Onumex)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -97,7 +97,7 @@ END SUBROUTINE ucgnex
 
 
 SUBROUTINE ucgext(Inumex, Oextsr, Oraext, Ocexts)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -143,7 +143,7 @@ END SUBROUTINE ucgext
 
 
 SUBROUTINE ucgnli(Ondsni)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -172,7 +172,7 @@ END SUBROUTINE ucgnli
 
 
 SUBROUTINE ucglin(Indsni, Odsnin, Oareai)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -214,7 +214,7 @@ END SUBROUTINE ucglin
 
 
 SUBROUTINE ucgout(Inr, Oout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -254,7 +254,7 @@ END SUBROUTINE ucgout
 
 
 SUBROUTINE ucgnrc(Onr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -283,7 +283,7 @@ END SUBROUTINE ucgnrc
 
 SUBROUTINE ucgrch(Inr, Ocrch, Orchme, Olen, Odelth, Oupele, Odnele, Ouplat, Ouplon, Odnlat, &
       & Odnlon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -348,7 +348,7 @@ END SUBROUTINE ucgrch
 
 
 SUBROUTINE ucgirc(Ir, Ocrch)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -378,7 +378,7 @@ END SUBROUTINE ucgirc
 
 
 SUBROUTINE ucgnco(Onrc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -406,7 +406,7 @@ END SUBROUTINE ucgnco
 
 
 SUBROUTINE ucgcon(Inrc, Or2r)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -445,7 +445,7 @@ END SUBROUTINE ucgcon
 
 
 SUBROUTINE ucgnla(Onlu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -473,7 +473,7 @@ END SUBROUTINE ucgnla
 
 
 SUBROUTINE ucglan(Inlu, Ocland, Olandp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -514,7 +514,7 @@ END SUBROUTINE ucglan
 
 
 SUBROUTINE ucgare(Inlu, Inr, Oarea)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -556,7 +556,7 @@ END SUBROUTINE ucgare
 
 
 SUBROUTINE ucgnme(Onmet, Onevap)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -587,7 +587,7 @@ END SUBROUTINE ucgnme
 
 
 SUBROUTINE ucgmet(Inmet, Inevap, Ope, Ocmets)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -630,7 +630,7 @@ END SUBROUTINE ucgmet
 
 
 SUBROUTINE ucgnra(Onrat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations
@@ -658,7 +658,7 @@ END SUBROUTINE ucgnra
 
 
 SUBROUTINE ucgrat(Imxrow, Inrat, Onumr, Oarea, Orat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
    ! Dummy argument declarations

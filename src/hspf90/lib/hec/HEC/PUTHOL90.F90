@@ -1,10 +1,9 @@
 SUBROUTINE puthol(Istr, Ipos, Ich)
-   IMPLICIT NONE
+   USE hec_word_state, ONLY: IWord
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Dummy argument declarations
    !
@@ -43,12 +42,10 @@ SUBROUTINE puthol(Istr, Ipos, Ich)
 
 END SUBROUTINE puthol
 BLOCKDATA bkdat
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! End of declarations
    !

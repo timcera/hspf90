@@ -1,14 +1,9 @@
 SUBROUTINE perr
-   IMPLICIT NONE
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PERROR.H'
-   INCLUDE 'PTAB.H'
+   USE hec_pfiles_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: LTabex
-   COMMON /tabexi/ LTabex
    !
    ! End of declarations
    !

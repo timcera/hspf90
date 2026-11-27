@@ -1,14 +1,15 @@
 !     z1util.f 2.1 9/4/91
 
 SUBROUTINE zedit1(Nrow, Iret)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  To perform menu selection for given template file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nrow
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(INOUT) :: Iret
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -19,8 +20,6 @@ SUBROUTINE zedit1(Nrow, Iret)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -206,8 +205,8 @@ SUBROUTINE zedit1(Nrow, Iret)
                rtmax = RMax(APos(tfld))
             ELSE IF (FTyp(tfld) == FTd) THEN
                !              put double precision values in reals
-               rtmin = DMin(APos(tfld))
-               rtmax = DMax(APos(tfld))
+               rtmin = REAL(DMin(APos(tfld)), KIND=KIND(rtmin))
+               rtmax = REAL(DMax(APos(tfld)), KIND=KIND(rtmax))
             END IF
             IF (WRow > CRow) THEN
                !              negative increment
@@ -335,8 +334,8 @@ SUBROUTINE zedit1(Nrow, Iret)
                rtmax = RMax(APos(i))
             ELSE IF (FTyp(i) == FTd) THEN
                !              put double precision values in reals
-               rtmin = DMin(APos(i))
-               rtmax = DMax(APos(i))
+               rtmin = REAL(DMin(APos(i)), KIND=KIND(rtmin))
+               rtmax = REAL(DMax(APos(i)), KIND=KIND(rtmax))
             END IF
             fproti = FProt(i)
             ftypi = FTyp(i)
@@ -467,8 +466,9 @@ END SUBROUTINE zedit1
 
 
 SUBROUTINE zlocar(Code, Nrow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  locate neighbor field according to direction of cursor movement
@@ -496,8 +496,6 @@ SUBROUTINE zlocar(Code, Nrow)
    !  screen control parameters
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: orow
@@ -906,8 +904,9 @@ END SUBROUTINE zlocar
 
 
 SUBROUTINE zwrmn1
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  rewrite 2-d data screen
@@ -920,8 +919,6 @@ SUBROUTINE zwrmn1
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -988,16 +985,16 @@ END SUBROUTINE zwrmn1
 
 
 SUBROUTINE q2init(Messfl, Sclu, Sgrp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set values in common for a 2-dimensional data screen
    !  from information off the message file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file
@@ -1036,14 +1033,14 @@ END SUBROUTINE q2init
 
 
 SUBROUTINE q2edit(Nrow, Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Edit screen of 2-dimensional data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nrow
-   INTEGER :: Iret
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, INTENT(INOUT) :: Iret
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  NROW   - number of rows of data values

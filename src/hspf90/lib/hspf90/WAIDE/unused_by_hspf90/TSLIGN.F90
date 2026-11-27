@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE tslign(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Title, Numhdr, Headr)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CTSLST.INC'
@@ -531,7 +531,7 @@ END SUBROUTINE tslign
 
 SUBROUTINE prtsum(Funit, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, Thrsh, Lsum, Sum, Scnt, &
       & Torf, Lines, Pause, Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

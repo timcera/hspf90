@@ -1,8 +1,12 @@
 SUBROUTINE gstvfl(Messu, Msgfl, Stfil, Sdatim)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
-   INCLUDE 'PSPUVR.INC'
-   INCLUDE 'PSPVQD.INC'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_crintp_spec
+   USE hspf_vname_state
+   USE hspf_status_state
+   USE hspf_special_quantity_state
+   USE hspf_special_user_variable_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read file containing status of state variables.
@@ -21,10 +25,6 @@ SUBROUTINE gstvfl(Messu, Msgfl, Stfil, Sdatim)
    !     NDELT  - simulation time interval in minutes
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIOSTA.INC'
-   INCLUDE 'CSPEC.INC'
-   INCLUDE 'CSPUVR.INC'
-   INCLUDE 'CSPVQD.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0, i1, i6, i60
@@ -235,7 +235,7 @@ SUBROUTINE gstvfl(Messu, Msgfl, Stfil, Sdatim)
                   IF (errflg == 0) THEN
                      !                   active operation - check variable name
                      bgrp = 9
-                     CALL mkaddr(i1, caddr, Messu, Msgfl, sclu, bgrp, loptyp, errflg, opvar, nsub,&
+                     CALL mkaddr(i1, caddr, Messu, Msgfl, sclu, bgrp, loptyp, errflg, opvar, nsub, &
                            & laddr)
                   END IF
                END IF
@@ -355,21 +355,21 @@ END SUBROUTINE gstvfl
 
 
 SUBROUTINE pstvfl(Stfil, Curivl, Delt, Nopns, Lstcal, Messu, Msgfl, Ecount)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_status_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Write file containing status of state variables.
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Stfil
-   INTEGER :: Curivl
+   INTEGER, INTENT(IN) :: Curivl
    INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(IN) :: Nopns
    INTEGER, INTENT(IN) :: Lstcal
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Ecount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     STFIL  - unit number of status file
@@ -382,7 +382,6 @@ SUBROUTINE pstvfl(Stfil, Curivl, Delt, Nopns, Lstcal, Messu, Msgfl, Ecount)
    !     ECOUNT - count of status file errors
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CIOSTA.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: decpla, i1, i2, i5, len, sigdig
@@ -487,7 +486,7 @@ SUBROUTINE pstvfl(Stfil, Curivl, Delt, Nopns, Lstcal, Messu, Msgfl, Ecount)
                ELSE IF (TYp(i) == 4) THEN
                   !               write double precision value
                   dadd = daddr(ADdr(i))
-                  STvalr(i, COlcnt) = OSvd(dadd)
+                  STvalr(i, COlcnt) = REAL(OSvd(dadd), KIND=KIND(STvalr(i, COlcnt)))
                END IF
             ELSE
                !             workspace variable

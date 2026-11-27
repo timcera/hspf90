@@ -1,12 +1,12 @@
 SUBROUTINE zfsize(Ifltab)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSCZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssmz_state
+   USE hec_zdsslz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdsscz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -119,7 +119,7 @@ SUBROUTINE zfsize(Ifltab)
 
    IF (MLevel >= 12) WRITE(MUnit, 99001) LSzset, NSize, IHsize, CSize
    99001 FORMAT(t8, "-----DSS---Debug:  Enter ZFSIZE", /, t12, "LSZSET, NSIZE, IHSIZE, CSIZE: ", l2&
-         ,&
+         , &
          & 2I5, 2X, a)
 
    !     If a ZSET 'SIZE' call has been made, determine proper parameter

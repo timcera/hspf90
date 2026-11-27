@@ -1,8 +1,8 @@
 !     utwdt1.f 2.1 9/4/91
 
 FUNCTION wdptcl(Prec, Poff)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a pointer value from record number
@@ -43,8 +43,8 @@ END FUNCTION wdptcl
 
 
 SUBROUTINE wdptsp(Ptr, Prec, Poff)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  split up a pointer into record number and offset within record.
@@ -86,8 +86,8 @@ END SUBROUTINE wdptsp
 
 
 SUBROUTINE wbcwsp(Bcw, Nov, Tstep, Tcode, Compcd, Qualcd)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a block control word for a time-series type data set
@@ -158,8 +158,8 @@ END SUBROUTINE wbcwsp
 
 
 FUNCTION wbcwcl(Nov, Tstep, Tcode, Compcd, Qualcd)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a block control word for time-series type data.
@@ -222,8 +222,8 @@ END FUNCTION wbcwcl
 
 
 SUBROUTINE wdatsp(Datwrd, Dat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a WDMS date word.
@@ -267,8 +267,8 @@ END SUBROUTINE wdatsp
 
 
 FUNCTION wdatcl(Dat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a date in compressed format from
@@ -321,8 +321,8 @@ END FUNCTION wdatcl
 
 
 FUNCTION wtbicl(Msflid, Mclu, Mgrp)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate the identifier for a table type data set.
@@ -366,7 +366,7 @@ END FUNCTION wtbicl
 
 
 SUBROUTINE wtbisp(Tabid, Msflid, Mclu, Mgrp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up an identifier for a table type
@@ -411,8 +411,8 @@ END SUBROUTINE wtbisp
 
 
 FUNCTION wtbdcl(Tabind, Nrow, Ncol, Next)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate the table dimension for a table type data set.
@@ -466,7 +466,7 @@ END FUNCTION wtbdcl
 
 
 SUBROUTINE wtbdsp(Tabdim, Tabind, Nrow, Ncol, Next)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up dimension variable for table type
@@ -513,20 +513,20 @@ END SUBROUTINE wtbdsp
 
 
 SUBROUTINE wbcwsq(Bcw, Nov, Tstep, Tcode, Compcd, Qualcd)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a block control word for time-series type data set.
    !  Adjusts TSTEP and NOV for faster operation, if possible.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER(KIND=INT32) :: Bcw
+   INTEGER(KIND=INT32), INTENT(IN) :: Bcw
    INTEGER(KIND=INT32), INTENT(INOUT) :: Nov
    INTEGER, INTENT(INOUT) :: Tstep
-   INTEGER :: Tcode
-   INTEGER :: Compcd
-   INTEGER :: Qualcd
+   INTEGER, INTENT(OUT) :: Tcode
+   INTEGER, INTENT(OUT) :: Compcd
+   INTEGER, INTENT(OUT) :: Qualcd
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  BCW    - block control word
@@ -595,8 +595,8 @@ END SUBROUTINE wbcwsq
 
 
 FUNCTION wmsbcv(Classl, Id, Order, Tlen)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a block control word for message type data set.
@@ -659,7 +659,7 @@ END FUNCTION wmsbcv
 
 
 SUBROUTINE wmsbcs(Qword, Classl, Id, Order, Tlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a block control word for a message
@@ -716,7 +716,7 @@ END SUBROUTINE wmsbcs
 
 
 FUNCTION wmsmnv(Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a word containing parameters for a message
@@ -771,7 +771,7 @@ END FUNCTION wmsmnv
 
 
 SUBROUTINE wmsmns(Imnval, Idef, Ilen, Innu, Iwid, Icol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a word containing integer parameters
@@ -823,7 +823,7 @@ END SUBROUTINE wmsmns
 
 
 FUNCTION wmspiv(Ivl1, Ivl2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a word from two integer values
@@ -870,7 +870,7 @@ END FUNCTION wmspiv
 
 
 SUBROUTINE wmspis(Ival, Ivl1, Ivl2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a word into two integer values.
@@ -912,7 +912,7 @@ END SUBROUTINE wmspis
 
 
 FUNCTION wmsp2v(Ftyp, Flen, Forder, Fprot, Fcol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a word containing parameters for a message
@@ -977,7 +977,7 @@ END FUNCTION wmsp2v
 
 
 SUBROUTINE wmsp2s(Ip2val, Ftyp, Flen, Forder, Fprot, Fcol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a word containing integer parameters for
@@ -1027,7 +1027,7 @@ END SUBROUTINE wmsp2s
 
 
 FUNCTION wdlicv(Itype, Att1, Att2, Blcnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a word containing parameters for
@@ -1083,7 +1083,7 @@ END FUNCTION wdlicv
 
 
 SUBROUTINE wdlisp(Iword, Itype, Att1, Att2, Blcnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a word containing parameters for
@@ -1133,7 +1133,7 @@ END SUBROUTINE wdlisp
 
 
 FUNCTION wdlbcv(Id, Dtype, Inum, Ilen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a block control word for vector (DLG) type data set.
@@ -1192,7 +1192,7 @@ END FUNCTION wdlbcv
 
 
 SUBROUTINE wdlbsp(Bword, Id, Dtype, Inum, Ilen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a block control word for vector (DLG) type data set.
@@ -1244,7 +1244,7 @@ END SUBROUTINE wdlbsp
 
 
 FUNCTION wattcl(Attyp, Atlen, Atuse, Atupd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a word containing parameters for attribute type
@@ -1312,7 +1312,7 @@ END FUNCTION wattcl
 
 
 SUBROUTINE wattsp(Iatvl, Attyp, Atlen, Atuse, Atupd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a word containing parameters for
@@ -1369,7 +1369,7 @@ END SUBROUTINE wattsp
 
 
 SUBROUTINE wattus(Atuswd, Atuse)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up word containing array of indicator flags
@@ -1415,7 +1415,7 @@ END SUBROUTINE wattus
 
 
 FUNCTION watwdc(Ival1, Ival2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a word containing parameters
@@ -1463,7 +1463,7 @@ END FUNCTION watwdc
 
 
 SUBROUTINE watwds(Iword, Ival1, Ival2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a word containing parameters for attribute type data set.
@@ -1503,7 +1503,7 @@ END SUBROUTINE watwds
 
 
 FUNCTION wstgcl(Stmin, Stsec, Tunits, Tstep, Nov)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a block control word for space-time type data set.
@@ -1557,7 +1557,7 @@ END FUNCTION wstgcl
 
 
 SUBROUTINE wstgsp(Gcw, Stmin, Stsec, Tunits, Tstep, Nov)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a block control word for space-time type data set.
@@ -1608,7 +1608,7 @@ END SUBROUTINE wstgsp
 
 
 FUNCTION wmspov(Opset, Opstno, Opdef, Opwid, Ophide, Opbox)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a word containing parameters for a message
@@ -1655,9 +1655,8 @@ FUNCTION wmspov(Opset, Opstno, Opdef, Opwid, Ophide, Opbox)
    !  + + + END SPECIFICATIONS + + +
 
    IF (Opset < 0 .OR. Opset > 64 .OR. Opstno < 0 .OR. Opstno > 64 .OR. Opdef < 0 .OR. Opdef > 1 &
-         .OR. &
-         & Opwid < 0 .OR. Opwid > 128 .OR. Ophide < 0 .OR. Ophide > 1 .OR. Opbox < 0 .OR. Opbox > 1&
-         ) THEN
+         .OR. Opwid < 0 .OR. Opwid > 128 .OR. Ophide < 0 .OR. Ophide > 1 .OR. Opbox < 0 &
+         .OR. Opbox > 1) THEN
       !     bad parameter value
       i = 0
    ELSE
@@ -1670,7 +1669,7 @@ END FUNCTION wmspov
 
 
 SUBROUTINE wmspos(Iopval, Opset, Opstno, Opdef, Opwid, Ophide, Opbox)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a word containing integer parameters for
@@ -1728,7 +1727,7 @@ END SUBROUTINE wmspos
 
 
 FUNCTION wopwdc(Ival1, Ival2, Ival3, Ival4)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Calculate a word containing parameters for conditionals on
@@ -1782,7 +1781,7 @@ END FUNCTION wopwdc
 
 
 SUBROUTINE wopwds(Opword, Ival1, Ival2, Ival3, Ival4)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Split up a word containing integer parameters for conditionals

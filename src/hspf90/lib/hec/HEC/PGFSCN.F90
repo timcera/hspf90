@@ -1,5 +1,5 @@
 SUBROUTINE pgfscn(Cfield, Cfmt, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

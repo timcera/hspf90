@@ -1,7 +1,5 @@
 SUBROUTINE zassig(Iunit, Cname, Imult, Lnew)
-   IMPLICIT NONE
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

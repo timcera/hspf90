@@ -1,5 +1,10 @@
 SUBROUTINE vansi(Idsp)
-   IMPLICIT NONE
+   USE hec_lansi_state, ONLY: IVunit, &
+         LAnsi, &
+         LCrt, &
+         LFirst
+   USE hec_speakalpha_state, ONLY: LSpkap
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    REAL :: Cmode, Cspec
    INTEGER :: iansi, ierasg, itek, Jdsp
@@ -24,13 +29,9 @@ SUBROUTINE vansi(Idsp)
 
    INTEGER, INTENT(IN) :: Idsp
    LOGICAL :: lexit
-   LOGICAL :: LAnsi, LFirst, LCrt
-   INTEGER :: IVunit
-   COMMON /spkalf/ LSpkap
-   LOGICAL :: LSpkap
-   COMMON /lansi / LAnsi, LFirst, LCrt, IVunit
-
    CHARACTER(LEN=1) :: cec, cgs, cff, ccr, cnu
+
+   EXTERNAL verase
 
    DATA lexit/.FALSE./
 
@@ -147,15 +148,10 @@ SUBROUTINE vansi(Idsp)
    !     ENDIF
 END SUBROUTINE vansi
 BLOCKDATA vanbk
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER :: IVunit
-   LOGICAL :: LAnsi, LCrt
-   LOGICAL :: LFirst, LSpkap
-   COMMON /lansi / LAnsi, LFirst, LCrt, IVunit
-   COMMON /spkalf/ LSpkap
    !
    ! End of declarations
    !
@@ -163,8 +159,5 @@ BLOCKDATA vanbk
 
    !  Block data to set common block words.
 
-   DATA IVunit/ -1/
-   DATA LFirst/.TRUE./
-   DATA LSpkap/.FALSE./
    !  RETURN
 END BLOCKDATA vanbk

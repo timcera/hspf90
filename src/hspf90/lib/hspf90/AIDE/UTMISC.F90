@@ -1,8 +1,12 @@
 !
 
 SUBROUTINE zgtkey(Group, Code)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_terminal_file_state, ONLY: terifl, &
+         tempfl, &
+         logfl
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  calls system specific routine to get keyboard response
@@ -26,9 +30,6 @@ SUBROUTINE zgtkey(Group, Code)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CTERIF.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: i0, i1, i80, iback, ilen, logcnt, logflg, logmax, olen, scrcnt, winfg
@@ -59,7 +60,7 @@ SUBROUTINE zgtkey(Group, Code)
    DATA logcnt, logmax, logflg, winfg, scrcnt/0, 3, -1, 0, 0/
 
    !  + + + EXTERNALS + + +
-   EXTERNAL anprgt, carvar, chrdel, getfun, getkey, intchr, macwin, qfclos, sccumv, scprbf, zbeep,&
+   EXTERNAL anprgt, carvar, chrdel, getfun, getkey, intchr, macwin, qfclos, sccumv, scprbf, zbeep, &
          & zipc, ztutor, zwrmn1, zwrscr, zwrvdr
 
    !  + + + STATEMENT INCLUDES + + +
@@ -462,17 +463,17 @@ END SUBROUTINE zgtkey
 
 
 SUBROUTINE macwin(Messfl, Sclu, Sgrp, Itype, Wndnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  perform pull down window tasks related to macros
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Sclu
-   INTEGER, DIMENSION(2) :: Sgrp
-   INTEGER :: Itype
-   CHARACTER(*) :: Wndnam
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, DIMENSION(2), INTENT(IN) :: Sgrp
+   INTEGER, INTENT(IN) :: Itype
+   CHARACTER(*), INTENT(IN) :: Wndnam
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file
@@ -533,16 +534,18 @@ END SUBROUTINE macwin
 
 
 SUBROUTINE arrinp(Messfl, Group, Nval, Obuff)
-   IMPLICIT NONE
+   USE hspf_terminal_file_state, ONLY: terifl, &
+         logfl
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine gets a set of real numbers from the user from the
    !  terminal.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Group
    INTEGER, INTENT(IN) :: Nval
-   INTEGER :: Messfl
-   INTEGER :: Group
    REAL, INTENT(INOUT), DIMENSION(Nval) :: Obuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -552,8 +555,6 @@ SUBROUTINE arrinp(Messfl, Group, Nval, Obuff)
    !  OBUFF  - array of the values
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTERIF.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -592,7 +593,10 @@ END SUBROUTINE arrinp
 
 
 SUBROUTINE trminl(Trmi, Temp, Log)
-   IMPLICIT NONE
+   USE hspf_terminal_file_state, ONLY: terifl, &
+         tempfl, &
+         logfl
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine set Fortran unit numbers for the log file and the
@@ -609,8 +613,6 @@ SUBROUTINE trminl(Trmi, Temp, Log)
    !  LOG    - Fortran unit number of log file of user responses
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTERIF.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +

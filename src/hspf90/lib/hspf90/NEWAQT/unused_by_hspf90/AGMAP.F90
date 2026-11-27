@@ -2,7 +2,7 @@
 
 SUBROUTINE prwmap(Messfl, Mxloc, Wdmsfl, Wdmpfl, Mxcov, Pthnam, Brsfg, Nsta, Staid, Lat, Lng, &
       & Locxfg, Mapcov)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PMXWIN.INC'
    INCLUDE 'CMAPRM.INC'
    !
@@ -457,7 +457,7 @@ END SUBROUTINE prwmap
 
 
 SUBROUTINE sgmaps(Messfl, Sclu, Pthnam, Drawn)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    !
    ! Dummy argument declarations
@@ -784,7 +784,7 @@ END SUBROUTINE sgmaps
 
 
 SUBROUTINE mrkmod(Messfl, Sclu, Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PMXCLS.INC'
    !
    ! Dummy argument declarations
@@ -894,8 +894,9 @@ END SUBROUTINE mrkmod
 
 SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, Lng, Mapcov, &
       & Window, Windim, Pthnam, Doanim, Staid, Drawn, Modfid, Mkid, Mkx, Mky, Mkdis)
-   USE iso_fortran_env, ONLY:REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY:&
+         REAL64
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PMXCLS.INC'
    INCLUDE 'CMAPRM.INC'
    !
@@ -1567,7 +1568,7 @@ END SUBROUTINE gepmap
 
 
 SUBROUTINE gemadr(Wdmpfl, Dsn, At1, At2, Jclr, Iclr, Ifil, Isty)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -1732,7 +1733,7 @@ END SUBROUTINE gemadr
 
 
 SUBROUTINE mapcom(Xlam0, Xdsnco, Xdsnac, Xdsnal, Xdsnma)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'CMAPRM.INC'
    !
    ! Dummy argument declarations

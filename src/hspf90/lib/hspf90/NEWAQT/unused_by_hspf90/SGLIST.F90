@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE sglist(Messfl, Wdmsfl, Pthnam, Numdsn, Dsn, Cscenm, Clocnm, Cconnm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! PARAMETER definitions
@@ -141,7 +141,7 @@ END SUBROUTINE sglist
 
 
 SUBROUTINE sglhdr(Numdsn, Dsn, Mxnhdr, Dtran, Cscenm, Clocnm, Cconnm, Title, Headr, Numhdr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! Dummy argument declarations

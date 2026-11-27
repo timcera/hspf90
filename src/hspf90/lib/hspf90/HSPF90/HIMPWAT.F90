@@ -1,6 +1,25 @@
 SUBROUTINE piwatr(Outlev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliw, ONLY: &
+         fsmsfg, &
+         imps, &
+         iwpm1, &
+         iwpm3, &
+         iwst1, &
+         iwwcnt, &
+         lsur, &
+         messu, &
+         nsur, &
+         nsurm, &
+         rets, &
+         retsc, &
+         retscm, &
+         slsur, &
+         smsfg, &
+         surs, &
+         uunits, &
+         vnnfg, &
+         vrsfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for iwater section of module implnd
@@ -13,9 +32,6 @@ SUBROUTINE piwatr(Outlev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWATER1 + + +
-
-   INCLUDE 'CILIW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -105,8 +121,67 @@ END SUBROUTINE piwatr
 
 
 SUBROUTINE iwater
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliw, ONLY: &
+         airtfg, &
+         airtfp, &
+         airtmp, &
+         csnofg, &
+         datim, &
+         day, &
+         dayfg, &
+         dec, &
+         delt60, &
+         fsmsfg, &
+         hrfg, &
+         impev, &
+         imps, &
+         ivl1, &
+         lsno, &
+         lsur, &
+         messu, &
+         mon, &
+         msgfl, &
+         ndays, &
+         nsur, &
+         nsurm, &
+         nxtmon, &
+         pet, &
+         petadj, &
+         petifp, &
+         petinp, &
+         petmax, &
+         petmin, &
+         prec, &
+         precfp, &
+         rainf, &
+         reto, &
+         rets, &
+         retsc, &
+         retscm, &
+         rnffp, &
+         rtlifg, &
+         rtopfg, &
+         slifp, &
+         slsur, &
+         smsfg, &
+         snocfp, &
+         snocov, &
+         snowfg, &
+         src, &
+         supy, &
+         suri, &
+         surli, &
+         suro, &
+         surs, &
+         vnnfg, &
+         vrsfg, &
+         watdif, &
+         watin, &
+         wyfp, &
+         wyield
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the water budget for an impervious land segment.
@@ -117,9 +192,6 @@ SUBROUTINE iwater
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWATER2 + + +
-
-   INCLUDE 'CILIW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -314,7 +386,7 @@ END SUBROUTINE iwater
 
 
 SUBROUTINE evretn(Pet, Rets, Impev)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate evaporation from retention storage.
@@ -367,7 +439,7 @@ END SUBROUTINE evretn
 
 SUBROUTINE iroute(Fsmsfg, Dayfg, Msupy, Suri, Vnnfg, Nsurm, Lsur, Slsur, Rtopfg, Delt60, Mon, &
       & Nxtmon, Day, Ndays, Messu, Msgfl, Lsno, Nsur, Surs, Dec, Src, Suro)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine how much of the moisture supply (MSUPY) runs off
@@ -379,18 +451,18 @@ SUBROUTINE iroute(Fsmsfg, Dayfg, Msupy, Suri, Vnnfg, Nsurm, Lsur, Slsur, Rtopfg,
    REAL, INTENT(IN) :: Msupy
    REAL, INTENT(IN) :: Suri
    INTEGER, INTENT(IN) :: Vnnfg
-   REAL, DIMENSION(12) :: Nsurm
+   REAL, INTENT(IN), DIMENSION(12) :: Nsurm
    REAL, INTENT(IN) :: Lsur
    REAL, INTENT(IN) :: Slsur
    INTEGER, INTENT(IN) :: Rtopfg
    REAL, INTENT(IN) :: Delt60
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Lsno
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Lsno
    REAL, INTENT(INOUT) :: Nsur
    REAL, INTENT(INOUT) :: Surs
    REAL, INTENT(INOUT) :: Dec
@@ -581,8 +653,12 @@ END SUBROUTINE iroute
 
 
 SUBROUTINE iwaacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliw, ONLY: &
+         iwcf1, &
+         iwcf2, &
+         iwif, &
+         slifp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section IWATER.
@@ -597,9 +673,6 @@ SUBROUTINE iwaacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWATER2 + + +
-
-   INCLUDE 'CILIW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -633,8 +706,23 @@ END SUBROUTINE iwaacc
 
 
 SUBROUTINE iwaprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliw, ONLY: &
+         bflag, &
+         csnofg, &
+         datim, &
+         iwcf1, &
+         iwcf2, &
+         iwif, &
+         iwst1, &
+         iwst2, &
+         iwst3, &
+         iwwcnt, &
+         lsno, &
+         messu, &
+         msgfl, &
+         pflag, &
+         slifp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
@@ -644,10 +732,10 @@ SUBROUTINE iwaprt(Unitfg, Lev, Printu, Binu)
    !     the OSV apart from dropping the dimension LEV for fluxes.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
-   INTEGER :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -657,9 +745,6 @@ SUBROUTINE iwaprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWATER2 + + +
-
-   INCLUDE 'CILIW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -858,7 +943,7 @@ SUBROUTINE iwaprt(Unitfg, Lev, Printu, Binu)
       unitid = "      MM"
    END IF
 
-   CALL balchk(i2, LSno, DAtim, MEssu, Printu, MSgfl, pimpss, pimps, pcflx2(1), pcflx2(2), unitid,&
+   CALL balchk(i2, LSno, DAtim, MEssu, Printu, MSgfl, pimpss, pimps, pcflx2(1), pcflx2(2), unitid, &
          & i1, IWwcnt(1))
 
    IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
@@ -883,8 +968,12 @@ END SUBROUTINE iwaprt
 
 
 SUBROUTINE iwarst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliw, ONLY: &
+         iwcf1, &
+         iwcf2, &
+         iwif, &
+         iwst3
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -898,9 +987,6 @@ SUBROUTINE iwarst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWATER2 + + +
-
-   INCLUDE 'CILIW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -939,8 +1025,21 @@ END SUBROUTINE iwarst
 
 
 SUBROUTINE iwatib
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliw, ONLY: &
+         ievfp, &
+         impev, &
+         ivl1, &
+         pet, &
+         petfp, &
+         sofp, &
+         supy, &
+         supyfp, &
+         suri, &
+         surifp, &
+         suro
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section IWATER.
@@ -951,9 +1050,6 @@ SUBROUTINE iwatib
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWATER2 + + +
-
-   INCLUDE 'CILIW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -985,8 +1081,19 @@ END SUBROUTINE iwatib
 
 
 SUBROUTINE iwatip
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ciliw, ONLY: &
+         imps, &
+         impsfp, &
+         ivl1, &
+         petadj, &
+         petafp, &
+         rets, &
+         retsfp, &
+         ssfp, &
+         surs
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section IWATER.
@@ -997,9 +1104,6 @@ SUBROUTINE iwatip
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWATER2 + + +
-
-   INCLUDE 'CILIW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1029,7 +1133,7 @@ END SUBROUTINE iwatip
 
 
 SUBROUTINE retn(Vrsfg, Dayfg, Retscm, Reti, Mon, Nxtmon, Day, Ndays, Retsc, Rets, Reto)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the retention of moisture by the impervious area.
@@ -1037,12 +1141,12 @@ SUBROUTINE retn(Vrsfg, Dayfg, Retscm, Reti, Mon, Nxtmon, Day, Ndays, Retsc, Rets
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Vrsfg
    INTEGER, INTENT(IN) :: Dayfg
-   REAL, DIMENSION(12) :: Retscm
+   REAL, INTENT(IN), DIMENSION(12) :: Retscm
    REAL, INTENT(IN) :: Reti
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(INOUT) :: Retsc
    REAL, INTENT(INOUT) :: Rets
    REAL, INTENT(OUT) :: Reto

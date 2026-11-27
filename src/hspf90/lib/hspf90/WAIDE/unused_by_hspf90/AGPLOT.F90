@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE proplt(Messfl, Ichk, Bwnnam, Wndflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -214,7 +214,7 @@ END SUBROUTINE proplt
 
 
 SUBROUTINE pindev(Messfl, Sclu, Wndnam, Wndw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -328,7 +328,7 @@ END SUBROUTINE pindev
 
 
 SUBROUTINE pinaxt(Messfl, Sclu, Wndnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -573,7 +573,7 @@ END SUBROUTINE pinaxt
 
 
 SUBROUTINE pinttl(Messfl, Sclu, Wndnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -708,7 +708,7 @@ END SUBROUTINE pinttl
 
 
 SUBROUTINE pinspc(Messfl, Sclu, Wndnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -755,7 +755,7 @@ END SUBROUTINE pinspc
 
 
 SUBROUTINE pinctm(Messfl, Sclu, Wndnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'CPLOT.INC'
@@ -1039,7 +1039,7 @@ END SUBROUTINE pinctm
 
 
 SUBROUTINE pincxy(Messfl, Sclu, Wndnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'CPLOT.INC'
@@ -1239,8 +1239,9 @@ END SUBROUTINE pincxy
 
 
 SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -1332,9 +1333,8 @@ SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
    !                 <--- plmn ----> <--- tics ----> <--- bvalfg -->
    !                 (1) (2) (3) (4) (1) (2) (3) (4) (1) (2) (3) (4)
    DATA bloc/1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 2, 0, 0, 1, 3, 5, 0, &
-         & 1, 2, 3, 0, 1, 2, 0, 0, 1, 3, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0, 0, 3, 1, 0, 0, 2, 1, 2&
-         , &
-         & 3, 4, 1, 3, 0, 5, 1, 2, 0, 3, 1, 2, 3, 4/
+         & 1, 2, 3, 0, 1, 2, 0, 0, 1, 3, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0, 0, 3, 1, 0, 0, 2, 1, &
+         & 2, 3, 4, 1, 3, 0, 5, 1, 2, 0, 3, 1, 2, 3, 4/
    !                 <--- mmin ----> <--- desc ---->
    !                 (1) (2) (3) (4) (1) (2) (3) (4)
    DATA pos/3, 0, 0, 0, 1, 0, 0, 0, 5, 0, 7, 0, 1, 0, 21, 0, 7, 9, 11, 0, 1, 21, 41, 0, 5, 7, 0, &
@@ -1559,7 +1559,7 @@ END SUBROUTINE pinscl
 
 
 SUBROUTINE pinexa(Messfl, Sclu, Wndnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -1768,7 +1768,7 @@ END SUBROUTINE pinexa
 
 
 SUBROUTINE pinsiz(Messfl, Sclu, Wndnam, Wndw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -1994,7 +1994,7 @@ END SUBROUTINE pinsiz
 
 
 SUBROUTINE psetup(Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2039,7 +2039,7 @@ END SUBROUTINE psetup
 
 
 SUBROUTINE pstupw(Wsid, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -2220,7 +2220,7 @@ END SUBROUTINE pstupw
 
 
 SUBROUTINE doplot(Messfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2277,7 +2277,7 @@ END SUBROUTINE doplot
 
 
 SUBROUTINE pdnplt(Wsid, Iclos, Iwait)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -2339,8 +2339,9 @@ END SUBROUTINE pdnplt
 
 
 SUBROUTINE gpopen(Fe)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY:&
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

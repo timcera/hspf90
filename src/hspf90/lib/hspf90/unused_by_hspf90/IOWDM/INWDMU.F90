@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE inaloc(messfl, fe, wname, alloc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -100,7 +100,7 @@ END SUBROUTINE inaloc
 
 
 SUBROUTINE inbca(messfl, wdmfl, fe, dsn, abval, kndx, index, abndx, abname, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -186,7 +186,7 @@ END SUBROUTINE inbca
 
 
 SUBROUTINE insvtb(messfl, wdmfl, dsn, mxcol, mxrow, trbuff, retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWTB.INC'
    !
    ! Dummy argument declarations
@@ -250,7 +250,7 @@ SUBROUTINE insvtb(messfl, wdmfl, dsn, mxcol, mxrow, trbuff, retc)
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(1X, "in insvtb, after call to wdtbtm", /, 1X, "         ", i5, " = dsn", /, 1X, &
             &"         ", i5, " = wdmfl", /, 1X, "         ", i5, " = tabid", /, 1X, &
-            "         ",&
+            "         ", &
             & i5, " = npt")
       WRITE(99, 99002) messfl, mfid, tbclu, tbgrp
       99002 FORMAT(1X, "         ", i5, " = messfl", /, 1X, "         ", 2A1, "= mfid"/, 1X, &
@@ -270,7 +270,7 @@ END SUBROUTINE insvtb
 
 
 SUBROUTINE inrdst(messfl, lpth, pthnam, flag, sta, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

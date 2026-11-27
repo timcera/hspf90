@@ -1,5 +1,5 @@
 SUBROUTINE zgpnp(Cline, Ca, Cb, Cc, Cd, Ce, Cf, Nparts)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

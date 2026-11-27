@@ -1,8 +1,8 @@
 SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Julswk, Intlw, &
       & Ofsetw, Istat, Iflag)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -23,7 +23,7 @@ SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Jul
    !
    ! Local variable declarations
    !
-   INTEGER :: i, idayof, idummy, ieday, iemon, ieyr, it, k, kint, lim, m, mn, n, nday, nnn, nswks,&
+   INTEGER :: i, idayof, idummy, ieday, iemon, ieyr, it, k, kint, lim, m, mn, n, nday, nnn, nswks, &
          & nx
    INTEGER(KIND=INT32) :: ibeg, iend, iofs, j
    INTEGER, EXTERNAL :: idaywk, inctim, jliymd, nopers
@@ -100,7 +100,7 @@ SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Jul
 
       IF (MLevel >= 9) WRITE(MUnit, 99004) nswks, Ndinws, n, lim, kint
       99004 FORMAT(t20, " --- ZINTBK CALCULATIONS --", /, t10, "NSWKS = ", i5, t25, "NDINWS = ", i5&
-            , /,&
+            , /, &
             & t10, "N = ", i5, t25, "LIM = ", i5, /, t10, "KINT = ", i5)
 
       !     Determine if we need to interpolate the data.
@@ -172,7 +172,7 @@ SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Jul
                   rfrac = amod(r, 1.0)
 
                   !     Check for missing data values
-                  IF ((rfrac > 0.001) .AND. (Wrkspc(iend + 36) < -900.0) .AND. (Wrkspc(iend + 36) > &
+                  IF ((rfrac > 0.001) .AND. (Wrkspc(iend + 36) < -900.0) .AND. (Wrkspc(iend + 36) >&
                         -903.0)) &
                         & THEN
 
@@ -341,13 +341,13 @@ SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Jul
                rfrac = amod(r, 1.0)
 
                !     Check for missing data values.
-               IF ((rfrac > 0.001) .AND. (Wrkspc(k + 35) < -900.0) .AND. (Wrkspc(k + 35) > -903.0)) &
+               IF ((rfrac > 0.001) .AND. (Wrkspc(k + 35) < -900.0) .AND. (Wrkspc(k + 35) > -903.0))&
                      THEN
 
                   !     Missing data values.
                   Data(i) = Wrkspc(k + 35)
                ELSE IF ((rfrac < 0.99) .AND. (Wrkspc(j + 35) < -900.0) .AND. (Wrkspc(j + 35) > &
-                        -903.0)&
+                        -903.0) &
                         ) THEN
                   Data(i) = Wrkspc(j + 35)
                ELSE

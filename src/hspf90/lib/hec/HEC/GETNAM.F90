@@ -1,5 +1,5 @@
 SUBROUTINE getnam(Ilfn, Cname, Iflag)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

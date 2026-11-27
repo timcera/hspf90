@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE getkey(Group, Code)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     assign function code to each key interrupt
@@ -215,14 +215,14 @@ END SUBROUTINE getkey
 
 
 SUBROUTINE scprbn(Len, Rmflg, Crflg, Str)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     prints a string to the terminal with no cr/lf
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Len
-   INTEGER :: Rmflg
+   INTEGER, INTENT(IN) :: Rmflg
    INTEGER, INTENT(IN) :: Crflg
    CHARACTER(1), INTENT(IN), DIMENSION(Len) :: Str
 
@@ -265,8 +265,8 @@ END SUBROUTINE scprbn
 
 
 SUBROUTINE c1in(I2char)
-   USE iso_fortran_env, ONLY: INT16
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT16
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Return the next character from line-buffered standard input.
@@ -311,7 +311,7 @@ SUBROUTINE c1in(I2char)
    END IF
 
    IF (input_pos <= input_len) THEN
-      I2char = ichar(input_line(input_pos:input_pos))
+      I2char = INT(ichar(input_line(input_pos:input_pos)), KIND=KIND(I2char))
       input_pos = input_pos + 1
    ELSE
       I2char = 10
@@ -322,15 +322,15 @@ END SUBROUTINE c1in
 
 
 SUBROUTINE c1int(I2char)
-   USE iso_fortran_env, ONLY: INT16
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT16
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Standard Fortran input cannot poll without waiting; read the next
    !     line-buffered character just as c1in does.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER(KIND=INT16) :: I2char
+   INTEGER(KIND=INT16), INTENT(OUT) :: I2char
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     I2CHAR - integer*2 equivalent of keyboard response

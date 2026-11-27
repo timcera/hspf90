@@ -1,7 +1,8 @@
 !     zutilx.f 2.1 9/4/91
 
 SUBROUTINE zb2on
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  turn on the middle box, move upper text to make it fill whats
@@ -13,8 +14,6 @@ SUBROUTINE zb2on
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -67,7 +66,8 @@ END SUBROUTINE zb2on
 
 
 SUBROUTINE zcolor(Itype, Bord, Fcol, Bcol, Rfcol, Rbcol)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  control screen colors in normal and reverse video
@@ -90,8 +90,6 @@ SUBROUTINE zcolor(Itype, Bord, Fcol, Bcol, Rfcol, Rbcol)
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -127,9 +125,8 @@ END SUBROUTINE zcolor
 
 
 FUNCTION zckint(String, Ival)
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  validate an integer character string
@@ -144,8 +141,6 @@ FUNCTION zckint(String, Ival)
 
    !  + + + COMMON BLOCKS + + +
    !  numeric constants
-
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -202,7 +197,7 @@ END FUNCTION zckint
 
 
 SUBROUTINE zdelet(File)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  delete a file using FORTRAN OPEN statement
@@ -244,7 +239,7 @@ SUBROUTINE zdelet(File)
 
 
 SUBROUTINE zdrwdw(Itype, Wndonm, Lin1, Col1, Nlin, Ncol, Appnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  draw a window on the monitor screen for given upper left
@@ -252,12 +247,12 @@ SUBROUTINE zdrwdw(Itype, Wndonm, Lin1, Col1, Nlin, Ncol, Appnam)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Itype
-   CHARACTER(*) :: Wndonm
-   INTEGER :: Lin1
-   INTEGER :: Col1
+   CHARACTER(*), INTENT(IN) :: Wndonm
+   INTEGER, INTENT(IN) :: Lin1
+   INTEGER, INTENT(IN) :: Col1
    INTEGER, INTENT(IN) :: Nlin
    INTEGER, INTENT(IN) :: Ncol
-   CHARACTER(*) :: Appnam
+   CHARACTER(*), INTENT(IN) :: Appnam
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  ITYPE  - window type: =1 horizontal/vertical dashes
@@ -370,8 +365,11 @@ END SUBROUTINE zdrwdw
 
 
 SUBROUTINE zdrwsc
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_response_state, ONLY: &
+         dans
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  draw EMIFE screen for user interaction.  The EMIFE screen
@@ -388,9 +386,6 @@ SUBROUTINE zdrwsc
    !  control parameters
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'CQRSP.INC'
 
    !  + + + SAVES + + +
 
@@ -499,7 +494,8 @@ END SUBROUTINE zdrwsc
 
 
 SUBROUTINE zemstp
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  save xpad to a file
@@ -510,8 +506,6 @@ SUBROUTINE zemstp
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -565,7 +559,8 @@ END SUBROUTINE zemstp
 
 
 SUBROUTINE zgtret(Iret)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get return code from last screen
@@ -578,8 +573,6 @@ SUBROUTINE zgtret(Iret)
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -603,7 +596,7 @@ END SUBROUTINE zgtret
 
 
 FUNCTION zlnstr(String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determine length of first word in a character string
@@ -660,7 +653,8 @@ END FUNCTION zlnstr
 
 
 SUBROUTINE zmnsst
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set menu save flag
@@ -671,8 +665,6 @@ SUBROUTINE zmnsst
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -696,14 +688,14 @@ END SUBROUTINE zmnsst
 
 
 SUBROUTINE zstadd(Stpos, Sttxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  add to system status buffer
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Stpos
-   CHARACTER(78) :: Sttxt
+   INTEGER, INTENT(INOUT) :: Stpos
+   CHARACTER(78), INTENT(IN) :: Sttxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  STPOS  - position in status buffer to add
@@ -736,14 +728,15 @@ END SUBROUTINE zstadd
 
 
 SUBROUTINE zstadq(Stpos, Sttxt, Stdifg)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  add to system status buffer
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Stpos
-   CHARACTER(78) :: Sttxt
+   CHARACTER(78), INTENT(IN) :: Sttxt
    INTEGER, INTENT(IN) :: Stdifg
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -753,8 +746,6 @@ SUBROUTINE zstadq(Stpos, Sttxt, Stdifg)
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -813,15 +804,16 @@ END SUBROUTINE zstadq
 
 
 SUBROUTINE zstore(Value, Dtyp, Fmt, Pos, String)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  store data in a buffer in specific format
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(*) :: Value
+   CHARACTER(*), INTENT(INOUT) :: Value
    CHARACTER(1), INTENT(IN) :: Dtyp
    CHARACTER(*), INTENT(IN) :: Fmt
    INTEGER, INTENT(IN) :: Pos
@@ -836,8 +828,6 @@ SUBROUTINE zstore(Value, Dtyp, Fmt, Pos, String)
 
    !  + + + COMMON BLOCKS + + +
    !  numeric constants
-
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -901,7 +891,8 @@ SUBROUTINE zstore(Value, Dtyp, Fmt, Pos, String)
 
 
 SUBROUTINE zstwrt(Qflg)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  display system status
@@ -915,8 +906,6 @@ SUBROUTINE zstwrt(Qflg)
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1032,16 +1021,16 @@ END SUBROUTINE zstwrt
 
 
 SUBROUTINE zuncnt(Zclen, Zcwid, Zhllen, Lmxscb, Zmnnli, Zmntxt, Zmnlen, Zhllin, Zhlcol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  uncenter menu text
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Lmxscb
    INTEGER, INTENT(IN) :: Zclen
    INTEGER, INTENT(IN) :: Zcwid
    INTEGER, INTENT(IN) :: Zhllen
+   INTEGER, INTENT(IN) :: Lmxscb
    INTEGER, INTENT(INOUT) :: Zmnnli
    CHARACTER(78), INTENT(INOUT), DIMENSION(Lmxscb) :: Zmntxt
    INTEGER, INTENT(INOUT), DIMENSION(Lmxscb) :: Zmnlen
@@ -1113,7 +1102,8 @@ END SUBROUTINE zuncnt
 
 
 SUBROUTINE zwrtcm(Qflg)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  display a list of command descriptions
@@ -1127,8 +1117,6 @@ SUBROUTINE zwrtcm(Qflg)
 
    !  + + + COMMON BLOCKS + + +
    !  contains control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1278,16 +1266,23 @@ END SUBROUTINE zwrtcm
 
 
 SUBROUTINE zwrtmn(Frow, Nrow, Flag, Ztxt, Zlen)
-   IMPLICIT NONE
+   USE hspf_option_field_state, ONLY: &
+         opbox
+   USE hspf_hidden_field_state, ONLY: &
+         numhid, &
+         hidbox, &
+         hidflg
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write menu to menu window
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Frow
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Flag
-   CHARACTER(78), DIMENSION(Nrow) :: Ztxt
+   CHARACTER(78), DIMENSION(Nrow), INTENT(IN) :: Ztxt
    INTEGER, INTENT(INOUT), DIMENSION(Nrow) :: Zlen
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1306,9 +1301,6 @@ SUBROUTINE zwrtmn(Frow, Nrow, Flag, Ztxt, Zlen)
    !  hidden field parameters
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CZOPTN.INC'
-   INCLUDE 'CZHIDE.INC'
 
    !  + + + SAVES + + +
 
@@ -1392,7 +1384,7 @@ END SUBROUTINE zwrtmn
 
 
 SUBROUTINE zwtrea(Rval, String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  convert floating point number to numeric string
@@ -1430,7 +1422,7 @@ SUBROUTINE zwtrea(Rval, String)
    IF ((Rval - 0) < 1.0E-5) THEN
       String = "0"
    ELSE
-      n = alog10(abs(Rval))
+      n = INT(log10(abs(Rval)), KIND=KIND(n))
       IF (n > 6 .OR. n < -4) THEN
          WRITE(String, "(E10.4)") Rval
       ELSE
@@ -1461,7 +1453,8 @@ END SUBROUTINE zwtrea
 
 
 SUBROUTINE zwnset(Wnname)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set window name for a screen
@@ -1473,7 +1466,6 @@ SUBROUTINE zwnset(Wnname)
    !  WNNAME - name to be displayed in upper left of screen
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1502,7 +1494,8 @@ END SUBROUTINE zwnset
 
 
 FUNCTION zcmdon(Icmd)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  returns whether or not a command is available
@@ -1514,7 +1507,6 @@ FUNCTION zcmdon(Icmd)
    !  ICMD   - command number being checked
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1548,9 +1540,8 @@ END FUNCTION zcmdon
 
 
 SUBROUTINE zckrea(Rmin, Rmax, Rval, Rchk)
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine checks the real RVAL against the minimum (RMIN)
@@ -1571,7 +1562,6 @@ SUBROUTINE zckrea(Rmin, Rmax, Rval, Rchk)
    !  1 - valid RVAL
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -1608,7 +1598,8 @@ END SUBROUTINE zckrea
 
 
 SUBROUTINE zanset(Appnam)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  set application name to appear in upper right corner of screens
@@ -1620,7 +1611,6 @@ SUBROUTINE zanset(Appnam)
    !  APPNAM - application name
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1648,7 +1638,8 @@ END SUBROUTINE zanset
 
 
 SUBROUTINE zwnsop(Cnum, Cval)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set variable text strings which will fill in
@@ -1663,7 +1654,6 @@ SUBROUTINE zwnsop(Cnum, Cval)
    !  CVAL   - array of text strings to fill in screen name
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 

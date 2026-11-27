@@ -1,8 +1,9 @@
 SUBROUTINE zstext(Ifltab, Cpath, Iunit, Iuhead, Nuhead, Nlines, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSTS.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: IWord
+   USE hec_zdssmz_state
+   USE hec_zdssts_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -10,8 +11,6 @@ SUBROUTINE zstext(Ifltab, Cpath, Iunit, Iuhead, Nuhead, Nlines, Istat)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Dummy argument declarations
    !

@@ -27,7 +27,7 @@ PROGRAM wdmrx
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(" Select a processing option:", /, "   0 - done", /, &
             &"   1 - general: check of pointers", /, &
-            "   2 - patch 1: required if n-day option ",&
+            "   2 - patch 1: required if n-day option ", &
             &"in swstat version 3.2 was used.")
       READ(*, *) option
       IF (option == 1) THEN
@@ -83,18 +83,18 @@ SUBROUTINE basic
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: addfre, cdsn, chflg, clen, cnow, crec, dnow, dof, donfre, dpos, dpt, drc, ecnt, &
-         & frerec, i, j, k, l, lstfre, m, maxrec, miscnt, outlev, pdat, pdatv, pdp, poff, prec,&
+         & frerec, i, j, k, l, lstfre, m, maxrec, miscnt, outlev, pdat, pdatv, pdp, poff, prec, &
          & psa, psastr, pup, recid, recrdl, revfg, sacnt, updflg, wdmfl, wdmsfl, wrtflg
    CHARACTER(1) :: ans
    CHARACTER(6) :: atname
-   INTEGER, DIMENSION(PCHNLN) :: cbuf
+   INTEGER, ALLOCATABLE, DIMENSION(:) :: cbuf
    INTEGER, DIMENSION(512) :: dbuf, ibuf, ubuf
    INTEGER, DIMENSION(8) :: dchn
    INTEGER, DIMENSION(9) :: dcnt, ldcnt
    INTEGER, DIMENSION(400) :: doff, drec
    CHARACTER(64) :: fname, versn
    REAL, DIMENSION(512) :: rbuf
-   INTEGER, DIMENSION(384000) :: userec
+   INTEGER, ALLOCATABLE, DIMENSION(:) :: userec
 
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(ibuf, rbuf)
@@ -118,6 +118,8 @@ SUBROUTINE basic
    !  + + + END SPECIFICATIONS + + +
 
    !     version info for what on unix
+
+   ALLOCATE(cbuf(PCHNLN), userec(384000))
 
    wdmfl = 12
    WRITE(*, *) "NAME OF YOUR WDM FILE? "
@@ -143,7 +145,7 @@ SUBROUTINE basic
    recrdl = 2048
    300 CLOSE(wdmsfl, STATUS="DELETE")
 
-   OPEN(UNIT = wdmfl, FILE=fname, ACCESS="DIRECT", STATUS="OLD", RECL=recrdl, FORM=&
+   OPEN(UNIT = wdmfl, FILE=fname, ACCESS="DIRECT", STATUS="OLD", RECL=recrdl, FORM= &
          "UNFORMATTED", &
          & ERR=500)
 
@@ -611,7 +613,7 @@ SUBROUTINE basic
    500 WRITE(*, *) " ERROR OPENING WDM FILE"
    STOP
    99003 FORMAT(" WDM FILE: ", a64, /, "   MAXREC      :", i8, /, "   FREREC      :", i8, /)
-   99005 FORMAT(" COUNT OF DATASETS BY TYPE", /, "   1-TIMESERIES:", i8, /, "   2-TABLE     :", i8, &
+   99005 FORMAT(" COUNT OF DATASETS BY TYPE", /, "   1-TIMESERIES:", i8, /, "   2-TABLE     :", i8,&
          & /, "   3-SCHEMATIC :", i8, /, "   4-PROJECT   :", i8, /, "   5-VECTOR    :", i8, /, &
          &"   6-RASTOR    :", i8, /, "   7-SPACE-TIME:", i8, /, "   8-ATTRIBUTE :", i8, /, &
          &"   9-MESSAGE   :", i8, /)
@@ -657,13 +659,13 @@ SUBROUTINE chain(Wdmfl, Fstrec, Chflg, Maxrec, Recid, Updflg, Pchnln, Userec, Cb
    !     determine chain of records
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxrec
-   INTEGER, INTENT(IN) :: Pchnln
    INTEGER, INTENT(IN) :: Wdmfl
    INTEGER, INTENT(IN) :: Fstrec
    INTEGER, INTENT(IN) :: Chflg
+   INTEGER, INTENT(IN) :: Maxrec
    INTEGER, INTENT(IN) :: Recid
    INTEGER, INTENT(IN) :: Updflg
+   INTEGER, INTENT(IN) :: Pchnln
    INTEGER, INTENT(INOUT), DIMENSION(Maxrec) :: Userec
    INTEGER, INTENT(OUT), DIMENSION(Pchnln) :: Cbuf
    INTEGER, INTENT(INOUT) :: Numrec
@@ -766,8 +768,8 @@ SUBROUTINE chktim(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
    !     check groups and blocks of a timeseries data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN) :: Wdmfl
+   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN), DIMENSION(Clen) :: Cbuf
    INTEGER, INTENT(IN) :: Pdat
    INTEGER, INTENT(IN) :: Pdatv
@@ -935,7 +937,7 @@ SUBROUTINE chktim(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
                IF (Outlev >= 3) THEN
                   WRITE(10, 99009) prec, poff, cnov, ctst, ctun, ccmp, cqua, nskp, sdat
                   99009 FORMAT(12X, " BLOCK REC :", i8, " OFF:", i4, " NOV:", i6, " TST:", i4, &
-                        " TUN:",&
+                        " TUN:", &
                         & i4, " CMP:", i2, " QUA:", i3, " NSKP:", i6, " DAT:", i5, 5I3)
                END IF
                !               update current date
@@ -1008,8 +1010,8 @@ SUBROUTINE chktab(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Outlev, Ibuf, Revfg)
    !     check groups and blocks of a table data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN) :: Wdmfl
+   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN), DIMENSION(Clen) :: Cbuf
    INTEGER, INTENT(IN) :: Pdat
    INTEGER, INTENT(IN) :: Pdatv
@@ -1112,8 +1114,8 @@ SUBROUTINE chkmes(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
    !     check groups and blocks of a message data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN) :: Wdmfl
+   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN), DIMENSION(Clen) :: Cbuf
    INTEGER, INTENT(IN) :: Pdat
    INTEGER, INTENT(IN) :: Pdatv
@@ -1280,8 +1282,8 @@ SUBROUTINE chkvec(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
    !     check groups and blocks of a vector data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN) :: Wdmfl
+   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN), DIMENSION(Clen) :: Cbuf
    INTEGER, INTENT(IN) :: Pdat
    INTEGER, INTENT(IN) :: Pdatv
@@ -1425,8 +1427,8 @@ SUBROUTINE chkspt(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Outlev, Ibuf, Revfg)
    !     check groups and blocks of a space time data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN) :: Wdmfl
+   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN), DIMENSION(Clen) :: Cbuf
    INTEGER, INTENT(IN) :: Pdat
    INTEGER, INTENT(IN) :: Pdatv
@@ -1505,7 +1507,7 @@ SUBROUTINE chkspt(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Outlev, Ibuf, Revfg)
    !     + + + FORMATS + + +
    99001 FORMAT(" **** PROBLEM **** GRP STR REC NOT IN CHN :", 3I8, 1X, 9I8)
    99002 FORMAT(" #### ATTEMPT TO INCLUDE GRP STR IN CHN ####", i8)
-   99003 FORMAT(8X, " GROUP #:", i8, " IS AT", 2I8, " START:", i5, 5I3, " GTUN:", i5, " GTST:", i5, &
+   99003 FORMAT(8X, " GROUP #:", i8, " IS AT", 2I8, " START:", i5, 5I3, " GTUN:", i5, " GTST:", i5,&
          &" GNOV:", i5)
 
 END SUBROUTINE chkspt
@@ -1520,8 +1522,8 @@ SUBROUTINE chkatr(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
    !     check groups and blocks of a attribute data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN) :: Wdmfl
+   INTEGER, INTENT(IN) :: Clen
    INTEGER, INTENT(IN), DIMENSION(Clen) :: Cbuf
    INTEGER, INTENT(IN) :: Pdat
    INTEGER, INTENT(IN) :: Pdatv

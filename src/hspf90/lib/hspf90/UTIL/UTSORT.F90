@@ -1,15 +1,15 @@
 !     utsort.f 2.1 9/4/91
 
 SUBROUTINE asrtc(Opt, Len, Cnt, Cval, Pos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     sorts character strings
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Opt
    INTEGER, INTENT(IN) :: Len
    INTEGER, INTENT(IN) :: Cnt
-   INTEGER, INTENT(IN) :: Opt
    CHARACTER(1), INTENT(INOUT), DIMENSION(Len, Cnt) :: Cval
    INTEGER, INTENT(INOUT), DIMENSION(Cnt) :: Pos
 
@@ -99,14 +99,14 @@ END SUBROUTINE asrtc
 
 
 SUBROUTINE asrti(Opt, Cnt, Ival, Pos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     sorts integers
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Cnt
    INTEGER, INTENT(IN) :: Opt
+   INTEGER, INTENT(IN) :: Cnt
    INTEGER, INTENT(INOUT), DIMENSION(Cnt) :: Ival
    INTEGER, INTENT(INOUT), DIMENSION(Cnt) :: Pos
 
@@ -182,7 +182,7 @@ END SUBROUTINE asrti
 
 
 SUBROUTINE asrtip(Cnt, Ival)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     sorts integers in their array
@@ -230,14 +230,14 @@ END SUBROUTINE asrtip
 
 
 SUBROUTINE asrtr(Opt, Cnt, Rval, Pos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     sorts decimal numbers
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Cnt
    INTEGER, INTENT(IN) :: Opt
+   INTEGER, INTENT(IN) :: Cnt
    REAL, INTENT(INOUT), DIMENSION(Cnt) :: Rval
    INTEGER, INTENT(INOUT), DIMENSION(Cnt) :: Pos
 
@@ -314,7 +314,7 @@ END SUBROUTINE asrtr
 
 
 SUBROUTINE asrtrp(Cnt, Rval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     sorts decimal numbers in their array
@@ -363,15 +363,15 @@ END SUBROUTINE asrtrp
 
 
 SUBROUTINE asrtd(Opt, Cnt, Dval, Pos)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     sorts double precision numbers
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Cnt
    INTEGER, INTENT(IN) :: Opt
+   INTEGER, INTENT(IN) :: Cnt
    REAL(KIND=REAL64), INTENT(INOUT), DIMENSION(Cnt) :: Dval
    INTEGER, INTENT(INOUT), DIMENSION(Cnt) :: Pos
 
@@ -495,8 +495,8 @@ END SUBROUTINE asrtd
 
 
 SUBROUTINE asrtdp(Cnt, Dval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     sorts double precision numbers in their array

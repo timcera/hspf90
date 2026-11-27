@@ -1,6 +1,9 @@
 SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   USE hspf_scratch_state, ONLY: &
+         scrsiz
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Allocate rows in the inpad and generate tsget/tsput instructions
@@ -19,11 +22,6 @@ SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3 + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
-   INCLUDE 'CMDUM.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -177,7 +175,7 @@ END SUBROUTINE alloc
 
 
 SUBROUTINE chain(Opst, Opnd, Wkst, Wknd, Srtcol, Rescol, St, Nd, Maxopn, Opntab, Wkstch, Wkndch)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Sort records wkst thru wknd in workfl in opn sequence order.
@@ -187,7 +185,6 @@ SUBROUTINE chain(Opst, Opnd, Wkst, Wknd, Srtcol, Rescol, St, Nd, Maxopn, Opntab,
    !     st and nd of opntab
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxopn
    INTEGER, INTENT(IN) :: Opst
    INTEGER, INTENT(IN) :: Opnd
    INTEGER, INTENT(IN) :: Wkst
@@ -196,6 +193,7 @@ SUBROUTINE chain(Opst, Opnd, Wkst, Wknd, Srtcol, Rescol, St, Nd, Maxopn, Opntab,
    INTEGER, INTENT(IN) :: Rescol
    INTEGER, INTENT(IN) :: St
    INTEGER, INTENT(IN) :: Nd
+   INTEGER, INTENT(IN) :: Maxopn
    INTEGER, INTENT(INOUT), DIMENSION(20, Maxopn) :: Opntab
    INTEGER, INTENT(OUT) :: Wkstch
    INTEGER, INTENT(OUT) :: Wkndch
@@ -292,7 +290,7 @@ END SUBROUTINE chain
 
 
 SUBROUTINE change(Extsfg, Sdt, Stknd, Sttrn, Stkey, Row, Seqcol, Rescol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Change any subsequent appearances of a source or target to refer
@@ -374,8 +372,11 @@ END SUBROUTINE change
 
 
 SUBROUTINE osvfpt(Grpst, Grpnd)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   USE hspf_scratch_cmosv, ONLY: maxosv, &
+         osv
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Assign values to the flag-pointers for the time series in each
@@ -391,11 +392,6 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3,OSV + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
-   INCLUDE 'CMOSV.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -554,7 +550,7 @@ END SUBROUTINE osvfpt
 
 SUBROUTINE osvpro(Wkst, Wknd, Srtcol, Rowcol, Subcol, Typ, Padvo, Width, Messu, Outlev, Trnkwl, &
       & Maxopn, Opntab, Maxosv, Osv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process a group of records from workfl, converting inpad row
@@ -565,8 +561,6 @@ SUBROUTINE osvpro(Wkst, Wknd, Srtcol, Rowcol, Subcol, Typ, Padvo, Width, Messu, 
    !     of the flag-ptr in the osv
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxopn
-   INTEGER, INTENT(IN) :: Maxosv
    INTEGER, INTENT(IN) :: Wkst
    INTEGER, INTENT(IN) :: Wknd
    INTEGER, INTENT(IN) :: Srtcol
@@ -578,7 +572,9 @@ SUBROUTINE osvpro(Wkst, Wknd, Srtcol, Rowcol, Subcol, Typ, Padvo, Width, Messu, 
    INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Outlev
    CHARACTER(4), INTENT(IN), DIMENSION(8) :: Trnkwl
+   INTEGER, INTENT(IN) :: Maxopn
    INTEGER, INTENT(IN), DIMENSION(20, Maxopn) :: Opntab
+   INTEGER, INTENT(IN) :: Maxosv
    INTEGER, INTENT(OUT), DIMENSION(Maxosv) :: Osv
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -662,21 +658,21 @@ SUBROUTINE osvpro(Wkst, Wknd, Srtcol, Rowcol, Subcol, Typ, Padvo, Width, Messu, 
             WRITE(Messu, 99002)(rec(i), i = 1, 2), Opntab(3, j), (rec(i), i = 5, 10), omfact, &
                   & (rec(i), i = 31, 36)
             99002 FORMAT(5X, a4, a2, 1X, i4, 1X, a4, a2, 2X, a4, a2, 2(1X, i3), 1X, 1PE10.3, 4X, a4&
-                  , a2,&
+                  , a2, &
                   & 2X, a4, a2, 2(1X, i3))
          ELSE IF (Typ == 3) THEN
             j = rec(29)
             WRITE(Messu, 99003)(rec(i), i = 5, 10), omfact, (rec(i), i = 27, 28), Opntab(3, j), &
                   & (rec(i), i = 31, 36)
             99003 FORMAT(5X, a4, a2, 2X, a4, a2, 2(1X, i3), 3X, 1PE10.3, 2X, a4, a2, 1X, i4, 1X, a4&
-                  , a2,&
+                  , a2, &
                   & 2X, a4, a2, 2(1X, i3))
          ELSE IF (Typ == 4) THEN
             IF (rec(29) < 0) rec(29) = -rec(29)
             trnind = rec(24)
             WRITE(Messu, 99004)(rec(i), i = 5, 10), omfact, Trnkwl(trnind), (rec(i), i = 27, 30)
             99004 FORMAT(5X, a4, a2, 2X, a4, a2, 2(1X, i3), 3X, 1PE10.3, 6X, a4, 2X, a4, a2, 1X, i4&
-                  , 5X,&
+                  , 5X, &
                   & i5)
          END IF
       END IF
@@ -694,7 +690,7 @@ END SUBROUTINE osvpro
 
 
 SUBROUTINE relese(Maxrow, Relfg, Avfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Release all rows flagged for release
@@ -739,7 +735,7 @@ END SUBROUTINE relese
 
 
 FUNCTION row(Mrow, Messu, Msgfl, Avfg, Ecount, Maxrow)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find the number of the first available row in the inpad
@@ -811,7 +807,7 @@ END FUNCTION row
 
 SUBROUTINE same(Extsfg, Seqcol, Rescol, Chk1, Chk2, Wkst1, Wknd1, Wkst2, Wknd2, Messu, Msgfl, &
       & Ecount)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Consider records wkst1 thru wknd1 and wkst2 thru wknd2 in
@@ -830,9 +826,9 @@ SUBROUTINE same(Extsfg, Seqcol, Rescol, Chk1, Chk2, Wkst1, Wknd1, Wkst2, Wknd2, 
    INTEGER, INTENT(IN) :: Wknd1
    INTEGER, INTENT(IN) :: Wkst2
    INTEGER, INTENT(IN) :: Wknd2
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Ecount
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Ecount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     EXTSFG - ???
@@ -1001,24 +997,24 @@ END SUBROUTINE same
 
 SUBROUTINE source(Exttfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Prpkey, Avfg, Ecount, Maxrow, &
       & Relfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process entries from the network or ext targets block,
    !     considering operation as a source
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mrow
    INTEGER, INTENT(IN) :: Exttfg
    INTEGER, INTENT(IN) :: Wkst
    INTEGER, INTENT(IN) :: Wknd
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   CHARACTER(1), DIMENSION(16) :: Extkw1
-   INTEGER :: Prpkey
-   INTEGER, DIMENSION(Mrow) :: Avfg
-   INTEGER :: Ecount
-   INTEGER :: Maxrow
+   INTEGER, INTENT(IN) :: Mrow
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   CHARACTER(1), INTENT(IN), DIMENSION(16) :: Extkw1
+   INTEGER, INTENT(INOUT) :: Prpkey
+   INTEGER, INTENT(INOUT), DIMENSION(Mrow) :: Avfg
+   INTEGER, INTENT(INOUT) :: Ecount
+   INTEGER, INTENT(INOUT) :: Maxrow
    INTEGER, INTENT(OUT), DIMENSION(Mrow) :: Relfg
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1148,25 +1144,25 @@ END SUBROUTINE source
 
 SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey, Avfg, Ecount, &
       & Maxrow, Relfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     process entries in workfl, derived from ext sources or network
    !     block, considering operation as a target
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Mrow
    INTEGER, INTENT(IN) :: Extsfg
    INTEGER, INTENT(IN) :: Wkst
    INTEGER, INTENT(IN) :: Wknd
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   CHARACTER(1), DIMENSION(16) :: Extkw1
+   INTEGER, INTENT(IN) :: Mrow
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   CHARACTER(1), INTENT(IN), DIMENSION(16) :: Extkw1
    INTEGER, INTENT(IN) :: Runwid
-   INTEGER :: Prgkey
-   INTEGER, DIMENSION(Mrow) :: Avfg
-   INTEGER :: Ecount
-   INTEGER :: Maxrow
+   INTEGER, INTENT(INOUT) :: Prgkey
+   INTEGER, INTENT(INOUT), DIMENSION(Mrow) :: Avfg
+   INTEGER, INTENT(INOUT) :: Ecount
+   INTEGER, INTENT(INOUT) :: Maxrow
    INTEGER, INTENT(OUT), DIMENSION(Mrow) :: Relfg
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1318,7 +1314,7 @@ SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey
                IF (kwdno/=0) i = 2
                !             AORIG is set in PAIRS to WORKFL address 21
                CALL tsins(i, snum, sdelt, trow, soffst, stkind, sttran, i0, a, b, smemsb, samdcd, &
-                     & sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum,&
+                     & sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
                      & tgrpn, tmemn, tmemsb, Prgkey)
 
                !             mark the row for later release
@@ -1336,7 +1332,7 @@ SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey
                IF (kwdno/=0) i = 2
                !             AORIG is set in PAIRS to WORKFL address 21
                CALL tsins(i, snum, sdelt, trow, soffst, stkind, sttran, i1, a, b, smemsb, samdcd, &
-                     & sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum,&
+                     & sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
                      & tgrpn, tmemn, tmemsb, Prgkey)
 
             END IF
@@ -1395,7 +1391,7 @@ END SUBROUTINE target
 SUBROUTINE tsins(Volume, Num, Deltat, Row, Offset, Stkind, Sttran, Inmode, A, B, Memsb, Amdcd, &
       & Gapcd, Frc, Svol, Snum, Sgrpn, Smemn, Smemsb, Aorig, Abarea, Tvol, Tnum, Tgrpn, &
       & Tmemn, Tmemsb, Prkey)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Write a primitive tsget/tsput instruction
@@ -1596,7 +1592,7 @@ SUBROUTINE tsins(Volume, Num, Deltat, Row, Offset, Stkind, Sttran, Inmode, A, B,
       rec(32) = Tmemn(2)
       rec(33) = Tmemsb(1)
       rec(34) = Tmemsb(2)
-      rec(35) = Abarea
+      rec(35) = INT(Abarea, KIND=KIND(rec(35)))
       CALL puttsi(i35, Prkey, rec)
    END IF
 
@@ -1604,7 +1600,7 @@ END SUBROUTINE tsins
 
 
 SUBROUTINE wkdmp1(Wkst, Wknd, Messu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Dump a specified range of the workfl to messu
@@ -1670,7 +1666,7 @@ END SUBROUTINE wkdmp1
 
 
 SUBROUTINE wkdmp2(Wkst, Wknd, Messu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Dump a set of primitive tsget or tsput instructions

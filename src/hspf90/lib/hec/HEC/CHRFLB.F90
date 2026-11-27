@@ -1,5 +1,5 @@
 SUBROUTINE chrflb(Cstring, Ibeg, Iend)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

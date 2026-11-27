@@ -1,15 +1,13 @@
 SUBROUTINE zordpn(Lselca, Lerr)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSCA.H'
-   INCLUDE 'ZDSSCC.H'
-   INCLUDE 'ZDSSCM.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdss_catalog_state, ONLY: CPdate, &
+         CPprog
+   USE hec_zdssca_state
+   USE hec_zdsscm_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   CHARACTER(7) :: CPdate
-   CHARACTER(6) :: CPprog
-   COMMON /zdssc1/ CPdate, CPprog
    !
    ! Dummy argument declarations
    !
@@ -59,7 +57,7 @@ SUBROUTINE zordpn(Lselca, Lerr)
       inumb = inumb + 1
       CALL zrdpat(JNunit, ipos, inumb, ctag, cpath, npath, lend)
       IF (lend) EXIT Loop_1_1
-      CALL zselca(cpath, npath, ctag, CPprog, CPdate, cdum, cdum, idum, idum, idum, inumb, Lselca,&
+      CALL zselca(cpath, npath, ctag, CPprog, CPdate, cdum, cdum, idum, idum, idum, inumb, Lselca, &
             & lmatch, .FALSE., Lerr)
       IF (Lerr) EXIT Loop_1_1
       IF (lmatch) NOpths = ipos

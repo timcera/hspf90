@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE stalcl(Stafl, Stid, Lat, Lng)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAPDT.INC'
    !
    ! Dummy argument declarations
@@ -42,7 +42,7 @@ END SUBROUTINE stalcl
 
 
 SUBROUTINE stalca(Stafl, Stid, Albx, Alby)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAPDT.INC'
    !
    ! Dummy argument declarations
@@ -83,7 +83,7 @@ END SUBROUTINE stalca
 
 
 SUBROUTINE stattr(Stafl, Stid, Atcnt, Atid, Atval, Atrati)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAPDT.INC'
    !
    ! Dummy argument declarations
@@ -134,7 +134,7 @@ END SUBROUTINE stattr
 
 SUBROUTINE staprt(Expfl, Dspfg, Stafl, Irec, Brsfg, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, &
       & Ians, Ldevcd, Hancnt, Mkid, Mkx, Mky)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAPDT.INC'
    INCLUDE 'CSTAID.INC'
    INCLUDE 'PMXSEN.INC'
@@ -396,8 +396,9 @@ END SUBROUTINE staprt
 
 
 SUBROUTINE starea(Stafl, Stanum, Stasze, Starec)
-   USE iso_fortran_env, ONLY:REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -588,7 +589,7 @@ END SUBROUTINE starea
 
 
 SUBROUTINE mapspa(Mapbrd, Nsta, Wdmsfl, Staid, Rlat, Rlng, Sxmin, Sxmax, Symin, Symax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -691,7 +692,7 @@ END SUBROUTINE mapspa
 
 
 SUBROUTINE stacom(Nloc, Lcname, Clocid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CSTAID.INC'
    !
    ! Dummy argument declarations

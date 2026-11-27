@@ -1,6 +1,40 @@
 SUBROUTINE poxrx
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhox, ONLY: &
+         benrfg, &
+         bod, &
+         cforea, &
+         cfpres, &
+         delt60, &
+         delth, &
+         dopfg, &
+         dox, &
+         elev, &
+         gqalfg, &
+         gqfg, &
+         htfg, &
+         hydrfg, &
+         kbod20, &
+         kodset, &
+         len, &
+         lkfg, &
+         messu, &
+         oxcf3, &
+         oxcf4, &
+         oxpm1, &
+         oxpm2, &
+         oxpm3, &
+         oxpm4, &
+         oxwcnt, &
+         rbod, &
+         rdox, &
+         reakt, &
+         reamfg, &
+         satdo, &
+         tcginv, &
+         uunits, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for the oxrx section of rchres application module
@@ -11,10 +45,6 @@ SUBROUTINE poxrx
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION OXRX1 + + +
-
-   INCLUDE 'CRHOX.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -155,9 +185,9 @@ SUBROUTINE poxrx
    CALL rtable(i2, i1, i4, UUnits, rval(1))
 
    DOx = rval(1)
-   RDox = DOx * VOl
+   RDox = REAL(DOx * VOl, KIND=KIND(RDox))
    BOd = rval(2)
-   RBod = BOd * VOl
+   RBod = REAL(BOd * VOl, KIND=KIND(RBod))
    SAtdo = rval(3)
 
    !     initialize dissolved oxygen & bod fluxes
@@ -177,8 +207,87 @@ END SUBROUTINE poxrx
 
 
 SUBROUTINE oxrx
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   USE hspf_scratch_crhox, ONLY: &
+         avdepe, &
+         avvele, &
+         bendox, &
+         benod, &
+         benrfg, &
+         bnrbod, &
+         bod, &
+         boddox, &
+         bodox, &
+         brbod, &
+         cforea, &
+         cfpres, &
+         datim, &
+         decbod, &
+         delt60, &
+         delth, &
+         delts, &
+         depcor, &
+         dopfg, &
+         dox, &
+         eovol, &
+         erovol, &
+         expod, &
+         expred, &
+         exprel, &
+         exprev, &
+         gatfp, &
+         gatmp, &
+         gqalfg, &
+         gqfg, &
+         ibod, &
+         idofp, &
+         idox, &
+         iodfp, &
+         ivl1, &
+         kbod20, &
+         kodset, &
+         korea, &
+         len, &
+         lkfg, &
+         messu, &
+         msgfl, &
+         nexits, &
+         obod, &
+         odox, &
+         oxfg, &
+         oxwcnt, &
+         prcdox, &
+         prec, &
+         precfp, &
+         rchno, &
+         readox, &
+         reak, &
+         reakt, &
+         reamfg, &
+         robod, &
+         rodox, &
+         sarea, &
+         satdo, &
+         scrfac, &
+         snkbod, &
+         sovol, &
+         srovol, &
+         stcor, &
+         tcben, &
+         tcbod, &
+         tcginv, &
+         totbod, &
+         totdox, &
+         tw, &
+         uunits, &
+         vol, &
+         vols, &
+         wdfp, &
+         wind
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate primary do, bod balances
@@ -189,9 +298,6 @@ SUBROUTINE oxrx
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION OXRX2 + + +
-
-   INCLUDE 'CRHOX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -222,7 +328,7 @@ SUBROUTINE oxrx
 
    !     single precision version of vol
 
-   volsp = VOl
+   volsp = REAL(VOl, KIND=KIND(volsp))
 
    !     get inflowing material from pad
 
@@ -248,13 +354,13 @@ SUBROUTINE oxrx
 
    dpdox = DOx
    CALL advect(IDox, VOls, SRovol, VOl, ERovol, SOvol(1), EOvol(1), NExits, dpdox, ROdox, ODox(1))
-   DOx = dpdox
+   DOx = REAL(dpdox, KIND=KIND(DOx))
 
    !     advect bod
 
    dpbod = BOd
    CALL advect(IBod, VOls, SRovol, VOl, ERovol, SOvol(1), EOvol(1), NExits, dpbod, RObod, OBod(1))
-   BOd = dpbod
+   BOd = REAL(dpbod, KIND=KIND(BOd))
 
    !     new code to add DO in precip -- 1/2018 pbd
    PRcdox = 0.0
@@ -308,12 +414,12 @@ SUBROUTINE oxrx
          !           DOPREC = mg ft3 / l (or mg m3 /l)
 
          !         compute DO mass already in reach (mg/l * ft3)
-         domass = DOx * VOl
+         domass = REAL(DOx * VOl, KIND=KIND(domass))
          !           DOMASS = mg ft3 / l (or mg m3 /l)
 
          !         update dissolved oxygen with precipitation DO flux
          IF (doprec > 0.0001) THEN
-            DOx = (domass + doprec) / (VOl)
+            DOx = REAL((domass + doprec) / (VOl), KIND=KIND(DOx))
             IDox = IDox + doprec
             !           for debugging
             !            write(messu,*) 'SATDOP, DOPREC, DOMASS, DOX: ',
@@ -334,7 +440,7 @@ SUBROUTINE oxrx
       !       sink bod
 
       CALL sink(VOl, AVdepe, KOdset, dpbod, SNkbod)
-      BOd = dpbod
+      BOd = REAL(dpbod, KIND=KIND(BOd))
       SNkbod = -SNkbod
 
       IF (BEnrfg == 1) THEN
@@ -440,7 +546,7 @@ END SUBROUTINE oxrx
 
 
 SUBROUTINE boddec(Tw, Kbod20, Tcbod, Bod, Dox, Bodox)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate bod decay
@@ -502,8 +608,14 @@ END SUBROUTINE boddec
 
 
 SUBROUTINE oxacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhox, ONLY: &
+         nexits, &
+         oxcf1, &
+         oxcf2, &
+         oxcf3, &
+         oxcf4, &
+         oxif
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in subroutine group oxrx for printout
@@ -518,9 +630,6 @@ SUBROUTINE oxacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION OXRX2 + + +
-
-   INCLUDE 'CRHOX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -564,7 +673,7 @@ END SUBROUTINE oxacc
 
 
 SUBROUTINE oxben(Brbod, Benod, Tw, Depcor, Scrfac, Tcben, Expod, Exprel, Dox, Bod, Doben, Bodbnr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate benthal oxygen demand and benthal release of BOD
@@ -647,8 +756,24 @@ END SUBROUTINE oxben
 
 
 SUBROUTINE oxprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhox, ONLY: &
+         bflag, &
+         datim, &
+         dopfg, &
+         messu, &
+         msgfl, &
+         nexits, &
+         oxcf1, &
+         oxcf2, &
+         oxcf3, &
+         oxcf4, &
+         oxif, &
+         oxst, &
+         oxst2, &
+         oxwcnt, &
+         pflag, &
+         rchno
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units
@@ -657,13 +782,13 @@ SUBROUTINE oxprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    !      in osv, except for dropping of dimension lev, where applicable
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lev
-   INTEGER :: Printu
-   REAL :: Facta
-   REAL :: Factb
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
+   REAL, INTENT(IN) :: Facta
+   REAL, INTENT(IN) :: Factb
    CHARACTER(4), INTENT(IN) :: Fluxid
-   INTEGER :: Unitfg
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LEV    - current output level (2-pivl,3-day,4-mon,5-ann)
@@ -676,9 +801,6 @@ SUBROUTINE oxprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION OXRX2 + + +
-
-   INCLUDE 'CRHOX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -969,8 +1091,22 @@ END SUBROUTINE oxprt
 
 
 SUBROUTINE oxrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhox, ONLY: &
+         ivl1, &
+         nexits, &
+         oxcf1, &
+         oxcf1x, &
+         oxcf2, &
+         oxcf2x, &
+         oxcf3, &
+         oxcf3x, &
+         oxcf4, &
+         oxcf4x, &
+         oxif, &
+         rcoxfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle subroutine group oxrx
@@ -981,9 +1117,6 @@ SUBROUTINE oxrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION OXRX2 + + +
-
-   INCLUDE 'CRHOX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1026,8 +1159,15 @@ END SUBROUTINE oxrb
 
 
 SUBROUTINE oxrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhox, ONLY: &
+         ivl1, &
+         oxst, &
+         oxstx, &
+         satdo, &
+         satfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle subroutine group oxrx
@@ -1038,9 +1178,6 @@ SUBROUTINE oxrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION OXRX2 + + +
-
-   INCLUDE 'CRHOX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1071,8 +1208,15 @@ END SUBROUTINE oxrp
 !     4.2(3).10.3.6
 
 SUBROUTINE oxrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhox, ONLY: &
+         nexits, &
+         oxcf1, &
+         oxcf2, &
+         oxcf3, &
+         oxcf4, &
+         oxif, &
+         oxst2
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for subroutine group oxrx
@@ -1085,9 +1229,6 @@ SUBROUTINE oxrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION OXRX2 + + +
-
-   INCLUDE 'CRHOX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE compfb(Fin1, Fout, Maxrch, Numrch, Tabno, Length, Cumda)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -67,7 +67,7 @@ END SUBROUTINE compfb
 
 
 SUBROUTINE getrat(Fin1, Maxrat, Maxrow, Rat, Numrat, Area, Numrow)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -136,7 +136,7 @@ SUBROUTINE getrat(Fin1, Maxrat, Maxrow, Rat, Numrat, Area, Numrow)
          !           use new record if array of MAXROW not reached
          READ(line, *, ERR=100)(Rat(i, j, k), k = 1, 4)
          IF (j == 1 .AND. Rat(i, j, 4) > 1E-9) WRITE(99, *) &
-               "WARNING: Discharge for first row should"&
+               "WARNING: Discharge for first row should" &
                & , " be zero for HSPF FTABLEs."
          Numrow(i) = j
          j = j + 1
@@ -153,7 +153,7 @@ END SUBROUTINE getrat
 
 SUBROUTINE wrftab(Maxrch, Maxrat, Maxrow, Cumda, Area, Numrat, Intact, Fout, Tabno, Numrow, &
       & Numrch, Length, Rat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

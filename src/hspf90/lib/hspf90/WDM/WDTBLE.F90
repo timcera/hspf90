@@ -3,37 +3,39 @@
 SUBROUTINE wdtbtm(Messfl, Mfid, Tclu, Tgrp, Wdmsfl, Dsn, Tabind, Nrow, Tflds, Tnum, Ttyp, Tlen, &
       & Tcol, Tspa, Mtbnam, Tgrppt, Aflds, Anum, Atyp, Alen, Acol, Aspa, Aclu, Agrp, &
       & Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  put WDM table template on WDM file, return parameters about table
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   CHARACTER(1), DIMENSION(2) :: Mfid
-   INTEGER :: Tclu
-   INTEGER :: Tgrp
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Tabind
-   INTEGER :: Nrow
-   INTEGER :: Tflds
-   INTEGER, DIMENSION(4) :: Tnum
-   CHARACTER(1), DIMENSION(30) :: Ttyp
-   INTEGER, DIMENSION(30) :: Tlen
-   INTEGER, DIMENSION(30) :: Tcol
-   INTEGER :: Tspa
-   CHARACTER(16) :: Mtbnam
+   INTEGER, INTENT(IN) :: Messfl
+   CHARACTER(1), DIMENSION(2), INTENT(IN) :: Mfid
+   INTEGER, INTENT(IN) :: Tclu
+   INTEGER, INTENT(IN) :: Tgrp
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Tabind
+   INTEGER, INTENT(IN) :: Nrow
+   INTEGER, INTENT(OUT) :: Tflds
+   INTEGER, DIMENSION(4), INTENT(OUT) :: Tnum
+   CHARACTER(1), DIMENSION(30), INTENT(OUT) :: Ttyp
+   INTEGER, DIMENSION(30), INTENT(OUT) :: Tlen
+   INTEGER, DIMENSION(30), INTENT(OUT) :: Tcol
+   INTEGER, INTENT(OUT) :: Tspa
+   CHARACTER(16), INTENT(OUT) :: Mtbnam
    INTEGER, INTENT(INOUT) :: Tgrppt
-   INTEGER :: Aflds
-   INTEGER, DIMENSION(4) :: Anum
-   CHARACTER(1), DIMENSION(30) :: Atyp
-   INTEGER, DIMENSION(30) :: Alen
-   INTEGER, DIMENSION(30) :: Acol
-   INTEGER :: Aspa
-   INTEGER :: Aclu
-   INTEGER :: Agrp
+   INTEGER, INTENT(OUT) :: Aflds
+   INTEGER, DIMENSION(4), INTENT(OUT) :: Anum
+   CHARACTER(1), DIMENSION(30), INTENT(OUT) :: Atyp
+   INTEGER, DIMENSION(30), INTENT(OUT) :: Alen
+   INTEGER, DIMENSION(30), INTENT(OUT) :: Acol
+   INTEGER, INTENT(OUT) :: Aspa
+   INTEGER, INTENT(OUT) :: Aclu
+   INTEGER, INTENT(OUT) :: Agrp
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -67,7 +69,6 @@ SUBROUTINE wdtbtm(Messfl, Mfid, Tclu, Tgrp, Wdmsfl, Dsn, Tabind, Nrow, Tflds, Tn
    !  -26 - can't add another table
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -183,25 +184,26 @@ END SUBROUTINE wdtbtm
 
 SUBROUTINE wdtbfx(Wdmsfl, Dsn, Tabind, Tabnam, Tbcnt, Lrec, Tgrppt, Mfid, Tclu, Tgrp, Nrow, &
       & Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determines pointer to the specified table,
    !  also returns its message file cluster and group number
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Tabind
-   CHARACTER(16) :: Tabnam
-   INTEGER :: Tbcnt
-   INTEGER :: Lrec
-   INTEGER :: Tgrppt
-   CHARACTER(1), DIMENSION(2) :: Mfid
-   INTEGER :: Tclu
-   INTEGER :: Tgrp
-   INTEGER :: Nrow
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Tabind
+   CHARACTER(16), INTENT(IN) :: Tabnam
+   INTEGER, INTENT(OUT) :: Tbcnt
+   INTEGER, INTENT(OUT) :: Lrec
+   INTEGER, INTENT(OUT) :: Tgrppt
+   CHARACTER(1), DIMENSION(2), INTENT(OUT) :: Mfid
+   INTEGER, INTENT(OUT) :: Tclu
+   INTEGER, INTENT(OUT) :: Tgrp
+   INTEGER, INTENT(OUT) :: Nrow
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -220,7 +222,6 @@ SUBROUTINE wdtbfx(Wdmsfl, Dsn, Tabind, Tabnam, Tbcnt, Lrec, Tgrppt, Mfid, Tclu, 
    !  0 - table found, pointer and other information returned
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -264,8 +265,9 @@ END SUBROUTINE wdtbfx
 
 
 SUBROUTINE wdtbfn(Wdmsfl, Dsn, Tabind, Mtbnam, Tbcnt, Lrec, Tgrppt, Nrow, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determines pointer to the specified table,
@@ -273,14 +275,14 @@ SUBROUTINE wdtbfn(Wdmsfl, Dsn, Tabind, Mtbnam, Tbcnt, Lrec, Tgrppt, Nrow, Retcod
    !  if not found in a valid table data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Tabind
    CHARACTER(16), INTENT(IN) :: Mtbnam
-   INTEGER :: Tbcnt
-   INTEGER :: Lrec
+   INTEGER, INTENT(OUT) :: Tbcnt
+   INTEGER, INTENT(OUT) :: Lrec
    INTEGER, INTENT(INOUT) :: Tgrppt
-   INTEGER :: Nrow
+   INTEGER, INTENT(OUT) :: Nrow
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -295,7 +297,6 @@ SUBROUTINE wdtbfn(Wdmsfl, Dsn, Tabind, Mtbnam, Tbcnt, Lrec, Tgrppt, Nrow, Retcod
    !  RETCOD - return code
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -363,31 +364,32 @@ END SUBROUTINE wdtbfn
 
 SUBROUTINE wdtbsp(Messfl, Tclu, Tgrp, Mtbnam, Tflds, Ttyp, Tlen, Tcol, Tspa, Tnum, Aclu, Agrp, &
       & Aflds, Atyp, Alen, Acol, Aspa, Anum, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get WDM table specifications from message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
+   INTEGER, INTENT(IN) :: Messfl
    INTEGER, INTENT(IN) :: Tclu
    INTEGER, INTENT(IN) :: Tgrp
    CHARACTER(16), INTENT(OUT) :: Mtbnam
-   INTEGER :: Tflds
-   CHARACTER(1), DIMENSION(30) :: Ttyp
-   INTEGER, DIMENSION(30) :: Tlen
-   INTEGER, DIMENSION(30) :: Tcol
-   INTEGER :: Tspa
-   INTEGER, DIMENSION(4) :: Tnum
-   INTEGER :: Aclu
-   INTEGER :: Agrp
-   INTEGER :: Aflds
-   CHARACTER(1), DIMENSION(30) :: Atyp
-   INTEGER, DIMENSION(30) :: Alen
-   INTEGER, DIMENSION(30) :: Acol
-   INTEGER :: Aspa
-   INTEGER, DIMENSION(4) :: Anum
+   INTEGER, INTENT(OUT) :: Tflds
+   CHARACTER(1), DIMENSION(30), INTENT(OUT) :: Ttyp
+   INTEGER, DIMENSION(30), INTENT(OUT) :: Tlen
+   INTEGER, DIMENSION(30), INTENT(OUT) :: Tcol
+   INTEGER, INTENT(OUT) :: Tspa
+   INTEGER, DIMENSION(4), INTENT(OUT) :: Tnum
+   INTEGER, INTENT(OUT) :: Aclu
+   INTEGER, INTENT(OUT) :: Agrp
+   INTEGER, INTENT(OUT) :: Aflds
+   CHARACTER(1), DIMENSION(30), INTENT(OUT) :: Atyp
+   INTEGER, DIMENSION(30), INTENT(OUT) :: Alen
+   INTEGER, DIMENSION(30), INTENT(OUT) :: Acol
+   INTEGER, INTENT(OUT) :: Aspa
+   INTEGER, DIMENSION(4), INTENT(OUT) :: Anum
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -413,7 +415,6 @@ SUBROUTINE wdtbsp(Messfl, Tclu, Tgrp, Mtbnam, Tflds, Ttyp, Tlen, Tcol, Tspa, Tnu
    !  0 - information successfully obtained
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -554,7 +555,7 @@ END SUBROUTINE wdtbsp
 
 
 SUBROUTINE wtbspa(Nflds, Ftyp, Flen, Rwspa, Xnum)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  calculates space required for a row in a table data set and
@@ -628,19 +629,20 @@ END SUBROUTINE wtbspa
 
 
 SUBROUTINE wdtbsu(Wdmsfl, Dsn, Tabmax, Tabbas, Tabcnt, Tabnam, Tabid, Tabdim, Pdatvl, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get WDM table label info from WDM file table data set
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Tabmax
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
    INTEGER, INTENT(IN) :: Tabbas
    INTEGER, INTENT(INOUT) :: Tabcnt
-   CHARACTER(1), DIMENSION(16, Tabmax) :: Tabnam
+   CHARACTER(1), DIMENSION(16, Tabmax), INTENT(OUT) :: Tabnam
    INTEGER, INTENT(OUT), DIMENSION(Tabmax) :: Tabid
    INTEGER, INTENT(OUT), DIMENSION(Tabmax) :: Tabdim
    INTEGER, INTENT(OUT), DIMENSION(Tabmax) :: Pdatvl
@@ -659,7 +661,6 @@ SUBROUTINE wdtbsu(Wdmsfl, Dsn, Tabmax, Tabbas, Tabcnt, Tabnam, Tabid, Tabdim, Pd
    !  RETCOD - Return code, (+) if more tables than TABMAX
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -725,8 +726,8 @@ END SUBROUTINE wdtbsu
 
 
 SUBROUTINE wtbcod(Xflds, Nrow, Xspa, Xlen, Xtyp, Xcol, Tbcbuf, Mxtbtl, Tbrbuf, Retcod)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  convert data from full screen buffer into WDM internal format
@@ -734,12 +735,12 @@ SUBROUTINE wtbcod(Xflds, Nrow, Xspa, Xlen, Xtyp, Xcol, Tbcbuf, Mxtbtl, Tbrbuf, R
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Xflds
    INTEGER, INTENT(IN) :: Nrow
-   INTEGER, INTENT(IN) :: Mxtbtl
    INTEGER, INTENT(IN) :: Xspa
-   INTEGER, DIMENSION(Xflds) :: Xlen
+   INTEGER, DIMENSION(Xflds), INTENT(IN) :: Xlen
    CHARACTER(1), INTENT(IN), DIMENSION(Xflds) :: Xtyp
    INTEGER, INTENT(IN), DIMENSION(Xflds) :: Xcol
-   CHARACTER(1), DIMENSION(80, Nrow) :: Tbcbuf
+   CHARACTER(1), DIMENSION(80, Nrow), INTENT(IN) :: Tbcbuf
+   INTEGER, INTENT(IN) :: Mxtbtl
    REAL, INTENT(OUT), DIMENSION(Mxtbtl) :: Tbrbuf
    INTEGER, INTENT(OUT) :: Retcod
 
@@ -838,8 +839,8 @@ END SUBROUTINE wtbcod
 
 
 SUBROUTINE wtbdcd(Xflds, Nrow, Xspa, Xlen, Xtyp, Xcol, Tbrbuf, Mxtbtl, Tbcbuf, Retcod)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  convert data from WDM internal format into full screen buffer
@@ -847,14 +848,15 @@ SUBROUTINE wtbdcd(Xflds, Nrow, Xspa, Xlen, Xtyp, Xcol, Tbrbuf, Mxtbtl, Tbcbuf, R
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Xflds
    INTEGER, INTENT(IN) :: Nrow
-   INTEGER, INTENT(IN) :: Mxtbtl
    INTEGER, INTENT(IN) :: Xspa
-   INTEGER, DIMENSION(Xflds) :: Xlen
+   INTEGER, DIMENSION(Xflds), INTENT(IN) :: Xlen
    CHARACTER(1), INTENT(IN), DIMENSION(Xflds) :: Xtyp
    INTEGER, INTENT(IN), DIMENSION(Xflds) :: Xcol
-   REAL, INTENT(IN), DIMENSION(Mxtbtl) :: Tbrbuf
-   CHARACTER(1), DIMENSION(80, Nrow) :: Tbcbuf
+   REAL, INTENT(IN) :: Tbrbuf
+   INTEGER, INTENT(IN) :: Mxtbtl
+   CHARACTER(1), DIMENSION(80, Nrow), INTENT(OUT) :: Tbcbuf
    INTEGER, INTENT(OUT) :: Retcod
+   DIMENSION Tbrbuf(Mxtbtl)
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  XFLDS  - Number of fields in table
@@ -950,22 +952,24 @@ END SUBROUTINE wtbdcd
 
 
 SUBROUTINE wtbput(Wdmsfl, Dsn, Tabnam, Tabind, Datflg, Frow, Nrow, Fspa, Nspa, Tbrbuf, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  put WDM table data into WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nrow
-   INTEGER, INTENT(IN) :: Nspa
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   CHARACTER(16) :: Tabnam
-   INTEGER :: Tabind
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   CHARACTER(16), INTENT(IN) :: Tabnam
+   INTEGER, INTENT(IN) :: Tabind
    INTEGER, INTENT(IN) :: Datflg
    INTEGER, INTENT(IN) :: Frow
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Fspa
+   INTEGER, INTENT(IN) :: Nspa
    REAL, INTENT(IN), DIMENSION(Nspa, Nrow) :: Tbrbuf
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -985,7 +989,6 @@ SUBROUTINE wtbput(Wdmsfl, Dsn, Tabnam, Tabind, Datflg, Frow, Nrow, Fspa, Nspa, T
    !  RETCOD - return code
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1116,22 +1119,24 @@ END SUBROUTINE wtbput
 
 
 SUBROUTINE wtbget(Wdmsfl, Dsn, Tabnam, Tabind, Datflg, Frow, Nrow, Fspa, Nspa, Tbrbuf, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get the main table data
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Nrow
-   INTEGER, INTENT(IN) :: Nspa
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   CHARACTER(16) :: Tabnam
-   INTEGER :: Tabind
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   CHARACTER(16), INTENT(IN) :: Tabnam
+   INTEGER, INTENT(IN) :: Tabind
    INTEGER, INTENT(IN) :: Datflg
    INTEGER, INTENT(IN) :: Frow
+   INTEGER, INTENT(IN) :: Nrow
    INTEGER, INTENT(IN) :: Fspa
+   INTEGER, INTENT(IN) :: Nspa
    REAL, INTENT(OUT), DIMENSION(Nspa, Nrow) :: Tbrbuf
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -1151,7 +1156,6 @@ SUBROUTINE wtbget(Wdmsfl, Dsn, Tabnam, Tabind, Datflg, Frow, Nrow, Fspa, Nspa, T
    !  RETCOD - return code
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1276,18 +1280,19 @@ END SUBROUTINE wtbget
 
 
 SUBROUTINE wdtbdl(Wdmsfl, Dsn, Tabnam, Tabind, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  delete WDM table from WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   CHARACTER(16) :: Tabnam
-   INTEGER :: Tabind
-   INTEGER :: Retcod
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   CHARACTER(16), INTENT(IN) :: Tabnam
+   INTEGER, INTENT(IN) :: Tabind
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
@@ -1297,7 +1302,6 @@ SUBROUTINE wdtbdl(Wdmsfl, Dsn, Tabnam, Tabind, Retcod)
    !  RETCOD - Return code
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1427,7 +1431,7 @@ END SUBROUTINE wdtbdl
 
 
 SUBROUTINE wtbcln(Nflds, Flen, Scol)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Adjust starting columns for table template fields, if necessary.
@@ -1482,14 +1486,14 @@ END SUBROUTINE wtbcln
 
 
 SUBROUTINE wdtbcg(Messfl, Wdmsfl, Sclu, Sgrp, Tmesfl, Tclu, Tgrp, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get WDM table template cluster and group number from message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Sgrp
    INTEGER, INTENT(OUT) :: Tmesfl

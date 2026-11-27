@@ -1,5 +1,5 @@
 FUNCTION indexr(Cstr1, Cstr2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

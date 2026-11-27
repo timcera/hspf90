@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE fplot(Messfl, Sclu, X, Sz, C, Se, N, Nz, Ilh, Nmdays, Statn, Gdevty, Logarh, Nsm, Nem)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PA193.INC'
    !
    ! Dummy argument declarations
@@ -43,7 +43,7 @@ SUBROUTINE fplot(Messfl, Sclu, X, Sz, C, Se, N, Nz, Ilh, Nmdays, Statn, Gdevty, 
    CHARACTER(1), DIMENSION(12, 3), SAVE :: mc
    REAL, DIMENSION(MXYRS) :: tmp
    REAL :: xmax, xmin, ymax, ymin, z
-   EXTERNAL chrchr, copyi, gettxt, gpcurv, gpdata, gplabl, gplbxb, gpledg, gpncrv, gpscle, gpsize,&
+   EXTERNAL chrchr, copyi, gettxt, gpcurv, gpdata, gplabl, gplbxb, gpledg, gpncrv, gpscle, gpsize, &
          & gpvar, gpwcxy, intchr, scalit, zipc
    !
    ! End of declarations
@@ -105,7 +105,7 @@ SUBROUTINE fplot(Messfl, Sclu, X, Sz, C, Se, N, Nz, Ilh, Nmdays, Statn, Gdevty, 
    DATA gbvalf, gtics/4*1, 4*10/
    DATA gsizel, gxpage, gypage, gxphys, gyphys, gxlen, gylen/0.11, 10.0, 8.0, 1.5, 1.5, 7.5, 5.0/
    DATA mc/"J", "a", "n", "F", "e", "b", "M", "a", "r", "A", "p", "r", "M", "a", "y", "J", "u", &
-         &"n", "J", "u", "l", "A", "u", "g", "S", "e", "p", "O", "c", "t", "N", "o", "v", "D", "e", &
+         &"n", "J", "u", "l", "A", "u", "g", "S", "e", "p", "O", "c", "t", "N", "o", "v", "D", "e",&
          &"c"/
 
    !    + + + OUTPUT FORMATS + + +

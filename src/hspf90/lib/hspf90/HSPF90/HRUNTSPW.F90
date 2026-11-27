@@ -1,5 +1,5 @@
 SUBROUTINE aggwds(Sttran, Aggvls, Buffin, Bufout)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle various aggregation cases
@@ -42,10 +42,10 @@ SUBROUTINE aggwds(Sttran, Aggvls, Buffin, Bufout)
       Bufout = Bufout + Buffin
    ELSE IF (Sttran == 5) THEN
       !       maximum
-      Bufout = amax1(Bufout, Buffin)
+      Bufout = max(Bufout, Buffin)
    ELSE IF (Sttran == 6) THEN
       !       minimum
-      Bufout = amin1(Bufout, Buffin)
+      Bufout = min(Bufout, Buffin)
    ELSE IF (Sttran == 8) THEN
       !       last
       Bufout = Buffin
@@ -57,8 +57,8 @@ END SUBROUTINE aggwds
 !     4.3.2
 
 SUBROUTINE putwdm(Delt, Width, Wdmsfl, Fstcal, Lstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_tss_scratch_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get a row of data from the pad, transform the data, and
@@ -67,7 +67,7 @@ SUBROUTINE putwdm(Delt, Width, Wdmsfl, Fstcal, Lstcal)
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(IN) :: Width
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Fstcal
    INTEGER, INTENT(IN) :: Lstcal
 
@@ -80,13 +80,6 @@ SUBROUTINE putwdm(Delt, Width, Wdmsfl, Fstcal, Lstcal)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PUTCOM + + +
-
-   INCLUDE 'CTSIN.INC'
-   INCLUDE 'CTSEX.INC'
-   INCLUDE 'CTSER.INC'
-   INCLUDE 'CTSBU.INC'
-   INCLUDE 'CTSBX.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    REAL, DIMENSION(8), SAVE :: initvl

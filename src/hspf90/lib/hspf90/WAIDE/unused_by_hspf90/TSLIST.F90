@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE tslist(Messfl, Wdmsfl, Pthnam, Numdsn, Dsn, Editfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! PARAMETER definitions
@@ -23,7 +23,7 @@ SUBROUTINE tslist(Messfl, Wdmsfl, Pthnam, Numdsn, Dsn, Editfg)
    CHARACTER(1), DIMENSION(8, MAXD) :: dsname
    CHARACTER(1), DIMENSION(250, MXNHDR) :: headr
    CHARACTER(1), DIMENSION(78) :: title
-   EXTERNAL dsntmp, qfclos, qresp, timprm, tsdscp, tsldat, tslegn, tslhdr, tslign, tslini, tslors,&
+   EXTERNAL dsntmp, qfclos, qresp, timprm, tsdscp, tsldat, tslegn, tslhdr, tslign, tslini, tslors, &
          & tslout, tslsum, zstcma, zwnsop
    !
    ! End of declarations
@@ -139,7 +139,7 @@ END SUBROUTINE tslist
 
 
 SUBROUTINE tslini(Messfl, Sclu, Numdsn, Cnmdsn, Dsnerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! Dummy argument declarations
@@ -234,7 +234,7 @@ END SUBROUTINE tslini
 
 
 SUBROUTINE tsldat(Messfl, Sclu, Pthnam, Cnmdsn, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! Dummy argument declarations
@@ -251,7 +251,7 @@ SUBROUTINE tsldat(Messfl, Sclu, Pthnam, Cnmdsn, Dsn)
    INTEGER, DIMENSION(6) :: err
    INTEGER :: i, i1, i6, inum, iret, sgrp
    INTEGER, DIMENSION(13) :: ival
-   EXTERNAL ckdate, copyi, datchk, prntxt, q1edit, q1init, q2edit, q2gtco, q2init, q2seti, q2stco,&
+   EXTERNAL ckdate, copyi, datchk, prntxt, q1edit, q1init, q2edit, q2gtco, q2init, q2seti, q2stco, &
          & qgetco, qgeti, qsetco, qseti, zwnsop
    !
    ! End of declarations
@@ -371,7 +371,7 @@ END SUBROUTINE tsldat
 
 
 SUBROUTINE tslout(Messfl, Sclu, Pthnam, Numdsn, Cnmdsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! Dummy argument declarations
@@ -451,7 +451,7 @@ END SUBROUTINE tslout
 
 
 SUBROUTINE tslsum(Messfl, Sclu, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! Dummy argument declarations
@@ -539,7 +539,7 @@ END SUBROUTINE tslsum
 
 
 SUBROUTINE tslors(Messfl, Sclu, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! Dummy argument declarations
@@ -635,7 +635,7 @@ END SUBROUTINE tslors
 
 
 SUBROUTINE tslhdr(Messfl, Sclu, Numdsn, Dsn, Mxnhdr, Dsname, Title, Headr, Numhdr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! Dummy argument declarations
@@ -723,7 +723,7 @@ END SUBROUTINE tslhdr
 
 
 SUBROUTINE timprm(Wdmsfl, Numdsn, Dsn, Dsname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CTSLST.INC'
    !
    ! Dummy argument declarations
@@ -869,7 +869,7 @@ END SUBROUTINE timprm
 
 
 SUBROUTINE prwmtl(Messfl, Wdmsfl, Pthnam, Numdsn, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

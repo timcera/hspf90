@@ -1,19 +1,42 @@
 !     ztwdmf.f 2.1 9/4/91
 
 SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
-   USE iso_fortran_env, ONLY: int32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          real64
-   IMPLICIT NONE
+   USE hspf_option_field_state, ONLY: &
+         mxcon, &
+         opset, &
+         opstno, &
+         opdef, &
+         opbox, &
+         oponof, &
+         onftfl, &
+         onftvl
+   USE hspf_hidden_field_state, ONLY: &
+         numhid, &
+         hidfld, &
+         hidbox, &
+         hidval, &
+         hidtfl
+   USE hspf_callback_state, ONLY: &
+         cbchid, &
+         cbflid, &
+         cbexid
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get message file dataset parameter info from WDM file
    !  (gets both PRM1 and PRM2 class info)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: gnum
-   INTEGER :: class
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: gnum
+   INTEGER, INTENT(OUT) :: class
    INTEGER, INTENT(INOUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -27,12 +50,6 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'CZOPTN.INC'
-   INCLUDE 'CZHIDE.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CCLBAK.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(4), SAVE :: cnone
@@ -366,7 +383,7 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
                   ELSE IF (ftyp(order) == ftd) THEN
                      !                    double precision
                      ddef(dind) = chrdpr(olen, tbuff)
-                     ldef = ddef(dind)
+                     ldef = REAL(ddef(dind), KIND=KIND(ldef))
                   ELSE IF (ftyp(order) == ftc .AND. fdval(order) > 0) THEN
                      !                    character, determine order in valid string
                      IF (olen < flen(order)) THEN
@@ -716,20 +733,22 @@ END SUBROUTINE wmsgtp
 
 
 SUBROUTINE wmsgtt(wdmsfl, dsn, gnum, initfg, olen, obuff, cont)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get message file dataset text from WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: olen
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: gnum
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: gnum
    INTEGER, INTENT(IN) :: initfg
-   CHARACTER(1), DIMENSION(olen) :: obuff
-   INTEGER :: cont
+   INTEGER, INTENT(INOUT) :: olen
+   CHARACTER(1), INTENT(OUT), DIMENSION(olen) :: obuff
+   INTEGER, INTENT(OUT) :: cont
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -743,8 +762,6 @@ SUBROUTINE wmsgtt(wdmsfl, dsn, gnum, initfg, olen, obuff, cont)
    !  0 - end of text
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: dpos, glen, i48, mlen, rdwrfg
@@ -859,17 +876,30 @@ END SUBROUTINE wmsgtt
 
 
 SUBROUTINE wmsgtm(wdmsfl, dsn, qnum, numb, width, clen, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_response_state, ONLY: &
+         nans, &
+         lans, &
+         dans, &
+         quinit, &
+         rsinit, &
+         zoplin, &
+         zopcol, &
+         zoplen, &
+         quest, &
+         tans
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get message file dataset menu info from WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: qnum
-   INTEGER :: numb
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: qnum
+   INTEGER, INTENT(INOUT) :: numb
    INTEGER, INTENT(INOUT) :: width
    INTEGER, INTENT(INOUT) :: clen
    INTEGER, INTENT(INOUT) :: retcod
@@ -884,9 +914,6 @@ SUBROUTINE wmsgtm(wdmsfl, dsn, qnum, numb, width, clen, retcod)
    !  RETCOD - return code
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'CQRSP.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1226,22 +1253,24 @@ END SUBROUTINE wmsgtm
 
 
 SUBROUTINE wmsgtf(wdmsfl, dsn, qnum, qflg, flname, statf, accd, fmtd, trecl)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get message file dataset file info from WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: qnum
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: qnum
    INTEGER, INTENT(INOUT) :: qflg
    CHARACTER(64), INTENT(OUT) :: flname
    CHARACTER(7), INTENT(OUT) :: statf
    CHARACTER(10), INTENT(OUT) :: accd
    CHARACTER(11), INTENT(OUT) :: fmtd
-   INTEGER :: trecl
+   INTEGER, INTENT(OUT) :: trecl
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -1256,8 +1285,6 @@ SUBROUTINE wmsgtf(wdmsfl, dsn, qnum, qflg, flname, statf, accd, fmtd, trecl)
    !  TRECL  - direct file record length
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1370,8 +1397,9 @@ END SUBROUTINE wmsgtf
 
 SUBROUTINE wmsgtx(messfl, sclu, sgrp, lnflds, lscol, lflen, lftyp, lapos, limin, limax, lidef, &
       & lrmin, lrmax, lrdef, lnmhdr, hdrbuf, retcod)
-   USE iso_fortran_env, ONLY: real64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get selected information about a table dataset 2d parm screen.
@@ -1380,23 +1408,23 @@ SUBROUTINE wmsgtx(messfl, sclu, sgrp, lnflds, lscol, lflen, lftyp, lapos, limin,
    !  * * * within the same code group.                         * * *
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: messfl
-   INTEGER :: sclu
-   INTEGER :: sgrp
+   INTEGER, INTENT(IN) :: messfl
+   INTEGER, INTENT(IN) :: sclu
+   INTEGER, INTENT(IN) :: sgrp
    INTEGER, INTENT(INOUT) :: lnflds
-   INTEGER, DIMENSION(30) :: lscol
-   INTEGER, DIMENSION(30) :: lflen
-   CHARACTER(1), DIMENSION(30) :: lftyp
-   INTEGER, DIMENSION(30) :: lapos
-   INTEGER, DIMENSION(30) :: limin
-   INTEGER, DIMENSION(30) :: limax
-   INTEGER, DIMENSION(30) :: lidef
-   REAL, DIMENSION(30) :: lrmin
-   REAL, DIMENSION(30) :: lrmax
-   REAL, DIMENSION(30) :: lrdef
+   INTEGER, INTENT(OUT), DIMENSION(30) :: lscol
+   INTEGER, INTENT(OUT), DIMENSION(30) :: lflen
+   CHARACTER(1), INTENT(OUT), DIMENSION(30) :: lftyp
+   INTEGER, INTENT(OUT), DIMENSION(30) :: lapos
+   INTEGER, INTENT(OUT), DIMENSION(30) :: limin
+   INTEGER, INTENT(OUT), DIMENSION(30) :: limax
+   INTEGER, INTENT(OUT), DIMENSION(30) :: lidef
+   REAL, INTENT(OUT), DIMENSION(30) :: lrmin
+   REAL, INTENT(OUT), DIMENSION(30) :: lrmax
+   REAL, INTENT(OUT), DIMENSION(30) :: lrdef
    INTEGER, INTENT(OUT) :: lnmhdr
-   CHARACTER(1), DIMENSION(78, 10) :: hdrbuf
-   INTEGER :: retcod
+   CHARACTER(1), INTENT(OUT), DIMENSION(78, 10) :: hdrbuf
+   INTEGER, INTENT(INOUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file
@@ -1421,8 +1449,6 @@ SUBROUTINE wmsgtx(messfl, sclu, sgrp, lnflds, lscol, lflen, lftyp, lapos, limin,
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1498,7 +1524,8 @@ END SUBROUTINE wmsgtx
 
 
 SUBROUTINE wmsgtw(id, buf)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  returns window name (may have other uses later)
@@ -1512,7 +1539,6 @@ SUBROUTINE wmsgtw(id, buf)
    !  BUF     - character variable
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1536,7 +1562,7 @@ END SUBROUTINE wmsgtw
 
 
 SUBROUTINE wmssps(zmnnli, folen, fonam, zmntxt, line, column, length, retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Determine the position within the screen text buffer
@@ -1544,8 +1570,8 @@ SUBROUTINE wmssps(zmnnli, folen, fonam, zmntxt, line, column, length, retcod)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: zmnnli
-   INTEGER :: folen
-   CHARACTER(1), DIMENSION(folen) :: fonam
+   INTEGER, INTENT(IN) :: folen
+   CHARACTER(1), INTENT(IN), DIMENSION(folen) :: fonam
    CHARACTER(78), INTENT(INOUT), DIMENSION(zmnnli) :: zmntxt
    INTEGER, INTENT(OUT) :: line
    INTEGER, INTENT(OUT) :: column
@@ -1650,19 +1676,20 @@ END SUBROUTINE wmssps
 
 
 SUBROUTINE wmscon(wdmsfl, dsn, gnum, nflds, fdname, mxcon, oponof, onftfl, onftvl)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Fill in arrays for option type field conditionals.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: gnum
    INTEGER, INTENT(IN) :: nflds
-   INTEGER, INTENT(IN) :: mxcon
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: gnum
    CHARACTER(8), INTENT(IN), DIMENSION(nflds) :: fdname
+   INTEGER, INTENT(IN) :: mxcon
    INTEGER, INTENT(OUT), DIMENSION(nflds) :: oponof
    INTEGER, INTENT(OUT), DIMENSION(mxcon) :: onftfl
    INTEGER, INTENT(OUT), DIMENSION(mxcon) :: onftvl
@@ -1682,7 +1709,6 @@ SUBROUTINE wmscon(wdmsfl, dsn, gnum, nflds, fdname, mxcon, oponof, onftfl, onftv
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -1912,16 +1938,16 @@ END SUBROUTINE wmscon
 
 
 SUBROUTINE wmsdlm(scnopt, ilen, tbuff)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Fill in delimeters in screen name with text
    !  provided from application.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: ilen
-   CHARACTER(8), DIMENSION(6) :: scnopt
-   CHARACTER(1), DIMENSION(ilen) :: tbuff
+   CHARACTER(8), INTENT(IN), DIMENSION(6) :: scnopt
+   INTEGER, INTENT(IN) :: ilen
+   CHARACTER(1), INTENT(INOUT), DIMENSION(ilen) :: tbuff
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  SCNOPT - text provided from application to fill in delimeters
@@ -1980,8 +2006,8 @@ END SUBROUTINE wmsdlm
 
 
 SUBROUTINE wmsgfd(lfdfmt)
-   USE iso_fortran_env, ONLY: real64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get field selected information for a 2d parm screen.
@@ -1999,7 +2025,6 @@ SUBROUTINE wmsgfd(lfdfmt)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -2035,16 +2060,16 @@ END SUBROUTINE wmsgfd
 
 
 SUBROUTINE wmsgpn(wdmsfl, dsn, gnum, pname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Return the PNAME values from a table dataset.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: dsn
-   INTEGER :: gnum
-   CHARACTER(1), DIMENSION(12, 30) :: pname
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: dsn
+   INTEGER, INTENT(IN) :: gnum
+   CHARACTER(1), INTENT(OUT), DIMENSION(12, 30) :: pname
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -2101,8 +2126,9 @@ END SUBROUTINE wmsgpn
 
 
 SUBROUTINE wmsgtv(colno, init, vtext, retcod)
-   USE iso_fortran_env, ONLY: real64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get valid values for a specified field of the current
@@ -2114,7 +2140,7 @@ SUBROUTINE wmsgtv(colno, init, vtext, retcod)
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: colno
    INTEGER, INTENT(IN) :: init
-   CHARACTER(1), DIMENSION(80) :: vtext
+   CHARACTER(1), INTENT(OUT), DIMENSION(80) :: vtext
    INTEGER, INTENT(OUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -2127,8 +2153,6 @@ SUBROUTINE wmsgtv(colno, init, vtext, retcod)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: ipos
@@ -2189,7 +2213,8 @@ END SUBROUTINE wmsgtv
 
 
 SUBROUTINE wmsgth(genptr, fptr)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get help pointers for the current parm2 screen.
@@ -2206,7 +2231,6 @@ SUBROUTINE wmsgth(genptr, fptr)
    !  FPTR   - pointers to field specific help
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 

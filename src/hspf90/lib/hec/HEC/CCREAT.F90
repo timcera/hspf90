@@ -1,5 +1,5 @@
 SUBROUTINE ccreat(Cname, Igran, Ipack, Itype, Ierr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

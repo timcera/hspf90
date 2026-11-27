@@ -1,6 +1,18 @@
 SUBROUTINE piwtgs(Outlev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilig, ONLY: &
+         awtf, &
+         awtfm, &
+         bwtf, &
+         bwtfm, &
+         csnofg, &
+         elevgc, &
+         igst1, &
+         iwatfg, &
+         lifac, &
+         messu, &
+         uunits, &
+         wtfvfg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for section iwtgas
@@ -13,9 +25,6 @@ SUBROUTINE piwtgs(Outlev)
 
    !  + + + COMMON BLOCKS + + +
    !      + + + COMMON BLOCKS- SCRTCH, VERSION IWTGAS1 + + +
-
-   INCLUDE 'CILIG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -109,8 +118,51 @@ END SUBROUTINE piwtgs
 
 
 SUBROUTINE iwtgas
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilig, ONLY: &
+         airtc, &
+         airtfg, &
+         airtfp, &
+         airtmp, &
+         awtf, &
+         awtfm, &
+         bwtf, &
+         bwtfm, &
+         csnofg, &
+         datim, &
+         day, &
+         dayfg, &
+         elevgc, &
+         ivl1, &
+         iwatfg, &
+         lifac, &
+         lsno, &
+         messu, &
+         mon, &
+         msgfl, &
+         ndays, &
+         nxtmon, &
+         slcofp, &
+         sldofp, &
+         slico2, &
+         slidox, &
+         slifp, &
+         slitfp, &
+         slitmp, &
+         snowfg, &
+         soco2, &
+         soco2m, &
+         sodox, &
+         sodoxm, &
+         sofp, &
+         soht, &
+         sotmp, &
+         surli, &
+         suro, &
+         wtfvfg, &
+         wyfp, &
+         wyield
+   USE hspf_scratch_state, ONLY: pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Estimate water temperature, dissolved oxygen, and carbon
@@ -123,9 +175,6 @@ SUBROUTINE iwtgas
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWTGAS2 + + +
-
-   INCLUDE 'CILIG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -257,7 +306,7 @@ SUBROUTINE iwtgas
             reqfg = 5
             tsnam = "WYIELD"
             msecnm = "SNOW  "
-            CALL hreqts(WYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam,&
+            CALL hreqts(WYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
                   & msecnm, opfgnm, CSnofg, WYield)
             !           wyield is available from snow
          END IF
@@ -308,8 +357,9 @@ END SUBROUTINE iwtgas
 
 
 SUBROUTINE iwgacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilig, ONLY: &
+         igcf1
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section iwtgas
@@ -324,9 +374,6 @@ SUBROUTINE iwgacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWTGAS2 + + +
-
-   INCLUDE 'CILIG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -353,8 +400,22 @@ END SUBROUTINE iwgacc
 
 
 SUBROUTINE iwgprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilig, ONLY: &
+         bflag, &
+         datim, &
+         igcf1, &
+         lsno, &
+         pflag, &
+         slcofp, &
+         sldofp, &
+         slico2, &
+         slidox, &
+         slitfp, &
+         slitmp, &
+         soco2, &
+         sodox, &
+         sotmp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units.
@@ -363,10 +424,10 @@ SUBROUTINE iwgprt(Unitfg, Lev, Printu, Binu)
    !     the dimension lev for fluxes
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
    INTEGER, INTENT(IN) :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -376,9 +437,6 @@ SUBROUTINE iwgprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWTGAS2 + + +
-
-   INCLUDE 'CILIG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -619,8 +677,9 @@ END SUBROUTINE iwgprt
 
 
 SUBROUTINE iwgrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilig, ONLY: &
+         igcf1
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -634,9 +693,6 @@ SUBROUTINE iwgrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWTGAS2 + + +
-
-   INCLUDE 'CILIG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -663,8 +719,16 @@ END SUBROUTINE iwgrst
 
 
 SUBROUTINE iwgsib
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilig, ONLY: &
+         ivl1, &
+         socdmx, &
+         soco2m, &
+         sodomx, &
+         sodoxm, &
+         soht, &
+         sohtfp
+   USE hspf_scratch_state, ONLY: pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section iwtgas
@@ -675,9 +739,6 @@ SUBROUTINE iwgsib
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWTGAS2 + + +
-
-   INCLUDE 'CILIG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -705,8 +766,16 @@ END SUBROUTINE iwgsib
 
 
 SUBROUTINE iwgsip
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cilig, ONLY: &
+         ivl1, &
+         socdfp, &
+         soco2, &
+         sodofp, &
+         sodox, &
+         sotfp, &
+         sotmp
+   USE hspf_scratch_state, ONLY: pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section iwtgas
@@ -717,9 +786,6 @@ SUBROUTINE iwgsip
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION IWTGAS2 + + +
-
-   INCLUDE 'CILIG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

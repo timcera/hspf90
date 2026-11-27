@@ -1,6 +1,17 @@
 SUBROUTINE dssds(Msgfl, Messu, Volno, Gapst, Gapkw1, Syst, Syskw1, Amdkw1, Amdst, Sdatim, Edatim, &
       & Trflag, Outlev, Maxttb, Ecount, Num, Delt, Unt, Nts, Gapcd, Amdcd, Tabl, Tablr)
-   IMPLICIT NONE
+   USE hspf_pathname_state, ONLY: &
+         npath, &
+         dssdsn, &
+         dssfl, &
+         dtypi, &
+         cpath, &
+         ctype, &
+         dtpkw1
+   USE hspf_dss_file_state, ONLY: &
+         dssopn, &
+         ifltab
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
 
@@ -8,12 +19,29 @@ SUBROUTINE dssds(Msgfl, Messu, Volno, Gapst, Gapkw1, Syst, Syskw1, Amdkw1, Amdst
    !     process a reference to a time series dataset in a dss file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Msgfl, Messu, Volno, Sdatim(5), Edatim(5), Trflag, Outlev, Maxttb
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Volno
+   CHARACTER(LEN=4), INTENT(IN) :: Gapst
+   CHARACTER(LEN=1), INTENT(IN) :: Gapkw1(8)
+   CHARACTER(LEN=4), INTENT(IN) :: Syst
+   CHARACTER(LEN=1), INTENT(IN) :: Syskw1(8)
+   CHARACTER(LEN=1), INTENT(IN) :: Amdkw1(12)
+   CHARACTER(LEN=4), INTENT(IN) :: Amdst
+   INTEGER, INTENT(IN) :: Sdatim(5)
+   INTEGER, INTENT(IN) :: Edatim(5)
+   INTEGER, INTENT(IN) :: Trflag
+   INTEGER, INTENT(IN) :: Outlev
+   INTEGER, INTENT(IN) :: Maxttb
    INTEGER, INTENT(INOUT) :: Ecount
-   INTEGER, INTENT(OUT) :: Num, Delt, Unt, Nts, Gapcd, Amdcd, Tabl(10, Maxttb)
+   INTEGER, INTENT(OUT) :: Num
+   INTEGER, INTENT(OUT) :: Delt
+   INTEGER, INTENT(OUT) :: Unt
+   INTEGER, INTENT(OUT) :: Nts
+   INTEGER, INTENT(OUT) :: Gapcd
+   INTEGER, INTENT(OUT) :: Amdcd
+   INTEGER, INTENT(OUT) :: Tabl(10, Maxttb)
    REAL, INTENT(OUT) :: Tablr(10, Maxttb)
-   CHARACTER(LEN=1), INTENT(IN) :: Gapkw1(8), Syskw1(8), Amdkw1(12)
-   CHARACTER(LEN=4), INTENT(IN) :: Gapst, Syst, Amdst
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MSGFL  - fortran unit number of HSPF message file
@@ -41,8 +69,6 @@ SUBROUTINE dssds(Msgfl, Messu, Volno, Gapst, Gapkw1, Syst, Syskw1, Amdkw1, Amdst
    !     TABLR  - time series group table - real version
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CPTHNM.INC'
-   INCLUDE 'CIFLTB.INC'
 
    !  + + + SAVES + + +
 

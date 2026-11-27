@@ -1,6 +1,40 @@
 SUBROUTINE preprt(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crept, ONLY: &
+         accum, &
+         conid, &
+         curtim, &
+         datim, &
+         decpla, &
+         delt, &
+         formfg, &
+         maxacc, &
+         maxcon, &
+         messu, &
+         msgfl, &
+         mtim, &
+         ncon, &
+         nday, &
+         nsrc, &
+         pivlno, &
+         reptfl, &
+         reptno, &
+         rptinf, &
+         sdate, &
+         sdig, &
+         srched, &
+         srcid, &
+         srctrc, &
+         sttrfg, &
+         timhed, &
+         timtrc, &
+         title, &
+         trncod, &
+         trnkwd, &
+         uunits
+   USE hspf_scratch_state, ONLY: &
+         ipad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process the input for the report module
@@ -23,10 +57,6 @@ SUBROUTINE preprt(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION REPT1 + + +
-
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CREPT.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -278,8 +308,53 @@ END SUBROUTINE preprt
 
 
 SUBROUTINE report(Stivl, Width, Lstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crept, ONLY: &
+         accum, &
+         conid, &
+         curtim, &
+         cwid, &
+         datim, &
+         decpla, &
+         delt, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         formfg, &
+         ifp, &
+         ivl, &
+         ivl1, &
+         maxacc, &
+         maxcon, &
+         maxsrc, &
+         maxtim, &
+         messu, &
+         msgfl, &
+         mtim, &
+         ncon, &
+         nday, &
+         ndays, &
+         nsrc, &
+         pcode, &
+         pivlno, &
+         plin, &
+         pwid, &
+         pyrend, &
+         reptfl, &
+         reptno, &
+         sdig, &
+         srched, &
+         srcid, &
+         srctrc, &
+         sttrfg, &
+         timhed, &
+         timlab, &
+         timtrc, &
+         title, &
+         trncod, &
+         trnkwd
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Write a report to disk.
@@ -297,16 +372,13 @@ SUBROUTINE report(Stivl, Width, Lstcal)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION REPT2 + + +
 
-   INCLUDE 'CREPT.INC'
-   INCLUDE 'CMPAD.INC'
-
    !  + + + SAVES + + +
    INTEGER, SAVE :: i1, mpivl
    REAL, DIMENSION(6), SAVE :: stval
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: con, dum1, dum2, dum3, idelt, ptr, ptr1, ptr2, ptr3, sclu, src, tim
-   REAL, DIMENSION(MAXCON * MAXTIM) :: sumsrc
+   REAL, ALLOCATABLE, DIMENSION(:) :: sumsrc
    REAL, DIMENSION(MAXCON * MAXSRC) :: sumtim
    REAL, DIMENSION(MAXCON) :: sumts
    REAL :: val
@@ -327,11 +399,13 @@ SUBROUTINE report(Stivl, Width, Lstcal)
 
    !  + + + END SPECIFICATIONS + + +
 
+   ALLOCATE(sumsrc(MAXCON * MAXTIM))
+
    sclu = 374
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
 
    !     time loop
    DO IVl = Stivl, Width + Stivl - 1
@@ -477,7 +551,7 @@ END SUBROUTINE report
 
 
 SUBROUTINE rptlab(Datim, Pcode, Timlab)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Create the current time label based on date and print
@@ -486,7 +560,7 @@ SUBROUTINE rptlab(Datim, Pcode, Timlab)
    !  + + + DUMMY ARGUMENTS + + +
    !     + + + LOCAL VARIABLES
 
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    INTEGER, INTENT(IN) :: Pcode
    INTEGER, INTENT(OUT), DIMENSION(3) :: Timlab
 
@@ -543,7 +617,7 @@ END SUBROUTINE rptlab
 SUBROUTINE repwrt(Reptno, Reptfl, Formfg, Title, Nsrc, Srcid, Ncon, Conid, Curtim, Timlab, Maxcon,&
       & Maxacc, Accum, Sumtim, Sumsrc, Sumts, Sdig, Decpla, Trncod, Trnkwd, Srched, &
       & Timhed, Cwid, Pwid, Plin, Sclu, Messu, Msgfl, Ifp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXFLD = 50, MAXLIN = 40
 
@@ -551,34 +625,34 @@ SUBROUTINE repwrt(Reptno, Reptfl, Formfg, Title, Nsrc, Srcid, Ncon, Conid, Curti
    !     Write out a report in user-defined format.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nsrc
-   INTEGER :: Ncon
-   INTEGER :: Curtim
-   INTEGER, INTENT(IN) :: Maxcon
-   INTEGER, INTENT(IN) :: Maxacc
-   INTEGER :: Reptno
+   INTEGER, INTENT(IN) :: Reptno
    INTEGER, INTENT(IN) :: Reptfl
    INTEGER, INTENT(IN) :: Formfg
    INTEGER, INTENT(IN), DIMENSION(15) :: Title
+   INTEGER, INTENT(IN) :: Nsrc
    INTEGER, INTENT(IN), DIMENSION(5, Nsrc) :: Srcid
+   INTEGER, INTENT(IN) :: Ncon
    INTEGER, INTENT(IN), DIMENSION(5, Ncon) :: Conid
+   INTEGER, INTENT(IN) :: Curtim
    INTEGER, INTENT(IN), DIMENSION(3, Curtim) :: Timlab
+   INTEGER, INTENT(IN) :: Maxcon
+   INTEGER, INTENT(IN) :: Maxacc
    REAL, INTENT(IN), DIMENSION(Maxacc) :: Accum
    REAL, INTENT(IN), DIMENSION(Ncon * Nsrc) :: Sumtim
    REAL, INTENT(IN), DIMENSION(Ncon * Curtim) :: Sumsrc
    REAL, INTENT(IN), DIMENSION(Ncon) :: Sumts
-   INTEGER, DIMENSION(Ncon) :: Sdig
-   INTEGER, DIMENSION(Ncon) :: Decpla
+   INTEGER, INTENT(IN), DIMENSION(Ncon) :: Sdig
+   INTEGER, INTENT(IN), DIMENSION(Ncon) :: Decpla
    INTEGER, INTENT(IN), DIMENSION(Ncon) :: Trncod
    INTEGER, INTENT(IN), DIMENSION(7) :: Trnkwd
    INTEGER, INTENT(IN), DIMENSION(5) :: Srched
    INTEGER, INTENT(IN), DIMENSION(5) :: Timhed
-   INTEGER :: Cwid
-   INTEGER :: Pwid
-   INTEGER :: Plin
-   INTEGER :: Sclu
-   INTEGER :: Messu
-   INTEGER :: Msgfl
+   INTEGER, INTENT(IN) :: Cwid
+   INTEGER, INTENT(IN) :: Pwid
+   INTEGER, INTENT(IN) :: Plin
+   INTEGER, INTENT(INOUT) :: Sclu
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(INOUT) :: Msgfl
    INTEGER, INTENT(IN), DIMENSION(Maxcon, Nsrc) :: Ifp
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -819,27 +893,23 @@ SUBROUTINE repwrt(Reptno, Reptfl, Formfg, Title, Nsrc, Srcid, Ncon, Conid, Curti
                   ELSE IF (key == 3) THEN
                      !                       insert transform code for a constituent
                      fldlen(nfld) = 4
-                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 6:fpos + 7), levct, lpidx(1&
-                           ), &
-                           & i1, Ncon, rpecnt, maxlp, errflg, fldsub(1, nfld))
+                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 6:fpos + 7), levct, &
+                           lpidx(1), i1, Ncon, rpecnt, maxlp, errflg, fldsub(1, nfld))
                   ELSE IF (key == 4) THEN
                      !                       insert name of a constituent
                      fldlen(nfld) = 20
-                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 5:fpos + 6), levct, lpidx(1&
-                           ), &
-                           & i1, Ncon, rpecnt, maxlp, errflg, fldsub(1, nfld))
+                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 5:fpos + 6), levct, &
+                           lpidx(1), i1, Ncon, rpecnt, maxlp, errflg, fldsub(1, nfld))
                   ELSE IF (key == 5) THEN
                      !                       insert name of a source
                      fldlen(nfld) = 20
-                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 5:fpos + 6), levct, lpidx(2&
-                           ), &
-                           & i1, Nsrc, rpecnt, maxlp, errflg, fldsub(2, nfld))
+                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 5:fpos + 6), levct, &
+                           lpidx(2), i1, Nsrc, rpecnt, maxlp, errflg, fldsub(2, nfld))
                   ELSE IF (key == 6) THEN
                      !                       insert timestep label
                      fldlen(nfld) = 12
-                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 5:fpos + 6), levct, lpidx(3&
-                           ), &
-                           & i1, Curtim, rpecnt, maxlp, errflg, fldsub(3, nfld))
+                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 5:fpos + 6), levct, &
+                           lpidx(3), i1, Curtim, rpecnt, maxlp, errflg, fldsub(3, nfld))
                   ELSE IF ((key == 7) .OR. (key == 8)) THEN
                      !                       insert source or time summary header
                      READ(fmt(fpos + 6:fpos + 7), 99002, ERR=152) fldlen(nfld)
@@ -870,17 +940,14 @@ SUBROUTINE repwrt(Reptno, Reptfl, Formfg, Title, Nsrc, Srcid, Ncon, Conid, Curti
                      END IF
 
                      !                       get first index - constituent
-                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 1:fpos + 2), levct, lpidx(1&
-                           ), &
-                           & i1, Ncon, rpecnt, maxlp, errflg, fldsub(1, nfld))
+                     CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 1:fpos + 2), levct, &
+                           lpidx(1), i1, Ncon, rpecnt, maxlp, errflg, fldsub(1, nfld))
                      !                         get second index - source
-                     IF (errflg == 0) CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 4:fpos + 5&
-                           ), &
-                           & levct, lpidx(2), i0, Nsrc, rpecnt, maxlp, errflg, fldsub(2, nfld))
+                     IF (errflg == 0) CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 4:fpos + &
+                           5), levct, lpidx(2), i0, Nsrc, rpecnt, maxlp, errflg, fldsub(2, nfld))
                      !                         get third index - timestep
-                     IF (errflg == 0) CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 7:fpos + 8&
-                           ), &
-                           & levct, lpidx(3), i0, Curtim, rpecnt, maxlp, errflg, fldsub(3, nfld))
+                     IF (errflg == 0) CALL rpindx(Reptno, Messu, Msgfl, Sclu, fmt(fpos + 7:fpos + &
+                           8), levct, lpidx(3), i0, Curtim, rpecnt, maxlp, errflg, fldsub(3, nfld))
                   END IF
                   154 IF (errflg == 0) THEN
                      !                       process column information for this field
@@ -1149,22 +1216,22 @@ END SUBROUTINE repwrt
 
 SUBROUTINE rpindx(Reptno, Messu, Msgfl, Sclu, Buff, Levct, Loopfg, Min, Max, Rpecnt, Maxlp, &
       & Errflg, Index)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Returns index based on text, loop status, and allowable range
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Reptno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Reptno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
    CHARACTER(2), INTENT(IN) :: Buff
    INTEGER, INTENT(IN), DIMENSION(3) :: Levct
    INTEGER, INTENT(IN) :: Loopfg
    INTEGER, INTENT(IN) :: Min
    INTEGER, INTENT(IN) :: Max
-   INTEGER, DIMENSION(3) :: Rpecnt
+   INTEGER, INTENT(INOUT), DIMENSION(3) :: Rpecnt
    INTEGER, INTENT(OUT), DIMENSION(3) :: Maxlp
    INTEGER, INTENT(INOUT) :: Errflg
    INTEGER, INTENT(INOUT) :: Index
@@ -1241,7 +1308,7 @@ END SUBROUTINE rpindx
 
 
 FUNCTION repptr(Ncon, Nsrc, Con, Src, Tim)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute 1-dimensional pointer from 3 virtual subscripts

@@ -1,5 +1,5 @@
 SUBROUTINE chrio1
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    REAL :: Cstr, Cstr4, Cstr5
    INTEGER :: Iact, ibnum, Ibuff, Ilfn, Istat, Istat1, Jlfnx, Klfn, Kstat, Kstat1, mstr1, mstr2, &

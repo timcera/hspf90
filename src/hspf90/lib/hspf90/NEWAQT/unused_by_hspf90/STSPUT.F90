@@ -1,8 +1,8 @@
 !
 
-SUBROUTINE stspfa(Srec, Erec, Intfg, Uvquan, Uvname, Desc1, Tmin, Tmax, Tdef, Mxuvq, Nrow, Datflg,&
+SUBROUTINE stspfa(Srec, Erec, Intfg, Uvquan, Uvname, Desc1, Tmin, Tmax, Tdef, Mxuvq, Nrow, Datflg, &
       & Conflg, Akey, Aval, Amin, Amax, Adef, Aint, Cac, Auvq, Cdesc, Acond)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -186,7 +186,7 @@ END SUBROUTINE stspfa
 
 
 SUBROUTINE stspgr(Uvqfil, Mxgrp, Mxrow, Igroup, Gnum, Gname, Gcont, Gdesc, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -277,7 +277,7 @@ SUBROUTINE stspgr(Uvqfil, Mxgrp, Mxrow, Igroup, Gnum, Gname, Gcont, Gdesc, Retco
 
 
 SUBROUTINE uvq2ws(Uvquan, Srec, Erec, Intfg, Cwsloc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -340,7 +340,7 @@ END SUBROUTINE uvq2ws
 
 
 SUBROUTINE ws2uvn(Cwsloc, Srec, Erec, Uvname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -398,7 +398,7 @@ END SUBROUTINE ws2uvn
 
 
 SUBROUTINE hdatgt(Sdate, Edate)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -450,7 +450,7 @@ END SUBROUTINE hdatgt
 
 
 SUBROUTINE stspgg(Uvqfil, Initfg, Gname, Gdesc, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -546,7 +546,7 @@ END SUBROUTINE stspgg
 
 
 SUBROUTINE stspgu(Uvqfil, Uvquan, Cgroup, Uvdesc, Uvname, Umin, Umax, Udef, Intfg, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -651,7 +651,7 @@ END SUBROUTINE stspgu
 
 
 SUBROUTINE stspfn(Uvname, Intfg, Akey, Idat, Aval, Cac, Acond)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -814,7 +814,7 @@ END SUBROUTINE stspfn
 
 
 SUBROUTINE stsppn(Akey, Aval, Intfg, Idates, Ac)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

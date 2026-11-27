@@ -1,7 +1,7 @@
 ! Defines the name of the message file
 
 SUBROUTINE get_hspf_msg_file(Hmsnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

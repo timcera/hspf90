@@ -1,5 +1,5 @@
 FUNCTION opnno(Optyp, Lono, Hino, Maxopn, Opntab, Opst, Opnd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Search opntab from opst thru opnd for operation of type optyp and
@@ -69,18 +69,18 @@ END FUNCTION opnno
 
 
 SUBROUTINE toptno(Messu, Msgfl, Topfst, Toplst, Ecount)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check that the supplied target operation-type numbers, in an
    !     entry in the ext sources or network block, are valid
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messu
-   INTEGER :: Msgfl
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
    INTEGER, INTENT(INOUT) :: Topfst
    INTEGER, INTENT(INOUT) :: Toplst
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     MESSU  - ftn unit no. to be used for printout of messages
@@ -135,7 +135,7 @@ END SUBROUTINE toptno
 
 
 FUNCTION valno(Nvals, Vallib, Val)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check whether a given integer value val is equal to a value in
@@ -188,7 +188,10 @@ END FUNCTION valno
 
 
 SUBROUTINE tagval(Ctagin, Negfg, Messu, Msgfl, Sclu, Bgrp, Ecount, Val)
-   IMPLICIT NONE
+   USE hspf_category_state, ONLY: &
+         ncat, &
+         cattg1
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PHCAT.INC'
 
    !  + + + PURPOSE + + +
@@ -198,11 +201,11 @@ SUBROUTINE tagval(Ctagin, Negfg, Messu, Msgfl, Sclu, Bgrp, Ecount, Val)
    !  + + + DUMMY ARGUMENTS + + +
    CHARACTER(2), INTENT(IN) :: Ctagin
    INTEGER, INTENT(IN) :: Negfg
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Sclu
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Bgrp
-   INTEGER :: Ecount
+   INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT) :: Val
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -216,7 +219,6 @@ SUBROUTINE tagval(Ctagin, Negfg, Messu, Msgfl, Sclu, Bgrp, Ecount, Val)
    !     VAL    -
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHCAT.INC'
 
    !  + + + SAVES + + +
 

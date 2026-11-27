@@ -1,5 +1,5 @@
 FUNCTION xreal(Cline, Nbeg, Nlen, Ierr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

@@ -1,5 +1,5 @@
 SUBROUTINE dibin(Iunit, Numb)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

@@ -1,5 +1,5 @@
 SUBROUTINE waits(Secs)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

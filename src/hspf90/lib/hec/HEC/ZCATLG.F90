@@ -1,6 +1,6 @@
 SUBROUTINE zcatlg(Ifltab, Icunit, Inunit, Cinstr, Ibeg, Ilen, Labrev, Ldosrt, Norecs)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

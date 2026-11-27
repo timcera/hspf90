@@ -1,5 +1,5 @@
 SUBROUTINE anread(Iunit, Cpromp, Npromp, Cline, Nline)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,17 +1,17 @@
 !
 
 SUBROUTINE prwmti(Wdmsfl, Sucifl, Dsn, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  import WDM timeseries data from sequential file to WDMSFL
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Sucifl
-   INTEGER :: Dsn
-   INTEGER :: Retcod
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
@@ -135,7 +135,7 @@ END SUBROUTINE prwmti
 
 
 SUBROUTINE prwmtx(Dsn, Curtst, Curnov, Curtun, Curqua, Curdat, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  determine if there is a problem with a retcod
@@ -199,16 +199,16 @@ END SUBROUTINE prwmtx
 
 
 SUBROUTINE prwmdi(Wdmsfl, Sucifl, Dsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  import DLG type datasets
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Sucifl
-   INTEGER :: Dsn
-   INTEGER :: Retcod
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -325,16 +325,16 @@ END SUBROUTINE prwmdi
 
 
 SUBROUTINE prwmai(Wdmsfl, Sucifl, Dsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  import attribute type question from sequential message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Sucifl
-   INTEGER :: Dsn
-   INTEGER :: Retcod
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Sucifl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -476,17 +476,17 @@ END SUBROUTINE prwmai
 
 
 SUBROUTINE pratim(Wdmsfl, Dsn, Sucifl, Atnam, Atind, Obuff, Cont, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  import attribute data information for an attribute group
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Sucifl
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Sucifl
    CHARACTER(6), INTENT(IN) :: Atnam
-   INTEGER :: Atind
+   INTEGER, INTENT(IN) :: Atind
    CHARACTER(40), INTENT(OUT) :: Obuff
    INTEGER, INTENT(OUT) :: Cont
    INTEGER, INTENT(OUT) :: Retcod
@@ -533,11 +533,11 @@ SUBROUTINE pratim(Wdmsfl, Dsn, Sucifl, Atnam, Atind, Obuff, Cont, Retcod)
    !  + + + DATA INITIALIZATIONS + + +
    DATA i0, i1, i5, i10, i130/0, 1, 5, 10, 130/
    DATA cend, comma/"E", "N", "D", " ", "D", ","/
-   DATA dstyp/"T", "I", "M", "E", "S", "E", "R", "I", "E", "S", "T", "A", "B", "L", "E", " ", " ",&
-         &" ", " ", " ", "S", "C", "H", "E", "M", "A", "T", "I", "C", " ", "P", "R", "O", "J", "E", &
-         &"C", "T", " ", " ", " ", "V", "E", "C", "T", "O", "R", " ", " ", " ", " ", "R", "A", "S", &
-         &"T", "E", "R", " ", " ", " ", " ", "S", "P", "A", "C", "E", "-", "T", "I", "M", "E", "A", &
-         &"T", "T", "R", "I", "B", "U", "T", "E", " ", "M", "E", "S", "S", "A", "G", "E", " ", " ", &
+   DATA dstyp/"T", "I", "M", "E", "S", "E", "R", "I", "E", "S", "T", "A", "B", "L", "E", " ", " ", &
+         &" ", " ", " ", "S", "C", "H", "E", "M", "A", "T", "I", "C", " ", "P", "R", "O", "J", "E",&
+         &"C", "T", " ", " ", " ", "V", "E", "C", "T", "O", "R", " ", " ", " ", " ", "R", "A", "S",&
+         &"T", "E", "R", " ", " ", " ", " ", "S", "P", "A", "C", "E", "-", "T", "I", "M", "E", "A",&
+         &"T", "T", "R", "I", "B", "U", "T", "E", " ", "M", "E", "S", "S", "A", "G", "E", " ", " ",&
          &" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "/
 
    !  + + + EXTERNALS + + +
@@ -778,18 +778,18 @@ END SUBROUTINE pratim
 
 
 SUBROUTINE pradit(Sucifl, Wdmsfl, Dsn, Atind, Id, Ilen, Ibuf1, Nxtfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  put text from any id of attribute information on WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Ilen
    INTEGER, INTENT(IN) :: Sucifl
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Atind
-   INTEGER :: Id
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Atind
+   INTEGER, INTENT(IN) :: Id
+   INTEGER, INTENT(IN) :: Ilen
    CHARACTER(1), INTENT(INOUT), DIMENSION(Ilen) :: Ibuf1
    INTEGER, INTENT(INOUT) :: Nxtfg
 
@@ -841,7 +841,7 @@ SUBROUTINE pradit(Sucifl, Wdmsfl, Dsn, Atind, Id, Ilen, Ibuf1, Nxtfg)
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(130A1)
       IF (Ibuf1(1) == "$" .OR. Ibuf1(1) == "#" .OR. Ibuf1(1) == "_" .OR. strfnd(i10, Ibuf1, i5, &
-            cend)/=0)&
+            cend)/=0) &
             & THEN
          !        done with this info
          Nxtfg = 1
@@ -856,7 +856,7 @@ END SUBROUTINE pradit
 
 
 SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXTROW = 300, MXTLEN = MXTROW * 20
 
@@ -864,10 +864,10 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
    !  import WDM table data from sequential file to WDMSFL
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Sucifl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -928,7 +928,7 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
    !  + + + INPUT FORMATS + + +
    99001 FORMAT(14X, a16, 6X, i4, 7X, 2A1, 3(6X, i4))
    !  now get table info from message file
-   CALL wdtbtm(Messfl, mfid, tclu, tgrp, Wdmsfl, Dsn, tabind, nrow, tflds, tnum, ttyp, tlen, tcol,&
+   CALL wdtbtm(Messfl, mfid, tclu, tgrp, Wdmsfl, Dsn, tabind, nrow, tflds, tnum, ttyp, tlen, tcol, &
          & tspa, mtbnam, tgrppt, aflds, anum, atyp, alen, acol, aspa, aclu, agrp, Retcod)
    IF (Retcod == 0) THEN
       !     table info retrieved ok
@@ -974,7 +974,7 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
                            !                          determine space for this buffer of data
                            CALL wtbspa(bflds, atyp(ffld), alen(ffld), bspa, xnum)
                            !                          convert extension data to internal format
-                           CALL wtbcod(bflds, i1, bspa, alen(ffld), atyp(ffld), acol(ffld), tbuff,&
+                           CALL wtbcod(bflds, i1, bspa, alen(ffld), atyp(ffld), acol(ffld), tbuff, &
                                  & MXTLEN, rbuff, Retcod)
                            !                          write buffer of extension data to the WDM file
                            CALL wtbput(Wdmsfl, Dsn, tabnam, tabind, datflg, i1, i1, fspa, bspa, &

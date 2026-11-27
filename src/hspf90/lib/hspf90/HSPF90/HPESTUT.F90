@@ -1,5 +1,6 @@
 SUBROUTINE setpst(Messu, Msgfl, Supfil, Outlev, Ecount)
-   IMPLICIT NONE
+   USE hspf_pest_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read (and echo) pest supplemental file
@@ -19,7 +20,6 @@ SUBROUTINE setpst(Messu, Msgfl, Supfil, Outlev, Ecount)
    !     ECOUNT - count of errors
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CPEST.INC'
 
    !  + + + SAVES + + +
 
@@ -85,7 +85,7 @@ SUBROUTINE setpst(Messu, Msgfl, Supfil, Outlev, Ecount)
 
             !     + + + OUTPUT FORMATS + + +
             99001 FORMAT("   Begin processing supplemental ID", i5, " into position", i5, &
-                  " with ", i5,&
+                  " with ", i5, &
                   &" values")
          END IF
          IF (NUm(USed) > MAXNUM) THEN
@@ -158,15 +158,16 @@ END SUBROUTINE setpst
 
 
 SUBROUTINE getvec(Messu, Msgfl, Nvals, Ipos, Outlev, Inbuff, Rval, Ecount, Valset)
-   IMPLICIT NONE
+   USE hspf_pest_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Update information in uci with values from PEST supplemental file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(INOUT) :: Nvals
    INTEGER, INTENT(INOUT) :: Messu
    INTEGER, INTENT(INOUT) :: Msgfl
+   INTEGER, INTENT(INOUT) :: Nvals
    INTEGER, INTENT(IN) :: Ipos
    INTEGER, INTENT(INOUT) :: Outlev
    CHARACTER(80), INTENT(OUT) :: Inbuff
@@ -186,7 +187,6 @@ SUBROUTINE getvec(Messu, Msgfl, Nvals, Ipos, Outlev, Inbuff, Rval, Ecount, Valse
    !     VALSET - flag indicating whether values set from this routine
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CPEST.INC'
 
    !  + + + SAVES + + +
 

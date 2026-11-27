@@ -1,16 +1,16 @@
 !
 
 SUBROUTINE agener(Messfl, Wdmsfl, Mxndsn, Pthnam, Dsncnt, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine and the routines it calls are used to perform time
    !     shift and math transformations on time series data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Mxndsn
    INTEGER, INTENT(IN) :: Messfl
    INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Mxndsn
    CHARACTER(8), INTENT(IN), DIMENSION(1) :: Pthnam
    INTEGER, INTENT(OUT) :: Dsncnt
    INTEGER, INTENT(INOUT), DIMENSION(Mxndsn) :: Dsnbuf
@@ -217,7 +217,7 @@ END SUBROUTINE agener
 
 
 SUBROUTINE gnmath(Messfl, Sclu, Wdmsfl, Tardsn, Tsdate, Edate, Newdsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: KSIZ = 100
 
@@ -553,7 +553,7 @@ END SUBROUTINE gnmath
 
 SUBROUTINE gntime(Messfl, Sclu, Wdmsfl, Tardsn, Srcdsn, Naoro, Tsdate, Edate, Ssdate, Trnidx, &
       & Tstep, Tunit, Newdsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Create a new time series from an existing time series by shifting
@@ -784,7 +784,7 @@ END SUBROUTINE gntime
 
 SUBROUTINE gnmanu(Messfl, Sclu, Wdmsfl, Tardsn, Tstep, Tunit, Tsdate, Edate, Useint, Value, &
       & Newdsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Create a new time series from scratch.
@@ -871,7 +871,7 @@ END SUBROUTINE gnmanu
 
 
 SUBROUTINE zcbfl1(Cfld, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Call back routine to set dates based on data set returned.
@@ -1042,7 +1042,7 @@ END SUBROUTINE zcbfl1
 
 
 SUBROUTINE zcbch1(Cfld, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Call back routine to set function based on math option selected.
@@ -1109,7 +1109,7 @@ END SUBROUTINE zcbch1
 
 
 SUBROUTINE gnattr(Messfl, Sclu, Wdmsfl, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     allow user to edit basic attributes on newly created data set
@@ -1305,16 +1305,16 @@ END SUBROUTINE gnattr
 
 
 SUBROUTINE ogener(Messfl, Wdmsfl, Mxdsn, Pthnam, Dsncnt, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine and the routines it calls are used to perform time
    !     shift and math transformations on time series data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Mxdsn
    INTEGER, INTENT(IN) :: Messfl
    INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Mxdsn
    CHARACTER(8), INTENT(IN), DIMENSION(1) :: Pthnam
    INTEGER, INTENT(OUT) :: Dsncnt
    INTEGER, INTENT(INOUT), DIMENSION(Mxdsn) :: Dsnbuf
@@ -1377,7 +1377,7 @@ END SUBROUTINE ogener
 
 
 SUBROUTINE gnmato(Messfl, Sclu, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: KSIZ = 100
 
@@ -1558,18 +1558,18 @@ END SUBROUTINE gnmato
 
 SUBROUTINE gnmdsc(Messfl, Sclu, Wdmsfl, Opt, Ksiz, Dsn, Nin, Tsstep, Tunit, Strt, Stpp, Tblsiz, &
       & C1, C2, K1, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Gets the data-set numbers and constants required for
    !     math compuations in Timeseries Generate.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Ksiz
    INTEGER, INTENT(IN) :: Messfl
    INTEGER, INTENT(IN) :: Sclu
    INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Opt
+   INTEGER, INTENT(IN) :: Ksiz
    INTEGER, INTENT(OUT), DIMENSION(3) :: Dsn
    INTEGER, INTENT(OUT) :: Nin
    INTEGER, INTENT(OUT), DIMENSION(3) :: Tsstep
@@ -1638,11 +1638,10 @@ SUBROUTINE gnmdsc(Messfl, Sclu, Wdmsfl, Opt, Ksiz, Dsn, Nin, Tsstep, Tunit, Strt
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA i1, i4, i10, gpflg, flag0, lines, dec/1, 4, 10, 1, 0, 4, "."/
-   DATA inm/0, 2, 2, 3, 3, 3, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2, 3, 3, 2, 3, 2, 2/, rnm/0, 1, 1, &
-         & 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1/, qnm/0, 2, 2, 1, 1, 1, 1,  &
-         & 1, 6, 4, 2, 1, 0, 0, 0, 0, 5, 5, 1, 1, 0, 3, 5, 0/, ndsn/0, 2, 2, 3, 3, 3, 3, 3, 3, 2, 2&
-         , &
-         & 3, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2, 2/
+   DATA inm/0, 2, 2, 3, 3, 3, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2, 3, 3, 2, 3, 2, 2/, &
+         rnm/0, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 1/, &
+         qnm/0, 2, 2, 1, 1, 1, 1, 1, 6, 4, 2, 1, 0, 0, 0, 0, 5, 5, 1, 1, 0, 3, 5, 0/, &
+         ndsn/0, 2, 2, 3, 3, 3, 3, 3, 3, 2, 2, 3, 2, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2, 2/
 
    !  + + + EXTERNALS + + +
    EXTERNAL dlimit, pmxcnw, pmxtxi, prntxt, qfclos, qfopen, qrespm, wdbsgi, wddsck, wddscl, &
@@ -1809,7 +1808,7 @@ END SUBROUTINE gnmdsc
 
 
 SUBROUTINE gntimo(Messfl, Sclu, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Create a new time series from an existing time series by shifting
@@ -1980,7 +1979,7 @@ END SUBROUTINE gntimo
 
 
 SUBROUTINE gntsel(Messfl, Sclu, Wdmsfl, Dsn, Dates, Tstep, Tunit, Tform, Miss, Naoro, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Gets an input time-series data set and information about that
@@ -2223,7 +2222,7 @@ END SUBROUTINE gntsel
 
 
 SUBROUTINE gntdef(Messfl, Sclu, Dsn, Naoro, Dates, Tstep, Tunit, Dtran, Retc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Define the type of data transformation to be performed and the

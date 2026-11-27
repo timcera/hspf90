@@ -47,7 +47,7 @@ SUBROUTINE patch1
          WRITE(*, 99003)
          99003 FORMAT(" Problem finding a wdm file that defines ", "attributes.", /, &
                &" Look for hspfmsg.wdm or message.wdm ", &
-               "and enter the full path and file name",&
+               "and enter the full path and file name", &
                & /, " (carriage return to exit this option):")
          READ(*, 99001) wdname
          IF (lenstr(64, wdname) > 0) THEN

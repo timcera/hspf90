@@ -1,6 +1,27 @@
 SUBROUTINE copy(Stivl, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_ccopy, ONLY: copyno, &
+         datim, &
+         delt, &
+         imnfp, &
+         iptfp, &
+         messu, &
+         mnval, &
+         nday, &
+         ndays, &
+         nmn, &
+         npt, &
+         omnfp, &
+         optfp, &
+         ptval, &
+         spafp, &
+         spaknd, &
+         spivl, &
+         spnund, &
+         spopno, &
+         spout
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Copy a set of point- and/or mean-valued time series
@@ -15,9 +36,6 @@ SUBROUTINE copy(Stivl, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION COPY2 + + +
-
-   INCLUDE 'CCOPY.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp
@@ -41,7 +59,7 @@ SUBROUTINE copy(Stivl, Width)
 
    ivl = Stivl - 1
    ivl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
    pivlno = 0
    i1 = 1
    i12 = 12
@@ -115,8 +133,31 @@ END SUBROUTINE copy
 
 
 SUBROUTINE mutsin(Stivl, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cmuts, ONLY: datim, &
+         delt, &
+         filval, &
+         ivl, &
+         ivl1, &
+         messu, &
+         missfg, &
+         mnfp, &
+         msgfl, &
+         mutfl, &
+         mutno, &
+         ncurv, &
+         nday, &
+         ndays, &
+         nlines, &
+         nmn, &
+         npt, &
+         pivl, &
+         pivlno, &
+         ptfp, &
+         stfg, &
+         val
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read a sequential input file containing multiple timeseries for
@@ -132,9 +173,6 @@ SUBROUTINE mutsin(Stivl, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION MUTSIN2 + + +
-
-   INCLUDE 'CMUTS.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -158,7 +196,7 @@ SUBROUTINE mutsin(Stivl, Width)
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
    sclu = 370
 
    IF (STfg == 1) THEN
@@ -327,8 +365,55 @@ END SUBROUTINE mutsin
 
 
 SUBROUTINE hdispl(Stivl, Width, Lstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cdisp, ONLY: a, &
+         b, &
+         blankr, &
+         daspan, &
+         data, &
+         datim, &
+         day, &
+         dayfg, &
+         delt, &
+         dyval, &
+         edayfg, &
+         emonfg, &
+         epyrfg, &
+         file1, &
+         file2, &
+         fmt1, &
+         fmt2, &
+         fmt3, &
+         fmt4, &
+         fmt5, &
+         hr, &
+         hrfg, &
+         hrspan, &
+         ifp, &
+         ivl, &
+         ivl1, &
+         ivlday, &
+         min, &
+         mnspan, &
+         mon, &
+         months, &
+         nday, &
+         ndays, &
+         nivl, &
+         nxtmon, &
+         pdelt, &
+         pivl, &
+         pivlno, &
+         pshfg, &
+         pyrend, &
+         pyrfg, &
+         stval, &
+         thrsh1, &
+         title, &
+         tran, &
+         trncod
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     display a time series in tabular form
@@ -345,9 +430,6 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION DISPLY2 + + +
-
-   INCLUDE 'CDISP.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -370,7 +452,7 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
 
    !     dummy pivl, so pivlno can't overflow in subroutine addtim
    dpivl = 999
@@ -474,25 +556,25 @@ END SUBROUTINE hdispl
 
 SUBROUTINE shdisp(Span1, Span2, Ndate, Nrows, File1, Title, Datim, Pdelt, Tran, Nivl, Trncod, &
       & Fmt1, Stval, Thrsh1, Data)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     produce a short-span data summary
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Ndate
    INTEGER, INTENT(IN), DIMENSION(2) :: Span1
    INTEGER, INTENT(IN), DIMENSION(2) :: Span2
-   INTEGER :: Nrows
+   INTEGER, INTENT(IN) :: Ndate
+   INTEGER, INTENT(IN) :: Nrows
    INTEGER, INTENT(IN) :: File1
    INTEGER, INTENT(IN), DIMENSION(7) :: Title
    INTEGER, INTENT(IN), DIMENSION(Ndate) :: Datim
    INTEGER, INTENT(IN) :: Pdelt
    INTEGER, INTENT(IN), DIMENSION(1) :: Tran
-   INTEGER :: Nivl
-   INTEGER :: Trncod
+   INTEGER, INTENT(IN) :: Nivl
+   INTEGER, INTENT(IN) :: Trncod
    INTEGER, INTENT(IN), DIMENSION(16) :: Fmt1
-   REAL :: Stval
+   REAL, INTENT(IN) :: Stval
    REAL, INTENT(IN) :: Thrsh1
    REAL, INTENT(INOUT), DIMENSION(60, 31) :: Data
 
@@ -598,17 +680,18 @@ END SUBROUTINE shdisp
 
 
 SUBROUTINE aggreg(Dat, N, Stval, Trncod, Datnew)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     aggregate an array of data to a larger interval
 
    !  + + + DUMMY ARGUMENTS + + +
+   REAL, INTENT(IN) :: Dat
    INTEGER, INTENT(IN) :: N
-   REAL, INTENT(IN), DIMENSION(N) :: Dat
    REAL, INTENT(IN) :: Stval
    INTEGER, INTENT(IN) :: Trncod
    REAL, INTENT(INOUT) :: Datnew
+   DIMENSION Dat(N)
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DAT    - ???
@@ -654,14 +737,14 @@ SUBROUTINE aggreg(Dat, N, Stval, Trncod, Datnew)
 
       !       case 3      max
       DO i = 1, N
-         Datnew = amax1(Datnew, Dat(i))
+         Datnew = max(Datnew, Dat(i))
       END DO
       RETURN
    CASE (4)
 
       !       case 4      min
       DO i = 1, N
-         Datnew = amin1(Datnew, Dat(i))
+         Datnew = min(Datnew, Dat(i))
       END DO
       RETURN
    CASE (5)
@@ -682,7 +765,7 @@ END SUBROUTINE aggreg
 
 
 SUBROUTINE trans(Trncod, Nivls, Val, Dval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     transform data from basic interval to display interval
@@ -725,10 +808,10 @@ SUBROUTINE trans(Trncod, Nivls, Val, Dval)
       Dval = Dval + (Val / Nivls)
    ELSE IF (Trncod == 3) THEN
       !       case 3    max
-      Dval = amax1(Dval, Val)
+      Dval = max(Dval, Val)
    ELSE IF (Trncod == 4) THEN
       !       case 4    min
-      Dval = amin1(Dval, Val)
+      Dval = min(Dval, Val)
    ELSE IF (Trncod == 5) THEN
       !       case 5    last
       Dval = Val
@@ -742,9 +825,9 @@ END SUBROUTINE trans
 
 !     4.2(13).3
 
-SUBROUTINE yrdisp(Ndate, File2, Title, Datim, Tran, Trncod, Pyrend, Fmt2, Fmt3, Fmt4, Fmt5, Stval,&
+SUBROUTINE yrdisp(Ndate, File2, Title, Datim, Tran, Trncod, Pyrend, Fmt2, Fmt3, Fmt4, Fmt5, Stval, &
       & Months, Nday, Blankr, Dyval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     produce a long-span (yearly) data summary
@@ -755,15 +838,15 @@ SUBROUTINE yrdisp(Ndate, File2, Title, Datim, Tran, Trncod, Pyrend, Fmt2, Fmt3, 
    INTEGER, INTENT(IN), DIMENSION(7) :: Title
    INTEGER, INTENT(IN), DIMENSION(Ndate) :: Datim
    INTEGER, INTENT(IN), DIMENSION(1) :: Tran
-   INTEGER :: Trncod
+   INTEGER, INTENT(IN) :: Trncod
    INTEGER, INTENT(IN) :: Pyrend
    INTEGER, INTENT(IN), DIMENSION(30) :: Fmt2
    INTEGER, INTENT(IN), DIMENSION(30) :: Fmt3
    INTEGER, INTENT(IN), DIMENSION(30) :: Fmt4
    INTEGER, INTENT(IN), DIMENSION(30) :: Fmt5
-   REAL :: Stval
+   REAL, INTENT(IN) :: Stval
    INTEGER, INTENT(IN), DIMENSION(2, 12) :: Months
-   INTEGER, DIMENSION(12) :: Nday
+   INTEGER, INTENT(IN), DIMENSION(12) :: Nday
    REAL, INTENT(IN) :: Blankr
    REAL, INTENT(INOUT), DIMENSION(31, 12) :: Dyval
 
@@ -907,8 +990,32 @@ END SUBROUTINE yrdisp
 !     4.2(15)
 
 SUBROUTINE gener(Stivl, Width)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cgene, ONLY: datim, &
+         delt, &
+         dsfp1, &
+         dsfp2, &
+         dsfp3, &
+         genrno, &
+         ivl, &
+         ivl1, &
+         k, &
+         messu, &
+         msgfl, &
+         nday, &
+         ndays, &
+         nterms, &
+         nts, &
+         opcode, &
+         spafp, &
+         spaknd, &
+         spivl, &
+         spnund, &
+         spopno, &
+         spout, &
+         sum
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     perform transgeneration
@@ -923,9 +1030,6 @@ SUBROUTINE gener(Stivl, Width)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION GENER2 + + +
-
-   INCLUDE 'CGENE.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: opfgnm, optyp
@@ -952,7 +1056,7 @@ SUBROUTINE gener(Stivl, Width)
    !  + + + END SPECIFICATIONS + + +
 
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
    pivlno = 0
    l1 = 1
    l12 = 12
@@ -1050,11 +1154,11 @@ SUBROUTINE gener(Stivl, Width)
                GOTO 20
             CASE (6)
                !             case 6: c= ln(a)
-               IF (valone(its) > 0) result(its) = alog(valone(its))
+               IF (valone(its) > 0) result(its) = log(valone(its))
                GOTO 20
             CASE (7)
                !             case 7: c= log10(a)
-               IF (valone(its) > 0) result(its) = alog10(valone(its))
+               IF (valone(its) > 0) result(its) = log10(valone(its))
                GOTO 20
             CASE (8)
                !             case 8: c= polynomial in a
@@ -1180,14 +1284,14 @@ END SUBROUTINE gener
 !     4.2(12).1
 
 SUBROUTINE pltagg(Datim, Ndays, Pyrend, Pivl, Idelt, Pivltm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate number of intervals in this month or year
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER, DIMENSION(12) :: Ndays
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndays
    INTEGER, INTENT(IN) :: Pyrend
    INTEGER, INTENT(IN) :: Pivl
    INTEGER, INTENT(IN) :: Idelt
@@ -1257,8 +1361,49 @@ END SUBROUTINE pltagg
 !     4.2(12)
 
 SUBROUTINE pltgen(Stivl, Width, Lstcal)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_scratch_cpltg, ONLY: code, &
+         currec, &
+         cuvdat, &
+         datim, &
+         delt, &
+         ivl, &
+         ivl1, &
+         ivlin, &
+         lablfg, &
+         messu, &
+         mnfp, &
+         msgfl, &
+         ncurv, &
+         nday, &
+         ndays, &
+         nmn, &
+         npt, &
+         pivl, &
+         pivlno, &
+         pivltm, &
+         plotfl, &
+         pltflg, &
+         pltno, &
+         ptfp, &
+         pyrend, &
+         spafp, &
+         spaknd, &
+         spivl, &
+         spnund, &
+         spopno, &
+         spout, &
+         stfg, &
+         thresh, &
+         title, &
+         typefg, &
+         val, &
+         ylabl, &
+         ymax, &
+         ymin
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Prepare a set of point- and/or mean-valued time series for
@@ -1276,9 +1421,6 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PLTGEN2 + + +
-
-   INCLUDE 'CPLTG.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, DIMENSION(5), SAVE :: nuledt, nulsdt
@@ -1332,7 +1474,7 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
 
    IVl = Stivl - 1
    IVl1 = Stivl
-   idelt = DElt
+   idelt = INT(DElt, KIND=KIND(idelt))
 
    IF (STfg == 1) THEN
       !       start of run
@@ -1409,8 +1551,8 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
                &" intervals/inch")
 
          WRITE(PLotfl, 99006) COde, COde
-         99006 FORMAT(a4, 1X, "Data for each curve (Point-valued first,", " then mean-valued):", /, &
-               a4,&
+         99006 FORMAT(a4, 1X, "Data for each curve (Point-valued first,", " then mean-valued):", /,&
+               a4, &
                & 1X, "Label                   LINTYP     INTEQ", &
                "    COLCOD      TRAN   TRANCOD")
          DO n = 1, NCurv

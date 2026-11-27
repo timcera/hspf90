@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ckfspc(Tlen, Tstr, Namlen, Names, Mxstln, Flnlen, Olen, Nfiles, Strmat)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,13 +1,12 @@
 SUBROUTINE zfilst(Ifltab)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_word_state, ONLY: IWord
+   USE hec_zdsskz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! Dummy argument declarations
    !
@@ -92,7 +91,7 @@ SUBROUTINE zfilst(Ifltab)
    END IF
 
    WRITE(MUnit, 99005) Ifltab(KHash), cscrat(1:18), Ifltab(KBnblk), Ifltab(KBnsiz)
-   99005 FORMAT(t5, "Max Hash Code:", i5, ";", t37, a, /, t5, "Numb Bins per Block:", i4, ";", t37, &
+   99005 FORMAT(t5, "Max Hash Code:", i5, ";", t37, a, /, t5, "Numb Bins per Block:", i4, ";", t37,&
          &"Size of Bin:", i5, " words")
 
    IF (Ifltab(KHused) > 0) THEN
@@ -103,7 +102,7 @@ SUBROUTINE zfilst(Ifltab)
    WRITE(MUnit, 99006) Ifltab(KBins), Ifltab(KBover), Ifltab(KHused), Ifltab(KMaxph), asrch, &
          & Ifltab(KMaxhc)
    99006 FORMAT(t5, "Bins Used:", i7, ";", t37, "Overflow Bins:", i7, /, t5, "Hash Codes Used:", i6&
-         ,&
+         , &
          &";", t37, "Max Paths for one Hash Code:", i5, /, t5, &
          &"Average Number of Paths to search:", f6.1, ";    (Max Hash Code:", i5, ")")
 

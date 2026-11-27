@@ -12,8 +12,9 @@ FUNCTION closefile(Unitnum)
    ! by            When     description
    !
 
-   USE iso_fortran_env, ONLY: INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -40,7 +41,7 @@ END FUNCTION closefile
 
 
 !_________________________________________________________________________________________
-FUNCTION read_modflow_unformatted(Xarray, Ncol, Nrow, Layno, Infsource, Inftype, Infunit, Infname,&
+FUNCTION read_modflow_unformatted(Xarray, Ncol, Nrow, Layno, Infsource, Inftype, Infunit, Infname, &
       & Outftype, Outfunit, Outfname)
    ! ************************************************************
    ! Reads Unformatted Files (Head, Drawdown, or Cell-by-Cell Flow) Written by MODFLOW
@@ -67,9 +68,10 @@ FUNCTION read_modflow_unformatted(Xarray, Ncol, Nrow, Layno, Infsource, Inftype,
    ! codes
    ! Patrick Tara  3/11/02  Do not close file, File will be closed at the end of the simulation
 
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32, &
          REAL32
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -239,9 +241,10 @@ FUNCTION read_modflow_3d_unformatted(Xarray, Ncol, Nrow, Nlay, Infsource, Inftyp
    ! codes
    ! Patrick Tara  3/11/02  Do not close file, File will be closed at the end of the simulation
 
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32, &
          REAL32
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -393,9 +396,10 @@ FUNCTION read_modflow_list(Xarray, Layarray, Colarray, Rowarray, Ncol, Nrow, Nce
    ! by            When     description
    ! Alaa Aly     11-29-01
    ! Patrick Tara  3/11/02  Do not close file, File will be closed at the end of the simulation
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32, &
          REAL32
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -437,7 +441,7 @@ FUNCTION read_modflow_list(Xarray, Layarray, Colarray, Rowarray, Ncol, Nrow, Nce
    99004 FORMAT(" Finished Reading Array. ")
 
    99005 FORMAT(" READING ", A16, "TransStep ", I3, " T.STEP ", I3, " S.PERIOD ", I3, " LAYER ", I2&
-         ,&
+         , &
          &" Ncol=", I4, " Nrow=", I4)
    99006 FORMAT("  TOTAL TIME ELAPSED = ", F10.2)
 
@@ -462,8 +466,8 @@ FUNCTION read_modflow_list(Xarray, Layarray, Colarray, Rowarray, Ncol, Nrow, Nce
             &FORM="UNFORMATTED", ACTION="WRITE")
    ELSE IF (Outftype == 2 .OR. Outftype == 3) THEN ! OUTFYPE = 2 ==> output file is ASCII
       !        WRITE(*,*)'Opening Output ASCII File: ',OUTFNAME
-      OPEN(UNIT = Outfunit, FILE=Outfname, STATUS="REPLACE", ACCESS="SEQUENTIAL", FORM=&
-            "FORMATTED",&
+      OPEN(UNIT = Outfunit, FILE=Outfname, STATUS="REPLACE", ACCESS="SEQUENTIAL", FORM= &
+            "FORMATTED", &
             & ACTION="WRITE")
    END IF
 
@@ -603,7 +607,7 @@ FUNCTION read_integer_array(Ia, Aname, Ii, Jj, K, Infunit, Infname)
    ! Written By: Alaa Aly
    ! last modified: 11-29-01
 
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -798,7 +802,7 @@ FUNCTION read_real_array(A, Aname, Ii, Jj, K, Infunit, Infname)
    ! Modified from U2DREL in MCDONALD AND HARBAUGH (1988) as Modified in Zheng (1992).
    ! Written By: Alaa Aly
    ! last modified: 11-29-01
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -991,7 +995,7 @@ FUNCTION write_integer_array(Iarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype,
    ! ************************************************************
    ! Written By: Alaa Aly
    ! last modified: 11-29-01
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -1093,7 +1097,7 @@ FUNCTION write_real_array(Rarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype, Ou
    ! ****************************************************************
    ! Written By: Alaa Aly
    ! last modified: 11-29-01
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -1171,7 +1175,7 @@ FUNCTION write_real_array(Rarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype, Ou
 END FUNCTION write_real_array
 
 
-FUNCTION write_binout(Binname, Nval, Values, Namelen, Namestring, Opname, Opid, Section, Unitflag,&
+FUNCTION write_binout(Binname, Nval, Values, Namelen, Namestring, Opname, Opid, Section, Unitflag, &
       & Printlevel, Curdate, Firstloop, Openflag)
    ! ****************************************************************
    ! Writes a real array of values as a record of an HSPF Binary Output file
@@ -1192,7 +1196,7 @@ FUNCTION write_binout(Binname, Nval, Values, Namelen, Namestring, Opname, Opid, 
    ! ****************************************************************
    ! Written By: Tom Jobes, AQUA TERRA Consultants
    ! last modified: 27-Sep-2002
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

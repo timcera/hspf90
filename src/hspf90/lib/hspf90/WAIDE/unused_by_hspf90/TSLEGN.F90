@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr, Headr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CTSLST.INC'
@@ -24,7 +24,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
    !
    CHARACTER(1), DIMENSION(1) :: blnk, dash
    INTEGER :: count, drow, first, flag, getnum, i, i0, i1, i6, id, ilen, init, inum, ipos, iret, &
-         & iwrt, j, k, lenbuf, lret, npos, numb, nval, olen, pause, qualfg, retcod, saind, &
+         & iwrt, j, k, lenbuf, lret, npos, numb, nval, olen, lpause, qualfg, retcod, saind, &
          & sgrp, sumflg, wrtflg
    REAL, DIMENSION(MAXD) :: data, odata
    INTEGER, DIMENSION(6) :: date, lsdat, tdate
@@ -130,7 +130,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
    ival(1) = nval
    CALL pmxtxi(Messfl, Sclu, sgrp, i1, init, iwrt, i1, ival)
 
-   PAUSE = 0
+   lPAUSE = 0
    count = 0
    lenbuf = BUFMAX / Numdsn
    !     COUNT is cumulated num of values from WDM file
@@ -141,7 +141,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
    IF (lenstr(i, Title) > 0) THEN
       CALL zbldwr(i, Title, i1, -i1, j)
       CALL zbldwr(i1, blnk, init, -i1, j)
-      PAUSE = 2
+      lPAUSE = 2
    END IF
 
    !     definition of - and *
@@ -176,7 +176,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
    CALL zipc(WIdth, dash, tbuff)
    tbuff(1) = blnk(1)
    CALL zbldwr(WIdth, tbuff, init, -i1, j)
-   PAUSE = PAUSE + 3
+   lPAUSE = lPAUSE + 3
    IF (Numhdr > 0) THEN
       !       headers exist to output
       DO i = 1, Numhdr
@@ -184,7 +184,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
       END DO
       !       finish header with another dashed line
       CALL zbldwr(WIdth, tbuff, init, -i1, j)
-      PAUSE = PAUSE + Numhdr + 1
+      lPAUSE = lPAUSE + Numhdr + 1
    END IF
 
    !     init for editing
@@ -248,14 +248,14 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
             CALL zgtret(iret)
             IF (iret == 1) THEN
                !               redisplay headers
-               PAUSE = 0
+               lPAUSE = 0
                !               start with title
                i = 78
                IF (lenstr(i, Title) > 0) THEN
                   CALL zbldwr(i, Title, init, -i1, j)
                   init = 0
                   CALL zbldwr(i1, blnk, init, -i1, j)
-                  PAUSE = 2
+                  lPAUSE = 2
                END IF
                !               definition of - and *
                sgrp = 62
@@ -267,7 +267,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                CALL zipc(WIdth, dash, tbuff)
                tbuff(1) = blnk(1)
                CALL zbldwr(WIdth, tbuff, init, -i1, j)
-               PAUSE = PAUSE + 3
+               lPAUSE = lPAUSE + 3
                IF (Numhdr > 0) THEN
                   !                 headers exist to output
                   DO i = 1, Numhdr
@@ -275,7 +275,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                   END DO
                   !                 finish header with another dashed line
                   CALL zbldwr(WIdth, tbuff, init, -i1, j)
-                  PAUSE = PAUSE + Numhdr + 1
+                  lPAUSE = lPAUSE + Numhdr + 1
                END IF
                !               re-init for editing
                CALL zmnsst
@@ -297,10 +297,10 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                !           convert to date convention for printing
                CALL timcnv(date)
 
-               IF (TOrf == 1 .AND. pause >= LInes) THEN
+               IF (TOrf == 1 .AND. lpause >= LInes) THEN
                   !             allow user to edit 1st column of values
                   CALL tsgdat(drow, dpos, iret)
-                  PAUSE = 0
+                  lPAUSE = 0
                   drow = 0
                   !             need to initialize screen next time
                   init = 1
@@ -372,7 +372,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                            & LOrs, THrsh, dtfg(1))
                      !                 store offset in data-set array for this data value
                      IF (Tdsn > 0) dpos(drow) = inum
-                     PAUSE = PAUSE + 1
+                     lPAUSE = lPAUSE + 1
 
                      IF (sumflg == 1) THEN
                         !                 compute sums
@@ -396,7 +396,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                   !             print sums if requested
                   !               some summary requested
                   IF (sumflg == 1) CALL prsued(Messfl, Sclu, Numdsn, ENdmo, WIdth, date, TOtave, &
-                        & SGfd, DPla, THrsh, LSUM, sum, scnt, LInes, pause, drow, dpos, iret)
+                        & SGfd, DPla, THrsh, LSUM, sum, scnt, LInes, lpause, drow, dpos, iret)
 
                   !PRH            ELSE IF (IRET.EQ.2) THEN
                   !PRHC             back up one screen of values
@@ -431,7 +431,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                      IF (drow > 0) THEN
                         !             allow user to edit 1st column of values
                         CALL tsgdat(drow, dpos, iret)
-                        PAUSE = 0
+                        lPAUSE = 0
                         drow = 0
                         !             need to initialize screen next time
                         init = 1
@@ -476,7 +476,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                   END DO
                END IF
                !         make sure theres room for grand total
-               IF (pause >= LInes) THEN
+               IF (lpause >= LInes) THEN
                   !           summary line would go beyond page boundary, do on next screen
                   !           allow user to edit 1st column of values
                   CALL tsgdat(drow, dpos, iret)
@@ -531,7 +531,7 @@ END SUBROUTINE tslegn
 
 
 SUBROUTINE tsdrow(Dval, Drow, Numdsn, Olen, Tbuff, Width, Npos, Sgfd, Dpla, Lors, Thrsh, Dtfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -618,8 +618,8 @@ END SUBROUTINE tsdrow
 
 
 SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, Thrsh, Lsum, Sum, &
-      & Scnt, Lines, Pause, Drow, Dpos, Iret)
-   IMPLICIT NONE
+      & Scnt, Lines, lPause, Drow, Dpos, Iret)
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -637,7 +637,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
    REAL, DIMENSION(2) :: Thrsh
    REAL, INTENT(INOUT), DIMENSION(Lsum) :: Sum
    REAL, INTENT(INOUT), DIMENSION(Lsum) :: Scnt
-   INTEGER, INTENT(INOUT) :: Pause
+   INTEGER, INTENT(INOUT) :: lPause
    INTEGER, INTENT(INOUT) :: Drow
    INTEGER, DIMENSION(Lines) :: Dpos
    INTEGER, INTENT(INOUT) :: Iret
@@ -686,7 +686,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
    !     SCNT   - hourly, daily, monthly, annual, grand counts for
    !              each dataset in reverse order to compute averages
    !     LINES  - number of lines allowed per screen
-   !     PAUSE  - counts the number of lines output
+   !     lPAUSE  - counts the number of lines output
    !     DROW   - counts the number of data rows for the 2-d parm screen
    !     DPOS   - position in data-set being edited of values on 2-d screen
    !     IRET   - user exit command value from paused screen
@@ -728,11 +728,11 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
             END DO
          END IF
          !         screen output
-         IF (Pause >= Lines) THEN
+         IF (lPause >= Lines) THEN
             !           summary would go beyond page boundary, do on next screen
             !           allow user to edit 1st column of values
             CALL tsgdat(Drow, Dpos, Iret)
-            PAUSE = 0
+            lPAUSE = 0
             Drow = 0
             !           re-init for next screen
             sgrp = 70 + Numdsn
@@ -752,7 +752,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
             Drow = Drow + 1
             CALL tsdrow(Sum(ipos), Drow, Numdsn, olen, tbuff, Wdth, npos, Sgfd, Dpla, i1, Thrsh, &
                   & i1)
-            PAUSE = PAUSE + 1
+            lPAUSE = lPAUSE + 1
             DO i = 1, Numdsn
                j = ipos - 1 + i
                Sum(j) = 0.0
@@ -778,11 +778,11 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                END DO
             END IF
             !           user continuing with screen output
-            IF (Pause >= Lines) THEN
+            IF (lPause >= Lines) THEN
                !             summary would go beyond page boundary, do on next screen
                !             allow user to edit 1st column of values
                CALL tsgdat(Drow, Dpos, Iret)
-               PAUSE = 0
+               lPAUSE = 0
                Drow = 0
                !             re-init for next screen
                sgrp = 70 + Numdsn
@@ -802,7 +802,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                Drow = Drow + 1
                CALL tsdrow(Sum(ipos), Drow, Numdsn, olen, tbuff, Wdth, npos, Sgfd, Dpla, i1, &
                      & Thrsh, i1)
-               PAUSE = PAUSE + 1
+               lPAUSE = lPAUSE + 1
                DO i = 1, Numdsn
                   j = ipos - 1 + i
                   Sum(j) = 0.0
@@ -828,11 +828,11 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                   END DO
                END IF
                !             user continuing with screen output
-               IF (Pause >= Lines) THEN
+               IF (lPause >= Lines) THEN
                   !               summary would go beyond page boundary, do on next screen
                   !               allow user to edit 1st column of values
                   CALL tsgdat(Drow, Dpos, Iret)
-                  PAUSE = 0
+                  lPAUSE = 0
                   Drow = 0
                   !               re-init for next screen
                   sgrp = 70 + Numdsn
@@ -852,7 +852,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                   Drow = Drow + 1
                   CALL tsdrow(Sum(ipos), Drow, Numdsn, olen, tbuff, Wdth, npos, Sgfd, Dpla, i1, &
                         & Thrsh, i1)
-                  PAUSE = PAUSE + 1
+                  lPAUSE = lPAUSE + 1
                   DO i = 1, Numdsn
                      j = ipos - 1 + i
                      Sum(j) = 0.0
@@ -878,11 +878,11 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                      END DO
                   END IF
                   !               user continuing with screen output
-                  IF (Pause >= Lines) THEN
+                  IF (lPause >= Lines) THEN
                      !                 summary would go beyond page boundary, do on next screen
                      !                 allow user to edit 1st column of values
                      CALL tsgdat(Drow, Dpos, Iret)
-                     PAUSE = 0
+                     lPAUSE = 0
                      Drow = 0
                      !                 re-init for next screen
                      sgrp = 70 + Numdsn
@@ -902,7 +902,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                      Drow = Drow + 1
                      CALL tsdrow(Sum(ipos), Drow, Numdsn, olen, tbuff, Wdth, npos, Sgfd, Dpla, i1,&
                            & Thrsh, i1)
-                     PAUSE = PAUSE + 1
+                     lPAUSE = lPAUSE + 1
                      DO i = 1, Numdsn
                         j = ipos - 1 + i
                         Sum(j) = 0.0
@@ -919,7 +919,7 @@ END SUBROUTINE prsued
 
 
 SUBROUTINE dsntmp(Messfl, Sclu, Wdmsfl, Sdsn, Tdsn, Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1032,7 +1032,7 @@ END SUBROUTINE dsntmp
 
 
 SUBROUTINE tsgdat(Drow, Dpos, Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOTB.INC'
@@ -1093,7 +1093,7 @@ END SUBROUTINE tsgdat
 
 
 SUBROUTINE tsdscp(Messfl, Sclu, Wdmsfl, Tdsn, Dsn, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1167,7 +1167,7 @@ END SUBROUTINE tsdscp
 
 
 SUBROUTINE tslwrt(Wdmsfl, Sdsn, Tdsn, Wrtflg, Tunits, Tstep, Qualfg, Bsdat, Getnum, Yx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !

@@ -1,6 +1,6 @@
 SUBROUTINE wdbopn(wdmsfl, wdname, ronwfg, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: int32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Open a WDM file.  File is opened as new or old, depending on

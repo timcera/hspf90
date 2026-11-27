@@ -1,8 +1,10 @@
 !
 
 SUBROUTINE wdlang(Wdmsfl, Dsn, Grtyp, Att1, Att2, Lrec, Drec, Dpos, Grcnt, Pdat, Pdatvl, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         recno, &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  ** not normally called by application programmer, see WDLPUT **
@@ -10,12 +12,12 @@ SUBROUTINE wdlang(Wdmsfl, Dsn, Grtyp, Att1, Att2, Lrec, Drec, Dpos, Grcnt, Pdat,
    !  check existence of DSN and initialize related parms
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Grtyp
-   INTEGER :: Att1
-   INTEGER :: Att2
-   INTEGER :: Lrec
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Grtyp
+   INTEGER, INTENT(IN) :: Att1
+   INTEGER, INTENT(IN) :: Att2
+   INTEGER, INTENT(OUT) :: Lrec
    INTEGER, INTENT(INOUT) :: Drec
    INTEGER, INTENT(INOUT) :: Dpos
    INTEGER, INTENT(INOUT) :: Grcnt
@@ -42,7 +44,6 @@ SUBROUTINE wdlang(Wdmsfl, Dsn, Grtyp, Att1, Att2, Lrec, Drec, Dpos, Grcnt, Pdat,
    !  -51 - no space for another DLG on this data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -120,20 +121,22 @@ END SUBROUTINE wdlang
 
 
 SUBROUTINE wdlput(Wdmsfl, Dsn, Itype, Att1, Att2, Id, Len, Dlgbuf, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  store DLG header or coordinate pairs on WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Itype
-   INTEGER :: Att1
-   INTEGER :: Att2
-   INTEGER :: Id
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Itype
+   INTEGER, INTENT(IN) :: Att1
+   INTEGER, INTENT(IN) :: Att2
+   INTEGER, INTENT(IN) :: Id
+   INTEGER, INTENT(IN) :: Len
    REAL, INTENT(IN), DIMENSION(Len) :: Dlgbuf
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -159,7 +162,6 @@ SUBROUTINE wdlput(Wdmsfl, Dsn, Itype, Att1, Att2, Id, Len, Dlgbuf, Retcod)
    !  -51 - no space for another DLG on this data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: dpos, drec, grcnt, lgrp, lrec, pdat, pdatvl
@@ -286,19 +288,21 @@ END SUBROUTINE wdlput
 
 
 SUBROUTINE wdlget(Wdmsfl, Dsn, Itype, Att1, Att2, Len, Id, Olen, Dlgbuf, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  retrieve DLG header or coordinate pairs from WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, INTENT(IN) :: Itype
+   INTEGER, INTENT(IN) :: Att1
+   INTEGER, INTENT(IN) :: Att2
    INTEGER, INTENT(IN) :: Len
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER :: Itype
-   INTEGER :: Att1
-   INTEGER :: Att2
    INTEGER, INTENT(INOUT) :: Id
    INTEGER, INTENT(INOUT) :: Olen
    REAL, INTENT(OUT), DIMENSION(Len) :: Dlgbuf
@@ -323,7 +327,6 @@ SUBROUTINE wdlget(Wdmsfl, Dsn, Itype, Att1, Att2, Len, Id, Olen, Dlgbuf, Retcod)
    !  -50 - major and minor attributes not found on this data set
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: dpos, drec, lgrp, lrec
@@ -444,16 +447,17 @@ END SUBROUTINE wdlget
 
 
 SUBROUTINE wdllck(Wdmsfl, Dsn, Type, Att1, Att2, Lgrp)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  ** not normally called by application programmer, see WDLPUT/GET **
    !  search for group with desired data type and attributes
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Type
    INTEGER, INTENT(IN) :: Att1
    INTEGER, INTENT(IN) :: Att2
@@ -469,7 +473,6 @@ SUBROUTINE wdllck(Wdmsfl, Dsn, Type, Att1, Att2, Lgrp)
    !  returns 0 if no group found
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -520,20 +523,21 @@ END SUBROUTINE wdllck
 
 
 SUBROUTINE wdllsu(Wdmsfl, Dsn, Ilen, Olen, Type, Att1, Att2, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  summarize label information for DLG data set
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
    INTEGER, INTENT(IN) :: Ilen
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
    INTEGER, INTENT(INOUT) :: Olen
-   INTEGER, DIMENSION(Ilen) :: Type
-   INTEGER, DIMENSION(Ilen) :: Att1
-   INTEGER, DIMENSION(Ilen) :: Att2
+   INTEGER, DIMENSION(Ilen), INTENT(IN) :: Type
+   INTEGER, DIMENSION(Ilen), INTENT(IN) :: Att1
+   INTEGER, DIMENSION(Ilen), INTENT(IN) :: Att2
    INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -551,7 +555,6 @@ SUBROUTINE wdllsu(Wdmsfl, Dsn, Ilen, Olen, Type, Att1, Att2, Retcod)
    !  -82 - data set exists, but is wrong DSTYP
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: grcnt, irem, lrec

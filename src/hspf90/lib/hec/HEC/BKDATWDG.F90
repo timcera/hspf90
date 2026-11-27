@@ -1,12 +1,10 @@
 !     BLOCK DATA BKDATW
 
 SUBROUTINE bkdatw
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER, DIMENSION(10) :: IWord
-   COMMON /words / IWord
    !
    ! End of declarations
    !
@@ -32,7 +30,6 @@ SUBROUTINE bkdatw
    !     DATA FOR CDC
    !     DATA IWORD/10,10,6,77B,77777777777777777700B,60,10,1,1,2/
    !     DATA FOR Unix 32 bit machines
-   DATA IWord/4, 4, 8, 0, 0, 32, 4, 1, 1, 2/
    !     DATA FOR IBM-PC USING MS DOS WITH 4 BYTE WORDS
    !     DATA IWORD/4,4,8,0,0,32,4,1,1,2/
    !     DATA FOR IBM-PC USING MS FORTRAN WITH 2 BYTE WORDS

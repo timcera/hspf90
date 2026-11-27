@@ -1,5 +1,5 @@
 SUBROUTINE accvec(Dim, Frmvec, Tovec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Add the elements of FRMVEC to the corresponding elements of
@@ -43,25 +43,25 @@ END SUBROUTINE accvec
 
 SUBROUTINE balchk(Optyp, Opno, Datim, Messu, Printu, Msgfl, Stors, Stor, Matin, Matdif, Unitid, &
       & Hdrfg, Wcount)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Perform a material balance check and report the result.
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Optyp
-   INTEGER :: Opno
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Messu
+   INTEGER, INTENT(IN) :: Opno
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Printu
-   INTEGER :: Msgfl
-   REAL :: Stors
-   REAL :: Stor
-   REAL :: Matin
-   REAL :: Matdif
+   INTEGER, INTENT(IN) :: Msgfl
+   REAL, INTENT(IN) :: Stors
+   REAL, INTENT(IN) :: Stor
+   REAL, INTENT(IN) :: Matin
+   REAL, INTENT(IN) :: Matdif
    CHARACTER(8), INTENT(IN) :: Unitid
    INTEGER, INTENT(IN) :: Hdrfg
-   INTEGER :: Wcount
+   INTEGER, INTENT(INOUT) :: Wcount
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     OPTYP  - operation type
@@ -154,7 +154,7 @@ END SUBROUTINE balchk
 
 
 FUNCTION dayval(Mval1, Mval2, Day, Ndays)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Linearly interpolate a value for this day (DAYVAL), given
@@ -201,7 +201,7 @@ END FUNCTION dayval
 
 
 SUBROUTINE trnvec(Dim, From, Facta, Factb, To)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Multiply the elements of a vector FROM, with dimension DIM, by
@@ -289,7 +289,7 @@ END SUBROUTINE trnvec
 
 
 SUBROUTINE setvec(Dim, Value, Vec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Assign the value VALUE to all the elements of a vector VEC.
@@ -333,8 +333,9 @@ END SUBROUTINE setvec
 
 SUBROUTINE hreqts(Flagpt, Ivl1, Reqfg, Messu, Msgfl, Datim, Optyp, Optno, Tsnam, Tssub, Secnam, &
       & Msecnm, Opfgnm, Flgval, Value)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Fetches value of a required timeseries, or generates an error
@@ -344,17 +345,17 @@ SUBROUTINE hreqts(Flagpt, Ivl1, Reqfg, Messu, Msgfl, Datim, Optyp, Optno, Tsnam,
    INTEGER, INTENT(IN) :: Flagpt
    INTEGER, INTENT(IN) :: Ivl1
    INTEGER, INTENT(IN) :: Reqfg
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    CHARACTER(6), INTENT(IN) :: Optyp
-   INTEGER :: Optno
+   INTEGER, INTENT(IN) :: Optno
    CHARACTER(6), INTENT(IN) :: Tsnam
-   INTEGER, DIMENSION(2) :: Tssub
+   INTEGER, INTENT(IN), DIMENSION(2) :: Tssub
    CHARACTER(6), INTENT(IN) :: Secnam
    CHARACTER(6), INTENT(IN) :: Msecnm
    CHARACTER(6), INTENT(IN) :: Opfgnm
-   INTEGER :: Flgval
+   INTEGER, INTENT(IN) :: Flgval
    REAL, INTENT(OUT) :: Value
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -381,8 +382,6 @@ SUBROUTINE hreqts(Flagpt, Ivl1, Reqfg, Messu, Msgfl, Datim, Optyp, Optno, Tsnam,
    !     VALUE  - new value of timeseries
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CMDUM.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 

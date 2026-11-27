@@ -1,8 +1,7 @@
 SUBROUTINE zpirts(Ifltab, Cpath, Npath, Ibuff, Kbuff, Idum, Ndum, Dates, Values, Nvals, Bdate, &
       & Cunits, Ctype, Inflag, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -42,8 +41,8 @@ SUBROUTINE zpirts(Ifltab, Cpath, Npath, Ibuff, Kbuff, Idum, Ndum, Dates, Values,
 
    !ADD C.ZDSSMZ
 
-   ibdate = Dates(1) + Bdate
-   jdate = Dates(1)
+   ibdate = INT(Dates(1) + Bdate, KIND=KIND(ibdate))
+   jdate = INT(Dates(1), KIND=KIND(jdate))
 
    !     Convert fractions of a day to minutes
    CALL zr2min(Dates, Dates, jdate, Nvals)

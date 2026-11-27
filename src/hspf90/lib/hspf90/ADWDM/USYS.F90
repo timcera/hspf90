@@ -1,5 +1,5 @@
 SUBROUTINE xosvar(wdname, filnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  check for operating system variable.
@@ -39,7 +39,7 @@ END SUBROUTINE xosvar
 
 
 SUBROUTINE xgtarg(fname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get name of input file from command line
@@ -93,7 +93,7 @@ END SUBROUTINE xgtarg
 
 
 SUBROUTINE xgtchr(ch1, ch2, ch3)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get characters for screen display
@@ -135,7 +135,7 @@ END SUBROUTINE xgtchr
 
 
 SUBROUTINE xclrsc
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !  + + + END SPECIFICATIONS + + +
    WRITE(*, 99001)
 
@@ -172,7 +172,7 @@ END SUBROUTINE xclrsc
 
 
 SUBROUTINE xgtrcl(base, rcl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get record length
@@ -210,7 +210,7 @@ END SUBROUTINE xgtrcl
 
 
 SUBROUTINE xplfrm(frm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get frm for pltgen

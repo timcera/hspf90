@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx, Dsnbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXDUR.INC'
    INCLUDE 'PBFMAX.INC'
    !
@@ -19,7 +19,7 @@ SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx,
    !
    ! Local variable declarations
    !
-   INTEGER :: act, analdn, cnum, donfg, dtran, i, i0, i1, i2, i4, idum, im1, inum, iret, iret2, j,&
+   INTEGER :: act, analdn, cnum, donfg, dtran, i, i0, i1, i2, i4, idum, im1, inum, iret, iret2, j, &
          & l, n, npts, nrow, num, opcnt, oplen, prevfg, probfg, resp, rnum, sclu, sgrp, ts, tu
    REAL :: c, clog, cr, delt, max, mean, minim, r0, sumsq
    CHARACTER(8) :: cdsid
@@ -391,7 +391,7 @@ SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx,
       ELSE
          !             okay to do analysis
          CALL daanal(durnam, MXLEV, ncint, rclint, MXDUR, ndura, durat, MXLC, ncrit, rlclev, &
-               & sdate, edate, ssdate, sedate, tu, ts, dtran, Wdmfl, Dsnbuf(1), prfg, punit(1)&
+               & sdate, edate, ssdate, sedate, tu, ts, dtran, Wdmfl, Dsnbuf(1), prfg, punit(1) &
                & , lcout, lcgtlt, num, frqnw, snw, sqnw, frqpos, spos, sqpos, frqneg, sneg, &
                & sqneg, mnw, mpos, mneg, ptnw, ptpos, ptneg, pt1nw, pt1pos, pt1neg, frevnw, &
                & frevps, frevng, delt, max, minim, mean, sumsq, lctsto)
@@ -412,7 +412,7 @@ SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx,
          !           get dates for current active date set
          CALL dtact(i)
          CALL dtget(i, act, cdsid, sdate, edate, ssdate, sedate, tu, ts, dtran)
-         CALL darslt(Messfl, sclu, ncint, ndura, ncrit, durnam, MXLEV, MXDUR, MXLC, rclint, durat,&
+         CALL darslt(Messfl, sclu, ncint, ndura, ncrit, durnam, MXLEV, MXDUR, MXLC, rclint, durat, &
                & sdate, edate, ssdate, sedate, num, frqnw, snw, sqnw, frqpos, spos, sqpos, &
                & frqneg, sneg, sqneg, mnw, mpos, mneg, ptnw, ptpos, ptneg, pt1nw, pt1pos, &
                & pt1neg, frevnw, frevps, frevng, delt, max, minim, mean, sumsq, lctsto, tu, &
@@ -454,10 +454,11 @@ END SUBROUTINE durani
 
 SUBROUTINE darslt(Messfl, Sclu, Ncint, Ndura, Ncrit, Durnam, Mxlev, Mxdur, Mxlc, Rclint, Durat, &
       & Sdate, Edate, Ssdate, Sedate, Num, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, &
-      & Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg,&
+      & Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, &
       & Frevnw, Frevps, Frevng, Delt, Max, Minim, Mean, Sumsq, Lctsto, Tu, Ts, Dtran)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -773,7 +774,7 @@ END SUBROUTINE darslt
 
 
 SUBROUTINE durtab(Messfl, Sclu, Resp, Mxdur, Mxlev, Ncint, Ndura, Durat, Rclint, Rpos, Rneg, Rnw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

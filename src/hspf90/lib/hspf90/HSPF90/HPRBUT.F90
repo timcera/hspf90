@@ -1,6 +1,12 @@
 SUBROUTINE omsg(Messu, Messfl, Sclu, Sgrp, Count)
-   IMPLICIT NONE
-   INCLUDE 'PHMSG.INC'
+   USE hspf_message_output_state, ONLY: &
+         icnt, &
+         imsvl, &
+         rcnt, &
+         rmsvl, &
+         datim, &
+         cmsvl
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     output an error or warning message
@@ -20,7 +26,6 @@ SUBROUTINE omsg(Messu, Messfl, Sclu, Sgrp, Count)
    !     COUNT  - count of messages written
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHMSG.INC'
 
    !  + + + SAVES + + +
 
@@ -189,8 +194,12 @@ END SUBROUTINE omsg
 
 
 SUBROUTINE omsini
-   IMPLICIT NONE
-   INCLUDE 'PHMSG.INC'
+   USE hspf_message_output_state, ONLY: &
+         icnt, &
+         rcnt, &
+         datim, &
+         ccnt
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     reset assoc parms to don't write
@@ -200,7 +209,6 @@ SUBROUTINE omsini
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHMSG.INC'
 
    !  + + + SAVES + + +
 
@@ -230,9 +238,13 @@ END SUBROUTINE omsini
 
 
 SUBROUTINE omsti(Ival)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'PHMSG.INC'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   USE hspf_message_output_state, ONLY: &
+         mxmsi, &
+         icnt, &
+         imsvl
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     save an integer value to output with a hspf message
@@ -244,7 +256,6 @@ SUBROUTINE omsti(Ival)
    !     IVAL   - value to save
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHMSG.INC'
 
    !  + + + SAVES + + +
 
@@ -271,8 +282,11 @@ END SUBROUTINE omsti
 
 
 SUBROUTINE omstr(Rval)
-   IMPLICIT NONE
-   INCLUDE 'PHMSG.INC'
+   USE hspf_message_output_state, ONLY: &
+         mxmsr, &
+         rcnt, &
+         rmsvl
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     save an real value to output with a hspf message
@@ -284,7 +298,6 @@ SUBROUTINE omstr(Rval)
    !     RVAL   - value to save
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHMSG.INC'
 
    !  + + + SAVES + + +
 
@@ -311,8 +324,11 @@ END SUBROUTINE omstr
 
 
 SUBROUTINE omstc(Clen, Cval)
-   IMPLICIT NONE
-   INCLUDE 'PHMSG.INC'
+   USE hspf_message_output_state, ONLY: &
+         mxmsc, &
+         ccnt, &
+         cmsvl
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     save character value to output with a hspf message
@@ -326,7 +342,6 @@ SUBROUTINE omstc(Clen, Cval)
    !     CVAL   - character string
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHMSG.INC'
 
    !  + + + SAVES + + +
 
@@ -356,8 +371,9 @@ END SUBROUTINE omstc
 
 
 SUBROUTINE omstd(Date)
-   IMPLICIT NONE
-   INCLUDE 'PHMSG.INC'
+   USE hspf_message_output_state, ONLY: &
+         datim
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     save a date to output with a hspf message
@@ -369,7 +385,6 @@ SUBROUTINE omstd(Date)
    !     DATE   - date to save
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHMSG.INC'
 
    !  + + + SAVES + + +
 

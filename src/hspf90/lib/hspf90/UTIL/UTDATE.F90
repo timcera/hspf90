@@ -1,7 +1,7 @@
 !     utdate.f 2.1 9/4/91
 
 SUBROUTINE ckdate(Date1, Date2, Flag)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine the calendar order of two dates.  The dates are
@@ -70,7 +70,7 @@ END SUBROUTINE ckdate
 
 
 SUBROUTINE cmptim(Tcode1, Tstep1, Tcode2, Tstep2, Tstepf, Tcdcmp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compare one time unit and step to a second time unit and
@@ -97,8 +97,8 @@ SUBROUTINE cmptim(Tcode1, Tstep1, Tcode2, Tstep2, Tstepf, Tcdcmp)
    INTEGER, INTENT(IN) :: Tstep1
    INTEGER, INTENT(IN) :: Tcode2
    INTEGER, INTENT(IN) :: Tstep2
-   INTEGER :: Tstepf
-   INTEGER :: Tcdcmp
+   INTEGER, INTENT(OUT) :: Tstepf
+   INTEGER, INTENT(OUT) :: Tcdcmp
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     TCODE1 - time units code
@@ -146,7 +146,7 @@ SUBROUTINE cmptim(Tcode1, Tstep1, Tcode2, Tstep2, Tstepf, Tcdcmp)
    ts(1) = Tstep1
    ts(2) = Tstep2
 
-   IF (tc(1) < 1 .OR. tc(1) > 6 .OR. tc(2) < 1 .OR. tc(2) > 6 .OR. ts(1) < 1 .OR. ts(1) > 1440 .OR.          &
+   IF (tc(1) < 1 .OR. tc(1) > 6 .OR. tc(2) < 1 .OR. tc(2) > 6 .OR. ts(1) < 1 .OR. ts(1) > 1440 .OR.&
          & ts(2) < 1 .OR. ts(2) > 1440) THEN
       !       an invalid time units code or time step
       Tstepf = 1
@@ -197,7 +197,7 @@ END SUBROUTINE cmptim
 
 
 SUBROUTINE cmptm2(Tc1, Ts1, Tc2, Ts2, Tstepf, Tcdcmp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine compares one time unit and step to a second time
@@ -295,7 +295,7 @@ END SUBROUTINE cmptm2
 
 
 SUBROUTINE datchk(Date, Error)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check DATE for valid entries.  For each valid element in
@@ -312,7 +312,7 @@ SUBROUTINE datchk(Date, Error)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN), DIMENSION(6) :: Date
-   INTEGER, DIMENSION(6) :: Error
+   INTEGER, INTENT(OUT), DIMENSION(6) :: Error
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DATE   - Date to be checked
@@ -377,8 +377,8 @@ END SUBROUTINE datchk
 
 
 SUBROUTINE datnxt(Intrvl, Upback, Date)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Based on the value of UPBACK, this routine adds or subtracts
@@ -498,7 +498,7 @@ END SUBROUTINE datnxt
 
 
 FUNCTION daymon(Yr, Mon)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Return the number of days in the given month for the given
@@ -571,7 +571,7 @@ END FUNCTION daymon
 
 
 SUBROUTINE dlimit(Dates, Ndsn, Fsls, Date)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Depending on the value of FSLS, find the earliest or
@@ -580,10 +580,11 @@ SUBROUTINE dlimit(Dates, Ndsn, Fsls, Date)
    !     The dates are assumed to be valid.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Dates
    INTEGER, INTENT(IN) :: Ndsn
-   INTEGER, DIMENSION(6, Ndsn) :: Dates
    INTEGER, INTENT(IN) :: Fsls
-   INTEGER, DIMENSION(6) :: Date
+   INTEGER, INTENT(OUT), DIMENSION(6) :: Date
+   DIMENSION Dates(6, Ndsn)
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DATES  - array of NDSN dates
@@ -637,7 +638,7 @@ END SUBROUTINE dlimit
 
 
 SUBROUTINE jdmody(Year, Jday, Mon, Day)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a julian day to month and day, leap year taken
@@ -697,7 +698,7 @@ END SUBROUTINE jdmody
 
 
 SUBROUTINE numpts(Date1, Date2, Delt, Npts)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the number of time steps between two dates.
@@ -706,8 +707,8 @@ SUBROUTINE numpts(Date1, Date2, Delt, Npts)
    !     of the first time step.  The dates are assumed to be valid.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Date1
-   INTEGER, DIMENSION(6) :: Date2
+   INTEGER, INTENT(IN), DIMENSION(6) :: Date1
+   INTEGER, INTENT(IN), DIMENSION(6) :: Date2
    INTEGER, INTENT(IN) :: Delt
    INTEGER, INTENT(INOUT) :: Npts
 
@@ -800,14 +801,14 @@ END SUBROUTINE numpts
 
 
 SUBROUTINE timadd(Date1, Tcode, Tstep, Nvals, Date2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Add NVALS time steps to first date to compute second date.
    !     The first date is assumed to be valid.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Date1
+   INTEGER, INTENT(IN), DIMENSION(6) :: Date1
    INTEGER, INTENT(IN) :: Tcode
    INTEGER, INTENT(IN) :: Tstep
    INTEGER, INTENT(IN) :: Nvals
@@ -975,7 +976,7 @@ END SUBROUTINE timadd
 
 
 SUBROUTINE timbak(Tcode, Date)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Subtract one time interval at the given units TCODE from DATE.
@@ -1102,7 +1103,7 @@ END SUBROUTINE timbak
 
 
 FUNCTION timchk(Date1, Date2)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine the calendar order of two dates.
@@ -1202,7 +1203,7 @@ END FUNCTION timchk
 
 
 SUBROUTINE timcnv(Date)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a date that uses the midnight convention of 00:00
@@ -1254,7 +1255,7 @@ END SUBROUTINE timcnv
 
 
 SUBROUTINE timcvt(Date)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert a date that uses the midnight convention of 24:00
@@ -1311,7 +1312,7 @@ END SUBROUTINE timcvt
 
 
 SUBROUTINE timdif(Date1, Date2, Tcode, Tstep, Nvals)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the number of time steps between two dates.  Part
@@ -1321,10 +1322,10 @@ SUBROUTINE timdif(Date1, Date2, Tcode, Tstep, Nvals)
    !     steps will be returned as 0.  Dates are assumed to be valid.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Date1
-   INTEGER, DIMENSION(6) :: Date2
-   INTEGER :: Tcode
-   INTEGER :: Tstep
+   INTEGER, INTENT(IN), DIMENSION(6) :: Date1
+   INTEGER, INTENT(IN), DIMENSION(6) :: Date2
+   INTEGER, INTENT(IN) :: Tcode
+   INTEGER, INTENT(IN) :: Tstep
    INTEGER, INTENT(INOUT) :: Nvals
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1415,7 +1416,7 @@ SUBROUTINE timdif(Date1, Date2, Tcode, Tstep, Nvals)
 
             IF (Tcode == 1) THEN
                !           seconds
-               Nvals = ((((ndays * 24) + tmpend(4) - tmpstr(4)) * 60 + tmpend(5) - tmpstr&
+               Nvals = ((((ndays * 24) + tmpend(4) - tmpstr(4)) * 60 + tmpend(5) - tmpstr &
                      (5)) * 60 + tmpend(6) &
                      & - tmpstr(6)) / Tstep
             ELSE IF (Tcode == 2) THEN
@@ -1453,8 +1454,8 @@ END SUBROUTINE timdif
 
 
 SUBROUTINE timdfx(Date1, Date2, Nvals, Tcode, Tstep)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Calculate the number of values between two dates, including
@@ -1463,11 +1464,11 @@ SUBROUTINE timdfx(Date1, Date2, Nvals, Tcode, Tstep)
    !     time difference is determined.  Dates are assumed to be valid.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Date1
-   INTEGER, DIMENSION(6) :: Date2
-   INTEGER(KIND=INT32) :: Nvals
+   INTEGER, INTENT(IN), DIMENSION(6) :: Date1
+   INTEGER, INTENT(IN), DIMENSION(6) :: Date2
+   INTEGER(KIND=INT32), INTENT(OUT) :: Nvals
    INTEGER, INTENT(INOUT) :: Tcode
-   INTEGER :: Tstep
+   INTEGER, INTENT(OUT) :: Tstep
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     DATE1  - first (starting) date
@@ -1530,22 +1531,22 @@ END SUBROUTINE timdfx
 
 
 SUBROUTINE dtmcmn(Ndat, Strt, Stop, Tstep, Tcode, Sdat, Edat, Ts, Tc, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine the time period common to a number of pairs of dates.
    !     Determine the smallest common time step and unit.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Ndat
-   INTEGER, DIMENSION(6, Ndat) :: Strt
-   INTEGER, DIMENSION(6, Ndat) :: Stop
-   INTEGER, DIMENSION(Ndat) :: Tstep
-   INTEGER, DIMENSION(Ndat) :: Tcode
-   INTEGER, DIMENSION(6) :: Sdat
-   INTEGER, DIMENSION(6) :: Edat
-   INTEGER :: Ts
-   INTEGER :: Tc
+   INTEGER, INTENT(IN) :: Ndat
+   INTEGER, INTENT(IN), DIMENSION(6, Ndat) :: Strt
+   INTEGER, INTENT(IN), DIMENSION(6, Ndat) :: Stop
+   INTEGER, INTENT(IN), DIMENSION(Ndat) :: Tstep
+   INTEGER, INTENT(IN), DIMENSION(Ndat) :: Tcode
+   INTEGER, INTENT(OUT), DIMENSION(6) :: Sdat
+   INTEGER, INTENT(OUT), DIMENSION(6) :: Edat
+   INTEGER, INTENT(OUT) :: Ts
+   INTEGER, INTENT(OUT) :: Tc
    INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1649,17 +1650,17 @@ END SUBROUTINE dtmcmn
 
 
 SUBROUTINE datcmn(Ndat, Strt, Stop, Sdat, Edat, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine the time period common to a number of pairs of dates.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Ndat
-   INTEGER, DIMENSION(6, Ndat) :: Strt
-   INTEGER, DIMENSION(6, Ndat) :: Stop
-   INTEGER, DIMENSION(6) :: Sdat
-   INTEGER, DIMENSION(6) :: Edat
+   INTEGER, INTENT(IN) :: Ndat
+   INTEGER, INTENT(IN), DIMENSION(6, Ndat) :: Strt
+   INTEGER, INTENT(IN), DIMENSION(6, Ndat) :: Stop
+   INTEGER, INTENT(OUT), DIMENSION(6) :: Sdat
+   INTEGER, INTENT(OUT), DIMENSION(6) :: Edat
    INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1732,7 +1733,7 @@ END SUBROUTINE datcmn
 
 
 SUBROUTINE gtmonc(Indx, Len, Loru, Leno, Month)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Given the number of the month and a length, returns the
@@ -1746,8 +1747,8 @@ SUBROUTINE gtmonc(Indx, Len, Loru, Leno, Month)
    !                   are returned.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Len
    INTEGER, INTENT(IN) :: Indx
+   INTEGER, INTENT(IN) :: Len
    INTEGER, INTENT(IN) :: Loru
    INTEGER, INTENT(OUT) :: Leno
    CHARACTER(1), INTENT(OUT), DIMENSION(Len) :: Month
@@ -1781,9 +1782,9 @@ SUBROUTINE gtmonc(Indx, Len, Loru, Leno, Month)
          &"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"/
    DATA mol/"January  ", "February ", "March    ", "April    ", "May      ", "June     ", &
          &"July     ", "August   ", "September", "October  ", "November ", "December ", "JANUARY  "&
-         ,&
+         , &
          &"FEBRUARY ", "MARCH    ", "APRIL    ", "MAY      ", "JUNE     ", "JULY     ", "AUGUST   "&
-         ,&
+         , &
          &"SEPTEMBER", "OCTOBER  ", "NOVEMBER ", "DECEMBER "/
    DATA noc/7, 8, 5, 5, 3, 4, 4, 6, 9, 7, 8, 8/
 
@@ -1835,7 +1836,7 @@ END SUBROUTINE gtmonc
 
 
 SUBROUTINE dhleap(Datbgn, Stmo, Edmo, Lpday, Lpyrs)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Given a starting date and the season begin and end months,
@@ -1845,7 +1846,7 @@ SUBROUTINE dhleap(Datbgn, Stmo, Edmo, Lpday, Lpyrs)
    !     equal to or shorter than a full year.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Datbgn
+   INTEGER, INTENT(IN), DIMENSION(6) :: Datbgn
    INTEGER, INTENT(IN) :: Stmo
    INTEGER, INTENT(IN) :: Edmo
    INTEGER, INTENT(INOUT) :: Lpday
@@ -1917,7 +1918,7 @@ END SUBROUTINE dhleap
 
 
 SUBROUTINE dhbegn(Datbgn, Datend, Stmo, Edmo, Season, Seasbg, Seasnd, Ipt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Given a period of record and the beginning and ending months of
@@ -1928,12 +1929,12 @@ SUBROUTINE dhbegn(Datbgn, Datend, Stmo, Edmo, Season, Seasbg, Seasnd, Ipt)
    !     used, and (4) the first season will end at the end of the season.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(6) :: Datbgn
+   INTEGER, INTENT(IN), DIMENSION(6) :: Datbgn
    INTEGER, INTENT(IN), DIMENSION(6) :: Datend
    INTEGER, INTENT(IN) :: Stmo
    INTEGER, INTENT(IN) :: Edmo
-   INTEGER, DIMENSION(12) :: Season
-   INTEGER, DIMENSION(6) :: Seasbg
+   INTEGER, INTENT(OUT), DIMENSION(12) :: Season
+   INTEGER, INTENT(OUT), DIMENSION(6) :: Seasbg
    INTEGER, INTENT(OUT), DIMENSION(6) :: Seasnd
    INTEGER, INTENT(INOUT) :: Ipt
 
@@ -2037,7 +2038,7 @@ END SUBROUTINE dhbegn
 
 
 SUBROUTINE dhincr(Seasbg, Seasnd, Datbgn, Datend, Season, More)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Increment begin and end dates to next season.  Assumes that a
@@ -2108,7 +2109,7 @@ END SUBROUTINE dhincr
 
 
 SUBROUTINE dbndry(Fwdbak, Date)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Force a date to a day boundary
@@ -2163,7 +2164,7 @@ END SUBROUTINE dbndry
 
 
 SUBROUTINE dcalct(Ind)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     count calls to selected date routines
@@ -2219,7 +2220,7 @@ END SUBROUTINE dcalct
 
 
 FUNCTION dhlpyr(Year)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine if year provided is a leap year.  A 2-digit
@@ -2279,7 +2280,7 @@ END FUNCTION dhlpyr
 
 
 SUBROUTINE sbndry(Fwdbak, Mon, Day, Date)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Force a date to a season boundary.  Does not consider

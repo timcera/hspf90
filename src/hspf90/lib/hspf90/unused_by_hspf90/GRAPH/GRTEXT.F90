@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE legndc(K, Legnds)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    INCLUDE 'CPLOT.INC'
    !
@@ -140,7 +140,7 @@ END SUBROUTINE legndc
 
 
 SUBROUTINE addtxt(Xp, Yp, Sizel, Nchr, Cpr, Ctxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -210,7 +210,7 @@ END SUBROUTINE addtxt
 
 
 SUBROUTINE matchl(Auxmax, Sizel, Pmin, Pmax, Ytype, Tics, Rmax1)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -336,7 +336,7 @@ END SUBROUTINE matchl
 
 
 SUBROUTINE pltitl(Title, Sizel, Xlen, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -478,7 +478,7 @@ END SUBROUTINE pltitl
 
 
 SUBROUTINE angtx(Xpos, Ypos, Str, Hv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -534,7 +534,7 @@ END SUBROUTINE angtx
 
 
 SUBROUTINE auxaxe(Xlen, Ylen, Alen, Sizel, Yalabl, Tics, Pmin, Pmax, Rmax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -708,7 +708,7 @@ END SUBROUTINE auxaxe
 
 
 SUBROUTINE labyax(Lbaxis, Sizel, Aux, Xpmin, Lftrt, Xlen, Ylen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -819,7 +819,7 @@ END SUBROUTINE labyax
 
 
 SUBROUTINE labxax(Lbaxis, Sizel, Xlen, Botom)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -897,7 +897,7 @@ END SUBROUTINE labxax
 
 
 FUNCTION angln(Slen, Cbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

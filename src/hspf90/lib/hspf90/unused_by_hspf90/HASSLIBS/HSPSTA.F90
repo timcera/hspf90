@@ -1,8 +1,9 @@
 !
 
 SUBROUTINE hspsta(Iopt, Nopns, Last, Count, Opn, Omcode, Optno)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -95,7 +96,7 @@ END SUBROUTINE hspsta
 
 
 SUBROUTINE hdmest(Iopt, Messfl, Sclu, Sgrp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -140,7 +141,7 @@ END SUBROUTINE hdmest
 
 
 SUBROUTINE hdmes2(Iopt, Ktyp, Occur)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -182,7 +183,7 @@ END SUBROUTINE hdmes2
 
 
 SUBROUTINE hdmes3(Iopt, Txt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -221,7 +222,7 @@ END SUBROUTINE hdmes3
 
 
 SUBROUTINE hdmesn(Iopt, Inum)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -263,9 +264,11 @@ END SUBROUTINE hdmesn
 
 
 FUNCTION ckuser()
-   USE scenmod, ONLY:updatestatus
-   USE iso_fortran_env, ONLY: INT8
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         updatestatus
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT8
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INTEGER :: ckuser
    !
    ! Local variable declarations
@@ -298,9 +301,11 @@ END FUNCTION ckuser
 
 
 SUBROUTINE updwin(Iopt, Ilen, Atxt)
-   USE scenmod, ONLY:updatestatus
-   USE iso_fortran_env, ONLY: INT8
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         updatestatus
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT8
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -370,7 +375,7 @@ END SUBROUTINE updwin
 
 
 SUBROUTINE sdelay(Hunsec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -405,8 +410,9 @@ END SUBROUTINE sdelay
 
 
 SUBROUTINE hspf_ini(Delt, Opst, Opnd, Opntab, Exupfg, Extwid)
-   USE scenmod, ONLY:sync_time
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         sync_time
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -446,9 +452,10 @@ END SUBROUTINE hspf_ini
 
 
 SUBROUTINE ext_update(Wdmsfl, Fopkey, Lopkey, Osupm)
-   USE scenmod, ONLY:m_getstring, &
+   USE scenmod, ONLY: &
+         m_getstring, &
          updatestatusx
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -459,7 +466,7 @@ SUBROUTINE ext_update(Wdmsfl, Fopkey, Lopkey, Osupm)
    !
    ! Local variable declarations
    !
-   INTEGER :: addr, arcfil, binadd, binu, c, errflg, i, iday, ihr, ilen, imin, imon, imxrc, infil,&
+   INTEGER :: addr, arcfil, binadd, binu, c, errflg, i, iday, ihr, ilen, imin, imon, imxrc, infil, &
          & iyear, offset, omcode, optno, record, retcod, varsub
    CHARACTER(256) :: arcnam, binnam, dmsg, filnam, msg
    CHARACTER(4) :: ctyp
@@ -794,8 +801,9 @@ END SUBROUTINE ext_update
 
 
 SUBROUTINE mult_update(Arcfil, Urec, Fopkey, Lopkey, Osupm, Iyear, Imon, Iday, Ihr, Imin)
-   USE scenmod, ONLY:updatestatusx
-   IMPLICIT NONE
+   USE scenmod, ONLY: &
+         updatestatusx
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

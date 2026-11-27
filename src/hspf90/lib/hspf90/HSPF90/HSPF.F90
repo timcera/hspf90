@@ -1,5 +1,5 @@
 SUBROUTINE hspf(Files, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Main routine for HSPF without file management or system dep stuff.
@@ -154,7 +154,8 @@ END SUBROUTINE hspf
 
 
 SUBROUTINE interp(Uclofg, Mkfils, Files, Emfg, Retcod)
-   IMPLICIT NONE
+   USE hspf_crintp_v1
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXBLK = 30, MAXMLK = 1000
 
@@ -163,10 +164,10 @@ SUBROUTINE interp(Uclofg, Mkfils, Files, Emfg, Retcod)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Uclofg
-   INTEGER :: Mkfils
-   INTEGER, DIMENSION(15) :: Files
-   INTEGER :: Emfg
-   INTEGER :: Retcod
+   INTEGER, INTENT(IN) :: Mkfils
+   INTEGER, INTENT(IN), DIMENSION(15) :: Files
+   INTEGER, INTENT(INOUT) :: Emfg
+   INTEGER, INTENT(INOUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UCLOFG - uci may be closed flag - 0 - leave open
@@ -183,8 +184,6 @@ SUBROUTINE interp(Uclofg, Mkfils, Files, Emfg, Retcod)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION INTERP1 + + +
-
-   INCLUDE 'CRIN1.INC'
 
    !  + + + SAVES + + +
    INTEGER, DIMENSION(12), SAVE :: ndamon
@@ -340,22 +339,27 @@ END SUBROUTINE interp
 
 
 SUBROUTINE opnblk(Sdatim, Edatim, Ndamon, Emfg, Sclu, Lkwopr, Nkwopr, Kwdopr, Runwid, Retcod)
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_interpreter_table_state, ONLY: &
+         optyp, &
+         tabnam, &
+         tabnm1
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXOSV.INC'
 
    !  + + + PURPOSE + + +
    !     Process each <operation - type> block in the run data set
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Lkwopr
-   INTEGER :: Nkwopr
-   INTEGER, DIMENSION(5) :: Sdatim
-   INTEGER, DIMENSION(5) :: Edatim
-   INTEGER, DIMENSION(12) :: Ndamon
-   INTEGER :: Emfg
-   INTEGER :: Sclu
-   CHARACTER(1), DIMENSION(Lkwopr, Nkwopr) :: Kwdopr
-   INTEGER :: Runwid
+   INTEGER, INTENT(IN), DIMENSION(5) :: Sdatim
+   INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
+   INTEGER, INTENT(IN), DIMENSION(12) :: Ndamon
+   INTEGER, INTENT(IN) :: Emfg
+   INTEGER, INTENT(INOUT) :: Sclu
+   INTEGER, INTENT(IN) :: Lkwopr
+   INTEGER, INTENT(IN) :: Nkwopr
+   CHARACTER(1), INTENT(IN), DIMENSION(Lkwopr, Nkwopr) :: Kwdopr
+   INTEGER, INTENT(INOUT) :: Runwid
    INTEGER, INTENT(IN) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -374,9 +378,6 @@ SUBROUTINE opnblk(Sdatim, Edatim, Ndamon, Emfg, Sclu, Lkwopr, Nkwopr, Kwdopr, Ru
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP2 + + +
-
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CRIN2C.INC'
 
    !  + + + SAVES + + +
 

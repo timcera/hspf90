@@ -1,18 +1,21 @@
 !
 
 SUBROUTINE prwmte(Wdmsfl, Sucifl, Dsn, Lsdat, Ledat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff, &
+         wrbuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Export timeseries data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Sucifl
-   INTEGER :: Dsn
-   INTEGER, DIMENSION(6) :: Lsdat
-   INTEGER, DIMENSION(6) :: Ledat
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, DIMENSION(6), INTENT(IN) :: Lsdat
+   INTEGER, DIMENSION(6), INTENT(IN) :: Ledat
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file
@@ -22,7 +25,6 @@ SUBROUTINE prwmte(Wdmsfl, Sucifl, Dsn, Lsdat, Ledat)
    !  LEDAT  - export end date
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -179,7 +181,8 @@ END SUBROUTINE prwmte
 
 
 SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
-   IMPLICIT NONE
+   USE hspf_table_label_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXTROW = 300, MXTLEN = MXTROW * 20
 
@@ -187,10 +190,10 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
    !  Export table datasets.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Sucifl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Dsn
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number of ANNIE message file
@@ -201,8 +204,6 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
    !  + + + PARAMETERS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTBLAB.INC'
-
    !  + + + SAVES + + +
    CHARACTER(1), DIMENSION(3), SAVE :: bk3, cstar
 
@@ -476,15 +477,15 @@ END SUBROUTINE prwmxe
 
 
 SUBROUTINE prwmde(Wdmsfl, Sucifl, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  export DLG type datasets
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
+   INTEGER, INTENT(IN) :: Wdmsfl
    INTEGER, INTENT(IN) :: Sucifl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Dsn
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -542,7 +543,7 @@ SUBROUTINE prwmde(Wdmsfl, Sucifl, Dsn)
                      & brtcod)
                IF (id == 1) THEN
                   !                 output internal number, coordinates, and name
-                  itmp = dlgbuf(1)
+                  itmp = INT(dlgbuf(1), KIND=KIND(itmp))
                   IF (bolen > 3) THEN
                      !                    read name from buffer
                      DO j = 1, 15
@@ -588,15 +589,15 @@ END SUBROUTINE prwmde
 
 
 SUBROUTINE prwmae(Wdmsfl, Sucifl, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  export attribute data
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Sucifl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Sucifl
+   INTEGER, INTENT(IN) :: Dsn
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -628,9 +629,9 @@ SUBROUTINE prwmae(Wdmsfl, Sucifl, Dsn)
    DATA cdstyp/"T", "I", "M", "E", "S", "E", "R", "I", "E", "S", "T", "A", "B", "L", "E", " ", &
          & " ", " ", " ", " ", "S", "C", "H", "E", "M", "A", "T", "I", "C", " ", "P", "R", "O", "J"&
          , &
-         &"E", "C", "T", " ", " ", " ", "V", "E", "C", "T", "O", "R", " ", " ", " ", " ", "R", "A", &
-         &"S", "T", "E", "R", " ", " ", " ", " ", "S", "P", "A", "C", "E", "-", "T", "I", "M", "E", &
-         &"A", "T", "T", "R", "I", "B", "U", "T", "E", " ", "M", "E", "S", "S", "A", "G", "E", " ", &
+         &"E", "C", "T", " ", " ", " ", "V", "E", "C", "T", "O", "R", " ", " ", " ", " ", "R", "A",&
+         &"S", "T", "E", "R", " ", " ", " ", " ", "S", "P", "A", "C", "E", "-", "T", "I", "M", "E",&
+         &"A", "T", "T", "R", "I", "B", "U", "T", "E", " ", "M", "E", "S", "S", "A", "G", "E", " ",&
          &" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "/
 
    !  + + + EXTERNALS + + +
@@ -747,17 +748,17 @@ END SUBROUTINE prwmae
 
 
 SUBROUTINE prmsae(Wdmsfl, Sucifl, Attyp, Drec, Dpos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  export attribute type question
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Sucifl
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Sucifl
    INTEGER, INTENT(IN) :: Attyp
-   INTEGER :: Drec
-   INTEGER :: Dpos
+   INTEGER, INTENT(IN) :: Drec
+   INTEGER, INTENT(IN) :: Dpos
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file

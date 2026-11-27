@@ -1,11 +1,11 @@
 SUBROUTINE zwrbuf(Ifltab, Cpath, Ihead, Nhead, Nthead, Idata, Ndata, Ntdata, Lend)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssiz_state
+   USE hec_zdssnz_state
+   USE hec_zdsslz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -214,7 +214,7 @@ SUBROUTINE zwrbuf(Ifltab, Cpath, Ihead, Nhead, Nthead, Idata, Ndata, Ntdata, Len
    RETURN
 
    200 WRITE(MUnit, 99006) Cpath(1:npath), INfo(NPpwrd + KIndat), NSize
-   99006 FORMAT(/, " -----DSS***  ZWRBUF;  Error:  Insufficient Data", " Space Allocated -----", /, &
+   99006 FORMAT(/, " -----DSS***  ZWRBUF;  Error:  Insufficient Data", " Space Allocated -----", /,&
          &" The total amount of data space allocated is less than", /, &
          &" the amount attempting to store", /, " Pathname: ", a, /, " Allocated Size:", i8, &
          &";  Current Size:", i8, /)

@@ -1,14 +1,14 @@
 SUBROUTINE zuprts(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Ndata, Nvals, Values, Jqual, Lqual, &
       & Iplan, Lerr)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSTS.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdsscz_state
+   USE hec_zdssnz_state
+   USE hec_zdsslz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   USE hec_zdssts_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

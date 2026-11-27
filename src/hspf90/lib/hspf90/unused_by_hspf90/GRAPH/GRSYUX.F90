@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE angtxa(Xpos, Ypos, Len, Str, Hv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -71,7 +71,7 @@ END SUBROUTINE angtxa
 
 
 FUNCTION anglen(Len, Cbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -133,7 +133,7 @@ END FUNCTION anglen
 
 
 SUBROUTINE prmeta(Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -157,7 +157,7 @@ END SUBROUTINE prmeta
 
 
 SUBROUTINE pcgrgt(Gpage, Gmode)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -183,7 +183,7 @@ END SUBROUTINE pcgrgt
 
 
 SUBROUTINE pcgrst(Gpage, Gmode)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -237,7 +237,7 @@ END SUBROUTINE pcgrst
 !kmf  END
 
 SUBROUTINE gsfasx(Pattrn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -283,7 +283,7 @@ END SUBROUTINE gsfasx
 
 
 SUBROUTINE gprec(Il, Ia, Rl, Ra, Sl, Lstr, Str, Mldr, Errind, Ldr, Datrec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -320,7 +320,7 @@ END SUBROUTINE gprec
 
 
 SUBROUTINE gqli(Wtype, Errind, Nlcd, Nskd, Nvld, Nchd, Npkd, Nstd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -359,7 +359,7 @@ END SUBROUTINE gqli
 
 
 SUBROUTINE gqchb(Errind, Chbx, Chby)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations

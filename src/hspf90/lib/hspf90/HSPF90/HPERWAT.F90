@@ -1,6 +1,123 @@
 SUBROUTINE ppwatr(Sdatim, Ndamon, Osvrec)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_cplpw, ONLY: &
+         agws, &
+         awc, &
+         belv, &
+         bgws, &
+         cannam, &
+         cepe, &
+         ceps, &
+         cepsc, &
+         cepscm, &
+         crdepm, &
+         crpawd, &
+         crpdat, &
+         crprdp, &
+         crpstg, &
+         day, &
+         delt, &
+         delt60, &
+         delta, &
+         fdcap, &
+         fldcap, &
+         fsmsfg, &
+         gwdatm, &
+         gwel, &
+         gwvs, &
+         hwtfg, &
+         iffcfg, &
+         ifrdfg, &
+         ifws, &
+         ifwsc, &
+         infilt, &
+         intfw, &
+         intfwm, &
+         intgrl, &
+         irawdm, &
+         irc, &
+         irchno, &
+         ircm, &
+         irdate, &
+         irdura, &
+         irpm1, &
+         irpm2, &
+         irrate, &
+         irrcf1, &
+         irrcf2, &
+         irrcf3, &
+         irrgfg, &
+         irrsrc, &
+         irrtgt, &
+         kgw, &
+         lelfac, &
+         lelv, &
+         llgws, &
+         lsno, &
+         lzetp, &
+         lzetpm, &
+         lzfrac, &
+         lzs, &
+         lzsn, &
+         melev, &
+         messu, &
+         mon, &
+         msgfl, &
+         ncanpy, &
+         ncrp, &
+         ndays, &
+         nscols, &
+         nsked, &
+         nsrows, &
+         nsur, &
+         nsurm, &
+         nxtmon, &
+         pcw, &
+         pers, &
+         pgw, &
+         pwecnt, &
+         pwpm1, &
+         pwpm2, &
+         pwpm3, &
+         pwpm5, &
+         pwst5, &
+         pwwcnt, &
+         rlzrat, &
+         rtopfg, &
+         rzws, &
+         rzwsc, &
+         selv, &
+         smsfg, &
+         snowfg, &
+         soild, &
+         soilm, &
+         srexp, &
+         srrc, &
+         suret, &
+         surs, &
+         surtab, &
+         szonfg, &
+         tgws, &
+         uelfac, &
+         uelv, &
+         ulgws, &
+         upgw, &
+         uunits, &
+         uzra, &
+         uzs, &
+         uzsn, &
+         uzsnm, &
+         vawdfg, &
+         vcrdfg, &
+         vcsfg, &
+         vifwfg, &
+         vircfg, &
+         vlefg, &
+         vnnfg, &
+         vuzfg, &
+         wiltp, &
+         wiltpt
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input for pwater section of module perlnd
@@ -19,10 +136,6 @@ SUBROUTINE ppwatr(Sdatim, Ndamon, Osvrec)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER1 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -200,7 +313,7 @@ SUBROUTINE ppwatr(Sdatim, Ndamon, Osvrec)
       tbno = 40
       nval = 6
       CALL rtable(tbno, i, nval, UUnits, rval)
-      id = rval(1)
+      id = INT(rval(1), KIND=KIND(id))
       IF (id > 0) THEN
          CAnnam(1, id) = rval(2)
          CAnnam(2, id) = rval(3)
@@ -243,7 +356,7 @@ SUBROUTINE ppwatr(Sdatim, Ndamon, Osvrec)
       nval = 7
       CALL rtable(tbno, tbsb, nval, UUnits, rval)
 
-      stabno = rval(1)
+      stabno = INT(rval(1), KIND=KIND(stabno))
       SRrc = rval(2)
       SRexp = rval(3)
       IFwsc = rval(4)
@@ -265,7 +378,7 @@ SUBROUTINE ppwatr(Sdatim, Ndamon, Osvrec)
          nval = 1
          CALL rtable(tbno, tbsb, nval, UUnits, rval)
 
-         stabno = rval(1)
+         stabno = INT(rval(1), KIND=KIND(stabno))
       END IF
    END IF
 
@@ -359,7 +472,7 @@ SUBROUTINE ppwatr(Sdatim, Ndamon, Osvrec)
       !       retrieve user-input source priority fraction
       DO i = 1, 3
          n = 2 * (i - 1) + 1
-         irrpri(i) = rval(n)
+         irrpri(i) = INT(rval(n), KIND=KIND(irrpri(i)))
          irrfrc(i) = rval(n + 1)
          !         initialize total fraction for each priority level
          irrtot(i) = 0.0
@@ -757,14 +870,15 @@ END SUBROUTINE ppwatr
 
 
 SUBROUTINE sutabl(Stabno, Delt60, Nsrows, Nscols, Surtab)
-   IMPLICIT NONE
+   USE hspf_crintp_v1
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process an FTABLE referred to in the input to the PWATER section
    !     of the PERLND module
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Stabno
+   INTEGER, INTENT(IN) :: Stabno
    REAL, INTENT(IN) :: Delt60
    INTEGER, INTENT(INOUT) :: Nsrows
    INTEGER, INTENT(INOUT) :: Nscols
@@ -779,8 +893,6 @@ SUBROUTINE sutabl(Stabno, Delt60, Nsrows, Nscols, Surtab)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION INTERP1 + + +
-
-   INCLUDE 'CRIN1.INC'
 
    !  + + + SAVES + + +
 
@@ -966,8 +1078,88 @@ END SUBROUTINE sutabl
 !     4.2(1).3
 
 SUBROUTINE pwater
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpw, ONLY: &
+         agwli, &
+         airtfg, &
+         airtfp, &
+         airtmp, &
+         alifp, &
+         cepcfp, &
+         cepsc, &
+         csnofg, &
+         datim, &
+         day, &
+         dayfg, &
+         forest, &
+         fzg, &
+         fzgl, &
+         hrfg, &
+         hwtfg, &
+         icefg, &
+         iffcfg, &
+         ifwli, &
+         ilifp, &
+         inffac, &
+         infwfp, &
+         intfw, &
+         irc, &
+         ircfp, &
+         irrdem, &
+         irrgfg, &
+         irrifp, &
+         irrinp, &
+         ivl1, &
+         lgtfp, &
+         lgtmp, &
+         llifp, &
+         lsno, &
+         lzemfp, &
+         lzetp, &
+         lzli, &
+         messu, &
+         mon, &
+         msgfl, &
+         ncanpy, &
+         ndays, &
+         nsur, &
+         nsurfp, &
+         nxtmon, &
+         packi, &
+         pet, &
+         petadj, &
+         petifp, &
+         petinp, &
+         petmax, &
+         petmin, &
+         pifp, &
+         precfp, &
+         pstfg, &
+         rainf, &
+         rnffp, &
+         rzws, &
+         rzwsc, &
+         slifp, &
+         snocfp, &
+         snocov, &
+         snowfg, &
+         supy, &
+         surli, &
+         ulifp, &
+         uzli, &
+         uzsn, &
+         uzsnfp, &
+         uzsnm, &
+         vcsfg, &
+         vifwfg, &
+         vircfg, &
+         vlefg, &
+         vnnfg, &
+         vuzfg, &
+         wyfp, &
+         wyield
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the water budget for a pervious land segment.
@@ -978,9 +1170,6 @@ SUBROUTINE pwater
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: optyp, secnam
@@ -1057,7 +1246,7 @@ SUBROUTINE pwater
             !thj            PACKI= PAD(PIFP+ IVL1)
             tsnam = "PACKI "
             opfgnm = "ICEFG "
-            CALL hreqts(PIfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam,&
+            CALL hreqts(PIfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
                   & msecnm, opfgnm, ICefg, PAcki)
          END IF
          !         the above time series are available from snow
@@ -1236,8 +1425,106 @@ END SUBROUTINE pwater
 
 
 SUBROUTINE pwatrx
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpw, ONLY: &
+         agwet, &
+         agwetp, &
+         agwi, &
+         agwli, &
+         agwo, &
+         agws, &
+         baset, &
+         basetp, &
+         cepe, &
+         cepo, &
+         ceps, &
+         cepsc, &
+         cepscm, &
+         datim, &
+         day, &
+         dayfg, &
+         dec, &
+         deepfr, &
+         delt60, &
+         fsmsfg, &
+         gwvs, &
+         ifrdfg, &
+         ifwi, &
+         ifwk1, &
+         ifwk2, &
+         ifwli, &
+         ifwo, &
+         ifws, &
+         igwi, &
+         infexp, &
+         inffac, &
+         infil, &
+         infild, &
+         infilt, &
+         intfw, &
+         intfwm, &
+         intgrl, &
+         irc, &
+         ircm, &
+         irdraw, &
+         irrapp, &
+         kgw, &
+         kvary, &
+         lsno, &
+         lsur, &
+         lzet, &
+         lzetp, &
+         lzetpm, &
+         lzfrac, &
+         lzi, &
+         lzli, &
+         lzs, &
+         lzsn, &
+         messu, &
+         mon, &
+         msgfl, &
+         ncanpy, &
+         ndays, &
+         nscols, &
+         nsrows, &
+         nsur, &
+         nsurm, &
+         nxtmon, &
+         perc, &
+         pero, &
+         pers, &
+         pet, &
+         pwecnt, &
+         rlzrat, &
+         rparm, &
+         rtopfg, &
+         slsur, &
+         smsfg, &
+         src, &
+         supy, &
+         suret, &
+         suri, &
+         surli, &
+         suro, &
+         surs, &
+         surss, &
+         surtab, &
+         taet, &
+         tgws, &
+         uzet, &
+         uzfg, &
+         uzi, &
+         uzli, &
+         uzra, &
+         uzs, &
+         uzsn, &
+         vcsfg, &
+         vifwfg, &
+         vircfg, &
+         vlefg, &
+         vnnfg, &
+         watdif, &
+         watin
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the water budget for a pervious land segment.
@@ -1248,9 +1535,6 @@ SUBROUTINE pwatrx
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1276,7 +1560,7 @@ SUBROUTINE pwatrx
    !  + + + END SPECIFICATIONS + + +
 
    !     simulate interception
-   CALL icept(VCsfg, DAyfg, CEpscm, MOn, NXtmon, DAy, NDays, SUpy, IRrapp(1), NCanpy, CEpsc, CEps,&
+   CALL icept(VCsfg, DAyfg, CEpscm, MOn, NXtmon, DAy, NDays, SUpy, IRrapp(1), NCanpy, CEpsc, CEps, &
          & CEpo)
 
    !     surface inflow is the sum of interception outflow and surface
@@ -1319,9 +1603,9 @@ SUBROUTINE pwatrx
    IF (SMsfg == 1) THEN
       !       simulate behavior of water on the land surface - surface
       !       detention, infiltration, interflow input, surface outflow
-      CALL surfac(lzrat, INfilt, INfexp, INffac, INfild, FSmsfg, DAyfg, VNnfg, NSurm, LSur, SLsur,&
+      CALL surfac(lzrat, INfilt, INfexp, INffac, INfild, FSmsfg, DAyfg, VNnfg, NSurm, LSur, SLsur, &
             & VIfwfg, INtfwm, msupy, UZsn, UZs, DElt60, UZra, INtgrl, RTopfg, UZfg, MOn, &
-            & NXtmon, DAy, NDays, LSno, MEssu, MSgfl, DAtim, NSrows, NScols, SUrtab, DEc, SRc,&
+            & NXtmon, DAy, NDays, LSno, MEssu, MSgfl, DAtim, NSrows, NScols, SUrtab, DEc, SRc, &
             & NSur, INtfw, SUrs, PWecnt(1), PWecnt(2), INfil, UZi, IFwi, SUro)
 
    ELSE
@@ -1374,8 +1658,123 @@ END SUBROUTINE pwatrx
 
 
 SUBROUTINE pwahwt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpw, ONLY: &
+         agwet, &
+         agwetp, &
+         agwi, &
+         agwli, &
+         agwo, &
+         agws, &
+         baset, &
+         basetp, &
+         bgws, &
+         cepe, &
+         cepo, &
+         ceps, &
+         cepsc, &
+         cepscm, &
+         datim, &
+         day, &
+         dayfg, &
+         dec, &
+         deepfr, &
+         delt60, &
+         delta, &
+         fsmsfg, &
+         gwel, &
+         gwvs, &
+         ifrdfg, &
+         ifwi, &
+         ifwk1, &
+         ifwk2, &
+         ifwli, &
+         ifwo, &
+         ifws, &
+         ifwsc, &
+         igwi, &
+         infexp, &
+         inffac, &
+         infil, &
+         infild, &
+         infilt, &
+         intfw, &
+         intfwm, &
+         intgrl, &
+         irc, &
+         ircm, &
+         irdraw, &
+         irrapp, &
+         kgw, &
+         kvary, &
+         lelfac, &
+         lelv, &
+         llgws, &
+         lsno, &
+         lsur, &
+         lzet, &
+         lzetp, &
+         lzetpm, &
+         lzfrac, &
+         lzi, &
+         lzli, &
+         lzs, &
+         lzsn, &
+         messu, &
+         mon, &
+         msgfl, &
+         ncanpy, &
+         ndays, &
+         nscols, &
+         nsrows, &
+         nsur, &
+         nsurm, &
+         nxtmon, &
+         pcw, &
+         perc, &
+         pero, &
+         pers, &
+         pet, &
+         pgw, &
+         pwecnt, &
+         rlzrat, &
+         rparm, &
+         rtopfg, &
+         selv, &
+         slsur, &
+         smsfg, &
+         src, &
+         srexp, &
+         srrc, &
+         supy, &
+         suret, &
+         suri, &
+         surli, &
+         suro, &
+         surs, &
+         surss, &
+         surtab, &
+         taet, &
+         tgws, &
+         uelfac, &
+         uelv, &
+         ulgws, &
+         upgw, &
+         uzet, &
+         uzfg, &
+         uzi, &
+         uzli, &
+         uzra, &
+         uzs, &
+         uzsn, &
+         vcsfg, &
+         vifwfg, &
+         vircfg, &
+         vlefg, &
+         vnnfg, &
+         vuzfg, &
+         watdif, &
+         watin
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the water budget for a pervious land segment
@@ -1387,9 +1786,6 @@ SUBROUTINE pwahwt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -1482,7 +1878,7 @@ SUBROUTINE pwahwt
    END IF
 
    !     simulate interception
-   CALL icept(VCsfg, DAyfg, CEpscm, MOn, NXtmon, DAy, NDays, SUpy, IRrapp(1), NCanpy, CEpsc, CEps,&
+   CALL icept(VCsfg, DAyfg, CEpscm, MOn, NXtmon, DAy, NDays, SUpy, IRrapp(1), NCanpy, CEpsc, CEps, &
          & CEpo)
 
    !     surface inflow is the sum of interception outflow and surface
@@ -1549,8 +1945,8 @@ SUBROUTINE pwahwt
    IF (AGws < 0) AGws = 0.0
 
    !     simulate surface runoff
-   CALL surohw(RTopfg, FSmsfg, DAyfg, VNnfg, MOn, NXtmon, DAy, NDays, SRrc, SRexp, NSrows, NScols,&
-         & SUrtab, NSurm, LSur, SLsur, psur, DElt60, MEssu, MSgfl, LSno, PWecnt(2), NSur, DEc,&
+   CALL surohw(RTopfg, FSmsfg, DAyfg, VNnfg, MOn, NXtmon, DAy, NDays, SRrc, SRexp, NSrows, NScols, &
+         & SUrtab, NSurm, LSur, SLsur, psur, DElt60, MEssu, MSgfl, LSno, PWecnt(2), NSur, DEc, &
          & SRc, SUrs, SUro)
 
    !     simulate upper zone behavior
@@ -1608,26 +2004,26 @@ END SUBROUTINE pwahwt
 
 SUBROUTINE dsphwt(Imin, Imax, Ratio, Msupy, Uzsn, Uzs, Uzra, Intgrl, Uzfg, Lsno, Messu, Msgfl, &
       & Datim, Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Dispose of moisture supply on the land segment.
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Imin
-   REAL :: Imax
+   REAL, INTENT(IN) :: Imin
+   REAL, INTENT(IN) :: Imax
    REAL, INTENT(IN) :: Ratio
-   REAL :: Msupy
-   REAL :: Uzsn
-   REAL :: Uzs
-   REAL, DIMENSION(10) :: Uzra
-   REAL, DIMENSION(10) :: Intgrl
+   REAL, INTENT(IN) :: Msupy
+   REAL, INTENT(IN) :: Uzsn
+   REAL, INTENT(IN) :: Uzs
+   REAL, INTENT(IN), DIMENSION(10) :: Uzra
+   REAL, INTENT(IN), DIMENSION(10) :: Intgrl
    INTEGER, INTENT(IN) :: Uzfg
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Ecnt1
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(INOUT) :: Ecnt1
    REAL, INTENT(OUT) :: Infil
    REAL, INTENT(INOUT) :: Uzi
    REAL, INTENT(OUT) :: Ifwi
@@ -1733,30 +2129,30 @@ SUBROUTINE dsphwt(Imin, Imax, Ratio, Msupy, Uzsn, Uzs, Uzra, Intgrl, Uzfg, Lsno,
 END SUBROUTINE dsphwt
 
 
-SUBROUTINE evaphw(Pet, Basetp, Uzsn, Agwetp, Kvary, Dayfg, Vlefg, Lzetpm, Mon, Nxtmon, Day, Ndays,&
+SUBROUTINE evaphw(Pet, Basetp, Uzsn, Agwetp, Kvary, Dayfg, Vlefg, Lzetpm, Mon, Nxtmon, Day, Ndays, &
       & Lzsn, Delt60, Ulgws, Llgws, Selv, Uelv, Lelv, Upgw, Pgw, Ifws, Ncanpy, Agwo, &
-      & Ceps, Uzs, Agws, Tgws, Gwvs, Lzetp, Rparm, Lzs, Surs, Gwel, Rempet, Taet, Baset,&
+      & Ceps, Uzs, Agws, Tgws, Gwvs, Lzetp, Rparm, Lzs, Surs, Gwel, Rempet, Taet, Baset, &
       & Cepe, Uzet, Agwet, Lzet, Suret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate evapotranspiration (ET) for high water table conditions.
 
    !  + + + DUMMY ARGUMENTS + + +
    REAL, INTENT(IN) :: Pet
-   REAL :: Basetp
-   REAL :: Uzsn
-   REAL :: Agwetp
-   REAL :: Kvary
-   INTEGER :: Dayfg
-   INTEGER :: Vlefg
-   REAL, DIMENSION(12) :: Lzetpm
-   INTEGER :: Mon
-   INTEGER :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
-   REAL :: Lzsn
-   REAL :: Delt60
+   REAL, INTENT(IN) :: Basetp
+   REAL, INTENT(IN) :: Uzsn
+   REAL, INTENT(IN) :: Agwetp
+   REAL, INTENT(IN) :: Kvary
+   INTEGER, INTENT(IN) :: Dayfg
+   INTEGER, INTENT(IN) :: Vlefg
+   REAL, INTENT(IN), DIMENSION(12) :: Lzetpm
+   INTEGER, INTENT(IN) :: Mon
+   INTEGER, INTENT(IN) :: Nxtmon
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
+   REAL, INTENT(IN) :: Lzsn
+   REAL, INTENT(IN) :: Delt60
    REAL, INTENT(IN) :: Ulgws
    REAL, INTENT(IN) :: Llgws
    REAL, INTENT(IN) :: Selv
@@ -1765,26 +2161,26 @@ SUBROUTINE evaphw(Pet, Basetp, Uzsn, Agwetp, Kvary, Dayfg, Vlefg, Lzetpm, Mon, N
    REAL, INTENT(IN) :: Upgw
    REAL, INTENT(IN) :: Pgw
    REAL, INTENT(IN) :: Ifws
-   INTEGER :: Ncanpy
-   REAL :: Agwo
-   REAL, DIMENSION(5) :: Ceps
-   REAL :: Uzs
+   INTEGER, INTENT(IN) :: Ncanpy
+   REAL, INTENT(INOUT) :: Agwo
+   REAL, INTENT(INOUT), DIMENSION(5) :: Ceps
+   REAL, INTENT(INOUT) :: Uzs
    REAL, INTENT(INOUT) :: Agws
    REAL, INTENT(INOUT) :: Tgws
-   REAL :: Gwvs
-   REAL :: Lzetp
-   REAL :: Rparm
-   REAL :: Lzs
-   REAL :: Surs
+   REAL, INTENT(INOUT) :: Gwvs
+   REAL, INTENT(INOUT) :: Lzetp
+   REAL, INTENT(INOUT) :: Rparm
+   REAL, INTENT(INOUT) :: Lzs
+   REAL, INTENT(INOUT) :: Surs
    REAL, INTENT(INOUT) :: Gwel
    REAL, INTENT(INOUT) :: Rempet
    REAL, INTENT(INOUT) :: Taet
-   REAL :: Baset
-   REAL, DIMENSION(5) :: Cepe
-   REAL :: Uzet
+   REAL, INTENT(INOUT) :: Baset
+   REAL, INTENT(INOUT), DIMENSION(5) :: Cepe
+   REAL, INTENT(INOUT) :: Uzet
    REAL, INTENT(INOUT) :: Agwet
-   REAL :: Lzet
-   REAL :: Suret
+   REAL, INTENT(INOUT) :: Lzet
+   REAL, INTENT(INOUT) :: Suret
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     PET    - potential evaporation
@@ -1964,7 +2360,7 @@ END SUBROUTINE evaphw
 
 
 SUBROUTINE evsur(Surs, Rempet, Taet, Suret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate evaporation from surface detention storage
@@ -2027,7 +2423,7 @@ END SUBROUTINE evsur
 
 SUBROUTINE intfhw(Dayfg, Vircfg, Ircm, Mon, Nxtmon, Day, Ndays, Delt60, Ifwli, Ulgws, Llgws, &
       & Ifwsc, Ifwi0, Irc, Ifwk1, Ifwk2, Ifwi, Ifws, Uzs, Tgws, Psur, Ifwo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate interflow in high water table conditions.
@@ -2035,11 +2431,11 @@ SUBROUTINE intfhw(Dayfg, Vircfg, Ircm, Mon, Nxtmon, Day, Ndays, Delt60, Ifwli, U
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vircfg
-   REAL, DIMENSION(12) :: Ircm
+   REAL, INTENT(IN), DIMENSION(12) :: Ircm
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(IN) :: Delt60
    REAL, INTENT(IN) :: Ifwli
    REAL, INTENT(IN) :: Ulgws
@@ -2113,7 +2509,7 @@ SUBROUTINE intfhw(Dayfg, Vircfg, Ircm, Mon, Nxtmon, Day, Ndays, Delt60, Ifwli, U
 
       !       derive parameters used in routing
       dummy = 24.0 / Delt60
-      kifw = -alog(Irc) / dummy
+      kifw = -log(Irc) / dummy
       Ifwk2 = 1.0 - exp(-kifw)
       Ifwk1 = 1.0 - (Ifwk2 / kifw)
    END IF
@@ -2174,7 +2570,7 @@ END SUBROUTINE intfhw
 SUBROUTINE surfhw(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vifwfg, Intfwm, Msupy, &
       & Uzsn, Uzs, Uzra, Intgrl, Uzfg, Mon, Nxtmon, Day, Ndays, Lsno, Messu, Msgfl, &
       & Datim, Intfw, Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Distribute the water available for infiltration and runoff -
@@ -2189,28 +2585,28 @@ SUBROUTINE surfhw(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vifwfg, 
    INTEGER, INTENT(IN) :: Fsmsfg
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vifwfg
-   REAL, DIMENSION(12) :: Intfwm
-   REAL :: Msupy
-   REAL :: Uzsn
-   REAL :: Uzs
-   REAL, DIMENSION(10) :: Uzra
-   REAL, DIMENSION(10) :: Intgrl
-   INTEGER :: Uzfg
+   REAL, INTENT(IN), DIMENSION(12) :: Intfwm
+   REAL, INTENT(IN) :: Msupy
+   REAL, INTENT(IN) :: Uzsn
+   REAL, INTENT(IN) :: Uzs
+   REAL, INTENT(IN), DIMENSION(10) :: Uzra
+   REAL, INTENT(IN), DIMENSION(10) :: Intgrl
+   INTEGER, INTENT(IN) :: Uzfg
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
    REAL, INTENT(INOUT) :: Intfw
-   INTEGER :: Ecnt1
-   REAL :: Infil
-   REAL :: Uzi
-   REAL :: Ifwi
-   REAL :: Psur
-   REAL :: Uzfrac
+   INTEGER, INTENT(INOUT) :: Ecnt1
+   REAL, INTENT(OUT) :: Infil
+   REAL, INTENT(INOUT) :: Uzi
+   REAL, INTENT(OUT) :: Ifwi
+   REAL, INTENT(INOUT) :: Psur
+   REAL, INTENT(INOUT) :: Uzfrac
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LZRAT  - ???
@@ -2297,7 +2693,7 @@ SUBROUTINE surfhw(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vifwfg, 
    IF (ratio <= 1.0) ratio = 1.0001
 
    !     determine what happens to the moisture supply
-   CALL dsphwt(imin, imax, ratio, Msupy, Uzsn, Uzs, Uzra, Intgrl, Uzfg, Lsno, Messu, Msgfl, Datim,&
+   CALL dsphwt(imin, imax, ratio, Msupy, Uzsn, Uzs, Uzra, Intgrl, Uzfg, Lsno, Messu, Msgfl, Datim, &
          & Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
 
 END SUBROUTINE surfhw
@@ -2306,37 +2702,37 @@ END SUBROUTINE surfhw
 SUBROUTINE surohw(Rtopfg, Fsmsfg, Dayfg, Vnnfg, Mon, Nxtmon, Day, Ndays, Srrc, Srexp, Nsrows, &
       & Nscols, Surtab, Nsurm, Lsur, Slsur, Psur, Delt60, Messu, Msgfl, Lsno, Ecnt2, &
       & Nsur, Dec, Src, Surs, Suro)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate surface runoff in high water table conditions.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Rtopfg
+   INTEGER, INTENT(IN) :: Rtopfg
    INTEGER, INTENT(IN) :: Fsmsfg
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vnnfg
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(IN) :: Srrc
    REAL, INTENT(IN) :: Srexp
-   INTEGER :: Nsrows
-   INTEGER :: Nscols
-   REAL, DIMENSION(100) :: Surtab
-   REAL, DIMENSION(12) :: Nsurm
+   INTEGER, INTENT(IN) :: Nsrows
+   INTEGER, INTENT(IN) :: Nscols
+   REAL, INTENT(IN), DIMENSION(100) :: Surtab
+   REAL, INTENT(IN), DIMENSION(12) :: Nsurm
    REAL, INTENT(IN) :: Lsur
    REAL, INTENT(IN) :: Slsur
-   REAL :: Psur
-   REAL :: Delt60
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Lsno
-   INTEGER :: Ecnt2
+   REAL, INTENT(IN) :: Psur
+   REAL, INTENT(IN) :: Delt60
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(INOUT) :: Ecnt2
    REAL, INTENT(INOUT) :: Nsur
-   REAL :: Dec
-   REAL :: Src
+   REAL, INTENT(INOUT) :: Dec
+   REAL, INTENT(INOUT) :: Src
    REAL, INTENT(INOUT) :: Surs
    REAL, INTENT(INOUT) :: Suro
 
@@ -2396,7 +2792,7 @@ SUBROUTINE surohw(Rtopfg, Fsmsfg, Dayfg, Vnnfg, Mon, Nxtmon, Day, Ndays, Srrc, S
       !       power function method
       !?!is this correct (should surs=psur), and if so, should next option be same?
       Surs = Psur
-      ksrrc = -alog(Srrc) * Delt60 / 24.0
+      ksrrc = -log(Srrc) * Delt60 / 24.0
       Suro = (Surs**(Srexp)) * (1.0 - exp(-ksrrc))
       Surs = Surs - Suro
    ELSE IF (Rtopfg == 3) THEN
@@ -2427,7 +2823,7 @@ END SUBROUTINE surohw
 
 
 SUBROUTINE suroft(Nsrows, Nscols, Surtab, Surs, Suro)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute surface runoff using ftable method.
@@ -2504,21 +2900,21 @@ END SUBROUTINE suroft
 
 
 SUBROUTINE adjgwe(Datim, Lsno, Messu, Msgfl, Pcw, Pgw, Upgw, Ulgws, Llgws, Uzlim, Lzlim, Selv, &
-      & Uelv, Lelv, Ifwsc, Uzsn, Uzca, Lzsn, Tgws0, Uprgn, Lowrgn, Uelfac, Lelfac, Surs,&
+      & Uelv, Lelv, Ifwsc, Uzsn, Uzca, Lzsn, Tgws0, Uprgn, Lowrgn, Uelfac, Lelfac, Surs, &
       & Ifws, Uzs, Lzs, Agws, Tgws, Gwel)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Adjust gw elevation based on updated storages, etc.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
    REAL, INTENT(IN) :: Pcw
    REAL, INTENT(IN) :: Pgw
-   REAL :: Upgw
+   REAL, INTENT(IN) :: Upgw
    REAL, INTENT(IN) :: Ulgws
    REAL, INTENT(IN) :: Llgws
    REAL, INTENT(IN) :: Uzlim
@@ -2526,14 +2922,14 @@ SUBROUTINE adjgwe(Datim, Lsno, Messu, Msgfl, Pcw, Pgw, Upgw, Ulgws, Llgws, Uzlim
    REAL, INTENT(IN) :: Selv
    REAL, INTENT(IN) :: Uelv
    REAL, INTENT(IN) :: Lelv
-   REAL :: Ifwsc
-   REAL :: Uzsn
-   REAL :: Uzca
+   REAL, INTENT(IN) :: Ifwsc
+   REAL, INTENT(IN) :: Uzsn
+   REAL, INTENT(IN) :: Uzca
    REAL, INTENT(IN) :: Lzsn
    REAL, INTENT(IN) :: Tgws0
    LOGICAL, INTENT(IN) :: Uprgn
    LOGICAL, INTENT(IN) :: Lowrgn
-   REAL :: Uelfac
+   REAL, INTENT(IN) :: Uelfac
    REAL, INTENT(IN) :: Lelfac
    REAL, INTENT(INOUT) :: Surs
    REAL, INTENT(INOUT) :: Ifws
@@ -2797,7 +3193,7 @@ END SUBROUTINE adjgwe
 
 
 SUBROUTINE uzgwdr(Dgws, Ifwsc, Upgw, Uzca, Uzsn, Uelfac, Uzs, Ifws, Agws, Tgws)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Distribute a negative change in agws between uzs, ifws and agws.
@@ -2873,7 +3269,7 @@ END SUBROUTINE uzgwdr
 
 
 SUBROUTINE uzgwrs(Dgws, Ifwsc, Upgw, Uzca, Uzsn, Uelfac, Uzs, Ifws, Agws, Tgws)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Distribute increase in agws between uzs and ifws.
@@ -2947,40 +3343,40 @@ END SUBROUTINE uzgwrs
 SUBROUTINE dispos(Imin, Imax, Ratio, Msupy, Uzsn, Uzs, Delt60, Dec, Src, Uzra, Intgrl, Rtopfg, &
       & Uzfg, Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Surs, Ecnt1, Ecnt2, &
       & Infil, Uzi, Ifwi, Suro)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Dispose of moisture supply on either an individual block of
    !     the land segment or on an entire land segment.
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Imin
-   REAL :: Imax
+   REAL, INTENT(IN) :: Imin
+   REAL, INTENT(IN) :: Imax
    REAL, INTENT(IN) :: Ratio
-   REAL :: Msupy
-   REAL :: Uzsn
-   REAL :: Uzs
-   REAL :: Delt60
-   REAL :: Dec
-   REAL :: Src
-   REAL, DIMENSION(10) :: Uzra
-   REAL, DIMENSION(10) :: Intgrl
-   INTEGER :: Rtopfg
+   REAL, INTENT(IN) :: Msupy
+   REAL, INTENT(IN) :: Uzsn
+   REAL, INTENT(IN) :: Uzs
+   REAL, INTENT(IN) :: Delt60
+   REAL, INTENT(IN) :: Dec
+   REAL, INTENT(IN) :: Src
+   REAL, INTENT(IN), DIMENSION(10) :: Uzra
+   REAL, INTENT(IN), DIMENSION(10) :: Intgrl
+   INTEGER, INTENT(IN) :: Rtopfg
    INTEGER, INTENT(IN) :: Uzfg
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Nsrows
-   INTEGER :: Nscols
-   REAL, DIMENSION(100) :: Surtab
-   REAL :: Surs
-   INTEGER :: Ecnt1
-   INTEGER :: Ecnt2
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Nsrows
+   INTEGER, INTENT(IN) :: Nscols
+   REAL, INTENT(IN), DIMENSION(100) :: Surtab
+   REAL, INTENT(INOUT) :: Surs
+   INTEGER, INTENT(INOUT) :: Ecnt1
+   INTEGER, INTENT(INOUT) :: Ecnt2
    REAL, INTENT(OUT) :: Infil
    REAL, INTENT(INOUT) :: Uzi
    REAL, INTENT(OUT) :: Ifwi
-   REAL :: Suro
+   REAL, INTENT(INOUT) :: Suro
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IMIN   - ???
@@ -3105,7 +3501,7 @@ END SUBROUTINE dispos
 
 
 SUBROUTINE divisn(Min, Max, Msupy, Over, Under)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine the divisions of the quantities of the moisture supply
@@ -3165,7 +3561,7 @@ END SUBROUTINE divisn
 
 
 SUBROUTINE etagw(Agwetp, Kvary, Rempet, Agws, Taet, Gwvs, Agwet)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate ET from active groundwater storage.
@@ -3255,7 +3651,7 @@ END SUBROUTINE etagw
 
 
 SUBROUTINE etbase(Basetp, Agwo, Rempet, Taet, Baset)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate ET from baseflow.
@@ -3319,7 +3715,7 @@ END SUBROUTINE etbase
 
 SUBROUTINE etlzon(Dayfg, Vlefg, Mon, Day, Lzetpm, Nxtmon, Ndays, Lzsn, Delt60, Lzetp, Rempet, &
       & Rparm, Lzs, Taet, Lzet)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate ET from the lower zone.
@@ -3328,10 +3724,10 @@ SUBROUTINE etlzon(Dayfg, Vlefg, Mon, Day, Lzetpm, Nxtmon, Ndays, Lzsn, Delt60, L
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vlefg
    INTEGER, INTENT(IN) :: Mon
-   INTEGER :: Day
-   REAL, DIMENSION(12) :: Lzetpm
+   INTEGER, INTENT(IN) :: Day
+   REAL, INTENT(IN), DIMENSION(12) :: Lzetpm
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(IN) :: Lzsn
    REAL, INTENT(IN) :: Delt60
    REAL, INTENT(INOUT) :: Lzetp
@@ -3472,17 +3868,17 @@ END SUBROUTINE etlzon
 
 
 SUBROUTINE etuzon(Uzsn, Rempet, Uzs, Taet, Uzet)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate ET from the upper zone
 
    !  + + + DUMMY ARGUMENTS + + +
-   REAL :: Uzsn
+   REAL, INTENT(IN) :: Uzsn
    REAL, INTENT(INOUT) :: Rempet
-   REAL :: Uzs
+   REAL, INTENT(INOUT) :: Uzs
    REAL, INTENT(INOUT) :: Taet
-   REAL :: Uzet
+   REAL, INTENT(INOUT) :: Uzet
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UZSN   - upper zone nominal storage
@@ -3520,7 +3916,7 @@ END SUBROUTINE etuzon
 
 
 SUBROUTINE etuzs(Uzsn, Rempet, Uzs, Uzet)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This is a subsidiary subroutine for computing upper zone ET.
@@ -3588,45 +3984,45 @@ END SUBROUTINE etuzs
 SUBROUTINE evapt(Pet, Basetp, Uzsn, Agwetp, Kvary, Dayfg, Vlefg, Lzetpm, Mon, Nxtmon, Day, Ndays, &
       & Lzsn, Delt60, Rtopfg, Ncanpy, Agwo, Ceps, Uzs, Agws, Gwvs, Lzetp, Rparm, Lzs, &
       & Surs, Rempet, Taet, Baset, Cepe, Uzet, Agwet, Lzet, Suret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate evapotranspiration (ET)
 
    !  + + + DUMMY ARGUMENTS + + +
    REAL, INTENT(IN) :: Pet
-   REAL :: Basetp
-   REAL :: Uzsn
-   REAL :: Agwetp
-   REAL :: Kvary
-   INTEGER :: Dayfg
-   INTEGER :: Vlefg
-   REAL, DIMENSION(12) :: Lzetpm
-   INTEGER :: Mon
-   INTEGER :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
-   REAL :: Lzsn
-   REAL :: Delt60
+   REAL, INTENT(IN) :: Basetp
+   REAL, INTENT(IN) :: Uzsn
+   REAL, INTENT(IN) :: Agwetp
+   REAL, INTENT(IN) :: Kvary
+   INTEGER, INTENT(IN) :: Dayfg
+   INTEGER, INTENT(IN) :: Vlefg
+   REAL, INTENT(IN), DIMENSION(12) :: Lzetpm
+   INTEGER, INTENT(IN) :: Mon
+   INTEGER, INTENT(IN) :: Nxtmon
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
+   REAL, INTENT(IN) :: Lzsn
+   REAL, INTENT(IN) :: Delt60
    INTEGER, INTENT(IN) :: Rtopfg
-   INTEGER :: Ncanpy
-   REAL :: Agwo
-   REAL, DIMENSION(5) :: Ceps
-   REAL :: Uzs
-   REAL :: Agws
-   REAL :: Gwvs
-   REAL :: Lzetp
-   REAL :: Rparm
-   REAL :: Lzs
-   REAL :: Surs
+   INTEGER, INTENT(IN) :: Ncanpy
+   REAL, INTENT(INOUT) :: Agwo
+   REAL, INTENT(INOUT), DIMENSION(5) :: Ceps
+   REAL, INTENT(INOUT) :: Uzs
+   REAL, INTENT(INOUT) :: Agws
+   REAL, INTENT(INOUT) :: Gwvs
+   REAL, INTENT(INOUT) :: Lzetp
+   REAL, INTENT(INOUT) :: Rparm
+   REAL, INTENT(INOUT) :: Lzs
+   REAL, INTENT(INOUT) :: Surs
    REAL, INTENT(INOUT) :: Rempet
-   REAL :: Taet
-   REAL :: Baset
-   REAL, DIMENSION(5) :: Cepe
-   REAL :: Uzet
-   REAL :: Agwet
-   REAL :: Lzet
-   REAL :: Suret
+   REAL, INTENT(INOUT) :: Taet
+   REAL, INTENT(INOUT) :: Baset
+   REAL, INTENT(INOUT), DIMENSION(5) :: Cepe
+   REAL, INTENT(INOUT) :: Uzet
+   REAL, INTENT(INOUT) :: Agwet
+   REAL, INTENT(INOUT) :: Lzet
+   REAL, INTENT(INOUT) :: Suret
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     PET    - ???
@@ -3746,7 +4142,7 @@ END SUBROUTINE evapt
 
 
 SUBROUTINE evicep(Ncanpy, Ceps, Rempet, Taet, Cepe)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate evaporation from interception storage.
@@ -3815,7 +4211,7 @@ END SUBROUTINE evicep
 
 
 SUBROUTINE gwater(Deepfr, Gwi, Kvary, Dayfg, Kgw, Agwli, Gwirr, Agws, Gwvs, Igwi, Agwi, Agwo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate groundwater behavior.
@@ -3954,9 +4350,9 @@ SUBROUTINE gwater(Deepfr, Gwi, Kvary, Dayfg, Kgw, Agwli, Gwirr, Agws, Gwvs, Igwi
 END SUBROUTINE gwater
 
 
-SUBROUTINE icept(Vcsfg, Dayfg, Cepscm, Mon, Nxtmon, Day, Ndays, Supy, Irrcep, Ncanpy, Cepsc, Ceps,&
+SUBROUTINE icept(Vcsfg, Dayfg, Cepscm, Mon, Nxtmon, Day, Ndays, Supy, Irrcep, Ncanpy, Cepsc, Ceps, &
       & Cepo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate the interception of moisture by vegetal or other
@@ -3965,11 +4361,11 @@ SUBROUTINE icept(Vcsfg, Dayfg, Cepscm, Mon, Nxtmon, Day, Ndays, Supy, Irrcep, Nc
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Vcsfg
    INTEGER, INTENT(IN) :: Dayfg
-   REAL, DIMENSION(12, 5) :: Cepscm
+   REAL, INTENT(IN), DIMENSION(12, 5) :: Cepscm
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(IN) :: Supy
    REAL, INTENT(IN) :: Irrcep
    INTEGER, INTENT(IN) :: Ncanpy
@@ -4047,7 +4443,7 @@ END SUBROUTINE icept
 
 SUBROUTINE intflw(Dayfg, Vircfg, Ircm, Mon, Nxtmon, Day, Ndays, Delt60, Ifwi, Ifwli, Irc, Ifwk1, &
       & Ifwk2, Ifws, Uzs, Ifwo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate interflow.
@@ -4055,11 +4451,11 @@ SUBROUTINE intflw(Dayfg, Vircfg, Ircm, Mon, Nxtmon, Day, Ndays, Delt60, Ifwi, If
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vircfg
-   REAL, DIMENSION(12) :: Ircm
+   REAL, INTENT(IN), DIMENSION(12) :: Ircm
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
    REAL, INTENT(IN) :: Delt60
    REAL, INTENT(IN) :: Ifwi
    REAL, INTENT(IN) :: Ifwli
@@ -4121,7 +4517,7 @@ SUBROUTINE intflw(Dayfg, Vircfg, Ircm, Mon, Nxtmon, Day, Ndays, Delt60, Ifwi, If
 
       !       derive parameters used in routing
       dummy = 24.0 / Delt60
-      kifw = -alog(Irc) / dummy
+      kifw = -log(Irc) / dummy
       Ifwk2 = 1.0 - exp(-kifw)
       Ifwk1 = 1.0 - (Ifwk2 / kifw)
    END IF
@@ -4145,7 +4541,7 @@ END SUBROUTINE intflw
 
 
 SUBROUTINE lzone(Iperc, Lzirr, Lzrat, Ifrdfg, Lzfrac, Lzs, Rlzrat, Lzi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate lower zone behavior.
@@ -4233,7 +4629,7 @@ END SUBROUTINE lzone
 
 
 SUBROUTINE proute(Psur, Rtopfg, Delt60, Dec, Src, Messu, Msgfl, Lsno, Surs, Ecnt2, Suro)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Determine how much potential surface detention (PSUR) runs
@@ -4245,11 +4641,11 @@ SUBROUTINE proute(Psur, Rtopfg, Delt60, Dec, Src, Messu, Msgfl, Lsno, Surs, Ecnt
    REAL, INTENT(IN) :: Delt60
    REAL, INTENT(IN) :: Dec
    REAL, INTENT(IN) :: Src
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN) :: Lsno
    REAL, INTENT(INOUT) :: Surs
-   INTEGER :: Ecnt2
+   INTEGER, INTENT(INOUT) :: Ecnt2
    REAL, INTENT(INOUT) :: Suro
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -4412,11 +4808,11 @@ SUBROUTINE proute(Psur, Rtopfg, Delt60, Dec, Src, Messu, Msgfl, Lsno, Surs, Ecnt
 END SUBROUTINE proute
 
 
-SUBROUTINE surfac(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vnnfg, Nsurm, Lsur, Slsur,&
+SUBROUTINE surfac(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vnnfg, Nsurm, Lsur, Slsur, &
       & Vifwfg, Intfwm, Msupy, Uzsn, Uzs, Delt60, Uzra, Intgrl, Rtopfg, Uzfg, Mon, &
-      & Nxtmon, Day, Ndays, Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Dec, Src,&
+      & Nxtmon, Day, Ndays, Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Dec, Src, &
       & Nsur, Intfw, Surs, Ecnt1, Ecnt2, Infil, Uzi, Ifwi, Suro)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Distribute the water available for infiltration and runoff -
@@ -4431,41 +4827,41 @@ SUBROUTINE surfac(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vnnfg, N
    INTEGER, INTENT(IN) :: Fsmsfg
    INTEGER, INTENT(IN) :: Dayfg
    INTEGER, INTENT(IN) :: Vnnfg
-   REAL, DIMENSION(12) :: Nsurm
+   REAL, INTENT(IN), DIMENSION(12) :: Nsurm
    REAL, INTENT(IN) :: Lsur
    REAL, INTENT(IN) :: Slsur
    INTEGER, INTENT(IN) :: Vifwfg
-   REAL, DIMENSION(12) :: Intfwm
-   REAL :: Msupy
-   REAL :: Uzsn
-   REAL :: Uzs
-   REAL :: Delt60
-   REAL, DIMENSION(10) :: Uzra
-   REAL, DIMENSION(10) :: Intgrl
-   INTEGER :: Rtopfg
-   INTEGER :: Uzfg
+   REAL, INTENT(IN), DIMENSION(12) :: Intfwm
+   REAL, INTENT(IN) :: Msupy
+   REAL, INTENT(IN) :: Uzsn
+   REAL, INTENT(IN) :: Uzs
+   REAL, INTENT(IN) :: Delt60
+   REAL, INTENT(IN), DIMENSION(10) :: Uzra
+   REAL, INTENT(IN), DIMENSION(10) :: Intgrl
+   INTEGER, INTENT(IN) :: Rtopfg
+   INTEGER, INTENT(IN) :: Uzfg
    INTEGER, INTENT(IN) :: Mon
    INTEGER, INTENT(IN) :: Nxtmon
-   INTEGER :: Day
-   INTEGER :: Ndays
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Nsrows
-   INTEGER :: Nscols
-   REAL, DIMENSION(100) :: Surtab
-   REAL :: Dec
-   REAL :: Src
+   INTEGER, INTENT(IN) :: Day
+   INTEGER, INTENT(IN) :: Ndays
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(IN) :: Nsrows
+   INTEGER, INTENT(IN) :: Nscols
+   REAL, INTENT(IN), DIMENSION(100) :: Surtab
+   REAL, INTENT(INOUT) :: Dec
+   REAL, INTENT(INOUT) :: Src
    REAL, INTENT(INOUT) :: Nsur
    REAL, INTENT(INOUT) :: Intfw
-   REAL :: Surs
-   INTEGER :: Ecnt1
-   INTEGER :: Ecnt2
-   REAL :: Infil
-   REAL :: Uzi
-   REAL :: Ifwi
-   REAL :: Suro
+   REAL, INTENT(INOUT) :: Surs
+   INTEGER, INTENT(INOUT) :: Ecnt1
+   INTEGER, INTENT(INOUT) :: Ecnt2
+   REAL, INTENT(OUT) :: Infil
+   REAL, INTENT(INOUT) :: Uzi
+   REAL, INTENT(OUT) :: Ifwi
+   REAL, INTENT(INOUT) :: Suro
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     LZRAT  - ???
@@ -4592,7 +4988,7 @@ END SUBROUTINE surfac
 
 
 SUBROUTINE uzinf(Pdro, Uzsn, Uzs, Uzra, Intgrl, Lsno, Messu, Msgfl, Datim, Ecnt1, Uzi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute the inflow to the upper zone during this time interval.
@@ -4605,11 +5001,11 @@ SUBROUTINE uzinf(Pdro, Uzsn, Uzs, Uzra, Intgrl, Lsno, Messu, Msgfl, Datim, Ecnt1
    REAL, INTENT(IN) :: Uzs
    REAL, INTENT(IN), DIMENSION(10) :: Uzra
    REAL, INTENT(IN), DIMENSION(10) :: Intgrl
-   INTEGER :: Lsno
-   INTEGER :: Messu
-   INTEGER :: Msgfl
-   INTEGER, DIMENSION(5) :: Datim
-   INTEGER :: Ecnt1
+   INTEGER, INTENT(IN) :: Lsno
+   INTEGER, INTENT(IN) :: Messu
+   INTEGER, INTENT(IN) :: Msgfl
+   INTEGER, INTENT(IN), DIMENSION(5) :: Datim
+   INTEGER, INTENT(INOUT) :: Ecnt1
    REAL, INTENT(INOUT) :: Uzi
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -4725,7 +5121,7 @@ END SUBROUTINE uzinf
 
 
 SUBROUTINE uzinf2(Pdro, Uzsn, Uzs, Uzi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute inflow to upper zone during this interval, using
@@ -4782,7 +5178,7 @@ END SUBROUTINE uzinf2
 
 
 SUBROUTINE uzone(Uzsn, Uzi, Uzli, Uzirr, Infilt, Inffac, Lzrat, Uzs, Perc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate upper zone behavior.
@@ -4857,8 +5253,23 @@ END SUBROUTINE uzone
 
 
 SUBROUTINE pwaacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpw, ONLY: &
+         alifp, &
+         ilifp, &
+         irrcf1, &
+         irrcf2, &
+         irrcf3, &
+         irrgfg, &
+         llifp, &
+         pirif, &
+         pwcf1, &
+         pwcf3, &
+         pwcf5, &
+         pwcf7, &
+         pwif, &
+         slifp, &
+         ulifp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes for section PWATER.
@@ -4873,9 +5284,6 @@ SUBROUTINE pwaacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -4927,8 +5335,39 @@ END SUBROUTINE pwaacc
 
 
 SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpw, ONLY: &
+         alifp, &
+         bflag, &
+         cannam, &
+         csnofg, &
+         datim, &
+         gwdatm, &
+         hwtfg, &
+         ilifp, &
+         irrcf1, &
+         irrcf2, &
+         irrcf3, &
+         irrgfg, &
+         llifp, &
+         lsno, &
+         messu, &
+         msgfl, &
+         ncanpy, &
+         pflag, &
+         pwcf1, &
+         pwcf3, &
+         pwcf5, &
+         pwcf7, &
+         pwif, &
+         pwst1, &
+         pwst3, &
+         pwst4, &
+         pwwcnt, &
+         rtopfg, &
+         rzws, &
+         slifp, &
+         ulifp
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
@@ -4938,10 +5377,10 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
    !     Pwcf7 apart from dropping the dimension lev for fluxes.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Unitfg
-   INTEGER :: Lev
-   INTEGER :: Printu
-   INTEGER :: Binu
+   INTEGER, INTENT(IN) :: Unitfg
+   INTEGER, INTENT(IN) :: Lev
+   INTEGER, INTENT(IN) :: Printu
+   INTEGER, INTENT(INOUT) :: Binu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     UNITFG - output units   1-english, 2-metric
@@ -4951,9 +5390,6 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -5155,7 +5591,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
          !           using high water table algorithms
          WRITE(Printu, 99005)
          99005 FORMAT(/, "   STATE VARIABLES", 13X, &
-               "    PERS    CEPS    SURS     UZS    IFWS     LZS",&
+               "    PERS    CEPS    SURS     UZS    IFWS     LZS", &
                &"    AGWS    GWVS    TGWS    GWEL")
       END IF
 
@@ -5656,8 +6092,18 @@ END SUBROUTINE pwaprt
 
 
 SUBROUTINE pwarst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpw, ONLY: &
+         irrcf1, &
+         irrcf2, &
+         irrcf3, &
+         pirif, &
+         pwcf1, &
+         pwcf3, &
+         pwcf5, &
+         pwcf7, &
+         pwif, &
+         pwst4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset all flux accumulators and those state variables
@@ -5671,9 +6117,6 @@ SUBROUTINE pwarst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -5724,8 +6167,67 @@ END SUBROUTINE pwarst
 
 
 SUBROUTINE pwatpb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpw, ONLY: &
+         aefp, &
+         agwet, &
+         agwi, &
+         agwo, &
+         aifp, &
+         aofp, &
+         basefp, &
+         baset, &
+         cefp, &
+         cepe, &
+         cepo, &
+         cepofp, &
+         cetfp, &
+         ifwi, &
+         ifwo, &
+         igifp, &
+         igwi, &
+         iifp, &
+         inffp, &
+         infil, &
+         iofp, &
+         irapfp, &
+         irdmfp, &
+         irdraw, &
+         irdrfp, &
+         irrapp, &
+         irrdem, &
+         irshfp, &
+         irshrt, &
+         ivl1, &
+         lzet, &
+         lzetfp, &
+         lzi, &
+         lzifp, &
+         ncanpy, &
+         pcfp, &
+         perc, &
+         pero, &
+         pet, &
+         petfp, &
+         pofp, &
+         rparm, &
+         rpmfp, &
+         sefp, &
+         sofp, &
+         supy, &
+         supyfp, &
+         suret, &
+         suri, &
+         surifp, &
+         suro, &
+         taet, &
+         taetfp, &
+         uefp, &
+         uzet, &
+         uzi, &
+         uzifp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PWATER.
@@ -5736,9 +6238,6 @@ SUBROUTINE pwatpb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -5829,8 +6328,40 @@ END SUBROUTINE pwatpb
 
 
 SUBROUTINE pwatpt
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_cplpw, ONLY: &
+         agws, &
+         agwsfp, &
+         ceps, &
+         cepsfp, &
+         cestfp, &
+         gwdatm, &
+         gwel, &
+         gwelfp, &
+         gwvs, &
+         gwvsfp, &
+         ifws, &
+         infcfp, &
+         inffac, &
+         isfp, &
+         ivl1, &
+         lzs, &
+         lzsfp, &
+         ncanpy, &
+         pers, &
+         persfp, &
+         petadj, &
+         petafp, &
+         rzws, &
+         rzwsfp, &
+         ssfp, &
+         surs, &
+         tgws, &
+         tgwsfp, &
+         uzs, &
+         uzsfp
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section PWATER.
@@ -5841,9 +6372,6 @@ SUBROUTINE pwatpt
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION PWATER2 + + +
-
-   INCLUDE 'CPLPW.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -5903,7 +6431,7 @@ END SUBROUTINE pwatpt
 
 
 FUNCTION calcpers(Ncanpy, Ceps, Surs, Ifws, Uzs, Lzs, Tgws)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     calculate total moisture in the pls

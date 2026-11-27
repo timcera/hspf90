@@ -2,7 +2,7 @@
 !
 
 FUNCTION gausex(Exprob)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -64,7 +64,7 @@ END FUNCTION gausex
 !!proprietary or closed source code
 
 FUNCTION gausab(Cumprb)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -124,7 +124,7 @@ END FUNCTION gausab
 !!proprietary or closed source code
 
 FUNCTION gausdy(Xx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -168,7 +168,7 @@ END FUNCTION gausdy
 !!proprietary or closed source code
 
 FUNCTION gauscf(Xx)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -199,7 +199,7 @@ FUNCTION gauscf(Xx)
    IF (ax <= xlim) THEN
       t = 1.0 / (1.0 + 0.2316419 * ax)
       d = 0.3989423 * exp(-0.5 * Xx * Xx)
-      gauscf = 1.0 - d * t * (((&
+      gauscf = 1.0 - d * t * ((( &
             (1.330274 * t - 1.821256) * t + 1.781478) * t - 0.3565638) * t + 0.3193815)
    END IF
 

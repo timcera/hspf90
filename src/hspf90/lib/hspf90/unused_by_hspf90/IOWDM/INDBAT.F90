@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE initat(Vers, Space, Time)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! PARAMETER definitions
@@ -85,7 +85,7 @@ SUBROUTINE initat(Vers, Space, Time)
    !          integer attributes, shared
    DATA inams, indxs/"TCODE ", "TGROUP", "TSFORM", "COMPFG", "VBTIME", "TSBYR ", "TSSTEP", &
          &"space3", "space4", "space5", "space1", "space2", "ISTAID", 17, 34, 84, 83, 85, 27, 33, 0&
-         ,&
+         , &
          & 0, 0, 0, 0, 51/
    !          real and character attributes, shared (name, index, length)
    DATA rnams, cnams, rndxs, cndxs, clens/"TSFILL", "STAID ", "TSTYPE", "STANAM", 32, 2, 1, 45, &
@@ -93,10 +93,10 @@ SUBROUTINE initat(Vers, Space, Time)
    !           for each version, number of integer, real, & character
    DATA amxv/6, 7, 4, 2, 0, 1, 4, 4, 0/
    !          additional integer attributes (name, index)
-   DATA inam, indx/"PARMCD", "STATCD", "STFIPS", "DSCODE", "COCODE", "HUCODE", "STFIPS", "DSCODE",&
+   DATA inam, indx/"PARMCD", "STATCD", "STFIPS", "DSCODE", "COCODE", "HUCODE", "STFIPS", "DSCODE", &
          & 4*"      ", "PARMCD", "STATCD", "SEASBG", "SEASND", 2*"      ", 56, 57, 41, 42, 6, 4, 41&
-         , &
-         & 42, 4*0, 56, 57, 256, 257, 2*0/
+         , 42, 4*0, &
+         56, 57, 256, 257, 2*0/
    !          additional real attributes (name, index)
    DATA rnam, rndx/"LATDEG", "LNGDEG", "DAREA ", "CONTDA", "DATUM ", "WELLDP", "BASEQ ", &
          &7*"      ", "XSECLC", "DEPTH ", "LATDEG", "LNGDEG", 3*"      ", 8, 9, 11, 43, 264, 47, 49&
@@ -204,7 +204,7 @@ END SUBROUTINE initat
 
 
 SUBROUTINE initms(Misval)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! Dummy argument declarations
@@ -233,7 +233,7 @@ END SUBROUTINE initms
 
 
 SUBROUTINE inatrb(Messfl, Fe, Wdmfl, Dsn, Ret)
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! Dummy argument declarations
@@ -386,7 +386,7 @@ SUBROUTINE inatrb(Messfl, Fe, Wdmfl, Dsn, Ret)
                WRITE(Fe, 99004)(ACname(j, k), j = 1, 6), (ACval(j), j = i, i + len - 1)
                99004 FORMAT(2X, "              ", 6A1, 2X, 48A1)
             ELSE IF (retc == -101 .AND. ACval(i) == "n" .AND. ACval(i + 1) == "o" .AND. ACval(i + 2&
-                     ) &
+                  ) &
                      & == "n" .AND. ACval(i + 3) == "e") THEN
                !             invalid charater type is 'none', assume not defined & ignore
                Ret = Ret + 0
@@ -412,7 +412,7 @@ END SUBROUTINE inatrb
 
 
 SUBROUTINE initax
-   IMPLICIT NONE
+   IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    !
    ! PARAMETER definitions

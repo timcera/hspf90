@@ -1,7 +1,7 @@
 !     qtfile.f 2.1 9/4/91
 
 SUBROUTINE qfopen(Mfile, Sclu, Sgrp, Dafl, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine reads file specifications from the ANNIE message file
@@ -57,8 +57,8 @@ END SUBROUTINE qfopen
 
 
 SUBROUTINE qfopfn(Mfile, Sclu, Sgrp, Flnext, Prtflg, Dafl, Retcod)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine reads file specifications from the ANNIE message file
@@ -332,9 +332,10 @@ END SUBROUTINE qfopfn
 
 
 SUBROUTINE zmnwld(Pat, Picked)
-   USE iso_fortran_env, ONLY: INT16, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT16, &
          INT32
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine puts the names of files matching the wildcard
@@ -354,7 +355,6 @@ SUBROUTINE zmnwld(Pat, Picked)
    !     PICKED - Was file choosen from the list presented (True) or not (False)
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    INTEGER(KIND=INT16), DIMENSION(5), SAVE :: tab
@@ -402,7 +402,7 @@ SUBROUTINE zmnwld(Pat, Picked)
       olines = 0
       ZWldfl = 1
    ELSE
-      olines = ZWldli
+      olines = INT(ZWldli, KIND=KIND(olines))
    END IF
    ZWldli = ZMnnli
    !     ZWLDLI+2 must be .le. the dimension of ZMNTXT initially for ROOM eq true
@@ -424,7 +424,7 @@ SUBROUTINE zmnwld(Pat, Picked)
          IF (length >= fnspac) longno = 2
          Loop_1_1: DO i = itab, tabcnt
             IF (pos + length < tab(itab)) EXIT Loop_1_1
-            itab = itab + 1
+            itab = INT(itab + 1, KIND=KIND(itab))
          END DO Loop_1_1
          more = .TRUE.
       END IF
@@ -468,10 +468,10 @@ SUBROUTINE zmnwld(Pat, Picked)
          IF (room) THEN
             ZMntxt(ZWldli)(pos:) = Pat
             filect = filect + 1
-            IF (length >= fnspac) longno = longno + 1
+            IF (length >= fnspac) longno = INT(longno + 1, KIND=KIND(longno))
             Loop_2_2: DO i = itab, tabcnt
                IF (pos + length < tab(itab)) EXIT Loop_2_2
-               itab = itab + 1
+               itab = INT(itab + 1, KIND=KIND(itab))
             END DO Loop_2_2
          END IF
 
@@ -480,7 +480,7 @@ SUBROUTINE zmnwld(Pat, Picked)
 
    !     this loop clears junk from later lines that are no longer in use
    IF (olines > ZWldli) THEN
-      DO i = ZWldli + 1, olines
+      DO i = INT(ZWldli + 1, KIND=KIND(i)), INT(olines, KIND=KIND(i))
          ZMntxt(i) = " "
          ZMnlen(i) = 0
       END DO
@@ -494,7 +494,7 @@ END SUBROUTINE zmnwld
 
 
 SUBROUTINE qfclos(Fil, Delfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine closes a file.
@@ -539,7 +539,7 @@ END SUBROUTINE qfclos
 
 
 SUBROUTINE qfstat(Funit, Fname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     routine to return a file name if the file is open
@@ -584,7 +584,7 @@ END SUBROUTINE qfstat
 
 
 SUBROUTINE getfun(Oorc, Iun)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     This routine gets a Fortran unit number that is not being used
@@ -662,7 +662,7 @@ END SUBROUTINE getfun
 
 
 SUBROUTINE ioeset(Ios, Ioerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Sets I/O error values for type of machine being used.  If computer
@@ -738,7 +738,7 @@ END SUBROUTINE ioeset
 
 
 SUBROUTINE recset(Irecl, Orecl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     determine the record length for an OPEN statement depending
@@ -805,7 +805,7 @@ END SUBROUTINE recset
 
 
 SUBROUTINE ckname(Path, Filnam, Rwflg, Funit)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check a file name for validity, and open the file if valid.
@@ -943,7 +943,7 @@ END SUBROUTINE ckname
 
 
 SUBROUTINE qfdprs(Istr, Wrkdir, Ifname)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Parse the file name and/or directory from an input string.

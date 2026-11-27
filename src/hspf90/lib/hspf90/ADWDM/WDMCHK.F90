@@ -1,14 +1,17 @@
 !
 
 SUBROUTINE wdmchk(wdmsfl, retcod)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_wdm_file_location_state, ONLY: &
+         ptsnum
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  check WDM pointer chains
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(INOUT) :: retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -16,8 +19,6 @@ SUBROUTINE wdmchk(wdmsfl, retcod)
    !  RETCOD - Return code - 0 OK, -13 pointer count does not match available data
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CDRLOC.INC'
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 
@@ -149,14 +150,15 @@ END SUBROUTINE wdmchk
 
 
 SUBROUTINE wdatfx(wdmsfl, ofl)
-   USE iso_fortran_env, ONLY:int32
-   IMPLICIT NONE
+   USE hspf_shared_buffer_state, ONLY: &
+         wibuff
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  fix attribute 443/444 problem
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
+   INTEGER, INTENT(IN) :: wdmsfl
    INTEGER, INTENT(IN) :: ofl
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -164,7 +166,6 @@ SUBROUTINE wdatfx(wdmsfl, ofl)
    !  OFL    - Fortran unit number of output report file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CFBUFF.INC'
 
    !  + + + SAVES + + +
 

@@ -1,12 +1,11 @@
 SUBROUTINE verase
-   IMPLICIT NONE
+   USE hec_lansi_state, ONLY: &
+         IVunit
+   USE hec_speakalpha_state, ONLY: LSpkap
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   INTEGER :: IVunit
-   LOGICAL :: LAnsi, LCrt, LFirst, LSpkap
-   COMMON /lansi / LAnsi, LFirst, LCrt, IVunit
-   COMMON /spkalf/ LSpkap
    EXTERNAL chrwt
    !
    ! End of declarations

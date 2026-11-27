@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE inwdva(fe, infl, initfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    !
    ! Dummy argument declarations
@@ -92,7 +92,7 @@ END SUBROUTINE inwdva
 
 
 SUBROUTINE inwdvb(messfl, wdmfl, fe, infl, dsninc, initfg, dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    INCLUDE 'CATRIB.INC'
    !

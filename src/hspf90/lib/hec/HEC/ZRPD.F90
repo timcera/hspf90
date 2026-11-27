@@ -1,9 +1,9 @@
 SUBROUTINE zrpd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2type, Values, &
       & Kvals, Nvals, Clabel, Klabel, Label, Iuhead, Kuhead, Nuhead, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSBF.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssmz_state
+   USE hec_zdssbf_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -135,7 +135,7 @@ SUBROUTINE zrpd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
    END DO Loop_1_1
 
    100 IF (MLevel >= 7) WRITE(MUnit, 99004) Nvals, lfound, Label, Istat
-   99004 FORMAT(t10, "----- Exit ZRPD, Number of data values retrieved:", i7, /, t20, "Found:", l2, &
+   99004 FORMAT(t10, "----- Exit ZRPD, Number of data values retrieved:", i7, /, t20, "Found:", l2,&
          &",  Labels:", l2, ",  Status:", i4)
    RETURN
 

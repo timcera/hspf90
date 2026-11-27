@@ -1,7 +1,8 @@
 !
 
 SUBROUTINE tsbtim(Tunit, Tstep, Dtrans, Qualfg)
-   IMPLICIT NONE
+   USE hspf_timeseries_buffer_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the current time units, time step, data transformation,
@@ -27,8 +28,6 @@ SUBROUTINE tsbtim(Tunit, Tstep, Dtrans, Qualfg)
    !  QUALFG - allowed quality code
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTSBUF.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -54,23 +53,22 @@ END SUBROUTINE tsbtim
 
 
 SUBROUTINE tsbwds(Wdmsfl, Dsn)
-   IMPLICIT NONE
+   USE hspf_timeseries_buffer_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set the current WDM file unit number and data-set number
    !  for the time-series data in use.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number of WDM file containing data
    !  DSN    - data-set number on WDM file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTSBUF.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -99,17 +97,18 @@ END SUBROUTINE tsbwds
 
 
 SUBROUTINE tsbget(Sdate, Nval, Rval, Retcod)
-   IMPLICIT NONE
+   USE hspf_timeseries_buffer_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Retrieve the time-series data specified by the current
    !  time-series specifications (in ctsbuf.inc).
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Nval
-   INTEGER, DIMENSION(6) :: Sdate
-   REAL, DIMENSION(Nval) :: Rval
-   INTEGER :: Retcod
+   INTEGER, DIMENSION(6), INTENT(IN) :: Sdate
+   INTEGER, INTENT(IN) :: Nval
+   REAL, DIMENSION(Nval), INTENT(OUT) :: Rval
+   INTEGER, INTENT(OUT) :: Retcod
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  SDATE  - starting date of data being retrieved
@@ -127,12 +126,10 @@ SUBROUTINE tsbget(Sdate, Nval, Rval, Retcod)
    !  -84 - data set number out of range
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTSBUF.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: bpos, cdatid, copyfg, datfg, delcnt, endrec, eoff, gnval, gperec, i, i1, i6, insptr,&
+   INTEGER :: bpos, cdatid, copyfg, datfg, delcnt, endrec, eoff, gnval, gperec, i, i1, i6, insptr, &
          & ipos, irec, j, lnval, maxgrp, mid, opos, recpgr, soff, tgroup
    INTEGER, DIMENSION(6) :: cedate, gredat, grsdat, ledat, lsdat, lstart, tbsdat
    REAL :: nodat
@@ -233,7 +230,7 @@ SUBROUTINE tsbget(Sdate, Nval, Rval, Retcod)
                   Loop_2_1: DO
                      !                    look through specs of previous data
                      i = i + 1
-                     IF (BFilun(i) == CFilun .AND. BDsn(i) == CDsn .AND. BTu(i) == CTu .AND. BTs(i)    &
+                     IF (BFilun(i) == CFilun .AND. BDsn(i) == CDsn .AND. BTu(i) == CTu .AND. BTs(i)&
                            & == CTs .AND. BDatid(i) == cdatid .AND. BTrans(i) == CTrans) mid = i
                      IF (i >= NUmid .OR. mid/=0) EXIT Loop_2_1
                   END DO Loop_2_1
@@ -413,20 +410,20 @@ END SUBROUTINE tsbget
 
 
 SUBROUTINE wdbase(Wdmsfl, Dsn, Sdate, Tbsdat, Tgroup, Grsdat, Gredat, Maxgrp, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Get base date, start/end dates of group, time units,
    !  time step, and variable time flag for WDM data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Wdmsfl
-   INTEGER :: Dsn
-   INTEGER, DIMENSION(6) :: Sdate
-   INTEGER, DIMENSION(6) :: Tbsdat
-   INTEGER :: Tgroup
-   INTEGER, DIMENSION(6) :: Grsdat
-   INTEGER, DIMENSION(6) :: Gredat
+   INTEGER, INTENT(IN) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Dsn
+   INTEGER, DIMENSION(6), INTENT(IN) :: Sdate
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Tbsdat
+   INTEGER, INTENT(OUT) :: Tgroup
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Grsdat
+   INTEGER, DIMENSION(6), INTENT(OUT) :: Gredat
    INTEGER, INTENT(OUT) :: Maxgrp
    INTEGER, INTENT(INOUT) :: Retcod
 
@@ -518,7 +515,8 @@ END SUBROUTINE wdbase
 
 
 SUBROUTINE tsbclr(Wdmsfl, Dsn)
-   IMPLICIT NONE
+   USE hspf_timeseries_buffer_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Remove data from the time-series buffer which may have been
@@ -533,8 +531,6 @@ SUBROUTINE tsbclr(Wdmsfl, Dsn)
    !  DSN    - data-set number on WDM file
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTSBUF.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -600,7 +596,8 @@ END SUBROUTINE tsbclr
 
 
 SUBROUTINE tsbini
-   IMPLICIT NONE
+   USE hspf_timeseries_buffer_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Initialize time-series buffer common variables.
@@ -610,8 +607,6 @@ SUBROUTINE tsbini
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CTSBUF.INC'
-
    !  + + + SAVES + + +
    INTEGER, SAVE :: initfg
 

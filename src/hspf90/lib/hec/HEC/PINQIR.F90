@@ -1,17 +1,14 @@
 SUBROUTINE pinqir(Cinstr, Cpram, Npram)
-   IMPLICIT NONE
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PTAB.H'
+   USE hec_pint_state
+   USE hec_pchar_state
+   USE hec_plflag_state
+   USE hec_pnums_state
+   USE hec_pfiles_state
+   USE hec_ptab_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
    !
-   LOGICAL :: LPsetp, LTabex
-   COMMON /plset / LPsetp
-   COMMON /tabexi/ LTabex
    !
    ! Dummy argument declarations
    !

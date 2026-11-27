@@ -1,5 +1,8 @@
 SUBROUTINE osup(Sdatim, Edatim, Runmin, Runwid)
-   IMPLICIT NONE
+   USE hspf_crintp_v1
+   USE hspf_osup_state, ONLY: &
+         osupm
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Write the operations supervisor instruction file - osupfl
@@ -19,16 +22,13 @@ SUBROUTINE osup(Sdatim, Edatim, Runmin, Runwid)
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP1 + + +
 
-   INCLUDE 'CRIN1.INC'
-   INCLUDE 'COSUPM.INC'
-
    !  + + + SAVES + + +
    INTEGER, DIMENSION(7), SAVE :: dumos1
    INTEGER, DIMENSION(2), SAVE :: dumos2
    INTEGER, DIMENSION(3), SAVE :: dumos3
 
    !  + + + LOCAL VARIABLES + + +
-   INTEGER :: delt, extwid, exupfg, grp, grpnd, grpst, i, idummy, inspan, lspan, nx, okey, omcode,&
+   INTEGER :: delt, extwid, exupfg, grp, grpnd, grpst, i, idummy, inspan, lspan, nx, okey, omcode, &
          & opnd, opst, optno, osvknd, osvkst, repeat, replst, tsgknd, tsgkst, tspknd, tspkst, &
          & wid, width, wlast, xdelt, xrepet, xspan, xwidth
 
@@ -164,7 +164,9 @@ END SUBROUTINE osup
 
 SUBROUTINE putosu(Key, Osubf1, Osubf2, Osubf3, Osubf4, Osubf5, Osubf6, Osubf7, Osubf8, Osubf9, &
       & Osub10, Osub11)
-   IMPLICIT NONE
+   USE hspf_osup_state, ONLY: &
+         osupm
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Write an OSUP line
@@ -198,7 +200,6 @@ SUBROUTINE putosu(Key, Osubf1, Osubf2, Osubf3, Osubf4, Osubf5, Osubf6, Osubf7, O
    !     OSUB11 - ???
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'COSUPM.INC'
 
    !  + + + SAVES + + +
 

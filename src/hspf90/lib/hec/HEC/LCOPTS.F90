@@ -1,5 +1,5 @@
 FUNCTION lcopts(Copts, Chr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE angtxa(Xpos, Ypos, Len, Str, Hv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -77,7 +77,7 @@ END SUBROUTINE angtxa
 
 
 FUNCTION anglen(Len, Cbuf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Function and Dummy argument declarations
    !
@@ -145,8 +145,9 @@ END FUNCTION anglen
 
 
 SUBROUTINE prmeta(Retcod)
-   USE iso_fortran_env, ONLY: INT16
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT16
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -202,7 +203,7 @@ END SUBROUTINE prmeta
 
 
 SUBROUTINE pcgrgt(Gpage, Gmode)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -228,7 +229,7 @@ END SUBROUTINE pcgrgt
 
 
 SUBROUTINE pcgrst(Gpage, Gmode)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -254,7 +255,7 @@ END SUBROUTINE pcgrst
 
 
 SUBROUTINE gsfasx(Pattrn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

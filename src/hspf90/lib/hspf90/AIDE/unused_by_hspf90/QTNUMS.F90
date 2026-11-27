@@ -1,8 +1,9 @@
 !
 
 SUBROUTINE qspuia(Messfl, Sclu, Sgrp, Imin, Imax, Idef, Nsiz, Ichk, Nval, Ivals)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -70,7 +71,7 @@ END SUBROUTINE qspuia
 
 
 SUBROUTINE qrspia(Messfl, Sclu, Sgrp, Nsiz, Ichk, Nval, Ivals)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -282,8 +283,9 @@ END SUBROUTINE qrspia
 
 
 SUBROUTINE qspura(Messfl, Sclu, Sgrp, Rmin, Rmax, Rdef, Nsiz, Ichk, Nval, Rvals)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -349,7 +351,7 @@ END SUBROUTINE qspura
 
 
 SUBROUTINE qrspra(Messfl, Sclu, Sgrp, Nsiz, Ichk, Nval, Rvals)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -561,8 +563,9 @@ END SUBROUTINE qrspra
 
 
 SUBROUTINE qspuda(Messfl, Sclu, Sgrp, Dmin, Dmax, Ddef, Nsiz, Ichk, Nval, Dvals)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -628,8 +631,9 @@ END SUBROUTINE qspuda
 
 
 SUBROUTINE qrspda(Messfl, Sclu, Sgrp, Nsiz, Ichk, Nval, Dvals)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

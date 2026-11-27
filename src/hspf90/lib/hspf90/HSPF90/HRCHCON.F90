@@ -1,6 +1,26 @@
 SUBROUTINE pcons
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhco, ONLY: &
+         cconcd, &
+         cconv, &
+         cncf3, &
+         cncf4, &
+         cnwcnt, &
+         coacnm, &
+         coadfg, &
+         coafxm, &
+         con, &
+         conid, &
+         cqtyid, &
+         delt60, &
+         messu, &
+         mxcon2, &
+         mxcons, &
+         ncons, &
+         rcon, &
+         uunits, &
+         vol
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process input to the cons section of the rchres module
@@ -11,10 +31,6 @@ SUBROUTINE pcons
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION CONS1 + + +
-
-   INCLUDE 'CRHCO.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -124,8 +140,47 @@ END SUBROUTINE pcons
 
 
 SUBROUTINE cons
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhco, ONLY: &
+         cconv, &
+         coacfp, &
+         coacnm, &
+         coaddr, &
+         coadep, &
+         coadfg, &
+         coadwt, &
+         coaffp, &
+         coafxm, &
+         con, &
+         datim, &
+         day, &
+         eovol, &
+         erovol, &
+         hydrfg, &
+         icnfp, &
+         icon, &
+         ivl1, &
+         messu, &
+         mon, &
+         msgfl, &
+         ncons, &
+         ndays, &
+         nexits, &
+         nxtmon, &
+         ocon, &
+         prec, &
+         precfp, &
+         rchno, &
+         rcon, &
+         rocon, &
+         safp, &
+         sarea, &
+         sovol, &
+         srovol, &
+         vol, &
+         vols
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Simulate behavior of conservative constituents; calculate
@@ -137,9 +192,6 @@ SUBROUTINE cons
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION CONS2 + + +
-
-   INCLUDE 'CRHCO.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    CHARACTER(6), SAVE :: msecnm, optyp, secnam
@@ -239,8 +291,15 @@ END SUBROUTINE cons
 
 
 SUBROUTINE conacc(Frmrow, Torow)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhco, ONLY: &
+         cncf1, &
+         cncf2, &
+         cncf3, &
+         cncf4, &
+         cnif, &
+         ncons, &
+         nexits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Accumulate fluxes in module section cons for printout
@@ -255,9 +314,6 @@ SUBROUTINE conacc(Frmrow, Torow)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION CONS2 + + +
-
-   INCLUDE 'CRHCO.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -294,8 +350,29 @@ END SUBROUTINE conacc
 
 
 SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhco, ONLY: &
+         bflag, &
+         cconcd, &
+         cconv, &
+         cncf1, &
+         cncf2, &
+         cncf3, &
+         cncf4, &
+         cnif, &
+         cnst, &
+         cnwcnt, &
+         coadfg, &
+         con, &
+         conid, &
+         cqtyid, &
+         datim, &
+         messu, &
+         msgfl, &
+         ncons, &
+         nexits, &
+         pflag, &
+         rchno
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Convert quantities from internal to external units, calculate
@@ -317,9 +394,6 @@ SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION CONS2 + + +
-
-   INCLUDE 'CRHCO.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -371,8 +445,8 @@ SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
       !       rchres-wide variables
       piflx = CNif(i, Lev) * facta
       !       storages
-      prcon = CNst(i, 1) * facta
-      prcons = CNst(i, Lev) * facta
+      prcon = REAL(CNst(i, 1) * facta, KIND=KIND(prcon))
+      prcons = REAL(CNst(i, Lev) * facta, KIND=KIND(prcons))
       !       computed fluxes
       pcflx1 = CNcf1(i, Lev) * facta
 
@@ -408,7 +482,7 @@ SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
       END IF
       IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
          acnt = acnt + 1
-         aprint(acnt) = COn(i)
+         aprint(acnt) = REAL(COn(i), KIND=KIND(aprint(acnt)))
          chead(acnt) = conname
          chead(acnt) = trim(chead(acnt)) // "-CONC"
          clen(acnt) = len_trim(chead(acnt))
@@ -571,7 +645,7 @@ SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
       condif = conin - pcflx1
 
       j = 3
-      CALL balchk(j, RChno, DAtim, MEssu, Printu, MSgfl, prcons, prcon, conin, condif, unitid, i1,&
+      CALL balchk(j, RChno, DAtim, MEssu, Printu, MSgfl, prcons, prcon, conin, condif, unitid, i1, &
             & CNwcnt(i))
 
    END DO
@@ -599,8 +673,16 @@ END SUBROUTINE conprt
 
 
 SUBROUTINE conrst(Lev)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhco, ONLY: &
+         cncf1, &
+         cncf2, &
+         cncf3, &
+         cncf4, &
+         cnif, &
+         cnst, &
+         ncons, &
+         nexits
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Reset flux and state variables for module section c1s
@@ -613,9 +695,6 @@ SUBROUTINE conrst(Lev)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION CONS2 + + +
-
-   INCLUDE 'CRHCO.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -659,8 +738,26 @@ END SUBROUTINE conrst
 
 
 SUBROUTINE consrb
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhco, ONLY: &
+         cconv, &
+         coaddr, &
+         coaddx, &
+         coadep, &
+         coadpx, &
+         coadwt, &
+         coadwx, &
+         icon, &
+         ivl1, &
+         ncons, &
+         nexits, &
+         ocnfp, &
+         ocon, &
+         rccnfp, &
+         rocnfp, &
+         rocon
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section cons
@@ -671,9 +768,6 @@ SUBROUTINE consrb
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION CONS2 + + +
-
-   INCLUDE 'CRHCO.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -712,8 +806,14 @@ END SUBROUTINE consrb
 
 
 SUBROUTINE consrp
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhco, ONLY: &
+         cnfp, &
+         con, &
+         ivl1, &
+         ncons
+   USE hspf_scratch_state, ONLY: &
+         pad
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Handle section cons
@@ -724,9 +824,6 @@ SUBROUTINE consrp
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION CONS2 + + +
-
-   INCLUDE 'CRHCO.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -746,7 +843,7 @@ SUBROUTINE consrp
    !  + + + END SPECIFICATIONS + + +
 
    DO l = 1, NCons
-      IF (CNfp(l) >= 1) PAd(CNfp(l) + IVl1) = COn(l)
+      IF (CNfp(l) >= 1) PAd(CNfp(l) + IVl1) = REAL(COn(l), KIND=KIND(PAd(CNfp(l) + IVl1)))
    END DO
 
 END SUBROUTINE consrp

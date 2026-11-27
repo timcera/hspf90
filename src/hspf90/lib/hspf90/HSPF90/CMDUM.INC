@@ -1,8 +1,0 @@
-!    AREA RESERVED FOR OSVS:
-
-!     + + + PARAMETERS + + +
-INCLUDE 'PMXOSV.INC'
-
-!     SPECIAL COMMON SCRTCH
-COMMON/scrtch/asvec
-INTEGER :: asvec(1)

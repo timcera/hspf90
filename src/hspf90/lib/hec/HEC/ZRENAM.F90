@@ -1,12 +1,12 @@
 SUBROUTINE zrenam(Ifltab, Cpatho, Npatho, Cpathn, Npathn, Lfound)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssnz_state
+   USE hec_zdsscz_state
+   USE hec_zdssiz_state
+   USE hec_zdsslz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -129,7 +129,7 @@ SUBROUTINE zrenam(Ifltab, Cpatho, Npatho, Cpathn, Npathn, Lfound)
 
       IF (MLevel >= 3) WRITE(MUnit, 99004) Ifltab(KUnit), Cpatho(1:Npatho), Cpathn(1:Npathn)
       99004 FORMAT(" -----DSS---ZRENAM;  Unit", i4, ";", /, " Old Pathname: ", a, /, " New" // &
-            " Pathname: ",&
+            " Pathname: ", &
             & a)
    END IF
 

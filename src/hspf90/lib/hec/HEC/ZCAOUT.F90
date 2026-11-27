@@ -1,9 +1,9 @@
 SUBROUTINE zcaout(Ifltab, Icunit, Icdunt, Lcdcat, Norecs)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSCA.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSCM.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdssca_state
+   USE hec_zdssmz_state
+   USE hec_zdsscm_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE putwin(Tmxwin, Twipei, Tmapwi, Tpltwi, Twtype, Tnwin, Twindi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CWINDO.INC'
    !
    ! Dummy argument declarations
@@ -57,7 +57,7 @@ END SUBROUTINE putwin
 
 
 SUBROUTINE getwin(Tmxwin, Twipei, Tmapwi, Tpltwi, Twtype, Tnwin, Twindi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CWINDO.INC'
    !
    ! Dummy argument declarations
@@ -113,7 +113,7 @@ END SUBROUTINE getwin
 
 
 SUBROUTINE winmap(Mact)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CWINDO.INC'
    !
    ! Dummy argument declarations
@@ -141,7 +141,7 @@ END SUBROUTINE winmap
 
 
 SUBROUTINE winplt(Pact)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CWINDO.INC'
    !
    ! Dummy argument declarations
@@ -169,7 +169,7 @@ END SUBROUTINE winplt
 
 
 SUBROUTINE winini
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CWINDO.INC'
    !
    ! Local variable declarations

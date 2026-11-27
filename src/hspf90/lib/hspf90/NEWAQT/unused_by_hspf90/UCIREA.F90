@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ucirea(Messfl, Ucifl, Pthnam, Wdmsfl, Dpraqf, Emfg, Files, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -121,7 +121,7 @@ END SUBROUTINE ucirea
 
 
 SUBROUTINE aqvrsn
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !     + + + PURPOSE + + +
    !     Dummy routine to include unix what version information for the

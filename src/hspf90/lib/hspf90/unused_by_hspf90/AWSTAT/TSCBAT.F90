@@ -3,7 +3,7 @@
 SUBROUTINE tscbat(Wdmfl, Dsncnt, Dsn, Ndsn, Ltitle, Nci, Class, Fout, Selfg, Badval, Sdatim, &
       & Edatim, Tunits, Tstep, Dtran, Zanb, Zb, Za, Zbna, Zab, Tnum, Tsdif, Tpdif, &
       & Tsdif2, Tpdif2, Tbias, Tpbias, Stest, Etot, Cpcta, Cpctb, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -236,8 +236,8 @@ SUBROUTINE tscbat(Wdmfl, Dsncnt, Dsn, Ndsn, Ltitle, Nci, Class, Fout, Selfg, Bad
       IF (errflg >= 0 .OR. Retcod/=0) THEN
 
          !     print the flow duration tables
-         CALL tscout(Ltitle, Nci, Class, Fout, Selfg, Zanb, Zb, Za, Zbna, Zab, numa, ematrx, numb,&
-               & nbval, sdif, sdif2, bias, suma, sumb, pdif, pdif2, pbias, Tnum, Tsdif, Tpdif,&
+         CALL tscout(Ltitle, Nci, Class, Fout, Selfg, Zanb, Zb, Za, Zbna, Zab, numa, ematrx, numb, &
+               & nbval, sdif, sdif2, bias, suma, sumb, pdif, pdif2, pbias, Tnum, Tsdif, Tpdif, &
                & Tsdif2, Tpdif2, Tbias, Tpbias, Stest, Etot, Cpcta, Cpctb)
          EXIT Loop_1_2
       END IF
@@ -249,7 +249,7 @@ END SUBROUTINE tscbat
 SUBROUTINE tscbwd(Npts, Yx, Ltitle, Nci, Class, Fout, Selfg, Badval, Sdatim, Edatim, Tunits, &
       & Tstep, Dtran, Zanb, Zb, Za, Zbna, Zab, Tnum, Tsdif, Tpdif, Tsdif2, Tpdif2, &
       & Tbias, Tpbias, Stest, Etot, Cpcta, Cpctb)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -455,7 +455,7 @@ END SUBROUTINE tscbwd
 SUBROUTINE tscout(Ltitle, Nci, Class, Fout, Selfg, Zanb, Zb, Za, Zbna, Zab, Numa, Ematrx, Numb, &
       & Nbval, Sdif, Sdif2, Bias, Suma, Sumb, Pdif, Pdif2, Pbias, Tnum, Tsdif, Tpdif, &
       & Tsdif2, Tpdif2, Tbias, Tpbias, Stest, Etot, Cpcta, Cpctb)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -662,8 +662,8 @@ SUBROUTINE tscout(Ltitle, Nci, Class, Fout, Selfg, Zanb, Zb, Za, Zbna, Zab, Numa
       WRITE(Fout, 99015) Stest
       99015 FORMAT(/" Standard error of estimate = ", f10.2/10X, &
             &"= square root((n/n-1)*((tot.col.5)**2-(tot.col.7)**2))"// &
-            &" (1) Average = sum(|S-O|/n)"/&
-            "     Percent = 100 * (sum(|S-O|/O))/n  for all O > 0"&
+            &" (1) Average = sum(|S-O|/n)"/ &
+            "     Percent = 100 * (sum(|S-O|/O))/n  for all O > 0" &
             & /" (2) Average = square root(sum((S-O)**2)/n)"/ &
             &"     Percent = 100 * square root(sum(((S-O)/O)**2)/n) for all", &
             &" O > 0"/" (3) Average = sum (S-O)/n"/ &
@@ -695,8 +695,8 @@ SUBROUTINE tscout(Ltitle, Nci, Class, Fout, Selfg, Zanb, Zb, Za, Zbna, Zab, Numa
       99018 FORMAT("         Cases equal or exceeding lower"/ &
             &"          limit & less then upper limit     Percen", &
             &"t cases"/"           ----------------------------       equa", &
-            &"l or        Average of cases"/&
-            "   Lower     Cases         Percent         exceedi",&
+            &"l or        Average of cases"/ &
+            "   Lower     Cases         Percent         exceedi", &
             &"ng limit   within class limits"/ &
             &"   class   --------- ------------------- ---------", &
             &"---------- -------------------"/ &
@@ -710,8 +710,8 @@ SUBROUTINE tscout(Ltitle, Nci, Class, Fout, Selfg, Zanb, Zb, Za, Zbna, Zab, Numa
       99019 FORMAT("         Cases equal or exceeding lower"/ &
             &"          limit & less then upper limit     Percen", &
             &"t cases"/"           ----------------------------       equa", &
-            &"l or        Average of cases"/&
-            "   Lower     Cases         Percent         exceedi",&
+            &"l or        Average of cases"/ &
+            "   Lower     Cases         Percent         exceedi", &
             &"ng limit   within class limits"/ &
             &"   class   --------- ------------------- ---------", &
             &"---------- -------------------"/ &
@@ -762,8 +762,8 @@ SUBROUTINE tscout(Ltitle, Nci, Class, Fout, Selfg, Zanb, Zb, Za, Zbna, Zab, Numa
       IF (Selfg == 1) THEN
          !         use sim/observed wording
          WRITE(Fout, 99021)(ival(i), i = 1, 5)
-         99021 FORMAT(/1X, i8, " Observed values are zero"/1X, i8, " Simulated values are zero"/1X, &
-               i8,&
+         99021 FORMAT(/1X, i8, " Observed values are zero"/1X, i8, " Simulated values are zero"/1X,&
+               i8, &
                &" Observed values are zero when simulated are zero"/1X, i8, &
                &" Observed values are zero when simulated are not"/1X, i8, &
                &" Observed values are not zero when simulated are"/)
@@ -799,7 +799,7 @@ SUBROUTINE tscout(Ltitle, Nci, Class, Fout, Selfg, Zanb, Zb, Za, Zbna, Zab, Numa
       END DO
    END DO
    WRITE(Fout, 99012)(Etot(k), k = 1, 8)
-   99012 FORMAT(" ---------  --------------------------------------------", "-----------------"/9X, &
+   99012 FORMAT(" ---------  --------------------------------------------", "-----------------"/9X,&
          & 8I8//)
 
    !     + + + OUTPUT FORMATS   + + +

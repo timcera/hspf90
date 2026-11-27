@@ -1,5 +1,8 @@
 SUBROUTINE binit(Binfrm)
-   IMPLICIT NONE
+   USE hspf_binary_buffer_state, ONLY: &
+         fdflag, &
+         maxhbn
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !!    Set up any necessary binary file initialization, and determine
@@ -12,7 +15,6 @@ SUBROUTINE binit(Binfrm)
    !     BINFRM - format for binary file - may be "FORMATTED" or "UNFORMATTED"
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHBIN.INC'
 
    !  + + + SAVES + + +
 
@@ -43,17 +45,20 @@ END SUBROUTINE binit
 
 
 SUBROUTINE binhed(Binu, Optyp, Opno, Sect, Vcount, Clen, Chead)
-   IMPLICIT NONE
+   USE hspf_binary_buffer_state, ONLY: &
+         fdflag, &
+         binbuf
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !!    Write a binary output header record for a section of an operation.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Vcount
    INTEGER, INTENT(INOUT) :: Binu
    CHARACTER(8), INTENT(INOUT) :: Optyp
    INTEGER, INTENT(IN) :: Opno
    CHARACTER(8), INTENT(INOUT) :: Sect
+   INTEGER, INTENT(IN) :: Vcount
    INTEGER, INTENT(IN), DIMENSION(Vcount) :: Clen
    CHARACTER(*), INTENT(IN), DIMENSION(Vcount) :: Chead
 
@@ -67,7 +72,6 @@ SUBROUTINE binhed(Binu, Optyp, Opno, Sect, Vcount, Clen, Chead)
    !     CHEAD  - array of variable names
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHBIN.INC'
 
    !  + + + SAVES + + +
 
@@ -139,13 +143,14 @@ END SUBROUTINE binhed
 
 
 SUBROUTINE binrec(Binu, Optyp, Opno, Sect, Unitfg, Lev, Date, Vcount, Values)
-   IMPLICIT NONE
+   USE hspf_binary_buffer_state, ONLY: &
+         binbuf
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !!    Write a binary output data record for a section of an operation.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Vcount
    INTEGER, INTENT(INOUT) :: Binu
    CHARACTER(*), INTENT(IN) :: Optyp
    INTEGER, INTENT(IN) :: Opno
@@ -153,6 +158,7 @@ SUBROUTINE binrec(Binu, Optyp, Opno, Sect, Unitfg, Lev, Date, Vcount, Values)
    INTEGER, INTENT(IN) :: Unitfg
    INTEGER, INTENT(IN) :: Lev
    INTEGER, INTENT(IN), DIMENSION(5) :: Date
+   INTEGER, INTENT(IN) :: Vcount
    REAL, INTENT(IN), DIMENSION(Vcount) :: Values
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -167,7 +173,6 @@ SUBROUTINE binrec(Binu, Optyp, Opno, Sect, Unitfg, Lev, Date, Vcount, Values)
    !     VALUES - array of variable values
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHBIN.INC'
 
    !  + + + SAVES + + +
 
@@ -235,7 +240,9 @@ END SUBROUTINE binrec
 
 
 SUBROUTINE paklen(Len, Cpos)
-   IMPLICIT NONE
+   USE hspf_binary_buffer_state, ONLY: &
+         binbuf
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !!    Record length is packed into a 4-byte field, with last two bits added
@@ -252,7 +259,6 @@ SUBROUTINE paklen(Len, Cpos)
    !     CPOS   - total length of buffer, including BACKPTR
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'CHBIN.INC'
 
    !  + + + SAVES + + +
 
@@ -317,9 +323,10 @@ MODULE hspf_binary_input
    !     2009/06/24 JLK - initial implementation
    !
    !     + + + MODULE VARIABLES + + +
-   USE iso_fortran_env, ONLY: INT16, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT16, &
          INT8
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -937,7 +944,7 @@ CONTAINS
       !
       ! Local variable declarations
       !
-      INTEGER :: i, i1, lgetcount, lgetindex, lhbnindex, lnumvalues, lnumvaluestotal, lreturncode,&
+      INTEGER :: i, i1, lgetcount, lgetindex, lhbnindex, lnumvalues, lnumvaluestotal, lreturncode, &
             & lvaluesize
       INTEGER, DIMENSION(6) :: lstartdate
       REAL, DIMENSION(5000) :: lvalues

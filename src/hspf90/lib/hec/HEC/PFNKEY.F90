@@ -1,8 +1,7 @@
 SUBROUTINE pfnkey(Cnkey, Cstrng, Ns)
-   IMPLICIT NONE
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
+   USE hec_pint_state
+   USE hec_pchar_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

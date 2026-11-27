@@ -1,7 +1,7 @@
 !
 
 BLOCKDATA gksint
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
 
    !     + + + PURPOSE + + +
@@ -15,7 +15,7 @@ BLOCKDATA gksint
 END BLOCKDATA gksint
 
 SUBROUTINE gopks(Errfil, Bufa)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -210,7 +210,7 @@ END SUBROUTINE gopks
 
 
 SUBROUTINE gopwk(Wkid, Conid, Wtype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -283,7 +283,7 @@ END SUBROUTINE gopwk
 
 
 SUBROUTINE gacwk(Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -397,7 +397,7 @@ END SUBROUTINE gacwk
 
 
 SUBROUTINE gstfnt(Font, Prec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -448,7 +448,7 @@ END SUBROUTINE gstfnt
 
 
 SUBROUTINE getmon(Monid, Stderr, Errind, Width, Height, Pixelx, Pixely, Forec, Backc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -527,7 +527,7 @@ END SUBROUTINE getmon
 
 
 SUBROUTINE gclwk(Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -567,7 +567,7 @@ END SUBROUTINE gclwk
 
 
 SUBROUTINE gdawk(Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -596,7 +596,7 @@ END SUBROUTINE gdawk
 
 
 SUBROUTINE gclrwk(Wkid, Cofl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -636,7 +636,7 @@ END SUBROUTINE gclrwk
 
 
 FUNCTION strsiz(Lchrhd, Chars)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -684,7 +684,7 @@ END FUNCTION strsiz
 
 
 SUBROUTINE linwid(Lwide, Thick)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -711,7 +711,7 @@ END SUBROUTINE linwid
 
 
 SUBROUTINE gpl(N, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -850,7 +850,7 @@ END SUBROUTINE gpl
 !     END
 
 SUBROUTINE ckfai(Fai)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -890,7 +890,7 @@ END SUBROUTINE ckfai
 
 
 SUBROUTINE cktalh(Talh)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -930,7 +930,7 @@ END SUBROUTINE cktalh
 
 
 SUBROUTINE ckfasi(Fasi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -970,7 +970,7 @@ END SUBROUTINE ckfasi
 
 
 SUBROUTINE ckfont(Font)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1011,7 +1011,7 @@ END SUBROUTINE ckfont
 
 
 SUBROUTINE ckprec(Prec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1052,7 +1052,7 @@ END SUBROUTINE ckprec
 
 
 SUBROUTINE ckmt(Mt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1092,7 +1092,7 @@ END SUBROUTINE ckmt
 
 
 SUBROUTINE ckwkid(Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1132,7 +1132,7 @@ END SUBROUTINE ckwkid
 
 
 SUBROUTINE cktxi(Txi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1172,7 +1172,7 @@ END SUBROUTINE cktxi
 
 
 SUBROUTINE ckpli(Pli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1212,7 +1212,7 @@ END SUBROUTINE ckpli
 
 
 SUBROUTINE ckpmi(Pmi)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1252,7 +1252,7 @@ END SUBROUTINE ckpmi
 
 
 SUBROUTINE cktnr(Tnr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1296,7 +1296,7 @@ END SUBROUTINE cktnr
 
 
 SUBROUTINE ckci(Ci)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -1334,7 +1334,7 @@ END SUBROUTINE ckci
 
 
 SUBROUTINE gqdsp(Devcod, Err, Dcunit, Rx, Ry, Lx, Ly)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -1409,7 +1409,7 @@ END SUBROUTINE gqdsp
 
 
 SUBROUTINE gqchb(Errind, Chbx, Chby)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -1449,7 +1449,7 @@ END SUBROUTINE gqchb
 
 
 SUBROUTINE gclks
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
 
    !     + + + PURPOSE + + +
@@ -1476,7 +1476,7 @@ END SUBROUTINE gclks
 
 
 SUBROUTINE gesc(Fctid, Lidr, Idr, Modr, Lodr, Odr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1511,7 +1511,7 @@ END SUBROUTINE gesc
 
 
 SUBROUTINE gswn(Tnr, Xmin, Xmax, Ymin, Ymax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -1559,7 +1559,7 @@ END SUBROUTINE gswn
 
 
 SUBROUTINE gsvp(Tnr, Xmin, Xmax, Ymin, Ymax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -1609,7 +1609,7 @@ END SUBROUTINE gsvp
 
 
 SUBROUTINE gswkwn(Wkid, Xmin, Xmax, Ymin, Ymax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -1665,7 +1665,7 @@ END SUBROUTINE gswkwn
 
 
 SUBROUTINE gswkvp(Wkid, Xmin, Xmax, Ymin, Ymax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -1721,7 +1721,7 @@ END SUBROUTINE gswkvp
 
 
 SUBROUTINE gselnt(Tnr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -1782,7 +1782,7 @@ END SUBROUTINE gselnt
 
 
 FUNCTION xwtoxv(Xw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -1811,7 +1811,7 @@ END FUNCTION xwtoxv
 
 
 FUNCTION xvtoxw(Xv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -1840,7 +1840,7 @@ END FUNCTION xvtoxw
 
 
 FUNCTION xntoxd(Xn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -1869,7 +1869,7 @@ END FUNCTION xntoxd
 
 
 FUNCTION ywtoyv(Yw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -1898,7 +1898,7 @@ END FUNCTION ywtoyv
 
 
 FUNCTION yvtoyw(Yv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -1927,7 +1927,7 @@ END FUNCTION yvtoyw
 
 
 FUNCTION yntoyd(Yn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -1956,7 +1956,7 @@ END FUNCTION yntoyd
 
 
 FUNCTION xdtoxn(Xd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -1985,7 +1985,7 @@ END FUNCTION xdtoxn
 
 
 FUNCTION ydtoyn(Yd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Function and Dummy argument declarations
@@ -2014,7 +2014,7 @@ END FUNCTION ydtoyn
 
 
 SUBROUTINE gpm(N, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -2085,7 +2085,7 @@ END SUBROUTINE gpm
 
 
 SUBROUTINE gsplr(Wkid, Pli, Ltyp, Lwid, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2136,7 +2136,7 @@ END SUBROUTINE gsplr
 
 
 SUBROUTINE gspli(Index)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2188,7 +2188,7 @@ END SUBROUTINE gspli
 
 
 SUBROUTINE gscr(Wkid, Ci, Cr, Cg, Cb)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -2226,7 +2226,7 @@ END SUBROUTINE gscr
 
 
 SUBROUTINE gspmr(Wkid, Pmi, Mtyp, Mszsf, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -2267,7 +2267,7 @@ END SUBROUTINE gspmr
 
 
 SUBROUTINE gspmi(Index)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2302,7 +2302,7 @@ END SUBROUTINE gspmi
 
 
 SUBROUTINE gschh(Chh)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -2343,8 +2343,9 @@ END SUBROUTINE gschh
 
 
 SUBROUTINE gschup(Chux, Chuy)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -2394,7 +2395,7 @@ END SUBROUTINE gschup
 
 
 SUBROUTINE gstxp(Txp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2434,7 +2435,7 @@ END SUBROUTINE gstxp
 
 
 SUBROUTINE gstxal(Txalh, Txalv)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2485,7 +2486,7 @@ END SUBROUTINE gstxal
 
 
 SUBROUTINE gstxi(Index)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2530,7 +2531,7 @@ END SUBROUTINE gstxi
 
 
 SUBROUTINE gsclip(Clsw)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2571,7 +2572,7 @@ END SUBROUTINE gsclip
 
 
 SUBROUTINE gstxr(Wkid, Txi, Font, Prec, Chxp, Chsp, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2644,7 +2645,7 @@ END SUBROUTINE gstxr
 
 
 SUBROUTINE gtx(Px, Py, Chars)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -2723,7 +2724,7 @@ END SUBROUTINE gtx
 
 
 SUBROUTINE gsln(Ltyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2769,7 +2770,7 @@ END SUBROUTINE gsln
 
 
 SUBROUTINE gslwsc(Lwid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2808,7 +2809,7 @@ END SUBROUTINE gslwsc
 
 
 SUBROUTINE gsplci(Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2851,7 +2852,7 @@ END SUBROUTINE gsplci
 
 
 SUBROUTINE gsmk(Mtyp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2894,7 +2895,7 @@ END SUBROUTINE gsmk
 
 
 SUBROUTINE gsmksc(Mszsf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2935,7 +2936,7 @@ END SUBROUTINE gsmksc
 
 
 SUBROUTINE gspmci(Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -2978,7 +2979,7 @@ END SUBROUTINE gspmci
 
 
 SUBROUTINE gstxfp(Font, Prec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3028,7 +3029,7 @@ END SUBROUTINE gstxfp
 
 
 SUBROUTINE gschxp(Chxp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3069,7 +3070,7 @@ END SUBROUTINE gschxp
 
 
 SUBROUTINE gschsp(Chsp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3112,7 +3113,7 @@ END SUBROUTINE gschsp
 
 
 SUBROUTINE gstxci(Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3153,7 +3154,7 @@ END SUBROUTINE gstxci
 
 
 SUBROUTINE gsfais(Ints)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3194,7 +3195,7 @@ END SUBROUTINE gsfais
 
 
 SUBROUTINE gsfasi(Styli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3237,7 +3238,7 @@ END SUBROUTINE gsfasi
 
 
 SUBROUTINE gsfaci(Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3278,7 +3279,7 @@ END SUBROUTINE gsfaci
 
 
 SUBROUTINE gsfar(Wkid, Fai, Ints, Styli, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3333,7 +3334,7 @@ END SUBROUTINE gsfar
 
 
 SUBROUTINE gsfai(Index)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3373,7 +3374,7 @@ END SUBROUTINE gsfai
 
 
 SUBROUTINE gfa(N, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -3475,7 +3476,7 @@ END SUBROUTINE gfa
 
 
 SUBROUTINE poly(N, X, Y)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3509,7 +3510,7 @@ END SUBROUTINE poly
 
 
 SUBROUTINE gprec(Il, Ia, Rl, Ra, Ns, Lsa, Ca, Idil, Errind, Idol, Dr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -3545,7 +3546,7 @@ END SUBROUTINE gprec
 
 
 SUBROUTINE gsasf(Lasf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3582,7 +3583,7 @@ END SUBROUTINE gsasf
 
 
 SUBROUTINE gqmksc(Errind, Mszsf)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3616,7 +3617,7 @@ END SUBROUTINE gqmksc
 
 
 SUBROUTINE gqtxfp(Errind, Font, Prec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3652,7 +3653,7 @@ END SUBROUTINE gqtxfp
 
 
 SUBROUTINE gqwks(Wkid, Errind, State)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3694,7 +3695,7 @@ END SUBROUTINE gqwks
 
 
 SUBROUTINE gqops(Opsta)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3734,7 +3735,7 @@ END SUBROUTINE gqops
 
 
 SUBROUTINE gqchh(Errind, Chh)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3768,7 +3769,7 @@ END SUBROUTINE gqchh
 
 
 SUBROUTINE gqchsp(Errind, Chsp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3802,7 +3803,7 @@ END SUBROUTINE gqchsp
 
 
 SUBROUTINE gqchxp(Errind, Chxp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3836,7 +3837,7 @@ END SUBROUTINE gqchxp
 
 
 SUBROUTINE gqcf(Wtype, Errind, Ncoli, Cola, Npci)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3878,7 +3879,7 @@ END SUBROUTINE gqcf
 
 
 SUBROUTINE gqtxx(Wkid, Px, Py, Str, Errind, Cpx, Cpy, Txexpx, Txexpy)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -3979,7 +3980,7 @@ END SUBROUTINE gqtxx
 
 
 SUBROUTINE setasp(Aspect)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -4002,7 +4003,7 @@ END SUBROUTINE setasp
 
 
 SUBROUTINE gqacwk(N, Errind, Ol, Wkid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -4036,7 +4037,7 @@ END SUBROUTINE gqacwk
 
 
 SUBROUTINE ginlc(Wkid, Lcdnr, Tnr, Ipx, Ipy, Pet, Xmin, Xmax, Ymin, Ymax, Ldr, Datrec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -4076,7 +4077,7 @@ END SUBROUTINE ginlc
 
 
 SUBROUTINE gqli(Wtype, Errind, Nlcd, Nskd, Nvld, Nchd, Npkd, Nstd)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -4115,7 +4116,7 @@ END SUBROUTINE gqli
 
 
 SUBROUTINE grqlc(Wkid, Lcdnr, Stat, Tnr, Px, Py)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'LKAGKS.INC'
    !
    ! Dummy argument declarations
@@ -4171,7 +4172,7 @@ END SUBROUTINE grqlc
 
 
 SUBROUTINE gqln(Errind, Ltype)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -4196,7 +4197,7 @@ END SUBROUTINE gqln
 
 
 SUBROUTINE gqlwsc(Errind, Lwidth)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -4221,7 +4222,7 @@ END SUBROUTINE gqlwsc
 
 
 SUBROUTINE gqpmci(Errind, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -4269,7 +4270,7 @@ END SUBROUTINE gqpmci
 
 
 SUBROUTINE gqplci(Errind, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -4317,7 +4318,7 @@ END SUBROUTINE gqplci
 
 
 SUBROUTINE gqfaci(Errind, Coli)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'GKSPRM.INC'
    INCLUDE 'LKAGKS.INC'
    !
@@ -4366,7 +4367,7 @@ END SUBROUTINE gqfaci
 
 
 SUBROUTINE gqfais(Errind, Ints)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

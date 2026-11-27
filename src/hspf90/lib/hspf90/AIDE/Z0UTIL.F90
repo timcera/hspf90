@@ -1,8 +1,23 @@
 !     z0util.f 2.1 9/4/91
 
 SUBROUTINE zedt0m(Sglchr, Iret)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_option_field_state, ONLY: &
+         opset, &
+         opstno, &
+         opbox, &
+         opmnsl, &
+         cursel
+   USE hspf_hidden_field_state, ONLY: &
+         numhid, &
+         hidfld, &
+         hidflg
+   USE hspf_callback_state, ONLY: &
+         cbchid, &
+         cbflid, &
+         cbexid
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  perform menu selections for multiple responses
@@ -27,11 +42,6 @@ SUBROUTINE zedt0m(Sglchr, Iret)
    !  callback IDs
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'CZOPTN.INC'
-   INCLUDE 'CZHIDE.INC'
-   INCLUDE 'CCLBAK.INC'
 
    !  + + + SAVES + + +
    LOGICAL, SAVE :: at1, cleard
@@ -197,8 +207,8 @@ SUBROUTINE zedt0m(Sglchr, Iret)
                   lmax = RMax(ind)
                ELSE IF (FTyp(CFld) == "D") THEN
                   !                 put double precision values in reals
-                  lmin = DMin(ind)
-                  lmax = DMax(ind)
+                  lmin = REAL(DMin(ind), KIND=KIND(lmin))
+                  lmax = REAL(DMax(ind), KIND=KIND(lmax))
                END IF
                IF (FTyp(CFld) == FTi .OR. FTyp(CFld) == FTr .OR. FTyp(CFld) == FTd) THEN
                   !                 may have arithmetic expression
@@ -315,8 +325,8 @@ SUBROUTINE zedt0m(Sglchr, Iret)
                         lmax = RMax(ind)
                      ELSE IF (FTyp(i) == "D") THEN
                         !                       put double precision values in reals
-                        lmin = DMin(ind)
-                        lmax = DMax(ind)
+                        lmin = REAL(DMin(ind), KIND=KIND(lmin))
+                        lmax = REAL(DMax(ind), KIND=KIND(lmax))
                      END IF
                      string = ZMntxt(j)(SCol(i):k)
                      IF (FTyp(i) == "F") THEN
@@ -407,17 +417,18 @@ END SUBROUTINE zedt0m
 
 
 SUBROUTINE zarcmp(Ftyp, Flen, Oldstr, String)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  arithmetic compiler
 
    !  + + + DUMMY ARGUMENTS + + +
    CHARACTER(1), INTENT(IN) :: Ftyp
-   INTEGER :: Flen
-   CHARACTER(*) :: Oldstr
+   INTEGER, INTENT(INOUT) :: Flen
+   CHARACTER(*), INTENT(IN) :: Oldstr
    CHARACTER(*), INTENT(INOUT) :: String
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -428,8 +439,6 @@ SUBROUTINE zarcmp(Ftyp, Flen, Oldstr, String)
 
    !  + + + COMMON BLOCKS + + +
    !  numeric constants
-
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
    CHARACTER(1), SAVE :: cd, cm, cp, cs
@@ -606,7 +615,7 @@ SUBROUTINE zarcmp(Ftyp, Flen, Oldstr, String)
                   CALL intchr(itmp, Flen, just, j, strin1)
                ELSE IF (Ftyp == "R") THEN
                   !                 real
-                  rval = dval
+                  rval = REAL(dval, KIND=KIND(rval))
                   CALL decchr(rval, Flen, just, j, strin1)
                ELSE IF (Ftyp == "D") THEN
                   !                 double precision
@@ -627,8 +636,11 @@ END SUBROUTINE zarcmp
 
 
 SUBROUTINE zlocfd(Code)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_option_field_state, ONLY: &
+         opbox
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  locate the neighbor field according to the direction of
@@ -653,9 +665,6 @@ SUBROUTINE zlocfd(Code)
    !  option field parameters
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'CZOPTN.INC'
 
    !  + + + SAVES + + +
 
@@ -903,8 +912,28 @@ END SUBROUTINE zlocfd
 
 
 SUBROUTINE zopfld(Group, Code, Iret)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_option_field_state, ONLY: &
+         opset, &
+         opstno, &
+         opbox, &
+         opmxsl, &
+         opsval, &
+         cursel, &
+         oponof, &
+         onftfl, &
+         onftvl
+   USE hspf_hidden_field_state, ONLY: numhid, &
+         hidfld, &
+         hidbox, &
+         hidval, &
+         hidtfl, &
+         hidflg
+   USE hspf_callback_state, ONLY: &
+         cbchid, &
+         cbflid
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Handle all actions related to an option type data field.
@@ -923,11 +952,6 @@ SUBROUTINE zopfld(Group, Code, Iret)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CZOPTN.INC'
-   INCLUDE 'CZHIDE.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CCLBAK.INC'
 
    !  + + + SAVES + + +
 
@@ -991,9 +1015,9 @@ SUBROUTINE zopfld(Group, Code, Iret)
                   !                 field is on and needs to be toggled off
                   IF (lset > 0) THEN
                      !                    valid set, toggle off and make adjustments for set
-                     CALL zopoff(lset, OPstno(lfld), OPmxsl, lmxfld, FLin(lfld) + 1, SCol(lfld) + 1&
-                           , &
-                           & boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), FLin(lfld)))
+                     CALL zopoff(lset, OPstno(lfld), OPmxsl, lmxfld, FLin(lfld) + 1, &
+                           & SCol(lfld) + 1, boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), &
+                           & FLin(lfld)))
                   ELSE
                      !                    All field, just toggle it off
                      ZMntx1(SCol(lfld), FLin(lfld)) = " "
@@ -1056,7 +1080,7 @@ SUBROUTINE zopfld(Group, Code, Iret)
                   ELSE
                      boxfg = 0
                   END IF
-                  CALL zopoff(OPset(i), OPstno(i), OPmxsl, lmxfld, FLin(i) + 1, SCol(i) + 1, boxfg,   &
+                  CALL zopoff(OPset(i), OPstno(i), OPmxsl, lmxfld, FLin(i) + 1, SCol(i) + 1, boxfg, &
                         & CUrsel(OPset(i)), OPsval, ZMntx1(SCol(i), FLin(i)))
                   IF (NUmhid > 0) THEN
                      !                    check hidden field information
@@ -1089,9 +1113,9 @@ SUBROUTINE zopfld(Group, Code, Iret)
                !              see if theres room in this set for another option to be on
             ELSE IF (CUrsel(OPset(CFld)) < OPmxsl(OPset(CFld))) THEN
                !              ok to toggle on
-               CALL zopon(OPset(CFld), OPstno(CFld), OPmxsl, lmxfld, FLin(CFld) + 1, SCol(CFld) + 1&
-                     , &
-                     & boxfg, CUrsel(OPset(CFld)), OPsval, ZMntx1(SCol(CFld), FLin(CFld)))
+               CALL zopon(OPset(CFld), OPstno(CFld), OPmxsl, lmxfld, FLin(CFld) + 1, &
+                     & SCol(CFld) + 1, boxfg, CUrsel(OPset(CFld)), OPsval, &
+                     & ZMntx1(SCol(CFld), FLin(CFld)))
                IF (NUmhid > 0) THEN
                   !                 field toggled, check hidden field information
                   itog = 1
@@ -1154,9 +1178,9 @@ SUBROUTINE zopfld(Group, Code, Iret)
                   !                 field is on and needs to be toggled off
                   IF (lset > 0) THEN
                      !                    valid set, toggle off and make adjustments for set
-                     CALL zopoff(lset, OPstno(lfld), OPmxsl, lmxfld, FLin(lfld) + 1, SCol(lfld) + 1&
-                           , &
-                           & boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), FLin(lfld)))
+                     CALL zopoff(lset, OPstno(lfld), OPmxsl, lmxfld, FLin(lfld) + 1, &
+                           & SCol(lfld) + 1, boxfg, CUrsel(lset), OPsval, &
+                           & ZMntx1(SCol(lfld), FLin(lfld)))
                   ELSE
                      !                    All field, just toggle it off
                      ZMntx1(SCol(lfld), FLin(lfld)) = " "
@@ -1237,7 +1261,7 @@ END SUBROUTINE zopfld
 
 
 SUBROUTINE zopoff(Lset, Lfld, Maxsel, Lmxfld, Line, Col, Boxfg, Cursel, Opsval, Scrtxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Toggle off option type field LFLD and
@@ -1245,15 +1269,15 @@ SUBROUTINE zopoff(Lset, Lfld, Maxsel, Lmxfld, Line, Col, Boxfg, Cursel, Opsval, 
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Lset
-   INTEGER, INTENT(IN) :: Lmxfld
    INTEGER, INTENT(IN) :: Lfld
    INTEGER, INTENT(IN), DIMENSION(Lset) :: Maxsel
-   INTEGER :: Line
-   INTEGER :: Col
+   INTEGER, INTENT(IN) :: Lmxfld
+   INTEGER, INTENT(IN) :: Line
+   INTEGER, INTENT(IN) :: Col
    INTEGER, INTENT(IN) :: Boxfg
    INTEGER, INTENT(INOUT) :: Cursel
    INTEGER, INTENT(INOUT), DIMENSION(Lmxfld) :: Opsval
-   CHARACTER(1) :: Scrtxt
+   CHARACTER(1), INTENT(INOUT) :: Scrtxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  LSET   - current set number of option fields
@@ -1336,7 +1360,7 @@ END SUBROUTINE zopoff
 
 
 SUBROUTINE zopon(Lset, Lfld, Maxsel, Lmxfld, Line, Col, Boxfg, Cursel, Opsval, Scrtxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Toggle on option type field LFLD and
@@ -1344,15 +1368,15 @@ SUBROUTINE zopon(Lset, Lfld, Maxsel, Lmxfld, Line, Col, Boxfg, Cursel, Opsval, S
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Lset
-   INTEGER, INTENT(IN) :: Lmxfld
    INTEGER, INTENT(IN) :: Lfld
    INTEGER, INTENT(IN), DIMENSION(Lset) :: Maxsel
-   INTEGER :: Line
-   INTEGER :: Col
+   INTEGER, INTENT(IN) :: Lmxfld
+   INTEGER, INTENT(IN) :: Line
+   INTEGER, INTENT(IN) :: Col
    INTEGER, INTENT(IN) :: Boxfg
    INTEGER, INTENT(INOUT) :: Cursel
    INTEGER, INTENT(INOUT), DIMENSION(Lmxfld) :: Opsval
-   CHARACTER(1) :: Scrtxt
+   CHARACTER(1), INTENT(INOUT) :: Scrtxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  LSET   - current set number of option fields
@@ -1437,7 +1461,7 @@ END SUBROUTINE zopon
 
 SUBROUTINE zhidfd(Numhid, Hidtfl, Hidval, Hidfld, Hidbox, Lmxscb, Lmxfld, Zmntxt, Opbox, Itog, &
       & Lfld, Hidflg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check to see if any field should be hidden or shown (unhidden)
@@ -1445,14 +1469,14 @@ SUBROUTINE zhidfd(Numhid, Hidtfl, Hidval, Hidfld, Hidbox, Lmxscb, Lmxfld, Zmntxt
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Numhid
-   INTEGER, INTENT(IN) :: Lmxscb
-   INTEGER, INTENT(IN) :: Lmxfld
    INTEGER, INTENT(IN), DIMENSION(Numhid) :: Hidtfl
    INTEGER, INTENT(IN), DIMENSION(Numhid) :: Hidval
    INTEGER, INTENT(IN), DIMENSION(Numhid) :: Hidfld
-   INTEGER, DIMENSION(Numhid) :: Hidbox
-   CHARACTER(78), DIMENSION(Lmxscb) :: Zmntxt
-   INTEGER, DIMENSION(Lmxfld) :: Opbox
+   INTEGER, DIMENSION(Numhid), INTENT(IN) :: Hidbox
+   INTEGER, INTENT(IN) :: Lmxscb
+   INTEGER, INTENT(IN) :: Lmxfld
+   CHARACTER(78), DIMENSION(Lmxscb), INTENT(IN) :: Zmntxt
+   INTEGER, DIMENSION(Lmxfld), INTENT(IN) :: Opbox
    INTEGER, INTENT(IN) :: Itog
    INTEGER, INTENT(IN) :: Lfld
    INTEGER, INTENT(INOUT), DIMENSION(Numhid) :: Hidflg
@@ -1528,7 +1552,11 @@ END SUBROUTINE zhidfd
 
 
 FUNCTION zhidck(Cfld)
-   IMPLICIT NONE
+   USE hspf_hidden_field_state, ONLY: &
+         numhid, &
+         hidfld, &
+         hidflg
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Determine whether or not a field is hidden, thus
@@ -1547,7 +1575,6 @@ FUNCTION zhidck(Cfld)
    !  hidden field parameters
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CZHIDE.INC'
 
    !  + + + SAVES + + +
 
@@ -1582,16 +1609,16 @@ END FUNCTION zhidck
 
 
 SUBROUTINE q1init(Messfl, Sclu, Sgrp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Set values in common for a 1-dimensional data screen
    !  from information off the message file.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Sclu
-   INTEGER :: Sgrp
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Sclu
+   INTEGER, INTENT(IN) :: Sgrp
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file
@@ -1630,13 +1657,13 @@ END SUBROUTINE q1init
 
 
 SUBROUTINE q1edit(Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Edit screen of 1-dimensional data.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Iret
+   INTEGER, INTENT(INOUT) :: Iret
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  IRET   - value of user exit command
@@ -1669,14 +1696,14 @@ END SUBROUTINE q1edit
 
 
 SUBROUTINE q1edsc(Iret)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Edit screen of 1-dimensional data with control being
    !  returned to the application after each keystroke.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Iret
+   INTEGER, INTENT(INOUT) :: Iret
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  IRET   - value of user exit command
@@ -1709,8 +1736,9 @@ END SUBROUTINE q1edsc
 
 
 SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Check validity of file name entered in a file type data field.
@@ -1733,8 +1761,6 @@ SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1916,15 +1942,13 @@ SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
                   END IF
                ELSE IF (FTyp(nfld) == "C") THEN
                   !                 character type field, check response value
-                  IF (index(ZMntxt(FLin(nfld))(SCol(nfld):SCol(nfld) + FLen(nfld) - 1), chovwr) > 0&
-                        ) &
-                        & THEN
+                  IF (index(ZMntxt(FLin(nfld))(SCol(nfld):SCol(nfld) + &
+                        & FLen(nfld) - 1), chovwr) > 0) THEN
                      !                    user wants to overwrite file, ok to open
                      Ierr = 0
                      cstat = "OLD"
-                  ELSE IF (index(ZMntxt(FLin(nfld))(SCol(nfld):SCol(nfld) + FLen(nfld) - 1), chapnd&
-                           ) &
-                           & > 0) THEN
+                  ELSE IF (index(ZMntxt(FLin(nfld))(SCol(nfld):SCol(nfld) + &
+                           & FLen(nfld) - 1), chapnd) > 0) THEN
                      !                    user wants to append to file, ok to open
                      Ierr = 0
                      cstat = "OLD"
@@ -2007,7 +2031,7 @@ END SUBROUTINE zfilvf
 
 
 FUNCTION fldhid(Numhid, Hidfld, Hidflg, Ifld)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Function returns whether or not a field is currently hidden.

@@ -4,7 +4,7 @@ SUBROUTINE prwplt(Wdmsfl, Messfl, Concur, Connam, Nloc, Lcstat, Lcname, Nsen, Ns
       & Sennam, Windim, Window, Pltdev, Tu, Ts, Sdate, Edate, Dtran, Qflag, Arhlog, &
       & Which, Dtype, Clab, Yllab, Yrlab, Alab, Titl, Lntyp, Color, Pattrn, Symbol, &
       & Wipeit)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXSEN.INC'
    !
    ! PARAMETER definitions

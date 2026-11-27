@@ -1,7 +1,7 @@
 SUBROUTINE dhinfo(Ih, Nh, Iskm, Nr2, Base, Lbase, Nelms, Isize, Iprec, Lrpeat, Ldelta, Lsigdt, &
       & Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

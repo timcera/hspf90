@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE sgfreq(Messfl, Wdmfl, Dsncnt, Dsnbuf, Igr, Cscenm, Crchnm, Cconst)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -21,7 +21,7 @@ SUBROUTINE sgfreq(Messfl, Wdmfl, Dsncnt, Dsnbuf, Igr, Cscenm, Crchnm, Cconst)
    CHARACTER(1), DIMENSION(133) :: cbuf
    CHARACTER(8) :: ccon, cloc, csen, ctmp
    INTEGER :: chgdat, cmptyp, cnum, delfg, devcod, devtyp, drec, dtran, fprt, grpsiz, hilofg, i, &
-         & i0, i2, i4, i8, iclos, icnt, idsn, ik, ilh, inum, iplot, iret, iwait, iwdm, iwrt, j,&
+         & i0, i2, i4, i8, iclos, icnt, idsn, ik, ilh, inum, iplot, iret, iwait, iwdm, iwrt, j, &
          & jlen, ldsn, logarh, lwdmfl, mxln, n, nbyr, nday, nem, neyr, nmdays, nmo, nmone, &
          & nparm, nqs, nsm, ntop, ntot, numons, nzi, odsn, oplen, prevfg, resp, resp2, retc, &
          & retcod, sclu, scnout, sgrp, tcnt, tlen, ts, tu, ugflg, wclu, wndflg, wout, wsid
@@ -285,7 +285,7 @@ SUBROUTINE sgfreq(Messfl, Wdmfl, Dsncnt, Dsnbuf, Igr, Cscenm, Crchnm, Cconst)
             WRITE(99, *) "out of TSHILO with", retcod
          END IF
 
-         IF (retcod == 0) CALL lpinpt(Messfl, wclu, iwdm, idsn, chgdat, nbyr, neyr, stanam, staid,&
+         IF (retcod == 0) CALL lpinpt(Messfl, wclu, iwdm, idsn, chgdat, nbyr, neyr, stanam, staid, &
                & nmo, nsm, nem, nparm, nmdays, numons, nzi, ilh, y, retcod)
          IF (retcod == 0) THEN
             !             build stanam from scen, loc, constit
@@ -317,16 +317,16 @@ SUBROUTINE sgfreq(Messfl, Wdmfl, Dsncnt, Dsnbuf, Igr, Cscenm, Crchnm, Cconst)
             99002 FORMAT(//2X, a8, 1X, a8, " at ", a8)
             IF (numons > 0) THEN
                WRITE(fprt, 99040) nmo, (smon(i, nsm), i = 1, 3), nbyr, neyr
-               99040 FORMAT(//"  Analysis for -- ", i3, " month period"/&
-                     "                    starting "&
+               99040 FORMAT(//"  Analysis for -- ", i3, " month period"/ &
+                     "                    starting " &
                      & , 3A4/"                    ", i4, "-", i4)
             ELSE
                WRITE(fprt, 99003) nmo, (smon(i, nsm), i = 1, 3), (imon(i, nem), i = 1, 3), nbyr, &
                      neyr
-               99003 FORMAT(//"  Analysis for -- ", i3, " month period"/&
-                     "                    starting "&
+               99003 FORMAT(//"  Analysis for -- ", i3, " month period"/ &
+                     "                    starting " &
                      & , 3A4/"                    ending   ", 3A4/"                    ", i4, &
-                     "-",&
+                     "-", &
                      & i4)
             END IF
             IF (numons > 0) THEN
@@ -554,13 +554,13 @@ SUBROUTINE sgfreq(Messfl, Wdmfl, Dsncnt, Dsnbuf, Igr, Cscenm, Crchnm, Cconst)
                                  &"        -----------        ---------")
                         ELSE IF (ilh == 1) THEN
                            WRITE(fprt, 99016)
-                           99016 FORMAT(//&
+                           99016 FORMAT(// &
                                  "        Exceedence        Recurrence        Parameter"/ &
                                  &"        Probability        Interval           Value  "/ &
                                  &"        -----------       ----------        ---------")
                         ELSE
                            WRITE(fprt, 99017)
-                           99017 FORMAT(//&
+                           99017 FORMAT(// &
                                  "       Non-exceedance     Recurrence        Parameter"/ &
                                  &"        Probability        Interval           Value  "/ &
                                  &"        -----------       ----------        ---------")
@@ -574,17 +574,17 @@ SUBROUTINE sgfreq(Messfl, Wdmfl, Dsncnt, Dsnbuf, Igr, Cscenm, Crchnm, Cconst)
                      ELSE IF (ilh == 1) THEN
                         WRITE(fprt, 99019)
                         99019 FORMAT(//"                                           Ajusted   " // &
-                              " Ajusted "&
+                              " Ajusted " &
                               & /"    Exceedence  Recurrence   Parameter   Exceedence " // &
-                              " Parameter"/&
+                              " Parameter"/ &
                               &"   Probability   Interval      Value    Probability    Value  "/ &
                               &"   -----------  -----------  ---------  -----------  ---------")
                      ELSE
                         WRITE(fprt, 99020)
                         99020 FORMAT(//"       Non-                            Ajusted Non-  " // &
-                              " Ajusted "&
+                              " Ajusted " &
                               & /"    Exceedence   Recurrence  Parameter   Exceedence " // &
-                              " Parameter"/&
+                              " Parameter"/ &
                               &"   Probability    Interval     Value    Probability    Value  "/ &
                               &"   -----------  -----------  ---------  -----------  ---------")
                      END IF
@@ -671,7 +671,7 @@ SUBROUTINE sgfreq(Messfl, Wdmfl, Dsncnt, Dsnbuf, Igr, Cscenm, Crchnm, Cconst)
                         END DO
 
                         IF (nzi > 0) THEN
-                           CALL sfplot(Messfl, wclu, x, sz, ccpa, se, n, nzi, ilh, nmdays, stanam,&
+                           CALL sfplot(Messfl, wclu, x, sz, ccpa, se, n, nzi, ilh, nmdays, stanam, &
                                  & devtyp, logarh, nsm, nem)
                         ELSE
                            CALL sfplot(Messfl, wclu, x, sz, c, se, n, nzi, ilh, nmdays, stanam, &
@@ -757,7 +757,7 @@ END SUBROUTINE sgfreq
 
 
 SUBROUTINE tshilo(Messfl, Wdmfl, Idsn, Owdm, Odsn, Hilofg, Dtran, Nday, Csen, Cloc, Ccon, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -1090,7 +1090,7 @@ END SUBROUTINE tshilo
 
 SUBROUTINE stfrpl(Messfl, Wdmfl, Ndsn, Adsn, Nbyr, Neyr, Titl, Arhlog, Nsm, Nem, Lcolor, Window, &
       & Cmptyp, Clab)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -1121,7 +1121,7 @@ SUBROUTINE stfrpl(Messfl, Wdmfl, Ndsn, Adsn, Nbyr, Neyr, Titl, Arhlog, Nsm, Nem,
    CHARACTER(1), DIMENSION(80) :: cx, cy
    CHARACTER(80) :: cy80
    REAL :: dev, fi, fn, skew, std, sum1, sum2, sum3, t, tni, tzi, var, xbar
-   INTEGER :: drec, dtran, gpflg, i, i1, i4, idsn, ik, ilen, jlen, l3, l7, len, nparm, ntop, ntot,&
+   INTEGER :: drec, dtran, gpflg, i, i1, i4, idsn, ik, ilen, jlen, l3, l7, len, nparm, ntop, ntot, &
          & qflg, retcod, saind, salen, sclu, sgrp, tsstep, tunits, ugflg, wclu
    INTEGER, DIMENSION(6) :: edate, sdate
    REAL, DIMENSION(27) :: fk, se
@@ -1419,7 +1419,7 @@ END SUBROUTINE stfrpl
 
 
 SUBROUTINE sfplot(Messfl, Sclu, X, Sz, C, Se, N, Nz, Ilh, Nmdays, Statn, Gdevty, Logarh, Nsm, Nem)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1462,7 +1462,7 @@ SUBROUTINE sfplot(Messfl, Sclu, X, Sz, C, Se, N, Nz, Ilh, Nmdays, Statn, Gdevty,
    CHARACTER(1), DIMENSION(12, 3), SAVE :: mc
    REAL, DIMENSION(120) :: tmp
    REAL :: xmax, xmin, ymax, ymin, z
-   EXTERNAL anprgt, carvar, chrchr, copyi, cvarar, gettxt, gpcurv, gpdata, gpdevc, gplabl, gplbxb,&
+   EXTERNAL anprgt, carvar, chrchr, copyi, cvarar, gettxt, gpcurv, gpdata, gpdevc, gplabl, gplbxb, &
          & gpledg, gpncrv, gpscle, gpsize, gpvar, gpwcxy, intchr, scalit, zipc
    !
    ! End of declarations
@@ -1510,7 +1510,7 @@ SUBROUTINE sfplot(Messfl, Sclu, X, Sz, C, Se, N, Nz, Ilh, Nmdays, Statn, Gdevty,
    DATA gbvalf, gtics/4*1, 4*10/
    DATA gsizel, gxpage, gypage, gxphys, gyphys, gxlen, gylen/0.11, 10.0, 8.0, 1.5, 1.5, 7.5, 5.0/
    DATA mc/"J", "a", "n", "F", "e", "b", "M", "a", "r", "A", "p", "r", "M", "a", "y", "J", "u", &
-         &"n", "J", "u", "l", "A", "u", "g", "S", "e", "p", "O", "c", "t", "N", "o", "v", "D", "e", &
+         &"n", "J", "u", "l", "A", "u", "g", "S", "e", "p", "O", "c", "t", "N", "o", "v", "D", "e",&
          &"c"/
 
    !     + + + END SPECIFICATIONS + + +

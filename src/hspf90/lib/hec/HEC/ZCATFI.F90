@@ -1,14 +1,13 @@
 SUBROUTINE zcatfi(Ifltab, Lextnd, Lselca, Lcdcat, Ltonly, Lerr)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSLZ.H'
-   INCLUDE 'ZDSSCZ.H'
-   INCLUDE 'ZDSSCM.H'
-   INCLUDE 'ZDSSBZ.H'
-   INCLUDE 'ZDSSNZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdsslz_state
+   USE hec_zdsscm_state
+   USE hec_zdssbz_state
+   USE hec_zdssnz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -24,7 +23,7 @@ SUBROUTINE zcatfi(Ifltab, Lextnd, Lselca, Lcdcat, Ltonly, Lerr)
    CHARACTER(10) :: ccdate, ccprog, cctag, cctime
    CHARACTER(3) :: cdtype
    CHARACTER(85) :: cpath
-   INTEGER :: i, idtype, ifun, ip, irstat, irvers, jjbuff, jjrec, n, nbin, nbmwpa, nbnsiz, nbpwpa,&
+   INTEGER :: i, idtype, ifun, ip, irstat, irvers, jjbuff, jjrec, n, nbin, nbmwpa, nbnsiz, nbpwpa, &
          & ndata, nhead, npath
    INTEGER(KIND=INT32) :: iadd, jnpath, nadd, nrecs
    LOGICAL :: lmatch

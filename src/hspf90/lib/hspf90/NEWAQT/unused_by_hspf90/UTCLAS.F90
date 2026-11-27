@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE clinit
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
 
    !     + + + PURPOSE + + +
@@ -17,7 +17,7 @@ END SUBROUTINE clinit
 
 
 SUBROUTINE clcnt(Ccnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -45,7 +45,7 @@ END SUBROUTINE clcnt
 
 
 SUBROUTINE cladd(Clbid, Clid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -119,7 +119,7 @@ END SUBROUTINE cladd
 
 
 SUBROUTINE cldel(Cldid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -176,7 +176,7 @@ END SUBROUTINE cldel
 
 
 SUBROUTINE clput(Clid, Sen, Loc, Con, Act)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -218,7 +218,7 @@ END SUBROUTINE clput
 
 
 SUBROUTINE clputg(Clid, Sym, Unsl, Selc, Msize)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -260,7 +260,7 @@ END SUBROUTINE clputg
 
 
 SUBROUTINE clget(Clid, Sen, Loc, Con, Act)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -307,7 +307,7 @@ END SUBROUTINE clget
 
 
 SUBROUTINE clgetg(Clid, Sym, Unsl, Selc, Msize)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -354,7 +354,7 @@ END SUBROUTINE clgetg
 
 
 SUBROUTINE clfdsn(Clid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -447,7 +447,7 @@ END SUBROUTINE clfdsn
 
 
 SUBROUTINE clsdsn(Clid, Nloc, Ndsn, Nadsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -491,7 +491,7 @@ END SUBROUTINE clsdsn
 
 
 SUBROUTINE clactq(Clid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -542,7 +542,7 @@ END SUBROUTINE clactq
 
 
 SUBROUTINE clgdsn(Clid, Mxdsn, Istat, Ndsn, Dsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -607,7 +607,7 @@ END SUBROUTINE clgdsn
 
 
 SUBROUTINE gtcdsn(Tsid, Clasid, Ldsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations
@@ -640,7 +640,7 @@ END SUBROUTINE gtcdsn
 
 
 SUBROUTINE cleset(Sennam, Locnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CCLAS.INC'
    !
    ! Dummy argument declarations

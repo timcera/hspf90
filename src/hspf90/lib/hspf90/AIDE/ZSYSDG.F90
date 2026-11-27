@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE zwrvdr(String, Line, Column)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  To write a string to a given screen position in the video
@@ -12,9 +12,9 @@ SUBROUTINE zwrvdr(String, Line, Column)
    !  ***  thus ZCNTRL.INC not needed in this version
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(*) :: String
-   INTEGER :: Line
-   INTEGER :: Column
+   CHARACTER(*), INTENT(IN) :: String
+   INTEGER, INTENT(IN) :: Line
+   INTEGER, INTENT(IN) :: Column
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  STRING - character string to write
@@ -54,18 +54,18 @@ END SUBROUTINE zwrvdr
 
 
 SUBROUTINE gt1st(Pat, Attr, Ftime, Fdate, Fsize, Err)
-   USE iso_fortran_env, ONLY: INT16
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT16
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  dummy routine to get first file name from directory
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(64) :: Pat
-   INTEGER(KIND=INT16) :: Attr
-   INTEGER(KIND=INT16) :: Ftime
-   INTEGER(KIND=INT16) :: Fdate
-   INTEGER :: Fsize
+   CHARACTER(64), INTENT(IN) :: Pat
+   INTEGER(KIND=INT16), INTENT(OUT) :: Attr
+   INTEGER(KIND=INT16), INTENT(OUT) :: Ftime
+   INTEGER(KIND=INT16), INTENT(OUT) :: Fdate
+   INTEGER, INTENT(OUT) :: Fsize
    INTEGER(KIND=INT16), INTENT(OUT) :: Err
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -94,18 +94,18 @@ END SUBROUTINE gt1st
 
 
 SUBROUTINE gtnxt(Pat, Attr, Ftime, Fdate, Fsize, Err)
-   USE iso_fortran_env, ONLY: INT16
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT16
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  dummy routine to get file names from directory
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(64) :: Pat
-   INTEGER(KIND=INT16) :: Attr
-   INTEGER(KIND=INT16) :: Ftime
-   INTEGER(KIND=INT16) :: Fdate
-   INTEGER :: Fsize
+   CHARACTER(64), INTENT(IN) :: Pat
+   INTEGER(KIND=INT16), INTENT(OUT) :: Attr
+   INTEGER(KIND=INT16), INTENT(OUT) :: Ftime
+   INTEGER(KIND=INT16), INTENT(OUT) :: Fdate
+   INTEGER, INTENT(OUT) :: Fsize
    INTEGER(KIND=INT16), INTENT(OUT) :: Err
 
    !  + + + ARGUMENT DEFINITIONS + + +

@@ -1,14 +1,24 @@
 !     zutil.f 2.1 9/4/91
 
 SUBROUTINE zemife(Messfl, Ztutds, Ztutgn)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_global_response_state, ONLY: &
+         zglcnt
+   USE hspf_response_state, ONLY: &
+         quinit, &
+         rsinit
+   USE hspf_option_field_state, ONLY: &
+         opbox
+   USE hspf_hidden_field_state, ONLY: &
+         numhid
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  retrieve control parameters from users TERM.DAT file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
+   INTEGER, INTENT(IN) :: Messfl
    INTEGER, INTENT(IN) :: Ztutds
    INTEGER, INTENT(IN) :: Ztutgn
 
@@ -23,12 +33,6 @@ SUBROUTINE zemife(Messfl, Ztutds, Ztutgn)
    !  control parameters
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CQRSP.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'CZHIDE.INC'
-   INCLUDE 'CZOPTN.INC'
-   INCLUDE 'CZGLVL.INC'
 
    !  + + + SAVES + + +
 
@@ -226,15 +230,16 @@ END SUBROUTINE zemife
 
 
 SUBROUTINE zgtkyd(Igrp, Lfld, Group, Code)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get a key stroke for the data screen
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Igrp
-   INTEGER :: Lfld
+   INTEGER, INTENT(IN) :: Igrp
+   INTEGER, INTENT(IN) :: Lfld
    INTEGER, INTENT(INOUT) :: Group
    INTEGER, INTENT(INOUT) :: Code
 
@@ -248,8 +253,6 @@ SUBROUTINE zgtkyd(Igrp, Lfld, Group, Code)
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -433,7 +436,8 @@ END SUBROUTINE zgtkyd
 
 
 SUBROUTINE zcmdex(Cmdcod, Cfld, Getkey, Lmov)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  handle command input and execution
@@ -451,7 +455,6 @@ SUBROUTINE zcmdex(Cmdcod, Cfld, Getkey, Lmov)
    !  LMOV   - relative number of lines to move
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -724,7 +727,8 @@ END SUBROUTINE zcmdex
 
 
 SUBROUTINE zxpad(Qflg)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  display and modify scratch pad
@@ -737,7 +741,6 @@ SUBROUTINE zxpad(Qflg)
    !  1- just display current 4 lines)
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -945,7 +948,12 @@ END SUBROUTINE zxpad
 
 
 SUBROUTINE zcmdis(Hcmd, Cmdval)
-   IMPLICIT NONE
+   USE hspf_screen_color_state, ONLY: &
+         frd, &
+         frs, &
+         bks
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  display current active commands and highlight default (if exists)
@@ -959,8 +967,6 @@ SUBROUTINE zcmdis(Hcmd, Cmdval)
    !  CMDVAL - absolute command value of current command
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'COLOR.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: pos
@@ -1116,20 +1122,22 @@ END SUBROUTINE zcmdis
 
 
 SUBROUTINE zverif(Dattyp, Rmin, Rmax, Valid, Inval, Flen, Iwrt, Value, Ierr)
-   USE iso_fortran_env, ONLY: INT32, &
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  validate a data value field
 
    !  + + + DUMMY ARGUMENTS + + +
    CHARACTER(1), INTENT(IN) :: Dattyp
-   REAL :: Rmin
-   REAL :: Rmax
-   INTEGER :: Valid
-   INTEGER :: Inval
-   INTEGER :: Flen
+   REAL, INTENT(IN) :: Rmin
+   REAL, INTENT(IN) :: Rmax
+   INTEGER, INTENT(IN) :: Valid
+   INTEGER, INTENT(IN) :: Inval
+   INTEGER, INTENT(IN) :: Flen
    INTEGER, INTENT(IN) :: Iwrt
    CHARACTER(*), INTENT(INOUT) :: Value
    INTEGER, INTENT(INOUT) :: Ierr
@@ -1149,9 +1157,6 @@ SUBROUTINE zverif(Dattyp, Rmin, Rmax, Valid, Inval, Flen, Iwrt, Value, Ierr)
    !  control parameters
 
    !  numeric constants
-
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -1248,7 +1253,7 @@ SUBROUTINE zverif(Dattyp, Rmin, Rmax, Valid, Inval, Flen, Iwrt, Value, Ierr)
          !        range reasonable
          IF (Dattyp/="C") THEN
             !           check integers, reals, or double precisions
-            IF (Dattyp == "D") rval = dval
+            IF (Dattyp == "D") rval = REAL(dval, KIND=KIND(rval))
             CALL zckrea(Rmin, Rmax, rval, rchk)
             !             not in range
             IF (rchk/=1) Ierr = 1
@@ -1402,13 +1407,14 @@ END SUBROUTINE zverif
 
 
 SUBROUTINE zwrtb2(Zb2txt, Zbxlen)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write a message to middle box from specified text
 
    !  + + + DUMMY ARGUMENTS + + +
-   CHARACTER(78), DIMENSION(4) :: Zb2txt
+   CHARACTER(78), DIMENSION(4), INTENT(IN) :: Zb2txt
    INTEGER, INTENT(IN), DIMENSION(4) :: Zbxlen
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -1417,8 +1423,6 @@ SUBROUTINE zwrtb2(Zb2txt, Zbxlen)
 
    !  + + + COMMON BLOCKS + + +
    !  contains control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1449,14 +1453,20 @@ END SUBROUTINE zwrtb2
 
 
 SUBROUTINE zwrtb3(Wndid, Lgrp)
-   IMPLICIT NONE
+   USE hspf_screen_color_state, ONLY: &
+         fre, &
+         frs, &
+         bke, &
+         bks
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write a message to bottom box from WDM file
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Wndid
-   INTEGER :: Lgrp
+   INTEGER, INTENT(IN) :: Lgrp
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WNDID  - window id number
@@ -1464,9 +1474,6 @@ SUBROUTINE zwrtb3(Wndid, Lgrp)
 
    !  + + + COMMON BLOCKS + + +
    !  contains control parameters
-
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'COLOR.INC'
 
    !  + + + SAVES + + +
 
@@ -1547,13 +1554,14 @@ END SUBROUTINE zwrtb3
 
 
 SUBROUTINE zwrhlp(Messfl, Ghlp, Shlp, Wndid, Qhlp)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  display help information
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
+   INTEGER, INTENT(IN) :: Messfl
    INTEGER, INTENT(IN) :: Ghlp
    INTEGER, INTENT(IN) :: Shlp
    INTEGER, INTENT(IN) :: Wndid
@@ -1570,8 +1578,6 @@ SUBROUTINE zwrhlp(Messfl, Ghlp, Shlp, Wndid, Qhlp)
    !  + + + COMMON BLOCKS + + +
    !  control parameters
 
-   INCLUDE 'ZCNTRL.INC'
-
    !  + + + SAVES + + +
 
    !  + + + LOCAL VARIABLES + + +
@@ -1585,7 +1591,7 @@ SUBROUTINE zwrhlp(Messfl, Ghlp, Shlp, Wndid, Qhlp)
    !  + + + DATA INITIALIZATIONS + + +
 
    !  + + + EXTERNALS + + +
-   EXTERNAL sccumv, wmsbcx, wmsbtr, wmsgte, zb2on, zcmdis, zcnter, zdrwdw, zgtkey, zwrtb2, zwrtb3,&
+   EXTERNAL sccumv, wmsbcx, wmsbtr, wmsgte, zb2on, zcmdis, zcnter, zdrwdw, zgtkey, zwrtb2, zwrtb3, &
          & zwrvdr
 
    !  + + + STATEMENT INCLUDES + + +
@@ -1749,7 +1755,8 @@ END SUBROUTINE zwrhlp
 
 
 SUBROUTINE zprtmn(Expfl)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write menu text to file
@@ -1762,8 +1769,6 @@ SUBROUTINE zprtmn(Expfl)
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -1793,13 +1798,14 @@ END SUBROUTINE zprtmn
 
 
 SUBROUTINE zbldwr(Olen, String, Init, Iwrt, Donfg)
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  build a screen in the menu box, options are write and wait
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Olen
+   INTEGER, INTENT(INOUT) :: Olen
    CHARACTER(1), INTENT(IN), DIMENSION(*) :: String
    INTEGER, INTENT(IN) :: Init
    INTEGER, INTENT(IN) :: Iwrt
@@ -1817,8 +1823,6 @@ SUBROUTINE zbldwr(Olen, String, Init, Iwrt, Donfg)
 
    !  + + + COMMON BLOCKS + + +
    !  control parameters
-
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
    INTEGER, SAVE :: lwrt
@@ -1968,9 +1972,10 @@ END SUBROUTINE zbldwr
 
 
 SUBROUTINE zlimit
-   USE iso_fortran_env, ONLY: INT32, &
-         REAL64
-   IMPLICIT NONE
+   USE hspf_numeric_constant_state
+   USE hspf_screen_field_state
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  display limits for current field
@@ -1987,9 +1992,6 @@ SUBROUTINE zlimit
    !  numeric constants
 
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'ZCNTRL.INC'
-   INCLUDE 'CSCREN.INC'
-   INCLUDE 'CONST.INC'
 
    !  + + + SAVES + + +
 
@@ -2473,7 +2475,7 @@ END SUBROUTINE zlimit
 
 
 SUBROUTINE zstrpr(Ilen, Istr, Flen, Ccnt, Hpos, Hlin, Ostr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  parse string of responses into string with commas
@@ -2481,8 +2483,8 @@ SUBROUTINE zstrpr(Ilen, Istr, Flen, Ccnt, Hpos, Hlin, Ostr)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Ilen
-   CHARACTER(1), DIMENSION(Ilen) :: Istr
-   INTEGER :: Flen
+   CHARACTER(1), DIMENSION(Ilen), INTENT(IN) :: Istr
+   INTEGER, INTENT(IN) :: Flen
    INTEGER, INTENT(IN) :: Ccnt
    INTEGER, INTENT(INOUT) :: Hpos
    INTEGER, INTENT(INOUT) :: Hlin
@@ -2597,7 +2599,7 @@ END SUBROUTINE zstrpr
 
 
 SUBROUTINE zcurmv(Group, Code, Zhlcol, Zhllen, Zcrlin, Zcrcol, Iswi, Icha, Zmntxt, Zmnlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  move cursor position based on keyboard input
@@ -2607,7 +2609,7 @@ SUBROUTINE zcurmv(Group, Code, Zhlcol, Zhllen, Zcrlin, Zcrcol, Iswi, Icha, Zmntx
    INTEGER, INTENT(IN) :: Code
    INTEGER, INTENT(IN) :: Zhlcol
    INTEGER, INTENT(IN) :: Zhllen
-   INTEGER :: Zcrlin
+   INTEGER, INTENT(IN) :: Zcrlin
    INTEGER, INTENT(INOUT) :: Zcrcol
    INTEGER, INTENT(OUT) :: Iswi
    INTEGER, INTENT(OUT) :: Icha
@@ -2727,7 +2729,8 @@ END SUBROUTINE zcurmv
 
 
 SUBROUTINE ztxini
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  initialize parameters for start of a text screen
@@ -2737,7 +2740,6 @@ SUBROUTINE ztxini
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -2770,7 +2772,8 @@ END SUBROUTINE ztxini
 
 
 SUBROUTINE zquiet
-   IMPLICIT NONE
+   USE hspf_zcntrl_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL zdrwsc, zstcma, zwrmn1, zwrtmn
 
    !  + + + PURPOSE + + +
@@ -2781,7 +2784,6 @@ SUBROUTINE zquiet
    !  + + + ARGUMENT DEFINITIONS + + +
 
    !  + + + COMMON BLOCKS + + +
-   INCLUDE 'ZCNTRL.INC'
 
    !  + + + SAVES + + +
 
@@ -2824,8 +2826,8 @@ END SUBROUTINE zquiet
 
 
 SUBROUTINE zwindo
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_screen_field_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  turn on window
@@ -2838,7 +2840,6 @@ SUBROUTINE zwindo
 
    !  + + + COMMON BLOCKS + + +
    INCLUDE 'PMXFLD.INC'
-   INCLUDE 'CSCREN.INC'
 
    !  + + + SAVES + + +
 
@@ -2874,18 +2875,18 @@ END SUBROUTINE zwindo
 
 
 SUBROUTINE zchrch(Len, Sptr, Cval, Rsplen, Rspstr, Ostr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  copy a string, using a global value if needed
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Len
+   INTEGER, INTENT(IN) :: Len
+   INTEGER, INTENT(IN) :: Sptr
+   INTEGER, INTENT(IN) :: Cval
    INTEGER, INTENT(IN) :: Rsplen
-   INTEGER :: Sptr
-   INTEGER :: Cval
-   CHARACTER(1), DIMENSION(Rsplen) :: Rspstr
-   CHARACTER(1), DIMENSION(Len) :: Ostr
+   CHARACTER(1), DIMENSION(Rsplen), INTENT(IN) :: Rspstr
+   CHARACTER(1), DIMENSION(Len), INTENT(INOUT) :: Ostr
 
    !  + + + ARGUMENT DEFINITIONS + + +
 
@@ -2926,7 +2927,7 @@ END SUBROUTINE zchrch
 
 
 SUBROUTINE zvalps(Ilen, Istr, Flen, Icnt, Istpos, Tlin)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Given a set of valid responses, determine the starting
@@ -2935,10 +2936,10 @@ SUBROUTINE zvalps(Ilen, Istr, Flen, Icnt, Istpos, Tlin)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Ilen
-   CHARACTER(1), DIMENSION(Ilen) :: Istr
-   INTEGER :: Flen
+   CHARACTER(1), DIMENSION(Ilen), INTENT(IN) :: Istr
+   INTEGER, INTENT(IN) :: Flen
    INTEGER, INTENT(IN) :: Icnt
-   INTEGER, DIMENSION(50) :: Istpos
+   INTEGER, DIMENSION(50), INTENT(OUT) :: Istpos
    INTEGER, INTENT(INOUT) :: Tlin
 
    !  + + + ARGUMENT DEFINITIONS + + +

@@ -5,7 +5,7 @@ SUBROUTINE wsgsys(Messfl, Fname, Mxsen, Mxloc, Mxline, Mxcov, Mxwdm, Mxbasn, Nwd
       & Uedfg, Brsfg, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, &
       & Lwdnam, Lwdid, Ucipth, Bascur, Wdmsfl, Nloc, Lat, Lng, Lcid, Tu, Sdate, Edate, &
       & Sactiv, Unsave, Jstsav)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -158,7 +158,7 @@ SUBROUTINE wsgsys(Messfl, Fname, Mxsen, Mxloc, Mxline, Mxcov, Mxwdm, Mxbasn, Nwd
          INQUIRE(UNIT = filun(1), NAME=tfname(1))
          CLOSE(UNIT = filun(1))
          CALL wstwr(tfname(1), Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid, Modlid, &
-               & Uedfg, Brsfg, Tu, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov,&
+               & Uedfg, Brsfg, Tu, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, &
                & Nselec, Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
       END IF
       !         make previous unavailable
@@ -186,7 +186,7 @@ END SUBROUTINE wsgsys
 
 
 SUBROUTINE sgdate(Messfl, Sclu, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXDAT.INC'
    !
    ! Dummy argument declarations
@@ -212,7 +212,7 @@ SUBROUTINE sgdate(Messfl, Sclu, Pthnam)
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL carvar, cvarar, dtadd, dtcnt, dtdel, dtget, dtput, dtseta, dtseti, pmxtxi, prntxt, &
-         & q1edit, q1init, q2edit, q2gtco, q2init, q2sctf, q2seti, q2stco, qgetco, qgeti, qgtctf,&
+         & q1edit, q1init, q2edit, q2gtco, q2init, q2sctf, q2seti, q2stco, qgetco, qgeti, qgtctf, &
          & qsetco, qseti, qstctf, zipc, zipi, zstcma, zwnset, zwnsop
    !
    ! End of declarations
@@ -469,7 +469,7 @@ END SUBROUTINE sgdate
 
 
 SUBROUTINE wswloc(Messfl, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXWIN.INC'
    !
    ! Dummy argument declarations
@@ -490,7 +490,7 @@ SUBROUTINE wswloc(Messfl, Pthnam)
    INTEGER, DIMENSION(MXWIN) :: tellit, wipeit, wtype
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
-   EXTERNAL copyr, getwin, pmxcnw, pmxtxi, prntxt, putwin, q1edit, q1init, q2edit, q2gtco, q2init,&
+   EXTERNAL copyr, getwin, pmxcnw, pmxtxi, prntxt, putwin, q1edit, q1init, q2edit, q2gtco, q2init, &
          & q2seti, q2setr, q2stco, qgetop, qgetr, qsetop, qsetr, zipi, zipr, zstcma, zwnset, &
          & zwnsop
    !
@@ -796,7 +796,7 @@ END SUBROUTINE wswloc
 
 
 SUBROUTINE animan(Messfl, Wdmpfl, Sclu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXANI.INC'
    INCLUDE 'CMAPRM.INC'
    !
@@ -810,7 +810,7 @@ SUBROUTINE animan(Messfl, Wdmpfl, Sclu)
    !
    INTEGER, DIMENSION(200) :: att1, att2, idum, type
    CHARACTER(8) :: cnone, gloid
-   INTEGER :: curani, flen, i, i0, i1, i20, i3, i4, i8, id, ilen, inum, ipos, iret, j, nani, olen,&
+   INTEGER :: curani, flen, i, i0, i1, i20, i3, i4, i8, id, ilen, inum, ipos, iret, j, nani, olen, &
          & resp, retcod, retflg, sgrp
    INTEGER, DIMENSION(3, MXANI) :: cval
    REAL, DIMENSION(8) :: dlgbuf
@@ -1006,7 +1006,7 @@ END SUBROUTINE animan
 
 
 SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXSEG.INC'
    INCLUDE 'CMAPRM.INC'
    !
@@ -1040,7 +1040,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
    CHARACTER(4) :: twdid, wdid
    CHARACTER(1), DIMENSION(4, MXSEG) :: wdid1
    EXTERNAL carvar, copseg, cvarar, delseg, getseg, gtnseg, modseg, pmxtxi, prntxt, q1edit, &
-         & q1init, q2edit, q2gtco, q2init, q2sctf, q2seti, q2setr, q2stco, qgetco, qgeti, qgetop,&
+         & q1init, q2edit, q2gtco, q2init, q2sctf, q2seti, q2setr, q2stco, qgetco, qgeti, qgetop, &
          & qgetr, qgtctf, qsetco, qseti, qsetop, qsetr, qstctf, wid2ua, wua2id, zipi
    !
    ! End of declarations
@@ -1338,7 +1338,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
                            & wid2, wid3)
                      !                   put specs back to common
-                     CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, trmin, rmax, dsn, wid1,&
+                     CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, trmin, rmax, dsn, wid1, &
                            & wid2, wid3)
                   END DO
                END IF
@@ -1350,7 +1350,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
                            & wid2, wid3)
                      !                   put specs back to common
-                     CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, trmax, dsn, wid1,&
+                     CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, trmax, dsn, wid1, &
                            & wid2, wid3)
                   END DO
                END IF
@@ -1362,7 +1362,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
                            & wid2, wid3)
                      !                   put specs back to common
-                     CALL modseg(Anaid, j, atmaj, atmin, tclr1, clr2, clr3, rmin, rmax, dsn, wid1,&
+                     CALL modseg(Anaid, j, atmaj, atmin, tclr1, clr2, clr3, rmin, rmax, dsn, wid1, &
                            & wid2, wid3)
                   END DO
                END IF
@@ -1374,7 +1374,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
                            & wid3, wid3)
                      !                   put specs back to common
-                     CALL modseg(Anaid, j, atmaj, atmin, clr1, tclr2, clr3, rmin, rmax, dsn, wid1,&
+                     CALL modseg(Anaid, j, atmaj, atmin, clr1, tclr2, clr3, rmin, rmax, dsn, wid1, &
                            & wid2, wid3)
                   END DO
                END IF
@@ -1386,7 +1386,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
                            & wid3, wid3)
                      !                   put specs back to common
-                     CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, tclr3, rmin, rmax, dsn, wid1,&
+                     CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, tclr3, rmin, rmax, dsn, wid1, &
                            & wid2, wid3)
                   END DO
                END IF
@@ -1399,7 +1399,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
                            & wid2, wid3)
                      !                   put specs back to common
-                     CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, twid1,&
+                     CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, twid1, &
                            & wid2, wid3)
                   END DO
                END IF
@@ -1444,9 +1444,9 @@ END SUBROUTINE mindiv
 
 
 SUBROUTINE sbasin(Messfl, Sclu, Mxbasn, Mxwdm, Nwdm, Wdname, Wdid, Mxintv, Mxloc, Mxline, Nanal, &
-      & Adsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, Lwdnam, Lwdid,&
+      & Adsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, Lwdnam, Lwdid, &
       & Ucipth, Bascur, Wdmsfl, Nloc, Lat, Lng, Lcid, Sactiv, Unsave, Jstsav)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1501,7 +1501,7 @@ SUBROUTINE sbasin(Messfl, Sclu, Mxbasn, Mxwdm, Nwdm, Wdname, Wdid, Mxintv, Mxloc
    CHARACTER(64), DIMENSION(5, 4) :: tbwdmn
    CHARACTER(1), DIMENSION(4) :: wdid1
    INTEGER, EXTERNAL :: zlntxt
-   EXTERNAL carvar, clcnt, clfdsn, cvarar, drscan, inwseg, pmxcnw, pmxtxi, prntxt, q1edit, q1init,&
+   EXTERNAL carvar, clcnt, clfdsn, cvarar, drscan, inwseg, pmxcnw, pmxtxi, prntxt, q1edit, q1init, &
          & q2edit, q2gtco, q2init, q2sctb, q2seti, q2stco, qgetct, qsetct, qupcas, wdiini, &
          & wdmset, zipc, zipi, zquiet, zstadd, zstcma
    !

@@ -1,5 +1,5 @@
 SUBROUTINE hspf_ini(Delt, Opst, Opnd, Opntab, Exupfg, Extwid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Passes start-up information from HSPF to integrated model driver
@@ -10,10 +10,10 @@ SUBROUTINE hspf_ini(Delt, Opst, Opnd, Opntab, Exupfg, Extwid)
    !     dummy for the DOS version of HSPF
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Delt
+   INTEGER, INTENT(IN) :: Opst
    INTEGER, INTENT(IN) :: Opnd
-   INTEGER :: Delt
-   INTEGER :: Opst
-   INTEGER, DIMENSION(20, Opnd) :: Opntab
+   INTEGER, INTENT(IN), DIMENSION(20, Opnd) :: Opntab
    INTEGER, INTENT(OUT) :: Exupfg
    INTEGER, INTENT(OUT) :: Extwid
 
@@ -51,7 +51,7 @@ END SUBROUTINE hspf_ini
 
 
 SUBROUTINE ext_update(Wdmsfl, Fopkey, Lopkey, Osupm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Pause the run each inspan, read updates from file, and alter OSV as
@@ -60,10 +60,10 @@ SUBROUTINE ext_update(Wdmsfl, Fopkey, Lopkey, Osupm)
    !     dummy for the DOS version of HSPF
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN), DIMENSION(5) :: Wdmsfl
+   INTEGER, INTENT(IN) :: Fopkey
    INTEGER, INTENT(IN) :: Lopkey
-   INTEGER, DIMENSION(5) :: Wdmsfl
-   INTEGER :: Fopkey
-   INTEGER, DIMENSION(11, Lopkey) :: Osupm
+   INTEGER, INTENT(IN), DIMENSION(11, Lopkey) :: Osupm
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     WDMSFL - array of WDM file unit numbers

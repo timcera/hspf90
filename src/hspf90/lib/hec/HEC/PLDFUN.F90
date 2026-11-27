@@ -1,10 +1,9 @@
 SUBROUTINE pldfun(Istat)
-   IMPLICIT NONE
-   INCLUDE 'PNUMS.H'
-   INCLUDE 'PFILES.H'
-   INCLUDE 'PLFLAG.H'
-   INCLUDE 'PINT.H'
-   INCLUDE 'PCHAR.H'
+   USE hec_pnums_state
+   USE hec_pfiles_state
+   USE hec_pint_state
+   USE hec_pchar_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,5 +1,5 @@
 SUBROUTINE attdcd(Contrl, Cstat, Nbit, Caccs, Nlen, Ctype, Cform, Cmode, Cprmp, Cnop, Istdot)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

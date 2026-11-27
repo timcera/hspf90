@@ -1,20 +1,20 @@
 !
 
 SUBROUTINE pmxtfi(umesfl, funit, sclu, sgrp, inum, ival)
-   USE iso_fortran_env, ONLY: real64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: real64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text form a message file to an output file.
    !  It fills in values from IVAL whenever a delimeter is found.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: umesfl
+   INTEGER, INTENT(IN) :: funit
+   INTEGER, INTENT(IN) :: sclu
+   INTEGER, INTENT(IN) :: sgrp
    INTEGER, INTENT(IN) :: inum
-   INTEGER :: umesfl
-   INTEGER :: funit
-   INTEGER :: sclu
-   INTEGER :: sgrp
-   INTEGER, DIMENSION(inum) :: ival
+   INTEGER, INTENT(IN), DIMENSION(inum) :: ival
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of message file containing text
@@ -57,20 +57,20 @@ END SUBROUTINE pmxtfi
 
 
 SUBROUTINE pmxtfr(umesfl, funit, sclu, sgrp, rnum, rval)
-   USE iso_fortran_env, ONLY: real64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: real64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to an output file.
    !  It fills in values from RVAL whenever a delimeter is found.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: umesfl
+   INTEGER, INTENT(IN) :: funit
+   INTEGER, INTENT(IN) :: sclu
+   INTEGER, INTENT(IN) :: sgrp
    INTEGER, INTENT(IN) :: rnum
-   INTEGER :: umesfl
-   INTEGER :: funit
-   INTEGER :: sclu
-   INTEGER :: sgrp
-   REAL, DIMENSION(rnum) :: rval
+   REAL, INTENT(IN), DIMENSION(rnum) :: rval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of message file containing text
@@ -112,21 +112,21 @@ END SUBROUTINE pmxtfr
 
 
 SUBROUTINE pmxtfc(umesfl, funit, sclu, sgrp, cnum, clen, cval)
-   USE iso_fortran_env, ONLY: real64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: real64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to an output file.
    !  It fills in values from CVAL whenever a delimeter is found.
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: umesfl
+   INTEGER, INTENT(IN) :: funit
+   INTEGER, INTENT(IN) :: sclu
+   INTEGER, INTENT(IN) :: sgrp
    INTEGER, INTENT(IN) :: cnum
-   INTEGER :: umesfl
-   INTEGER :: funit
-   INTEGER :: sclu
-   INTEGER :: sgrp
-   INTEGER, DIMENSION(cnum) :: clen
-   CHARACTER(1), DIMENSION(*) :: cval
+   INTEGER, INTENT(IN), DIMENSION(cnum) :: clen
+   CHARACTER(1), INTENT(IN), DIMENSION(*) :: cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of message file containing text
@@ -169,8 +169,8 @@ END SUBROUTINE pmxtfc
 
 
 SUBROUTINE pmxtxf(umesfl, funit, sclu, sgrp, onum, otyp, ival, rval, dval, clen, cval)
-   USE iso_fortran_env, ONLY: real64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: real64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine prints text from a message file to a user file.  It
@@ -178,17 +178,17 @@ SUBROUTINE pmxtxf(umesfl, funit, sclu, sgrp, onum, otyp, ival, rval, dval, clen,
    !  a delimeter is found.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: onum
-   INTEGER :: umesfl
-   INTEGER :: funit
-   INTEGER :: sclu
-   INTEGER :: sgrp
-   INTEGER, DIMENSION(onum) :: otyp
-   INTEGER, DIMENSION(*) :: ival
-   REAL, DIMENSION(*) :: rval
-   REAL(kind=real64), DIMENSION(*) :: dval
-   INTEGER, DIMENSION(*) :: clen
-   CHARACTER(1), DIMENSION(*) :: cval
+   INTEGER, INTENT(IN) :: umesfl
+   INTEGER, INTENT(IN) :: funit
+   INTEGER, INTENT(IN) :: sclu
+   INTEGER, INTENT(IN) :: sgrp
+   INTEGER, INTENT(IN) :: onum
+   INTEGER, INTENT(IN), DIMENSION(onum) :: otyp
+   INTEGER, INTENT(IN), DIMENSION(*) :: ival
+   REAL, INTENT(IN), DIMENSION(*) :: rval
+   REAL(kind=real64), INTENT(IN), DIMENSION(*) :: dval
+   INTEGER, INTENT(IN), DIMENSION(*) :: clen
+   CHARACTER(1), INTENT(IN), DIMENSION(*) :: cval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  UMESFL - Fortran unit number of user's message file
@@ -268,17 +268,17 @@ END SUBROUTINE pmxtxf
 
 
 SUBROUTINE pmxtft(messfl, funit, sclu, sgrp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Print text from a message file to an output file.  Maximum
    !  length of a line is 150 characters.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: messfl
+   INTEGER, INTENT(IN) :: messfl
    INTEGER, INTENT(IN) :: funit
-   INTEGER :: sclu
-   INTEGER :: sgrp
+   INTEGER, INTENT(IN) :: sclu
+   INTEGER, INTENT(IN) :: sgrp
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number of message file containing text
@@ -341,8 +341,8 @@ END SUBROUTINE pmxtft
 
 SUBROUTINE txmult(onum, otyp, ival, rval, dval, clen, cval, delim, ilen, ocnt, icnt, rcnt, dcnt, &
       & ccnt, opos, txt, cont, donfg)
-   USE iso_fortran_env, ONLY: real64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: real64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  This routine fills in values from the IVAL, RVAL, DVAL, and
@@ -350,22 +350,22 @@ SUBROUTINE txmult(onum, otyp, ival, rval, dval, clen, cval, delim, ilen, ocnt, i
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: onum
-   INTEGER :: ilen
    INTEGER, INTENT(IN), DIMENSION(onum) :: otyp
-   INTEGER, DIMENSION(*) :: ival
-   REAL, DIMENSION(*) :: rval
-   REAL(kind=real64), DIMENSION(*) :: dval
+   INTEGER, INTENT(IN), DIMENSION(*) :: ival
+   REAL, INTENT(IN), DIMENSION(*) :: rval
+   REAL(kind=real64), INTENT(IN), DIMENSION(*) :: dval
    INTEGER, INTENT(IN), DIMENSION(*) :: clen
-   CHARACTER(1), DIMENSION(*) :: cval
-   CHARACTER(1), DIMENSION(1) :: delim
+   CHARACTER(1), INTENT(IN), DIMENSION(*) :: cval
+   CHARACTER(1), INTENT(IN), DIMENSION(1) :: delim
+   INTEGER, INTENT(IN) :: ilen
    INTEGER, INTENT(INOUT) :: ocnt
    INTEGER, INTENT(INOUT) :: icnt
    INTEGER, INTENT(INOUT) :: rcnt
    INTEGER, INTENT(INOUT) :: dcnt
    INTEGER, INTENT(INOUT) :: ccnt
    INTEGER, INTENT(INOUT) :: opos
-   CHARACTER(1), DIMENSION(ilen) :: txt
-   INTEGER, INTENT(OUT) :: cont
+   CHARACTER(1), INTENT(INOUT), DIMENSION(ilen) :: txt
+   INTEGER, INTENT(INOUT) :: cont
    INTEGER, INTENT(INOUT) :: donfg
 
    !  + + + ARGUMENT DEFINITIONS + + +

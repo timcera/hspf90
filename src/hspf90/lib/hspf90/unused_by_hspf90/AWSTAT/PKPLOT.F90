@@ -1,8 +1,8 @@
 !
 
-SUBROUTINE frqplg(Headng, Npkplt, Pklog, Syspp, Wrcpp, Weiba, Nplot, Sysrfc, Wrcfc, Fcxpg, Hstflg,&
+SUBROUTINE frqplg(Headng, Npkplt, Pklog, Syspp, Wrcpp, Weiba, Nplot, Sysrfc, Wrcfc, Fcxpg, Hstflg, &
       & Noclim, Climl, Climu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXPK.INC'
    !
    ! PARAMETER definitions

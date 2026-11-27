@@ -1,5 +1,5 @@
 SUBROUTINE prtary(Array, Narray)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

@@ -1,15 +1,15 @@
 !
 
 SUBROUTINE prwmme(wdmsfl, sucifl, clu)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Export message file clusters (data sets)
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: sucifl
-   INTEGER :: clu
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: sucifl
+   INTEGER, INTENT(IN) :: clu
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -30,7 +30,7 @@ SUBROUTINE prwmme(wdmsfl, sucifl, clu)
    !  + + + INTRINSICS + + +
 
    !  + + + DATA INITIALIZATIONS + + +
-   DATA cltyp/"P", "R", "M", "1", "P", "R", "M", "2", "T", "E", "X", "T", "M", "E", "N", "U", "F",&
+   DATA cltyp/"P", "R", "M", "1", "P", "R", "M", "2", "T", "E", "X", "T", "M", "E", "N", "U", "F", &
          &"I", "L", "E", "A", "T", "T", "R"/
 
    !  + + + EXTERNALS + + +
@@ -105,20 +105,20 @@ END SUBROUTINE prwmme
 
 
 SUBROUTINE prmspe(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Export 1-dimensional and 2-dimensional type groups.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: sucifl
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: sucifl
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: class
-   INTEGER :: id
-   INTEGER :: order
-   INTEGER :: tlen
+   INTEGER, INTENT(INOUT) :: id
+   INTEGER, INTENT(INOUT) :: order
+   INTEGER, INTENT(INOUT) :: tlen
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -157,14 +157,14 @@ SUBROUTINE prmspe(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
    DATA hdbuff/"$", "S", "C", "R", "E", "E", "N", " ", "$", "F", "I", "E", "L", "D", " ", " ", &
          & "_", "D", "E", "F", "A", "U", "L", "T", "_", "R", "A", "N", "G", "E", " ", " ", "_", "V"&
          , &
-         &"A", "L", "I", "D", " ", " ", "_", "I", "N", "V", "A", "L", "I", "D", "_", "R", "E", "C", &
-         &"O", "R", "D", " ", "_", "S", "L", "O", "T", " ", " ", " ", "_", "P", "A", "C", "K", " ", &
-         &" ", " ", "_", "H", "E", "L", "P", " ", " ", " ", "_", "P", "C", "O", "D", "E", " ", " ", &
-         &"_", "U", "C", "O", "D", "E", " ", " ", "_", "F", "O", "R", "M", "A", "T", " ", "$", "O", &
-         &"U", "T", "P", "U", "T", " ", "_", "H", "E", "A", "D", "E", "R", " ", "_", "T", "R", "A", &
-         &"I", "L", "E", "R", "$", "H", "E", "L", "P", " ", " ", " ", "$", "H", "E", "A", "D", "E", &
-         &"R", " ", "$", "W", "I", "N", "D", "O", "W", " ", "$", "T", "N", "A", "M", "E", " ", " ", &
-         &"_", "A", "C", "L", "U", "S", "T", " ", "_", "A", "G", "R", "O", "U", "P", " ", "_", "P", &
+         &"A", "L", "I", "D", " ", " ", "_", "I", "N", "V", "A", "L", "I", "D", "_", "R", "E", "C",&
+         &"O", "R", "D", " ", "_", "S", "L", "O", "T", " ", " ", " ", "_", "P", "A", "C", "K", " ",&
+         &" ", " ", "_", "H", "E", "L", "P", " ", " ", " ", "_", "P", "C", "O", "D", "E", " ", " ",&
+         &"_", "U", "C", "O", "D", "E", " ", " ", "_", "F", "O", "R", "M", "A", "T", " ", "$", "O",&
+         &"U", "T", "P", "U", "T", " ", "_", "H", "E", "A", "D", "E", "R", " ", "_", "T", "R", "A",&
+         &"I", "L", "E", "R", "$", "H", "E", "L", "P", " ", " ", " ", "$", "H", "E", "A", "D", "E",&
+         &"R", " ", "$", "W", "I", "N", "D", "O", "W", " ", "$", "T", "N", "A", "M", "E", " ", " ",&
+         &"_", "A", "C", "L", "U", "S", "T", " ", "_", "A", "G", "R", "O", "U", "P", " ", "_", "P",&
          &"N", "A", "M", "E", " ", " ", "_", "H", "I", "D", "E", " ", " ", " "/
 
    !  + + + EXTERNALS + + +
@@ -434,20 +434,20 @@ END SUBROUTINE prmspe
 
 
 SUBROUTINE prmste(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Export text type group.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: sucifl
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: sucifl
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: class
    INTEGER, INTENT(INOUT) :: id
-   INTEGER :: order
-   INTEGER :: tlen
+   INTEGER, INTENT(INOUT) :: order
+   INTEGER, INTENT(INOUT) :: tlen
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -532,20 +532,20 @@ END SUBROUTINE prmste
 
 
 SUBROUTINE prmsme(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Export menu type group.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: sucifl
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: sucifl
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: class
    INTEGER, INTENT(INOUT) :: id
-   INTEGER :: order
-   INTEGER :: tlen
+   INTEGER, INTENT(INOUT) :: order
+   INTEGER, INTENT(INOUT) :: tlen
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -576,10 +576,10 @@ SUBROUTINE prmsme(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
    DATA hdbuff/"$", "T", "I", "T", "L", "E", " ", " ", " ", "$", "D", "E", "F", "A", "U", "L", &
          & "T", " ", "$", "L", "E", "N", "G", "T", "H", " ", " ", "$", "N", "U", "M", "B", "E", "R"&
          , &
-         &" ", " ", "$", "W", "I", "D", "T", "H", " ", " ", " ", "$", "C", "O", "L", "E", "N", "G", &
-         &"T", "H", "$", "O", "P", "T", "I", "O", "N", " ", " ", "_", "D", "E", "S", "C", " ", " ", &
-         &" ", " ", "_", "H", "E", "L", "P", " ", " ", " ", " ", "$", "H", "E", "L", "P", " ", " ", &
-         &" ", " ", "$", "W", "I", "N", "D", "O", "W", " ", " ", "$", "S", "C", "R", "E", "E", "N", &
+         &" ", " ", "$", "W", "I", "D", "T", "H", " ", " ", " ", "$", "C", "O", "L", "E", "N", "G",&
+         &"T", "H", "$", "O", "P", "T", "I", "O", "N", " ", " ", "_", "D", "E", "S", "C", " ", " ",&
+         &" ", " ", "_", "H", "E", "L", "P", " ", " ", " ", " ", "$", "H", "E", "L", "P", " ", " ",&
+         &" ", " ", "$", "W", "I", "N", "D", "O", "W", " ", " ", "$", "S", "C", "R", "E", "E", "N",&
          &" ", " "/
 
    !  + + + EXTERNALS + + +
@@ -686,20 +686,20 @@ END SUBROUTINE prmsme
 
 
 SUBROUTINE prmsfe(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  Export file type group.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: wdmsfl
-   INTEGER :: sucifl
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: sucifl
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
    INTEGER, INTENT(INOUT) :: class
    INTEGER, INTENT(INOUT) :: id
-   INTEGER :: order
-   INTEGER :: tlen
+   INTEGER, INTENT(INOUT) :: order
+   INTEGER, INTENT(INOUT) :: tlen
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file
@@ -730,7 +730,7 @@ SUBROUTINE prmsfe(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
    DATA hdbuff/"$", "S", "C", "R", "E", "E", "N", "$", "N", "A", "M", "E", " ", " ", "$", "S", &
          & "T", "A", "T", "U", "S", "$", "A", "C", "C", "E", "S", "S", "$", "F", "O", "R", "M", " "&
          , &
-         &" ", "$", "H", "E", "L", "P", " ", " ", "$", "R", "E", "C", "L", " ", " ", "$", "W", "I", &
+         &" ", "$", "H", "E", "L", "P", " ", " ", "$", "R", "E", "C", "L", " ", " ", "$", "W", "I",&
          &"N", "D", "O", "W"/
 
    !  + + + EXTERNALS + + +
@@ -808,19 +808,19 @@ END SUBROUTINE prmsfe
 
 
 SUBROUTINE prmsta(wdmsfl, sucifl, ilen, chdr, tlen, drec, dpos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  export block with header (CHDR) and information on same line
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: ilen
-   INTEGER :: wdmsfl
-   INTEGER :: sucifl
-   CHARACTER(1), DIMENSION(ilen) :: chdr
-   INTEGER :: tlen
-   INTEGER :: drec
-   INTEGER :: dpos
+   INTEGER, INTENT(IN) :: wdmsfl
+   INTEGER, INTENT(IN) :: sucifl
+   INTEGER, INTENT(IN) :: ilen
+   CHARACTER(1), INTENT(IN), DIMENSION(ilen) :: chdr
+   INTEGER, INTENT(IN) :: tlen
+   INTEGER, INTENT(INOUT) :: drec
+   INTEGER, INTENT(INOUT) :: dpos
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  WDMSFL - Fortran unit number for WDM file

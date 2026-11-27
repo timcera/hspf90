@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wsgen(Messfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXWIN.INC'
    !
    ! PARAMETER definitions
@@ -331,7 +331,7 @@ SUBROUTINE wsgen(Messfl)
             CALL gpclos(fe)
 
             !           write current state of system
-            CALL wstwr(tfname(1), MXSEN, MXLINE, MXCOV, MXWDM, MXBASN, nwdm, wdname, wdid, modlid,&
+            CALL wstwr(tfname(1), MXSEN, MXLINE, MXCOV, MXWDM, MXBASN, nwdm, wdname, wdid, modlid, &
                   & uedfg, brsfg, tu, arhlog, plclr, plntyp, ppatrn, psymbl, sdate, edate, &
                   & mapcov, nanal, adsn, nbasin, nbwdm, bwdid, basnam, basdes, bucipa, bwdmnm)
          END IF
@@ -344,7 +344,7 @@ END SUBROUTINE wsgen
 SUBROUTINE wstrd(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid, Modlid, Uedfg, &
       & Brsfg, Tu, Arhlog, Dtran, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, &
       & Stacod, Nselec, Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXSEG.INC'
    INCLUDE 'PMXWIN.INC'
@@ -588,7 +588,7 @@ SUBROUTINE wstrd(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid,
       99015 FORMAT(i5, 5X, a20)
       DO i = 1, nseg
          !         read map segment details
-         READ(ifl, 99014, ERR=100, END=100) atmaj(i), atmin(i), clr1(i), clr2(i), clr3(i), dsn(i)&
+         READ(ifl, 99014, ERR=100, END=100) atmaj(i), atmin(i), clr1(i), clr2(i), clr3(i), dsn(i) &
                & , rmin(i), rmax(i), wid1(i), wid2(i), wid3(i)
          99014 FORMAT(6I5, 5F10.3)
       END DO
@@ -648,7 +648,7 @@ END SUBROUTINE wstrd
 SUBROUTINE wstwr(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid, Modlid, Uedfg, &
       & Brsfg, Tu, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, Nselec, &
       & Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXWIN.INC'
    !
@@ -883,7 +883,7 @@ END SUBROUTINE wstwr
 
 
 SUBROUTINE wsgout(Messfl, Sclu, Wdmsfl, Nanal, Adsn, Cscenm, Clocnm, Cconnm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -955,7 +955,7 @@ END SUBROUTINE wsgout
 
 SUBROUTINE mltbas(Messfl, Sclu, Sgrp, Mxbasn, Mxwdm, Nbasin, Basnam, Basdes, Nwdm, Nbwdm, Wdname, &
       & Wdid, Bwdmnm, Bwdid, Bucipa, Lwdm, Lwdnam, Lwdid, Ucipth, Bascur)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1067,7 +1067,7 @@ END SUBROUTINE mltbas
 
 
 SUBROUTINE wdmset(Messfl, Sclu, Sgrp, Mxintv, Mxwdm, Lwdm, Lwdnam, Lwdid, Wdmsfl, Wdmerr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1158,7 +1158,7 @@ END SUBROUTINE wdmset
 
 
 SUBROUTINE drscan(Wdmsfl, Mxloc, Mxline, Nanal, Adsn, Ucipth, Dostus, Nloc, Lat, Lng, Lcid)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1230,7 +1230,7 @@ END SUBROUTINE drscan
 
 
 SUBROUTINE anaset(Mxline, Nanal, Adsn, Tu, Ts, Sdate, Edate, Cscenm, Crchnm, Cconnm, Grpmax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1316,7 +1316,7 @@ END SUBROUTINE anaset
 
 
 SUBROUTINE sgtsut(Ndsn, Dsn, Cscenm, Crchnm, Cconnm, Tu, Ts, Sdate, Edate, Grpmax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -1422,10 +1422,10 @@ SUBROUTINE sgtsut(Ndsn, Dsn, Cscenm, Crchnm, Cconnm, Tu, Ts, Sdate, Edate, Grpma
 END SUBROUTINE sgtsut
 
 
-SUBROUTINE wsgana(Messfl, Sclu, Mxline, Wdmsfl, Brsfg, Mapflg, Mxloc, Wdmpfl, Mxcov, Mxsen, Nanal,&
+SUBROUTINE wsgana(Messfl, Sclu, Mxline, Wdmsfl, Brsfg, Mapflg, Mxloc, Wdmpfl, Mxcov, Mxsen, Nanal, &
       & Adsn, Tu, Ts, Sdate, Edate, Inidur, Plntyp, Plclr, Ppatrn, Psymbl, Dtran, &
       & Pltdev, Arhlog, Nloc, Lcid, Lat, Lng, Locxfg, Mapcov, Cscenm, Crchnm, Cconnm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1467,7 +1467,7 @@ SUBROUTINE wsgana(Messfl, Sclu, Mxline, Wdmsfl, Brsfg, Mapflg, Mxloc, Wdmpfl, Mx
    !
    INTEGER :: grpmax, i0, i1, im1, resp, sgrp
    CHARACTER(8), DIMENSION(1) :: pthnam
-   EXTERNAL anaset, durani, gtadsn, prntxt, prwmap, qresp, seldsn, sgfreq, sgplot, sspeci, tscmpr,&
+   EXTERNAL anaset, durani, gtadsn, prntxt, prwmap, qresp, seldsn, sgfreq, sgplot, sspeci, tscmpr, &
          & wsgout
    !
    ! End of declarations
@@ -1631,7 +1631,7 @@ END SUBROUTINE wsgana
 
 
 SUBROUTINE dobann(Messfl, Sclu, Headnm, Numhed, Initfg, Flgchr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1739,7 +1739,7 @@ END SUBROUTINE dobann
 
 
 SUBROUTINE seldsn(Messfl, Sclu, Mxline, Nanal, Adsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

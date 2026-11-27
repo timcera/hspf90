@@ -1,6 +1,39 @@
 SUBROUTINE pshade(Rval)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_crintp_v2
+   USE hspf_scratch_crhsh, ONLY: &
+         denl, &
+         denr, &
+         disl, &
+         disr, &
+         dlt1, &
+         habsl, &
+         habsr, &
+         hdeml, &
+         hdemr, &
+         latdeg, &
+         latrad, &
+         londeg, &
+         lonstd, &
+         messu, &
+         msgfl, &
+         mxpl, &
+         mxsp, &
+         nssp, &
+         nvpl, &
+         nvpr, &
+         rchno, &
+         skop, &
+         so, &
+         topfl, &
+         tsa, &
+         tsal, &
+         tsar, &
+         vegfl, &
+         vsal, &
+         vsar, &
+         widl, &
+         widr
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process shade input data.
@@ -13,10 +46,6 @@ SUBROUTINE pshade(Rval)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH1 + + +
-
-   INCLUDE 'CRHSH.INC'
-   INCLUDE 'CRIN2.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
 
@@ -39,9 +68,9 @@ SUBROUTINE pshade(Rval)
    !     cluster containing error and warning message details
    sclu = 344
 
-   TOpfl = Rval(2)
-   VEgfl = Rval(3)
-   NSsp = Rval(4)
+   TOpfl = INT(Rval(2), KIND=KIND(TOpfl))
+   VEgfl = INT(Rval(3), KIND=KIND(VEgfl))
+   NSsp = INT(Rval(4), KIND=KIND(NSsp))
    LAtdeg = Rval(5)
    LOndeg = Rval(6)
    LOnstd = Rval(7)
@@ -59,7 +88,7 @@ SUBROUTINE pshade(Rval)
    END IF
 
    !     get vegetation data
-   CALL rveg(VEgfl, NSsp, MXSP, MXPL, RChno, TSal, TSar, SKop, VSal, VSar, NVpl, NVpr, DIsl, DIsr,&
+   CALL rveg(VEgfl, NSsp, MXSP, MXPL, RChno, TSal, TSar, SKop, VSal, VSar, NVpl, NVpr, DIsl, DIsr, &
          & WIdl, WIdr, HAbsl, HAbsr, HDeml, HDemr, DEnl, DEnr, vegerr)
 
    IF (vegerr == 1) THEN
@@ -72,7 +101,7 @@ END SUBROUTINE pshade
 
 
 SUBROUTINE rtopog(Topfl, Nssp, Mxsp, Rchno, So, Tsa, Tsal, Tsar, Errfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read topographic input file for reach and compute stream orientation
@@ -80,9 +109,9 @@ SUBROUTINE rtopog(Topfl, Nssp, Mxsp, Rchno, So, Tsa, Tsal, Tsar, Errfg)
    !     the stream.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Mxsp
    INTEGER, INTENT(IN) :: Topfl
    INTEGER, INTENT(IN) :: Nssp
+   INTEGER, INTENT(IN) :: Mxsp
    INTEGER, INTENT(IN) :: Rchno
    REAL, INTENT(OUT), DIMENSION(Mxsp) :: So
    INTEGER, INTENT(OUT), DIMENSION(Mxsp, 12) :: Tsa
@@ -246,7 +275,7 @@ END SUBROUTINE rtopog
 
 SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nvpl, Nvpr, Disl, &
       & Disr, Widl, Widr, Habsl, Habsr, Hdeml, Hdemr, Denl, Denr, Errfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read vegetation input file for reach, identify highest forest
@@ -254,10 +283,10 @@ SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nv
    !     openness.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Mxsp
-   INTEGER, INTENT(IN) :: Mxpl
    INTEGER, INTENT(IN) :: Vegfl
    INTEGER, INTENT(IN) :: Nssp
+   INTEGER, INTENT(IN) :: Mxsp
+   INTEGER, INTENT(IN) :: Mxpl
    INTEGER, INTENT(IN) :: Rchno
    REAL, INTENT(IN), DIMENSION(Mxsp) :: Tsal
    REAL, INTENT(IN), DIMENSION(Mxsp) :: Tsar
@@ -362,7 +391,7 @@ SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nv
             IF (bank == "L") THEN
                !             left bank
                Nvpl(i) = Nvpl(i) + 1
-               READ(Vegfl, 99002, ERR=100) Disl(i, Nvpl(i)), Widl(i, Nvpl(i)), Habsl(i, Nvpl(i)),&
+               READ(Vegfl, 99002, ERR=100) Disl(i, Nvpl(i)), Widl(i, Nvpl(i)), Habsl(i, Nvpl(i)), &
                      & Hdeml(i, Nvpl(i)), Denl(i, Nvpl(i))
                IF (mxhl < Hdeml(i, Nvpl(i))) THEN
                   mxhl = Hdeml(i, Nvpl(i))
@@ -372,7 +401,7 @@ SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nv
             !
             IF (bank == "R") THEN
                Nvpr(i) = Nvpr(i) + 1
-               READ(Vegfl, 99002, ERR=100) Disr(i, Nvpr(i)), Widr(i, Nvpr(i)), Habsr(i, Nvpr(i)),&
+               READ(Vegfl, 99002, ERR=100) Disr(i, Nvpr(i)), Widr(i, Nvpr(i)), Habsr(i, Nvpr(i)), &
                      & Hdemr(i, Nvpr(i)), Denr(i, Nvpr(i))
                IF (mxhr < Hdemr(i, Nvpr(i))) THEN
                   mxhr = Hdemr(i, Nvpr(i))
@@ -393,7 +422,7 @@ SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nv
       Vsal(i) = atan(mxhl / Disl(i, nmxhl))
       IF (Disr(i, nmxhr) == 0) Disr(i, nmxhr) = 1
       Vsar(i) = atan(mxhr / Disr(i, nmxhr))
-      Skop(i) = (pi - amax1(Tsal(i), Vsal(i)) - amax1(Tsar(i), Vsar(i))) / pi
+      Skop(i) = (pi - max(Tsal(i), Vsal(i)) - max(Tsar(i), Vsar(i))) / pi
 
    END DO
 
@@ -413,8 +442,41 @@ SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nv
 
 
 SUBROUTINE shadeh(Srad)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE hspf_scratch_crhsh, ONLY: &
+         day, &
+         dayfg, &
+         dec, &
+         denl, &
+         denr, &
+         df, &
+         disl, &
+         disr, &
+         dlt1, &
+         dsolar, &
+         habsl, &
+         habsr, &
+         hdeml, &
+         hdemr, &
+         hfdlt, &
+         hr, &
+         jday, &
+         latrad, &
+         mon, &
+         mxpl, &
+         mxsp, &
+         nssp, &
+         nvpl, &
+         nvpr, &
+         shdfac, &
+         skop, &
+         so, &
+         solrad, &
+         tsa, &
+         twid, &
+         uunits, &
+         widl, &
+         widr
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute stream shading based on topographic features and vegetation.
@@ -427,9 +489,6 @@ SUBROUTINE shadeh(Srad)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH1 + + +
-
-   INCLUDE 'CRHSH.INC'
-   INCLUDE 'CMPAD.INC'
 
    !  + + + SAVES + + +
    INTEGER, DIMENSION(12), SAVE :: ndm
@@ -479,7 +538,7 @@ SUBROUTINE shadeh(Srad)
       !       RADEH= (458.36624*2.0*(LHA*SS + CC*SIN(LHA)))/RRSQ
       !       divide daily global radiation into beam and diffuse
       kt = DSolar / radeh
-      DF = 0.938 + 1.071 * kt - 5.146 * kt**2 + 2.982 * kt**3 - (0.009 - 0.078 * kt) * sin(&
+      DF = 0.938 + 1.071 * kt - 5.146 * kt**2 + 2.982 * kt**3 - (0.009 - 0.078 * kt) * sin( &
             0.017214 * (JDay - 40))
       IF (DF > 1.0) DF = 1.0
    END IF
@@ -512,21 +571,21 @@ END SUBROUTINE shadeh
 SUBROUTINE shdclc(Twid, Hr, Dlt1, Latrad, Dec, Nssp, Mxsp, Mxpl, Tsa, So, Nvpl, Nvpr, Disl, Disr, &
       & Widr, Widl, Habsl, Habsr, Hdeml, Hdemr, Denl, Denr, Skop, Hradg, Hradd, Hradb, &
       & Radshd, Shdfac)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute shading factor for current time based on computations
    !     in David Chen's SHADE program.
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Mxsp
-   INTEGER, INTENT(IN) :: Mxpl
    REAL, INTENT(IN) :: Twid
    INTEGER, INTENT(IN) :: Hr
    REAL, INTENT(IN) :: Dlt1
    REAL, INTENT(IN) :: Latrad
    REAL, INTENT(IN) :: Dec
    INTEGER, INTENT(IN) :: Nssp
+   INTEGER, INTENT(IN) :: Mxsp
+   INTEGER, INTENT(IN) :: Mxpl
    INTEGER, INTENT(IN), DIMENSION(Mxsp, 12) :: Tsa
    REAL, INTENT(IN), DIMENSION(Mxsp) :: So
    INTEGER, INTENT(IN), DIMENSION(Mxsp) :: Nvpl
@@ -716,9 +775,9 @@ SUBROUTINE shdclc(Twid, Hr, Dlt1, Latrad, Dec, Nssp, Mxsp, Mxpl, Tsa, So, Nvpl, 
             IF (shdwid(ncb) > Twid) shdwid(ncb) = Twid
             !           compute actual shade density using Beer's law
             !           first, compute extinction coefficient
-            lamda = -alog(1 - den(ib)) / habs(ib)
+            lamda = -log(1 - den(ib)) / habs(ib)
             !           second, compute average path length of sunbeam
-            plmax = amin1(shdwid(ncb), wid(ib)) / (sinfac * cos(alt))
+            plmax = min(shdwid(ncb), wid(ib)) / (sinfac * cos(alt))
             hfcv = (Twid + dis(ib)) * tan(alt) / sinfac
             IF (hdem(ib) <= hfcv) THEN
                plmin = 0.0

@@ -2,7 +2,7 @@
 
 SUBROUTINE wsgsim(Messfl, Wdmsfl, Mxsen, Ucipth, Sctrid, Uedfg, Sactiv, Unsave, Jstsav, Tmpnam, &
       & Emfg)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    !
    ! Dummy argument declarations
@@ -29,7 +29,7 @@ SUBROUTINE wsgsim(Messfl, Wdmsfl, Mxsen, Ucipth, Sctrid, Uedfg, Sactiv, Unsave, 
    CHARACTER(1), DIMENSION(8 * MXTS) :: strin1
    INTEGER, DIMENSION(MXTS) :: uciext
    CHARACTER(8), DIMENSION(MXTS) :: usennm
-   EXTERNAL carvar, cvarar, ggtgla, ggtglv, gstglv, prntxt, qresp, scompu, ssacti, sscopy, ssdele,&
+   EXTERNAL carvar, cvarar, ggtgla, ggtglv, gstglv, prntxt, qresp, scompu, ssacti, sscopy, ssdele, &
          & ssmodi, sssave, stspec, ucimod, zquiet
    !
    ! End of declarations
@@ -290,7 +290,7 @@ END SUBROUTINE wsgsim
 
 SUBROUTINE ssacti(Messfl, Sclu, Mxsen, Wdmsfl, Ucipth, Stline, Nsen, Sennam, Sactiv, Jstsav, &
       & Files)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -398,7 +398,7 @@ END SUBROUTINE ssacti
 
 
 SUBROUTINE ssdele(Messfl, Sclu, Mxsen, Mxts, Stline, Nucis, Sactiv, Unsave, Usennm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -519,7 +519,7 @@ END SUBROUTINE ssdele
 
 SUBROUTINE sscopy(Messfl, Sclu, Mxsen, Mxts, Stline, Sactiv, Unsave, Jstsav, Nsen, Nucis, Usennm, &
       & Tmpnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -704,7 +704,7 @@ END SUBROUTINE sscopy
 
 
 SUBROUTINE sssave(Messfl, Sclu, Ucipth, Sactiv, Tmpnam, Mxts, Jstsav, Nucis, Usennm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -826,7 +826,7 @@ END SUBROUTINE sssave
 
 
 SUBROUTINE scompu(Messfl, Wdmsfl, Files, Pthnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -925,7 +925,7 @@ END SUBROUTINE scompu
 
 SUBROUTINE ssread(Messfl, Sclu, Wdmsfl, Ucipth, Stline, Pthnam, Isen, Sennam, Sactiv, Jstsav, &
       & Emfg, Files)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

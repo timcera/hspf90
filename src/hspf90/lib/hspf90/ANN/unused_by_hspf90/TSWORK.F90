@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwmst(Messfl, Wdmsfl, Maxdsn, Dsn, Dsncnt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -192,8 +192,9 @@ END SUBROUTINE prwmst
 
 
 SUBROUTINE prwmtm(Messfl, Sclu, Wdmsfl)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         INT32
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CFBUFF.INC'
    !
    ! Dummy argument declarations
@@ -208,7 +209,7 @@ SUBROUTINE prwmtm(Messfl, Sclu, Wdmsfl)
    INTEGER, DIMENSION(6) :: bledat, blsdat, curdat, datex, gpsdat, sdate, tbsdat
    CHARACTER(1), DIMENSION(1), SAVE :: blnk
    INTEGER :: curbks, curcmp, curpos, curqua, currec, curtst, curtun, delfg, dind, dsfrc, dsn, &
-         & dstyp, gposst, grcnt, i, i0, i1, i64, i80, iret, j, knt, lentx, oldqua, open, outfl,&
+         & dstyp, gposst, grcnt, i, i0, i1, i64, i80, iret, j, knt, lentx, oldqua, open, outfl, &
          & pdat, pdatv, qupd, retcod, rind, sgrp, tgrnum, tgroup, tgrpst, tsptad, vorq
    INTEGER(KIND=INT32) :: curcnt, curnov, grpoff, nval
    REAL :: curval, oldval, preval, tolr, tsfill
@@ -221,7 +222,7 @@ SUBROUTINE prwmtm(Messfl, Sclu, Wdmsfl)
    INTEGER(KIND=INT32), EXTERNAL :: wbcwcl
    INTEGER, EXTERNAL :: wdrcgo
    CHARACTER(22) :: wndnam
-   EXTERNAL copyi, datlst, gettxt, intchr, pmxcnw, prterr, prtstr, q1edit, q1init, qfclos, qfopfn,&
+   EXTERNAL copyi, datlst, gettxt, intchr, pmxcnw, prterr, prtstr, q1edit, q1init, qfclos, qfopfn, &
          & qgeti, qgetr, qgtctf, qrespi, qscsti, qseti, qsetr, qstctf, timadd, timcvt, timdif, &
          & tsbclr, wdmodt, wdrcup, wdscha, wtdspm, wtfndt, wtsgrp, wtskvx, zbldwr, zgtret, zipc, &
          & zipi, zmnsst, zstcma
@@ -514,7 +515,7 @@ END SUBROUTINE prwmtm
 
 
 SUBROUTINE prwmtc(Messfl, Sclu, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -536,7 +537,7 @@ SUBROUTINE prwmtc(Messfl, Sclu, Wdmsfl)
    CHARACTER(1), DIMENSION(60) :: tbuff2
    INTEGER, EXTERNAL :: timchk
    CHARACTER(25) :: wndnam
-   EXTERNAL chrchr, datchk, datesq, intchr, pmxcnw, pmxtxi, prntxt, prterr, qfclos, qfopen, qresp,&
+   EXTERNAL chrchr, datchk, datesq, intchr, pmxcnw, pmxtxi, prntxt, prterr, qfclos, qfopen, qresp, &
          & qrespm, timadd, wdatcp, wddscl, wtdscu, wtfndt, zgtret, zipc, zmnsst, zstcma, zwnset
    !
    ! End of declarations
@@ -901,7 +902,7 @@ END SUBROUTINE prwmtc
 
 
 SUBROUTINE prwmtd(Messfl, Sclu, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1064,7 +1065,7 @@ END SUBROUTINE prwmtd
 
 
 SUBROUTINE prwmta(Messfl, Sclu, Wdmsfl)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
    !
@@ -1088,7 +1089,7 @@ SUBROUTINE prwmta(Messfl, Sclu, Wdmsfl)
    REAL, DIMENSION(1) :: rval
    INTEGER, DIMENSION(1, 3) :: tu
    CHARACTER(23) :: wndnam
-   EXTERNAL ckdate, cktstu, copyi, datchk, prntxt, prterr, qrespi, qrespm, qrspra, timcvt, wdbsgi,&
+   EXTERNAL ckdate, cktstu, copyi, datchk, prntxt, prterr, qrespi, qrespm, qrspra, timcvt, wdbsgi, &
          & wdscha, wdtput, wtfndt, zgtret, zstcma
    !
    ! End of declarations

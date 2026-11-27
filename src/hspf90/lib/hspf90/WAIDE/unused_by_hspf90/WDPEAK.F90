@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE gettb(Messfl, Tname, Wdmsfl, Dsn, Mrec, J407fg, Initfg, Nrow, Pk, Wyr, Qflg, Retcod)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -21,7 +21,7 @@ SUBROUTINE gettb(Messfl, Tname, Wdmsfl, Dsn, Mrec, J407fg, Initfg, Nrow, Pk, Wyr
    ! Local variable declarations
    !
    INTEGER, DIMENSION(12) :: acol, alen, anum, xcol, xlen
-   INTEGER :: aflds, agrp, aqnu, aspa, chgfg, datflg, ecol, errcod, etemp, frow, fspa, grp, i, i1,&
+   INTEGER :: aflds, agrp, aqnu, aspa, chgfg, datflg, ecol, errcod, etemp, frow, fspa, grp, i, i1, &
          & i80, j, k, lclu, lgrp, lmesfl, maxyr, minyr, mxtbtl, qnu, saind, salen, stemp, &
          & tabid, xflds, xspa
    CHARACTER(1), DIMENSION(12) :: atyp, xtyp
@@ -163,7 +163,7 @@ END SUBROUTINE gettb
 
 
 SUBROUTINE getts(Wdmsfl, Dsn, Mrec, Pk, Wyr, Qflg, Nrec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -261,7 +261,7 @@ END SUBROUTINE getts
 
 
 SUBROUTINE wdpkgt(Messfl, Wdmsfl, Dsn, Maxpks, Numpks, Pk, Wyr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

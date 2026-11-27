@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ssmodi(Messfl, Lsennm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -16,7 +16,7 @@ SUBROUTINE ssmodi(Messfl, Lsennm)
    CHARACTER(1), DIMENSION(78) :: chead1
    REAL, EXTERNAL :: chrdec
    INTEGER, DIMENSION(3) :: clen
-   INTEGER :: cnum, i, i0, i1, i20, i3, i4, i5, i78, i8, ilen, im1, inum, ipos, iret, j, k, mxrch,&
+   INTEGER :: cnum, i, i0, i1, i20, i3, i4, i5, i78, i8, ilen, im1, inum, ipos, iret, j, k, mxrch, &
          & nimp, nland, nper, nrch, numnet, perfst, perlst, resp, rnum, sclu, sgrp, tlen
    CHARACTER(1), DIMENSION(5) :: ctemp
    CHARACTER(1), DIMENSION(128) :: ctxt
@@ -43,7 +43,7 @@ SUBROUTINE ssmodi(Messfl, Lsennm)
    REAL, DIMENSION(12, 48) :: rvaln, rvalsv
    CHARACTER(1), DIMENSION(8 * 48) :: strin1
    CHARACTER(1), DIMENSION(80, 48) :: tbuff
-   EXTERNAL carvar, copyr, cvarar, decchx, gethsp, getmet, gstglv, pmxcnw, prntxt, puthsp, q1edit,&
+   EXTERNAL carvar, copyr, cvarar, decchx, gethsp, getmet, gstglv, pmxcnw, prntxt, puthsp, q1edit, &
          & q1init, qgetct, qgeti, qrescx, qresp, qsetct, qseti, ssmadd, ssmchr, ssmdel, tsdsma, &
          & tsdsmd, tsespc, zbldwr, zgtret, zipc, zipi, zipr, zmnsst, zstcma
    !
@@ -88,7 +88,7 @@ SUBROUTINE ssmodi(Messfl, Lsennm)
    CALL pmxcnw(Messfl, sclu, sgrp, i1, i1, i1, i)
 
    !     get all values from hspf data structure
-   CALL gethsp(mxrch, dates, nrch, rchnam, ucinfo, rchlen, metseg, numnet, rchnet, landac, landus,&
+   CALL gethsp(mxrch, dates, nrch, rchnam, ucinfo, rchlen, metseg, numnet, rchnet, landac, landus, &
          & anawdm, rchini, impacr, nimp, implid, rchrid, nper, perlid, rchslo)
    lsends = ucinfo
    DO i = 1, 48
@@ -118,7 +118,7 @@ SUBROUTINE ssmodi(Messfl, Lsennm)
       IF (nrch < mxrch) THEN
          !           room to add another
          CALL ssmadd(Messfl, sclu, mxrch, nimp, landus, rchtmp, pcpnam, evpnam, pcpdsn, evpdsn, &
-               & metseg, rchlen, rchini, landac, impacr, rchnet, numnet, nrch, rchnam, rchrid,&
+               & metseg, rchlen, rchini, landac, impacr, rchnet, numnet, nrch, rchnam, rchrid, &
                & rchslo)
          !           set global variable for valid reaches
          gloid = "RCHNAM  "
@@ -609,7 +609,7 @@ SUBROUTINE ssmodi(Messfl, Lsennm)
 
    !     new routine here to put all values back into hspf data structure
    ucinfo = lsends
-   CALL puthsp(mxrch, dates, nrch, rchnam, ucinfo, rchlen, metseg, numnet, rchnet, landac, anawdm,&
+   CALL puthsp(mxrch, dates, nrch, rchnam, ucinfo, rchlen, metseg, numnet, rchnet, landac, anawdm, &
          & rchini, impacr, nimp, implid, rchrid, nper, perlid, rchslo)
 
 END SUBROUTINE ssmodi
@@ -618,8 +618,9 @@ END SUBROUTINE ssmodi
 SUBROUTINE ssmadd(Messfl, Sclu, Smxrch, Nimp, Landus, Rchtmp, Pcpnam, Evpnam, Pcpdsn, Evpdsn, &
       & Metseg, Rchlen, Rchini, Landac, Impacr, Rchnet, Numnet, Nrch, Rchnam, Rchrid, &
       & Rchslo)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -677,7 +678,7 @@ SUBROUTINE ssmadd(Messfl, Sclu, Smxrch, Nimp, Landus, Rchtmp, Pcpnam, Evpnam, Pc
    CHARACTER(1), DIMENSION(150, 1) :: tbuffx
    CHARACTER(1), DIMENSION(960) :: urspst
    INTEGER, DIMENSION(288) :: vlinfg
-   EXTERNAL carvar, copyr, cvarar, haddff, haddft, haddop, hdelft, prntxt, q1edit, q1init, qgetct,&
+   EXTERNAL carvar, copyr, cvarar, haddff, haddft, haddop, hdelft, prntxt, q1edit, q1init, qgetct, &
          & qgetf, qgetop, qgetr, qgtcob, qrescz, qscset, qsetct, qsetop, qsetr, qstcob, qupcas, &
          & zbldwr, zgtret, zipc, zipi, zipr, zmnsst, zstcma
    !
@@ -1138,7 +1139,7 @@ SUBROUTINE ssmadd(Messfl, Sclu, Smxrch, Nimp, Landus, Rchtmp, Pcpnam, Evpnam, Pc
                      i = Nrch
                      j = nland + 1
                      IF ((abs(rvalx(j, 1) - rvalsv(j, i)) > 0.999 .AND. rvalx(j, 1) > 99.999) .OR. &
-                           & (abs(rvalx(j, 1) - rvalsv(j, i)) > 0.0999 .AND. rvalx(j, 1) < 99.999)) &
+                           & (abs(rvalx(j, 1) - rvalsv(j, i)) > 0.0999 .AND. rvalx(j, 1) < 99.999))&
                            THEN
                         !               value has changed
                         !               figure out which impacr values reflect this one
@@ -1229,8 +1230,9 @@ END SUBROUTINE ssmadd
 
 SUBROUTINE ssmdel(Messfl, Sclu, Smxrch, Rchtmp, Anawdm, Metseg, Rchlen, Rchini, Landac, Impacr, &
       & Rchnet, Numnet, Nrch, Rchnam, Rchrid, Rchslo)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1450,8 +1452,9 @@ END SUBROUTINE ssmdel
 
 SUBROUTINE ssmchr(Messfl, Sclu, Smxrch, Nimp, Landus, Rchtmp, Pcpnam, Evpnam, Pcpdsn, Evpdsn, &
       & Metseg, Rchlen, Rchini, Landac, Impacr, Rchnet, Numnet, Nrch, Rchnam, Rchslo)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: &
+         REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -1990,7 +1993,7 @@ SUBROUTINE ssmchr(Messfl, Sclu, Smxrch, Nimp, Landus, Rchtmp, Pcpnam, Evpnam, Pc
                CALL copyr(i, rvalx, rvalsv)
 
                sgrp = 81
-               CALL qrescz(Messfl, Sclu, sgrp, inum, rnum, dnum, cnum, i1, i0, tlen, ivalx, rvalx,&
+               CALL qrescz(Messfl, Sclu, sgrp, inum, rnum, dnum, cnum, i1, i0, tlen, ivalx, rvalx, &
                      & dvalx, cvalx, tbuffx)
 
                CALL zgtret(iret)
@@ -2001,7 +2004,7 @@ SUBROUTINE ssmchr(Messfl, Sclu, Smxrch, Nimp, Landus, Rchtmp, Pcpnam, Evpnam, Pc
                   perfst = 1
                   DO j = 1, 12
                      IF ((abs(rvalx(j, 1) - rvalsv(j, 1)) > 0.999 .AND. rvalx(j, 1) > 99.999) .OR. &
-                           & (abs(rvalx(j, 1) - rvalsv(j, 1)) > 0.0999 .AND. rvalx(j, 1) < 99.999)) &
+                           & (abs(rvalx(j, 1) - rvalsv(j, 1)) > 0.0999 .AND. rvalx(j, 1) < 99.999))&
                            THEN
                         !                     value has changed
                         !                     figure out which landac values reflect this one
@@ -2160,7 +2163,7 @@ END SUBROUTINE ssmchr
 
 SUBROUTINE gethsp(Smxrch, Dates, Nrch, Rchchr, Ucides, Rchlen, Metseg, Numnet, Rchnet, Landac, &
       & Landus, Anawdm, Rchini, Impacr, Nimp, Implid, Rchrid, Nper, Perlid, Rchslo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2506,7 +2509,7 @@ END SUBROUTINE gethsp
 
 
 SUBROUTINE getmet(Pcpnam, Evpnam, Pcpdsn, Evpdsn)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -2594,7 +2597,7 @@ END SUBROUTINE getmet
 
 SUBROUTINE puthsp(Smxrch, Dates, Nrch, Rchchr, Ucides, Rchlen, Metseg, Numnet, Rchnet, Landac, &
       & Anawdm, Rchini, Impacr, Nimp, Implid, Rchrid, Nper, Perlid, Rchslo)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

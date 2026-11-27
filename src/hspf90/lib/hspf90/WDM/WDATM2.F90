@@ -1,15 +1,15 @@
 !
 
 SUBROUTINE wadgtn(Messfl, Atind, Atnam)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  given attribute index, return attribute name
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Atind
-   CHARACTER(1), DIMENSION(6) :: Atnam
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Atind
+   CHARACTER(1), DIMENSION(6), INTENT(OUT) :: Atnam
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL  - Fortran unit number for WDM message file
@@ -42,14 +42,14 @@ END SUBROUTINE wadgtn
 
 
 SUBROUTINE wadgra(Messfl, Dptr, Attyp, Atmin, Atmax)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get the min and max values for an attribute off the message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Dptr
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Dptr
    INTEGER, INTENT(IN) :: Attyp
    REAL, INTENT(OUT) :: Atmin
    REAL, INTENT(OUT) :: Atmax
@@ -121,17 +121,17 @@ END SUBROUTINE wadgra
 
 
 SUBROUTINE wadgva(Messfl, Dptr, Mxlen, Clen, Satval)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get the valid values for an attribute off the message file
 
    !  + + + DUMMY ARGUMENTS + + +
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Dptr
    INTEGER, INTENT(IN) :: Mxlen
-   INTEGER :: Messfl
-   INTEGER :: Dptr
    INTEGER, INTENT(OUT) :: Clen
-   CHARACTER(1), DIMENSION(Mxlen) :: Satval
+   CHARACTER(1), DIMENSION(Mxlen), INTENT(OUT) :: Satval
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file
@@ -199,14 +199,14 @@ END SUBROUTINE wadgva
 
 
 SUBROUTINE wadgdf(Messfl, Dptr, Attyp, Atdef)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get the default value for an attribute off the message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Dptr
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Dptr
    INTEGER, INTENT(IN) :: Attyp
    REAL, INTENT(OUT) :: Atdef
 
@@ -270,15 +270,15 @@ END SUBROUTINE wadgdf
 
 
 SUBROUTINE wadgds(Messfl, Dptr, Sadesc)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get the description for an attribute off the message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Dptr
-   CHARACTER(1), DIMENSION(47) :: Sadesc
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Dptr
+   CHARACTER(1), DIMENSION(47), INTENT(OUT) :: Sadesc
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file
@@ -333,18 +333,18 @@ END SUBROUTINE wadgds
 
 
 SUBROUTINE wadghl(Messfl, Dptr, Tlen, Drec, Dpos)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  get the length and starting record/pos of the help info
    !  for an attribute off the message file
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER :: Messfl
-   INTEGER :: Dptr
-   INTEGER :: Tlen
-   INTEGER :: Drec
-   INTEGER :: Dpos
+   INTEGER, INTENT(IN) :: Messfl
+   INTEGER, INTENT(IN) :: Dptr
+   INTEGER, INTENT(OUT) :: Tlen
+   INTEGER, INTENT(OUT) :: Drec
+   INTEGER, INTENT(OUT) :: Dpos
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !  MESSFL - Fortran unit number for message file

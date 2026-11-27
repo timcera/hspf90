@@ -1,5 +1,6 @@
 SUBROUTINE adjlab(Yr)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Adjust label of dataset as needed and transfer the
@@ -13,8 +14,6 @@ SUBROUTINE adjlab(Yr)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -71,7 +70,8 @@ END SUBROUTINE adjlab
 !     3.5.8.2.3.2
 
 SUBROUTINE adjtsb(Stime, Sint, Delt)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Adjust existing tsb to be ready for writing from puttss.
@@ -90,8 +90,6 @@ SUBROUTINE adjtsb(Stime, Sint, Delt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -143,7 +141,8 @@ END SUBROUTINE adjtsb
 !     3.5.8.2.3.2.3
 
 SUBROUTINE aicomp(Stime, Sint, Delt)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Adjust existing compressed tsb for add access
@@ -161,8 +160,6 @@ SUBROUTINE aicomp(Stime, Sint, Delt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -291,7 +288,8 @@ END SUBROUTINE aicomp
 !     3.5.8.2.3.2.2
 
 SUBROUTINE aiunc(Stime, Sint, Delt)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Adjust existing uncompressed tsb for add access mode
@@ -309,8 +307,6 @@ SUBROUTINE aiunc(Stime, Sint, Delt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -436,7 +432,7 @@ END SUBROUTINE aiunc
 !     3.5.1.1
 
 SUBROUTINE chktss(Tssfl, Messu, Msgfl, Ecount, Tdfrec, Tdds, Totds, Reclt, Tdsize)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Read tss descriptor from first record of the tss, check validity
@@ -507,7 +503,8 @@ END SUBROUTINE chktss
 !     3.5.2.2.1.1
 
 FUNCTION dschk(Messu, Msgfl, Tssfl, Dsn)
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check validity of the tss dataset and input the label if valid.
@@ -526,8 +523,6 @@ FUNCTION dschk(Messu, Msgfl, Tssfl, Dsn)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3  + + +
-
-   INCLUDE 'CRIN3.INC'
 
    !  + + + SAVES + + +
 
@@ -623,7 +618,8 @@ END FUNCTION dschk
 !     3.5.8.2.2.1
 
 SUBROUTINE fitsb(Voyr, Sint)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find the tsb which contains the interval given by
@@ -641,8 +637,6 @@ SUBROUTINE fitsb(Voyr, Sint)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -717,7 +711,7 @@ END SUBROUTINE fitsb
 !     3.5.8.2.3.1
 
 SUBROUTINE flfrm(Yr, Baseyr, Keys, Totcom, Vofrwd, Volfrm)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Find virtual origin of previous years last frame,volfrm.  the
@@ -775,7 +769,7 @@ END SUBROUTINE flfrm
 !     3.5.8.2.3.5
 
 SUBROUTINE fndgap(Endr, Deltat, Tgap)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute the number of intervals in any gap at end of
@@ -833,7 +827,8 @@ END SUBROUTINE fndgap
 !     3.5.8.2.2
 
 SUBROUTINE ginit(Start)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute control values for the instruction file
@@ -849,8 +844,6 @@ SUBROUTINE ginit(Start)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -920,7 +913,8 @@ END SUBROUTINE ginit
 !     3.5.8.01
 
 SUBROUTINE gword(Addr, Word)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Get a word from the tss dataset at the given address.
@@ -938,8 +932,6 @@ SUBROUTINE gword(Addr, Word)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -995,7 +987,8 @@ END SUBROUTINE gword
 !     3.5.8.2.3.3
 
 SUBROUTINE newyr(Yr, Pyr, Delt)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Set up initial bcw's for a new year. keys is not updated until
@@ -1013,8 +1006,6 @@ SUBROUTINE newyr(Yr, Pyr, Delt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- VERSION INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -1095,7 +1086,8 @@ END SUBROUTINE newyr
 !     3.5.8.2.3
 
 SUBROUTINE pinit(Start, Endr, Stime, Fmin, Delt)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute control values for the instruction file for tsput
@@ -1120,8 +1112,6 @@ SUBROUTINE pinit(Start, Endr, Stime, Fmin, Delt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -1312,13 +1302,12 @@ END SUBROUTINE pinit
 
 SUBROUTINE promem(Messu, Msgfl, Mnum, Vomem, Sub, Nsub, Memnam, Mkind, Svolno, Outlev, Maxttb, &
       & Nts, Ecount, Tabl, Tablr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Process a member
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Maxttb
    INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Msgfl
    INTEGER, INTENT(IN) :: Mnum
@@ -1329,6 +1318,7 @@ SUBROUTINE promem(Messu, Msgfl, Mnum, Vomem, Sub, Nsub, Memnam, Mkind, Svolno, O
    INTEGER, INTENT(IN), DIMENSION(20) :: Mkind
    INTEGER, INTENT(IN) :: Svolno
    INTEGER, INTENT(IN) :: Outlev
+   INTEGER, INTENT(IN) :: Maxttb
    INTEGER, INTENT(INOUT) :: Nts
    INTEGER, INTENT(INOUT) :: Ecount
    INTEGER, INTENT(INOUT), DIMENSION(10, Maxttb) :: Tabl
@@ -1425,7 +1415,8 @@ END SUBROUTINE promem
 !     3.5.8.02
 
 SUBROUTINE pval(N, Off, Val, Vo)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Put one or more values into the buffer/extension and write
@@ -1445,8 +1436,6 @@ SUBROUTINE pval(N, Off, Val, Vo)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -1571,7 +1560,8 @@ END SUBROUTINE pval
 !     3.5.8.2.3.2.1
 
 SUBROUTINE rpunc(Stime, Sint, Delt)
-   IMPLICIT NONE
+   USE hspf_crintp_v4
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Compute control words for replace access mode
@@ -1588,8 +1578,6 @@ SUBROUTINE rpunc(Stime, Sint, Delt)
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- VERSION INTERP4 + + +
-
-   INCLUDE 'CRIN4.INC'
 
    !  + + + SAVES + + +
 
@@ -1649,14 +1637,15 @@ END SUBROUTINE rpunc
 
 SUBROUTINE tssds(Msgfl, Messu, Tssfl, Memn, Memsb, Amdst, Sdatim, Edatim, Volno, Trflag, Mxtstb, &
       & Num, Delt, Unt, Nts, Amdcd, Frc, Tabl, Tablr)
-   IMPLICIT NONE
+   USE hspf_crintp_v3
+   USE hspf_run_interpreter_character_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !     Check and if necessary expand a users reference to a tss
    !      dataset
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Mxtstb
    INTEGER, INTENT(IN) :: Msgfl
    INTEGER, INTENT(IN) :: Messu
    INTEGER, INTENT(IN) :: Tssfl
@@ -1667,6 +1656,7 @@ SUBROUTINE tssds(Msgfl, Messu, Tssfl, Memn, Memsb, Amdst, Sdatim, Edatim, Volno,
    INTEGER, INTENT(IN), DIMENSION(5) :: Edatim
    INTEGER, INTENT(IN) :: Volno
    INTEGER, INTENT(IN) :: Trflag
+   INTEGER, INTENT(IN) :: Mxtstb
    INTEGER, INTENT(OUT) :: Num
    INTEGER, INTENT(OUT) :: Delt
    INTEGER, INTENT(OUT) :: Unt
@@ -1699,9 +1689,6 @@ SUBROUTINE tssds(Msgfl, Messu, Tssfl, Memn, Memsb, Amdst, Sdatim, Edatim, Volno,
 
    !  + + + COMMON BLOCKS + + +
    !     + + + COMMON BLOCKS- INTERP3 + + +
-
-   INCLUDE 'CRIN3.INC'
-   INCLUDE 'CRIN3C.INC'
 
    !  + + + SAVES + + +
 

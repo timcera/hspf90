@@ -1,11 +1,11 @@
-SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqread, Cunits, Ctype,&
+SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqread, Cunits, Ctype, &
       & Iuhead, Kuhead, Nuhead, Iofset, Jcomp, Istat)
-   USE iso_fortran_env, ONLY:INT32
-   IMPLICIT NONE
-   INCLUDE 'ZDSSKZ.H'
-   INCLUDE 'ZDSSIZ.H'
-   INCLUDE 'ZDSSMZ.H'
-   INCLUDE 'ZDSSTS.H'
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE hec_zdsskz_state
+   USE hec_zdssiz_state
+   USE hec_zdssmz_state
+   USE hec_zdssts_state
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !
@@ -33,7 +33,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
    CHARACTER(8) :: cscrat
    CHARACTER(4) :: ctime1, ctime2
    CHARACTER(80) :: ctspat
-   INTEGER :: i, iblock, iday, ierr, ietime, ifunit, imon, istime, iyr, j, jday, jmon, jstat, jyr,&
+   INTEGER :: i, iblock, iday, ierr, ietime, ifunit, imon, istime, iyr, j, jday, jmon, jstat, jyr, &
          & n, nadata, ndate1, ndate2, nday, nhead, nldata, npath, nstart, ntspat, numdat
    INTEGER, DIMENSION(6) :: ibpart, iepart, ilpart
    INTEGER, EXTERNAL :: idaywk, ihm2m, inctim, m2ihm, nindx, nopers
@@ -165,8 +165,8 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
 
                IF (MLevel >= 1) WRITE(MUnit, 99004) Cpath(ibpart(5):iepart(5)), intl, Cpath
                99004 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - NON-STANDARD TIME", &
-                     " INTERVAL"&
-                     , /,&
+                     " INTERVAL" &
+                     , /, &
                      &" Interval: ", a, 2X, i8, /, " Pathname: ", a, /)
                Istat = 12
                GOTO 200
@@ -256,10 +256,10 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                      CALL juldat(jule, 1, cdate2, ndate2)
                      i = m2ihm(istime, ctime1)
                      i = m2ihm(ietime, ctime2)
-                     WRITE(MUnit, 99011) cdate1(1:ndate1), ctime1, juls, istime, cdate2(1:ndate2)&
+                     WRITE(MUnit, 99011) cdate1(1:ndate1), ctime1, juls, istime, cdate2(1:ndate2) &
                            & , ctime2, jule, ietime, ioff
                      99011 FORMAT(t10, "Starting date and time:  ", a, 2X, a, "  (", i7, i5, &
-                           ")", /&
+                           ")", / &
                            , &
                            & t10, "Ending   date and time:  ", a, 2X, a, "  (", i7, i5, ")", /, &
                            & t10, "Input time offset:", i7)
@@ -376,7 +376,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                            Nuhead = INfo(NPpwrd + KInuhe)
                            Nuhead = min0(Nuhead, Kuhead)
                            IF (Nuhead > 0) CALL zgtrec(Ifltab, Iuhead, Nuhead, INfo(NPpwrd + KIauhe&
-                                 )&
+                                 ) &
                                  & , .TRUE.)
 
                         ELSE
@@ -487,7 +487,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
    !     --- ERROR STATEMENTS ---
 
    100 IF (MLevel >= 1) WRITE(MUnit, 99021) npath, Cpath
-   99021 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - ILLEGAL PATHNAME", " OR PATHAME LENGTH", /, &
+   99021 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - ILLEGAL PATHNAME", " OR PATHAME LENGTH", /,&
          &" Length: ", i5, /, " Pathname: ", a, /)
    Istat = 24
 

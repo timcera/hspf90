@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wdboun(Wdmpfl, Retcod, Fname, Numhed, Headnm, Sctrid, Flgchr)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
    !

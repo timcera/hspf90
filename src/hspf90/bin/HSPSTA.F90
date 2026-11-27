@@ -1,6 +1,6 @@
 SUBROUTINE hspsta(Iopt, Nopns, Last, Count, Opn, Omcode, Optno)
-   USE iso_fortran_env, ONLY: REAL64
-   IMPLICIT NONE
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  routine to show run status for HSPF
@@ -69,7 +69,7 @@ SUBROUTINE hspsta(Iopt, Nopns, Last, Count, Opn, Omcode, Optno)
    END IF
    bcur = float(Count - 1) * binc
    lcur = float(Opn - 1) * linc
-   pct = 100 * (lcur + bcur)
+   pct = INT(100 * (lcur + bcur), KIND=KIND(pct))
    IF (pct/=opct) THEN
       ilen = 1
       cpct = char(pct)
@@ -94,7 +94,7 @@ END SUBROUTINE hspsta
 
 
 SUBROUTINE hdmesc(Iopt, Messfl, Sclu, Sgrp, String)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  put message with character string to output unit
@@ -152,7 +152,7 @@ END SUBROUTINE hdmesc
 
 
 SUBROUTINE hdmesi(Iopt, Messfl, Sclu, Sgrp, I)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  put message with integer to output unit
@@ -207,7 +207,7 @@ END SUBROUTINE hdmesi
 
 
 SUBROUTINE hdmest(Iopt, Messfl, Sclu, Sgrp)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write message file text to window
@@ -255,7 +255,7 @@ END SUBROUTINE hdmest
 
 
 SUBROUTINE hdmes2(Iopt, Ktyp, Occur)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write keyword to window
@@ -300,7 +300,7 @@ END SUBROUTINE hdmes2
 
 
 SUBROUTINE hdmes3(Iopt, Txt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write text to window
@@ -340,7 +340,7 @@ END SUBROUTINE hdmes3
 
 
 SUBROUTINE hdmesn(Iopt, Inum)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write integer number to window
@@ -385,7 +385,7 @@ END SUBROUTINE hdmesn
 
 
 FUNCTION ckuser()
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
    INTEGER :: ckuser
 
    !  + + + PURPOSE + + +
@@ -420,15 +420,15 @@ END FUNCTION ckuser
 
 
 SUBROUTINE updwin(Iopt, Ilen, Atxt)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  write status (nowait) to ms window
    !  dummy for DOS version of HSPF
 
    !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Ilen
    INTEGER, INTENT(IN) :: Iopt
+   INTEGER, INTENT(IN) :: Ilen
    CHARACTER(1), INTENT(IN), DIMENSION(Ilen) :: Atxt
 
    !  + + + ARGUMENT DEFINITIONS + + +
@@ -458,7 +458,7 @@ END SUBROUTINE updwin
 
 
 SUBROUTINE sdelay(Hunsec)
-   IMPLICIT NONE
+   IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
    !  delay specified amount of time
