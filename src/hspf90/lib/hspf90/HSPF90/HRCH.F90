@@ -1,5 +1,11 @@
 SUBROUTINE prchre(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         file => crinv2_file, &
+         opno => crinv2_opno, &
+         opntab => crinv2_opntab, &
+         optno => crinv2_optno, &
+         outlev => crinv2_outlev, &
+         resmfg => crinv2_resmfg
    USE hspf_scratch_crhge, ONLY: &
          acidfg, &
          adfg, &
@@ -167,7 +173,11 @@ END SUBROUTINE prchre
 
 
 SUBROUTINE prgen(Ndelt, Sdatim, Ndamon, Last)
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount, &
+         opno => crinv2_opno, &
+         optno => crinv2_optno, &
+         outlev => crinv2_outlev
    USE hspf_scratch_crhge, ONLY: &
          adfg, &
          asvec, &

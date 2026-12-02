@@ -14,7 +14,7 @@ SUBROUTINE gethol(Istr, Ipos, Ich)
    ! Local variable declarations
    !
    CHARACTER(10) :: cvar
-   INTEGER :: ibyte, ivar, iwd, ncmw
+   INTEGER :: ibyte, iwd, ncmw
    EXTERNAL bkdatw, hec_abort
    !
    ! End of declarations
@@ -24,13 +24,6 @@ SUBROUTINE gethol(Istr, Ipos, Ich)
    !     places it in the rightmost byte of zero filled ICH
    !     May cross work boundaries
 
-   !     ***** THIS IS A MACHINE DEPENDENT ROUTINE ******
-
-   !     For Lahey INT*4 code, we must use an INT*2 word!!
-   !     INTEGER*2 ISTR(*)
-   !     'CHEAT' BY EQUIVALENCING A INTEGER AND CHARACTER
-   EQUIVALENCE(ivar, cvar)
-
    !     CHECK THAT WORDS HAS BEEN SET
    ncmw = IWord(7)
    IF ((ncmw < 2) .OR. (ncmw > 10)) THEN
@@ -39,15 +32,12 @@ SUBROUTINE gethol(Istr, Ipos, Ich)
       CALL hec_abort
    END IF
 
-   !     THIS CODE IS FOR MACHINES WHERE EQUIVALENCING CHARACTER
-   !     AND INTEGER WORDS IS LEGAL
-
    !     CALCULATE THE WORD AND BYTE POSTION
    iwd = (Ipos - 1) / ncmw + 1
    ibyte = Ipos - ((iwd - 1) * ncmw)
 
-   !     SUCK OUT THAT CHARACTER
-   ivar = Istr(iwd)
+   !     Convert the integer word's storage representation to characters.
+   cvar = TRANSFER(Istr(iwd), cvar)
    Ich = ichar(cvar(ibyte:ibyte))
 
    !     THIS CODE IS FOR MACHINES WHERE INTEGER AND CHARACTER

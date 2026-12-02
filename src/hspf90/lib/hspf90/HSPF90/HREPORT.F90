@@ -1,5 +1,12 @@
 SUBROUTINE preprt(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount, &
+         file => crinv2_file, &
+         opno => crinv2_opno, &
+         opntab => crinv2_opntab, &
+         optno => crinv2_optno, &
+         outlev => crinv2_outlev, &
+         resmfg => crinv2_resmfg
    USE hspf_scratch_crept, ONLY: &
          accum, &
          conid, &

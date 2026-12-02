@@ -1,5 +1,6 @@
 SUBROUTINE zdebug(Munit, Iarray, Iadd, Ilen)
-   USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
+   USE, INTRINSIC :: iso_fortran_env, ONLY: INT16, &
+         INT32
    USE hec_word_state, ONLY: IWord
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
@@ -20,7 +21,7 @@ SUBROUTINE zdebug(Munit, Iarray, Iadd, Ilen)
    INTEGER :: i, j, jwrd, k, n, nwpw
    INTEGER(KIND=INT32) :: i6, jadd, jrec
    INTEGER, DIMENSION(10) :: ibytes
-   INTEGER, DIMENSION(2) :: ishort
+   INTEGER(KIND=INT16), DIMENSION(2) :: ishort
    REAL :: r
    EXTERNAL gethol, hol2ch, xrealc, zgetrw
    !
@@ -36,13 +37,9 @@ SUBROUTINE zdebug(Munit, Iarray, Iadd, Ilen)
 
    !     INTEGER*6 IARRAY(*), I6, IADD, JADD
    !     INTEGER IARRAY(*)
-   EQUIVALENCE(i6, r)
-   EQUIVALENCE(ishort, i6)
-
    WRITE(Munit, 99001)
    99001 FORMAT(t5, "Address", t16, "Rec Word  Offset", t38, "Large Int", t48, "Char", t61, &
-         "Real", &
-         & t69, "Small Ints", t85, "Bytes")
+         "Real", t69, "Small Ints", t85, "Bytes")
 
    c1 = "  "
    nwpw = IWord(2) / IWord(1)
@@ -58,6 +55,8 @@ SUBROUTINE zdebug(Munit, Iarray, Iadd, Ilen)
       CALL zgetrw(jadd, jrec, jwrd)
 
       i6 = Iarray(i)
+      r = TRANSFER(i6, r)
+      ishort = TRANSFER(i6, ishort)
 
       DO n = 1, IWord(2)
          CALL gethol(i6, n, ibytes(n))

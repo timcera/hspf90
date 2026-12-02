@@ -1,13 +1,15 @@
 # Out of source builds are a little problematic with wdimex I need the *.seq
 # files in their subdirectories.
 file(
-  GLOB_RECURSE seqfiles
-  RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
-  *.SEQ *.seq)
+  GLOB_RECURSE seqfiles CONFIGURE_DEPENDS
+  RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}"
+  "*.SEQ" "*.seq")
+set(SEQ_SOURCES)
 foreach(seqfile ${seqfiles})
   message(${seqfile})
   configure_file(${CMAKE_CURRENT_SOURCE_DIR}/${seqfile}
                  ${CMAKE_CURRENT_BINARY_DIR}/${seqfile} COPYONLY)
+  list(APPEND SEQ_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/${seqfile}")
 endforeach()
 
 # Find wdimex which will be somewhere available to the build process.
@@ -16,15 +18,20 @@ set(WDIMEXLOCATION $<TARGET_FILE:wdimex>)
 message(status ${WDIMEXLOCATION})
 
 # Create each WDM in turn for the *.in files using wdimex.
-foreach(infile message hspfmsg)
-  # *.wdm files must be deleted to be recreated.
+foreach(infile IN ITEMS message hspfmsg)
+  set(WDM_FILE "${CMAKE_CURRENT_BINARY_DIR}/${infile}.wdm")
+  set(INPUT_FILE "${CMAKE_CURRENT_SOURCE_DIR}/${infile}.in")
+  add_custom_command(
+    OUTPUT "${WDM_FILE}"
+    COMMENT "Creating the ${infile} file with ${WDIMEXLOCATION}."
+    COMMAND ${CMAKE_COMMAND} -E rm -f "${WDM_FILE}"
+    COMMAND ${WDIMEXLOCATION} < "${INPUT_FILE}"
+    DEPENDS wdimex "${INPUT_FILE}" ${SEQ_SOURCES}
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+    VERBATIM)
   add_custom_target(
     ${infile} ALL
-    COMMENT "Creating the ${infile} file with ${WDIMEXLOCATION}."
-    COMMAND ${CMAKE_COMMAND} -E remove
-            ${PROJECT_BINARY_DIR}/src/msg/${infile}.wdm
-    COMMAND ${WDIMEXLOCATION} < ${PROJECT_SOURCE_DIR}/src/msg/${infile}.in
-    VERBATIM)
-  install(FILES ${PROJECT_BINARY_DIR}/src/msg/${infile}.wdm
-          DESTINATION share/hspf)
+    DEPENDS "${WDM_FILE}"
+    COMMENT "Creating the ${infile} file with ${WDIMEXLOCATION}.")
+  install(FILES "${WDM_FILE}" DESTINATION share/hspf)
 endforeach()

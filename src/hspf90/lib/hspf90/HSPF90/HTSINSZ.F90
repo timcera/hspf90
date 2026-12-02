@@ -105,7 +105,61 @@ END SUBROUTINE crtp
 
 
 SUBROUTINE tinout(Inkey, Getf)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         a => crinv4_a, &
+         amode => crinv4_amode, &
+         aratio => crinv4_aratio, &
+         b => crinv4_b, &
+         bcwbti => crinv4_bcwbti, &
+         bcwnov => crinv4_bcwnov, &
+         begyr => crinv4_begyr, &
+         compr => crinv4_compr, &
+         ctypi => crinv4_ctypi, &
+         day => crinv4_day, &
+         deltat => crinv4_deltat, &
+         file => crinv4_file, &
+         fmtcls => crinv4_fmtcls, &
+         frec => crinv4_frec, &
+         frmtim => crinv4_frmtim, &
+         gapval => crinv4_gapval, &
+         inmode => crinv4_inmode, &
+         inpstr => crinv4_inpstr, &
+         lgap => crinv4_lgap, &
+         lpyrfg => crinv4_lpyrfg, &
+         lrec => crinv4_lrec, &
+         ltrnfg => crinv4_ltrnfg, &
+         messu => crinv4_messu, &
+         mo => crinv4_mo, &
+         ncomps => crinv4_ncomps, &
+         nrem => crinv4_nrem, &
+         offset => crinv4_offset, &
+         pvar => crinv4_pvar, &
+         sgrpnx => crinv4_sgrpnx, &
+         smemn => crinv4_smemn, &
+         smemsb => crinv4_smemsb, &
+         snumx => crinv4_snumx, &
+         stkind => crinv4_stkind, &
+         sttran => crinv4_sttran, &
+         svolx => crinv4_svolx, &
+         tendr => crinv4_tendr, &
+         tgap => crinv4_tgap, &
+         tgrpnx => crinv4_tgrpnx, &
+         tlast => crinv4_tlast, &
+         tmemn => crinv4_tmemn, &
+         tmemsb => crinv4_tmemsb, &
+         tnumx => crinv4_tnumx, &
+         totcom => crinv4_totcom, &
+         tvolx => crinv4_tvolx, &
+         tyrend => crinv4_tyrend, &
+         tzero => crinv4_tzero, &
+         ucnt => crinv4_ucnt, &
+         volcod => crinv4_volcod, &
+         volfrm => crinv4_volfrm, &
+         vopadr => crinv4_vopadr, &
+         votfrm => crinv4_votfrm, &
+         votsb => crinv4_votsb, &
+         year => crinv4_year, &
+         zcnt => crinv4_zcnt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -205,7 +259,22 @@ END SUBROUTINE tinout
 
 
 SUBROUTINE tinstr(Start, Endr, Opst, Opnd, Gpkey)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         begyr => crinv4_begyr, &
+         blen => crinv4_blen, &
+         filet => crinv4_filet, &
+         grptab => crinv4_grptab, &
+         inpstr => crinv4_inpstr, &
+         instr => crinv4_instr, &
+         lpyrfg => crinv4_lpyrfg, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         opntab => crinv4_opntab, &
+         outlev => crinv4_outlev, &
+         tendr => crinv4_tendr, &
+         tssfl => crinv4_tssfl, &
+         tyrend => crinv4_tyrend, &
+         year => crinv4_year
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

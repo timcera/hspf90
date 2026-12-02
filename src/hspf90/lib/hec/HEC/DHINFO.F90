@@ -24,7 +24,6 @@ SUBROUTINE dhinfo(Ih, Nh, Iskm, Nr2, Base, Lbase, Nelms, Isize, Iprec, Lrpeat, L
    INTEGER :: i, ibit, ibyte, itmp, ivers, jskm, lb, nbits, nbytes, ntmp
    INTEGER(KIND=INT32) :: ibase
    INTEGER, DIMENSION(6) :: istbyt
-   REAL :: rbase
    EXTERNAL bits, dhchek, gethol, puthol
    !
    ! End of declarations
@@ -37,8 +36,6 @@ SUBROUTINE dhinfo(Ih, Nh, Iskm, Nr2, Base, Lbase, Nelms, Isize, Iprec, Lrpeat, L
    !     INTEGER*6 IH(*), IBASE
 
    !     COMMON / DCDBUG / LDEBUG, MUNIT
-
-   EQUIVALENCE(rbase, ibase)
 
    Istat = 0
 
@@ -203,7 +200,7 @@ SUBROUTINE dhinfo(Ih, Nh, Iskm, Nr2, Base, Lbase, Nelms, Isize, Iprec, Lrpeat, L
          CALL puthol(ibase, i, ibyte)
       END DO
 
-      Base = rbase
+      Base = TRANSFER(ibase, Base)
 
       !        IF ( LDEBUG ) THEN
 

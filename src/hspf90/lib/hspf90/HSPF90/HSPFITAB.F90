@@ -1,5 +1,16 @@
 SUBROUTINE itable(Tabno, Tabsub, Nvals, Uunits, Ival)
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount, &
+         file => crinv2_file, &
+         kyst => crinv2_kyst, &
+         opno => crinv2_opno, &
+         opntab => crinv2_opntab, &
+         optno => crinv2_optno, &
+         outlev => crinv2_outlev, &
+         resmfg => crinv2_resmfg, &
+         tabknd => crinv2_tabknd, &
+         tabkst => crinv2_tabkst
+   USE hspf_crintp_parameters, ONLY: maxttp
    USE hspf_interpreter_table_state, ONLY: &
          tabnam, &
          tabnm1, &
@@ -366,7 +377,18 @@ END SUBROUTINE itable
 
 
 SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount, &
+         file => crinv2_file, &
+         kyst => crinv2_kyst, &
+         opno => crinv2_opno, &
+         opntab => crinv2_opntab, &
+         optno => crinv2_optno, &
+         outlev => crinv2_outlev, &
+         resmfg => crinv2_resmfg, &
+         tabknd => crinv2_tabknd, &
+         tabkst => crinv2_tabkst
+   USE hspf_crintp_parameters, ONLY: maxttp
    USE hspf_interpreter_table_state, ONLY: &
          tabnam, &
          tabnm1, &
@@ -858,7 +880,12 @@ END SUBROUTINE rtable
 
 
 SUBROUTINE mdatbl(Mdatno, Mthval, Retcod)
-   USE hspf_crintp_v1
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv1_ecount, &
+         file => crinv1_file, &
+         mdtinx => crinv1_mdtinx, &
+         nmdats => crinv1_nmdats, &
+         outlev => crinv1_outlev
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

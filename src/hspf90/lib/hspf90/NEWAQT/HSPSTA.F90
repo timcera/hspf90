@@ -389,7 +389,7 @@ SUBROUTINE hdmes3(Iopt, Tabnam)
 
    !  + + + DUMMY ARGUMENTS + + +
    INTEGER, INTENT(IN) :: Iopt
-   CHARACTER(12), INTENT(IN) :: Tabnam
+   CHARACTER(*), INTENT(IN) :: Tabnam
 
    !  + + + ARGUMENT DEFINITIONS + + +
    !     IOPT    - position to output(not used in CUI version

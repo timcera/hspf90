@@ -1,5 +1,6 @@
 SUBROUTINE poxrx
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         outlev => crinv2_outlev
    USE hspf_scratch_crhox, ONLY: &
          benrfg, &
          bod, &

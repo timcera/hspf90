@@ -45,45 +45,7 @@ SUBROUTINE qchr(Chr, Ichr)
 END SUBROUTINE qchr
 
 
-SUBROUTINE sccuhm(Crow, Ccol)
-   IMPLICIT NONE(TYPE, EXTERNAL)
-
-   !  + + + PURPOSE + + +
-   !     moves the cursor home (1,1)
-
-   !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(OUT) :: Crow
-   INTEGER, INTENT(OUT) :: Ccol
-
-   !  + + + ARGUMENT DEFINITIONS + + +
-   !     CROW   - cursor ending row=1
-   !     CCOL   - cursor ending column=1
-
-   !  + + + COMMON BLOCKS + + +
-
-   !  + + + SAVES + + +
-
-   !  + + + LOCAL VARIABLES + + +
-
-   !  + + + FUNCTIONS + + +
-
-   !  + + + INTRINSICS + + +
-
-   !  + + + DATA INITIALIZATIONS + + +
-
-   !  + + + EXTERNALS + + +
-   EXTERNAL sccumv
-
-   !  + + + STATEMENT INCLUDES + + +
-
-   !  + + + END SPECIFICATIONS + + +
-
-   Crow = 1
-   Ccol = 1
-
-   CALL sccumv(Crow, Ccol)
-
-END SUBROUTINE sccuhm
+! SUBROUTINE sccuhm is unused by hspf90 and was moved to 'unused_by_hspf90/UTSCXX.F90'
 
 
 SUBROUTINE scprst(Len, Str)

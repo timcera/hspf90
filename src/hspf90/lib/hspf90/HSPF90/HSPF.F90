@@ -154,7 +154,27 @@ END SUBROUTINE hspf
 
 
 SUBROUTINE interp(Uclofg, Mkfils, Files, Emfg, Retcod)
-   USE hspf_crintp_v1
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv1_ecount, &
+         exgtab => crinv1_exgtab, &
+         file => crinv1_file, &
+         grptab => crinv1_grptab, &
+         ivllib => crinv1_ivllib, &
+         mdtinx => crinv1_mdtinx, &
+         nftabs => crinv1_nftabs, &
+         ngrps => crinv1_ngrps, &
+         nivls => crinv1_nivls, &
+         nmdats => crinv1_nmdats, &
+         nopns => crinv1_nopns, &
+         nxgrps => crinv1_nxgrps, &
+         opntab => crinv1_opntab, &
+         outlev => crinv1_outlev, &
+         resmfg => crinv1_resmfg, &
+         tabinx => crinv1_tabinx, &
+         wcount => crinv1_wcount
+   USE hspf_crintp_parameters, ONLY: maxftb, &
+         maxmdt, &
+         maxopn
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXBLK = 30, MAXMLK = 1000
@@ -339,7 +359,25 @@ END SUBROUTINE interp
 
 
 SUBROUTINE opnblk(Sdatim, Edatim, Ndamon, Emfg, Sclu, Lkwopr, Nkwopr, Kwdopr, Runwid, Retcod)
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount, &
+         file => crinv2_file, &
+         grptab => crinv2_grptab, &
+         kyst => crinv2_kyst, &
+         ltabts => crinv2_ltabts, &
+         nopns => crinv2_nopns, &
+         ntabts => crinv2_ntabts, &
+         opno => crinv2_opno, &
+         opntab => crinv2_opntab, &
+         optno => crinv2_optno, &
+         outlev => crinv2_outlev, &
+         resmfg => crinv2_resmfg, &
+         tabdim => crinv2_tabdim, &
+         tabknd => crinv2_tabknd, &
+         tabkst => crinv2_tabkst
+   USE hspf_crintp_parameters, ONLY: maxopn, &
+         maxtbl, &
+         maxttp
    USE hspf_interpreter_table_state, ONLY: &
          optyp, &
          tabnam, &

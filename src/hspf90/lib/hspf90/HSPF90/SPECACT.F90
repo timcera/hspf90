@@ -1,5 +1,16 @@
 SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Condfg)
-   USE hspf_crintp_spec
+   USE hspf_crintp_storage, ONLY: &
+         file => crinspec_file, &
+         lonam => crinspec_lonam, &
+         lonum => crinspec_lonum, &
+         lospfl => crinspec_lospfl, &
+         lospky => crinspec_lospky, &
+         losplv => crinspec_losplv, &
+         lospnu => crinspec_lospnu, &
+         lospst => crinspec_lospst, &
+         outlev => crinspec_outlev, &
+         vdim => crinspec_vdim, &
+         vloc => crinspec_vloc
    USE hspf_vname_state
    USE hspf_special_instruction_state
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -264,7 +275,13 @@ END SUBROUTINE pspecl
 SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndamon, Mxspbf, &
       & Mxvacc, Vacfst, Vaccnt, Vrfadd, Vacadd, Llnpsp, Spout, Runwid, Condfg, Spos, &
       & Spbf, Spbfr, Spbdat)
-   USE hspf_crintp_spec
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinspec_ecount, &
+         grptab => crinspec_grptab, &
+         nopns => crinspec_nopns, &
+         opntab => crinspec_opntab, &
+         outlev => crinspec_outlev
+   USE hspf_crintp_parameters, ONLY: maxopn
    USE hspf_vname_state
    USE hspf_special_user_variable_state
    USE hspf_special_distribution_state, ONLY: mxspds, &
@@ -536,7 +553,17 @@ END SUBROUTINE pspuci
 
 
 SUBROUTINE pspkey(Messu, Msgfl, Sclu, Spos, Mxspbf, Spbdat, Spbf, Llnpsp, Spout, Spbpos)
-   USE hspf_crintp_spec
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinspec_ecount, &
+         lospfl => crinspec_lospfl, &
+         lospky => crinspec_lospky, &
+         losplv => crinspec_losplv, &
+         lospnu => crinspec_lospnu, &
+         lospst => crinspec_lospst, &
+         nopns => crinspec_nopns, &
+         opno => crinspec_opno, &
+         opntab => crinspec_opntab
+   USE hspf_crintp_parameters, ONLY: maxopn
    USE hspf_special_instruction_state
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
@@ -774,7 +801,10 @@ END SUBROUTINE pspkey
 
 SUBROUTINE pspips(Messu, Msgfl, Sclu, Spout, Runwid)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
-   USE hspf_crintp_spec
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinspec_ecount, &
+         opntab => crinspec_opntab, &
+         outlev => crinspec_outlev
    USE hspf_special_quantity_state
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
@@ -2226,7 +2256,13 @@ END SUBROUTINE pspuvn
 SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mxspbf, Mxspds, &
       & Spdcnt, Delt, Curblk, Vacfst, Vaccnt, Mxvacc, Vrfadd, Vacadd, Spout, Llnpsp, &
       & Firsth, Numhdr, Lrept, Spos, Spbf, Spbfr, Spbdat, Runwid)
-   USE hspf_crintp_spec
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinspec_ecount, &
+         lospfl => crinspec_lospfl, &
+         nopns => crinspec_nopns, &
+         opntab => crinspec_opntab, &
+         outlev => crinspec_outlev
+   USE hspf_crintp_parameters, ONLY: maxopn
    USE hspf_vname_state
    USE hspf_special_condition_state
    USE hspf_special_user_variable_state
@@ -3064,7 +3100,12 @@ END SUBROUTINE cktcod
 
 
 SUBROUTINE mkaddr(Locdir, Inpbuf, Messu, Msgfl, Sclu, Bgrp, Toptyp, Errflg, Vname, Nsub, Addr)
-   USE hspf_crintp_spec
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinspec_ecount, &
+         lonam => crinspec_lonam, &
+         lonum => crinspec_lonum, &
+         vdim => crinspec_vdim, &
+         vloc => crinspec_vloc
    USE hspf_vname_state
    IMPLICIT NONE(TYPE, EXTERNAL)
    !

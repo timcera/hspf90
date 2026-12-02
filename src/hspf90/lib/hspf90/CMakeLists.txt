@@ -1,50 +1,46 @@
 project(
-    libhspf90
-    VERSION ${HSPF90_VERSION}
-    DESCRIPTION "HSPF90 Library"
-    LANGUAGES Fortran C
-)
+  libhspf90
+  VERSION ${HSPF90_VERSION}
+  DESCRIPTION "HSPF90 Library"
+  LANGUAGES Fortran)
 
 enable_language(Fortran)
-enable_language(C)
+
+# Include HEC sources into this combined library
+add_subdirectory(../hec hec_sources)
 
 add_subdirectory(ADWDM)
 add_subdirectory(AIDE)
 add_subdirectory(ANN)
 add_subdirectory(HSPF90)
 add_subdirectory(NEWAQT)
-add_subdirectory(SWMM5_DYNAMIC_WAVE)
 add_subdirectory(UTIL)
 add_subdirectory(WAIDE)
 add_subdirectory(WDM)
 
-if(UNIX)
-  add_library(
-    hspf90_lib SHARED
-    ${HSPF_SRCS}
-    ${WDM_SRCS}
-    ${UTIL_SRCS}
-    ${ADWDM_SRCS}
-    ${AIDE_SRCS}
-    ${ANN_SRCS}
-    ${NEWAQT_SRCS}
-    ${SWMM5_DYNAMIC_WAVE_SRCS}
-    ${WAIDE_SRCS})
-else()
-  add_library(
-    hspf90_lib STATIC
-    ${HSPF_SRCS}
-    ${WDM_SRCS}
-    ${UTIL_SRCS}
-    ${ADWDM_SRCS}
-    ${AIDE_SRCS}
-    ${ANN_SRCS}
-    ${NEWAQT_SRCS}
-    ${SWMM5_DYNAMIC_WAVE_SRCS}
-    ${WAIDE_SRCS})
-endif()
+set(SCRATCH_STATE_SRCS
+    ${CMAKE_SOURCE_DIR}/src/hspf90/lib/hspf90/HSPF90/SCRATCHSTATE.F90
+    ${CMAKE_SOURCE_DIR}/src/include/TSSSCRATCHSTATE.F90)
 
-target_link_libraries(hspf90_lib hec)
+# COMBINED LIBRARY with all sources from both libhec and libhspf90
+add_library(
+  hspf90_lib SHARED
+  ${HEC_SRCS}
+  ${HSPDSS_SRCS}
+  ${HSPF_SRCS}
+  ${WDM_SRCS}
+  ${UTIL_SRCS}
+  ${ADWDM_SRCS}
+  ${AIDE_SRCS}
+  ${ANN_SRCS}
+  ${NEWAQT_SRCS}
+  ${WAIDE_SRCS}
+  ${SCRATCH_STATE_SRCS})
+
 target_link_libraries(hspf90_lib hspf_shared_state)
 
-install(TARGETS hspf90_lib DESTINATION lib)
+# Cross-platform install: LIBRARY type handles DLL on Windows, .so on Unix
+install(
+  TARGETS hspf90_lib
+  LIBRARY DESTINATION ${INSTALL_LIBDIR}
+  RUNTIME DESTINATION ${INSTALL_BINDIR})

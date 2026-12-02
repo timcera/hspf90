@@ -134,41 +134,7 @@ SUBROUTINE xgtchr(ch1, ch2, ch3)
 END SUBROUTINE xgtchr
 
 
-SUBROUTINE xclrsc
-   IMPLICIT NONE(TYPE, EXTERNAL)
-   !  + + + END SPECIFICATIONS + + +
-   WRITE(*, 99001)
-
-   !  + + + PURPOSE + + +
-   !  clear screen for hspf run
-   !  pc specific
-
-   !  + + + DUMMY ARGUMENTS + + +
-
-   !  + + + ARGUMENT DEFINITIONS + + +
-
-   !  + + + COMMON BLOCKS + + +
-
-   !  + + + SAVES + + +
-
-   !  + + + LOCAL VARIABLES + + +
-
-   !  + + + FUNCTIONS + + +
-
-   !  + + + INTRINSICS + + +
-
-   !  + + + DATA INITIALIZATIONS + + +
-
-   !  + + + EXTERNALS + + +
-
-   !  + + + OUTPUT FORMATS + + +
-   99001 FORMAT(1X, "[2J")
-
-   !  + + + STATEMENT INCLUDES + + +
-
-   !  + + + END SPECIFICATIONS + + +
-
-END SUBROUTINE xclrsc
+! SUBROUTINE xclrsc is unused by hspf90 and was moved to 'unused_by_hspf90/USYS.F90'
 
 
 SUBROUTINE xgtrcl(base, rcl)

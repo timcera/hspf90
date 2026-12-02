@@ -1,5 +1,7 @@
 SUBROUTINE ppwatr(Sdatim, Ndamon, Osvrec)
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount, &
+         outlev => crinv2_outlev
    USE hspf_scratch_cplpw, ONLY: &
          agws, &
          awc, &
@@ -870,7 +872,12 @@ END SUBROUTINE ppwatr
 
 
 SUBROUTINE sutabl(Stabno, Delt60, Nsrows, Nscols, Surtab)
-   USE hspf_crintp_v1
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv1_ecount, &
+         file => crinv1_file, &
+         nftabs => crinv1_nftabs, &
+         outlev => crinv1_outlev, &
+         tabinx => crinv1_tabinx
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

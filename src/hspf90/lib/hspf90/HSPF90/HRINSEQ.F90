@@ -1,6 +1,9 @@
 SUBROUTINE seqds(Msgfl, Messu, Memn, Memsb, Syst, Gapst, Volno, Ukeyst, Ukeynd, Mxtstb, Num, Delt, &
       & Unt, Nts, Gapcd, Tabl, Tablr)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         fmtinf => crinv3_fmtinf, &
+         outlev => crinv3_outlev
    USE hspf_run_interpreter_character_state
    IMPLICIT NONE(TYPE, EXTERNAL)
 

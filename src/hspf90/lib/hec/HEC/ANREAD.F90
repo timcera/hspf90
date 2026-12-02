@@ -20,21 +20,6 @@ SUBROUTINE anread(Iunit, Cpromp, Npromp, Cline, Nline)
    ! End of declarations
    !
 
-   !     PARAMETER (NBUFF=86)
-   !     PERFORM A PROMPTED READ
-
-   !     CHARACTER CHRBUF*80, CJBUFF*132, CLINT*132
-   !     CHARACTER*1 CLF,CESC,CCX,CBS*3,CEXCL*2, CDLINE*4, CCS
-   !     CHARACTER*1 CCR, CNU
-   !     CHARACTER  CONTNT*9, CTYPE*3, CREG*6
-   !     CHARACTER CDLIM*1
-
-   !     INTEGER IBUFF(NBUFF), JBUFF(44)
-   !     LOGICAL LFDUPX, LCRT, LASYNC, NOWAIT
-   !     LOGICAL LMLD, LDLINE
-
-   !     EQUIVALENCE (JBUFF,CJBUFF)
-
    DATA lfirst/.TRUE./
 
    !     CNU = CHAR(0)

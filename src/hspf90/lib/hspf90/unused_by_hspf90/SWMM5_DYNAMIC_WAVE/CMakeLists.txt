@@ -33,8 +33,7 @@ set(SRCS
     TOPOSORT.F90
     TREATMNT.F90
     XSECTDAT.F90
-    XSECT.F90
-)
+    XSECT.F90)
 
 abspath("${SRCS}" NSRCS)
 

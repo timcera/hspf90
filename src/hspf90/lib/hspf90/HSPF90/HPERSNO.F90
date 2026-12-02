@@ -1,5 +1,7 @@
 SUBROUTINE psnow
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount, &
+         outlev => crinv2_outlev
    USE hspf_scratch_cplsn, ONLY: &
          albedo, &
          compct, &

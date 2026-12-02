@@ -1,7 +1,11 @@
 SUBROUTINE gstvfl(Messu, Msgfl, Stfil, Sdatim)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_crintp_spec
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinspec_ecount, &
+         nopns => crinspec_nopns, &
+         opntab => crinspec_opntab
+   USE hspf_crintp_parameters, ONLY: maxopn
    USE hspf_vname_state
    USE hspf_status_state
    USE hspf_special_quantity_state

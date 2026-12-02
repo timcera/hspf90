@@ -1,5 +1,7 @@
 SUBROUTINE hritsi(Msgfl)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         fmtinf => crinv3_fmtinf, &
+         trntab => crinv3_trntab
    USE hspf_run_interpreter_character_state
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -274,7 +276,68 @@ END SUBROUTINE hrimsi
 
 
 SUBROUTINE finstr(Sky, Eky, Getf, Vopad, Width, Start, Endr, Stime, Fmin, Delt, Inkey)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         a => crinv4_a, &
+         aggrfg => crinv4_aggrfg, &
+         amode => crinv4_amode, &
+         aratio => crinv4_aratio, &
+         b => crinv4_b, &
+         badr => crinv4_badr, &
+         begyr => crinv4_begyr, &
+         bmtflg => crinv4_bmtflg, &
+         compr => crinv4_compr, &
+         crdno => crinv4_crdno, &
+         crdseq => crinv4_crdseq, &
+         ctypi => crinv4_ctypi, &
+         deltat => crinv4_deltat, &
+         dscmpr => crinv4_dscmpr, &
+         dsdelt => crinv4_dsdelt, &
+         dsfrec => crinv4_dsfrec, &
+         dslrec => crinv4_dslrec, &
+         ecount => crinv4_ecount, &
+         endf => crinv4_endf, &
+         file => crinv4_file, &
+         fmtcls => crinv4_fmtcls, &
+         frec => crinv4_frec, &
+         gapval => crinv4_gapval, &
+         inmode => crinv4_inmode, &
+         inpdat => crinv4_inpdat, &
+         instr => crinv4_instr, &
+         lrec => crinv4_lrec, &
+         ltrnfg => crinv4_ltrnfg, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         msub => crinv4_msub, &
+         ncomps => crinv4_ncomps, &
+         nmems => crinv4_nmems, &
+         nrem => crinv4_nrem, &
+         offset => crinv4_offset, &
+         oldoff => crinv4_oldoff, &
+         outlev => crinv4_outlev, &
+         pvar => crinv4_pvar, &
+         qlfg => crinv4_qlfg, &
+         reclt => crinv4_reclt, &
+         sgrpnx => crinv4_sgrpnx, &
+         smemn => crinv4_smemn, &
+         smemsb => crinv4_smemsb, &
+         snumx => crinv4_snumx, &
+         stkind => crinv4_stkind, &
+         sttran => crinv4_sttran, &
+         svolx => crinv4_svolx, &
+         tbuff => crinv4_tbuff, &
+         tgrpnx => crinv4_tgrpnx, &
+         tmemn => crinv4_tmemn, &
+         tmemsb => crinv4_tmemsb, &
+         tnumx => crinv4_tnumx, &
+         totcom => crinv4_totcom, &
+         trcno => crinv4_trcno, &
+         tssfl => crinv4_tssfl, &
+         tvolx => crinv4_tvolx, &
+         ucnt => crinv4_ucnt, &
+         vobuff => crinv4_vobuff, &
+         volcod => crinv4_volcod, &
+         vopadr => crinv4_vopadr, &
+         zcnt => crinv4_zcnt
    USE hspf_pathname_state, ONLY: &
          npath, &
          dssdsn, &
@@ -674,7 +737,32 @@ END SUBROUTINE finstr
 
 
 SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         file => crinv3_file, &
+         grptab => crinv3_grptab, &
+         opntab => crinv3_opntab, &
+         outlev => crinv3_outlev, &
+         samdcd => crinv3_samdcd, &
+         sdelt => crinv3_sdelt, &
+         sfrc => crinv3_sfrc, &
+         sgapcd => crinv3_sgapcd, &
+         snts => crinv3_snts, &
+         snum => crinv3_snum, &
+         stabl => crinv3_stabl, &
+         stablr => crinv3_stablr, &
+         svolno => crinv3_svolno, &
+         tamdcd => crinv3_tamdcd, &
+         tdelt => crinv3_tdelt, &
+         tfrc => crinv3_tfrc, &
+         tgapcd => crinv3_tgapcd, &
+         tnts => crinv3_tnts, &
+         tnum => crinv3_tnum, &
+         ttabl => crinv3_ttabl, &
+         ttablr => crinv3_ttablr, &
+         tvolno => crinv3_tvolno
+   USE hspf_crintp_parameters, ONLY: maxopn, &
+         maxttb
    USE hspf_run_interpreter_character_state
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
@@ -1369,7 +1457,28 @@ END FUNCTION ivalue
 
 
 SUBROUTINE pairs(Tran, Area, Mlfact, Mfactr, Wkey)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         file => crinv3_file, &
+         samdcd => crinv3_samdcd, &
+         sdelt => crinv3_sdelt, &
+         sfrc => crinv3_sfrc, &
+         sgapcd => crinv3_sgapcd, &
+         snts => crinv3_snts, &
+         snum => crinv3_snum, &
+         stabl => crinv3_stabl, &
+         stablr => crinv3_stablr, &
+         svolno => crinv3_svolno, &
+         tamdcd => crinv3_tamdcd, &
+         tdelt => crinv3_tdelt, &
+         tfrc => crinv3_tfrc, &
+         tgapcd => crinv3_tgapcd, &
+         tnts => crinv3_tnts, &
+         tnum => crinv3_tnum, &
+         trntab => crinv3_trntab, &
+         ttabl => crinv3_ttabl, &
+         ttablr => crinv3_ttablr, &
+         tvolno => crinv3_tvolno
    USE hspf_run_interpreter_character_state
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1720,7 +1829,32 @@ END SUBROUTINE pairs
 
 
 SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         file => crinv3_file, &
+         grptab => crinv3_grptab, &
+         opntab => crinv3_opntab, &
+         outlev => crinv3_outlev, &
+         samdcd => crinv3_samdcd, &
+         sdelt => crinv3_sdelt, &
+         sfrc => crinv3_sfrc, &
+         sgapcd => crinv3_sgapcd, &
+         snts => crinv3_snts, &
+         snum => crinv3_snum, &
+         stabl => crinv3_stabl, &
+         stablr => crinv3_stablr, &
+         svolno => crinv3_svolno, &
+         tamdcd => crinv3_tamdcd, &
+         tdelt => crinv3_tdelt, &
+         tfrc => crinv3_tfrc, &
+         tgapcd => crinv3_tgapcd, &
+         tnts => crinv3_tnts, &
+         tnum => crinv3_tnum, &
+         ttabl => crinv3_ttabl, &
+         ttablr => crinv3_ttablr, &
+         tvolno => crinv3_tvolno
+   USE hspf_crintp_parameters, ONLY: maxopn, &
+         maxttb
    USE hspf_run_interpreter_character_state
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
@@ -1924,7 +2058,33 @@ END SUBROUTINE schblk
 
 SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmfg, Wkey, Wkstes, &
       & Wkndes)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         file => crinv3_file, &
+         grptab => crinv3_grptab, &
+         opntab => crinv3_opntab, &
+         outlev => crinv3_outlev, &
+         samdcd => crinv3_samdcd, &
+         sdelt => crinv3_sdelt, &
+         sfrc => crinv3_sfrc, &
+         sgapcd => crinv3_sgapcd, &
+         snts => crinv3_snts, &
+         snum => crinv3_snum, &
+         stabl => crinv3_stabl, &
+         stablr => crinv3_stablr, &
+         sunits => crinv3_sunits, &
+         svolno => crinv3_svolno, &
+         tamdcd => crinv3_tamdcd, &
+         tdelt => crinv3_tdelt, &
+         tfrc => crinv3_tfrc, &
+         tgapcd => crinv3_tgapcd, &
+         tnts => crinv3_tnts, &
+         tnum => crinv3_tnum, &
+         ttabl => crinv3_ttabl, &
+         ttablr => crinv3_ttablr, &
+         tvolno => crinv3_tvolno
+   USE hspf_crintp_parameters, ONLY: maxopn, &
+         maxttb
    USE hspf_run_interpreter_character_state
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
@@ -2095,7 +2255,33 @@ END SUBROUTINE srcblk
 
 
 SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmfg, Wkey)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         file => crinv3_file, &
+         grptab => crinv3_grptab, &
+         opntab => crinv3_opntab, &
+         outlev => crinv3_outlev, &
+         samdcd => crinv3_samdcd, &
+         sdelt => crinv3_sdelt, &
+         sfrc => crinv3_sfrc, &
+         sgapcd => crinv3_sgapcd, &
+         snts => crinv3_snts, &
+         snum => crinv3_snum, &
+         stabl => crinv3_stabl, &
+         stablr => crinv3_stablr, &
+         svolno => crinv3_svolno, &
+         tamdcd => crinv3_tamdcd, &
+         tdelt => crinv3_tdelt, &
+         tfrc => crinv3_tfrc, &
+         tgapcd => crinv3_tgapcd, &
+         tnts => crinv3_tnts, &
+         tnum => crinv3_tnum, &
+         ttabl => crinv3_ttabl, &
+         ttablr => crinv3_ttablr, &
+         tunits => crinv3_tunits, &
+         tvolno => crinv3_tvolno
+   USE hspf_crintp_parameters, ONLY: maxopn, &
+         maxttb
    USE hspf_run_interpreter_character_state
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv

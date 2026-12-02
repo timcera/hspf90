@@ -1,5 +1,14 @@
 SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         avfg => crinv3_avfg, &
+         ecount => crinv3_ecount, &
+         file => crinv3_file, &
+         grptab => crinv3_grptab, &
+         opno => crinv3_opno, &
+         opntab => crinv3_opntab, &
+         outlev => crinv3_outlev, &
+         relfg => crinv3_relfg
+   USE hspf_crintp_parameters, ONLY: mxrow
    USE hspf_run_interpreter_character_state
    USE hspf_scratch_state, ONLY: &
          scrsiz
@@ -372,7 +381,13 @@ END SUBROUTINE change
 
 
 SUBROUTINE osvfpt(Grpst, Grpnd)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         file => crinv3_file, &
+         grptab => crinv3_grptab, &
+         opno => crinv3_opno, &
+         opntab => crinv3_opntab, &
+         outlev => crinv3_outlev
+   USE hspf_crintp_parameters, ONLY: maxopn
    USE hspf_run_interpreter_character_state
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv

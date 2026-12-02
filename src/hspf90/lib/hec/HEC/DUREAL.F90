@@ -23,7 +23,7 @@ SUBROUTINE dureal(R, Kr, Ibgelm, Nelms, Icmval, Ncmval, Kcmval, Ih, Nh, Istat)
    ! Local variable declarations
    !
    REAL :: base
-   INTEGER :: ibase, ibbyte, iprec, isize, iskm, nbits, nbytes, nr1, nr2
+   INTEGER :: ibbyte, iprec, isize, iskm, nbits, nbytes, nr1, nr2
    LOGICAL :: lbase, ldelta, lrpeat, lsigdt
    EXTERNAL dhinfo, dudltr, durept, dusd3r, gethol
    !
@@ -37,8 +37,6 @@ SUBROUTINE dureal(R, Kr, Ibgelm, Nelms, Icmval, Ncmval, Kcmval, Ih, Nh, Istat)
    !     INTEGER*6 IH(NH), ICMVAL(KCMVAL)
 
    !     COMMON / DCDBUG / LDEBUG, MUNIT
-
-   EQUIVALENCE(base, ibase)
 
    Istat = 0
 

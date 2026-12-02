@@ -1,14 +1,15 @@
 MODULE hspf_crintp_storage
+   USE hspf_crintp_parameters, ONLY: &
+         maxftb, &
+         maxmdt, &
+         maxopn, &
+         maxtbl, &
+         maxttb, &
+         maxttp, &
+         maxvnm, &
+         mxrow
    IMPLICIT NONE(TYPE, EXTERNAL)
    PRIVATE
-   INTEGER, PARAMETER :: maxftb = 500
-   INTEGER, PARAMETER :: maxmdt = 50
-   INTEGER, PARAMETER :: maxopn = 1000
-   INTEGER, PARAMETER :: maxtbl = 400
-   INTEGER, PARAMETER :: maxttb = 250
-   INTEGER, PARAMETER :: maxttp = 150
-   INTEGER, PARAMETER :: maxvnm = 1800
-   INTEGER, PARAMETER :: mxrow = 160000
    INTEGER :: crintp_storage(347000)
    INTEGER, PUBLIC :: crinv1_file(15)
    INTEGER, PUBLIC :: crinv1_dumt1

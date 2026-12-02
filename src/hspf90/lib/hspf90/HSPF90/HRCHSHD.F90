@@ -1,5 +1,6 @@
 SUBROUTINE pshade(Rval)
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount
    USE hspf_scratch_crhsh, ONLY: &
          denl, &
          denr, &

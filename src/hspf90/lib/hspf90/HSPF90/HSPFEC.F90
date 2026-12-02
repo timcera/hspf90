@@ -1,5 +1,19 @@
 SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         exgtab => crinv3_exgtab, &
+         file => crinv3_file, &
+         grptab => crinv3_grptab, &
+         nxgrps => crinv3_nxgrps, &
+         opno => crinv3_opno, &
+         opntab => crinv3_opntab, &
+         outlev => crinv3_outlev, &
+         reclt => crinv3_reclt, &
+         tdds => crinv3_tdds, &
+         tdfrec => crinv3_tdfrec, &
+         tdsize => crinv3_tdsize, &
+         totds => crinv3_totds
+   USE hspf_crintp_parameters, ONLY: maxopn
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -784,7 +798,11 @@ END SUBROUTINE pschem
 
 SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Ukeyst, Ukeynd, &
       & Trflag, Mxtstb, Ihmfg, Num, Delt, Unt, Grpn, Nts, Amdcd, Frc, Gapcd, Tabl, Tablr)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         file => crinv3_file, &
+         outlev => crinv3_outlev
+   USE hspf_crintp_parameters, ONLY: maxttb
    USE hspf_run_interpreter_character_state
    IMPLICIT NONE(TYPE, EXTERNAL)
 

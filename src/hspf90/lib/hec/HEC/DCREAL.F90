@@ -30,7 +30,6 @@ SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval
    INTEGER :: i, ibbyte, ibyte, ibytes, iend, jskm, nbase, nbits, nbytes, nr2, nwords
    INTEGER(KIND=INT32) :: ibase, nelms
    LOGICAL :: ldelta, lrpeat, lsigdt
-   REAL :: rbase
    EXTERNAL dcdltr, dcrept, dcsd3r, dhinit, gethol, puthol
    !
    ! End of declarations
@@ -41,8 +40,6 @@ SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval
    !     INTEGER*3 NELMS
 
    !     INTEGER*6 IH(KH), ICMVAL(KCMVAL), IBASE
-
-   EQUIVALENCE(rbase, ibase)
 
    !     COMMON / DCDBUG / LDEBUG, MUNIT
 
@@ -257,7 +254,7 @@ SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval
 
       IF (.NOT.Lbase) THEN
 
-         rbase = Base
+         ibase = TRANSFER(Base, ibase)
 
          !           DO 300 I=1,6
          DO i = 1, 4

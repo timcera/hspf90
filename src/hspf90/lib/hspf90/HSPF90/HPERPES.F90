@@ -1,5 +1,7 @@
 SUBROUTINE ppest
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         file => crinv2_file, &
+         outlev => crinv2_outlev
    USE hspf_scratch_cplpe, ONLY: &
          acvfg, &
          adopfg, &

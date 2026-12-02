@@ -1,5 +1,16 @@
 SUBROUTINE adjlab(Yr)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         amode => crinv4_amode, &
+         baseyr => crinv4_baseyr, &
+         frec => crinv4_frec, &
+         keys => crinv4_keys, &
+         lastyr => crinv4_lastyr, &
+         lblsz => crinv4_lblsz, &
+         reclt => crinv4_reclt, &
+         tbuff => crinv4_tbuff, &
+         tssfl => crinv4_tssfl, &
+         vofrwd => crinv4_vofrwd, &
+         voyear => crinv4_voyear
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -70,7 +81,15 @@ END SUBROUTINE adjlab
 !     3.5.8.2.3.2
 
 SUBROUTINE adjtsb(Stime, Sint, Delt)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         amode => crinv4_amode, &
+         bcwbti => crinv4_bcwbti, &
+         deltat => crinv4_deltat, &
+         ecount => crinv4_ecount, &
+         file => crinv4_file, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         ratio => crinv4_ratio
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -141,7 +160,32 @@ END SUBROUTINE adjtsb
 !     3.5.8.2.3.2.3
 
 SUBROUTINE aicomp(Stime, Sint, Delt)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         bcwbti => crinv4_bcwbti, &
+         bcwnov => crinv4_bcwnov, &
+         bmtflg => crinv4_bmtflg, &
+         cwf => crinv4_cwf, &
+         deltat => crinv4_deltat, &
+         ecount => crinv4_ecount, &
+         file => crinv4_file, &
+         forflg => crinv4_forflg, &
+         frmtim => crinv4_frmtim, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         nrem => crinv4_nrem, &
+         ratio => crinv4_ratio, &
+         reclt => crinv4_reclt, &
+         tbuff => crinv4_tbuff, &
+         tlast => crinv4_tlast, &
+         totcom => crinv4_totcom, &
+         trcno => crinv4_trcno, &
+         tssfl => crinv4_tssfl, &
+         tzero => crinv4_tzero, &
+         vobuff => crinv4_vobuff, &
+         volfrm => crinv4_volfrm, &
+         votfrm => crinv4_votfrm, &
+         votsb => crinv4_votsb, &
+         ws => crinv4_ws
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -288,7 +332,32 @@ END SUBROUTINE aicomp
 !     3.5.8.2.3.2.2
 
 SUBROUTINE aiunc(Stime, Sint, Delt)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         bcwbti => crinv4_bcwbti, &
+         bcwnov => crinv4_bcwnov, &
+         bmtflg => crinv4_bmtflg, &
+         cwf => crinv4_cwf, &
+         deltat => crinv4_deltat, &
+         ecount => crinv4_ecount, &
+         file => crinv4_file, &
+         forflg => crinv4_forflg, &
+         frmtim => crinv4_frmtim, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         nrem => crinv4_nrem, &
+         ratio => crinv4_ratio, &
+         reclt => crinv4_reclt, &
+         tbuff => crinv4_tbuff, &
+         tlast => crinv4_tlast, &
+         totcom => crinv4_totcom, &
+         trcno => crinv4_trcno, &
+         tssfl => crinv4_tssfl, &
+         tzero => crinv4_tzero, &
+         vobuff => crinv4_vobuff, &
+         volfrm => crinv4_volfrm, &
+         votfrm => crinv4_votfrm, &
+         votsb => crinv4_votsb, &
+         ws => crinv4_ws
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -503,7 +572,15 @@ END SUBROUTINE chktss
 !     3.5.2.2.1.1
 
 FUNCTION dschk(Messu, Msgfl, Tssfl, Dsn)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv3_ecount, &
+         outlev => crinv3_outlev, &
+         reclt => crinv3_reclt, &
+         tbuff => crinv3_tbuff, &
+         tdds => crinv3_tdds, &
+         tdfrec => crinv3_tdfrec, &
+         tdsize => crinv3_tdsize, &
+         totds => crinv3_totds
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -618,7 +695,19 @@ END FUNCTION dschk
 !     3.5.8.2.2.1
 
 SUBROUTINE fitsb(Voyr, Sint)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         bcw => crinv4_bcw, &
+         bcwbti => crinv4_bcwbti, &
+         bcwnov => crinv4_bcwnov, &
+         deltat => crinv4_deltat, &
+         ecount => crinv4_ecount, &
+         file => crinv4_file, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         tlast => crinv4_tlast, &
+         totcom => crinv4_totcom, &
+         tzero => crinv4_tzero, &
+         votsb => crinv4_votsb
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -827,7 +916,20 @@ END SUBROUTINE fndgap
 !     3.5.8.2.2
 
 SUBROUTINE ginit(Start)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         baseyr => crinv4_baseyr, &
+         bcwbti => crinv4_bcwbti, &
+         begyr => crinv4_begyr, &
+         deltat => crinv4_deltat, &
+         frmtim => crinv4_frmtim, &
+         inpstr => crinv4_inpstr, &
+         keys => crinv4_keys, &
+         messu => crinv4_messu, &
+         outlev => crinv4_outlev, &
+         totcom => crinv4_totcom, &
+         tzero => crinv4_tzero, &
+         votfrm => crinv4_votfrm, &
+         votsb => crinv4_votsb
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -913,7 +1015,21 @@ END SUBROUTINE ginit
 !     3.5.8.01
 
 SUBROUTINE gword(Addr, Word)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         badr => crinv4_badr, &
+         bmtflg => crinv4_bmtflg, &
+         ecount => crinv4_ecount, &
+         endbuf => crinv4_endbuf, &
+         file => crinv4_file, &
+         frec => crinv4_frec, &
+         lrec => crinv4_lrec, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         reclt => crinv4_reclt, &
+         tbuff => crinv4_tbuff, &
+         trcno => crinv4_trcno, &
+         tssfl => crinv4_tssfl, &
+         vobuff => crinv4_vobuff
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -987,7 +1103,32 @@ END SUBROUTINE gword
 !     3.5.8.2.3.3
 
 SUBROUTINE newyr(Yr, Pyr, Delt)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         bcw => crinv4_bcw, &
+         bcwbti => crinv4_bcwbti, &
+         bcwnov => crinv4_bcwnov, &
+         bmtflg => crinv4_bmtflg, &
+         cwf => crinv4_cwf, &
+         deltat => crinv4_deltat, &
+         ecount => crinv4_ecount, &
+         file => crinv4_file, &
+         forflg => crinv4_forflg, &
+         frmtim => crinv4_frmtim, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         nrem => crinv4_nrem, &
+         reclt => crinv4_reclt, &
+         tbuff => crinv4_tbuff, &
+         tlast => crinv4_tlast, &
+         totcom => crinv4_totcom, &
+         trcno => crinv4_trcno, &
+         tssfl => crinv4_tssfl, &
+         tzero => crinv4_tzero, &
+         vobuff => crinv4_vobuff, &
+         vofrwd => crinv4_vofrwd, &
+         volfrm => crinv4_volfrm, &
+         votfrm => crinv4_votfrm, &
+         votsb => crinv4_votsb
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1086,7 +1227,29 @@ END SUBROUTINE newyr
 !     3.5.8.2.3
 
 SUBROUTINE pinit(Start, Endr, Stime, Fmin, Delt)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         amode => crinv4_amode, &
+         baseyr => crinv4_baseyr, &
+         compr => crinv4_compr, &
+         deltat => crinv4_deltat, &
+         ecount => crinv4_ecount, &
+         file => crinv4_file, &
+         gapcod => crinv4_gapcod, &
+         gapval => crinv4_gapval, &
+         keys => crinv4_keys, &
+         lastyr => crinv4_lastyr, &
+         lblsz => crinv4_lblsz, &
+         lgap => crinv4_lgap, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         outlev => crinv4_outlev, &
+         tgap => crinv4_tgap, &
+         totcom => crinv4_totcom, &
+         tzero => crinv4_tzero, &
+         vofrwd => crinv4_vofrwd, &
+         volfrm => crinv4_volfrm, &
+         votsb => crinv4_votsb, &
+         yearor => crinv4_yearor
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1415,7 +1578,23 @@ END SUBROUTINE promem
 !     3.5.8.02
 
 SUBROUTINE pval(N, Off, Val, Vo)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         badr => crinv4_badr, &
+         blen => crinv4_blen, &
+         bmtflg => crinv4_bmtflg, &
+         cwf => crinv4_cwf, &
+         ecount => crinv4_ecount, &
+         extf => crinv4_extf, &
+         file => crinv4_file, &
+         forflg => crinv4_forflg, &
+         lrec => crinv4_lrec, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         reclt => crinv4_reclt, &
+         tbuff => crinv4_tbuff, &
+         trcno => crinv4_trcno, &
+         tssfl => crinv4_tssfl, &
+         vobuff => crinv4_vobuff
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1560,7 +1739,20 @@ END SUBROUTINE pval
 !     3.5.8.2.3.2.1
 
 SUBROUTINE rpunc(Stime, Sint, Delt)
-   USE hspf_crintp_v4
+   USE hspf_crintp_storage, ONLY: &
+         bcwbti => crinv4_bcwbti, &
+         deltat => crinv4_deltat, &
+         ecount => crinv4_ecount, &
+         file => crinv4_file, &
+         frmtim => crinv4_frmtim, &
+         messu => crinv4_messu, &
+         msgfl => crinv4_msgfl, &
+         nrem => crinv4_nrem, &
+         ratio => crinv4_ratio, &
+         totcom => crinv4_totcom, &
+         tzero => crinv4_tzero, &
+         votfrm => crinv4_votfrm, &
+         votsb => crinv4_votsb
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1637,7 +1829,20 @@ END SUBROUTINE rpunc
 
 SUBROUTINE tssds(Msgfl, Messu, Tssfl, Memn, Memsb, Amdst, Sdatim, Edatim, Volno, Trflag, Mxtstb, &
       & Num, Delt, Unt, Nts, Amdcd, Frc, Tabl, Tablr)
-   USE hspf_crintp_v3
+   USE hspf_crintp_storage, ONLY: &
+         baseyr => crinv3_baseyr, &
+         dsdelt => crinv3_dsdelt, &
+         dsfrec => crinv3_dsfrec, &
+         dssec => crinv3_dssec, &
+         ecount => crinv3_ecount, &
+         imemnm => crinv3_imemnm, &
+         keys => crinv3_keys, &
+         mkind => crinv3_mkind, &
+         msub => crinv3_msub, &
+         nmems => crinv3_nmems, &
+         outlev => crinv3_outlev, &
+         svolno => crinv3_svolno, &
+         units => crinv3_units
    USE hspf_run_interpreter_character_state
    IMPLICIT NONE(TYPE, EXTERNAL)
 

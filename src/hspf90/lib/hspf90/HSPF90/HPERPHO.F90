@@ -1,5 +1,8 @@
 SUBROUTINE pphos
-   USE hspf_crintp_v2
+   USE hspf_crintp_storage, ONLY: &
+         ecount => crinv2_ecount, &
+         file => crinv2_file, &
+         outlev => crinv2_outlev
    USE hspf_scratch_cplph, ONLY: &
          akplpm, &
          ap, &

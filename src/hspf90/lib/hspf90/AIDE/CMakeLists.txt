@@ -40,17 +40,10 @@ set(SRCS
     ZCBFL9.F90
     ZCLBAK.F90
     ZTSCN1.F90
+    ZSYS.F90
     ZUTIL.F90
     ZUTILX.F90
     ZUTILY.F90)
-
-if(UNIX)
-  set(SRCS ${SRCS} ZSYSDG.F90)
-endif()
-
-if(WIN32)
-  set(SRCS ${SRCS} ZSYSPC.F90)
-endif()
 
 abspath("${SRCS}" NSRCS)
 

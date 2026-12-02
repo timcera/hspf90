@@ -1754,47 +1754,7 @@ SUBROUTINE zwrhlp(Messfl, Ghlp, Shlp, Wndid, Qhlp)
 END SUBROUTINE zwrhlp
 
 
-SUBROUTINE zprtmn(Expfl)
-   USE hspf_zcntrl_state
-   IMPLICIT NONE(TYPE, EXTERNAL)
-
-   !  + + + PURPOSE + + +
-   !  write menu text to file
-
-   !  + + + DUMMY ARGUMENTS + + +
-   INTEGER, INTENT(IN) :: Expfl
-
-   !  + + + ARGUMENT DEFINITIONS + + +
-   !  EXPFL  - Fortran unit number of file to write to
-
-   !  + + + COMMON BLOCKS + + +
-   !  control parameters
-
-   !  + + + SAVES + + +
-
-   !  + + + LOCAL VARIABLES + + +
-   INTEGER :: i
-
-   !  + + + FUNCTIONS + + +
-
-   !  + + + INTRINSICS + + +
-
-   !  + + + DATA INITIALIZATIONS + + +
-
-   !  + + + EXTERNALS + + +
-
-   !  + + + STATEMENT INCLUDES + + +
-
-   !  + + + END SPECIFICATIONS + + +
-
-   DO i = 1, ZMnnli
-      WRITE(Expfl, 99001) ZMntxt(i)
-
-      !     + + + OUTPUT FORMATS + + +
-      99001 FORMAT(1X, a78)
-   END DO
-
-END SUBROUTINE zprtmn
+! SUBROUTINE zprtmn is unused by hspf90 and was moved to 'unused_by_hspf90/ZUTIL.F90'
 
 
 SUBROUTINE zbldwr(Olen, String, Init, Iwrt, Donfg)
@@ -1910,7 +1870,8 @@ SUBROUTINE zbldwr(Olen, String, Init, Iwrt, Donfg)
                !              start line has changed
                j = omncsl + ZB1n - 1
                !               adjust length of newest line
-               IF (ZMnlen(j) > ZMnlen(ZMnnli)) ZMnlen(ZMnnli) = ZMnlen(omncsl + ZB1n - 1)
+               IF (j < 1) j = 1
+               IF (ZMnlen(j) > ZMnlen(ZMnnli)) ZMnlen(ZMnnli) = ZMnlen(j)
             END IF
             !           page up available
             CALL zstcma(15, 1)

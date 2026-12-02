@@ -107,16 +107,10 @@ set(REFERENCE_DATA_FILES
 file(REMOVE_RECURSE ${CMAKE_CURRENT_BINARY_DIR}/test_data)
 file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/test_data)
 
-# Copy all UCI and data files to the build directory When writing
-# ${CMAKE_CURRENT_BINARY_DIR}/test_data/${file} will change line endings to the
-# platform where it is running.
-foreach(filename ${UCI_TEST_FILES} ${TEST_DATA_FILES})
+# Copy all test files (including binary) to the build directory
+foreach(filename ${UCI_TEST_FILES} ${TEST_DATA_FILES} ${BIN_DATA_FILES})
   configure_file(${CMAKE_CURRENT_SOURCE_DIR}/${filename}
                  ${CMAKE_CURRENT_BINARY_DIR}/test_data/${filename} COPYONLY)
-endforeach()
-foreach(filename ${BIN_DATA_FILES})
-  file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/${filename}
-       DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/test_data/)
 endforeach()
 
 # Create a test for each UCI file
@@ -142,17 +136,24 @@ foreach(uci_file ${UCI_TEST_FILES})
   endif()
 endforeach()
 
+set(WIN32_REFERENCE_FILES "test08.ech" "test12.ech")
+
 foreach(reference_file ${REFERENCE_DATA_FILES})
   get_filename_component(REFERENCE_NAME ${reference_file} NAME)
   get_filename_component(REF_LOOP_TEST_NAME ${reference_file} NAME_WE)
   string(TOUPPER "${REF_LOOP_TEST_NAME}" REF_LOOP_TEST_NAME)
+
+  set(PLATFORM_ID "")
+  if(WIN32 AND (${reference_file} IN_LIST WIN32_REFERENCE_FILES))
+    set(PLATFORM_ID "win32")
+  endif()
 
   add_test(
     NAME ${REFERENCE_NAME}_compare
     COMMAND
       ${CMAKE_COMMAND}
       -DACTUAL=${CMAKE_CURRENT_BINARY_DIR}/test_data/${reference_file}
-      -DEXPECTED=${CMAKE_CURRENT_SOURCE_DIR}/reference/${reference_file}
+      -DEXPECTED=${CMAKE_CURRENT_SOURCE_DIR}/reference/${reference_file}${PLATFORM_ID}
       -P ${CMAKE_CURRENT_SOURCE_DIR}/compare_ech.cmake)
 
   set_tests_properties(${REFERENCE_NAME}_compare

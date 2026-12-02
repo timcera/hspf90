@@ -3,9 +3,9 @@ SUBROUTINE attcrk(Cleft, Cright, Jks, Ks, Istat)
    !
    ! Dummy argument declarations
    !
+   INTEGER, INTENT(IN) :: Jks
    CHARACTER(*), INTENT(OUT), DIMENSION(Jks) :: Cleft
    CHARACTER(*), INTENT(OUT), DIMENSION(Jks) :: Cright
-   INTEGER, INTENT(IN) :: Jks
    INTEGER, INTENT(OUT) :: Ks
    INTEGER, INTENT(OUT) :: Istat
    !
