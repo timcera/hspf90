@@ -1,5 +1,6 @@
 SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
-   USE hec_ptab_state
+   USE hec_ptab_state, ONLY: ltktab, &
+         itblty
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -47,7 +48,7 @@ SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
                + mod(ichar(Ctabin(3:3)), 4))
          Iy = ((ichar(Ctabin(2:2)) - 32) * 128 + (ichar(Ctabin(4:4)) - 32) * 4 &
                + mod((ichar(Ctabin(3:3)) / 4), 4) &
-               & )
+               )
          RETURN
       ELSE
          DO k = 1, 6
@@ -79,11 +80,11 @@ SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
          END DO
          Ix = ((ichar(Ctabin(1:1)) - 48) * 1000 + (ichar(Ctabin(2:2)) - 48) * 100 &
                + (ichar(Ctabin(3:3)) - 48) &
-               & * 10 &
+               * 10 &
                + (ichar(Ctabin(4:4)) - 48))
          Iy = ((ichar(Ctabin(6:6)) - 48) * 1000 + (ichar(Ctabin(7:7)) - 48) * 100 &
                + (ichar(Ctabin(8:8)) - 48) &
-               & * 10 &
+               * 10 &
                + (ichar(Ctabin(9:9)) - 48))
 
          !   ***
@@ -105,12 +106,12 @@ SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
          END DO
          Ix = ((ichar(Ctabin(2:2)) - 48) * 1000 + (ichar(Ctabin(3:3)) - 48) * 100 &
                + (ichar(Ctabin(4:4)) - 48) &
-               & * 10 &
+               * 10 &
                + (ichar(Ctabin(5:5)) - 48))
          IF (ichar(Ctabin(1:1)) == 45) Ix = -Ix
          Iy = ((ichar(Ctabin(8:8)) - 48) * 1000 + (ichar(Ctabin(9:9)) - 48) * 100 &
                + (ichar(Ctabin(10:10)) - 48) &
-               & * 10 &
+               * 10 &
                + (ichar(Ctabin(11:11)) - 48))
          IF (ichar(Ctabin(7:7)) == 45) Iy = -Iy
          !   ***
@@ -131,12 +132,12 @@ SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
          END DO
          Ix = ((ichar(Ctabin(2:2)) - 48) * 10000 + (ichar(Ctabin(3:3)) - 48) * 1000 &
                + (ichar(Ctabin(4:4)) - 48) &
-               & * 100 &
+               * 100 &
                + (ichar(Ctabin(5:5)) - 48) * 10 + (ichar(Ctabin(6:6)) - 48))
          IF (ichar(Ctabin(1:1)) == 45) Ix = -Ix
          Iy = ((ichar(Ctabin(9:9)) - 48) * 10000 + (ichar(Ctabin(10:10)) - 48) &
-               & * 1000 + (ichar(Ctabin(11:11)) - 48) * 100 + (ichar(Ctabin(12:12)) - 48) &
-               & * 10 + (ichar(Ctabin(13:13)) - 48))
+               * 1000 + (ichar(Ctabin(11:11)) - 48) * 100 + (ichar(Ctabin(12:12)) - 48) &
+               * 10 + (ichar(Ctabin(13:13)) - 48))
          IF (ichar(Ctabin(8:8)) == 45) Iy = -Iy
          !   ***
          !   ***
@@ -148,7 +149,7 @@ SUBROUTINE prtcr1(Ix, Iy, Ctabin, Istat)
                + mod(ichar(Ctabin(3:3)), 4))
          Iy = ((ichar(Ctabin(2:2)) - 32) * 128 + (ichar(Ctabin(4:4)) - 32) * 4 &
                + mod((ichar(Ctabin(3:3)) / 4), 4) &
-               & )
+               )
       END IF
       RETURN
       !   ***

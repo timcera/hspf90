@@ -12,7 +12,7 @@ SUBROUTINE inflts(messfl, wdmfl)
    ! Local variable declarations
    !
    INTEGER :: beflg, cdsn, cnum, dscfrm, dsstat, dstype, i, i0, i1, i4, i6, i64, ihead, inum, &
-         & iret, ov, qc, resp, retcod, sclu, sfile, sgrp, vers
+         iret, ov, qc, resp, retcod, sclu, sfile, sgrp, vers
    INTEGER, DIMENSION(6) :: cval, edate, sdate
    CHARACTER(64) :: dafmt
    CHARACTER(64), DIMENSION(1) :: fname
@@ -23,8 +23,8 @@ SUBROUTINE inflts(messfl, wdmfl)
    CHARACTER(1), DIMENSION(64) :: tbuff
    INTEGER, DIMENSION(7), SAVE :: time
    EXTERNAL carvar, copyi, cvarar, distop, getfun, indsgt, indslc, indssp, infree, initat, pmxtxi, &
-         & prntxt, q1edit, q1init, qfclos, qgetco, qgetf, qgeti, qgetop, qgetr, qgtctf, qresp, &
-         & qsetco, qsetfn, qseti, qsetop, qsetr, qstctf, qupcas, tsflat, zipi, zstcma
+         prntxt, q1edit, q1init, qfclos, qgetco, qgetf, qgeti, qgetop, qgetr, qgtctf, qresp, &
+         qsetco, qsetfn, qseti, qsetop, qsetr, qstctf, qupcas, tsflat, zipi, zstcma
    !
    ! End of declarations
    !
@@ -224,7 +224,7 @@ SUBROUTINE inflts(messfl, wdmfl)
                ival(1) = cdsn
                CALL pmxtxi(messfl, sclu, sgrp, i1, i1, i1, i1, ival)
                CALL tsflat(wdmfl, cdsn, sfile, ihead, dafmt, beflg, aival(7), aival(1), qc, ov, &
-                     & arval(1), sdate, edate, iret)
+                     arval(1), sdate, edate, iret)
                REWIND sfile
             ELSE
                !             problem activating data set

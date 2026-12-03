@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ztutor(Terifl, Iback, Group, Code, Scrcnt, Errflg, Donlog, Ilen, Inbuff)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zitype
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -36,7 +36,7 @@ SUBROUTINE ztutor(Terifl, Iback, Group, Code, Scrcnt, Errflg, Donlog, Ilen, Inbu
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: bckscr, bcol, donfg, fcol, i, j, oxlen, oxpos, oylen, oypos, pcode, pgroup, tbcol, &
-         & tfcol
+         tfcol
    CHARACTER(1), DIMENSION(80) :: lnbuff
    CHARACTER(78) :: tbuff
    CHARACTER(21) :: wndnam
@@ -119,7 +119,7 @@ SUBROUTINE ztutor(Terifl, Iback, Group, Code, Scrcnt, Errflg, Donlog, Ilen, Inbu
          CALL zrfrsh(i0)
       ELSE IF (pgroup == 0 .OR. (pgroup == Group .AND. pcode == Code) .OR. (Code == Iback .AND. &
                Scrcnt > 0) &
-               & ) THEN
+               ) THEN
          !        met desired response or backing up when allowed
          donfg = 1
       END IF
@@ -179,7 +179,32 @@ END SUBROUTINE ztutor
 
 
 SUBROUTINE zrfrsh(Refopt)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zmnlen, &
+         zmslen, &
+         zwn2id, &
+         zwn3id, &
+         zhlpln, &
+         zstlen, &
+         zstcsl, &
+         zxplen, &
+         zxpcsl, &
+         zmntxt, &
+         zhltxt, &
+         zmstxt, &
+         zsttxt, &
+         zxptxt, &
+         zapnam, &
+         zscnam, &
+         zwnnam, &
+         zitype, &
+         zb1f, &
+         zb2f, &
+         zb3f, &
+         zb1n, &
+         zb2n, &
+         zb3n, &
+         zmncsl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -249,8 +274,13 @@ SUBROUTINE zmvmse(Mrow, Mcol, Nfld)
          zoplin, &
          zopcol, &
          zoplen
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         flin
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zclen, &
+         zcwid
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -332,7 +362,9 @@ END SUBROUTINE zmvmse
 
 
 SUBROUTINE zcmmse(Mcol, Ncmd)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zcmdav, &
+         zfkey, &
+         zcmdna
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

@@ -1,10 +1,18 @@
 SUBROUTINE ztagfi(Ifltab, Ifun, Nrecs, Itag, Jhash)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdssts_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kperm, &
+         kfsize, &
+         kreado, &
+         ktagbk
+   USE hec_zdssnz_state, ONLY: nperm, &
+         ntagbk, &
+         nsize
+   USE hec_zdssiz_state, ONLY: izero, &
+         jtagfl
+   USE hec_zdssts_state, ONLY: ilbuff, &
+         int32
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

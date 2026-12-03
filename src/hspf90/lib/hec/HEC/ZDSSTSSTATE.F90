@@ -1,6 +1,7 @@
 MODULE hec_zdssts_state
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    !     ---------------------------------------
 
    !     DSS Time-Series Buffer Common Block
@@ -13,4 +14,6 @@ MODULE hec_zdssts_state
    EQUIVALENCE(ilbuff, buff)
 
    !     ---------------------------------------
+   PUBLIC :: &
+         klbuff, nibuff, ilbuff, intbuf, buff, int32
 END MODULE hec_zdssts_state

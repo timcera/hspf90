@@ -118,5 +118,4 @@ SUBROUTINE sccumv(Crow, Ccol)
 
 END SUBROUTINE sccumv
 
-
 ! SUBROUTINE sccurm is unused by hspf90 and was moved to 'unused_by_hspf90/USCNVT.F90'

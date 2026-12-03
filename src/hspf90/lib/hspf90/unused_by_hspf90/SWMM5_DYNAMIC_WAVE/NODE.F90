@@ -1173,7 +1173,7 @@ FUNCTION storage_getsurfarea(J, D)
       ELSE
          area = STorage(k)%aconst + STorage(k)%acoeff * ( &
                (NOde(J)%newdepth * ucf(LENGTH))**STorage(k) &
-               & %aexpon)
+               %aexpon)
       END IF
    END IF
    storage_getsurfarea = area / ucf(LENGTH) / ucf(LENGTH)

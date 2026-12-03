@@ -214,11 +214,11 @@ SUBROUTINE rqual
       msecnm = "HYDR  "
       tsnam = "AVDEP "
       CALL hreqts(AVdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AVdep)
+            msecnm, opfgnm, flgval, AVdep)
       !THJ        AVVEL= PAD(AVVFP+IVL1)
       tsnam = "AVVEL "
       CALL hreqts(AVvfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AVvel)
+            msecnm, opfgnm, flgval, AVvel)
    END IF
 
    !     convert average depth and average velocity to english units,
@@ -257,7 +257,7 @@ SUBROUTINE rqual
       msecnm = "HTRCH "
       tsnam = "TW    "
       CALL hreqts(TWfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, TW)
+            msecnm, opfgnm, flgval, TW)
       !       set undefined temp value to 20 degc
       IF (TW < -100.0) TW = 20.0
    END IF

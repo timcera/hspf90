@@ -7,7 +7,7 @@ SUBROUTINE wsgen(Messfl)
    ! PARAMETER definitions
    !
    INTEGER, PARAMETER :: MXCOV = 7, MXSEN = 20, MXLOC = 500, MXLINE = 10, MXGEN = 10, MXWDM = 4, &
-         & MXINTV = 10000, MXBASN = 5
+         MXINTV = 10000, MXBASN = 5
    !
    ! Dummy argument declarations
    !
@@ -16,9 +16,9 @@ SUBROUTINE wsgen(Messfl)
    ! Local variable declarations
    !
    INTEGER :: act, bascur, brsfg, cmptyp, donfg, dtran, emfg, fe, gencnt, i, i0, i1, i78, im1, &
-         & inidur, jstsav, lincnt, locxfg, lwdm, mapflg, modlid, nanal, nbasin, nclas, nloc, &
-         & numhed, nwdm, pltdev, resp, retcod, sactiv, sclu, sctrid, sgrp, stacod, ts, tu, &
-         & uedfg, unsave, usrlev, wdmerr, wdmpfl, wdmsfl
+         inidur, jstsav, lincnt, locxfg, lwdm, mapflg, modlid, nanal, nbasin, nclas, nloc, &
+         numhed, nwdm, pltdev, resp, retcod, sactiv, sclu, sctrid, sgrp, stacod, ts, tu, &
+         uedfg, unsave, usrlev, wdmerr, wdmpfl, wdmsfl
    INTEGER, DIMENSION(MXLINE) :: adsn
    INTEGER, DIMENSION(2) :: arhlog
    CHARACTER(64), DIMENSION(MXBASN) :: basdes, bucipa
@@ -46,9 +46,9 @@ SUBROUTINE wsgen(Messfl)
    CHARACTER(1), DIMENSION(80, MXLOC) :: tbuff
    CHARACTER(64), DIMENSION(1) :: tfname
    EXTERNAL agener, anprgt, clcnt, clfdsn, dobann, drscan, dtact, dtget, gpclos, gpopen, gtadsn, &
-         & inwseg, mltbas, pdnplt, pmxcnw, prntxi, prntxt, prwmap, q1edit, q1init, qgetf, qresp, &
-         & qsetfn, sspeci, tsdrre, tsdsgn, wdboun, wdmset, wsgana, wsgsim, wsgsys, wstrd, wstwr, &
-         & zbldwr, zmnsst, zstcma
+         inwseg, mltbas, pdnplt, pmxcnw, prntxi, prntxt, prwmap, q1edit, q1init, qgetf, qresp, &
+         qsetfn, sspeci, tsdrre, tsdsgn, wdboun, wdmset, wsgana, wsgsim, wsgsys, wstrd, wstwr, &
+         zbldwr, zmnsst, zstcma
    !
    ! End of declarations
    !
@@ -143,9 +143,9 @@ SUBROUTINE wsgen(Messfl)
 
       !       read current state of system
       CALL wstrd(tfname(1), MXSEN, MXLINE, MXCOV, MXWDM, MXBASN, nwdm, wdname, wdid, modlid, &
-            & uedfg, brsfg, tu, arhlog, dtran, plclr, plntyp, ppatrn, psymbl, sdate, edate, &
-            & mapcov, stacod, nanal, adsn, nbasin, nbwdm, bwdid, basnam, basdes, bucipa, &
-            & bwdmnm)
+            uedfg, brsfg, tu, arhlog, dtran, plclr, plntyp, ppatrn, psymbl, sdate, edate, &
+            mapcov, stacod, nanal, adsn, nbasin, nbwdm, bwdid, basnam, basdes, bucipa, &
+            bwdmnm)
 
       IF (stacod == 1) THEN
          !         problem reading sta file, cant continue
@@ -158,7 +158,7 @@ SUBROUTINE wsgen(Messfl)
          !         do menu for multiple basins
          sgrp = 20
          CALL mltbas(Messfl, sclu, sgrp, MXBASN, MXWDM, nbasin, basnam, basdes, nwdm, nbwdm, &
-               & wdname, wdid, bwdmnm, bwdid, bucipa, lwdm, lwdnam, lwdid, ucipth, bascur)
+               wdname, wdid, bwdmnm, bwdid, bucipa, lwdm, lwdnam, lwdid, ucipth, bascur)
 
          !         display initializing message
          !           need to do header again
@@ -204,9 +204,9 @@ SUBROUTINE wsgen(Messfl)
 
                !               analysis
                CALL wsgana(Messfl, sclu, MXLINE, wdmsfl, brsfg, mapflg, MXLOC, wdmpfl, MXCOV, &
-                     & MXSEN, nanal, adsn, tu, ts, sdate, edate, inidur, plntyp, plclr, &
-                     & ppatrn, psymbl, dtran, pltdev, arhlog, nloc, lcid, lat, lng, locxfg, &
-                     & mapcov, cscenm, crchnm, cconnm)
+                     MXSEN, nanal, adsn, tu, ts, sdate, edate, inidur, plntyp, plclr, &
+                     ppatrn, psymbl, dtran, pltdev, arhlog, nloc, lcid, lat, lng, locxfg, &
+                     mapcov, cscenm, crchnm, cconnm)
                GOTO 20
             CASE (4)
 
@@ -218,10 +218,10 @@ SUBROUTINE wsgen(Messfl)
 
                !               change system specifications
                CALL wsgsys(Messfl, fname, MXSEN, MXLOC, MXLINE, MXCOV, MXWDM, MXBASN, nwdm, &
-                     & wdname, wdid, modlid, arhlog, plclr, plntyp, ppatrn, psymbl, mapcov, &
-                     & nanal, adsn, MXINTV, uedfg, brsfg, nbasin, nbwdm, bwdid, basnam, &
-                     & basdes, bucipa, bwdmnm, lwdm, lwdnam, lwdid, ucipth, bascur, wdmsfl, &
-                     & nloc, lat, lng, lcid, tu, sdate, edate, sactiv, unsave, jstsav)
+                     wdname, wdid, modlid, arhlog, plclr, plntyp, ppatrn, psymbl, mapcov, &
+                     nanal, adsn, MXINTV, uedfg, brsfg, nbasin, nbwdm, bwdid, basnam, &
+                     basdes, bucipa, bwdmnm, lwdm, lwdnam, lwdid, ucipth, bascur, wdmsfl, &
+                     nloc, lat, lng, lcid, tu, sdate, edate, sactiv, unsave, jstsav)
                !               get dates for current active date set in case they changed
                CALL dtact(i)
                CALL dtget(i, act, cdsid, sdate, edate, ssdate, sedate, tu, ts, dtran)
@@ -240,7 +240,7 @@ SUBROUTINE wsgen(Messfl)
                   IF (modlid == 0) THEN
                      !                   perform hspf simulation
                      CALL wsgsim(Messfl, wdmsfl, MXSEN, ucipth, sctrid, uedfg, sactiv, unsave, &
-                           & jstsav, tmpnam, emfg)
+                           jstsav, tmpnam, emfg)
                      !                   get active and selected datasets, may have changed
                      CALL gtadsn(MXLINE, nanal, adsn)
                   ELSE IF (modlid == 2) THEN
@@ -304,7 +304,7 @@ SUBROUTINE wsgen(Messfl)
                !                 map data exists, do map
                pthnam(1) = " "
                CALL prwmap(Messfl, MXLOC, im1, wdmpfl, MXCOV, pthnam(1), brsfg, nloc, lcid, lat, &
-                     & lng, locxfg, mapcov)
+                     lng, locxfg, mapcov)
             ELSE
                !                 no boundaries to map
                sgrp = 9
@@ -332,8 +332,8 @@ SUBROUTINE wsgen(Messfl)
 
             !           write current state of system
             CALL wstwr(tfname(1), MXSEN, MXLINE, MXCOV, MXWDM, MXBASN, nwdm, wdname, wdid, modlid, &
-                  & uedfg, brsfg, tu, arhlog, plclr, plntyp, ppatrn, psymbl, sdate, edate, &
-                  & mapcov, nanal, adsn, nbasin, nbwdm, bwdid, basnam, basdes, bucipa, bwdmnm)
+                  uedfg, brsfg, tu, arhlog, plclr, plntyp, ppatrn, psymbl, sdate, edate, &
+                  mapcov, nanal, adsn, nbasin, nbwdm, bwdid, basnam, basdes, bucipa, bwdmnm)
          END IF
       END IF
    END IF
@@ -342,8 +342,8 @@ END SUBROUTINE wsgen
 
 
 SUBROUTINE wstrd(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid, Modlid, Uedfg, &
-      & Brsfg, Tu, Arhlog, Dtran, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, &
-      & Stacod, Nselec, Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
+      Brsfg, Tu, Arhlog, Dtran, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, &
+      Stacod, Nselec, Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXSEG.INC'
@@ -387,8 +387,8 @@ SUBROUTINE wstrd(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid,
    ! Local variable declarations
    !
    INTEGER :: act, csl, cun, curani, curdat, curmap, dtts, dttu, i, i0, i1, i4, id, ifl, intact, &
-         & j, mapbrd, mapdev, mapwin, nanim, ndates, nline, nmaps, nseg, nwin, pltwin, sbcolr, &
-         & sfcolr, sym, ubcolr, ufcolr
+         j, mapbrd, mapdev, mapwin, nanim, ndates, nline, nmaps, nseg, nwin, pltwin, sbcolr, &
+         sfcolr, sym, ubcolr, ufcolr
    CHARACTER(20) :: aname
    INTEGER, DIMENSION(MXSEG) :: atmaj, atmin, clr1, clr2, clr3, dsn
    INTEGER, DIMENSION(2) :: backcl, sedate, ssdate
@@ -406,7 +406,7 @@ SUBROUTINE wstrd(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid,
    REAL, DIMENSION(4, MXWIN) :: windim
    INTEGER, DIMENSION(MXWIN) :: wipeit, wtype
    EXTERNAL carvar, cladd, clinit, clput, clputg, cvarar, dtadd, dtget, dtinit, dtput, iniseg, &
-         & intchr, mapini, modani, putwin, qupcas, stcura, stnani
+         intchr, mapini, modani, putwin, qupcas, stcura, stnani
    !
    ! End of declarations
    !
@@ -589,7 +589,7 @@ SUBROUTINE wstrd(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid,
       DO i = 1, nseg
          !         read map segment details
          READ(ifl, 99014, ERR=100, END=100) atmaj(i), atmin(i), clr1(i), clr2(i), clr3(i), dsn(i) &
-               & , rmin(i), rmax(i), wid1(i), wid2(i), wid3(i)
+               , rmin(i), rmax(i), wid1(i), wid2(i), wid3(i)
          99014 FORMAT(6I5, 5F10.3)
       END DO
       CALL iniseg(j, nseg, atmaj, atmin, clr1, clr2, clr3, dsn, rmin, rmax, wid1, wid2, wid3)
@@ -631,8 +631,8 @@ SUBROUTINE wstrd(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid,
 
    !     put map info into common
    CALL mapini(nmaps, mapdev, mapbrd, intact, mpnmfg, mpnmcl, sfcolr, ufcolr, sbcolr, ubcolr, &
-         & backcl, mpnmsz, rlat, rlng, lsize, curmap, lbasnm, legflg, basey, basex, lgsize, &
-         & legcol, cmsid)
+         backcl, mpnmsz, rlat, rlng, lsize, curmap, lbasnm, legflg, basey, basex, lgsize, &
+         legcol, cmsid)
 
    GOTO 200
 
@@ -646,8 +646,8 @@ END SUBROUTINE wstrd
 
 
 SUBROUTINE wstwr(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid, Modlid, Uedfg, &
-      & Brsfg, Tu, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, Nselec, &
-      & Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
+      Brsfg, Tu, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, Nselec, &
+      Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXWIN.INC'
@@ -688,8 +688,8 @@ SUBROUTINE wstwr(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid,
    ! Local variable declarations
    !
    INTEGER :: act, atmaj, atmin, clr1, clr2, clr3, csl, cun, curani, curdat, curmap, dsn, dtran, &
-         & dtts, dttu, i, ifl, intact, j, mapbrd, mapdev, mapwin, nanim, ndates, nmaps, nseg, &
-         & nwin, pltwin, sbcolr, sfcolr, sym, ubcolr, ufcolr
+         dtts, dttu, i, ifl, intact, j, mapbrd, mapdev, mapwin, nanim, ndates, nmaps, nseg, &
+         nwin, pltwin, sbcolr, sfcolr, sym, ubcolr, ufcolr
    CHARACTER(20) :: aname
    INTEGER, DIMENSION(2) :: backcl, sedate, ssdate
    REAL, DIMENSION(MXMAP) :: basex, basey, lgsize, mpnmsz
@@ -702,7 +702,7 @@ SUBROUTINE wstwr(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid,
    REAL, DIMENSION(4, MXWIN) :: windim
    INTEGER, DIMENSION(MXWIN) :: wipeit, wtype
    EXTERNAL clcnt, clget, clgetg, dtcnt, dtget, getan1, getseg, getwin, gtcura, gtnani, gtnseg, &
-         & mapget
+         mapget
    !
    ! End of declarations
    !
@@ -753,8 +753,8 @@ SUBROUTINE wstwr(Fname, Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid,
 
    !     get map info from common
    CALL mapget(MXMAP, nmaps, mapdev, mapbrd, intact, mpnmfg, mpnmcl, sfcolr, ufcolr, sbcolr, &
-         & ubcolr, backcl, mpnmsz, rlat, rlng, lsize, curmap, lbasnm, legflg, basey, basex, &
-         & lgsize, legcol, cmsid)
+         ubcolr, backcl, mpnmsz, rlat, rlng, lsize, curmap, lbasnm, legflg, basey, basex, &
+         lgsize, legcol, cmsid)
 
    ifl = 98
    OPEN(UNIT = ifl, FILE=Fname, STATUS="OLD")
@@ -954,7 +954,7 @@ END SUBROUTINE wsgout
 
 
 SUBROUTINE mltbas(Messfl, Sclu, Sgrp, Mxbasn, Mxwdm, Nbasin, Basnam, Basdes, Nwdm, Nbwdm, Wdname, &
-      & Wdid, Bwdmnm, Bwdid, Bucipa, Lwdm, Lwdnam, Lwdid, Ucipth, Bascur)
+      Wdid, Bwdmnm, Bwdid, Bucipa, Lwdm, Lwdnam, Lwdid, Ucipth, Bascur)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1380,7 +1380,7 @@ SUBROUTINE sgtsut(Ndsn, Dsn, Cscenm, Crchnm, Cconnm, Tu, Ts, Sdate, Edate, Grpma
    DO i = 1, Ndsn
       !       get info about dataset
       CALL tsdspc(Dsn(i), Cscenm(i), Crchnm(i), Cconnm(i), ltu(i), lts(i), sdatim(1, i), &
-            & edatim(1, i), grpsiz)
+            edatim(1, i), grpsiz)
       !         new max group size
       IF (grpsiz > Grpmax) Grpmax = grpsiz
    END DO
@@ -1423,8 +1423,8 @@ END SUBROUTINE sgtsut
 
 
 SUBROUTINE wsgana(Messfl, Sclu, Mxline, Wdmsfl, Brsfg, Mapflg, Mxloc, Wdmpfl, Mxcov, Mxsen, Nanal, &
-      & Adsn, Tu, Ts, Sdate, Edate, Inidur, Plntyp, Plclr, Ppatrn, Psymbl, Dtran, &
-      & Pltdev, Arhlog, Nloc, Lcid, Lat, Lng, Locxfg, Mapcov, Cscenm, Crchnm, Cconnm)
+      Adsn, Tu, Ts, Sdate, Edate, Inidur, Plntyp, Plclr, Ppatrn, Psymbl, Dtran, &
+      Pltdev, Arhlog, Nloc, Lcid, Lat, Lng, Locxfg, Mapcov, Cscenm, Crchnm, Cconnm)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1468,7 +1468,7 @@ SUBROUTINE wsgana(Messfl, Sclu, Mxline, Wdmsfl, Brsfg, Mapflg, Mxloc, Wdmpfl, Mx
    INTEGER :: grpmax, i0, i1, im1, resp, sgrp
    CHARACTER(8), DIMENSION(1) :: pthnam
    EXTERNAL anaset, durani, gtadsn, prntxt, prwmap, qresp, seldsn, sgfreq, sgplot, sspeci, tscmpr, &
-         & wsgout
+         wsgout
    !
    ! End of declarations
    !
@@ -1578,7 +1578,7 @@ SUBROUTINE wsgana(Messfl, Sclu, Mxline, Wdmsfl, Brsfg, Mapflg, Mxloc, Wdmpfl, Mx
          !           map data exists, do map
          pthnam(1) = "A"
          CALL prwmap(Messfl, Mxloc, im1, Wdmpfl, Mxcov, pthnam(1), Brsfg, Nloc, Lcid, Lat, Lng, &
-               & Locxfg, Mapcov)
+               Locxfg, Mapcov)
       ELSE
          !           no boundaries to map
          sgrp = 9
@@ -1618,7 +1618,7 @@ SUBROUTINE wsgana(Messfl, Sclu, Mxline, Wdmsfl, Brsfg, Mapflg, Mxloc, Wdmpfl, Mx
    IF (Nanal > 0) THEN
       !           analysis has been specified, okay to graph
       CALL sgplot(Messfl, Wdmsfl, Nanal, Adsn, Cscenm, Crchnm, Cconnm, grpmax, Plntyp, Plclr, &
-            & Ppatrn, Psymbl, Tu, Ts, Sdate, Edate, Dtran, Pltdev, Arhlog)
+            Ppatrn, Psymbl, Tu, Ts, Sdate, Edate, Dtran, Pltdev, Arhlog)
    ELSE
       !           tell user no analysis specified yet
       sgrp = 90

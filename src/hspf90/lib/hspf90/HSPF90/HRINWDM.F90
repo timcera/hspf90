@@ -1,6 +1,6 @@
 SUBROUTINE prowds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Syst, Gapst, Amdst, Sdatim, Edatim, &
-      & Trflag, Syskw1, Amdkw1, Gapkw1, Ihmfg, Ecount, Delt, Unt, Kind, Gapcd, Amdcd, &
-      & Qlfg)
+      Trflag, Syskw1, Amdkw1, Gapkw1, Ihmfg, Ecount, Delt, Unt, Kind, Gapcd, Amdcd, &
+      Qlfg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -65,7 +65,7 @@ SUBROUTINE prowds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Syst, Gapst, Amdst, 
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: aggrcd, endfg, errcod, gpflg, i, i1, i2, i3, i4, ok, retcd1, retcd2, retcod, rwflag, &
-         & saind, sclu, sgrp, strtfg, tcode, tdsfrc, tsform, tsstep, untds, untusr, vbtime
+         saind, sclu, sgrp, strtfg, tcode, tdsfrc, tsform, tsstep, untds, untusr, vbtime
    CHARACTER(4) :: chstr, tstyp
    CHARACTER(1), DIMENSION(4) :: chstr1, tstyp1
    INTEGER, DIMENSION(6) :: dsend, dsstrt, rnend, rnstrt
@@ -406,8 +406,8 @@ END SUBROUTINE prowds
 !     3.5.2.2.3
 
 SUBROUTINE wdmds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Gapst, Gapkw1, Syst, Syskw1, Amdkw1, &
-      & Amdst, Sdatim, Edatim, Trflag, Outlev, Maxttb, Ihmfg, Ecount, Num, Delt, Unt, &
-      & Nts, Gapcd, Amdcd, Tabl, Tablr)
+      Amdst, Sdatim, Edatim, Trflag, Outlev, Maxttb, Ihmfg, Ecount, Num, Delt, Unt, &
+      Nts, Gapcd, Amdcd, Tabl, Tablr)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -479,7 +479,7 @@ SUBROUTINE wdmds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Gapst, Gapkw1, Syst, 
    !     make this an argument eventually
 
    INTEGER :: defdsn, i, i1, ilen, kind, lrec, qlfg, retcod, sclu, sgrp, tcode, tgroup, tsbyr, &
-         & tsform, tstep
+         tsform, tstep
    REAL :: defwdm
    CHARACTER(1), DIMENSION(8) :: memn1
 
@@ -592,8 +592,8 @@ SUBROUTINE wdmds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Gapst, Gapkw1, Syst, 
       !       dataset exists - process it
 
       CALL prowds(Msgfl, Messu, Wdmsfl, Volno, Memn, Memsb, Syst, Gapst, Amdst, Sdatim, Edatim, &
-            & Trflag, Syskw1, Amdkw1, Gapkw1, Ihmfg, Ecount, Delt, Unt, kind, Gapcd, Amdcd, &
-            & qlfg)
+            Trflag, Syskw1, Amdkw1, Gapkw1, Ihmfg, Ecount, Delt, Unt, kind, Gapcd, Amdcd, &
+            qlfg)
 
       Num = Volno
       Nts = 1

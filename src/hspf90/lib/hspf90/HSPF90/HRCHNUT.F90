@@ -584,8 +584,8 @@ SUBROUTINE nutrx
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: avdepm, benpo4, bentam, decnit, decpo4, dodemd, dumxxx, inno3, inpo4, intam, nh3vlt, &
-         & no2ntc, no3de, no3nit, nuadcn, nuadfx, tamnit, tmpnh3, tmpnh4, tmpno2, tmpno3, tmppo4, &
-         & tmptam, totnm1, totnm2, totnm3, totpm1, totpm2, totpm3, twkelv, volsp
+         no2ntc, no3de, no3nit, nuadcn, nuadfx, tamnit, tmpnh3, tmpnh4, tmpno2, tmpno3, tmppo4, &
+         tmptam, totnm1, totnm2, totnm3, totpm1, totpm2, totpm3, twkelv, volsp
    REAL(KIND=REAL64) :: dno2, dno3, dpo4, dtam
    INTEGER :: flgval, fpt, i, j, k, n, reqfg
    CHARACTER(6) :: msecnm, opfgnm, tsnam
@@ -626,7 +626,7 @@ SUBROUTINE nutrx
       tsnam = "SAREA "
       msecnm = "HYDR  "
       CALL hreqts(SAfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SArea)
+            msecnm, opfgnm, flgval, SArea)
    END IF
 
    !     compute atmospheric deposition influx
@@ -639,7 +639,7 @@ SUBROUTINE nutrx
          tsnam = "NUADFX"
          opfgnm = "NUADFG"
          CALL hreqts(NUaffp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, NUadfg(n), nuadfx)
+               secnam, msecnm, opfgnm, NUadfg(n), nuadfx)
          NUaddr(i) = SArea * nuadfx
       ELSE IF (NUadfg(n) >= 1) THEN
          NUaddr(i) = SArea * dayval(NUafxm(MOn, i), NUafxm(NXtmon, i), DAy, NDays)
@@ -653,7 +653,7 @@ SUBROUTINE nutrx
          tsnam = "NUADCN"
          opfgnm = "NUADFG"
          CALL hreqts(NUacfp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, NUadfg(n + 1), nuadcn)
+               secnam, msecnm, opfgnm, NUadfg(n + 1), nuadcn)
          NUadwt(i) = PRec * SArea * nuadcn
       ELSE IF (NUadfg(n + 1) >= 1) THEN
          NUadwt(i) = PRec * SArea * dayval(NUacnm(MOn, i), NUacnm(NXtmon, i), DAy, NDays)
@@ -771,8 +771,8 @@ SUBROUTINE nutrx
 
          CALL advnut(ISpo4(j), RSed(j), RSed(j + 3), DEpscr(j), ROsed(j), OSed(1, j), NExits, RChno&
                , &
-               & MEssu, MSgfl, DAtim, nutid(2), j, RSpo4(j), RSpo4(j + 4), BPo4(j), NUecnt(3), &
-               & SPo4(j), DSpo4(j), ROspo4(j), OSpo4(1, j))
+               MEssu, MSgfl, DAtim, nutid(2), j, RSpo4(j), RSpo4(j + 4), BPo4(j), NUecnt(3), &
+               SPo4(j), DSpo4(j), ROspo4(j), OSpo4(1, j))
 
          ISpo4(4) = ISpo4(4) + ISpo4(j)
          DSpo4(4) = DSpo4(4) + DSpo4(j)
@@ -829,8 +829,8 @@ SUBROUTINE nutrx
 
          CALL advnut(ISnh4(j), RSed(j), RSed(j + 3), DEpscr(j), ROsed(j), OSed(1, j), NExits, RChno&
                , &
-               & MEssu, MSgfl, DAtim, nutid(1), j, RSnh4(j), RSnh4(j + 4), BNh4(j), NUecnt(3), &
-               & SNh4(j), DSnh4(j), ROsnh4(j), OSnh4(1, j))
+               MEssu, MSgfl, DAtim, nutid(1), j, RSnh4(j), RSnh4(j + 4), BNh4(j), NUecnt(3), &
+               SNh4(j), DSnh4(j), ROsnh4(j), OSnh4(1, j))
 
          ISnh4(4) = ISnh4(4) + ISnh4(j)
          DSnh4(4) = DSnh4(4) + DSnh4(j)
@@ -893,7 +893,7 @@ SUBROUTINE nutrx
          msecnm = "PHCARB"
          opfgnm = "PHFLAG"
          CALL hreqts(PHvfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, PHflag, PHval)
+               msecnm, opfgnm, PHflag, PHval)
 
          !       case 2
          !         user-supplied value, read in by run interpreter
@@ -933,14 +933,14 @@ SUBROUTINE nutrx
             reqfg = 2
             tsnam = "WIND  "
             CALL hreqts(WDfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, flgval, WInd)
+                  secnam, msecnm, opfgnm, flgval, WInd)
 
             !           convert water temperature to degrees kelvin and depth to meters
             twkelv = TW + 273.16
             avdepm = AVdepe * 0.3048
 
             CALL nh3vol(EXpnvg, EXpnvl, KOrea, WInd, DElt60, DElts, avdepm, twkelv, TW, PHval, &
-                  & TAm, nh3vlt)
+                  TAm, nh3vlt)
 
             VOlnh3 = -nh3vlt * volsp
          ELSE
@@ -950,7 +950,7 @@ SUBROUTINE nutrx
          !         calculate amount of nitrification; nitrification does not
          !         take place if the do concentration is less than 2.0 mg/l
          CALL nitrif(KTam20, TCnit, TW, NO2fg, KNo220, TAm, NO2, NO3, DOx, dodemd, tamnit, no2ntc, &
-               & no3nit)
+               no3nit)
 
          !         compute nitrification fluxes
          NItdox = -dodemd * volsp
@@ -992,7 +992,7 @@ SUBROUTINE nutrx
 
       !         computation of phosphate adsorption/desorption is not necessary
       IF (PO4fg/=0 .AND. SEdfg/=0 .AND. ADpofg/=0) CALL addsnu(volsp, RSed(1), ADpopm(1), PO4, &
-            & SPo4(1), dumxxx, ADpo4(1))
+            SPo4(1), dumxxx, ADpo4(1))
 
       IF (TAmfg/=0 .AND. SEdfg/=0 .AND. ADnhfg/=0) THEN
          !         compute adsorption/desorption of ammonium
@@ -1228,7 +1228,7 @@ END SUBROUTINE addsnu
 !     4.2(3).7.2.5
 
 SUBROUTINE advnut(Isnut, Rsed, Bsed, Depscr, Rosed, Osed, Nexits, Rchno, Messu, Msgfl, Datim, &
-      & Nutid, J, Rsnuts, Rbnuts, Bnut, Ecnt, Snut, Dsnut, Rosnut, Osnut)
+      Nutid, J, Rsnuts, Rbnuts, Bnut, Ecnt, Snut, Dsnut, Rosnut, Osnut)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1629,7 +1629,7 @@ SUBROUTINE hcintp(Phval, Tw, Hcnh3)
    DATA xtw/4.44, 15.56, 26.67, 37.78/
    DATA xhplus/1.0, 10.0, 100.0, 1000.0, 10000.0/
    DATA yhenc/0.000266, 0.000754, 0.00198, 0.00486, 0.00266, 0.00753, 0.0197, 0.0480, 0.0263, &
-         & 0.0734, 0.186, 0.428, 0.238, 0.586, 1.20, 2.05, 1.2, 1.94, 2.65, 3.31/
+         0.0734, 0.186, 0.428, 0.238, 0.586, 1.20, 2.05, 1.2, 1.94, 2.65, 3.31/
 
    !  + + + EXTERNALS + + +
    EXTERNAL intrp1
@@ -1805,7 +1805,7 @@ END SUBROUTINE intrp1
 !     4.2(3).7.2.4
 
 SUBROUTINE nh3vol(Expnvg, Expnvl, Korea, Wind, Delt60, Delts, Avdepm, Twkelv, Tw, Phval, Tam, &
-      & Nh3vlt)
+      Nh3vlt)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1930,7 +1930,7 @@ END SUBROUTINE nh3vol
 !     4.2(3).7.2.5
 
 SUBROUTINE nitrif(Ktam20, Tcnit, Tw, No2fg, Kno220, Tam, No2, No3, Dox, Dodemd, Tamnit, No2ntc, &
-      & No3nit)
+      No3nit)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2298,8 +2298,8 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    CHARACTER(1), DIMENSION(2) :: cstr
    INTEGER, DIMENSION(5) :: exdat
    REAL :: no2dif, no2in, no3dif, no3in, pcflx6, po4dif, po4in, prno2, prno2s, prno3, prno3s, &
-         & prpo4, prpo4s, prpo4t, prtams, prtamt, ptiflx, tamdif, tamin, tcflx4, tcflx5, tcflx7, &
-         & totin, totout
+         prpo4, prpo4s, prpo4t, prtams, prtamt, ptiflx, tamdif, tamin, tcflx4, tcflx5, tcflx7, &
+         totin, totout
    REAL, DIMENSION(3) :: padtot, pcfx11, pcfx12, prtam, psnh4, pspo4
    REAL, DIMENSION(4) :: pcflx1, piflx, prsnh4, prspo4
    REAL, DIMENSION(4, 2) :: pcflx2, pcflx3, pcflx8, pisflx
@@ -2609,23 +2609,23 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          99003 FORMAT(/, "   STATE VARIABLES", 28X, "TAM", 7X, "NH4", 7X, "NH3")
          WRITE(Printu, 99004) DNust(2), DNust(5), DNust(6)
          99004 FORMAT("     DISSOLVED CONCENTRATION", 2X, "(MG/L)", 5X, 1PE10.3, 2X, 1PE10.3, 2X, &
-               & 1PE10.3)
+               1PE10.3)
 
          IF (ADnhfg == 1) THEN
             WRITE(Printu, 99005)
             99005 FORMAT(/, "     CONCENTRATION OF NH4 ASSOCIATED", 5X, &
-                  &"SUSP. SAND  SUSP. SILT  SUSP. CLAY")
+                  "SUSP. SAND  SUSP. SILT  SUSP. CLAY")
             WRITE(Printu, 99006)(psnh4(j), j = 1, 3)
          END IF
 
          WRITE(Printu, 99007) Fluxid, prtam
          99007 FORMAT(/, "     DISSOLVED STORAGE", 2X, "(", a3, ")", 12X, 1PE10.3, 2X, 1PE10.3, 2X,&
-               & 1PE10.3)
+               1PE10.3)
 
          IF (ADnhfg == 1) THEN
             WRITE(Printu, 99008)
             99008 FORMAT(/, "     STORAGE ON SUSPENDED", 18X, "ON SAND", &
-                  &"     ON SILT     ON CLAY       TOTAL")
+                  "     ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99009) Fluxid, prsnh4
             WRITE(Printu, 99010) Fluxid, prtamt
          END IF
@@ -2637,7 +2637,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          ELSE
             WRITE(Printu, 99013)
             99013 FORMAT("     INFLOW OF DISSOLVED TAM", 3X, "<---ATMOSPHERIC", &
-                  &" DEPOSITION--->     OTHER")
+                  " DEPOSITION--->     OTHER")
             WRITE(Printu, 99014)
             WRITE(Printu, 99015)
             99015 FORMAT(32X, "NUADDR(2) NUADWT(2)   ATM DEP      ITAM")
@@ -2647,7 +2647,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          IF (ADnhfg == 1) THEN
             WRITE(Printu, 99017)
             99017 FORMAT(/, "     INFLOW OF NH4 ON SEDIMENT", 11X, "   ON SAND", &
-                  &"     ON SILT     ON CLAY       TOTAL")
+                  "     ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99018)(pisflx(j, 1), j = 1, 4)
          END IF
       END IF
@@ -2731,11 +2731,11 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          IF (ADnhfg == 1) THEN
             WRITE(Printu, 99020)
             99020 FORMAT(/, "     ADSORPTION/DESORPTION OF NH4", 8X, "SUSP. SAND  ", &
-                  &"SUSP. SILT  SUSP. CLAY       TOTAL")
+                  "SUSP. SILT  SUSP. CLAY       TOTAL")
             WRITE(Printu, 99021)(pcflx8(j, 1), j = 1, 4)
             WRITE(Printu, 99022)
             99022 FORMAT(/, "     DEPOSITION/SCOUR OF NH4", 13X, "   ON SAND     ", &
-                  &"ON SILT     ON CLAY       TOTAL")
+                  "ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99023)(pcflx3(j, 1), j = 1, 4)
          END IF
 
@@ -2743,10 +2743,10 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
 
          WRITE(Printu, 99024)
          99024 FORMAT(/, 42X, "  NITRIF-    VOLATIL-     BENTHAL", &
-               &"   BOD DECAY  PHYTOPLANK   ZOOPLANK.  BENTH.ALG.")
+               "   BOD DECAY  PHYTOPLANK   ZOOPLANK.  BENTH.ALG.")
          WRITE(Printu, 99025)
          99025 FORMAT("     OTHER GAINS/LOSSES", 11X, "TOTAL     ICATION", &
-               &"     IZATION     RELEASE            ", "      GROWTH       DEATH      GROWTH")
+               "     IZATION     RELEASE            ", "      GROWTH       DEATH      GROWTH")
          WRITE(Printu, 99026) tcflx5, (pcflx5(j), j = 1, 7)
 
          WRITE(Printu, 99027) pcflx1(2)
@@ -2755,7 +2755,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          IF (ADnhfg == 1) THEN
             WRITE(Printu, 99028)
             99028 FORMAT(/, "     TOTAL OUTFLOW OF NH4 ON SEDIMENT", 4X, &
-                  &"   ON SAND     ON SILT     ON CLAY       TOTAL")
+                  "   ON SAND     ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99029)(pcflx2(j, 1), j = 1, 4)
          END IF
       END IF
@@ -2818,7 +2818,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
             IF (ADnhfg == 1) THEN
                WRITE(Printu, 99033)
                99033 FORMAT(/, "     NH4 OUTFLOW ON SEDIMENT FOR EACH EXIT", &
-                     &"  ON SAND     ON SILT     ON CLAY       TOTAL")
+                     "  ON SAND     ON SILT     ON CLAY       TOTAL")
                DO n = 1, NExits
                   WRITE(Printu, 99034) n, (pcfx10(n, k, 1), k = 1, 4)
                END DO
@@ -2855,10 +2855,10 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
 
       !       material balance
       tamin = padtot(2) + piflx(2) + pisflx(4, 1) - pcflx3(4, 1) + pcflx5(3) + pcflx5(4) &
-            & + pcflx5(6)
+            + pcflx5(6)
       tamdif = tamin + pcflx5(1) + pcflx5(2) + pcflx5(5) + pcflx5(7) - pcflx1(2) - pcflx2(4, 1)
       CALL balchk(i3, RChno, DAtim, MEssu, Printu, MSgfl, prtams, prtamt, tamin, tamdif, unitid, &
-            & i1, NUwcnt(1))
+            i1, NUwcnt(1))
    END IF
 
    IF (NO2fg == 1) THEN
@@ -2957,7 +2957,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
       END IF
 
       CALL balchk(i3, RChno, DAtim, MEssu, Printu, MSgfl, prno2s, prno2, no2in, no2dif, unitid, &
-            & i1, NUwcnt(1))
+            i1, NUwcnt(1))
 
    END IF
 
@@ -2975,7 +2975,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
       ELSE
          WRITE(Printu, 99041)
          99041 FORMAT(5X, "INFLOW OF NITRATE", 9X, "<---ATMOSPHERIC", &
-               &" DEPOSITION--->     OTHER     TOTAL")
+               " DEPOSITION--->     OTHER     TOTAL")
          WRITE(Printu, 99014)
          WRITE(Printu, 99042)
          99042 FORMAT(32X, "NUADDR(1) NUADWT(1)   ATM DEP      INO3", "    INFLOW")
@@ -2987,7 +2987,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
             "  PHYTOPLANK   ZOOPLANK.  BENTH.ALG.")
       WRITE(Printu, 99050)
       99050 FORMAT(5X, "OTHER GAINS/LOSSES", 11X, "TOTAL     ICATION", &
-            &"     ICATION                  GROWTH", "       DEATH      GROWTH")
+            "     ICATION                  GROWTH", "       DEATH      GROWTH")
       WRITE(Printu, 99026) tcflx4, (pcflx4(j), j = 1, 6)
 
       IF (NExits > 1) THEN
@@ -3067,7 +3067,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    no3in = padtot(1) + piflx(1) + pcflx4(1) + pcflx4(3) + pcflx4(5)
    no3dif = no3in + pcflx4(2) + pcflx4(4) + pcflx4(6) - pcflx1(1)
    CALL balchk(i3, RChno, DAtim, MEssu, Printu, MSgfl, prno3s, prno3, no3in, no3dif, unitid, i1, &
-         & NUwcnt(1))
+         NUwcnt(1))
 
    IF (PO4fg == 1) THEN
 
@@ -3083,7 +3083,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          IF (ADpofg == 1) THEN
             WRITE(Printu, 99053)
             99053 FORMAT(/, 5X, "CONCENTRATION ASSOCIATED", 12X, "SUSP. SAND  ", &
-                  &"SUSP. SILT  SUSP. CLAY")
+                  "SUSP. SILT  SUSP. CLAY")
             WRITE(Printu, 99006)(pspo4(j), j = 1, 3)
          END IF
 
@@ -3093,7 +3093,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          IF (ADpofg == 1) THEN
             WRITE(Printu, 99055)
             99055 FORMAT(/, "     STORAGE ON SUSPENDED", 18X, "ON SAND", &
-                  &"     ON SILT     ON CLAY       TOTAL")
+                  "     ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99009) Fluxid, prspo4
             WRITE(Printu, 99010) Fluxid, prpo4t
          END IF
@@ -3105,7 +3105,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          ELSE
             WRITE(Printu, 99057)
             99057 FORMAT(5X, "INFLOW OF DISSOLVED PO4", 3X, "<---ATMOSPHERIC", &
-                  &" DEPOSITION--->     OTHER")
+                  " DEPOSITION--->     OTHER")
             WRITE(Printu, 99014)
             WRITE(Printu, 99058)
             99058 FORMAT(32X, "NUADDR(3) NUADWT(3)   ATM DEP      IPO4")
@@ -3115,7 +3115,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          IF (ADpofg == 1) THEN
             WRITE(Printu, 99059)
             99059 FORMAT(/, 5X, "INFLOW OF PO4 ON SEDIMENT", 11X, "   ON SAND", &
-                  &"     ON SILT     ON CLAY    ON ALL")
+                  "     ON SILT     ON CLAY    ON ALL")
             WRITE(Printu, 99018)(pisflx(j, 2), j = 1, 4)
          END IF
       END IF
@@ -3191,11 +3191,11 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          IF (ADpofg == 1) THEN
             WRITE(Printu, 99061)
             99061 FORMAT(/, 5X, "ADSORPTION/DESORPTION", 15X, "SUSP. SAND  ", &
-                  &"SUSP. SILT  SUSP. CLAY       TOTAL")
+                  "SUSP. SILT  SUSP. CLAY       TOTAL")
             WRITE(Printu, 99021)(pcflx8(j, 2), j = 1, 4)
             WRITE(Printu, 99062)
             99062 FORMAT(/, 5X, "DEPOSITION/SCOUR", 20X, "   ON SAND     ", &
-                  &"ON SILT     ON CLAY       TOTAL")
+                  "ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99023)(pcflx3(j, 2), j = 1, 4)
          END IF
 
@@ -3205,7 +3205,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          99063 FORMAT(/, 44X, "BENTHAL   BOD DECAY  PHYTOPLANK   ZOOPLANK.", "  BENTH.ALG.")
          WRITE(Printu, 99064)
          99064 FORMAT(5X, "OTHER GAINS/LOSSES", 11X, "TOTAL     RELEASE", &
-               &"                  GROWTH       DEATH      GROWTH")
+               "                  GROWTH       DEATH      GROWTH")
          WRITE(Printu, 99026) tcflx7, (pcflx7(j), j = 1, 5)
 
          WRITE(Printu, 99065) pcflx1(4)
@@ -3214,7 +3214,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          IF (ADpofg == 1) THEN
             WRITE(Printu, 99066)
             99066 FORMAT(/, 5X, "TOTAL OUTFLOW OF PO4 ON SEDIMENT", 4X, &
-                  &"   ON SAND     ON SILT     ON CLAY       TOTAL")
+                  "   ON SAND     ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99029)(pcflx2(j, 2), j = 1, 4)
          END IF
       END IF
@@ -3277,7 +3277,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
             IF (ADpofg == 1) THEN
                WRITE(Printu, 99068)
                99068 FORMAT(/, 5X, "OUTFLOW ON SEDIMENT FOR EACH EXIT", 3X, &
-                     &"   ON SAND     ON SILT     ON CLAY       TOTAL")
+                     "   ON SAND     ON SILT     ON CLAY       TOTAL")
                DO n = 1, NExits
                   WRITE(Printu, 99034) n, (pcfx10(n, k, 2), k = 1, 4)
                END DO
@@ -3316,13 +3316,13 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
 
       !       calculate quantity of po4 entering rchres
       po4in = padtot(3) + piflx(4) + pisflx(4, 2) - pcflx3(4, 2) + pcflx7(1) + pcflx7(2) &
-            & + pcflx7(4)
+            + pcflx7(4)
 
       !       calculate net gain or loss of po4 to the rchres
       po4dif = po4in + pcflx7(3) + pcflx7(5) - pcflx1(4) - pcflx2(4, 2)
 
       CALL balchk(i3, RChno, DAtim, MEssu, Printu, MSgfl, prpo4s, prpo4t, po4in, po4dif, unitid, &
-            & i1, NUwcnt(1))
+            i1, NUwcnt(1))
 
    END IF
 
@@ -3349,9 +3349,9 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    99016 FORMAT(31X, 5(1PE10.3))
    99018 FORMAT(39X, 4(2X, 1PE10.3))
    99021 FORMAT(7X, "(POSITIVE INDICATES ADSORPTION)", 3X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, &
-         & 1PE10.3)
+         1PE10.3)
    99023 FORMAT(7X, "(POSITIVE INDICATES DEPOSITION)", 3X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, &
-         & 1PE10.3)
+         1PE10.3)
    99026 FORMAT(7X, "(POS. INDICATES GAIN)", 1X, 8(1PE10.3, 2X))
    99029 FORMAT(41X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3)
    99030 FORMAT(/, "     TOTAL OUTFLOW", 23X, 1PE10.3)
@@ -3363,7 +3363,7 @@ SUBROUTINE nutprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    99040 FORMAT(5X, "INFLOW", 18X, 1PE10.3)
    99045 FORMAT(/, 5X, "OUTFLOWS", 21X, "TOTAL", 6X, "INDIVIDUAL GATE OUTFLOWS", /, 32X, &
          "OUTFLOW", &
-         & 2X, 5(i10, 2X))
+         2X, 5(i10, 2X))
    99046 FORMAT(29X, 6(1PE10.3, 2X))
    99047 FORMAT(/, 5X, "OUTFLOW", 17X, 1PE10.3)
 

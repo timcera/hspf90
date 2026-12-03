@@ -1,5 +1,5 @@
 SUBROUTINE ztsint(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Julis, Isitim, Jule, Ietime, Intin, &
-      & Intout, Ihead, Nh, Wrkspc, Values, Nvals, Cunits, Ctype, Istat)
+      Intout, Ihead, Nh, Wrkspc, Values, Nvals, Cunits, Ctype, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_zdssmz_state
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -109,12 +109,12 @@ SUBROUTINE ztsint(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Julis, Isitim, Jule, I
    IF (MLevel >= 9) THEN
       WRITE(MUnit, 99001) juls, istime, Jule, Ietime, Intin, Intout
       99001 FORMAT(t20, "----- ENTERING ZTSINT-----------------", /, t10, &
-            &"STARTING JULIAN DATE, TIME = ", 3X, 2I8, /, t10, "ENDING   JULIAN DATE, TIME = ", &
-            & 3X, 2I8, /, t10, "TIME INTERVAL IN, OUT = ", 2I7)
+            "STARTING JULIAN DATE, TIME = ", 3X, 2I8, /, t10, "ENDING   JULIAN DATE, TIME = ", &
+            3X, 2I8, /, t10, "TIME INTERVAL IN, OUT = ", 2I7)
       WRITE(MUnit, 99002) Ca(1:4), Cb(1:4), Cc(1:4), Cf(1:4), Na, Nb, Nc, Nf
       99002 FORMAT(t10, "FIRST 4 CHARS AND CHAR LENGTH OF CA, CB, CC, CF", /, t15, 4(a4, 4X), /, &
             t15, &
-            & 4(i4, 4X))
+            4(i4, 4X))
    END IF
 
    !     Check that time does not start or end on 00 mins (illegal time).
@@ -141,7 +141,7 @@ SUBROUTINE ztsint(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Julis, Isitim, Jule, I
 
       WRITE(MUnit, 99003) ned, Nvals
       99003 FORMAT(//, "*****  ERROR - ZTSINT - NO PERIODS.GT.NVALS ", /, "NO OF PERIODS = ", i6, &
-            &"   NVALS = ", i6)
+            "   NVALS = ", i6)
       Istat = 11
    ELSE
 
@@ -169,7 +169,7 @@ SUBROUTINE ztsint(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Julis, Isitim, Jule, I
          99005 FORMAT(t8, "ZTSINT: After ZOFSET, JULSD:", i8, ",  ISTIM:", i8, /, t10, &
                "INCBAK:", &
                i8, &
-               &",  IOFS:", i8)
+               ",  IOFS:", i8)
          incfwd = min(Intout, Intin)
          idummy = inctim(incfwd, 0, 1, julsd, 0, jul, istim)
          IF ((istim == 1440) .AND. (incfwd/=1440)) THEN
@@ -189,7 +189,7 @@ SUBROUTINE ztsint(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Julis, Isitim, Jule, I
          CALL zfpn(Ca, Na, Cb, Nb, Cc, Nc, cdate, 9, ce, 8, Cf, Nf, path, npath)
          !     Read data from DSS file.
          CALL zrrts(Ifltab, path(1:npath), cdate, ctime, ndw, Wrkspc(36), Cunits, Ctype, iwofs, &
-               & Istat)
+               Istat)
 
          IF (Istat >= 9) GOTO 200
          IF (Istat < 4) THEN
@@ -206,7 +206,7 @@ SUBROUTINE ztsint(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Julis, Isitim, Jule, I
             WRITE(MUnit, 99006) path, Cunits, Ctype
             99006 FORMAT(//" ***** ERROR - ZTSINT;  COULD NOT RECOGNIZE DATA TYPE", /, &
                   " PATHNAME = ", &
-                  & a, /, " UNITS = ", a, "  TYPE = ", a, /)
+                  a, /, " UNITS = ", a, "  TYPE = ", a, /)
             Istat = 35
          END IF
          GOTO 100
@@ -216,10 +216,10 @@ SUBROUTINE ztsint(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Julis, Isitim, Jule, I
          IF (MLevel >= 8) WRITE(MUnit, 99007) Ctype, iflag, iwofs, Intin, ofsetw
          99007 FORMAT("  ZTSINT:  Data Type -", a, "-   Flag:", i4, /, t10, "IWOFS:", i8, ", " // &
                " INTIN:", &
-               & i8, ",   OFSETW:", f12.5)
+               i8, ",   OFSETW:", f12.5)
 
          CALL zintbk(Values, nsd, ned, juls, istime, Intout, nd, Wrkspc, ndw, julsd, Intin, &
-               & ofsetw, Istat, iflag)
+               ofsetw, Istat, iflag)
          IF (Istat >= 9) GOTO 200
 
          Nvals = ned

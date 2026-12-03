@@ -1,8 +1,12 @@
 SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kvals, Nvals, Ibdate, &
-      & Iqual, Lqual, Lqread, Cunits, Ctype, Iuhead, Kuhead, Nuhead, Inflag, Istat)
+      Iqual, Lqual, Lqread, Cunits, Ctype, Iuhead, Kuhead, Nuhead, Inflag, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
-   USE hec_zdssts_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdssts_state, ONLY: klbuff, &
+         ilbuff, &
+         buff, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -40,7 +44,7 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
    CHARACTER(20) :: cscrat
    CHARACTER(4) :: ctemp
    INTEGER :: i, iary, iblock, iday, idum, iet, iforwd, imon, imult, incblk, ist, iyr, j, k, kb, &
-         & minblk, n, nb, ndate1, ndate2, nihead, npath
+         minblk, n, nb, ndate1, ndate2, nihead, npath
    INTEGER(KIND=INT32) :: i6, idtype, iunit, jdate, jle, jls, jqual, jtime, jul
    INTEGER, DIMENSION(6) :: ibpart, iepart, ilpart
    INTEGER, EXTERNAL :: ictime, jliymd
@@ -98,7 +102,7 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
       WRITE(MUnit, 99001) Juls, Istime, cdate1, Jule, Ietime, cdate2
       99001 FORMAT(t10, "----- ENTERING ZRITSX-----", /, t5, "Starting date and time:", 3X, 2I8, 2X&
             , a, &
-            & /, t5, "Ending date and time:  ", 3X, 2I8, 2X, a)
+            /, t5, "Ending date and time:  ", 3X, 2I8, 2X, a)
       WRITE(MUnit, 99002) Cpath
       99002 FORMAT(t5, "Pathname: ", a)
       WRITE(MUnit, 99003) Kvals, Inflag
@@ -132,7 +136,7 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
       Istat = 0
       kb = KLBUFF
       CALL zreadx(Ifltab, Cpath, iihead, KIHEAD, nihead, idum, 0, n, Iuhead, Kuhead, Nuhead, BUff, &
-            & kb, nb, 2, lf)
+            kb, nb, 2, lf)
 
       lfound = lf
 
@@ -144,8 +148,8 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
 
             IF (MLevel >= 1) WRITE(MUnit, 99004) Cpath, idtype
             99004 FORMAT(/, " *****DSS*** ZRITS:  FATAL ERROR  - The Data is not", &
-                  &" Irregular-Interval Time Series", /, " Pathname: ", a, /, " Data Type:", i5, &
-                  & /)
+                  " Irregular-Interval Time Series", /, " Pathname: ", a, /, " Data Type:", i5, &
+                  /)
             Istat = 20
             GOTO 300
          ELSE
@@ -197,13 +201,13 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
 
       CALL zupath(Cpath, ibpart, iepart, ilpart, Istat)
       IF (Istat == 0) CALL zirbeg(Ifltab, Juls, Cpath(ibpart(5):iepart(5)), iyr, imon, iday, &
-            & iblock, minblk, incblk)
+            iblock, minblk, incblk)
 
       IF ((iblock <= 0) .OR. (Istat/=0)) THEN
 
          IF (MLevel >= 1) WRITE(MUnit, 99005) cpath1(1:npath)
          99005 FORMAT(" -----DSS*** ZRITS;  ERROR:  Unable to Recognize", &
-               &" Pathname as Irregular Time-Series", /, " Pathname: ", a)
+               " Pathname as Irregular Time-Series", /, " Pathname: ", a)
          Istat = 24
          GOTO 300
       ELSE
@@ -267,7 +271,7 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
          kb = KLBUFF
          !!!!!!!!!!!
          CALL zreadx(Ifltab, cpath1, iihead, KIHEAD, nihead, idum, 0, n, Iuhead, Kuhead, Nuhead, &
-               & BUff, kb, nb, 2, lf)
+               BUff, kb, nb, 2, lf)
 
          !     record not found
          IF (.NOT.lf) THEN
@@ -400,7 +404,7 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
    IF (.NOT.lfound) THEN
       IF (MLevel >= 2) WRITE(MUnit, 99009) iunit, cpath1
       99009 FORMAT(" -----DSS*** ZRITS:  Caution - Missing Block of Data;", " Unit:", i4, /, &
-            &" Pathname: ", a)
+            " Pathname: ", a)
       Nvals = 0
       Ibdate = 0
       Istat = 4
@@ -429,7 +433,7 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
          WRITE(MUnit, 99011) jls, ist, cdate1, jle, iet, cdate2, Ibdate
          99011 FORMAT(t10, "Date of first value: ", 2I8, 2X, a, /, t10, "Date of Last value:  ", &
                2I8, &
-               & 2X, a, /, t10, "Base date: ", i8, /)
+               2X, a, /, t10, "Base date: ", i8, /)
 
       END IF
    END IF
@@ -439,15 +443,15 @@ SUBROUTINE zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kva
    !     ERROR STATEMENTS
    400 IF (MLevel >= 1) WRITE(MUnit, 99012) KLBUFF, j, cpath1(1:npath)
    99012 FORMAT(/" ***** Error:  ZRITS:  Buffer size not large enough", /, &
-         &" to read the record specified", /, " Buffer size:", i6, "  Record size:", i6, /, &
-         &" Pathname: ", a, /)
+         " to read the record specified", /, " Buffer size:", i6, "  Record size:", i6, /, &
+         " Pathname: ", a, /)
    Istat = 21
    GOTO 300
 
    500 IF (MLevel >= 5) WRITE(MUnit, 99013) Nvals, Kvals, cpath1(1:npath)
    99013 FORMAT(" ***** WARNING - ZRITS;  Number of Data Found", &
-         &" Exceeds Dimension Limit - Reading Terminated *****", /, " Number Found: ", i6, &
-         &"   Dimension Limit: ", i6, /, " Pathname: ", a)
+         " Exceeds Dimension Limit - Reading Terminated *****", /, " Number Found: ", i6, &
+         "   Dimension Limit: ", i6, /, " Pathname: ", a)
    Istat = 1
    GOTO 300
 

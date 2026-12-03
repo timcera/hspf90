@@ -1,15 +1,14 @@
-
 ! Since SWMM dynamic wave routing was never finished, moved this subroutine to
 ! 'unused_by_hspf90/HRCHHYD.F90' from the original 'HRCHHYD.F90' file.
 
 SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivoldw, Idwwq, Mon, &
-      & Nxtmon, Day, Ndays, Rchno, Messu, Msgfl, Sclu, Datim, Nodex, Cnode1, Cnode2, &
-      & Cshape, Nelev, Ndmax, Ndsurc, Nponda, Nlocin, Ndwqin, Clenth, Cmann, Coff1, &
-      & Coff2, Cgeom1, Cgeom2, Cgeom3, Cgeom4, Nweir, Wnode1, Wnode2, Wtype, Woff, Wcd, &
-      & Wflap, Wec, Wcd2, Wshape, Wgeom1, Wgeom2, Wgeom3, Wgeom4, Norif, Onode1, Onode2, &
-      & Otype, Ooff, Ocd, Oflap, Orat, Oshape, Ogeom1, Ogeom2, Ogeom3, Ogeom4, Dwwqfg, &
-      & Dwwqnm, Dwwqun, Dwdeca, Hyecnt, Hywcnt, Ndinit, Cq0, Dwhead, Previn, Previn2, &
-      & Prevwq, Prevwq2, Qin, Qic, Vol, O, Ro, Ovol, Rovol, Rodwwq)
+      Nxtmon, Day, Ndays, Rchno, Messu, Msgfl, Sclu, Datim, Nodex, Cnode1, Cnode2, &
+      Cshape, Nelev, Ndmax, Ndsurc, Nponda, Nlocin, Ndwqin, Clenth, Cmann, Coff1, &
+      Coff2, Cgeom1, Cgeom2, Cgeom3, Cgeom4, Nweir, Wnode1, Wnode2, Wtype, Woff, Wcd, &
+      Wflap, Wec, Wcd2, Wshape, Wgeom1, Wgeom2, Wgeom3, Wgeom4, Norif, Onode1, Onode2, &
+      Otype, Ooff, Ocd, Oflap, Orat, Oshape, Ogeom1, Ogeom2, Ogeom3, Ogeom4, Dwwqfg, &
+      Dwwqnm, Dwwqun, Dwdeca, Hyecnt, Hywcnt, Ndinit, Cq0, Dwhead, Previn, Previn2, &
+      Prevwq, Prevwq2, Qin, Qic, Vol, O, Ro, Ovol, Rovol, Rodwwq)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    USE headers
@@ -659,31 +658,31 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
       cwq = "    WQCONC"
       IF (Dwwqfg == 0) THEN
          WRITE(Dwunit, "(A30,300(A10))") "                              ", &
-               & (ctag10(j), j = 1, Nnode), (ctag10(j), j = 1, Nnode), (ctag10(j), j = 1, Nnode)
+               (ctag10(j), j = 1, Nnode), (ctag10(j), j = 1, Nnode), (ctag10(j), j = 1, Nnode)
          WRITE(Dwunit, "(A30,300(A10))") "                              ", (coutfl, j = 1, Nnode), &
-               & (cdepth, j = 1, Nnode), (cvol, j = 1, Nnode)
+               (cdepth, j = 1, Nnode), (cvol, j = 1, Nnode)
          IF (Uunits == 1) THEN
             !           english
             cfunit = "     (cfs)"
             cdunit = "      (ft)"
             cvunit = "     (ft3)"
             WRITE(Dwunit, "(A30,300(A10))") " year  mon  day hour  min  sec", &
-                  & (cfunit, j = 1, Nnode), (cdunit, j = 1, Nnode), (cvunit, j = 1, Nnode)
+                  (cfunit, j = 1, Nnode), (cdunit, j = 1, Nnode), (cvunit, j = 1, Nnode)
          ELSE
             !           metric
             cfunit = "     (cms)"
             cdunit = "       (m)"
             cvunit = "     ( m3)"
             WRITE(Dwunit, "(A30,300(A10))") " year  mon  day hour  min  sec", &
-                  & (cfunit, j = 1, Nnode), (cdunit, j = 1, Nnode), (cvunit, j = 1, Nnode)
+                  (cfunit, j = 1, Nnode), (cdunit, j = 1, Nnode), (cvunit, j = 1, Nnode)
          END IF
       ELSE
          !         wq is on
          WRITE(Dwunit, "(A30,400(A10))") "                              ", &
-               & (ctag10(j), j = 1, Nnode), (ctag10(j), j = 1, Nnode), (ctag10(j), j = 1, Nnode), &
-               & (ctag10(j), j = 1, Nnode)
+               (ctag10(j), j = 1, Nnode), (ctag10(j), j = 1, Nnode), (ctag10(j), j = 1, Nnode), &
+               (ctag10(j), j = 1, Nnode)
          WRITE(Dwunit, "(A30,400(A10))") "                              ", (coutfl, j = 1, Nnode), &
-               & (cdepth, j = 1, Nnode), (cvol, j = 1, Nnode), (cwq, j = 1, Nnode)
+               (cdepth, j = 1, Nnode), (cvol, j = 1, Nnode), (cwq, j = 1, Nnode)
          IF (Uunits == 1) THEN
             !           english
             cfunit = "     (cfs)"
@@ -691,8 +690,8 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
             cvunit = "     (ft3)"
             cwqunit = "      " // ctag4
             WRITE(Dwunit, "(A30,400(A10))") " year  mon  day hour  min  sec", &
-                  & (cfunit, j = 1, Nnode), (cdunit, j = 1, Nnode), (cvunit, j = 1, Nnode), &
-                  & (cwqunit, j = 1, Nnode)
+                  (cfunit, j = 1, Nnode), (cdunit, j = 1, Nnode), (cvunit, j = 1, Nnode), &
+                  (cwqunit, j = 1, Nnode)
          ELSE
             !           metric
             cfunit = "     (cms)"
@@ -700,8 +699,8 @@ SUBROUTINE dwrout(Delts, Uunits, Nnode, Ncond, Dts, Dwunit, Os, Ros, Volt, Ivold
             cvunit = "     ( m3)"
             cwqunit = "      " // ctag4
             WRITE(Dwunit, "(A30,400(A10))") " year  mon  day hour  min  sec", &
-                  & (cfunit, j = 1, Nnode), (cdunit, j = 1, Nnode), (cvunit, j = 1, Nnode), &
-                  & (cwqunit, j = 1, Nnode)
+                  (cfunit, j = 1, Nnode), (cdunit, j = 1, Nnode), (cvunit, j = 1, Nnode), &
+                  (cwqunit, j = 1, Nnode)
          END IF
       END IF
    END IF

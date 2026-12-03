@@ -1,11 +1,24 @@
 SUBROUTINE zrrtsb(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Nldata, Nadata, Nvals, Values, Jqual, &
-      & Lqblok, Lqual, Jcomp, Lfound, Istat)
+      Lqblok, Lqual, Jcomp, Lfound, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
-   USE hec_zdssts_state
-   USE hec_zdssdc_state
+   USE hec_zdsskz_state, ONLY: kunit, &
+         kicomp, &
+         kiadat, &
+         kilnda, &
+         kiache, &
+         kinche
+   USE hec_zdssiz_state, ONLY: info, &
+         nppwrd
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdssts_state, ONLY: ilbuff, &
+         buff, &
+         int32
+   USE hec_zdssdc_state, ONLY: kdch, &
+         ndch, &
+         idch, &
+         idch_real, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -71,7 +84,7 @@ SUBROUTINE zrrtsb(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Nldata, Nadata, Nva
       !     Probably will never get here - a terse error message is ok
       WRITE(MUnit, 99002) Juls, Istime
       99002 FORMAT(/, " **** ERROR - ZRRTSB:  Illegal starting date/time", /, " Julian date:", i8, &
-            &"  Time:", i8, /)
+            "  Time:", i8, /)
       Istat = 15
    ELSE
 
@@ -88,16 +101,16 @@ SUBROUTINE zrrtsb(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Nldata, Nadata, Nva
          CALL juldat(Juls, 114, cdate1, n)
          CALL juldat(Julsd, 114, cdate2, n)
          WRITE(MUnit, 99003) Nstart, Nvals, Juls, Istime, Nldata, Julsd, cdate1, cdate2, Lqblok, &
-               & Lqual
+               Lqual
          99003 FORMAT(t10, "NSTART:", i5, t25, "NVALS:", i5, t40, "JULS:", i8, t55, "ISTIME:", i6, &
                /, &
-               & t10, "NLDATA:", i5, t25, "JULSD:", i8, /, t10, "JULS: ", a, t30, "JULSD: ", a, /, &
-               & t10, "Quality Read: ", l1, ",  Quality Requested:", l2)
+               t10, "NLDATA:", i5, t25, "JULSD:", i8, /, t10, "JULS: ", a, t30, "JULSD: ", a, /, &
+               t10, "Quality Read: ", l1, ",  Quality Requested:", l2)
 
          WRITE(MUnit, 99004) npos, Nldata, nread, ilim
          99004 FORMAT(t10, "---ZRRTSB Calculations:  ", "NPOS:", i5, "  NDATA:", i5, "  NREAD:", i5&
                , &
-               &"  ILIM:", i5)
+               "  ILIM:", i5)
       END IF
 
       IF (.NOT.(Lfound)) THEN

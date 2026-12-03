@@ -1,5 +1,5 @@
 SUBROUTINE dhinit(Base, Ibase, Nbase, Ih, Nh, Iprec, Isize, Iskm, Nbits, Nbytes, Nelms, Istat, &
-      & Lbase, Ldelta, Lsigdt)
+      Lbase, Ldelta, Lsigdt)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_word_state, ONLY: &
          NCpw

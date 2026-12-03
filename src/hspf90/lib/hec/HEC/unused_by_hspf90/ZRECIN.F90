@@ -167,12 +167,12 @@ SUBROUTINE zrecin(Ifltab, Iout, Ilevel, Cpath, Ibuff, Kbuff, Lfound)
             IF (jsize > 0) CALL zgtrec(Ifltab, Ibuff, jsize, INfo(NPpwrd + KIache), .FALSE.)
 
             CALL dhinfo(Ibuff, jsize, imeth, n, base, lbase, nelms, isize, idcpre, lrpeat, ldelta, &
-                  & lsigdt, ist)
+                  lsigdt, ist)
 
             IF (ldelta) THEN
                WRITE(Iout, 99018) idcpre, isize, base, lbase
                99018 FORMAT(" Precision:", i3, ";  Element Size:", i2, ";  Base:", f12.2, &
-                     &";  User set base:", l2)
+                     ";  User set base:", l2)
             END IF
 
          END IF

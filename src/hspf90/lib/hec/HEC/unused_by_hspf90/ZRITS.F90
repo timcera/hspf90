@@ -1,5 +1,5 @@
 SUBROUTINE zrits(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kvals, Nvals, Ibdate, &
-      & Cunits, Ctype, Istat)
+      Cunits, Ctype, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
@@ -38,6 +38,6 @@ SUBROUTINE zrits(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kval
    !     INTEGER IFLTAB(*), ITIMES(*)
 
    CALL zritsx(Ifltab, Cpath, Juls, Istime, Jule, Ietime, Itimes, Values, Kvals, Nvals, Ibdate, &
-         & jqual, .FALSE., lqual, Cunits, Ctype, iuhead, 0, ndum, 0, Istat)
+         jqual, .FALSE., lqual, Cunits, Ctype, iuhead, 0, ndum, 0, Istat)
 
 END SUBROUTINE zrits

@@ -49,8 +49,8 @@ SUBROUTINE itable(Tabno, Tabsub, Nvals, Uunits, Ival)
    INTEGER, DIMENSION(MXFLD) :: apos, flen, idef, imax, imin, scol
    CHARACTER(4) :: c4buf
    INTEGER :: clen, cnum, cont, cpos, errfg, headct, i, i0, ifld, initfg, iopt, ipos, j, key, &
-         & keynd, keyst, lcol, ldef, lflds, llen, lmax, lmin, lvals, messu, msgfl, nflds, &
-         & nmhdrw, nonblk, numrec, olen, omcode, retcod, sclu, sfld, sgrp, tclu
+         keynd, keyst, lcol, ldef, lflds, llen, lmax, lmin, lvals, messu, msgfl, nflds, &
+         nmhdrw, nonblk, numrec, olen, omcode, retcod, sclu, sfld, sgrp, tclu
    INTEGER, DIMENSION(1) :: clnx
    CHARACTER(1), DIMENSION(MXFLD) :: ftyp
    CHARACTER(1), DIMENSION(78, 10) :: hdrbuf
@@ -129,7 +129,7 @@ SUBROUTINE itable(Tabno, Tabsub, Nvals, Uunits, Ival)
    sgrp = tabgrp(Uunits, Tabno)
    !     write (99,*)'TCLU,SGRP',TCLU,SGRP
    CALL wmsgtx(msgfl, tclu, sgrp, nflds, scol, flen, ftyp, apos, imin, imax, idef, rmin, rmax, &
-         & rdef, nmhdrw, hdrbuf, retcod)
+         rdef, nmhdrw, hdrbuf, retcod)
    IF (flen(1) == 4) THEN
       !       1st two fields made smaller for editing in AIDE,
       !       adjust their widths and starting columns for all fields
@@ -433,8 +433,8 @@ SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
    INTEGER, DIMENSION(MXFLD) :: apos, flen, idef, imax, imin, scol
    CHARACTER(4) :: c4buf
    INTEGER :: clen, cnum, cont, cpos, deffg, epos, errfg, ewid, headct, i, i0, i10, ifld, initfg, &
-         & iopt, ipos, j, key, keynd, keyst, lcol, lflds, llen, lvals, messu, msgfl, nflds, &
-         & nmhdrw, nonblk, numrec, olen, omcode, retcod, sclu, sfld, sgrp, tclu, valset
+         iopt, ipos, j, key, keynd, keyst, lcol, lflds, llen, lvals, messu, msgfl, nflds, &
+         nmhdrw, nonblk, numrec, olen, omcode, retcod, sclu, sfld, sgrp, tclu, valset
    INTEGER, DIMENSION(1) :: clnx
    CHARACTER(1), DIMENSION(132) :: ebuf1
    CHARACTER(132) :: ebuff
@@ -462,7 +462,7 @@ SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
 
    !  + + + EXTERNALS + + +
    EXTERNAL copyc, getuci, getvec, hdmes3, omsg, omstc, omsti, omstr, pmxtfc, pmxtft, rhtstr, &
-         & wmsgtt, wmsgtx, zipr
+         wmsgtt, wmsgtx, zipr
 
    !     + + + HISTORY + + +
    !     7/2004 - pbd, add write of values as interpreted
@@ -562,7 +562,7 @@ SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
    sgrp = tabgrp(Uunits, Tabno)
    !     write (99,*)'TCLU,SGRP',TCLU,SGRP
    CALL wmsgtx(msgfl, tclu, sgrp, nflds, scol, flen, ftyp, apos, imin, imax, idef, rmin, rmax, &
-         & rdef, nmhdrw, hdrbuf, retcod)
+         rdef, nmhdrw, hdrbuf, retcod)
    IF (flen(1) == 4) THEN
       !       1st two fields made smaller for editing in AIDE,
       !       adjust their widths and starting columns for all fields
@@ -741,8 +741,7 @@ SUBROUTINE rtable(Tabno, Tabsub, Nvals, Uunits, Rval)
                      END IF
 
                      IF ((errfg == 1) .AND. (abs(Rval(ipos)) < 1.0E-30) .AND. (abs(ldef + l999) > &
-                           1.0E-5) &
-                           & ) THEN
+                           1.0E-5)) THEN
                         !               value was zero, which is out of range - use default
                         Rval(ipos) = ldef
                         deffg = 1

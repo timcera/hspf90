@@ -8,14 +8,67 @@
 SUBROUTINE pcdlin
    USE hec_die_state, ONLY: DIe
    USE hec_table_state, ONLY: LTabex
-   USE hec_pint_state
-   USE hec_pchar_state
-   USE hec_pnums_state
-   USE hec_pfiles_state
-   USE hec_plflag_state
-   USE hec_pnames_state
-   USE hec_pmenu_state
-   USE hec_pline_state
+   USE hec_pint_state, ONLY: ilinep, &
+         nf, &
+         ibf, &
+         ilf, &
+         idt, &
+         ipt, &
+         imacp, &
+         nkey, &
+         imatch, &
+         jump, &
+         ikey, &
+         itbl, &
+         imxmcp
+   USE hec_pchar_state, ONLY: imxmcp, &
+         ifunln, &
+         c133, &
+         clbufm, &
+         cline, &
+         ckblin, &
+         clinsv, &
+         cfunct, &
+         ckey, &
+         cspl
+   USE hec_pnums_state, ONLY: idsp, &
+         idig
+   USE hec_pfiles_state, ONLY: cmacfl, &
+         clogfl, &
+         cscnfl, &
+         chlpfl, &
+         lmacop, &
+         isct, &
+         imac, &
+         imen, &
+         ilog, &
+         iscn
+   USE hec_plflag_state, ONLY: &
+         lmacro, &
+         lmenu, &
+         lminus, &
+         lecho, &
+         lfun, &
+         llearn, &
+         lcmd, &
+         llog, &
+         lscn, &
+         lkblin, &
+         lmov, &
+         lpmt, &
+         lauto, &
+         lvscn, &
+         liscn, &
+         lpauz, &
+         lteach
+   USE hec_pnames_state, ONLY: cnamen, &
+         cnamac
+   USE hec_pmenu_state, ONLY: ldpmen, &
+         lrgmen
+   USE hec_pline_state, ONLY: clist, &
+         carrow, &
+         nlist, &
+         kkey
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -31,14 +84,14 @@ SUBROUTINE pcdlin
    CHARACTER(3), DIMENSION(7) :: cresp
    CHARACTER(4) :: csymb
    INTEGER :: i, ibias, icol, idummy, iend, iflevl, il, ilngth, ilstch, ipos, irow, istart, &
-         & istmac, istmen, istx, itim, iwaste, iz, j, jmxnch, n, nc, nchrs, nmatch, nmess
+         istmac, istmen, istx, itim, iwaste, iz, j, jmxnch, n, nc, nchrs, nmatch, nmess
    INTEGER, DIMENSION(20) :: ief
    INTEGER, EXTERNAL :: intgr, iscan, nindx
    LOGICAL, EXTERNAL :: lcopts
    LOGICAL :: leq, lexist, lopen, lreg, ltmp
    LOGICAL, SAVE :: lfirst, lifdon
    EXTERNAL chrlnb, chrwt, findlm, gtcopt, pdisp, pedit, pldmac, pldscn, psetfn, upcase, verase, &
-         & verasg, vmovcr, waits, wind
+         verasg, vmovcr, waits, wind
    !
    ! End of declarations
    !
@@ -573,8 +626,7 @@ SUBROUTINE pcdlin
 
          !       WRITE (IDSP,'(1X,A11,A3,2(5X,A,1X,I3))') 'MACRO      ',CRESP(1),
          WRITE(IDsp, "(1X,A11,A3,2(5X,A,1X,I2))") "MACRO      ", cresp(1), &
-               "buffer lines filled", &
-               & IMXMCP - IMacp, "available", IMacp
+               "buffer lines filled", IMXMCP - IMacp, "available", IMacp
          WRITE(IDsp, "(1X,A11,A3)") "MENU       ", cresp(2)
          WRITE(IDsp, "(1X,A11,A3)") "ECHO       ", cresp(3)
          WRITE(IDsp, "(1X,A11,A3)") "FUNCTION   ", cresp(4)
@@ -1137,9 +1189,8 @@ SUBROUTINE pcdlin
          IF (.NOT.LTabex) THEN
             WRITE(IDsp, 99012)
             99012 FORMAT(/" ERROR - MENU CAN NOT BE USED WITH INVALID TABLET"/ &
-                  &" RETURN TO JCL AND SET THE  #GIN  REGISTER TO: "/ &
-                  " 4014  S13F T18F T20F T06I" &
-                  & /)
+                  " RETURN TO JCL AND SET THE  #GIN  REGISTER TO: " &
+                  /" 4014  S13F T18F T20F T06I"/)
             GOTO 800
          END IF
 
@@ -1358,7 +1409,7 @@ SUBROUTINE pcdlin
       ilngth = ilngth - istart + 1
       ilstch = istart + ilngth - 1
       IF ((CLinsv(istart:istart) == csquot) .OR. (CLinsv(istart:istart) == cdquot) .OR. &
-            & (CLinsv(ilstch:ilstch) == csquot) .OR. (CLinsv(ilstch:ilstch) == cdquot)) THEN
+            (CLinsv(ilstch:ilstch) == csquot) .OR. (CLinsv(ilstch:ilstch) == cdquot)) THEN
          IF (CLinsv(istart:istart)/=CLinsv(ilstch:ilstch)) THEN
             WRITE(IDsp, *) " MISMATCHED QUOTE ERROR"
             GOTO 900
@@ -1369,8 +1420,7 @@ SUBROUTINE pcdlin
       IF (ilngth > IFUNLN) THEN
          WRITE(IDsp, 99018) IFUNLN, ilngth
          99018 FORMAT(" FUNCTION DEFINITION MUST NOT BE GREATER THAN", i3, &
-               " CHARACTERS;  Length:", &
-               & i4)
+               " CHARACTERS;  Length:", i4)
          GOTO 900
       END IF
    END IF

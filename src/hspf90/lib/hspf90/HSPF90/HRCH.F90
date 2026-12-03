@@ -80,7 +80,7 @@ SUBROUTINE prchre(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ", 132("+"), /, " PROCESSING RCHRES NO:", i4, "     TIME STEP(DELT):", i5, &
-            &"  MINS")
+            "  MINS")
    END IF
 
    !     minimum size of osv for this operation
@@ -533,7 +533,7 @@ SUBROUTINE rchres(Stivl, Width, Fstcal)
 
    !  + + + EXTERNALS + + +
    EXTERNAL acidph, adcalc, addtim, cons, gqual, htrch, hydr, hyirst, rbarot, rprint, rptot, &
-         & rqual, sedtrn, specl, upquan
+         rqual, sedtrn, specl, upquan
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -552,7 +552,7 @@ SUBROUTINE rchres(Stivl, Width, Fstcal)
       SPivl = SPivl + 1
       !       increment time and set time-related flags
       CALL addtim(idelt, NDay, PIvl, PYrend, DAtim, PIvlno, NDays, NXtmon, HRfg, DAyfg, EDayfg, &
-            & EMonfg, EPyrfg)
+            EMonfg, EPyrfg)
       !       hour and day flags are always set on in first interval, to
       !       force calculation of intermittently computed values
       IF (STfg == 1) THEN
@@ -564,7 +564,7 @@ SUBROUTINE rchres(Stivl, Width, Fstcal)
 
       !         special actions are being taken and there is at least one left
       IF (SPafp > 0 .AND. SPafp <= SPaknd) CALL specl(optyp, RChno, SPaknd, SPopno, DAtim, MEssu, &
-            & MSgfl, SPivl, SPout, SPnund, SPafp)
+            MSgfl, SPivl, SPout, SPnund, SPafp)
 
       !       perform the simulation
       IF (HYdrfg == 1 .OR. HYdrfg == 2) CALL hydr
@@ -972,7 +972,7 @@ SUBROUTINE rchprt(Unitfg, Lev, Printu, Binu)
             END IF
             !             section plank produces output at this level
             IF (lprtu > 0 .OR. lbinu > 0) CALL plkprt(Lev, lprtu, facta, factb, fluxid, Unitfg, &
-                  & lbinu)
+                  lbinu)
 
             IF (PHfg == 1) THEN
                !             section phcarb is active
@@ -988,7 +988,7 @@ SUBROUTINE rchprt(Unitfg, Lev, Printu, Binu)
                END IF
                !               section phcarb produces printout at this level
                IF (lprtu > 0 .OR. lbinu > 0) CALL phprt(Lev, lprtu, facta, factb, fluxid, Unitfg, &
-                     & lbinu)
+                     lbinu)
             END IF
          END IF
       END IF
@@ -1192,7 +1192,7 @@ SUBROUTINE rprint
                !     + + + OUTPUT FORMATS + + +
                99001 FORMAT("1", //, " REACH/MIXED-RESERVOIR NO.", i4, 6X, 20X, 5A4, 6X, &
                      "REPORT FOR", &
-                     & i4, " INTERVALS ENDING ", i4, "/", i2, "/", i2, " ", i2, ":", i2)
+                     i4, " INTERVALS ENDING ", i4, "/", i2, "/", i2, " ", i2, ":", i2)
             END IF
             CALL rchprt(unitfg, i2, printu, binu)
          END IF
@@ -1203,7 +1203,7 @@ SUBROUTINE rprint
                IF (printu > 0 .AND. RChpfg <= 3) THEN
                   WRITE(printu, 99002) RChno, RChid, (DAtim(j), j = 1, 3)
                   99002 FORMAT("1", //, " REACH/MIXED-RESERVOIR NO.", i4, 6X, 20X, 5A4, 30X, &
-                        &"REPORT FOR DAY ", i4, "/", i2, "/", i2)
+                        "REPORT FOR DAY ", i4, "/", i2, "/", i2)
                END IF
                CALL rchprt(unitfg, i3, printu, binu)
             END IF
@@ -1214,7 +1214,7 @@ SUBROUTINE rprint
                   IF (printu > 0 .AND. RChpfg <= 4) THEN
                      WRITE(printu, 99003) RChno, RChid, (DAtim(j), j = 1, 2)
                      99003 FORMAT("1", //, " REACH/MIXED-RESERVOIR NO.", i4, 6X, 20X, 5A4, 31X, &
-                           &"REPORT FOR MONTH ", i4, "/", i2)
+                           "REPORT FOR MONTH ", i4, "/", i2)
                   END IF
                   CALL rchprt(unitfg, i4, printu, binu)
                END IF
@@ -1224,7 +1224,7 @@ SUBROUTINE rprint
                   IF (printu > 0 .AND. RChpfg <= 5) THEN
                      WRITE(printu, 99004) RChno, RChid, (DAtim(j), j = 1, 2)
                      99004 FORMAT("1", //, " REACH/MIXED-RESERVOIR NO.", i4, 6X, 20X, 5A4, 16X, &
-                           &"REPORT FOR PRINTOUT YEAR ENDING ", i4, "/", i2)
+                           "REPORT FOR PRINTOUT YEAR ENDING ", i4, "/", i2)
                   END IF
                   CALL rchprt(unitfg, i5, printu, binu)
                END IF

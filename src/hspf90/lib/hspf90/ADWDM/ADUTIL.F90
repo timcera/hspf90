@@ -1,7 +1,8 @@
 !
 
 SUBROUTINE zstcma(icmd, iav)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zcmdav, &
+         zcmdst
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -44,7 +45,27 @@ END SUBROUTINE zstcma
 
 
 SUBROUTINE zscini
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zret, &
+         zescst, &
+         zb2len, &
+         zclen, &
+         zcwid, &
+         zmnlen, &
+         zmslen, &
+         zwn2id, &
+         zmnsav, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zwldfl, &
+         zwldli, &
+         zmntxt, &
+         zb2n, &
+         zb3n, &
+         zmnnli, &
+         zmncsl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

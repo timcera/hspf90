@@ -1,13 +1,8 @@
 MODULE hspf_scratch_cwork
    USE hspf_scratch_state, ONLY: &
-         asvec => s_cwork_asvec, &
-         wrkspa => s_cwork_wrkspa, &
-         maxosv, &
-         mxcat, &
-         mxcusr, &
-         mxexit
+         wrkspa => s_cwork_wrkspa
    IMPLICIT NONE(TYPE, EXTERNAL)
    PRIVATE
    PUBLIC :: &
-         & asvec, wrkspa, maxosv, mxcat, mxcusr, mxexit
+         wrkspa
 END MODULE hspf_scratch_cwork

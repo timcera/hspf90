@@ -1,5 +1,5 @@
 SUBROUTINE endexg(Infg, Xcount, Xgrpno, Grpno, Xdelt, Messu, Msgfl, Sclu, Ecount, Wcount, Exgtab, &
-      & Exfg)
+      Exfg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -78,7 +78,7 @@ END SUBROUTINE endexg
 
 
 SUBROUTINE ending(Infg, Exfg, Icount, Xcount, Grpno, Xgrpno, Opno, Ndelt, Xdelt, Messu, Msgfl, &
-      & Sclu, Outlev, Ecount, Wcount, Grptab, Exgtab)
+      Sclu, Outlev, Ecount, Wcount, Grptab, Exgtab)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -169,7 +169,7 @@ SUBROUTINE ending(Infg, Exfg, Icount, Xcount, Grpno, Xgrpno, Opno, Ndelt, Xdelt,
             CALL pmxtft(Msgfl, Messu, Sclu, sgrp)
          END IF
          CALL endexg(Infg, Xcount, Xgrpno, Grpno, Xdelt, Messu, Msgfl, Sclu, Ecount, Wcount, &
-               & Exgtab, Exfg)
+               Exgtab, Exfg)
       END IF
    END IF
 
@@ -177,7 +177,7 @@ END SUBROUTINE ending
 
 
 SUBROUTINE globlk(Messu, Msgfl, Updfil, Ecount, Sedat, Sdatim, Edatim, Runmin, Outlev, Spout, &
-      & Resmfg, Runfg, Emfg, Rninfo, Ihmfg)
+      Resmfg, Runfg, Emfg, Rninfo, Ihmfg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -242,7 +242,7 @@ SUBROUTINE globlk(Messu, Msgfl, Updfil, Ecount, Sedat, Sdatim, Edatim, Runmin, O
 
    !  + + + EXTERNALS + + +
    EXTERNAL copyi, diftim, endate, getse, getuci, hdmes2, omsg, omstc, omsti, pmxtfc, pmxtfi, &
-         & pmxtft, stdate, zipi
+         pmxtft, stdate, zipi
 
    !     + + + HISTORY + + +
    !     05/06/2004  BRB added IHMFG to allow no data range checking for WDM datasets
@@ -536,7 +536,7 @@ SUBROUTINE mslkbk(Outlev, Messu, Msgfl, Maxmlk, Ecount, Mslinx, Nmltbs)
    CHARACTER(12) :: chstr, maskwd, txt
    CHARACTER(1), DIMENSION(12) :: chstr1
    INTEGER :: clen, cont, errint, i, i0, i1, i12, i3, initfg, iopt, j, key, keynd, keyst, ktyp, &
-         & mtabs, n, numbr, openfg, openno, sclu, sgrp, tabno
+         mtabs, n, numbr, openfg, openno, sclu, sgrp, tabno
    CHARACTER(80) :: ucibf
    CHARACTER(1), DIMENSION(80) :: ucibf1
 
@@ -789,7 +789,7 @@ SUBROUTINE mdatbk(Keyst, Keynd, Outlev, Messu, Msgfl, Maxmdt, Ecount, Mdtinx, Nm
    CHARACTER(12) :: chstr, kwdlib, txt
    CHARACTER(1), DIMENSION(12) :: chstr1
    INTEGER :: clen, cont, errint, i, i0, i1, i12, i3, initfg, iopt, ityp, j, key, mtabs, n, numbr, &
-         & openfg, openno, sclu, sgrp, tabno
+         openfg, openno, sclu, sgrp, tabno
    CHARACTER(80) :: ucibf
 
    !  + + + EQUIVALENCES + + +
@@ -997,7 +997,7 @@ END SUBROUTINE mdatbk
 
 
 SUBROUTINE newexg(Exfg, Messu, Msgfl, Sclu, Xgrpno, Infg, Grpno, Hrmin, Nivls, Ivllib, Runmin, &
-      & Ecount, Xcount, Xdelt)
+      Ecount, Xcount, Xdelt)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1101,7 +1101,7 @@ END SUBROUTINE newexg
 
 
 SUBROUTINE newing(Infg, Exfg, Messu, Msgfl, Sclu, Grpno, Xgrpno, Outlev, Hrmin, Nivls, Ivllib, &
-      & Runmin, Ecount, Icount, Ndelt, Xcount, Xdelt)
+      Runmin, Ecount, Icount, Ndelt, Xcount, Xdelt)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1187,7 +1187,7 @@ SUBROUTINE newing(Infg, Exfg, Messu, Msgfl, Sclu, Grpno, Xgrpno, Outlev, Hrmin, 
       END IF
       !       check properties of this exgroup
       CALL newexg(Exfg, Messu, Msgfl, Sclu, Xgrpno, Infg, Grpno, Hrmin, Nivls, Ivllib, Runmin, &
-            & Ecount, Xcount, Xdelt)
+            Ecount, Xcount, Xdelt)
    END IF
 
    !     check the time interval supplied for this ingroup
@@ -1215,8 +1215,8 @@ END SUBROUTINE newing
 
 
 SUBROUTINE newopn(Optstr, Optno, Messu, Msgfl, Sclu, Infg, Exfg, Outlev, Hrmin, Nivls, Ivllib, &
-      & Runmin, Kwdno, Mentry, Maxopn, Opno, Ecount, Grpno, Xgrpno, Icount, Xcount, &
-      & Ndelt, Xdelt, Wcount, Opntab, Grptab, Exgtab)
+      Runmin, Kwdno, Mentry, Maxopn, Opno, Ecount, Grpno, Xgrpno, Icount, Xcount, &
+      Ndelt, Xdelt, Wcount, Opntab, Grptab, Exgtab)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1329,7 +1329,7 @@ SUBROUTINE newopn(Optstr, Optno, Messu, Msgfl, Sclu, Infg, Exfg, Outlev, Hrmin, 
          CALL pmxtft(Msgfl, Messu, Sclu, sgrp)
       END IF
       CALL newing(Infg, Exfg, Messu, Msgfl, Sclu, Grpno, Xgrpno, Outlev, Hrmin, Nivls, Ivllib, &
-            & Runmin, Ecount, Icount, Ndelt, Xcount, Xdelt)
+            Runmin, Ecount, Icount, Ndelt, Xcount, Xdelt)
       !       operation is in a user-specified ingroup
    ELSE IF (Hrmin(1)/=0 .OR. Hrmin(2)/=0) THEN
       !         warning - because opn is in a user specified ingroup, hspf
@@ -1413,7 +1413,7 @@ END SUBROUTINE newopn
 
 
 SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, Nkwopr, Kwdopr, &
-      & Wcount, Ecount, Exgtab, Grptab, Opntab, Nxgrps, Ngrps, Nopns)
+      Wcount, Ecount, Exgtab, Grptab, Opntab, Nxgrps, Ngrps, Nopns)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1470,8 +1470,8 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
    CHARACTER(20) :: chstr
    CHARACTER(1), DIMENSION(20) :: chstr1
    INTEGER :: clen, cont, errint, exfg, grpno, i, i0, i1, i12, i20, icount, infg, initfg, iopt, &
-         & ityp, j, key, keynd, keyst, kwdno, mentry, ndelt, opno, optno, sclu, sgrp, xcount, &
-         & xdelt, xgrpno
+         ityp, j, key, keynd, keyst, kwdno, mentry, ndelt, opno, optno, sclu, sgrp, xcount, &
+         xdelt, xgrpno
    INTEGER, DIMENSION(2) :: hrmin
    INTEGER, DIMENSION(1) :: itmp
    CHARACTER(80) :: ucibf
@@ -1489,7 +1489,7 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
 
    !  + + + EXTERNALS + + +
    EXTERNAL dumper, endexg, ending, getend, getse, getuci, hdmes2, newexg, newing, newopn, omsg, &
-         & omstc, pmxtfc, pmxtft, wmsgtt
+         omstc, pmxtfc, pmxtft, wmsgtt
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -1584,7 +1584,7 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
          CALL omsg(Messu, Msgfl, sclu, sgrp, Wcount(1))
          !           check and remember details for this exgroup
          CALL newexg(exfg, Messu, Msgfl, sclu, xgrpno, infg, grpno, hrmin, Nivls, Ivllib, Runmin, &
-               & Ecount, xcount, xdelt)
+               Ecount, xcount, xdelt)
          exfg = 1
       ELSE IF (ucibf(5:12) == cing) THEN
          !           ingroup
@@ -1594,7 +1594,7 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
             CALL pmxtft(Msgfl, Messu, sclu, sgrp)
          END IF
          CALL newing(infg, exfg, Messu, Msgfl, sclu, grpno, xgrpno, Outlev, hrmin, Nivls, Ivllib, &
-               & Runmin, Ecount, icount, ndelt, xcount, xdelt)
+               Runmin, Ecount, icount, ndelt, xcount, xdelt)
          infg = 1
       ELSE
          !           test third (operation) field
@@ -1610,8 +1610,8 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
                CALL pmxtfc(Msgfl, Messu, sclu, sgrp, i1, itmp, ucibf1(7))
             END IF
             CALL newopn(chstr, optno, Messu, Msgfl, sclu, infg, exfg, Outlev, hrmin, Nivls, &
-                  & Ivllib, Runmin, kwdno, mentry, Maxopn, opno, Ecount, grpno, xgrpno, &
-                  & icount, xcount, ndelt, xdelt, Wcount, Opntab, Grptab, Exgtab)
+                  Ivllib, Runmin, kwdno, mentry, Maxopn, opno, Ecount, grpno, xgrpno, &
+                  icount, xcount, ndelt, xdelt, Wcount, Opntab, Grptab, Exgtab)
             !             no keyword was recognized - check whether we have a
             !             delimiter
             !             first (exgroup) field
@@ -1633,7 +1633,7 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
                   CALL omsg(Messu, Msgfl, sclu, sgrp, Ecount)
                ELSE
                   CALL endexg(infg, xcount, xgrpno, grpno, xdelt, Messu, Msgfl, sclu, Ecount, &
-                        & Wcount, Exgtab, exfg)
+                        Wcount, Exgtab, exfg)
                END IF
             ELSE
                !                 error - delimiter is invalid - ignored
@@ -1651,7 +1651,7 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
                   99004 FORMAT(/, " FOUND END INGROUP")
                END IF
                CALL ending(infg, exfg, icount, xcount, grpno, xgrpno, opno, ndelt, xdelt, Messu, &
-                     & Msgfl, sclu, Outlev, Ecount, Wcount, Grptab, Exgtab)
+                     Msgfl, sclu, Outlev, Ecount, Wcount, Grptab, Exgtab)
             ELSE
                !                 error - delimiter is invalid - ignored
                chstr = ucibf(1:12)
@@ -1679,7 +1679,7 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
             99005 FORMAT(" GENERATED END INGROUP")
          END IF
          CALL ending(infg, exfg, icount, xcount, grpno, xgrpno, opno, ndelt, xdelt, Messu, Msgfl, &
-               & sclu, Outlev, Ecount, Wcount, Grptab, Exgtab)
+               sclu, Outlev, Ecount, Wcount, Grptab, Exgtab)
       END IF
       IF (exfg/=0) THEN
          IF (Outlev > 4) THEN
@@ -1687,7 +1687,7 @@ SUBROUTINE seqblk(Messu, Msgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, N
             99006 FORMAT(" GENERATED END EXGROUP")
          END IF
          CALL endexg(infg, xcount, xgrpno, grpno, xdelt, Messu, Msgfl, sclu, Ecount, Wcount, &
-               & Exgtab, exfg)
+               Exgtab, exfg)
       END IF
       Nxgrps = xgrpno
       Ngrps = grpno
@@ -1796,7 +1796,7 @@ SUBROUTINE tabblk(Keyst, Keynd, Outlev, Messu, Msgfl, Maxftb, Ecount, Tabinx, Nf
    CHARACTER(15) :: chstr
    CHARACTER(1), DIMENSION(15) :: chstr1
    INTEGER :: clen, cont, i, i0, i1, i6, initfg, iopt, ityp, j, key, mtabs, n, numbr, openfg, &
-         & openno, sclu, sgrp, tabno
+         openno, sclu, sgrp, tabno
    CHARACTER(6) :: kwdlib
    CHARACTER(80) :: ucibf
 

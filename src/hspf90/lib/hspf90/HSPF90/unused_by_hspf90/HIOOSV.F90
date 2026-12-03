@@ -42,6 +42,7 @@ SUBROUTINE gtosvi(Record, Offset, Ival)
 
 END SUBROUTINE gtosvi
 
+
 ! SUBROUTINE ptosvi was moved from '../HIOOSV.F90'
 SUBROUTINE ptosvi(Record, Offset, Ival)
    USE hspf_osv_state, ONLY: &
@@ -85,6 +86,7 @@ SUBROUTINE ptosvi(Record, Offset, Ival)
    OSvm(Offset, Record) = Ival
 
 END SUBROUTINE ptosvi
+
 
 ! SUBROUTINE gtosvr was moved from '../HIOOSV.F90'
 SUBROUTINE gtosvr(Record, Offset, Rval)
@@ -135,6 +137,7 @@ SUBROUTINE gtosvr(Record, Offset, Rval)
    Rval = r
 
 END SUBROUTINE gtosvr
+
 
 ! SUBROUTINE ptosvr was moved from '../HIOOSV.F90'
 SUBROUTINE ptosvr(Record, Offset, Rval)

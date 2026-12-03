@@ -204,7 +204,7 @@ SUBROUTINE pdispl(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: blnk1, clen, col, cont, fore, i, i1, i1440, i15, i2, i4, i6, initfg, j, k, mo, nb4, &
-         & nd, nd28, nd4, osvknd, osvkst, osvrec, sclu, sgrp, subb, y, zeroc
+         nd, nd28, nd4, osvknd, osvkst, osvrec, sclu, sgrp, subb, y, zeroc
    CHARACTER(80) :: chstr
    CHARACTER(1), DIMENSION(80) :: chstr1
    INTEGER, DIMENSION(16) :: fmt11
@@ -256,8 +256,7 @@ SUBROUTINE pdispl(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
       ! + + + OUTPUT FORMATS + + +
       99008 FORMAT(/, " ", 132("+"), /, " PROCESSING DISPLY OPERATION NO.", i5, &
-            "  TIME INTERVAL", i5, &
-            &" MINS")
+            "  TIME INTERVAL", i5, " MINS")
    END IF
 
    ! get keyword and other strings
@@ -593,7 +592,7 @@ SUBROUTINE pgener(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
       ! + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ", 132("+"), /, " PROCESSING INPUT FOR TRANSGENERATION OPERATION NO.", i5, &
-            &"  TIME INTERVAL=", i5, " MINS")
+            "  TIME INTERVAL=", i5, " MINS")
    END IF
 
    ! place information into osv
@@ -882,7 +881,7 @@ SUBROUTINE ppltgn(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
    CHARACTER(80) :: chstr
    CHARACTER(1), DIMENSION(80) :: chstr1
    INTEGER :: clen, cont, i, i1, i2, i4, i6, initfg, n, osvknd, osvkst, osvrec, plvx, sclu, sgrp, &
-         & trncod
+         trncod
    CHARACTER(1), DIMENSION(24) :: kwdlb1
    CHARACTER(4), DIMENSION(6) :: kwdlib
 
@@ -1065,7 +1064,7 @@ SUBROUTINE ppltgn(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    ! write header for feq dtsf format
    IF (TYpefg == 2 .OR. TYpefg == 4) CALL hedtsf(PLotfl, Ndelt, Ndamon, GLabl, NMn, CUvdat, Sdatim,&
-         & Edatim, TYpefg, CUrrec)
+         Edatim, TYpefg, CUrrec)
 
    ! write the osv to disc and record the keys in opntab
    osvkst = Osvkey + 1
@@ -1123,7 +1122,7 @@ SUBROUTINE hedtsf(Plotfl, Ndelt, Ndamon, Glabl, Nmn, Cuvdat, Sdatim, Edatim, Typ
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: ctime, dum1, dum2, dum3, dum4, dum5, dum6, dum7, dum8, dy, hr, i, len, llen, mi, mo, &
-         & n, nhead, nstep, sc, yr
+         n, nhead, nstep, sc, yr
    REAL(KIND=REAL64) :: dyfrac, ejtime, njtime, sjtime
    INTEGER, DIMENSION(106) :: irec
    CHARACTER(64) :: lfile
@@ -1225,7 +1224,7 @@ SUBROUTINE hedtsf(Plotfl, Ndelt, Ndamon, Glabl, Nmn, Cuvdat, Sdatim, Edatim, Typ
    ELSE
       Currec = Nmn + 5
       WRITE(Plotfl, REC=Currec) -sjtime, dyfrac, (nulsdt(i), i = 1, 3), ejtime, &
-            & (irec(i), i = 10, len)
+            (irec(i), i = 10, len)
    END IF
 
    ! write two days of zero flows for null event

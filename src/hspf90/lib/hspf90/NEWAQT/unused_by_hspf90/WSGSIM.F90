@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wsgsim(Messfl, Wdmsfl, Mxsen, Ucipth, Sctrid, Uedfg, Sactiv, Unsave, Jstsav, Tmpnam, &
-      & Emfg)
+      Emfg)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    !
@@ -24,13 +24,13 @@ SUBROUTINE wsgsim(Messfl, Wdmsfl, Mxsen, Ucipth, Sctrid, Uedfg, Sactiv, Unsave, 
    CHARACTER(8) :: cgname, string
    INTEGER, DIMENSION(15), SAVE :: files
    INTEGER :: found, i, i0, i1, i3, i4, i64, i8, idum, ilen, ipos, j, k, nsen, nucis, resp, sclu, &
-         & sgrp, stline, tmpsen
+         sgrp, stline, tmpsen
    CHARACTER(8), DIMENSION(1) :: pthnam
    CHARACTER(1), DIMENSION(8 * MXTS) :: strin1
    INTEGER, DIMENSION(MXTS) :: uciext
    CHARACTER(8), DIMENSION(MXTS) :: usennm
    EXTERNAL carvar, cvarar, ggtgla, ggtglv, gstglv, prntxt, qresp, scompu, ssacti, sscopy, ssdele, &
-         & ssmodi, sssave, stspec, ucimod, zquiet
+         ssmodi, sssave, stspec, ucimod, zquiet
    !
    ! End of declarations
    !
@@ -173,7 +173,7 @@ SUBROUTINE wsgsim(Messfl, Wdmsfl, Mxsen, Ucipth, Sctrid, Uedfg, Sactiv, Unsave, 
          !           something to copy
          stline = 2
          CALL sscopy(Messfl, sclu, Mxsen, MXTS, stline, Sactiv, Unsave, Jstsav, nsen, nucis, &
-               & usennm, Tmpnam)
+               usennm, Tmpnam)
       ELSE
          !           nothing to copy
          sgrp = 60
@@ -222,7 +222,7 @@ SUBROUTINE wsgsim(Messfl, Wdmsfl, Mxsen, Ucipth, Sctrid, Uedfg, Sactiv, Unsave, 
       !           at least one scenario exists, go ahead
       stline = 2
       CALL ssacti(Messfl, sclu, Mxsen, Wdmsfl, Ucipth, stline, nucis, usennm, Sactiv, Jstsav, &
-            & files)
+            files)
    ELSE
       !           no scenarios exist, tell user somethings wrong
       sgrp = 14
@@ -289,7 +289,7 @@ END SUBROUTINE wsgsim
 
 
 SUBROUTINE ssacti(Messfl, Sclu, Mxsen, Wdmsfl, Ucipth, Stline, Nsen, Sennam, Sactiv, Jstsav, &
-      & Files)
+      Files)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -390,7 +390,7 @@ SUBROUTINE ssacti(Messfl, Sclu, Mxsen, Wdmsfl, Ucipth, Stline, Nsen, Sennam, Sac
          !         user wants to continue, read current scenario
          isen = resp
          CALL ssread(Messfl, Sclu, Wdmsfl, Ucipth, Stline, pthnam, isen, Sennam(isen), Sactiv, &
-               & Jstsav, emfg, Files)
+               Jstsav, emfg, Files)
       END IF
    END IF
 
@@ -518,7 +518,7 @@ END SUBROUTINE ssdele
 
 
 SUBROUTINE sscopy(Messfl, Sclu, Mxsen, Mxts, Stline, Sactiv, Unsave, Jstsav, Nsen, Nucis, Usennm, &
-      & Tmpnam)
+      Tmpnam)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -549,7 +549,7 @@ SUBROUTINE sscopy(Messfl, Sclu, Mxsen, Mxts, Stline, Sactiv, Unsave, Jstsav, Nse
    CHARACTER(4) :: wdid
    INTEGER :: sactiv_local
    EXTERNAL carvar, copscn, cvarar, prntxt, q1edit, q1init, qgetct, qgeti, qsetct, qseti, qupcas, &
-         & tsdsm, tsespc, wid2ua, wua2id, zipc, zstadd, zstcma
+         tsdsm, tsespc, wid2ua, wua2id, zipc, zstadd, zstcma
    !
    ! End of declarations
    !
@@ -924,7 +924,7 @@ END SUBROUTINE scompu
 
 
 SUBROUTINE ssread(Messfl, Sclu, Wdmsfl, Ucipth, Stline, Pthnam, Isen, Sennam, Sactiv, Jstsav, &
-      & Emfg, Files)
+      Emfg, Files)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

@@ -1,5 +1,10 @@
 SUBROUTINE setpst(Messu, Msgfl, Supfil, Outlev, Ecount)
-   USE hspf_pest_state
+   USE hspf_pest_state, ONLY: maxnum, &
+         maxvec, &
+         used, &
+         num, &
+         id, &
+         supvar
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -86,7 +91,7 @@ SUBROUTINE setpst(Messu, Msgfl, Supfil, Outlev, Ecount)
             !     + + + OUTPUT FORMATS + + +
             99001 FORMAT("   Begin processing supplemental ID", i5, " into position", i5, &
                   " with ", i5, &
-                  &" values")
+                  " values")
          END IF
          IF (NUm(USed) > MAXNUM) THEN
             !             too many entries in array
@@ -158,7 +163,10 @@ END SUBROUTINE setpst
 
 
 SUBROUTINE getvec(Messu, Msgfl, Nvals, Ipos, Outlev, Inbuff, Rval, Ecount, Valset)
-   USE hspf_pest_state
+   USE hspf_pest_state, ONLY: used, &
+         num, &
+         id, &
+         supvar
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -274,7 +282,7 @@ SUBROUTINE getvec(Messu, Msgfl, Nvals, Ipos, Outlev, Inbuff, Rval, Ecount, Valse
             !           about to replace message
             WRITE(Messu, 99007) NUm(iind), Ipos + 1, Nvals
             99007 FORMAT("     About to update", i5, " values beginning at", i5, &
-                  &" internal array size is", i5)
+                  " internal array size is", i5)
          END IF
 
          IF (Nvals/=NUm(iind) + Ipos - 1) THEN

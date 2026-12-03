@@ -162,7 +162,7 @@ SUBROUTINE inbca(messfl, wdmfl, fe, dsn, abval, kndx, index, abndx, abname, retc
 
    !     + + + OUTPUT FORMATS + + +
    99001 FORMAT(//, 2X, "DSN", i6, ":    adding basin characteristics ", "attributes", //, 2X, &
-         &"              Name    Value")
+         "              Name    Value")
 
    !     add basin characteristics attributes
    retc = 0
@@ -241,7 +241,7 @@ SUBROUTINE insvtb(messfl, wdmfl, dsn, mxcol, mxrow, trbuff, retc)
    retc = 0
    !     add table template to data set
    CALL wdtbtm(messfl, mfid, tbclu, tbgrp, wdmfl, dsn, tabid, npt, tfld, tnum, ttyp, tlen, tcol, &
-         & tspa, tnam, tgrppt, afld, anum, atyp, alen, acol, aspa, aclu, agrp, ret)
+         tspa, tnam, tgrppt, afld, anum, atyp, alen, acol, aspa, aclu, agrp, ret)
    IF (ret/=0) THEN
       !       problem adding template
       retc = ret
@@ -249,12 +249,12 @@ SUBROUTINE insvtb(messfl, wdmfl, dsn, mxcol, mxrow, trbuff, retc)
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(1X, "in insvtb, after call to wdtbtm", /, 1X, "         ", i5, " = dsn", /, 1X, &
-            &"         ", i5, " = wdmfl", /, 1X, "         ", i5, " = tabid", /, 1X, &
+            "         ", i5, " = wdmfl", /, 1X, "         ", i5, " = tabid", /, 1X, &
             "         ", &
-            & i5, " = npt")
+            i5, " = npt")
       WRITE(99, 99002) messfl, mfid, tbclu, tbgrp
       99002 FORMAT(1X, "         ", i5, " = messfl", /, 1X, "         ", 2A1, "= mfid"/, 1X, &
-            &"         ", i5, " = tbclu", /, 1X, "         ", i5, " = tbgrp")
+            "         ", i5, " = tbclu", /, 1X, "         ", i5, " = tbgrp")
       WRITE(99, 99003) retc
       99003 FORMAT(1X, "         ", i5, " = retc")
    ELSE
@@ -315,7 +315,7 @@ SUBROUTINE inrdst(messfl, lpth, pthnam, flag, sta, dsn)
 
    !     + + + DATA INITIALZATIONS + + +
    DATA sclu, sgrp, maxl, scnin, scnic, iwrt, cnum, clen, justl/104, 5, 1, 1, -1, 1, 2, 15, 5, &
-         & 1/
+         1/
    DATA kount/0/
 
    !     + + + END SPECIFICATIONS + + +

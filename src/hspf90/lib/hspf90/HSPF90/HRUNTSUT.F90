@@ -1,5 +1,58 @@
 SUBROUTINE gpdump(Ky, Gpflag, Width, Delt)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         amode, &
+         ncomps, &
+         volcod, &
+         file, &
+         deltat, &
+         frec, &
+         lrec, &
+         compr, &
+         totcom, &
+         fmtcls, &
+         begyr, &
+         tendr, &
+         lgap, &
+         tgap, &
+         gapval, &
+         ltrnfg, &
+         votsb, &
+         volfrm, &
+         votfrm, &
+         bcwbti, &
+         bcwnov, &
+         inpstr, &
+         year, &
+         mo, &
+         day, &
+         lpyrfg, &
+         nrem, &
+         tyrend, &
+         frmtim, &
+         tzero, &
+         tlast, &
+         ucnt, &
+         zcnt, &
+         vopadr, &
+         offset, &
+         stkind, &
+         sttran, &
+         inmode, &
+         a, &
+         b, &
+         pvar, &
+         svol, &
+         snum, &
+         sgrpn, &
+         smemn, &
+         smemsb, &
+         aratio, &
+         tvol, &
+         tnum, &
+         tgrpn, &
+         tmemn, &
+         tmemsb, &
+         messu
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -56,9 +109,9 @@ SUBROUTINE gpdump(Ky, Gpflag, Width, Delt)
    !     write the instruction
 
    WRITE(MEssu, 99003) AMode, NComps, VOlcod, FIle, DEltat, FRec, LRec, COmpr, TOtcom, FMtcls, &
-         & BEgyr, TEndr, LGap, TGap, GApval, LTrnfg, VOtsb, VOlfrm, VOtfrm, BCwbti, &
-         & BCwnov, INpstr, YEar, MO, DAy, LPyrfg, NRem, TYrend, FRmtim, TZero, TLast, &
-         & UCnt, ZCnt
+         BEgyr, TEndr, LGap, TGap, GApval, LTrnfg, VOtsb, VOlfrm, VOtfrm, BCwbti, &
+         BCwnov, INpstr, YEar, MO, DAy, LPyrfg, NRem, TYrend, FRmtim, TZero, TLast, &
+         UCnt, ZCnt
    99003 FORMAT(1X, 10I10, /, 1X, 4I10, 1PE10.3, 5I10, /, 1X, 10I10, /1X, 3I10)
 
    WRITE(MEssu, 99004)(VOpadr(j), j = 1, NComps)
@@ -102,7 +155,13 @@ END SUBROUTINE gpdump
 !     4.1.05
 
 SUBROUTINE inmod(Place)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: ncomps, &
+         vopadr, &
+         inmode, &
+         xvar, &
+         testfg, &
+         messu, &
+         pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -224,7 +283,23 @@ END SUBROUTINE ltran
 !     4.1.08
 
 SUBROUTINE movrow(Srow, Trow, Stivl, Width)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         inpstr, &
+         year, &
+         tyrend, &
+         stkind, &
+         sttran, &
+         inmode, &
+         a, &
+         b, &
+         pvar, &
+         testfg, &
+         undef, &
+         msgfl, &
+         messu, &
+         knt, &
+         pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -277,7 +352,7 @@ SUBROUTINE movrow(Srow, Trow, Stivl, Width)
       99001 FORMAT(/, " ENTERING MOVROW")
       WRITE(MEssu, 99002) Srow, Trow, STkind(1), STtran(1), A(1), B(1), INmode(1)
       99002 FORMAT(3X, "SOURCE/TARGET AND TARGET/SOURCE ADDRESSES=", 2I14, 3X, "STKIND=", i6, 3X, &
-            &"STTRAN=", i6, /, 3X, "A + B=", 2E16.7, 3X, "INMODE (0=OFF,1=ADD TO INPAD)=", i6)
+            "STTRAN=", i6, /, 3X, "A + B=", 2E16.7, 3X, "INMODE (0=OFF,1=ADD TO INPAD)=", i6)
 
       strow = Srow + Stivl
       endrow = Srow + Width

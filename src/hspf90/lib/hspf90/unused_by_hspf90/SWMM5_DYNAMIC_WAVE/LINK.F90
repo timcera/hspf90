@@ -127,10 +127,10 @@ CONTAINS ! minimum elevation change for conduit slopes (ft)
       ! --- evaluate flow depth and velocity at full normal flow condition
       yfull = ARrlink(J)%xsect%yfull
       IF (xsect_isopen(ARrlink(J)%xsect%datatype)) yfull = ARrlink(J) &
-            & %xsect%afull / xsect_getwofy(ARrlink(J)%xsect, yfull)
+            %xsect%afull / xsect_getwofy(ARrlink(J)%xsect, yfull)
       ! !(5.0.010 - LR)
       vfull = PHI / Roughness * ARrlink(J)%xsect%sfull * sqrt(abs(COnduit(K)%SLOPE)) / ARrlink(J) &
-            & %xsect%afull !(5.0.010 - LR)
+            %xsect%afull !(5.0.010 - LR)
 
       ! --- determine ratio of Courant length to actual length
       IF (abs(LEngtheningstep - 0.0) < P_TINY) THEN
@@ -556,7 +556,7 @@ CONTAINS ! minimum elevation change for conduit slopes (ft)
       !(5.0.010 - LR)
       !(5.0.010 - LR)
       IF (ROutemodel == DW .AND. ARrlink(J)%xsect%datatype == FORCE_MAIN) ARrlink(J) &
-            & %xsect%sbot = forcemain_getroughfactor(J, lengthfactor)
+            %xsect%sbot = forcemain_getroughfactor(J, lengthfactor)
       !(5.0.010 - LR)
       COnduit(K)%roughfactor = GRAVITY * sqr(roughness / PHI) !(5.0.010 - LR)
 
@@ -583,7 +583,7 @@ CONTAINS ! minimum elevation change for conduit slopes (ft)
 
       ! --- set value of hasLosses flag
       IF (ARrlink(J)%clossinlet == 0.0 .AND. ARrlink(J)%clossoutlet == 0.0 .AND. ARrlink(J) &
-            & %clossavg == 0.0) THEN
+            %clossavg == 0.0) THEN
          COnduit(K)%haslosses = .FALSE.
       ELSE
          COnduit(K)%haslosses = .TRUE.
@@ -675,7 +675,7 @@ CONTAINS ! minimum elevation change for conduit slopes (ft)
          RETURN
       END IF
       IF (.NOT.xsect_isopen(ARrlink(J)%xsect%datatype) .AND. ARrlink(J)%xsect%yfull - ym <= FUDGE) &
-            & THEN
+            THEN
          link_getfroude = 0.0
          RETURN
       END IF
@@ -993,13 +993,13 @@ CONTAINS ! minimum elevation change for conduit slopes (ft)
       ! --- force max. depth of end nodes to be >= link crown height
       !     at non-storage nodes (except for bottom orifices)
       IF (ARrlink(J)%datatype/=E_ORIFICE .OR. ORifice(ARrlink(J)%subindex) &
-            & %datatype/=BOTTOM_ORIFICE) THEN
+            %datatype/=BOTTOM_ORIFICE) THEN
          n = ARrlink(J)%node1
          IF (NOde(n)%datatype/=E_STORAGE) NOde(n)%fulldepth = max(NOde(n)%fulldepth, ARrlink(J) &
-               & %offset1 + ARrlink(J)%xsect%yfull)
+               %offset1 + ARrlink(J)%xsect%yfull)
          n = ARrlink(J)%node2
          IF (NOde(n)%datatype/=E_STORAGE) NOde(n)%fulldepth = max(NOde(n)%fulldepth, ARrlink(J) &
-               & %offset2 + ARrlink(J)%xsect%yfull)
+               %offset2 + ARrlink(J)%xsect%yfull)
       END IF
       !!  End of revisions  !!
    END SUBROUTINE link_validate
@@ -1221,7 +1221,7 @@ CONTAINS ! minimum elevation change for conduit slopes (ft)
       IF (Q < 0.0) n = N2
       IF (Q > 0.0) n = N1
       IF (n >= 0 .AND. NOde(n)%datatype == E_OUTFALL .AND. OUtfall(NOde(n)%subindex)%hasflapgate) &
-            & THEN
+            THEN
          link_setflapgate = .TRUE.
          RETURN
       END IF
@@ -1722,7 +1722,7 @@ CONTAINS ! minimum elevation change for conduit slopes (ft)
       IF (ORifice(k)%datatype == SIDE_ORIFICE) THEN
          ARrlink(J)%newdepth = y1 * f
          ORifice(k)%surfarea = xsect_getwofy(ARrlink(J)%xsect, ARrlink(J)%newdepth) * ORifice(k) &
-               & %LENGTH
+               %LENGTH
       ELSE
          ARrlink(J)%newdepth = y1
          ORifice(k)%surfarea = xsect_getaofy(ARrlink(J)%xsect, y1)

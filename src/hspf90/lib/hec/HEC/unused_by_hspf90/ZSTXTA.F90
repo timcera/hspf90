@@ -47,7 +47,7 @@ SUBROUTINE zstxta(Ifltab, Cpath, Carray, Narray, Iuhead, Nuhead, Istat)
    !     If a debug level is on, print out information
    IF (MLevel >= 7) WRITE(MUnit, 99001) Narray, Nuhead, Cpath(1:npath)
    99001 FORMAT(t5, "----- Enter ZSTXTA  -----", /, t11, "Number of Lines in Array:", i4, &
-         &"  User Header Length:", i5, /t11, "Pathname: ", a)
+         "  User Header Length:", i5, /t11, "Pathname: ", a)
 
    !     IF (IFLTAB(1).EQ.4) THEN
    !     WRITE (MUNIT, *)'ZSTXTA:  DSS file is not version 6!'
@@ -72,8 +72,8 @@ SUBROUTINE zstxta(Ifltab, Cpath, Carray, Narray, Iuhead, Nuhead, Istat)
 
          IF (MLevel >= 1) WRITE(MUnit, 99002) maxbyt, Cpath(1:npath)
          99002 FORMAT(/, " *****DSS*** ZSTXTA:  ERROR - Insufficient Buffer", &
-               &" Space to Store Text Data", /",  Maximum Number", "of Bytes:", i7, /, &
-               &" Pathname: ", a, /)
+               " Space to Store Text Data", /",  Maximum Number", "of Bytes:", i7, /, &
+               " Pathname: ", a, /)
          Istat = -3
          GOTO 100
       ELSE
@@ -88,11 +88,11 @@ SUBROUTINE zstxta(Ifltab, Cpath, Carray, Narray, Iuhead, Nuhead, Istat)
    jtype = 300
 
    CALL zwritx(Ifltab, Cpath, npath, nbytes, 1, ichead, 0, Iuhead, Nuhead, ilbuff, nvals, jtype, &
-         & 0, Istat, lfound)
+         0, Istat, lfound)
 
    100 IF (MLevel >= 7) WRITE(MUnit, 99003) nvals, nbytes, nlines, Istat
    99003 FORMAT(t5, "----- Exit ZSTXTA, Number of data values ", "stored:", i7, /, t11, &
-         &"Number Bytes:", i6, ",  Number Lines:", i5, ",  Status:", i4)
+         "Number Bytes:", i6, ",  Number Lines:", i5, ",  Status:", i4)
 
    RETURN
 

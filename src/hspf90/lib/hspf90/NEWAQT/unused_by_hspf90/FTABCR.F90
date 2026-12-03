@@ -466,7 +466,7 @@ SUBROUTINE compft(Messfl, Sclu, Intact, Fin1, Fout, Maxrch, Numrch, Tabno, Lengt
          END IF
 
          CALL wrftab(Maxrch, MAXRAT, MAXROW, Cumda, area, numrat, Intact, Fout, Tabno, numrow, &
-               & Numrch, Length, rat)
+               Numrch, Length, rat)
 
       ELSE IF (Intact == 1) THEN
          !         send message that reach information not read successfully

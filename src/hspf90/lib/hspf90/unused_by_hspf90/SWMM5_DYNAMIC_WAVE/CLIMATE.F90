@@ -6,14 +6,14 @@ MODULE modclimate
    ! PARAMETER definitions
    !
    INTEGER, PARAMETER :: UNKNOWN_FORMAT = 1, USER_PREPARED = 2, TD3200 = 3, DLY0204 = 4, &
-         & MAXCLIMATEVARS = 4, MAXDAYSPERMONTH = 32, E_TMIN = 1, E_TMAX = 2, E_EVAP = 3, E_WIND = 4
+         MAXCLIMATEVARS = 4, MAXDAYSPERMONTH = 32, E_TMIN = 1, E_TMAX = 2, E_EVAP = 3, E_WIND = 4
    CHARACTER(4), PARAMETER, DIMENSION(4) :: CLIMATEVARWORDS = ["TMIN", "TMAX", "EVAP", "WDMV"]
    !
    ! Local variable declarations
    !
    REAL(KIND=REAL64) :: dhrdy, dydif, hrday, hrsr, hrss, lastday, nextevapdate, nextevaprate, tave,&
          tmax, &
-         & tmin, trng, trng1
+         tmin, trng, trng1
    !
    ! End of declarations
    !
@@ -354,7 +354,7 @@ CONTAINS ! next evaporation rate (user units)   !(5.0.019 - LR)
       !     to supply wind speed or evap rates
       ! !(5.0.016 - LR)
       IF (WInd%datatype == FILE_WIND .OR. EVap%datatype == FILE_EVAP .OR. &
-            & EVap%datatype == TEMPERATURE_EVAP) THEN !(5.0.016 - LR)
+            EVap%datatype == TEMPERATURE_EVAP) THEN !(5.0.016 - LR)
          IF (FClimate%mode == NO_FILE) CALL report_writeerrormsg(ERR_NO_CLIMATE_FILE, "")
       END IF
 

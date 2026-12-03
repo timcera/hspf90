@@ -1,5 +1,5 @@
 SUBROUTINE attopn(Iunit, Ckywrd, Cname, Istdin, Istdot, Cstat, Nbit, Caccs, Nlen, Ctype, Cform, &
-      & Cmode, Linac, Ldfalt, Istat)
+      Cmode, Linac, Ldfalt, Istat)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -134,7 +134,7 @@ SUBROUTINE attopn(Iunit, Ckywrd, Cname, Istdin, Istdot, Cstat, Nbit, Caccs, Nlen
          kln = nindxr(Cname(1:nname), " ")
          WRITE(Istdot, 99004) Cname(1:kln)
          99004 FORMAT(" OPEN STATUS IS OLD BUT FILE [", a, "] DOES NOT EXIST"// &
-               &" ENTER ANOTHER FILE NAME: ")
+               " ENTER ANOTHER FILE NAME: ")
          Cname = " "
          READ(Istdin, "(A)") Cname
          INQUIRE(FILE=Cname, EXIST=lexist)
@@ -151,10 +151,10 @@ SUBROUTINE attopn(Iunit, Ckywrd, Cname, Istdin, Istdot, Cstat, Nbit, Caccs, Nlen
    200 IF (cacc == "DIRECT") THEN
       IF (cstt/="SCRATCH") THEN
          OPEN(UNIT = Iunit, FILE=Cname, ACCESS=cacc, FORM=cfrm, RECL=Nlen, STATUS="UNKNOWN", &
-               & IOSTAT=jstat, IOMSG=msg)
+               IOSTAT=jstat, IOMSG=msg)
       ELSE
          OPEN(UNIT = Iunit, ACCESS=cacc, FORM=cfrm, RECL=Nlen, STATUS="SCRATCH", IOSTAT=jstat, &
-               & IOMSG=msg)
+               IOMSG=msg)
       END IF
 
    ELSE IF (cstt/="SCRATCH") THEN

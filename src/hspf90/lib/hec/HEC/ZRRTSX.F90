@@ -1,10 +1,23 @@
 SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqread, Cunits, Ctype, &
-      & Iuhead, Kuhead, Nuhead, Iofset, Jcomp, Istat)
+      Iuhead, Kuhead, Nuhead, Iofset, Jcomp, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
-   USE hec_zdssts_state
+   USE hec_zdsskz_state, ONLY: kunit, &
+         kiqual, &
+         kdtype, &
+         kicomp, &
+         kilnda, &
+         kiver, &
+         kiaihe, &
+         kinihe, &
+         kiauhe, &
+         kinuhe
+   USE hec_zdssiz_state, ONLY: info, &
+         nppwrd
+   USE hec_zdssmz_state, ONLY: l80col, &
+         munit, &
+         mlevel
+   USE hec_zdssts_state, ONLY: intbuf, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -34,14 +47,14 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
    CHARACTER(4) :: ctime1, ctime2
    CHARACTER(80) :: ctspat
    INTEGER :: i, iblock, iday, ierr, ietime, ifunit, imon, istime, iyr, j, jday, jmon, jstat, jyr, &
-         & n, nadata, ndate1, ndate2, nday, nhead, nldata, npath, nstart, ntspat, numdat
+         n, nadata, ndate1, ndate2, nday, nhead, nldata, npath, nstart, ntspat, numdat
    INTEGER, DIMENSION(6) :: ibpart, iepart, ilpart
    INTEGER, EXTERNAL :: idaywk, ihm2m, inctim, m2ihm, nindx, nopers
    INTEGER(KIND=INT32) :: intl, ioff, jul, julast, jule, juls, julsd
    INTEGER(KIND=INT32), EXTERNAL :: iymdjl
    LOGICAL :: lfound, lpath, lqblok, ltimew
    EXTERNAL chrlnb, datjul, holchr, juldat, ymddat, zbdump, zbegdt, zerror, zgintl, zgtrec, &
-         & zincbk, zofset, zrdinf, zrrtsb, zupath
+         zincbk, zofset, zrdinf, zrrtsb, zupath
    !
    ! End of declarations
    !
@@ -150,7 +163,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
 
             IF (MLevel >= 1) WRITE(MUnit, 99002) Cpath
             99002 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - NO TIME", " INTERVAL", /, &
-                  &" Pathname: ", a, /)
+                  " Pathname: ", a, /)
             Istat = 12
             GOTO 200
          ELSE
@@ -167,7 +180,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                99004 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - NON-STANDARD TIME", &
                      " INTERVAL" &
                      , /, &
-                     &" Interval: ", a, 2X, i8, /, " Pathname: ", a, /)
+                     " Interval: ", a, 2X, i8, /, " Pathname: ", a, /)
                Istat = 12
                GOTO 200
             ELSE
@@ -185,7 +198,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
 
                   IF (MLevel >= 1) WRITE(MUnit, 99005) Nvals, Cpath
                   99005 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - NUMBER OF VALUES", &
-                        &" REQUESTED LESS THAN 1", /, " NVALS: ", i8, /, " Pathname: ", a, /)
+                        " REQUESTED LESS THAN 1", /, " NVALS: ", i8, /, " Pathname: ", a, /)
                   Istat = 11
                   GOTO 200
                ELSE
@@ -193,12 +206,12 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                   IF (.NOT.ltimew) THEN
                      IF (MLevel >= 7) WRITE(MUnit, 99006) intl, Nvals
                      99006 FORMAT(t10, "No time Window set.  Interval:", i7, "  Maximum", &
-                           &" number of data values:", i7, /, t10, "Computed Maximum Times:")
+                           " number of data values:", i7, /, t10, "Computed Maximum Times:")
                      IF (Nvals < numdat) THEN
                         IF (MLevel >= 5) WRITE(MUnit, 99007) Cpath(1:npath), Nvals, numdat
                         99007 FORMAT(" -----DSS--- ZRRTS:  Warning - More data available", &
-                              &" than requested", /, " Pathname: ", a, /, " Number requested:", &
-                              & i5, "  Number Available:", i5)
+                              " than requested", /, " Pathname: ", a, /, " Number requested:", &
+                              i5, "  Number Available:", i5)
                      END IF
 
                      !     If no time window set, compute the starting date and time
@@ -217,8 +230,8 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
 
                         IF (MLevel >= 1) WRITE(MUnit, 99008) Cdate, juls, Cpath
                         99008 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - ILLEGAL STARTING", &
-                              &" DATE SPECIFIED", /, " Date: ", a, 3X, i8, /, " Pathname: ", a, &
-                              & /)
+                              " DATE SPECIFIED", /, " Date: ", a, 3X, i8, /, " Pathname: ", a, &
+                              /)
                         Istat = 15
                         GOTO 200
                      ELSE
@@ -233,8 +246,8 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                            IF (MLevel >= 1) WRITE(MUnit, 99009) Ctime, istime, Cpath
                            99009 FORMAT(/, &
                                  " *****DSS*** ZRRTS:  FATAL ERROR  - ILLEGAL STARTING", &
-                                 &" TIME SPECIFIED", /, " Time: ", a, 3X, i8, /, " Pathname: ", &
-                                 & a, /)
+                                 " TIME SPECIFIED", /, " Time: ", a, 3X, i8, /, " Pathname: ", &
+                                 a, /)
                            Istat = 15
                            GOTO 200
                         ELSE
@@ -251,18 +264,18 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                   IF (MLevel >= 7) THEN
                      IF (ltimew) WRITE(MUnit, 99010) intl, Nvals
                      99010 FORMAT(t10, "Time Window set.  Interval:", i6, "  Number of", &
-                           &" data values:", i7)
+                           " data values:", i7)
                      CALL juldat(juls, 1, cdate1, ndate1)
                      CALL juldat(jule, 1, cdate2, ndate2)
                      i = m2ihm(istime, ctime1)
                      i = m2ihm(ietime, ctime2)
                      WRITE(MUnit, 99011) cdate1(1:ndate1), ctime1, juls, istime, cdate2(1:ndate2) &
-                           & , ctime2, jule, ietime, ioff
+                           , ctime2, jule, ietime, ioff
                      99011 FORMAT(t10, "Starting date and time:  ", a, 2X, a, "  (", i7, i5, &
                            ")", / &
                            , &
-                           & t10, "Ending   date and time:  ", a, 2X, a, "  (", i7, i5, ")", /, &
-                           & t10, "Input time offset:", i7)
+                           t10, "Ending   date and time:  ", a, 2X, a, "  (", i7, i5, ")", /, &
+                           t10, "Input time offset:", i7)
                   END IF
 
                   !     Obtain the date of the first block
@@ -285,7 +298,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                         IF (MLevel >= 1) WRITE(MUnit, 99012) cdate1, iyr, imon, iday, Cpath
                         99012 FORMAT(/, &
                               " *****DSS*** ZRRTS:  FATAL ERROR  - UNABLE TO GENERATE", &
-                              &" BLOCK DATE", /, " Date: ", a, 3X, 3I8, /, " Pathname: ", a, /)
+                              " BLOCK DATE", /, " Date: ", a, 3X, 3I8, /, " Pathname: ", a, /)
                         Istat = 15
                         GOTO 200
                      ELSE
@@ -319,8 +332,8 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                            IF (MLevel >= 1) WRITE(MUnit, 99013) Cpath, Ifltab(KDtype)
                            99013 FORMAT(/, &
                                  " *****DSS*** ZRRTS:  FATAL ERROR  - The Data is not", &
-                                 &" Regular-Interval Time Series", /, " Pathname: ", a, /, &
-                                 &" Data Type:", i5, /)
+                                 " Regular-Interval Time Series", /, " Pathname: ", a, /, &
+                                 " Data Type:", i5, /)
                            Istat = 20
                            GOTO 200
                         ELSE
@@ -331,14 +344,14 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                            WRITE(MUnit, 99014) lfound, ctspat
                            99014 FORMAT(t10, "After ZRDINF, Record found:", l2, /, t10, &
                                  "Pathname: ", &
-                                 & a)
+                                 a)
                            IF (lfound) THEN
                               WRITE(MUnit, 99015) nadata, nhead, INfo(NPpwrd + KIcomp), &
-                                    & INfo(NPpwrd + KIqual)
+                                    INfo(NPpwrd + KIqual)
                               99015 FORMAT(t10, "Number of actual data:", i5, &
                                     "  Header length:", &
                                     i4, &
-                                    & /, t10, "Compression:", i4, "  Quality:", i4)
+                                    /, t10, "Compression:", i4, "  Quality:", i4)
                            END IF
                         END IF
 
@@ -351,7 +364,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                                  99016 FORMAT(" --ZREAD:  ", a)
                               ELSE
                                  WRITE(MUnit, 99017) Ifltab(KUnit), INfo(NPpwrd + KIver), &
-                                       & ctspat(1:ntspat)
+                                       ctspat(1:ntspat)
                                  99017 FORMAT(" -----DSS--- ZREAD Unit", i4, "; Vers.", i5, ":", 2X&
                                        , a)
                               END IF
@@ -377,7 +390,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                            Nuhead = min0(Nuhead, Kuhead)
                            IF (Nuhead > 0) CALL zgtrec(Ifltab, Iuhead, Nuhead, INfo(NPpwrd + KIauhe&
                                  ) &
-                                 & , .TRUE.)
+                                 , .TRUE.)
 
                         ELSE
 
@@ -396,12 +409,12 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                         !     Now retrieve the data
 
                         CALL zrrtsb(Ifltab, juls, istime, intl, julsd, nstart, nldata, nadata, &
-                              & Nvals, Values, Jqual, lqblok, Lqual, Jcomp, lfound, Istat)
+                              Nvals, Values, Jqual, lqblok, Lqual, Jcomp, lfound, Istat)
                         IF (Istat > 9) THEN
 
                            IF (MLevel >= 1) WRITE(MUnit, 99018) Istat, Cpath
                            99018 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - UNABLE TO ", &
-                                 &" RETRIEVE DATA", /, " Status: ", i8, /, " Pathname: ", a, /)
+                                 " RETRIEVE DATA", /, " Status: ", i8, /, " Pathname: ", a, /)
                            GOTO 200
                         ELSE
 
@@ -413,9 +426,9 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                            IF (.NOT.lfound) THEN
 
                               IF ((Istat == 0) .AND. (MLevel >= 2)) WRITE(MUnit, 99019) ifunit, &
-                                    & ctspat
+                                    ctspat
                               99019 FORMAT(" -----DSS*** ZRRTS:  CAUTION - Data block not ", &
-                                    &"found in file.  Unit:", i4, /, " Pathname: ", a)
+                                    "found in file.  Unit:", i4, /, " Pathname: ", a)
 
                               IF (.NOT.ltimew) THEN
                                  Istat = 5
@@ -472,8 +485,8 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
                         END IF
                         IF (MLevel >= 7) WRITE(MUnit, 99020) Nvals, Istat, Iofset, Cunits, Ctype
                         99020 FORMAT(t8, "----- Exiting ZRRTS, Number of data values:", i7, &
-                              &",  Status:", i3/, t10, "Offset:", i8, ",  Units: ", a, &
-                              & ",  Type:", a)
+                              ",  Status:", i3/, t10, "Offset:", i8, ",  Units: ", a, &
+                              ",  Type:", a)
 
                         RETURN
                      END IF
@@ -488,7 +501,7 @@ SUBROUTINE zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqre
 
    100 IF (MLevel >= 1) WRITE(MUnit, 99021) npath, Cpath
    99021 FORMAT(/, " *****DSS*** ZRRTS:  FATAL ERROR  - ILLEGAL PATHNAME", " OR PATHAME LENGTH", /,&
-         &" Length: ", i5, /, " Pathname: ", a, /)
+         " Length: ", i5, /, " Pathname: ", a, /)
    Istat = 24
 
    200 Nvals = 0

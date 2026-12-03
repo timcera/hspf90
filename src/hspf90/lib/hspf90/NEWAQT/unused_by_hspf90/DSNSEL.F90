@@ -23,7 +23,7 @@ SUBROUTINE dsnsel(Messfl, Mxdsn, Spsen, Sploc, Spcon, Dsncnt, Dsnbuf)
    INTEGER, DIMENSION(1) :: ival
    INTEGER, EXTERNAL :: strfnd
    EXTERNAL carvar, cvarar, dsmtch, intchr, q1edsc, q1init, qgetct, qsetct, qseti, qstctf, tsespc, &
-         & tsparf, zipc, zipi, zrfrsh
+         tsparf, zipc, zipi, zrfrsh
    !
    ! End of declarations
    !

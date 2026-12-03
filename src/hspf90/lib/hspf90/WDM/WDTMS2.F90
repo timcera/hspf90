@@ -39,8 +39,8 @@ SUBROUTINE wtfndt(Wdmsfl, Dsn, Gpflg, Tdsfrc, Sdat, Edat, Retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: curbks, curcmp, curpos, curqua, currec, curtst, curtun, dstyp, grcnt, grepos, &
-         & grpend, grpind, grpstr, grspos, i, ldsn, lwdmfl, msflg, pdat, pdatv, rind, tgrnum, &
-         & tgroup, tgrpst, tsptad, tstep
+         grpend, grpind, grpstr, grspos, i, ldsn, lwdmfl, msflg, pdat, pdatv, rind, tgrnum, &
+         tgroup, tgrpst, tsptad, tstep
    INTEGER(KIND=INT32) :: curnov, greptr, grsptr, i4nval, i4zro, numskp
    INTEGER, DIMENSION(6) :: ndat, tbsdat, tdat, xdat
    REAL :: tolr, tsfill
@@ -181,7 +181,7 @@ SUBROUTINE wtfndt(Wdmsfl, Dsn, Gpflg, Tdsfrc, Sdat, Edat, Retcod)
                                  rind = wdrcgo(lwdmfl, currec)
                                  !                                split up block control word
                                  CALL wbcwsp(WIbuff(curbks, rind), curnov, curtst, curtun, curcmp, &
-                                       & curqua)
+                                       curqua)
                                  IF (curqua/=31) THEN
                                     !                                   data not missing
                                     msflg = 0
@@ -265,7 +265,7 @@ SUBROUTINE wtddel(Wdmsfl, Dsn, Deldat, Allflg, Retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: addafg, badjfg, drec, gpflg, grdlct, grpdel, grpend, grpind, i, nrec, pdat, rind, &
-         & sbks, scmp, scnt, sgrp, spos, squa, srec, stspt, stst, stun, vbtime
+         sbks, scmp, scnt, sgrp, spos, squa, srec, stspt, stst, stun, vbtime
    INTEGER, DIMENSION(6) :: enddat, gpedat, gpsdat, sdat
    INTEGER(KIND=INT32) :: grpptr, i4tmp, i4zro, lnov, sfree, sgnov, snov, tnov
    REAL :: sfil, stolr, sval
@@ -302,7 +302,7 @@ SUBROUTINE wtddel(Wdmsfl, Dsn, Deldat, Allflg, Retcod)
 
       !     figure out which groups to delete
       CALL wtfndg(Wdmsfl, Dsn, gpflg, Deldat, stst, stun, sgnov, drec, sfil, sgrp, stolr, stspt, &
-            & grpdel, grpend, gpsdat, sdat, Retcod)
+            grpdel, grpend, gpsdat, sdat, Retcod)
 
       IF (Retcod == 0) THEN
          !        lets do the delete
@@ -327,8 +327,8 @@ SUBROUTINE wtddel(Wdmsfl, Dsn, Deldat, Allflg, Retcod)
          ELSE
             !           skip to where delete starts
             CALL wtskvl(Wdmsfl, grpdel, gpsdat, Deldat, drec, sfil, sgrp, badjfg, addafg, vbtime, &
-                  & srec, sbks, spos, snov, sval, sval, stst, stun, scmp, squa, scnt, sdat, &
-                  & Retcod)
+                  srec, sbks, spos, snov, sval, sval, stst, stun, scmp, squa, scnt, sdat, &
+                  Retcod)
             IF (Retcod == 0) THEN
                IF (scnt == 1) THEN
                   !                 at beginning of block BLOCK, DELETE IT ALL

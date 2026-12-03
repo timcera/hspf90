@@ -11,8 +11,9 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
          outlev => crinspec_outlev, &
          vdim => crinspec_vdim, &
          vloc => crinspec_vloc
-   USE hspf_vname_state
-   USE hspf_special_instruction_state
+   USE hspf_vname_state, ONLY: vnamlb, &
+         optylb
+   USE hspf_special_instruction_state, ONLY: spumpt
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
    ! PARAMETER definitions
@@ -56,7 +57,7 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: bgrp, clen, cont, errflg, i, initfg, iopt, ityp, j, locdir, messu, msgfl, n, nvacc, &
-         & nvnms, sclu, sgrp, spos, toptyp
+         nvnms, sclu, sgrp, spos, toptyp
    CHARACTER(15), DIMENSION(2) :: cacadd, crfadd
    CHARACTER(80) :: chstr
    CHARACTER(1), DIMENSION(80) :: chstr1
@@ -141,7 +142,7 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
          i = i + 1
          CALL wmsgtt(msgfl, sclu, sgrp, initfg, clen, chstr1, cont)
          READ(chstr, 99001) OPtylb(i), LOspfl(i), LOspst(i), LOspky(i), LOsplv(i), LOspnu(i), &
-               & LOnam(i), LOnum(i)
+               LOnam(i), LOnum(i)
 
          !     + + + INPUT FORMATS + + +
          99001 FORMAT(4X, a6, 7I10)
@@ -221,10 +222,10 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
                      toptyp = 0
                      errflg = 0
                      CALL mkaddr(locdir, crfadd(i), messu, msgfl, sclu, bgrp, toptyp, errflg, &
-                           & dumnam, dumsub, vrfadd(j))
+                           dumnam, dumsub, vrfadd(j))
                      !               get accumulator address
                      IF (errflg == 0) CALL mkaddr(locdir, cacadd(i), messu, msgfl, sclu, bgrp, &
-                           & toptyp, errflg, dumnam, dumsub, vacadd(j))
+                           toptyp, errflg, dumnam, dumsub, vacadd(j))
                      IF (errflg/=0) THEN
                         !               don't use this reference
                         vrfadd(j) = 0
@@ -238,14 +239,14 @@ SUBROUTINE pspecl(Keyst, Keynd, Ndamon, Sdatim, Edatim, Spout, Stfil, Runwid, Co
             !       read and process lines from special actions block
 
             CALL pspuci(messu, msgfl, sclu, Keyst, Keynd, locdir, Sdatim, Edatim, Ndamon, MXSPBF, &
-                  & MXVACC, vacfst, vaccnt, vrfadd, vacadd, LENPSP, Spout, Runwid, Condfg, &
-                  & spos, spbf, spbfr, spbdat)
+                  MXVACC, vacfst, vaccnt, vrfadd, vacadd, LENPSP, Spout, Runwid, Condfg, &
+                  spos, spbf, spbfr, spbdat)
 
             IF (spos > 0 .OR. SPumpt > 0) THEN
                !         at least one spec act is in memory.
                !           sort special actions and generate keys
                IF (spos > 0) CALL pspkey(messu, msgfl, sclu, spos, MXSPBF, spbdat, spbf, LENPSP, &
-                     & Spout, spbpos)
+                     Spout, spbpos)
                !           sort mult update instructions
                IF (SPumpt > 0) CALL pspumk(Sdatim, Ndamon)
                !         no entries found to process
@@ -273,8 +274,8 @@ END SUBROUTINE pspecl
 
 
 SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndamon, Mxspbf, &
-      & Mxvacc, Vacfst, Vaccnt, Vrfadd, Vacadd, Llnpsp, Spout, Runwid, Condfg, Spos, &
-      & Spbf, Spbfr, Spbdat)
+      Mxvacc, Vacfst, Vaccnt, Vrfadd, Vacadd, Llnpsp, Spout, Runwid, Condfg, Spos, &
+      Spbf, Spbfr, Spbdat)
    USE hspf_crintp_storage, ONLY: &
          ecount => crinspec_ecount, &
          grptab => crinspec_grptab, &
@@ -282,17 +283,24 @@ SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndam
          opntab => crinspec_opntab, &
          outlev => crinspec_outlev
    USE hspf_crintp_parameters, ONLY: maxopn
-   USE hspf_vname_state
-   USE hspf_special_user_variable_state
+   USE hspf_vname_state, ONLY: optyl1
+   USE hspf_special_user_variable_state, ONLY: spucnt, &
+         spupos
    USE hspf_special_distribution_state, ONLY: mxspds, &
          spdcnt, &
          spdtst, &
          spdtcd, &
          spddfg, &
          spdfrc
-   USE hspf_special_condition_state
-   USE hspf_special_instruction_state
-   USE hspf_special_quantity_state
+   USE hspf_special_condition_state, ONLY: mxspch, &
+         ncond, &
+         nblock, &
+         nchain, &
+         chnuvq
+   USE hspf_special_instruction_state, ONLY: spumpt
+   USE hspf_special_quantity_state, ONLY: mxspvq, &
+         nvqd, &
+         uvqopx
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
    ! PARAMETER definitions
@@ -368,7 +376,7 @@ SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndam
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: allftr, allhdr, curblk, curlvl, dcnt, delt, firsth, i, iopt, key, lrept, numhdr, &
-         & sgrp, stword
+         sgrp, stword
    INTEGER, DIMENSION(MXBKLV) :: elsefg, preblk
    CHARACTER(80) :: ucibuf
 
@@ -382,7 +390,7 @@ SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndam
 
    !  + + + EXTERNALS + + +
    EXTERNAL getuci, hdmes3, omsg, pspact, pspcon, pspdis, psphdr, pspips, pspuml, pspuvn, pspuvq, &
-         & zipi
+         zipi
 
    !     + + + HISTORY + + +
    !     4/14/2005 jlk - added initialization for I0
@@ -469,23 +477,23 @@ SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndam
                !             user defined variable quantity name
                CALL hdmes3(iopt, "UVQUAN")
                CALL pspuvq(ucibuf, Messu, OUtlev, Msgfl, Sclu, Locdir, delt, MAXOPN, OPntab, &
-                     & NOpns, Spout, OPtyl1, ECount, Runwid)
+                     NOpns, Spout, OPtyl1, ECount, Runwid)
 
             ELSE IF ((ucibuf(stword:stword + 2) == "IF ") .OR. (ucibuf(stword:stword + 3) == &
                      "ELSE") .OR. &
-                     & (ucibuf(stword:stword + 5) == "END IF")) THEN
+                     (ucibuf(stword:stword + 5) == "END IF")) THEN
                !             conditional
                CALL hdmes3(iopt, "CONDITIONAL")
                CALL pspcon(OUtlev, Spout, Messu, Msgfl, Sclu, MXBKLV, stword, lrept, Llnpsp, &
-                     & Mxspbf, Spos, Spbf, ECount, ucibuf, key, curblk, curlvl, preblk, &
-                     & elsefg, allftr, Runwid)
+                     Mxspbf, Spos, Spbf, ECount, ucibuf, key, curblk, curlvl, preblk, &
+                     elsefg, allftr, Runwid)
                Condfg = 1
 
             ELSE IF (ucibuf(3:8) == "DISTRB") THEN
                !             distribute action definition
                CALL hdmes3(iopt, "DISTRB")
                CALL pspdis(ucibuf, Messu, Msgfl, Sclu, MXSPDS, OUtlev, Spout, dcnt, SPdcnt, &
-                     & SPdtst, SPdtcd, SPddfg, SPdfrc, ECount)
+                     SPdtst, SPdtcd, SPddfg, SPdfrc, ECount)
 
             ELSE IF (ucibuf(3:8) == "UVNAME") THEN
                !             user defined action name
@@ -496,9 +504,9 @@ SUBROUTINE pspuci(Messu, Msgfl, Sclu, Keyst, Keynd, Locdir, Sdatim, Edatim, Ndam
                !             old style action
                CALL hdmes3(iopt, "CLASSIC")
                CALL pspact(ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mxspbf, &
-                     & MXSPDS, SPdcnt, delt, curblk, Vacfst, Vaccnt, Mxvacc, Vrfadd, Vacadd, &
-                     & Spout, LENPSP, firsth, numhdr, lrept, Spos, Spbf, Spbfr, Spbdat, &
-                     & Runwid)
+                     MXSPDS, SPdcnt, delt, curblk, Vacfst, Vaccnt, Mxvacc, Vrfadd, Vacadd, &
+                     Spout, LENPSP, firsth, numhdr, lrept, Spos, Spbf, Spbfr, Spbdat, &
+                     Runwid)
 
             END IF
          END IF
@@ -564,7 +572,9 @@ SUBROUTINE pspkey(Messu, Msgfl, Sclu, Spos, Mxspbf, Spbdat, Spbf, Llnpsp, Spout,
          opno => crinspec_opno, &
          opntab => crinspec_opntab
    USE hspf_crintp_parameters, ONLY: maxopn
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: spwsiv, &
+         spins, &
+         spptr
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -608,7 +618,7 @@ SUBROUTINE pspkey(Messu, Msgfl, Sclu, Spos, Mxspbf, Spbdat, Spbf, Llnpsp, Spout,
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: addr, condck, dated, fit, i, ipos, j, logblk, osvkey, osvsiz, pkey, sgrp, skey, &
-         & sortop, spakey, spakst, spnund, topfst, toplst, toptyp, undat, xpos
+         sortop, spakey, spakst, spnund, topfst, toplst, toptyp, undat, xpos
    CHARACTER(6) :: optyp
 
    !  + + + FUNCTIONS + + +
@@ -733,7 +743,7 @@ SUBROUTINE pspkey(Messu, Msgfl, Sclu, Spos, Mxspbf, Spbdat, Spbf, Llnpsp, Spout,
             dated = 0
             undat = 0
             IF (Spout >= 10) WRITE(Messu, *) "opno,spakst,spakey,spnund", OPno, spakst, spakey, &
-                  & spnund
+                  spnund
             DO skey = spakst, spakey
                IF (SPins(1, skey) == 0) THEN
                   !               place in undated pool
@@ -805,7 +815,19 @@ SUBROUTINE pspips(Messu, Msgfl, Sclu, Spout, Runwid)
          ecount => crinspec_ecount, &
          opntab => crinspec_opntab, &
          outlev => crinspec_outlev
-   USE hspf_special_quantity_state
+   USE hspf_special_quantity_state, ONLY: &
+         mxpipe, &
+         nvqd, &
+         uvqopx, &
+         uvqadd, &
+         uvqtyp, &
+         uvqlag, &
+         uvqagg, &
+         uvqpos, &
+         uvqlen, &
+         ivqpip, &
+         uvqpip, &
+         uvqnam
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
    USE hspf_scratch_state, ONLY: &
@@ -990,9 +1012,8 @@ SUBROUTINE pspips(Messu, Msgfl, Sclu, Spout, Runwid)
                   WRITE(Messu, 99001)
 
                   !     + + + OUTPUT FORMATS + + +
-                  99001 FORMAT(/, " USER-DEFINED VARIABLE QUANTITIES - POINTERS AND", " PIPE", /, /&
-                        , &
-                        &"  NAME    POS  LEN       VALUE")
+                  99001 FORMAT(/, " USER-DEFINED VARIABLE QUANTITIES - POINTERS AND", " PIPE", /, &
+                        /, "  NAME    POS  LEN       VALUE")
                END IF
                IF (UVqtyp(i) == 2) THEN
                   !               integer
@@ -1015,7 +1036,7 @@ END SUBROUTINE pspips
 
 
 SUBROUTINE psphdr(Ucibuf, Firsth, Numhdr, Allhdr)
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: sphdr
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
@@ -1066,7 +1087,7 @@ END SUBROUTINE psphdr
 
 
 SUBROUTINE pspftr(Ucibuf, Spos, Llnpsp, Mxspbf, Lrept, Spbf, Allftr)
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: spftr
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
@@ -1128,8 +1149,22 @@ END SUBROUTINE pspftr
 
 
 SUBROUTINE pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opntab, Nopns, Spout, &
-      & Optyl1, Ecount, Runwid)
-   USE hspf_special_quantity_state
+      Optyl1, Ecount, Runwid)
+   USE hspf_special_quantity_state, ONLY: &
+         mxspvq, &
+         nvqd, &
+         uvqopn, &
+         uvqopx, &
+         uvqsub, &
+         uvqadd, &
+         uvqtyp, &
+         uvqlag, &
+         uvqagg, &
+         uvqafg, &
+         uvqmul, &
+         uvqnam, &
+         uvqbnm, &
+         uvqnm1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1223,7 +1258,7 @@ SUBROUTINE pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opnt
    IF (errflg == 0) THEN
       !       read line
       READ(Ucibuf, 99001, ERR=50) UVqnam(NVqd), coptyp, UVqopn(2, NVqd), caddr, UVqtyp(NVqd), &
-            & UVqmul(NVqd), ctcode(1), tstep(1), ctcode(2), tstep(2), ctran
+            UVqmul(NVqd), ctcode(1), tstep(1), ctcode(2), tstep(2), ctran
 
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(9X, a6, 1X, a6, 1X, i3, 1X, a15, i3, f10.0, 2(1X, a2, i3), 1X, a4)
@@ -1237,13 +1272,12 @@ SUBROUTINE pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opnt
       100 IF (Spout >= 10) THEN
          !         echo initial read
          WRITE(Messu, 99002) UVqnam(NVqd), coptyp, UVqopn(2, NVqd), caddr, UVqtyp(NVqd), &
-               & UVqmul(NVqd), ctcode(1), tstep(1), ctcode(2), tstep(2), ctran
+               UVqmul(NVqd), ctcode(1), tstep(1), ctcode(2), tstep(2), ctran
 
          !     + + + OUTPUT FORMATS + + +
          99002 FORMAT("  UVQUAN :", a6, ": COPTYP :", a6, ": OPTNO ", i3, " CADDR :", a15, &
-               ": UVQTYP", &
-               & i2, " UVQMUL ", g10.4, " LAGCOD :", a2, ": LAGSTP ", i3, /, "  AGGCOD :", a2, &
-               &": AGGSTP ", i3, " TRNCOD :", a4, ":")
+               ": UVQTYP", i2, " UVQMUL ", g10.4, " LAGCOD :", a2, ": LAGSTP ", i3, /, &
+               "  AGGCOD :", a2, ": AGGSTP ", i3, " TRNCOD :", a4, ":")
       END IF
    END IF
 
@@ -1316,7 +1350,7 @@ SUBROUTINE pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opnt
    IF (errflg == 0) THEN
       !       get address of base variable
       CALL mkaddr(Locdir, caddr, Messu, Msgfl, Sclu, bgrp, UVqopn(1, NVqd), errflg, UVqbnm(NVqd), &
-            & UVqsub(1, NVqd), UVqadd(NVqd))
+            UVqsub(1, NVqd), UVqadd(NVqd))
       IF (Spout >= 10) THEN
          !         echo base variable info
          WRITE(Messu, 99003) UVqbnm(NVqd), (UVqsub(i, NVqd), i = 1, 3), UVqadd(NVqd)
@@ -1437,11 +1471,11 @@ SUBROUTINE pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opnt
             !           echo header lines
             WRITE(Messu, 99004)
             99004 FORMAT(/, " USER-DEFINED VARIABLE QUANTITIES", /, /, "  NAME OPTYP", &
-                  &" OPTNO OPNO      ADDR TYP  MULTIPLY LAGIVL AGGIVL ", "AGGCD")
+                  " OPTNO OPNO      ADDR TYP  MULTIPLY LAGIVL AGGIVL ", "AGGCD")
          END IF
          WRITE(Messu, 99005) UVqnam(NVqd), UVqopn(1, NVqd), UVqopn(2, NVqd), UVqopx(NVqd), &
-               & UVqadd(NVqd), UVqtyp(NVqd), UVqmul(NVqd), UVqlag(NVqd), UVqagg(NVqd) &
-               & , UVqafg(NVqd)
+               UVqadd(NVqd), UVqtyp(NVqd), UVqmul(NVqd), UVqlag(NVqd), UVqagg(NVqd), &
+               UVqafg(NVqd)
          99005 FORMAT(a6, 2I6, i5, i10, i4, g10.3, 2I7, i6)
       END IF
    ELSE
@@ -1453,9 +1487,34 @@ END SUBROUTINE pspuvq
 
 
 SUBROUTINE pspcon(Outlev, Spout, Messu, Msgfl, Sclu, Mxbklv, Stword, Lrept, Llnpsp, Mxspbf, Spos, &
-      & Spbf, Ecount, Ucibuf, Key, Curblk, Curlvl, Preblk, Elsefg, Allftr, Runwid)
-   USE hspf_special_condition_state
-   USE hspf_special_quantity_state
+      Spbf, Ecount, Ucibuf, Key, Curblk, Curlvl, Preblk, Elsefg, Allftr, Runwid)
+   USE hspf_special_condition_state, ONLY: &
+         mxspbk, &
+         mxspch, &
+         mxspcr, &
+         nblock, &
+         blkcnt, &
+         blkpos, &
+         blkchn, &
+         blklvl, &
+         nchain, &
+         chncnd, &
+         chnuvq, &
+         chnkey
+   USE hspf_special_quantity_state, ONLY: &
+         mxspvq, &
+         nvqd, &
+         uvqopn, &
+         uvqopx, &
+         uvqsub, &
+         uvqadd, &
+         uvqtyp, &
+         uvqlag, &
+         uvqagg, &
+         uvqafg, &
+         uvqmul, &
+         uvqnam, &
+         uvqbnm
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
@@ -1607,7 +1666,7 @@ SUBROUTINE pspcon(Outlev, Spout, Messu, Msgfl, Sclu, Mxbklv, Stword, Lrept, Llnp
          !         add new chain
          stline = Stword + 3
          CALL sparse(Spout, stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key, newchn, &
-               & numlin)
+               numlin)
          IF (newchn > 0) THEN
             !           condition processed properly
             NChain = NChain + 1
@@ -1703,7 +1762,7 @@ SUBROUTINE pspcon(Outlev, Spout, Messu, Msgfl, Sclu, Mxbklv, Stword, Lrept, Llnp
             !           parse rest of line
             stline = Stword + 8
             CALL sparse(Spout, stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key, newchn, &
-                  & numlin)
+                  numlin)
             IF (newchn > 0) THEN
                !             condition processed properly
                NChain = NChain + 1
@@ -1819,7 +1878,7 @@ END SUBROUTINE pspcon
 
 
 SUBROUTINE pspdis(Ucibuf, Messu, Msgfl, Sclu, Mxspds, Outlev, Spout, Dcnt, Spdcnt, Spdtst, Spdtcd, &
-      & Spddfg, Spdfrc, Ecount)
+      Spddfg, Spdfrc, Ecount)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1899,7 +1958,7 @@ SUBROUTINE pspdis(Ucibuf, Messu, Msgfl, Sclu, Mxspds, Outlev, Spout, Dcnt, Spdcn
    99001 FORMAT(8X, i3, 1X, i3, 1X, a2, 1X, i3, 1X, a5, 2X, 10F5.2)
    !       echo initial read
    IF (Spout >= 10) WRITE(Messu, *) "  DISTRB:", ind, cnt, ctcode, tstep, cdeffg, &
-         & (fract(i), i = 1, cnt)
+         (fract(i), i = 1, cnt)
 
    IF ((ind < i1) .OR. (ind > Mxspds)) THEN
       !       error - distribution index number out of range
@@ -2005,11 +2064,11 @@ SUBROUTINE pspdis(Ucibuf, Messu, Msgfl, Sclu, Mxspds, Outlev, Spout, Dcnt, Spdcn
 
          !     + + + OUTPUT FORMATS + + +
          99002 FORMAT(/, " DISTRIBUTIONS", /, "   INDEX TSTEP CTCODE TCODE CDEFFG DEFFG  CNT", &
-               &" FRACTIONS")
+               " FRACTIONS")
       END IF
       !       output all parms of distribution
-      WRITE(Messu, 99003) ind, Spdtst(ind), ctcode, Spdtcd(ind), cdeffg, Spddfg(ind), Spdcnt(ind) &
-            & , (Spdfrc(i, ind), i = 1, cnt)
+      WRITE(Messu, 99003) ind, Spdtst(ind), ctcode, Spdtcd(ind), cdeffg, Spddfg(ind), &
+            Spdcnt(ind), (Spdfrc(i, ind), i = 1, cnt)
       99003 FORMAT(3X, i5, i6, 5X, a2, i6, 2X, a5, i6, i5, 1X, 10F8.5)
    END IF
 
@@ -2017,7 +2076,18 @@ END SUBROUTINE pspdis
 
 
 SUBROUTINE pspuvn(Messu, Msgfl, Sclu, Outlev, Locdir, Spout, Ecount, Ucibuf, Key)
-   USE hspf_special_user_variable_state
+   USE hspf_special_user_variable_state, ONLY: &
+         mxspuv, &
+         mxspux, &
+         spucnt, &
+         spupos, &
+         sputyp, &
+         spusub, &
+         spuadd, &
+         spuact, &
+         spufrc, &
+         spuvnm, &
+         spunam
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2154,7 +2224,7 @@ SUBROUTINE pspuvn(Messu, Msgfl, Sclu, Outlev, Locdir, Spout, Ecount, Ucibuf, Key
          END IF
          !         need to determine address of referenced name
          CALL mkaddr(Locdir, btmp(1:15), Messu, Msgfl, Sclu, bgrp, loptyp, errflg, SPunam(upos), &
-               & SPusub(1, upos), SPuadd(upos))
+               SPusub(1, upos), SPuadd(upos))
          !           echo address
          IF (Spout >= 10) WRITE(Messu, *) " ref var", i, " at addr ", SPuadd(upos)
          IF (i == 1) THEN
@@ -2238,13 +2308,12 @@ SUBROUTINE pspuvn(Messu, Msgfl, Sclu, Outlev, Locdir, Spout, Ecount, Ucibuf, Key
 
             !     + + + OUTPUT FORMATS + + +
             99004 FORMAT(/, " USER-DEFINED VARIABLE NAMES", /, /, "  UVNAME OPTYP", &
-                  &" VNAME  S1 S2 S3      ADDR ACT    FRAC")
+                  " VNAME  S1 S2 S3      ADDR ACT    FRAC")
          END IF
 
          DO upos = SPupos(SPucnt), SPupos(SPucnt + 1) - 1
             WRITE(Messu, 99005) SPuvnm(SPucnt), SPutyp(SPucnt), SPunam(upos), &
-                  & (SPusub(i, upos), i = 1, 3), SPuadd(upos), SPuact(upos), &
-                  & SPufrc(upos)
+                  (SPusub(i, upos), i = 1, 3), SPuadd(upos), SPuact(upos), SPufrc(upos)
             99005 FORMAT(2X, a6, i6, 1X, a6, 3I3, i10, i4, f8.5)
          END DO
       END IF
@@ -2254,8 +2323,8 @@ END SUBROUTINE pspuvn
 
 
 SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mxspbf, Mxspds, &
-      & Spdcnt, Delt, Curblk, Vacfst, Vaccnt, Mxvacc, Vrfadd, Vacadd, Spout, Llnpsp, &
-      & Firsth, Numhdr, Lrept, Spos, Spbf, Spbfr, Spbdat, Runwid)
+      Spdcnt, Delt, Curblk, Vacfst, Vaccnt, Mxvacc, Vrfadd, Vacadd, Spout, Llnpsp, &
+      Firsth, Numhdr, Lrept, Spos, Spbf, Spbfr, Spbdat, Runwid)
    USE hspf_crintp_storage, ONLY: &
          ecount => crinspec_ecount, &
          lospfl => crinspec_lospfl, &
@@ -2263,10 +2332,30 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
          opntab => crinspec_opntab, &
          outlev => crinspec_outlev
    USE hspf_crintp_parameters, ONLY: maxopn
-   USE hspf_vname_state
-   USE hspf_special_condition_state
-   USE hspf_special_user_variable_state
-   USE hspf_special_quantity_state
+   USE hspf_vname_state, ONLY: optyl1
+   USE hspf_special_condition_state, ONLY: cnduvq, &
+         cndlnk, &
+         blkcnt, &
+         blkpos, &
+         chncnd
+   USE hspf_special_user_variable_state, ONLY: &
+         spucnt, &
+         spupos, &
+         sputyp, &
+         spusub, &
+         spuadd, &
+         spuact, &
+         spufrc, &
+         spuvnm, &
+         spunam, &
+         spuvn1
+   USE hspf_special_quantity_state, ONLY: mxspvq, &
+         nvqd, &
+         uvqopx, &
+         uvqadd, &
+         uvqlag, &
+         uvqnam, &
+         uvqnm1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2351,8 +2440,8 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: accadd, actcd, actuvq, addr, alldel, bgrp, cndind, dif1, dif2, dsind, dspos, errflg, &
-         & hdrnum, hdrptr, i, ichain, imax, imin, ival, movflg, numinc, oecnt, sgrp, tactcd, &
-         & topfst, toplst, toptyp, typcod, ukwdno, upos, uvq, uvqind, xkwdno
+         hdrnum, hdrptr, i, ichain, imax, imin, ival, movflg, numinc, oecnt, sgrp, tactcd, &
+         topfst, toplst, toptyp, typcod, ukwdno, upos, uvq, uvqind, xkwdno
    CHARACTER(10) :: cactvl
    CHARACTER(1), DIMENSION(3) :: cacus1
    CHARACTER(3) :: cacusr
@@ -2378,8 +2467,8 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
    !  + + + DATA INITIALIZATIONS + + +
    DATA i0, i2, i5, i6, i60/0, 2, 5, 6, 60/
    DATA cactcd/"=   ", "+=  ", "-=  ", "*=  ", "/=  ", "MIN ", "MAX ", "ABS ", "INT ", "^=  ", &
-         &"LN  ", "LOG ", "MOD ", "SIN ", "COS ", "TAN ", "COT ", "SEC ", "CSC ", "ASN ", "ACS ", &
-         &"ATN ", "MOVT", "MOV1", "MOV2"/
+         "LN  ", "LOG ", "MOD ", "SIN ", "COS ", "TAN ", "COT ", "SEC ", "CSC ", "ASN ", "ACS ", &
+         "ATN ", "MOVT", "MOV1", "MOV2"/
    DATA codes/"  ", "MI", "HR", "DY", "MO", "YR"/
    DATA rlen, sdig, decp/10, 5, -5/
    DATA tcmin/0, 1, 60, 1440/
@@ -2387,7 +2476,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
 
    !  + + + EXTERNALS + + +
    EXTERNAL ckrwid, cktcod, copyi, decchx, diftim, exdate, lftstr, mkaddr, mkquan, omsg, omstc, &
-         & omsti, qupcas, spnxdt, stdate, toptno
+         omsti, qupcas, spnxdt, stdate, toptno
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -2399,7 +2488,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
 
    !     get needed info from uci record buffer
    READ(Ucibuf, 99001, ERR=100) coptyp, topfst, toplst, ctcode(1), tstep(1), (datim(i), i = 1, 5), &
-         & dsind, typcod, cacusr, cactvl, ctcode(2), tstep(2), numinc
+         dsind, typcod, cacusr, cactvl, ctcode(2), tstep(2), numinc
 
    !     + + + INPUT FORMATS + + +
    99001 FORMAT(2X, a6, i3, i4, a2, i3, i4, 4(1X, i2), 2I2, 2X, 15X, a3, a10, 1X, a2, 1X, 2I3)
@@ -2413,8 +2502,8 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
    errflg = 1
    !       echo initial read
    200 IF (Spout >= 10) WRITE(Messu, *) ":", coptyp, ":", topfst, toplst, ":", ctcode(1), ":", &
-         & tstep(1), (datim(i), i = 1, 5), dsind, typcod, ":", cacusr, &
-         &":", ctcode(2), ":", tstep(2), numinc
+         tstep(1), (datim(i), i = 1, 5), dsind, typcod, ":", cacusr, &
+         ":", ctcode(2), ":", tstep(2), numinc
 
    IF (errflg == 0) THEN
       !       check operation type and store in integer version
@@ -2525,7 +2614,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
       i = MXSPVQ * 6
       !       write (MESSU,*) 'Before MKQUAN for ACTUVQ:SPOUT',SPOUT
       CALL mkquan(Messu, Msgfl, Sclu, i, UVqnm1, NVqd, typcod, Spout, cactvl, errflg, ECount, &
-            & ival, rval, actuvq)
+            ival, rval, actuvq)
       IF (Spout >= 10) THEN
          !         echo action info
          IF (actuvq/=0) THEN
@@ -2549,7 +2638,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
          !         check action quantity
          !           base variable is in osv, not workspace
          IF (UVqopx(actuvq) > 0) CALL ckrwid(UVqopx(actuvq), UVqlag(actuvq), coptyp, topfst, &
-               & toplst, MAXOPN, OPntab, NOpns, Runwid)
+               toplst, MAXOPN, OPntab, NOpns, Runwid)
       END IF
       IF ((Curblk > 0) .AND. (Runwid/=1)) THEN
          !         check all logic chains for current logic block
@@ -2570,7 +2659,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
                         !                     quantity is a user-defined variable quantity
                         !                       base variable is in osv, not workspace
                         IF (UVqopx(uvqind) > 0) CALL ckrwid(UVqopx(uvqind), UVqlag(uvqind), &
-                              & coptyp, topfst, toplst, MAXOPN, OPntab, NOpns, Runwid)
+                              coptyp, topfst, toplst, MAXOPN, OPntab, NOpns, Runwid)
                      END IF
                   END DO
                END IF
@@ -2693,7 +2782,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
       IF (ukwdno == 0) THEN
          !         need to determine address
          CALL mkaddr(Locdir, Ucibuf(43:57), Messu, Msgfl, Sclu, bgrp, toptyp, errflg, vname, nsub, &
-               & addr)
+               addr)
          !           echo address of target variable
          IF (Spout >= 10) WRITE(Messu, *) "  PSPACT target address", addr
       END IF
@@ -2751,7 +2840,7 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
             END IF
             !             echo undated message
             IF (Spout >= 10) WRITE(Messu, *) "  undated, alldel", alldel, " datim", &
-                  & (datim(i), i = 1, 5)
+                  (datim(i), i = 1, 5)
          ELSE
             !           check supplied date/time and convert to internal format
             oecnt = ECount
@@ -2862,10 +2951,10 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
                      !                   details echo header
                      WRITE(Messu, 99006)
                      99006 FORMAT(/, " ACTION DEFINITIONS", /, &
-                           &"   OPERATION       DEFERRAL DATE AND TIME     TYPE", &
-                           &"  DIST VARIABLE SUBSCRPTS        ADDR   ACT      VALUE", /, &
-                           &"   TYPE     #   # STEP CODE YEAR/MO/DY HR:MN  CODE", &
-                           &"       NAME   #1 #2 #3                 CODE")
+                           "   OPERATION       DEFERRAL DATE AND TIME     TYPE", &
+                           "  DIST VARIABLE SUBSCRPTS        ADDR   ACT      VALUE", /, &
+                           "   TYPE     #   # STEP CODE YEAR/MO/DY HR:MN  CODE", &
+                           "       NAME   #1 #2 #3                 CODE")
                   END IF
 
                   !                 convert time to external format
@@ -2873,10 +2962,9 @@ SUBROUTINE pspact(Ucibuf, Messu, Msgfl, Sclu, Locdir, Sdatim, Edatim, Ndamon, Mx
                   IF (movflg <= 1) THEN
                      !                   full output
                      WRITE(echbuf, 99007) coptyp, topfst, toplst, tstep(1), codes(tcode(1)), &
-                           & exdat, typcod, dsind, addr, cactcd(tactcd)
-                     99007 FORMAT(2X, a6, i4, i4, 1X, i4, 3X, a2, 1X, i4, 4(1X, i2), 2X, i4, 2X, i4&
-                           , &
-                           & 21X, i10, 2X, a4)
+                           exdat, typcod, dsind, addr, cactcd(tactcd)
+                     99007 FORMAT(2X, a6, i4, i4, 1X, i4, 3X, a2, 1X, i4, 4(1X, i2), 2X, i4, 2X, &
+                           i4, 21X, i10, 2X, a4)
                      IF (actuvq >= 1) THEN
                         !                     user-defined variable quantity
                         WRITE(echbuf(98:103), 99005) UVqnam(actuvq)
@@ -3106,7 +3194,7 @@ SUBROUTINE mkaddr(Locdir, Inpbuf, Messu, Msgfl, Sclu, Bgrp, Toptyp, Errflg, Vnam
          lonum => crinspec_lonum, &
          vdim => crinspec_vdim, &
          vloc => crinspec_vloc
-   USE hspf_vname_state
+   USE hspf_vname_state, ONLY: vnaml1
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -3368,8 +3456,8 @@ SUBROUTINE mkaddr(Locdir, Inpbuf, Messu, Msgfl, Sclu, Bgrp, Toptyp, Errflg, Vnam
                         Addr = Addr + size * (Nsub(1) - 1 + abs(VDim(1, vkwdno)) * (Nsub(2) - 1))
                      ELSE IF (subcn2 == 3) THEN
                         !               three dimensional array
-                        Addr = Addr + size * (Nsub(1) - 1 + abs(VDim(1, vkwdno)) &
-                              & * ((Nsub(2) - 1) + abs(VDim(2, vkwdno)) * (Nsub(3) - 1)))
+                        Addr = Addr + size * (Nsub(1) - 1 + abs(VDim(1, vkwdno)) * &
+                              ((Nsub(2) - 1) + abs(VDim(2, vkwdno)) * (Nsub(3) - 1)))
                      END IF
                   END IF
                END IF
@@ -3615,7 +3703,13 @@ END SUBROUTINE spckdt
 
 
 SUBROUTINE spwsup(Spivl)
-   USE hspf_special_quantity_state
+   USE hspf_special_quantity_state, ONLY: nvqd, &
+         uvqopx, &
+         uvqtyp, &
+         uvqpos, &
+         uvqlen, &
+         ivqpip, &
+         uvqpip
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3747,9 +3841,17 @@ END SUBROUTINE spdist
 
 
 SUBROUTINE spvqup(Messu, Msgfl, Sclu, Spout, Spivl, Spopno, Addr, Addr2, Accadd, Typcod, Inewvl, &
-      & Rval, Rnewvl, Rnewv2, Dnewvl, Pipefg)
+      Rval, Rnewvl, Rnewv2, Dnewvl, Pipefg)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
-   USE hspf_special_quantity_state
+   USE hspf_special_quantity_state, ONLY: nvqd, &
+         uvqopx, &
+         uvqadd, &
+         uvqtyp, &
+         uvqpos, &
+         uvqlen, &
+         ivqpip, &
+         uvqpip, &
+         uvqnam
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3821,11 +3923,11 @@ SUBROUTINE spvqup(Messu, Msgfl, Sclu, Spout, Spivl, Spopno, Addr, Addr2, Accadd,
    !    $                 INEWVL,RVAL,RNEWVL,RNEWV2,DNEWVL,PIPEFG
    DO uvq = 1, NVqd
       IF (((UVqopx(uvq) == Spopno) .OR. (UVqopx(uvq) == 0)) .AND. &
-            & ((UVqadd(uvq) == Addr) .OR. (UVqadd(uvq) == Addr2) .OR. (UVqadd(uvq) == Accadd))) THEN
+            ((UVqadd(uvq) == Addr) .OR. (UVqadd(uvq) == Addr2) .OR. (UVqadd(uvq) == Accadd))) THEN
          !         update pipe
          !           echo operation and address information
          IF (Spout >= 9) WRITE(Messu, *) "Updating pipe for OPNO", UVqopx(uvq), " for address", &
-               & UVqadd(uvq)
+               UVqadd(uvq)
 
          IF (UVqtyp(uvq)/=Typcod) THEN
             !           type mismatch between UVQUAN and base variable
@@ -3906,7 +4008,8 @@ END SUBROUTINE spvqup
 
 
 SUBROUTINE spsort(Messu, Sortfg, Spafp, Spaknd, Spout)
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: spins, &
+         spptr
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
@@ -4001,7 +4104,7 @@ SUBROUTINE spsort(Messu, Sortfg, Spafp, Spaknd, Spout)
             DO i = Spafp, Spaknd
                WRITE(Messu, 99001) i, (SPins(j, SPptr(i)), j = 1, LENSPI)
                99001 FORMAT("instr", i6, ":", i5, 4I3, i3, i10, i3, g10.4, a4, a2, 3I3, 2I3, g10.4,&
-                     & 3I5, i10, 4I5)
+                     3I5, i10, 4I5)
             END DO
          END IF
          EXIT Loop_1_2
@@ -4012,7 +4115,7 @@ END SUBROUTINE spsort
 
 
 SUBROUTINE spnewv(Messu, Spout, Actcod, Typcod, Icurvl, Rcurvl, Rcurv2, Dcurvl, Ival, Rval, &
-      & Cactva, Cactv2, Inewvl, Rnewvl, Rnewv2, Dnewvl)
+      Cactva, Cactv2, Inewvl, Rnewvl, Rnewv2, Dnewvl)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -4081,7 +4184,7 @@ SUBROUTINE spnewv(Messu, Spout, Actcod, Typcod, Icurvl, Rcurvl, Rcurv2, Dcurvl, 
    DATA cmvtp/"MOVT", "MOV1", "MOV2"/
    DATA undef/ -1.0E+30/
    DATA cactcd/" = ", " + ", " - ", " * ", " / ", "MIN", "MAX", "ABS", "INT", " ^ ", "LN ", "LOG", &
-         &"MOD", "SIN", "COS", "TAN", "COT", "SEC", "CSC", "ASN", "ACS", "ATN"/
+         "MOD", "SIN", "COS", "TAN", "COT", "SEC", "CSC", "ASN", "ACS", "ATN"/
 
    !  + + + EXTERNALS + + +
    EXTERNAL decchx
@@ -4448,7 +4551,11 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
          spdtst, &
          spdtcd, &
          spddfg
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: spins, &
+         spptr, &
+         spinsr, &
+         sphdr, &
+         spftr
    USE hspf_scratch_state, ONLY: &
          dppad, &
          ipad, &
@@ -4490,7 +4597,7 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: accadd, actcod, actuvq, addr, addr2, alldel, condck, dadd, dsind, dspos, ftrnum, &
-         & ftrptr, hdrnum, hdrptr, i, icurvl, inewvl, ival, logblk, taruvq, typcod, uvtyp
+         ftrptr, hdrnum, hdrptr, i, icurvl, inewvl, ival, logblk, taruvq, typcod, uvtyp
    CHARACTER(20) :: cactv2, cactva
    REAL :: cfrac, deffrc, r, rcurv2, rcurvl, rnewv2, rnewvl, rval
    REAL(KIND=REAL64) :: dcurvl, dnewvl
@@ -4499,10 +4606,10 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
 
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(lspac(6), typcod), (lspac(7), addr), (lspac(8), actcod), (lspac(9), rval), &
-         & (lspac(9), ival), (lspac(14), taruvq), (lspac(15), dsind), (lspac(16), dspos), &
-         & (lspac(17), deffrc), (lspac(18), logblk), (lspac(19), actuvq), (lspac(20), alldel), &
-         & (lspac(21), accadd), (lspac(23), hdrptr), (lspac(24), hdrnum), (lspac(25), ftrptr), &
-         & (lspac(26), ftrnum)
+         (lspac(9), ival), (lspac(14), taruvq), (lspac(15), dsind), (lspac(16), dspos), &
+         (lspac(17), deffrc), (lspac(18), logblk), (lspac(19), actuvq), (lspac(20), alldel), &
+         (lspac(21), accadd), (lspac(23), hdrptr), (lspac(24), hdrnum), (lspac(25), ftrptr), &
+         (lspac(26), ftrnum)
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: daddr
@@ -4642,7 +4749,7 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
       !    $                   IVAL,RVAL
       !       write (MESSU,*) 'CACTVA,CACTV2',CACTVA,CACTV2
       CALL spnewv(Messu, Spout, actcod, typcod, icurvl, rcurvl, rcurv2, dcurvl, ival, rval, &
-            & cactva, cactv2, inewvl, rnewvl, rnewv2, dnewvl)
+            cactva, cactv2, inewvl, rnewvl, rnewv2, dnewvl)
       !       write (MESSU,*) 'AFTER SPNEWV'
       !       write (MESSU,*) 'INEWVL,RNEWVL,RNEWV2,DNEWVL',
       !    $                   INEWVL,RNEWVL,RNEWV2,DNEWVL
@@ -4683,7 +4790,7 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
       !       write (MESSU,*) 'INEWVL,RVAL,RNEWVL,RNEWV2,DNEWVL,I0',
       !    $                   INEWVL,RVAL,RNEWVL,RNEWV2,DNEWVL,I0
       CALL spvqup(Messu, Msgfl, Sclu, Spout, Spivl, Spopno, addr, addr2, accadd, typcod, inewvl, &
-            & rval, rnewvl, rnewv2, dnewvl, i0)
+            rval, rnewvl, rnewv2, dnewvl, i0)
 
    ELSE IF (condck == 0) THEN
       !       condition not satisfied - action skipped
@@ -4731,9 +4838,8 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
             !           notify user of lost fraction
             WRITE(Messu, 99003)(lspac(i), i = 1, 5), dsind, deffrc
             99003 FORMAT("WARNING: ON", i5, 4("/", i2), " USING DISTRIBUTION", i3, &
-                  " A FRACTION OF", &
-                  & f8.4, " WAS LOST DUE TO FAILURE OF ", &
-                  &"LOGICAL CONDITIONS ON THE LAST INTERVAL")
+                  " A FRACTION OF", f8.4, " WAS LOST DUE TO FAILURE OF ", &
+                  "LOGICAL CONDITIONS ON THE LAST INTERVAL")
          END IF
       ELSE
          !         more to do fraction in this distribution
@@ -4745,12 +4851,11 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
             CALL exdate(SPins(1, Lspptr), exdat)
             WRITE(Messu, 99004) deffrc, dsind, exdat
             99004 FORMAT("    DEFERRING A FRACTION OF", f8.4, " FROM DISTRIBUTION", i4, &
-                  " UNTIL", i5, &
-                  &"/", i2, "/", i2, 1X, i2, ":", i2)
+                  " UNTIL", i5, "/", i2, "/", i2, 1X, i2, ":", i2)
          END IF
          !           echo next distrib
          IF (Spout >= 9) WRITE(Messu, *) "next distrib:", dsind, SPins(16, Lspptr), &
-               & (SPins(i, Lspptr), i = 1, 5)
+               (SPins(i, Lspptr), i = 1, 5)
          Sortfg = 1
       END IF
    END IF
@@ -4770,7 +4875,9 @@ END SUBROUTINE spact
 
 
 SUBROUTINE specl(Coptyp, Puno, Spaknd, Spopno, Datim, Messu, Msgfl, Spivl, Spout, Spnund, Spafp)
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: spwsiv, &
+         spins, &
+         spptr
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
@@ -4810,7 +4917,7 @@ SUBROUTINE specl(Coptyp, Puno, Spaknd, Spopno, Datim, Messu, Msgfl, Spivl, Spout
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: actcnt, datfg, dlast, doitfg, dpos, dptr, lspafp, lspptr, nunrem, sclu, sortfg, &
-         & upos, uptr
+         upos, uptr
    INTEGER, DIMENSION(5) :: exdat
 
    !  + + + FUNCTIONS + + +
@@ -5019,8 +5126,23 @@ END SUBROUTINE sponam
 
 
 SUBROUTINE spbkck(Logblk, Spivl, Spopno, Spout, Messu, Condck)
-   USE hspf_special_condition_state
-   USE hspf_special_quantity_state
+   USE hspf_special_condition_state, ONLY: &
+         cndcod, &
+         cnduvq, &
+         cndlnk, &
+         cndlog, &
+         cndpop, &
+         blkcnt, &
+         blkpos, &
+         blkchn, &
+         chncnd, &
+         chnuvq, &
+         chnkey, &
+         cndval
+   USE hspf_special_quantity_state, ONLY: uvqpos, &
+         uvqlen, &
+         ivqpip, &
+         uvqnam
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXSTAK = 100
@@ -5057,7 +5179,7 @@ SUBROUTINE spbkck(Logblk, Spivl, Spopno, Spout, Messu, Condck)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: chval, curchn, curref, epos, errflg, i, ind, key, lstref, opand1, opand2, operat, &
-         & pointr, pops, ptr, typfg, uvq
+         pointr, pops, ptr, typfg, uvq
    CHARACTER(1), DIMENSION(132) :: echbu1
    CHARACTER(132) :: echbuf
    INTEGER, DIMENSION(2) :: iquan
@@ -5314,7 +5436,7 @@ END SUBROUTINE spbkck
 
 
 SUBROUTINE mkquan(Messu, Msgfl, Sclu, Mxspv1, Uvqnm1, Nvqd, Typcod, Spout, Quan, Errflg, Ecount, &
-      & Ival, Rval, Uvqidx)
+      Ival, Rval, Uvqidx)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -5435,7 +5557,14 @@ END SUBROUTINE mkquan
 
 
 SUBROUTINE upquan(Spivl, Spopno)
-   USE hspf_special_quantity_state
+   USE hspf_special_quantity_state, ONLY: nvqd, &
+         uvqopx, &
+         uvqadd, &
+         uvqtyp, &
+         uvqpos, &
+         uvqlen, &
+         ivqpip, &
+         uvqpip
    USE hspf_scratch_state, ONLY: &
          dppad, &
          ipad, &
@@ -5501,7 +5630,16 @@ END SUBROUTINE upquan
 
 
 SUBROUTINE gtquan(Uvq, Spivl, Spopno, Spout, Messu, Ival, Rval, Typfg)
-   USE hspf_special_quantity_state
+   USE hspf_special_quantity_state, ONLY: uvqopx, &
+         uvqtyp, &
+         uvqlag, &
+         uvqagg, &
+         uvqafg, &
+         uvqpos, &
+         uvqlen, &
+         ivqpip, &
+         uvqmul, &
+         uvqpip
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -5815,8 +5953,16 @@ END SUBROUTINE ckrwid
 
 
 SUBROUTINE sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key, Newchn, Numlin)
-   USE hspf_special_condition_state
-   USE hspf_special_quantity_state
+   USE hspf_special_condition_state, ONLY: ncond, &
+         cndcod, &
+         cnduvq, &
+         cndlnk, &
+         cndlog, &
+         cndpop, &
+         cndval
+   USE hspf_special_quantity_state, ONLY: mxspvq, &
+         nvqd, &
+         uvqnm1
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXITEM = 200
@@ -5863,7 +6009,7 @@ SUBROUTINE sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: buflen, curlev, donefg, echpos, errflg, i, j, lpars, max, nitem, pos, precon, &
-         & prepos, rpars, sgrp
+         prepos, rpars, sgrp
    CHARACTER(10) :: citem
    CHARACTER(80) :: echbuf
    INTEGER, DIMENSION(MXITEM) :: itmtyp, parlev
@@ -5960,7 +6106,7 @@ SUBROUTINE sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key
             max = MXSPVQ * 6
             !             write (MESSU,*) 'Before MKQUAN for CNDUVQ:SPOUT',SPOUT
             CALL mkquan(Messu, Msgfl, Sclu, max, UVqnm1, NVqd, i3, Spout, citem, errflg, Ecount, &
-                  & j, CNdval(i, NCond), CNduvq(i, NCond))
+                  j, CNdval(i, NCond), CNduvq(i, NCond))
             !               error occurred reading a quantity
             IF (errflg/=0) donefg = -1
             IF ((donefg == 0) .AND. (Outlev > 2)) THEN
@@ -6057,7 +6203,7 @@ SUBROUTINE sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key
             !             too early
             donefg = -1
          ELSE IF (((itmtyp(nitem - 1)/=7) .OR. (itmtyp(nitem - 2)/=8)) .AND. &
-                  & ((itmtyp(nitem - 1) < 4) .OR. (itmtyp(nitem - 1) > 6))) THEN
+                  ((itmtyp(nitem - 1) < 4) .OR. (itmtyp(nitem - 1) > 6))) THEN
             !             does not follow either a right parenthesis or a
             !             compop-quantity sequence
             donefg = -1
@@ -6186,7 +6332,7 @@ SUBROUTINE sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key
          !             too early
          donefg = -1
       ELSE IF (((itmtyp(nitem - 1)/=7) .OR. (itmtyp(nitem - 2)/=8)) .AND. &
-               & ((itmtyp(nitem - 1) < 4) .OR. (itmtyp(nitem - 1) > 6))) THEN
+               ((itmtyp(nitem - 1) < 4) .OR. (itmtyp(nitem - 1) > 6))) THEN
          !             does not follow either a right parenthesis or a
          !             compop-quantity sequence
          donefg = -1
@@ -6445,8 +6591,13 @@ END SUBROUTINE spitem
 
 
 SUBROUTINE pspuml(Ucibuf, Messu, Outlev, Msgfl, Sclu, Spout, Curblk, Ecount)
-   USE hspf_special_instruction_state
-   USE hspf_special_quantity_state
+   USE hspf_special_instruction_state, ONLY: spumin, &
+         spumpt, &
+         spoutm, &
+         spumir
+   USE hspf_special_quantity_state, ONLY: mxspvq, &
+         nvqd, &
+         uvqnm1
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
@@ -6534,7 +6685,7 @@ SUBROUTINE pspuml(Ucibuf, Messu, Outlev, Msgfl, Sclu, Spout, Curblk, Ecount)
       !       read line
       !       WRITE(99,*) 'PSPUML:about to read uci'
       READ(Ucibuf, 99001, ERR=50)(SPumin(i, SPumpt), i = 1, 9), cmulvl, &
-            & (SPumin(i, SPumpt), i = 11, 25)
+            (SPumin(i, SPumpt), i = 11, 25)
 
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(5X, a4, a2, i4, 2(a4, a2), 2I2, a10, a1, 1X, a4, a2, i4, 2(a4, a2), 2I2, i4, 4I2)
@@ -6555,7 +6706,7 @@ SUBROUTINE pspuml(Ucibuf, Messu, Outlev, Msgfl, Sclu, Spout, Curblk, Ecount)
       typcod = 3
       !       write (MESSU,*) 'Before MKQUAN for MFUVQ:SPOUT',SPOUT
       CALL mkquan(Messu, Msgfl, Sclu, i, UVqnm1, NVqd, typcod, Spout, cmulvl, errflg, Ecount, &
-            & ival, rval, mfuvq)
+            ival, rval, mfuvq)
       SPumir(10, SPumpt) = rval
       SPumin(26, SPumpt) = mfuvq
       IF (Spout >= 10) THEN
@@ -6577,10 +6728,10 @@ SUBROUTINE pspuml(Ucibuf, Messu, Outlev, Msgfl, Sclu, Spout, Curblk, Ecount)
          99002 FORMAT("  MFACT UPDATE record processed")
          WRITE(Messu, 99003)(SPumin(i, SPumpt), i = 1, 9)
          99003 FORMAT("   SVOL :", a4, a2, ": SNUM :", i4, ": SGRPN ", a4, a2, ": SGRPN :", a4, a2,&
-               &": SMEMSB :", 2I3)
+               ": SMEMSB :", 2I3)
          WRITE(Messu, 99004)(SPumin(i, SPumpt), i = 12, 20)
          99004 FORMAT("   TVOL :", a4, a2, ": TNUM :", i4, ": TGRPN ", a4, a2, ": TGRPN :", a4, a2,&
-               &": TMEMSB :", 2I3)
+               ": TMEMSB :", 2I3)
          WRITE(Messu, 99005)(SPumin(i, SPumpt), i = 21, 25), SPumir(10, SPumpt), SPumin(11, SPumpt)
          99005 FORMAT("   MDATE :", i4, 4I3, ": MFACT :", g10.4, ": FUNC :", a1)
          IF (mfuvq/=0) THEN
@@ -6597,7 +6748,11 @@ END SUBROUTINE pspuml
 
 
 SUBROUTINE pspumk(Sdatim, Ndamon)
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: spumin, &
+         spumpo, &
+         spumpt, &
+         nspum, &
+         nspunm
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
@@ -6687,7 +6842,13 @@ END SUBROUTINE pspumk
 
 
 SUBROUTINE speclm(Messu, Datim, Fopkey, Lopkey, Osupm, Mupfg)
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: spumin, &
+         spumpo, &
+         spumpt, &
+         nspum, &
+         nspunm, &
+         spoutm, &
+         spumir
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 
@@ -6717,7 +6878,7 @@ SUBROUTINE speclm(Messu, Datim, Fopkey, Lopkey, Osupm, Mupfg)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: chknxt, dofg, i, i0, i1, i2, i5, i6, idelt, j, mfuvq, nspumn, nvals, snum, spivl, &
-         & spumpx, tnum, undcnt
+         spumpx, tnum, undcnt
    CHARACTER(1) :: func
    REAL :: mult
    INTEGER, DIMENSION(6) :: sdatim, tmpdat
@@ -6824,10 +6985,9 @@ SUBROUTINE speclm(Messu, Datim, Fopkey, Lopkey, Osupm, Mupfg)
             !             READ(*,*) CH
             !             skip first interval since required MFUVQ is not yet defined
             !             this leaves MULT at initial value in UCI
-            IF (mfuvq == 0 .OR. spivl > 0) CALL updmft(Messu, i0, Fopkey, Lopkey, Osupm, svol, snum&
-                  , &
-                  & sgrpn, smemn, smemsb, tvol, tnum, tgrpn, tmemn, tmemsb, mult, func, Datim, &
-                  & SPoutm)
+            IF (mfuvq == 0 .OR. spivl > 0) CALL updmft(Messu, i0, Fopkey, Lopkey, Osupm, svol, &
+                  snum, sgrpn, smemn, smemsb, tvol, tnum, tgrpn, tmemn, tmemsb, mult, func, &
+                  Datim, SPoutm)
 
             IF (dofg == 2) THEN
                !             dated action - update pointers
@@ -6858,7 +7018,7 @@ END SUBROUTINE speclm
 
 
 SUBROUTINE updmft(Messu, Arcfil, Fopkey, Lopkey, Osupm, Svol, Snum, Sgrpn, Smemn, Smemsb, Tvol, &
-      & Tnum, Tgrpn, Tmemn, Tmemsb, Mult, Func, Datim, Spoutm)
+      Tnum, Tgrpn, Tmemn, Tmemsb, Mult, Func, Datim, Spoutm)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -6927,7 +7087,7 @@ SUBROUTINE updmft(Messu, Arcfil, Fopkey, Lopkey, Osupm, Svol, Snum, Sgrpn, Smemn
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA oplib/"PERLND", "IMPLND", "RCHRES", "COPY  ", "PLTGEN", "DISPLY", "DURANL", "GENER ", &
-         &"MUTSIN", "BMPRAC", "REPORT"/
+         "MUTSIN", "BMPRAC", "REPORT"/
 
    !  + + + EXTERNALS + + +
    EXTERNAL gettsi, hdmes3, puttsi
@@ -7142,7 +7302,7 @@ SUBROUTINE updmft(Messu, Arcfil, Fopkey, Lopkey, Osupm, Svol, Snum, Sgrpn, Smemn
                      !                   WRITE(99,*) '  unknown mfactr function "',
                      !    $                               FUNC,'" cant update'
                      IF (Messu > 0) WRITE(Messu, *) 'Unknown MFACTR function"', Func, &
-                           &'" cant update'
+                           '" cant update'
                      EXIT Loop_1_3
                   END IF
                   !                 WRITE(99,*) ' UPDMFT:PUTTSI:KEY',KEY
@@ -7152,8 +7312,8 @@ SUBROUTINE updmft(Messu, Arcfil, Fopkey, Lopkey, Osupm, Svol, Snum, Sgrpn, Smemn
                      WRITE(Messu, 99002)(Datim(k), k = 1, 5)
                      99002 FORMAT(/, " SPEC-ACT: MFACT AT ", i10, "/", i2, "/", i2, i3, ":", i2)
                      WRITE(Messu, 99003) Svol, Snum, sgrpnx, smemnx, rec(208), rec(209), Tvol, &
-                           & Tnum, tgrpnx, tmemnx, rec(218), rec(219), Func, Mult, olda, &
-                           & olda / aratio, aratio, key
+                           Tnum, tgrpnx, tmemnx, rec(218), rec(219), Func, Mult, olda, &
+                           olda / aratio, aratio, key
                      99003 FORMAT(2X, 2(1X, a6, i4, 1X, a6, 1X, a6, 2I2), 1X, a1, 4E12.4, i5)
 
                   END IF
@@ -7161,14 +7321,13 @@ SUBROUTINE updmft(Messu, Arcfil, Fopkey, Lopkey, Osupm, Svol, Snum, Sgrpn, Smemn
                   IF (Arcfil > 0) THEN
                      !                   write to archive file
                      WRITE(Arcfil, 99004) Datim(1), Datim(2), Datim(3), Datim(4), Datim(5), Svol, &
-                           & Snum, sgrpnx, smemnx, rec(208), rec(209), Tvol, Tnum, tgrpnx, tmemnx, &
-                           & rec(218), rec(219), Func, Mult, olda, olda / aratio, aratio, key
+                           Snum, sgrpnx, smemnx, rec(208), rec(209), Tvol, Tnum, tgrpnx, tmemnx, &
+                           rec(218), rec(219), Func, Mult, olda, olda / aratio, aratio, key
                      99004 FORMAT(i5, 4I3, 2(1X, a6, i4, 1X, a6, 1X, a6, 2I2), 1X, a1, 4E12.4, i5)
                   END IF
 
                   WRITE(smsg, 99005) "  SPECACT:UPDMFT:af upd mfact," // &
-                        " a, aratio, mult, func ", &
-                        & a, aratio, Mult, Func, key
+                        " a, aratio, mult, func ", a, aratio, Mult, Func, key
                   99005 FORMAT(1X, a, 3(1X, g10.4), 1X, a, i6)
                   !                 WRITE(99,*) SMSG
                   CALL hdmes3(6, smsg)
@@ -7195,7 +7354,10 @@ END SUBROUTINE updmft
 
 
 SUBROUTINE speclx(Curdat, Delt, Nxtfg, Inspac)
-   USE hspf_special_instruction_state
+   USE hspf_special_instruction_state, ONLY: spumin, &
+         spumpo, &
+         spumpt, &
+         nspunm
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PSPINS.INC'
 

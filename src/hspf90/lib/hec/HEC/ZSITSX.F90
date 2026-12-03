@@ -1,9 +1,15 @@
 SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, Cunits, Ctype, &
-      & Iuhead, Nuhead, Inflag, Istat)
+      Iuhead, Nuhead, Inflag, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
-   USE hec_zdssnz_state
-   USE hec_zdssts_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdssnz_state, ONLY: nldata
+   USE hec_zdssts_state, ONLY: klbuff, &
+         nibuff, &
+         ilbuff, &
+         intbuf, &
+         buff, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -30,15 +36,15 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
    CHARACTER(20) :: cscrat
    CHARACTER(4) :: ctime1, ctime2
    INTEGER :: i, ibeg, iblock, ibsize, ichead, iday, iend, ietime, imon, imult, incblk, ipos, ist, &
-         & istime, itime, itype, iyr, j, jbsize, jpos, k, minblk, n, nd, nda, ndown, nihead, &
-         & npairs, npath, nvals
+         istime, itime, itype, iyr, j, jbsize, jpos, k, minblk, n, nd, nda, ndown, nihead, &
+         npairs, npath, nvals
    INTEGER(KIND=INT32) :: i1440, i6, idate, jtime, jul, jule, juleb, juls, julsb, nqual
    INTEGER, DIMENSION(6) :: ibpart, iepart, ilpart
    INTEGER, EXTERNAL :: ictime, m2ihm
    INTEGER(KIND=INT32), EXTERNAL :: iymdjl
    LOGICAL :: lclear, lf, lqual
    EXTERNAL chrhol, chrlnb, datcll, juldat, zerror, zincbk, zinqir, zirbeg, zirdow, zreadx, zset, &
-         & zupath, zwritx
+         zupath, zwritx
    !
    ! End of declarations
    !
@@ -102,7 +108,7 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
       WRITE(MUnit, 99001) juls, istime, cdate1, jule, ietime, cdate2, Cpath
       99001 FORMAT(T10, "----- ENTERING ZSITS-----", /, T5, "Starting date and time: ", 3X, 2I8, 2X&
             , A, &
-            & /, T5, "Ending date and time:   ", 3X, 2I8, 2X, A, /, T5, "Pathname: ", A)
+            /, T5, "Ending date and time:   ", 3X, 2I8, 2X, A, /, T5, "Pathname: ", A)
       WRITE(MUnit, 99002) KLBUFF, nvals, Inflag
       99002 FORMAT(T5, "BUFF DIM:", I5, "  NUMBER OF DATA:", I6, ",  INFLAG:", I4)
       j = nvals
@@ -136,8 +142,8 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
             WRITE(MUnit, 99004) Cpath, Itimes(j), Itimes(k)
             99004 FORMAT(" -----DSS*** ZSITS:  Error - Times are not Ascending:", /, &
                   " Pathname: ", &
-                  & A, &
-                  & /, " Relative Times: ", 2I10)
+                  A, &
+                  /, " Relative Times: ", 2I10)
             !
             !     Figure out dates/times to write out in a nice fashion
             CALL datcll(Ibdate, Itimes(j), idate, itime)
@@ -148,10 +154,10 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
             CALL juldat(idate, 104, cdate2, nd)
             nd = m2ihm(itime, ctime2)
             WRITE(MUnit, 99005) j, Values(j), Itimes(j), cdate1, ctime1, k, Values(k), Itimes(k), &
-                  & cdate2, ctime2
+                  cdate2, ctime2
             99005 FORMAT(2(" Element", I4, ", Value:", F8.3, " Time offset", I6, ",  has a" // &
                   " date of ", A, &
-                  &", and time ", A, /))
+                  ", and time ", A, /))
             Istat = 30
             GOTO 400
          END IF
@@ -161,13 +167,13 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
    CALL zupath(Cpath, ibpart, iepart, ilpart, Istat)
    !
    IF (Istat == 0) CALL zirbeg(Ifltab, juls, Cpath(ibpart(5):iepart(5)), iyr, imon, iday, iblock, &
-         & minblk, incblk)
+         minblk, incblk)
    !
    IF ((iblock <= 0) .OR. (Istat/=0)) THEN
       !
       WRITE(MUnit, 99006) Cpath
       99006 FORMAT(" -----DSS*** ZSITS:  Error - Unable to ", &
-            &" Recognize Pathname as Irregular Time-Series", /, " Pathname: ", A)
+            " Recognize Pathname as Irregular Time-Series", /, " Pathname: ", A)
       Istat = 24
       GOTO 400
    ELSE
@@ -199,7 +205,7 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
    END IF
    !
    CALL zreadx(Ifltab, cpath1, INtbuf, NIBUFF, nihead, ichead, 0, j, Iuhead, 0, n, BUff, KLBUFF, &
-         & nda, 2, lf)
+         nda, 2, lf)
    !
    IF (lf) THEN
       !
@@ -208,8 +214,8 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
          !
          WRITE(MUnit, 99007) cpath1, nda, KLBUFF
          99007 FORMAT(/, " ***** ERROR - ZSITS;  The Buffer Array is not", &
-               &" Large Enough to Read Record", /, " Record: ", A, /" Buffer Size Required:", I6, &
-               &"  Size Provided", I6/)
+               " Large Enough to Read Record", /, " Record: ", A, /" Buffer Size Required:", I6, &
+               "  Size Provided", I6/)
          Istat = 21
          GOTO 400
       ELSE
@@ -600,7 +606,7 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
       IF (lqual) CALL zset("QUAL", "ON", 1)
       nda = ibsize * imult
       CALL zwritx(Ifltab, cpath1, npath, INtbuf, nihead, 0, 0, Iuhead, Nuhead, BUff, nda, 110, 0, &
-            & ist, lf)
+            ist, lf)
    END IF
    ! *********************************************************************
    !
@@ -620,8 +626,8 @@ SUBROUTINE zsitsx(Ifltab, Cpath, Itimes, Values, Nvalue, Ibdate, Jqual, Lsqual, 
    !     Not enough buffer space to write record to DSS
    500 WRITE(MUnit, 99011) cpath1, KLBUFF
    99011 FORMAT(/, " ***** ERROR - ZSITS;  Buffer size not large enough", &
-         &" to store this amount of data *****", /, " Pathname: ", A, /, " Buffer Size:", I6, &
-         & /)
+         " to store this amount of data *****", /, " Pathname: ", A, /, " Buffer Size:", I6, &
+         /)
    Istat = 21
    GOTO 400
    !

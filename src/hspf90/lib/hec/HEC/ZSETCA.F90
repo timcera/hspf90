@@ -1,7 +1,12 @@
 SUBROUTINE zsetca(Cinstr, Lselca)
-   USE hec_zdssca_state
-   USE hec_zdsscc_state
-   USE hec_zdssmz_state
+   USE hec_zdssca_state, ONLY: lsprog, &
+         jullw, &
+         jpart, &
+         ilwflg
+   USE hec_zdsscc_state, ONLY: csprog, &
+         cpart
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -52,7 +57,7 @@ SUBROUTINE zsetca(Cinstr, Lselca)
    CALL chrlnb(Cinstr, ilast)
    IF (ilast/=0) THEN
       CALL zgpnp(Cinstr(1:ilast), CPart(1), CPart(2), CPart(3), CPart(4), CPart(5), CPart(6), &
-            & istats)
+            istats)
 
       !     If ISTATS(1) = -10, no reference to a selective catalog was made
       IF (istats(1)/=-10) THEN
@@ -224,7 +229,7 @@ SUBROUTINE zsetca(Cinstr, Lselca)
    300 IF (MLevel >= 1) WRITE(MUnit, 99005) Cinstr(1:ilast)
    99005 FORMAT(" -----DSS*** ZCAT:  Unrecognized Program Reference", /, &
          " Catalog Instructions: ", &
-         & a)
+         a)
    ILwflg = -1
    GOTO 100
 

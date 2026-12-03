@@ -1,7 +1,10 @@
 !
 
 SUBROUTINE tsbtim(Tunit, Tstep, Dtrans, Qualfg)
-   USE hspf_timeseries_buffer_state
+   USE hspf_timeseries_buffer_state, ONLY: ctu, &
+         cts, &
+         ctrans, &
+         cqual
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -53,7 +56,8 @@ END SUBROUTINE tsbtim
 
 
 SUBROUTINE tsbwds(Wdmsfl, Dsn)
-   USE hspf_timeseries_buffer_state
+   USE hspf_timeseries_buffer_state, ONLY: cfilun, &
+         cdsn
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -97,7 +101,29 @@ END SUBROUTINE tsbwds
 
 
 SUBROUTINE tsbget(Sdate, Nval, Rval, Retcod)
-   USE hspf_timeseries_buffer_state
+   USE hspf_timeseries_buffer_state, ONLY: &
+         mxid, &
+         buflen, &
+         cfilun, &
+         cdsn, &
+         ctu, &
+         cts, &
+         ctrans, &
+         cqual, &
+         bfilun, &
+         bdsn, &
+         btu, &
+         bts, &
+         btrans, &
+         bqual, &
+         bsdate, &
+         bnval, &
+         bsrec, &
+         bnrec, &
+         bdatid, &
+         numid, &
+         frerec, &
+         tsbuf
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -130,7 +156,7 @@ SUBROUTINE tsbget(Sdate, Nval, Rval, Retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: bpos, cdatid, copyfg, datfg, delcnt, endrec, eoff, gnval, gperec, i, i1, i6, insptr, &
-         & ipos, irec, j, lnval, maxgrp, mid, opos, recpgr, soff, tgroup
+         ipos, irec, j, lnval, maxgrp, mid, opos, recpgr, soff, tgroup
    INTEGER, DIMENSION(6) :: cedate, gredat, grsdat, ledat, lsdat, lstart, tbsdat
    REAL :: nodat
 
@@ -231,7 +257,7 @@ SUBROUTINE tsbget(Sdate, Nval, Rval, Retcod)
                      !                    look through specs of previous data
                      i = i + 1
                      IF (BFilun(i) == CFilun .AND. BDsn(i) == CDsn .AND. BTu(i) == CTu .AND. BTs(i)&
-                           & == CTs .AND. BDatid(i) == cdatid .AND. BTrans(i) == CTrans) mid = i
+                           == CTs .AND. BDatid(i) == cdatid .AND. BTrans(i) == CTrans) mid = i
                      IF (i >= NUmid .OR. mid/=0) EXIT Loop_2_1
                   END DO Loop_2_1
                END IF
@@ -266,7 +292,7 @@ SUBROUTINE tsbget(Sdate, Nval, Rval, Retcod)
                            !                       insert data at this position in ID arrays
                            IF (FRerec >= BSrec(i) + BNrec(i) .AND. FRerec <= BSrec(i + 1)) insptr &
                                  = i + &
-                                 & 1
+                                 1
                         END IF
                      END DO
                   END IF
@@ -364,7 +390,7 @@ SUBROUTINE tsbget(Sdate, Nval, Rval, Retcod)
                      !TMP           write (*,*) 'WDTGETing',GNVAL,' values from DSN',CDSN
                      IF (abs(TSbuf(bpos, irec) - nodat) < 1.0E-10) THEN
                         CALL wdtget(CFilun, CDsn, CTs, lsdat, gnval, CTrans, CQual, CTu, &
-                              & TSbuf(bpos, irec), Retcod)
+                              TSbuf(bpos, irec), Retcod)
                      END IF
                      !                    need to offset for start date?
                      CALL timdif(lsdat, lstart, CTu, CTs, soff)
@@ -515,7 +541,19 @@ END SUBROUTINE wdbase
 
 
 SUBROUTINE tsbclr(Wdmsfl, Dsn)
-   USE hspf_timeseries_buffer_state
+   USE hspf_timeseries_buffer_state, ONLY: &
+         bfilun, &
+         bdsn, &
+         btu, &
+         bts, &
+         btrans, &
+         bqual, &
+         bsdate, &
+         bnval, &
+         bsrec, &
+         bnrec, &
+         bdatid, &
+         numid
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -596,7 +634,23 @@ END SUBROUTINE tsbclr
 
 
 SUBROUTINE tsbini
-   USE hspf_timeseries_buffer_state
+   USE hspf_timeseries_buffer_state, ONLY: &
+         mxid, &
+         buflen, &
+         bfilun, &
+         bdsn, &
+         btu, &
+         bts, &
+         btrans, &
+         bqual, &
+         bsdate, &
+         bnval, &
+         bsrec, &
+         bnrec, &
+         bdatid, &
+         numid, &
+         frerec, &
+         tsbuf
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

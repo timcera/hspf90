@@ -4,12 +4,38 @@ SUBROUTINE zset(Cflg, Cstr, Numb)
    USE hec_zdss_debug_state, ONLY: LDcdbg, &
          MDcunt
    USE hec_zdss_state, ONLY: LFirst
-   USE hec_zdsslz_state
-   USE hec_zdsscz_state
-   USE hec_zdssiz_state
-   USE hec_zdssnz_state
-   USE hec_zdssmz_state
-   USE hec_zdsscm_state
+   USE hec_zdsslz_state, ONLY: ldunit, &
+         lexcl, &
+         lfdate, &
+         ltscmp, &
+         lszset, &
+         lstabl, &
+         lprotc, &
+         lsqsta, &
+         lcatst, &
+         lreado, &
+         ltol, &
+         tol
+   USE hec_zdsscz_state, ONLY: ctime, &
+         cdate, &
+         cprog, &
+         csize, &
+         cfdate, &
+         ctag
+   USE hec_zdssiz_state, ONLY: ibver, &
+         itype, &
+         ihsize, &
+         iprec
+   USE hec_zdssnz_state, ONLY: iqual, &
+         idunit, &
+         nsize
+   USE hec_zdssmz_state, ONLY: l80col, &
+         munit, &
+         mlevel
+   USE hec_zdsscm_state, ONLY: lmap, &
+         ltwcat, &
+         lccdat, &
+         mapunt
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -256,6 +282,6 @@ SUBROUTINE zset(Cflg, Cstr, Numb)
    !     TEMP REMOVAL OF ERROR WRITE FOR USE WITH ZSET4.  BILL CHARLEY
    100 IF (MLevel >= 2) WRITE(MUnit, 99002) cflag, Cstr, Numb
    99002 FORMAT(t5, "-----DSS *** ZSET ERROR: Illegal Flag; ", "Flag: ", a, "  String: ", a, &
-         &"  Integer:", i8)
+         "  Integer:", i8)
 
 END SUBROUTINE zset

@@ -1,8 +1,11 @@
 SUBROUTINE zrpd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2type, Values, &
-      & Kvals, Nvals, Clabel, Klabel, Label, Iuhead, Kuhead, Nuhead, Istat)
+      Kvals, Nvals, Clabel, Klabel, Label, Iuhead, Kuhead, Nuhead, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
-   USE hec_zdssbf_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdssbf_state, ONLY: ngbuff, &
+         igbuff, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -57,7 +60,7 @@ SUBROUTINE zrpd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
    IF (MLevel >= 7) THEN
       WRITE(MUnit, 99001) Cpath, Kvals, Klabel, Kuhead
       99001 FORMAT(t5, "----- Enter ZRPD  -----", /, t11, "Pathname: ", a, /, t11, "KVALS:", i7, &
-            &",  KLABEL:", i5, ",  KUHEAD:", i6)
+            ",  KLABEL:", i5, ",  KUHEAD:", i6)
    END IF
    Istat = 0
 
@@ -79,7 +82,7 @@ SUBROUTINE zrpd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
 
    !     Get the info block, and read the first portion of the header
    CALL zreadx(Ifltab, Cpath, IGbuff, NGBUFF, nihead, ichead, 0, nchead, Iuhead, Kuhead, Nuhead, &
-         & Values, Kvals, Nvals, 0, lfound)
+         Values, Kvals, Nvals, 0, lfound)
 
    IF (.NOT.lfound) THEN
       Istat = -1
@@ -92,7 +95,7 @@ SUBROUTINE zrpd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
       99002 FORMAT(" ----DSS---ZRPD;  ERROR:  Record specified was", &
             " not stored as Paired Data", &
             /, &
-            &" Record: ", a, /, " Type:", i5)
+            " Record: ", a, /, " Type:", i5)
       Istat = 20
       GOTO 200
    END IF
@@ -125,8 +128,8 @@ SUBROUTINE zrpd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
       IF ((jloc + 2 > nihead) .OR. (i > Klabel)) THEN
          IF ((MLevel > 1) .AND. (i > 1)) WRITE(MUnit, 99003) Ncurve, Klabel
          99003 FORMAT(" -----DSS---ZRPD;  CAUTION:  More Lables Stored than", &
-               &" Buffer Size for Retrieving", /, " Number Stored:", i6, ",  Space Available:", &
-               & i6)
+               " Buffer Size for Retrieving", /, " Number Stored:", i6, ",  Space Available:", &
+               i6)
          EXIT Loop_1_1
       END IF
       CALL holchr(IGbuff(jloc), 1, 12, ctemp, 1)
@@ -136,7 +139,7 @@ SUBROUTINE zrpd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
 
    100 IF (MLevel >= 7) WRITE(MUnit, 99004) Nvals, lfound, Label, Istat
    99004 FORMAT(t10, "----- Exit ZRPD, Number of data values retrieved:", i7, /, t20, "Found:", l2,&
-         &",  Labels:", l2, ",  Status:", i4)
+         ",  Labels:", l2, ",  Status:", i4)
    RETURN
 
    200 Nvals = 0

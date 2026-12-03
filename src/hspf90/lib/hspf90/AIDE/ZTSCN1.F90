@@ -3,8 +3,19 @@
 SUBROUTINE zscdef(Inum, Rnum, Cnum, Dnum, Nrow, Ival, Rval, Dval, Cval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_numeric_constant_state
-   USE hspf_screen_field_state
+   USE hspf_numeric_constant_state, ONLY: r0min, &
+         d0min
+   USE hspf_screen_field_state, ONLY: nflds, &
+         idef, &
+         cdef, &
+         apos, &
+         rdef, &
+         ddef, &
+         ftc, &
+         fti, &
+         ftr, &
+         ftd, &
+         ftyp
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXFLD.INC'
    !
@@ -91,12 +102,26 @@ END SUBROUTINE zscdef
 
 
 SUBROUTINE zflout(Class, Inum, Rnum, Dnum, Cnum, Nrow, Olen, Lnflds, Obuff, Lcol, Ival, Rval, &
-      & Dval, Cval)
+      Dval, Cval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_numeric_constant_state
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_numeric_constant_state, ONLY: r0min, &
+         d0min
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         apos, &
+         flin, &
+         fdval, &
+         ftc, &
+         fti, &
+         ftr, &
+         ftd, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: mxrsln, &
+         rspstr, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -251,7 +276,7 @@ END SUBROUTINE zflout
 
 
 SUBROUTINE zfilvl(Class, Nlin, Olen, Obuff, Nrow, Inum, Rnum, Dnum, Cnum, Nflds, Lcol, Flen, Llin, &
-      & Ftyp, Fdval, Ccnt, Rsplen, Rspstr, Apos, Ival, Rval, Dval, Cval)
+      Ftyp, Fdval, Ccnt, Rsplen, Rspstr, Apos, Ival, Rval, Dval, Cval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
 

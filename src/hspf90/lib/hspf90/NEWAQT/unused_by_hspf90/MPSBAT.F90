@@ -31,7 +31,7 @@ END SUBROUTINE inwseg
 
 
 SUBROUTINE iniseg(Cura, Numseg, At1, At2, Color1, Color2, Color3, Dnum, Rnum1, Rnum2, Rnum3, &
-      & Rnum4, Rnum5)
+      Rnum4, Rnum5)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXSEG.INC'
    INCLUDE 'PMXANI.INC'
@@ -105,7 +105,7 @@ END SUBROUTINE iniseg
 
 
 SUBROUTINE modseg(Cura, I, At1, At2, Color1, Color2, Color3, Min, Max, Dset, Width1, Width2, &
-      & Width3)
+      Width3)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXSEG.INC'
    INCLUDE 'PMXANI.INC'
@@ -170,7 +170,7 @@ END SUBROUTINE modseg
 
 
 SUBROUTINE getseg(Cura, I, At1, At2, Color1, Color2, Color3, Min, Max, Dset, Width1, Width2, &
-      & Width3)
+      Width3)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXSEG.INC'
    INCLUDE 'PMXANI.INC'

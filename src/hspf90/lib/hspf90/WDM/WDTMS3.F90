@@ -2,11 +2,22 @@
 
 ! SUBROUTINE wdtgtq is unused by hspf90 and was moved to 'unused_by_hspf90/WDTMS3.F90'
 
-
 SUBROUTINE wtgtvq(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat, Tdsfrc, Tsfill, &
-      & Tgroup, Getqk, Getqra, Vbtime, Rval, Qval, Getdat, Gpsdat, Gpind, Retcod)
+      Tgroup, Getqk, Getqra, Vbtime, Rval, Qval, Getdat, Gpsdat, Gpind, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hspf_current_timeseries_state
+   USE hspf_current_timeseries_state, ONLY: &
+         currec, &
+         curbks, &
+         curpos, &
+         curtst, &
+         curtun, &
+         curcmp, &
+         curqua, &
+         curdat, &
+         curnov, &
+         curcnt, &
+         curval, &
+         preval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -112,8 +123,8 @@ SUBROUTINE wtgtvq(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat
          IF (Gpind == Gposen) CALL wdatcp(Enddat, gpedat)
          !        skip values in group as required
          CALL wtskvl(Wdmsfl, Gpind, Gpsdat, tmpdat, Tdsfrc, Tsfill, Tgroup, badjfg, addafg, &
-               & Vbtime, CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, CUrtst, CUrtun, &
-               & CUrcmp, CUrqua, CUrcnt, CUrdat, Retcod)
+               Vbtime, CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, CUrtst, CUrtun, &
+               CUrcmp, CUrqua, CUrcnt, CUrdat, Retcod)
          !           data has not started yet, this is ok
          IF (Retcod == -11) Retcod = 0
          !        how many intervals in group
@@ -131,7 +142,7 @@ SUBROUTINE wtgtvq(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat
             !           calculate new ending date on WDMS date
             !           get the next WDS value
             CALL wtgtnv(Wdmsfl, CUrcnt, CUrnov, CUrcmp, CUrrec, CUrbks, CUrtst, CUrtun, CUrqua, &
-                  & CUrpos, CUrdat, CUrval, curnxt)
+                  CUrpos, CUrdat, CUrval, curnxt)
             tmptun = Gttun
             IF (CUrtun < tmptun) tmptun = CUrtun
          END IF
@@ -363,9 +374,21 @@ END SUBROUTINE wtgtvq
 
 
 SUBROUTINE wtgtqr(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfl, Qualfh, Enddat, Tdsfrc, &
-      & Tsfill, Tgroup, Getqk, Getqra, Vbtime, Rval, Getdat, Gpsdat, Gpind, Retcod)
+      Tsfill, Tgroup, Getqk, Getqra, Vbtime, Rval, Getdat, Gpsdat, Gpind, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hspf_current_timeseries_state
+   USE hspf_current_timeseries_state, ONLY: &
+         currec, &
+         curbks, &
+         curpos, &
+         curtst, &
+         curtun, &
+         curcmp, &
+         curqua, &
+         curdat, &
+         curnov, &
+         curcnt, &
+         curval, &
+         preval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -469,8 +492,8 @@ SUBROUTINE wtgtqr(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfl, Qualfh
          IF (Gpind == Gposen) CALL wdatcp(Enddat, gpedat)
          !        skip values in group as required
          CALL wtskvl(Wdmsfl, Gpind, Gpsdat, tmpdat, Tdsfrc, Tsfill, Tgroup, badjfg, addafg, &
-               & Vbtime, CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, CUrtst, CUrtun, &
-               & CUrcmp, CUrqua, CUrcnt, CUrdat, Retcod)
+               Vbtime, CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, CUrtst, CUrtun, &
+               CUrcmp, CUrqua, CUrcnt, CUrdat, Retcod)
          !           data has not started yet, this is ok
          IF (Retcod == -11) Retcod = 0
          !        how many intervals in group
@@ -488,7 +511,7 @@ SUBROUTINE wtgtqr(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfl, Qualfh
             !           calculate new ending date on WDMS date
             !           get the next WDS value
             CALL wtgtnv(Wdmsfl, CUrcnt, CUrnov, CUrcmp, CUrrec, CUrbks, CUrtst, CUrtun, CUrqua, &
-                  & CUrpos, CUrdat, CUrval, curnxt)
+                  CUrpos, CUrdat, CUrval, curnxt)
             tmptun = Gttun
             IF (CUrtun < tmptun) tmptun = CUrtun
          END IF

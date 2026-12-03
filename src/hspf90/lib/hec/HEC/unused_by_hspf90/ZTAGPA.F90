@@ -27,7 +27,7 @@ SUBROUTINE ztagpa(Ifltab, Junit, Ctags, Ntags, Cpath, Npath, Nfound)
    CHARACTER(90) :: cp
    CHARACTER(10) :: ct, ct2
    INTEGER :: i, ibpos, isize, jerr, jfound, jjbuff, jjrec, jtag, n, nbin, nbmwpa, nbnsiz, nbpwpa, &
-         & nbwpat
+         nbwpat
    INTEGER(KIND=INT32) :: iadd
    INTEGER, DIMENSION(MXTAGS) :: ihcode
    EXTERNAL hol2ch, zabort, zerror, zgtrec
@@ -70,7 +70,7 @@ SUBROUTINE ztagpa(Ifltab, Junit, Ctags, Ntags, Cpath, Npath, Nfound)
 
    IF (MLevel >= 11) WRITE(MUnit, 99001) Ifltab(KUnit), Ntags, Ctags(1)
    99001 FORMAT(t6, "-----DSS---Debug:  Enter ZTAGPA;  Unit:", i4, /, t11, "NTAGS:", i4, &
-         &"   First Tag: -", a, "-")
+         "   First Tag: -", a, "-")
 
    !     IF (IFLTAB(1).EQ.4) THEN
    !     WRITE (MUNIT, *)'ZTAGPA:  DSS file is not version 6!'
@@ -317,7 +317,7 @@ SUBROUTINE ztagpa(Ifltab, Junit, Ctags, Ntags, Cpath, Npath, Nfound)
 
    400 WRITE(MUnit, 99004) Ntags, MXTAGS
    99004 FORMAT(/" -----DSS***  ZGETPA;  Error:  Too Many Tags Provided", " ***", /, &
-         &" Number Given:", i5, ",   Maximum:", i5, /)
+         " Number Given:", i5, ",   Maximum:", i5, /)
    GOTO 200
 
    500 IF (MLevel >= 1) WRITE(MUnit, 99005) Junit, jerr

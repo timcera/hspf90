@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE wstfgp(Wdmsfl, Dsn, Stdat, Rwflg, Grec, Gpos, Grpind, Drec, Dpos, Frac, Dimx, Dimy, &
-      & Dimz, Dimdat, Dtype, Retcod)
+      Dimz, Dimdat, Dtype, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -29,7 +29,7 @@ SUBROUTINE wstfgp(Wdmsfl, Dsn, Stdat, Rwflg, Grec, Gpos, Grpind, Drec, Dpos, Fra
    ! Local variable declarations
    !
    INTEGER :: blklen, cnov, dstyp, epos, erec, gind, grpcnt, grpnov, grptst, grptun, i, i1, j, &
-         & lind, lpos, lrec, nind, npos, nrec, pdat, tnov1, tnov2
+         lind, lpos, lrec, nind, npos, nrec, pdat, tnov1, tnov2
    INTEGER, DIMENSION(6) :: grpdat, tmpdat, tmpdt2
    INTEGER, EXTERNAL :: timchk, wdptcl, wdrcgo, wdrcgx
    EXTERNAL timadd, timdif, wdatsp, wdptsp, wdrcup, wdschk, wstdim, wstfdt, wstgsp
@@ -352,7 +352,7 @@ SUBROUTINE wstagp(Wdmsfl, Dsn, Ngpdat, Ngptun, Ngptst, Ngpnov, Retcod)
    ! Local variable declarations
    !
    INTEGER :: dind, dpos, drec, dstyp, eind, epos, erec, grpcnt, grpnov, grptst, grptun, i, j, j1, &
-         & j2, lind, lpos, lrec, mxgrp, pdat, pdatv, sapos, sdfree, tsprec
+         j2, lind, lpos, lrec, mxgrp, pdat, pdatv, sapos, sdfree, tsprec
    INTEGER, DIMENSION(6) :: grpdat, grpedt, ngpedt
    INTEGER, EXTERNAL :: timchk, wdatcl, wdptcl, wdrcgo, wdrcgx, wdsasv, wstgcl
    EXTERNAL timadd, wdatsp, wdptsp, wdrcup, wdschk, wstgsp
@@ -569,8 +569,8 @@ SUBROUTINE wstdgp(Wdmsfl, Dsn, Stdate, Retcod)
    ! Local variable declarations
    !
    INTEGER :: blkcnt, dimdat, dimx, dimy, dimz, gind, gpos, grec, grpcnt, grpind, grpmin, grpnov, &
-         & grpsec, grptst, grptun, i, j, lind, lrec, ltype, nxtrec, pdat, rwflg, sapos, totlen, &
-         & tsprec
+         grpsec, grptst, grptun, i, j, lind, lrec, ltype, nxtrec, pdat, rwflg, sapos, totlen, &
+         tsprec
    INTEGER, DIMENSION(2) :: dpos, drec
    REAL, DIMENSION(2) :: frac
    INTEGER, EXTERNAL :: wdrcdl, wdrcgo, wdsasv
@@ -613,7 +613,7 @@ SUBROUTINE wstdgp(Wdmsfl, Dsn, Stdate, Retcod)
    rwflg = 1
    !  does group exist?
    CALL wstfgp(Wdmsfl, Dsn, Stdate, rwflg, grec, gpos, grpind, drec, dpos, frac, dimx, dimy, dimz, &
-         & dimdat, ltype, Retcod)
+         dimdat, ltype, Retcod)
    IF (Retcod == 0 .OR. Retcod == -41) THEN
       !     group exists
       Retcod = 0
@@ -863,7 +863,7 @@ END SUBROUTINE wstgsu
 
 
 SUBROUTINE wstwnt(Wdmsfl, Dsn, Stdat, Rwflg, Dtype, Ndim, Numn, Basn, Skpn, Dpos, Dind, Dblk, &
-      & Frac, Donfg, Retcod)
+      Frac, Donfg, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -951,7 +951,7 @@ SUBROUTINE wstwnt(Wdmsfl, Dsn, Stdat, Rwflg, Dtype, Ndim, Numn, Basn, Skpn, Dpos
    IF (Dblk == 0) THEN
       !     first time through
       CALL wstfgp(Wdmsfl, Dsn, Stdat, Rwflg, grec, gpos, gind, drec, Dpos, Frac, dimx, dimy, dimz, &
-            & dimdat, ltype, Retcod)
+            dimdat, ltype, Retcod)
       !         oops, types dont match
       IF (Dtype/=ltype) Retcod = -45
       IF (Retcod == 0) THEN
@@ -1167,7 +1167,7 @@ SUBROUTINE wstgti(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Ibuff, Retco
    Loop_1_1: DO
       i = i + 1
       CALL wstwnt(Wdmsfl, Dsn, Stdat, rwflg, dtype, Ndim, Numn, Basn, Skpn, dpos, dind, dblk, &
-            & frac, donfg, Retcod)
+            frac, donfg, Retcod)
       IF (Retcod == 0) THEN
          !        calc and put the value in users buffer
          Ibuff(i) = WIbuff(dpos(1), dind(1)) * frac(1)
@@ -1254,7 +1254,7 @@ SUBROUTINE wstgtr(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Rbuff, Retco
    Loop_1_1: DO
       i = i + 1
       CALL wstwnt(Wdmsfl, Dsn, Stdat, rwflg, dtype, Ndim, Numn, Basn, Skpn, dpos, dind, dblk, &
-            & frac, donfg, Retcod)
+            frac, donfg, Retcod)
       IF (Retcod == 0) THEN
          !        calc and put the value in users buffer
          Rbuff(i) = WRbuff(dpos(1), dind(1)) * frac(1)
@@ -1346,7 +1346,7 @@ SUBROUTINE wstgtd(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Dbuff, Retco
    Loop_1_1: DO
       i = i + 1
       CALL wstwnt(Wdmsfl, Dsn, Stdat, rwflg, dtype, Ndim, Numn, Basn, Skpn, dpos, dind, dblk, &
-            & frac, donfg, Retcod)
+            frac, donfg, Retcod)
       IF (Retcod == 0) THEN
          !        get the data
          rtmp(1) = WRbuff(dpos(1), dind(1))
@@ -1439,7 +1439,7 @@ SUBROUTINE wstpti(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Ibuff, Retco
    Loop_1_1: DO
       i = i + 1
       CALL wstwnt(Wdmsfl, Dsn, Stdat, rwflg, dtype, Ndim, Numn, Basn, Skpn, dpos, dind, dblk, &
-            & frac, donfg, Retcod)
+            frac, donfg, Retcod)
       !         put the value in the buffer
       IF (Retcod == 0) WIbuff(dpos(1), dind(1)) = Ibuff(i)
       IF (i >= Nval .OR. donfg/=0) THEN
@@ -1531,7 +1531,7 @@ SUBROUTINE wstptr(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Rbuff, Retco
    Loop_1_1: DO
       i = i + 1
       CALL wstwnt(Wdmsfl, Dsn, Stdat, rwflg, dtype, Ndim, Numn, Basn, Skpn, dpos, dind, dblk, &
-            & frac, donfg, Retcod)
+            frac, donfg, Retcod)
       !         put the value in the buffer
       IF (Retcod == 0) WRbuff(dpos(1), dind(1)) = Rbuff(i)
       IF (i >= Nval .OR. donfg/=0) THEN
@@ -1628,7 +1628,7 @@ SUBROUTINE wstptd(Wdmsfl, Dsn, Stdat, Ndim, Numn, Basn, Skpn, Nval, Dbuff, Retco
    Loop_1_1: DO
       i = i + 1
       CALL wstwnt(Wdmsfl, Dsn, Stdat, rwflg, dtype, Ndim, Numn, Basn, Skpn, dpos, dind, dblk, &
-            & frac, donfg, Retcod)
+            frac, donfg, Retcod)
       IF (Retcod == 0) THEN
          !        put the data into the wdm buffer
          dtmp = Dbuff(i)
@@ -1651,7 +1651,7 @@ END SUBROUTINE wstptd
 
 
 SUBROUTINE wstscp(Dirfg, Wdmsfl, Stdsn, Ntmdsn, Tmdsn, Stdat, Tunit, Tstep, Nov, Qualfg, Ndim, &
-      & Numn, Basn, Skpn, Bufmax, Sbuff, Retcod)
+      Numn, Basn, Skpn, Bufmax, Sbuff, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1813,7 +1813,7 @@ SUBROUTINE wstscp(Dirfg, Wdmsfl, Stdsn, Ntmdsn, Tmdsn, Stdat, Tunit, Tstep, Nov,
                         redo = 0
                         i = Ntmdsn + (cdsn - 1) * cnov + 1
                         CALL wdtput(Wdmsfl, Tmdsn(cdsn), Tstep, bufdat, cnov, i0, Qualfg, Tunit, &
-                              & Sbuff(i), Retcod)
+                              Sbuff(i), Retcod)
                         IF (Retcod == -9) THEN
                            !                          couldn't overwrite data, delete existing data
                            CALL wtddel(Wdmsfl, Tmdsn(cdsn), bufdat, i1, Retcod)
@@ -1835,7 +1835,7 @@ SUBROUTINE wstscp(Dirfg, Wdmsfl, Stdsn, Ntmdsn, Tmdsn, Stdat, Tunit, Tstep, Nov,
             Loop_1_4: DO
                i = Ntmdsn + (cdsn - 1) * cnov + 1
                CALL wdtget(Wdmsfl, Tmdsn(cdsn), Tstep, bufdat, cnov, i1, Qualfg, Tunit, Sbuff(i), &
-                     & Retcod)
+                     Retcod)
                cdsn = cdsn + 1
                IF (Retcod/=0 .OR. cdsn > Ntmdsn) THEN
                   IF (Retcod == 0) THEN
@@ -1849,7 +1849,7 @@ SUBROUTINE wstscp(Dirfg, Wdmsfl, Stdsn, Ntmdsn, Tmdsn, Stdat, Tunit, Tstep, Nov,
                         END DO
                         !                       put space time data
                         CALL wstptr(Wdmsfl, Stdsn, tmpdat, Ndim, Numn, Basn, Skpn, Ntmdsn, Sbuff, &
-                              & Retcod)
+                              Retcod)
                         !                       calc next timestep
                         CALL timadd(tmpdat, Tunit, Tstep, i1, nxtdat)
                         CALL wdatcp(nxtdat, tmpdat)

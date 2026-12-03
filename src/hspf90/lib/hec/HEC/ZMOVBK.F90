@@ -1,8 +1,10 @@
 SUBROUTINE zmovbk(Values, Iqual, Lqvals, Lqblok, Nstart, Nvals, Juls, Istime, Intl, Block, Iblock, &
-      & Ndata, Julsd, Istat, Iflag)
+      Ndata, Julsd, Istat, Iflag)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
-   USE hec_zdsslz_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdsslz_state, ONLY: ltol, &
+         tol
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -62,11 +64,11 @@ SUBROUTINE zmovbk(Values, Iqual, Lqvals, Lqblok, Nstart, Nvals, Juls, Istime, In
       CALL juldat(Juls, 114, cdate1, n)
       CALL juldat(Julsd, 114, cdate2, n)
       WRITE(MUnit, 99001) Nstart, Nvals, Juls, Istime, Ndata, Julsd, cdate1, cdate2, Lqvals, &
-            & Lqblok
+            Lqblok
       99001 FORMAT(t10, "----- ENTERING ZMOVBK ", /, t5, "NSTART:", i5, t20, "NVALS:", i5, /, t5, &
-            &"JULS:", i5, t20, "ISTIME:", i5, /, t5, "NDATA:", i5, t20, "JULSD:", i5, /, t5, &
-            &"JULS:", a, t25, "JULSD:", a, /, t5, "Value Quality Flag: ", l1, &
-            &",  Block Qualtiy Flag: ", l1)
+            "JULS:", i5, t20, "ISTIME:", i5, /, t5, "NDATA:", i5, t20, "JULSD:", i5, /, t5, &
+            "JULS:", a, t25, "JULSD:", a, /, t5, "Value Quality Flag: ", l1, &
+            ",  Block Qualtiy Flag: ", l1)
    END IF
 
    !     GET THE NUMBER OF PERIODS FROM START OF BLOCK TO VALUES
@@ -81,7 +83,7 @@ SUBROUTINE zmovbk(Values, Iqual, Lqvals, Lqblok, Nstart, Nvals, Juls, Istime, In
       99002 FORMAT(//, " ***** ERROR - ZMOVBK - Illegal Starting Date", 4(2X, i6)/, &
             " Start Date: " &
             , a, &
-            &"  Block Date: ", a/)
+            "  Block Date: ", a/)
       Istat = 21
       RETURN
    END IF
@@ -95,7 +97,7 @@ SUBROUTINE zmovbk(Values, Iqual, Lqvals, Lqblok, Nstart, Nvals, Juls, Istime, In
 
    IF (MLevel >= 9) WRITE(MUnit, 99003) npos, Ndata, nstore, ilim
    99003 FORMAT(t10, " --- ZMOVBK CALCULATIONS --", /, t5, "NPOS:", i5, t20, "NDATA:", i5, /, t5, &
-         &"NSTORE:", i5, t20, "ILIM:", i5)
+         "NSTORE:", i5, t20, "ILIM:", i5)
 
    !     Now move block
    !     Prepare block to be stored (called by ZSRTS)

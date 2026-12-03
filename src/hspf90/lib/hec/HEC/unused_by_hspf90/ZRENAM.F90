@@ -65,7 +65,7 @@ SUBROUTINE zrenam(Ifltab, Cpatho, Npatho, Cpathn, Npathn, Lfound)
          !     The new pathname is the same as the old!
          IF (MLevel >= 2) WRITE(MUnit, 99002) Ifltab(KUnit), Cpatho(1:Npatho)
          99002 FORMAT(" -----DSS---ZRENAM:  New Pathname Same as Old;", "  Unit:", i4, /, &
-               & " Pathname: ", a)
+               " Pathname: ", a)
          Lfound = .FALSE.
          GOTO 100
       END IF
@@ -84,7 +84,7 @@ SUBROUTINE zrenam(Ifltab, Cpatho, Npatho, Cpathn, Npathn, Lfound)
       !     The original (old) record was not found!
       IF (MLevel >= 2) WRITE(MUnit, 99003) Ifltab(KUnit), Cpatho(1:Npatho)
       99003 FORMAT(" -----DSS---ZRENAM:  Cannot Find Record Specified;", "  Unit:", i4, /, &
-            &" Pathname: ", a)
+            " Pathname: ", a)
       Lfound = .FALSE.
    ELSE
 
@@ -130,7 +130,7 @@ SUBROUTINE zrenam(Ifltab, Cpatho, Npatho, Cpathn, Npathn, Lfound)
       IF (MLevel >= 3) WRITE(MUnit, 99004) Ifltab(KUnit), Cpatho(1:Npatho), Cpathn(1:Npathn)
       99004 FORMAT(" -----DSS---ZRENAM;  Unit", i4, ";", /, " Old Pathname: ", a, /, " New" // &
             " Pathname: ", &
-            & a)
+            a)
    END IF
 
    100 IRenam = 0

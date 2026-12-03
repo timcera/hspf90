@@ -29,8 +29,8 @@ SUBROUTINE agener(Messfl, Wdmsfl, Mxndsn, Pthnam, Dsncnt, Dsnbuf)
    !  + + + LOCAL VARIABLES + + +
    CHARACTER(1) :: blnk
    INTEGER :: cnum, dsns, dsnt, i, i0, i1, i10, i3, i4, i6, i80, inum, j, newdsn, opcnt, oplen, &
-         & option, qualcd, resp, retflg, rnum, sclu, sgrp, srcdsn, status, tardsn, transf, &
-         & tstep, tunit, useint
+         option, qualcd, resp, retflg, rnum, sclu, sgrp, srcdsn, status, tardsn, transf, &
+         tstep, tunit, useint
    CHARACTER(1), DIMENSION(80) :: cstr1
    CHARACTER(1), DIMENSION(4) :: ctxt
    INTEGER, DIMENSION(5) :: cval
@@ -49,8 +49,8 @@ SUBROUTINE agener(Messfl, Wdmsfl, Mxndsn, Pthnam, Dsncnt, Dsnbuf)
 
    !  + + + EXTERNALS + + +
    EXTERNAL carvar, copyi, cvarar, gnattr, gnmanu, gnmath, gntime, intchr, q1edit, q1init, qgetco,&
-         & qgeti, qgetop, qgetr, qgtctf, qsetcb, qsetco, qseti, qsetop, qsetr, qstctf, wid2ua, &
-         & wua2id, zcbsst, zipc, zipi, zstcma, zwnsop
+         qgeti, qgetop, qgetr, qgtctf, qsetcb, qsetco, qseti, qsetop, qsetr, qstctf, wid2ua, &
+         wua2id, zcbsst, zipc, zipi, zstcma, zwnsop
 
    !     + + + KEYWORDS + + +
    !     WDM file, message file
@@ -184,11 +184,11 @@ SUBROUTINE agener(Messfl, Wdmsfl, Mxndsn, Pthnam, Dsncnt, Dsnbuf)
          ELSE IF (option == 2) THEN
             !           transform time step and/or shift in time
             CALL gntime(Messfl, sclu, Wdmsfl, tardsn, srcdsn, status, tsdate, edate, ssdate, &
-                  & transf, tstep, tunit, newdsn)
+                  transf, tstep, tunit, newdsn)
          ELSE IF (option == 3) THEN
             !           manually manipulate data
             CALL gnmanu(Messfl, sclu, Wdmsfl, tardsn, tstep, tunit, tsdate, edate, useint, value, &
-                  & newdsn)
+                  newdsn)
          ELSE IF (option == 4) THEN
             !           user wants to return one level up
             retflg = 0
@@ -213,6 +213,7 @@ SUBROUTINE agener(Messfl, Wdmsfl, Mxndsn, Pthnam, Dsncnt, Dsnbuf)
    END DO Loop_1_1
 
 END SUBROUTINE agener
+
 
 ! SUBROUTINE ogener was moved from '../PGENER.F90'
 SUBROUTINE ogener(Messfl, Wdmsfl, Mxdsn, Pthnam, Dsncnt, Dsnbuf)

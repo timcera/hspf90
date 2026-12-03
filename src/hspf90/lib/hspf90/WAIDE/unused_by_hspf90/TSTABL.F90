@@ -25,12 +25,12 @@ SUBROUTINE prwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf)
    INTEGER, DIMENSION(6) :: edate, sdate
    INTEGER, DIMENSION(6, MXDSN) :: end, start
    INTEGER :: endmon, fout, i, i1, i6, ilen, init, lparm, n, nm, resp, retcod, saind, salen, sclu, &
-         & sgrp, stmon, tsform, yrcnt
+         sgrp, stmon, tsform, yrcnt
    REAL, DIMENSION(366) :: qm
    INTEGER, DIMENSION(6), SAVE :: tdate
    CHARACTER(1), DIMENSION(48, MXDSN) :: title
    EXTERNAL copyi, getdat, getfil, gettxt, prntxt, qresp, tbspec, tbstat, tbstim, wdbsgi, wdbsgr, &
-         & wtdtbl, zipc, zipi, zwnsop
+         wtdtbl, zipc, zipi, zwnsop
    !
    ! End of declarations
    !
@@ -59,7 +59,7 @@ SUBROUTINE prwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf)
    !     + + + DATA INITIALIZATIONS + + +
    DATA tdate/0, 0, 0, 24, 0, 0/
    DATA parmcd/1, 2, 3, 4, 5, 9, 10, 12, 13, 14, 20, 25, 30, 35, 36, 45, 50, 52, 54, 55, 60, 65, &
-         & 70, 76, 80, 90, 95/
+         70, 76, 80, 90, 95/
    DATA arsdig/6*4, 5*3, 4, 4, 3, 3, 4, 3, 3, 9*4/
    DATA ardcml/6*2, 5*1, 2, 2, 1, 1, 2, 1, 1, 9*2/
 
@@ -164,7 +164,7 @@ SUBROUTINE prwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf)
 
       !         get time parameters for table
       CALL tbstim(Messfl, sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, stmon, endmon, nm, start, end, &
-            & dtran)
+            dtran)
       GOTO 200
    CASE (3)
 
@@ -215,7 +215,7 @@ SUBROUTINE prwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf)
             !     write (99,*) '****              edate =', edate
             CALL getdat(Messfl, sclu, Wdmsfl, Dsnbuf(n), yrcnt, start(1, n), end(1, n), nm, dtran(n&
                   ) &
-                  & , sdate, edate, tdate, qm, retcod)
+                  , sdate, edate, tdate, qm, retcod)
             WRITE(99, *) "**** <-- getdat: retdoc =", retcod
             !     write (99,*) '****              tdate =', tdate
             !     write (99,*) '****              sdate =', sdate
@@ -223,7 +223,7 @@ SUBROUTINE prwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf)
             IF (retcod == 0) THEN
                !                 table the data
                CALL wtdtbl(Wdmsfl, fout, Messfl, sclu, Dsnbuf(n), sdate(1), sdate(2), nm, qm, &
-                     & sigdig(n), deciml(n), title(1, n), flowfg(n), bad(n))
+                     sigdig(n), deciml(n), title(1, n), flowfg(n), bad(n))
             ELSE
                !                 reset TBSTAT screen initialization variable--this
                !                 is necessary since error messages written in GETDAT
@@ -357,7 +357,7 @@ END SUBROUTINE getfil
 
 
 SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, Totmon, Start, End, &
-      & Dtran)
+      Dtran)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -385,7 +385,7 @@ SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, T
    !
    INTEGER, DIMENSION(2) :: clen
    INTEGER :: cmdid, cnum, endflg, error, gpflg, i, i0, i1, inum, iret, j, onum, retcod, sgrp, &
-         & stflg, tdsfrc, tstmon
+         stflg, tdsfrc, tstmon
    CHARACTER(1), DIMENSION(3, 12), SAVE :: cmon
    CHARACTER(1), DIMENSION(6) :: ctxt
    INTEGER, DIMENSION(3) :: cval
@@ -397,7 +397,7 @@ SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, T
    INTEGER, SAVE :: period
    REAL, DIMENSION(1) :: rval
    EXTERNAL chrchr, pmxtxm, prntxt, q1edit, q1init, q2edit, q2geti, q2gtco, q2init, q2seti, &
-         & q2stco, qgetco, qgeti, qsetco, qseti, wtdate, wtfndt, zipi, zmnsst, zstcma, zwnsop
+         q2stco, qgetco, qgeti, qsetco, qseti, wtdate, wtfndt, zipi, zmnsst, zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -434,8 +434,8 @@ SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, T
    !     + + + DATA INITIALIZATIONS + + +
    DATA period/1/
    DATA cmon/"J", "A", "N", "F", "E", "B", "M", "A", "R", "A", "P", "R", "M", "A", "Y", "J", "U", &
-         &"N", "J", "U", "L", "A", "U", "G", "S", "E", "P", "O", "C", "T", "N", "O", "V", "D", "E",&
-         &"C"/
+         "N", "J", "U", "L", "A", "U", "G", "S", "E", "P", "O", "C", "T", "N", "O", "V", "D", "E",&
+         "C"/
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -502,7 +502,7 @@ SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, T
                      otyp(4) = 4
                      sgrp = 20 + period
                      CALL pmxtxm(Messfl, Sclu, sgrp, i1, i1, onum, otyp, -i1, ival, rval, dval, &
-                           & clen, ctxt)
+                           clen, ctxt)
                      !               save screen text
                      CALL zmnsst
                      CALL zwnsop(i1, Pthnam)
@@ -614,7 +614,7 @@ SUBROUTINE tbstim(Messfl, Sclu, Pthnam, Wdmsfl, Dsncnt, Dsnbuf, Stmon, Endmon, T
                                  error = 1
                               ELSE IF (timchk(Start(1, i), lsdat) == 1 .OR. timchk(End(1, i), ledat&
                                        ) &
-                                       & == -1) THEN
+                                       == -1) THEN
                                  !                   start or end date out of range of available
                                  ! data
                                  error = 2
@@ -873,7 +873,7 @@ END SUBROUTINE tbstat
 
 
 SUBROUTINE getdat(Messfl, Sclu, Wdmsfl, Datset, Yrcnt, Start, End, Nm, Dtran, Sdate, Edate, Tdate, &
-      & Qm, Retcod)
+      Qm, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -993,7 +993,7 @@ END SUBROUTINE getdat
 
 
 SUBROUTINE wtdtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decpla, Title, Flowfg, &
-      & Bad)
+      Bad)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1019,7 +1019,7 @@ SUBROUTINE wtdtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decp
    CHARACTER(1), SAVE :: blnk
    CHARACTER(1), DIMENSION(4), SAVE :: cday
    INTEGER :: center, dcp, i, ilen, ipos, istn, iy, j, just, k, line, m, n, nsize, olen, retcod, &
-         & saind, salen, sgrp, ts, tu, txtlen
+         saind, salen, sgrp, ts, tu, txtlen
    CHARACTER(1), DIMENSION(2) :: chrmon
    CHARACTER(1), DIMENSION(20) :: ctmp
    CHARACTER(1), DIMENSION(1), SAVE :: dash
@@ -1036,7 +1036,7 @@ SUBROUTINE wtdtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decp
    CHARACTER(31) :: text1
    CHARACTER(32) :: text2
    EXTERNAL carvar, chrchr, cvarar, decchx, gettxt, intchr, lftstr, timdif, wdbsgc, wdbsgi, &
-         & wdbsgr, zipc, zipr
+         wdbsgr, zipc, zipr
    !
    ! End of declarations
    !

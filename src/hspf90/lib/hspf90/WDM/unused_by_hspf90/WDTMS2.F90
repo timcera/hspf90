@@ -49,12 +49,12 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: addafg, alterd, badjfg, carflg, chk, compfg, cqua, ctst, ctun, donfg, gpflg, ltstep, &
-         & ltunit, luptfl, oqua, otst, otun, rcnt, remtst, remtun, rind, sbks, scmp, sdsfrc, &
-         & sgpind, sgpsen, sngrp, spos, squa, srec, stgrp, stspt, stst, stun, tbks, tcmp, &
-         & tcode, tdsfrc, tgpind, tgpsen, timflg, tlstgp, tngrp, tpos, tqua, trec, tsform, &
-         & tsptad, tsstep, ttgrp, ttspt, ttst, ttun, upflg, uqua, utst, utun, vbtime
+         ltunit, luptfl, oqua, otst, otun, rcnt, remtst, remtun, rind, sbks, scmp, sdsfrc, &
+         sgpind, sgpsen, sngrp, spos, squa, srec, stgrp, stspt, stst, stun, tbks, tcmp, &
+         tcode, tdsfrc, tgpind, tgpsen, timflg, tlstgp, tngrp, tpos, tqua, trec, tsform, &
+         tsptad, tsstep, ttgrp, ttspt, ttst, ttun, upflg, uqua, utst, utun, vbtime
    INTEGER, DIMENSION(6) :: cgpedt, csdat, curdat, scdat, sgpedt, sgpsdt, tcdat, tgpedt, tgpsdt, &
-         & ucedat, ucsdat, xdat
+         ucedat, ucsdat, xdat
    REAL :: cval, remval, stolr, stsfil, sval, tprval, ttolr, ttsfil, tval, uval, xval
    INTEGER(KIND=INT32) :: dpos, i4one, nval, scnt, snov, tcnt, tgcnt, tnov
 
@@ -67,7 +67,7 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
 
    !  + + + EXTERNALS + + +
    EXTERNAL timadd, timdfx, timdif, tsbclr, wdatcp, wdmodt, wtdspx, wtegrp, wtfndg, wtgpck, &
-         & wtgtnv, wtptvl, wtskvl
+         wtgtnv, wtptvl, wtskvl
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -99,12 +99,12 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
    !  get info about source data set
    gpflg = 1
    CALL wtfndg(Swdsfl, Sdsn, gpflg, csdat, ltstep, ltunit, nval, sdsfrc, stsfil, stgrp, stolr, &
-         & stspt, sgpind, sgpsen, sgpsdt, xdat, Retcod)
+         stspt, sgpind, sgpsen, sgpsdt, xdat, Retcod)
 
    !  get info about target data set
    gpflg = 2
    CALL wtfndg(Twdsfl, Tdsn, gpflg, csdat, ltstep, ltunit, nval, tdsfrc, ttsfil, ttgrp, ttolr, &
-         & ttspt, tgpind, tgpsen, tgpsdt, xdat, Retcod)
+         ttspt, tgpind, tgpsen, tgpsdt, xdat, Retcod)
 
    IF (Retcod == 0) THEN
       !     get other info about target dsn
@@ -125,8 +125,8 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
          !        skip values in source dsn, dont need source VBTIME since
          addafg = 0
          CALL wtskvl(Swdsfl, sgpind, sgpsdt, csdat, sdsfrc, stsfil, stgrp, badjfg, addafg, addafg, &
-               & srec, sbks, spos, snov, sval, xval, stst, stun, scmp, squa, scnt, scdat, &
-               & Retcod)
+               srec, sbks, spos, snov, sval, xval, stst, stun, scmp, squa, scnt, scdat, &
+               Retcod)
          sngrp = 0
       END IF
       IF (tngrp/=0) THEN
@@ -146,7 +146,7 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
       END IF
       !     skip values in target dsn
       CALL wtgpck(Twdsfl, tgpind, tgpsdt, csdat, ltunit, tdsfrc, ttsfil, ttgrp, vbtime, trec, &
-            & tbks, tpos, tnov, tval, tprval, ttst, ttun, tcmp, tqua, tcnt, tcdat, Retcod)
+            tbks, tpos, tnov, tval, tprval, ttst, ttun, tcmp, tqua, tcnt, tcdat, Retcod)
 
       rcnt = 0
       IF (carflg == 1) THEN
@@ -268,7 +268,7 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
          END IF
          IF (sngrp == 0) THEN
             CALL wtgtnv(Swdsfl, scnt, snov, scmp, srec, sbks, stst, stun, squa, spos, scdat, sval, &
-                  & xdat)
+                  xdat)
             CALL wdatcp(xdat, scdat)
          END IF
          !        with an updated value, get whole span
@@ -283,8 +283,8 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
                CALL timdif(csdat, tgpedt, otun, otst, tgcnt)
                tsptad = 0
                CALL wtptvl(Twdsfl, rcnt, otun, otst, tdsfrc, ttsfil, ttolr, oqua, Rval, tgcnt, &
-                     & tsptad, tgpedt, compfg, trec, tbks, tpos, tnov, tval, tprval, ttst, &
-                     & ttun, tcmp, tqua, tcdat, dpos, remtun, remtst, remval)
+                     tsptad, tgpedt, compfg, trec, tbks, tpos, tnov, tval, tprval, ttst, &
+                     ttun, tcmp, tqua, tcdat, dpos, remtun, remtst, remval)
                IF (dpos < rcnt) WRITE(*, *) "BIG PROBLEM WITH COPY PUT"
                CALL wdatcp(curdat, csdat)
                IF (sngrp == 0 .AND. chk/=-2) carflg = 1
@@ -302,6 +302,7 @@ SUBROUTINE wtdscu(Swdsfl, Sdsn, Twdsfl, Tdsn, Uptfl, Gsdat, Gedat, Nrval, Rval, 
    END IF
 
 END SUBROUTINE wtdscu
+
 
 ! SUBROUTINE wtdate was moved from '../WDTMS2.F90'
 SUBROUTINE wtdate(Wdmfl, Dsncnt, Dsn, Cmmxfg, Sdate, Edate, Errcod)
@@ -406,6 +407,7 @@ SUBROUTINE wtdate(Wdmfl, Dsncnt, Dsn, Cmmxfg, Sdate, Edate, Errcod)
    CALL copyi(l6, ed, Edate)
 
 END SUBROUTINE wtdate
+
 
 ! SUBROUTINE wdatim was moved from '../WDTMS2.F90'
 SUBROUTINE wdatim(Wdmsfl, Dsn, Strt, Stop, Tstep, Tcode, Retcod)

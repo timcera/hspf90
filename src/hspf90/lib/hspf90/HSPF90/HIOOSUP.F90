@@ -36,8 +36,8 @@ SUBROUTINE osup(Sdatim, Edatim, Runmin, Runwid)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: delt, extwid, exupfg, grp, grpnd, grpst, i, idummy, inspan, lspan, nx, okey, omcode, &
-         & opnd, opst, optno, osvknd, osvkst, repeat, replst, tsgknd, tsgkst, tspknd, tspkst, &
-         & wid, width, wlast, xdelt, xrepet, xspan, xwidth
+         opnd, opst, optno, osvknd, osvkst, repeat, replst, tsgknd, tsgkst, tspknd, tspkst, &
+         wid, width, wlast, xdelt, xrepet, xspan, xwidth
 
    !  + + + FUNCTIONS + + +
 
@@ -167,6 +167,5 @@ SUBROUTINE osup(Sdatim, Edatim, Runmin, Runwid)
    END DO
 
 END SUBROUTINE osup
-
 
 ! SUBROUTINE putosu is unused by hspf90 and was moved to 'unused_by_hspf90/HIOOSUP.F90'

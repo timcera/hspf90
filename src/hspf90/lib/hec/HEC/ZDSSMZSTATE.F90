@@ -1,5 +1,6 @@
 MODULE hec_zdssmz_state
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    !     ---------------------------------------
 
    !     DSS Message common block
@@ -13,4 +14,6 @@ MODULE hec_zdssmz_state
 
    DATA L80col/.FALSE./
 
+   PUBLIC :: &
+         l80col, munit, mlevel
 END MODULE hec_zdssmz_state

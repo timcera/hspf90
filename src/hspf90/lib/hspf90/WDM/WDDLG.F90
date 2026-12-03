@@ -169,7 +169,7 @@ SUBROUTINE wdlput(Wdmsfl, Dsn, Itype, Att1, Att2, Id, Len, Dlgbuf, Retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: bind, bpos, brec, dind, dstyp, i, lind, lpos, newpos, qword, saind, tind, tpos, &
-         & trec, tsprec
+         trec, tsprec
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: wdlbcv, wdptcl, wdrcdl, wdrcgo, wdsasv
@@ -195,7 +195,7 @@ SUBROUTINE wdlput(Wdmsfl, Dsn, Itype, Att1, Att2, Id, Len, Dlgbuf, Retcod)
          !        group does not exist, add it
          !        set up and get parms for new group
          CALL wdlang(Wdmsfl, Dsn, Itype, Att1, Att2, lrec, drec, dpos, grcnt, pdat, pdatvl, &
-               & Retcod)
+               Retcod)
          !        save space for pointer to free position within group
          CALL wdnxps(Wdmsfl, rdwrfg, drec, dpos, dind)
          lgrp = grcnt

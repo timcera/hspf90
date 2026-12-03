@@ -6,10 +6,25 @@
 
 SUBROUTINE zcat(Ifltab, Icunit, Icdunt, Inunit, Cinstr, Labrev, Ldosrt, Lcdcat, Norecs)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssca_state
-   USE hec_zdsscm_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: knrecs, &
+         kmxprt
+   USE hec_zdssca_state, ONLY: &
+         lextnd, &
+         lsort, &
+         nopths, &
+         jcunit, &
+         jnunit, &
+         iorder, &
+         isunit, &
+         maxprt, &
+         ibpmax, &
+         iepmax, &
+         mtotal, &
+         ilwflg, &
+         int32
+   USE hec_zdsscm_state, ONLY: lmap
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -78,8 +93,8 @@ SUBROUTINE zcat(Ifltab, Icunit, Icdunt, Inunit, Cinstr, Labrev, Ldosrt, Lcdcat, 
       IF (n == 0) n = 1
       WRITE(MUnit, 99001) Icunit, Icdunt, Inunit, Labrev, Ldosrt, Lcdcat, ninst, cinst(1:n)
       99001 FORMAT(t6, "-----DSS---Debug:  Enter ZCAT"/, t11, "ICUNIT:", i4, ",  ICDUNT:", i4, &
-            &",  INUNIT:", i4, /, t11, "LABREV:", l4, ",  LDOSRT:", l4, ",  LCDCAT:", l4, /, t11, &
-            &"NINST: ", i4, ",  Instructions: ", a)
+            ",  INUNIT:", i4, /, t11, "LABREV:", l4, ",  LDOSRT:", l4, ",  LCDCAT:", l4, /, t11, &
+            "NINST: ", i4, ",  Instructions: ", a)
    END IF
 
    !     IF (IFLTAB(1).EQ.4) THEN
@@ -264,7 +279,7 @@ SUBROUTINE zcat(Ifltab, Icunit, Icdunt, Inunit, Cinstr, Labrev, Ldosrt, Lcdcat, 
       !     IF (IERR.NE.0) THEN
       !     WRITE (MUNIT,200) IERR, ISUNIT(I), CSFILE(I)
       99003 FORMAT(" *** ERROR - ZCAT:  Unable to Access Needed Scratch", " Files for Sort ***", /,&
-            &" The Catalog is NOT Sorted;  Error:", i5, /, " Unit:", i5, "  File: ", a, /)
+            " The Catalog is NOT Sorted;  Error:", i5, /, " Unit:", i5, "  File: ", a, /)
       !     LSORT = .FALSE.
       !     DO 220 J=1,I
       !     CLOSE (UNIT=ISUNIT(J))
@@ -373,7 +388,7 @@ SUBROUTINE zcat(Ifltab, Icunit, Icdunt, Inunit, Cinstr, Labrev, Ldosrt, Lcdcat, 
       !     Error During Write
       WRITE(MUnit, 99005)
       99005 FORMAT(/" **** ERROR - ZCAT:  Error During Write to", " the Catalog File ***", /, &
-            &" Unable to Complete Catalog", /)
+            " Unable to Complete Catalog", /)
    ELSE
 
       IF (Inunit == 0) THEN

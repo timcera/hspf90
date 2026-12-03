@@ -98,7 +98,7 @@ SUBROUTINE prtwrd(Iaddr, Nwords, Lhead)
       ! --- ASCII CHARACTERS.
 
       WRITE(*, "(1X,I11,5X,4(8A1,4X),4(1X,2A1))") Iaddr(iword), (cbit(i:i), i = nbit, 1, -1), &
-            & (chex(i:i), i = 8, 1, -1)
+            (chex(i:i), i = 8, 1, -1)
 
       ! --- LOOP BACK TO TOP OF SUBROUTINE TO PRINT OUT ADDITIONAL ELEMENTS
       ! --- OF THE INPUT ARRAY 'IADDR'

@@ -17,12 +17,12 @@ SUBROUTINE pra193(Messfl, Wdmfl, Igr, Apnam, Dsncnt, Dsnbmx, Dsnbuf)
    !
    INTEGER, SAVE :: chgdat, i1, logarh, sclu, scnout, wout
    INTEGER :: delfg, devcod, devtyp, fprt, iclos, icnt, ind, iplot, iwait, nbyr, neyr, resp, &
-         & retcod, sgrp, wsid
+         retcod, sgrp, wsid
    CHARACTER(64) :: flname
    CHARACTER(8), DIMENSION(1) :: lpthnm
    CHARACTER(8) :: pthnam
    EXTERNAL anprgt, getfun, gpdevc, gpinit, lgpfit, pdnplt, praopt, prntxt, prwmse, qfclos, qresp, &
-         & zwnsop
+         zwnsop
    !
    ! End of declarations
    !
@@ -93,7 +93,7 @@ SUBROUTINE pra193(Messfl, Wdmfl, Igr, Apnam, Dsncnt, Dsnbmx, Dsnbuf)
       ELSE IF (resp == 2) THEN
          !         modify output options
          CALL praopt(Messfl, sclu, Wdmfl, Dsncnt, Dsnbuf, Igr, flname, fprt, iplot, wout, scnout, &
-               & chgdat, nbyr, neyr, logarh)
+               chgdat, nbyr, neyr, logarh)
          resp = 3
       ELSE IF (resp == 3 .AND. Dsncnt > 0) THEN
          !         perform analysis
@@ -116,7 +116,7 @@ SUBROUTINE pra193(Messfl, Wdmfl, Igr, Apnam, Dsncnt, Dsnbmx, Dsnbuf)
             !           begin loop for each station
             icnt = icnt + 1
             CALL lgpfit(Messfl, sclu, Wdmfl, fprt, Dsnbuf(icnt), Apnam, scnout, wout, iplot, &
-                  & logarh, chgdat, nbyr, neyr, retcod)
+                  logarh, chgdat, nbyr, neyr, retcod)
             IF (icnt >= Dsncnt) THEN
                !         close workstations
                wsid = 1
@@ -145,7 +145,7 @@ END SUBROUTINE pra193
 
 
 SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Logarh, Chgdat, &
-      & Nbyr, Neyr, Retcod)
+      Nbyr, Neyr, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PA193.INC'
    !
@@ -173,7 +173,7 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
    REAL, DIMENSION(27) :: c, ccpa, se
    REAL :: cvr, scc, seskew, skew, std, var, xbar
    INTEGER :: devtyp, i, i1, ilh, iret, len, mxyr, ned, nem, nmdays, nmo, nneg, npos, nqs, nsd, &
-         & nsm, numons, nzi, sgrp, tcnt
+         nsm, numons, nzi, sgrp, tcnt
    CHARACTER(9), DIMENSION(12), SAVE :: month
    REAL, DIMENSION(22) :: rsout
    CHARACTER(1), DIMENSION(80) :: statn
@@ -249,7 +249,7 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA month/"  January", " February", "    March", "    April", "      May", "     June", &
-         &"     July", "   August", "September", "  October", " November", " December"/
+         "     July", "   August", "September", "  October", " November", " December"/
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -258,7 +258,7 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
    !     get data
    mxyr = MXYRS
    CALL lpinpt(Messfl, Sclu, Wdmfl, Fprt, Dsn, Scnout, Chgdat, mxyr, Nbyr, Neyr, statn, nmo, nsm, &
-         & nsd, nem, ned, npos, nneg, nmdays, numons, nzi, ilh, y, Retcod)
+         nsd, nem, ned, npos, nneg, nmdays, numons, nzi, ilh, y, Retcod)
    IF (Retcod == 0) THEN
       IF (ilh == 3) THEN
          !         monthly statistics
@@ -274,20 +274,20 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
 
          !     + + + OUTPUT FORMATS + + +
          99001 FORMAT(/, /, "                Log-Pearson Type III Statistics", /, &
-               &"                           ", a, /, &
-               &"                  (based on USGS Program A193)", //, &
-               &"  Notice -- Use of Log-Pearson Type III or Pearson-Type III", /, &
-               &"            distributions are for preliminary computations.", /, &
-               &"            User is responsible for assessment and ", /, &
-               &"            interpretation.")
+               "                           ", a, /, &
+               "                  (based on USGS Program A193)", //, &
+               "  Notice -- Use of Log-Pearson Type III or Pearson-Type III", /, &
+               "            distributions are for preliminary computations.", /, &
+               "            User is responsible for assessment and ", /, &
+               "            interpretation.")
       ELSE
          WRITE(Fprt, 99002) Apnam
          99002 FORMAT(/, /, "                  Pearson Type III Statistics", /, &
-               &"                           ", a, /, &
-               &"                  (based on USGS Program A193)", //, &
-               &"  Notice -- Use of Pearson Type III distribution is for", /, &
-               &"            preliminary computations.  User is responsible", /, &
-               &"            for assessment and interpretation.")
+               "                           ", a, /, &
+               "                  (based on USGS Program A193)", //, &
+               "  Notice -- Use of Pearson Type III distribution is for", /, &
+               "            preliminary computations.  User is responsible", /, &
+               "            for assessment and interpretation.")
       END IF
       WRITE(Fprt, 99003)(statn(i), i = 1, 64)
       99003 FORMAT(//, 15X, 64A1)
@@ -296,7 +296,7 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          WRITE(Fprt, 99004) month(nsm), nsd, month(nem), ned, Nbyr, Neyr
          99004 FORMAT(15X, a9, 1X, i2, " - start of season", /, 15X, a9, 1X, i2, &
                " - end of season", /, &
-               & 15X, i5, " -", i5, " - time period")
+               15X, i5, " -", i5, " - time period")
          IF (ilh == 1) THEN
             !           high flow
             WRITE(Fprt, 99006) nmdays
@@ -311,14 +311,14 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          WRITE(Fprt, 99005) nmo, month(nsm), Nbyr, Neyr
          99005 FORMAT(15X, 8X, i4, " - number of months", /, 15X, 3X, a9, " - starting month", /, &
                15X, &
-               & i6, " -", i5, " - time period")
+               i6, " -", i5, " - time period")
          WRITE(Fprt, 99008) numons
          99008 FORMAT(15X, i6, "-month", " - parameter")
       END IF
       WRITE(Fprt, 99009) npos, nzi, nneg, (y(i), i = 1, npos)
       99009 FORMAT(15X, 9X, i3, " - non-zero values", /, 15X, 9X, i3, " - zero values", /, 15X, 9X,&
             i3, &
-            &" - negative values (ignored)", //, (5X, 5F12.3))
+            " - negative values (ignored)", //, (5X, 5F12.3))
 
       IF (npos < 3) THEN
          !         not get enough data for dataset &. Skipping analysis.
@@ -339,7 +339,7 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
 
    !       still ok, comupute statistics
    IF (Retcod == 0) CALL lgpst1(Fprt, y, Logarh, npos, xbar, var, std, skew, seskew, scc, cvr, x, &
-         & Retcod)
+         Retcod)
 
    IF (Retcod == 0) THEN
       !       successfully computed statistics, table
@@ -347,31 +347,31 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          !         statistics, no log transformation
          WRITE(Fprt, 99010) xbar, var, std, skew, seskew, scc, cvr
          99010 FORMAT(//, "  The following 7 statistics are based on non-zero", " values:", //, &
-               &"  Mean                             ", f14.3, /, &
-               &"  Variance                         ", f14.3, /, &
-               &"  Standard Deviation               ", f14.3, /, &
-               &"  Skewness                         ", f14.3, /, &
-               &"  Standard Error of Skewness       ", f14.3, /, &
-               &"  Serial Correlation Coefficient   ", f14.3, /, &
-               &"  Coefficient of Variation         ", f14.3)
+               "  Mean                             ", f14.3, /, &
+               "  Variance                         ", f14.3, /, &
+               "  Standard Deviation               ", f14.3, /, &
+               "  Skewness                         ", f14.3, /, &
+               "  Standard Error of Skewness       ", f14.3, /, &
+               "  Serial Correlation Coefficient   ", f14.3, /, &
+               "  Coefficient of Variation         ", f14.3)
       ELSE
          !         statistics, with log transformation
          WRITE(Fprt, 99011) xbar, var, std, skew, seskew, scc, cvr
          99011 FORMAT(//, "  The following 7 statistics are based on non-zero", " values:", //, &
-               &"  Mean (logs)                             ", f10.3, /, &
-               &"  Variance (logs)                         ", f10.3, /, &
-               &"  Standard Deviation (logs)               ", f10.3, /, &
-               &"  Skewness (logs)                         ", f10.3, /, &
-               &"  Standard Error of Skewness (logs)       ", f10.3, /, &
-               &"  Serial Correlation Coefficient (logs)   ", f10.3, /, &
-               &"  Coefficient of Variation (logs)         ", f10.3)
+               "  Mean (logs)                             ", f10.3, /, &
+               "  Variance (logs)                         ", f10.3, /, &
+               "  Standard Deviation (logs)               ", f10.3, /, &
+               "  Skewness (logs)                         ", f10.3, /, &
+               "  Standard Error of Skewness (logs)       ", f10.3, /, &
+               "  Serial Correlation Coefficient (logs)   ", f10.3, /, &
+               "  Coefficient of Variation (logs)         ", f10.3)
       END IF
       !         save attributes on wdm file
       IF (Wout == 2) CALL lpwdo1(Wdmfl, Messfl, Sclu, Fprt, Dsn, Logarh, xbar, std, skew, nzi, &
-            & npos, atrsav, tcnt, Retcod)
+            npos, atrsav, tcnt, Retcod)
       !       conditional probablility
       CALL lgpst2(npos, nzi, numons, nqs, xbar, std, skew, Logarh, ilh, se, c, ccpa, p, q, adp, &
-            & qnew, ri, rsout, Retcod)
+            qnew, ri, rsout, Retcod)
    END IF
 
    IF (Retcod == 0) THEN
@@ -387,17 +387,17 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
                WRITE(Fprt, 99017)
                99017 FORMAT(/, /, &
                      "                                         Adjusted   Adjusted ", /, &
-                     &"   Exceedance  Recurrence   Parameter   Exceedance  Parameter", /, &
-                     &"  Probability   Interval      Value    Probability    Value  ", /, &
-                     &"  -----------  -----------  ---------  -----------  ---------")
+                     "   Exceedance  Recurrence   Parameter   Exceedance  Parameter", /, &
+                     "  Probability   Interval      Value    Probability    Value  ", /, &
+                     "  -----------  -----------  ---------  -----------  ---------")
             ELSE
                !             low flow
                WRITE(Fprt, 99018)
                99018 FORMAT(/, /, &
                      "      Non-                            Adjusted Non- Adjusted ", /, &
-                     &"   Exceedance   Recurrence  Parameter   Exceedance  Parameter", /, &
-                     &"  Probability    Interval     Value    Probability    Value  ", /, &
-                     &"  -----------  -----------  ---------  -----------  ---------")
+                     "   Exceedance   Recurrence  Parameter   Exceedance  Parameter", /, &
+                     "  Probability    Interval     Value    Probability    Value  ", /, &
+                     "  -----------  -----------  ---------  -----------  ---------")
             END IF
             WRITE(Fprt, 99020)(p(i), ri(i), q(i), adp(i), qnew(i), i = 1, 12)
             99020 FORMAT(1X, f12.4, 1X, f12.2, f11.3, 1X, f12.4, f11.3)
@@ -405,18 +405,18 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
             !           monthly statistics
             WRITE(Fprt, 99019)
             99019 FORMAT(/, /, "       Non-                Adjusted Non- Adjusted ", /, &
-                  &"    Exceedance   Parameter   Exceedance  Parameter", /, &
-                  &"   Probability     Value    Probability    Value  ", /, &
-                  &"   -----------   ---------  -----------  ---------")
+                  "    Exceedance   Parameter   Exceedance  Parameter", /, &
+                  "   Probability     Value    Probability    Value  ", /, &
+                  "   -----------   ---------  -----------  ---------")
             WRITE(Fprt, 99021)(p(i), q(i), adp(i), qnew(i), i = 1, nqs)
             99021 FORMAT(2X, f12.4, 1X, f11.3, 1X, f12.4, f11.3)
          END IF
          WRITE(Fprt, 99022)
          99022 FORMAT(/, /, "  Note -- Adjusted parameter values include zero values", /, &
-               &"          and correspond with non-exceedance probabilities", /, &
-               &"          in column 1 and recurrence interval in column 2.", /, &
-               &"          Parameter values in column 3 are based on", /, &
-               &"          non-zero values.")
+               "          and correspond with non-exceedance probabilities", /, &
+               "          in column 1 and recurrence interval in column 2.", /, &
+               "          Parameter values in column 3 are based on", /, &
+               "          non-zero values.")
          !         no zero data values
       ELSE IF (ilh <= 2) THEN
          !           n-day flow statistics
@@ -425,14 +425,14 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
             WRITE(Fprt, 99012)
 
             99012 FORMAT(/, /, "        Exceedance        Recurrence        Parameter", /, &
-                  &"        Probability        Interval           Value  ", /, &
-                  &"        -----------       ----------        ---------")
+                  "        Probability        Interval           Value  ", /, &
+                  "        -----------       ----------        ---------")
          ELSE
             !             low flow
             WRITE(Fprt, 99013)
             99013 FORMAT(/, /, "       Non-exceedance     Recurrence        Parameter", /, &
-                  &"        Probability        Interval           Value  ", /, &
-                  &"        -----------       ----------        ---------")
+                  "        Probability        Interval           Value  ", /, &
+                  "        -----------       ----------        ---------")
          END IF
          WRITE(Fprt, 99015)(p(i), ri(i), q(i), i = 1, 12)
          99015 FORMAT(7X, f12.4, 5X, f12.2, 5X, f12.3)
@@ -440,8 +440,8 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          !           monthly statistics
          WRITE(Fprt, 99014)
          99014 FORMAT(/, /, "       Non-exceedance      Parameter", /, &
-               &"        Probability          Value  ", /, &
-               & "        -----------        ---------")
+               "        Probability          Value  ", /, &
+               "        -----------        ---------")
          WRITE(Fprt, 99016)(p(i), q(i), i = 1, nqs)
          99016 FORMAT(7X, f12.4, 5X, f12.3)
       END IF
@@ -451,18 +451,18 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          IF (ilh <= 2) THEN
             !           for n-day statistics
             CALL lpwdo2(Wdmfl, Messfl, Sclu, Fprt, Dsn, ilh, nmdays, nzi, ri, qnew, q, Scnout, &
-                  & tcnt, atrsav)
+                  tcnt, atrsav)
          ELSE
             !           for n-month statistics
             CALL lpwdo3(Wdmfl, Messfl, Sclu, Fprt, Dsn, nzi, nqs, ri, qnew, q, Scnout, tcnt, &
-                  & atrsav)
+                  atrsav)
          END IF
          IF (tcnt > 0) THEN
             !           print out which attributes added
             WRITE(Fprt, 99023) tcnt, Dsn, (atrsav(i), i = 1, tcnt)
             99023 FORMAT(//, i5, " statistics were added as attributes to", " data set", i6, &
                   ":", //, &
-                  & (9X, 6(1X, a6)))
+                  (9X, 6(1X, a6)))
          END IF
       END IF
 
@@ -476,7 +476,7 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
       END IF
       !         generate plot
       IF (Iplot == 1) CALL lgpplt(Messfl, Sclu, statn, npos, nzi, nmdays, Logarh, ilh, nsm, nem, &
-            & c, ccpa, se, x, devtyp)
+            c, ccpa, se, x, devtyp)
    END IF
 
    IF (Retcod/=0) THEN
@@ -491,8 +491,8 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          WRITE(Fprt, 99025) MXYRS, Nbyr, Neyr
          99025 FORMAT(/, " ***", /, " *** Too many years to process", /, &
                " ***         max years =", &
-               & i5, /, " ***        begin year =", i5, /, " ***          end year =", i5, /, &
-               &" ***")
+               i5, /, " ***        begin year =", i5, /, " ***          end year =", i5, /, &
+               " ***")
       ELSE IF (Retcod == -21) THEN
          !         datum too large
          WRITE(Fprt, 99026)
@@ -501,13 +501,13 @@ SUBROUTINE lgpfit(Messfl, Sclu, Wdmfl, Fprt, Dsn, Apnam, Scnout, Wout, Iplot, Lo
          !         mean or variance <= 0, do not continue
          WRITE(Fprt, 99027) xbar, var
          99027 FORMAT(/, " ***", /, " *** Mean or variance is negative or zero", /, &
-               &" ***             mean = ", f12.5, /, " ***         variance = ", f12.5, /, &
-               &" ***")
+               " ***             mean = ", f12.5, /, " ***         variance = ", f12.5, /, &
+               " ***")
       ELSE IF (Retcod == -31) THEN
          !         skew < -3.3 or skew > 3.3
          WRITE(Fprt, 99028) skew
          99028 FORMAT(/, " ***", /, " *** Absolute value of skew is greater than 3.3", /, &
-               &" ***             skew = ", f12.5, /, " ***")
+               " ***             skew = ", f12.5, /, " ***")
       ELSE IF (Retcod == -32) THEN
          !         error in interpolation routine
          WRITE(Fprt, 99029)
@@ -669,7 +669,7 @@ END SUBROUTINE lgpst1
 
 
 SUBROUTINE lgpst2(N, Nzi, Numons, Nqs, Xbar, Std, Skew, Logarh, Ilh, Se, C, Ccpa, P, Q, Adp, Qnew, &
-      & Ri, Rsout, Retcod)
+      Ri, Rsout, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -896,7 +896,7 @@ END SUBROUTINE lgpst2
 
 
 SUBROUTINE lgpplt(Messfl, Sclu, Statn, N, Nzi, Nmdays, Logarh, Ilh, Nsm, Nem, C, Ccpa, Se, X, &
-      & Devtyp)
+      Devtyp)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PA193.INC'
    !
@@ -921,7 +921,7 @@ SUBROUTINE lgpplt(Messfl, Sclu, Statn, N, Nzi, Nmdays, Logarh, Ilh, Nsm, Nem, C,
    ! Local variable declarations
    !
    INTEGER :: cmptyp, filnew, i, iclos, iwait, ixtyp, keep, len, resp2, retcod, sgrp, wndflg, &
-         & wsid, xtyp
+         wsid, xtyp
    CHARACTER(1), DIMENSION(80) :: cxlab
    REAL :: fi, t, tni, tzi
    INTEGER, SAVE :: filold, i1
@@ -930,7 +930,7 @@ SUBROUTINE lgpplt(Messfl, Sclu, Statn, N, Nzi, Nmdays, Logarh, Ilh, Nsm, Nem, C,
    REAL, DIMENSION(MXYRS) :: sz
    CHARACTER(8), DIMENSION(2) :: wndnam
    EXTERNAL anprgt, fplot, getfun, gettxt, ggatxb, ggmtfl, gplbxb, pdnplt, pltone, proplt, pstupw, &
-         & qresp, rank, ranklw, zwnsop
+         qresp, rank, ranklw, zwnsop
    !
    ! End of declarations
    !
@@ -1034,7 +1034,7 @@ SUBROUTINE lgpplt(Messfl, Sclu, Statn, N, Nzi, Nmdays, Logarh, Ilh, Nsm, Nem, C,
    END IF
    IF (Nzi > 0) THEN
       CALL fplot(Messfl, Sclu, X, sz, Ccpa, Se, N, Nzi, Ilh, Nmdays, Statn, Devtyp, Logarh, Nsm, &
-            & Nem)
+            Nem)
    ELSE
       CALL fplot(Messfl, Sclu, X, sz, C, Se, N, Nzi, Ilh, Nmdays, Statn, Devtyp, Logarh, Nsm, Nem)
    END IF

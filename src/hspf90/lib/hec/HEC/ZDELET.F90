@@ -2,10 +2,30 @@
 
 SUBROUTINE zdelet(Ifltab, Cpath, Npath, Lfound)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kunit, &
+         kperm, &
+         knrecs, &
+         kdead, &
+         kbnsiz, &
+         klpatl, &
+         kbstat, &
+         kbainf, &
+         kistat, &
+         kinpat, &
+         kipath
+   USE hec_zdssnz_state, ONLY: nperm, &
+         ninfo, &
+         ncmw, &
+         ncpw
+   USE hec_zdssiz_state, ONLY: ipbadd, &
+         ipnbin, &
+         info, &
+         jpnbin, &
+         nppwrd, &
+         npmwrd, &
+         irenam
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

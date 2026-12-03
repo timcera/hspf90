@@ -1,8 +1,11 @@
 SUBROUTINE pdisp(Op, Copt, Up)
-   USE hec_pint_state
-   USE hec_pchar_state
-   USE hec_pnums_state
-   USE hec_pfiles_state
+   USE hec_pint_state, ONLY: ilinep, &
+         nf, &
+         ibf, &
+         ilf
+   USE hec_pchar_state, ONLY: cline
+   USE hec_pnums_state, ONLY: idsp
+   USE hec_pfiles_state, ONLY: ifun
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

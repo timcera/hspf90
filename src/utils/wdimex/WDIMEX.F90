@@ -11,7 +11,7 @@ PROGRAM wdimex
    !
    !     + + + LOCAL VARIABLES + + +
    INTEGER :: amisfg, atmsfl, donflg, dsn, dstyp, eflg, errflg, i, iflg, rdoflg, retcod, seqfil, &
-         & wdmsfl
+         wdmsfl
    CHARACTER(64) :: atfnam, flname, pthnam, versn
    CHARACTER(11), DIMENSION(MAXATT), SAVE :: attfil
    CHARACTER(1) :: cresp
@@ -25,7 +25,7 @@ PROGRAM wdimex
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA attfil/"attr001.seq", "attr051.seq", "attr101.seq", "attr151.seq", "attr201.seq", &
-         &"attr251.seq", "attr301.seq", "attr351.seq", "attr401.seq"/
+         "attr251.seq", "attr301.seq", "attr351.seq", "attr401.seq"/
 
    INCLUDE 'FVERSN.INC'
 
@@ -58,8 +58,8 @@ PROGRAM wdimex
          !           could not open file, Create, Retry, or Quit?
          WRITE(*, 99005) wdname
          99005 FORMAT(/, " Could not open file ", a, /, " Do you want to: Create it, ", /, &
-               &"                 Retry providing the name, or", /, "                 Quit?", /, &
-               &" Enter C, R, or Q:")
+               "                 Retry providing the name, or", /, "                 Quit?", /, &
+               " Enter C, R, or Q:")
          READ(*, 99002) cresp
          IF (cresp == "C" .OR. cresp == "c") THEN
             !             create it
@@ -78,10 +78,10 @@ PROGRAM wdimex
                !               put attributes on wdm file (y or n)
                WRITE(*, 99008) wdname
                99008 FORMAT(/, " Generally, attribute data sets are found in ", /, &
-                     &' message wdm files, not in user''S DATA WDM', /, &
-                     &" files.  Do you want to include attribute ", /, " data sets in ", a, /, &
-                     &"                 Yes - include attributes", /, &
-                     &"                  No - do not include attributes", /, " Enter Y or N:")
+                     ' message wdm files, not in user''S DATA WDM', /, &
+                     " files.  Do you want to include attribute ", /, " data sets in ", a, /, &
+                     "                 Yes - include attributes", /, &
+                     "                  No - do not include attributes", /, " Enter Y or N:")
                READ(*, 99002) cresp
                IF (cresp == "Y" .OR. cresp == "y") THEN
                   !                 try to add them
@@ -103,10 +103,10 @@ PROGRAM wdimex
                   !                     try a different path name?
                   104 WRITE(*, 99011) atfnam
                   99011 FORMAT(/, " *** ERROR:  Unable to open the attribute", /, &
-                        &" ***         sequential file ", a, //, &
-                        &" Would you like to try a different path name", /, &
-                        &"                 Yes - try different path name", /, &
-                        &"                  No - abandon attribute import", /, " Enter Y or N:")
+                        " ***         sequential file ", a, //, &
+                        " Would you like to try a different path name", /, &
+                        "                 Yes - try different path name", /, &
+                        "                  No - abandon attribute import", /, " Enter Y or N:")
                   READ(*, 99002) cresp
                   IF (cresp == "Y" .OR. cresp == "y") THEN
                      !                       try a different path name
@@ -129,8 +129,7 @@ PROGRAM wdimex
             errflg = -1
          END IF
          IF (cresp == "C" .OR. cresp == "c" .OR. cresp == "R" .OR. cresp == "r" .OR. cresp == &
-               "Q" .OR. &
-               & cresp == "q") EXIT Loop_1_1
+               "Q" .OR. cresp == "q") EXIT Loop_1_1
       END DO Loop_1_1
    END IF
    IF (errflg == 1) GOTO 100
@@ -156,7 +155,7 @@ PROGRAM wdimex
                !           enter name of wdm attribute message file
                WRITE(*, 99017)
                99017 FORMAT(" Enter name of a wdm file with attribute data sets", /, &
-                     &" (leave blank if none exists.):")
+                     " (leave blank if none exists.):")
                READ(*, 99001) atfnam
                IF (atfnam/=" ") THEN
                   !             try to open file entered
@@ -176,7 +175,7 @@ PROGRAM wdimex
                            CALL wdflcl(atmsfl, retcod)
                            WRITE(*, 99018) atfnam
                            99018 FORMAT(/, " *** ERROR:  file ", a, /, &
-                                 &" ***         was opened, but attributes not found.")
+                                 " ***         was opened, but attributes not found.")
                         END IF
                         IF (dsn >= 10 .OR. amisfg/=0) THEN
                            IF (amisfg == 0) THEN
@@ -200,9 +199,9 @@ PROGRAM wdimex
                         !                 try another file (Y or N)
                         WRITE(*, 99020)
                         99020 FORMAT(/, " Would you like to try another wdm file?", /, &
-                              &"                 Yes - try another wdm file", /, &
-                              &"                  No - give up and exit program", /, &
-                              &" Enter Y or N:")
+                              "                 Yes - try another wdm file", /, &
+                              "                  No - give up and exit program", /, &
+                              " Enter Y or N:")
                         READ(*, 99002) cresp
                         IF (cresp == "Y" .OR. cresp == "y") THEN
                            errflg = 1
@@ -219,8 +218,8 @@ PROGRAM wdimex
                   errflg = -1
                   WRITE(*, 99021)
                   99021 FORMAT(/, " *** ERROR:  a wdm file containing the attribute ", &
-                        &"data sets is required to import", /, &
-                        &" ***         or export data sets.")
+                        "data sets is required to import", /, &
+                        " ***         or export data sets.")
                END IF
                IF (errflg == 1) GOTO 110
             ELSE
@@ -243,8 +242,8 @@ PROGRAM wdimex
          !         Import, Export, or Return?
          WRITE(*, 99022)
          99022 FORMAT(/, " Do you want to: Import data to your wdm file,", /, &
-               &"                 Export data from your wdm file, or", /, &
-               &"                 Return to the operating system?", /, " Enter I, E, or R:")
+               "                 Export data from your wdm file, or", /, &
+               "                 Return to the operating system?", /, " Enter I, E, or R:")
          READ(*, 99002) cresp
 
          IF (cresp == "I" .OR. cresp == "i") THEN
@@ -287,12 +286,12 @@ PROGRAM wdimex
                !               can't export to existing file
                WRITE(*, 99025) flname
                99025 FORMAT(/, " *** ERROR:  archive export file ", a, /, &
-                     &" ***         already exists, a new file is required.")
+                     " ***         already exists, a new file is required.")
             ELSE
                !               couldn't find file to import
                WRITE(*, 99026) flname
                99026 FORMAT(/, " *** ERROR:  archive import file ", a, /, &
-                     &" ***         could not be opened.")
+                     " ***         could not be opened.")
             END IF
             errflg = 1
 
@@ -321,7 +320,7 @@ PROGRAM wdimex
    99002 FORMAT(a1)
    99007 FORMAT(/, " Successful creation of WDM file ", a, /)
    99009 FORMAT(/, " Enter the path name of the directory that", /, &
-         &" contains the attribute sequential files:")
+         " contains the attribute sequential files:")
    99010 FORMAT(" ")
    99012 FORMAT(" Importing attribute file ", a)
    99013 FORMAT(" Attributes from WDM file ", a)
@@ -358,7 +357,7 @@ SUBROUTINE wdmim(Sucifl, Wdmsfl, Atmsfl)
    !  + + + LOCAL VARIABLES + + +
    CHARACTER(1), DIMENSION(160) :: buff
    INTEGER :: clu, clutyp, donfg, dsfrec, i, j, k, ndn, ndp, nsa, nsp, nup, psa, retcod, saind, &
-         & salen, satyp, skipfg
+         salen, satyp, skipfg
    CHARACTER(1) :: cresp
    INTEGER, DIMENSION(10) :: ival
    REAL, DIMENSION(10) :: rval
@@ -374,13 +373,12 @@ SUBROUTINE wdmim(Sucifl, Wdmsfl, Atmsfl)
    DATA cclu, cdsn, cend/"C", "L", "U", "D", "S", "N", "E", "N", "D"/
    DATA clab, cdat/"L", "A", "B", "D", "A", "T"/
    DATA cdstyp/"T", "I", "M", "E", "T", "A", "B", "L", "S", "C", "H", "E", "P", "R", "O", "J", &
-         & "V", "E", "C", "T", "R", "A", "S", "T", "S", "P", "T", "I", "A", "T", "T", "R", "M", "E"&
-         , &
-         &"S", "S"/
+         "V", "E", "C", "T", "R", "A", "S", "T", "S", "P", "T", "I", "A", "T", "T", "R", "M", &
+         "E", "S", "S"/
 
    !  + + + EXTERNALS + + +
    EXTERNAL prwmai, prwmdi, prwmsi, prwmti, prwmxi, wdbsac, wdbsai, wdbsar, wdbsgx, wddsck, &
-         & wddsdl, wdlbax
+         wddsdl, wdlbax
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -439,12 +437,11 @@ SUBROUTINE wdmim(Sucifl, Wdmsfl, Atmsfl)
          !           Skip, Overwrite, or Abort import?
          WRITE(*, 99010)
          99010 FORMAT(" Do you want to:  Skip this data set,", /, &
-               &"                  Overwrite the existing data, or", /, &
-               &"                  Abandon the import?", /, " Enter S, O, or A:")
+               "                  Overwrite the existing data, or", /, &
+               "                  Abandon the import?", /, " Enter S, O, or A:")
          READ(*, 99001) cresp
          IF (cresp == "S" .OR. cresp == "s" .OR. cresp == "O" .OR. cresp == "o" .OR. cresp == &
-               "A" .OR. &
-               & cresp == "a") THEN
+               "A" .OR. cresp == "a") THEN
             IF (cresp == "S" .OR. cresp == "s") THEN
                !           skip cluster
                WRITE(99, 99011)
@@ -624,7 +621,7 @@ SUBROUTINE wdmim(Sucifl, Wdmsfl, Atmsfl)
    99008 FORMAT(1X, 80A1)
    99009 FORMAT(/, " Import of DSN/CLUs complete.", /)
    99014 FORMAT(/, " *** ERROR:  problems with import, return code =", i6, /, &
-         &"             Review file ERROR.FIL for details.")
+         "             Review file ERROR.FIL for details.")
    99015 FORMAT("           data complete -- no problems ")
 
 END SUBROUTINE wdmim
@@ -663,8 +660,8 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: ans, clmxtp, clu, cluind, clunxt, clutyp, dind, donfg, drec, dsaind, dsfrec, ftgrp, &
-         & ftsbyr, i, j, jw, k, l, l1, l2, len, pfclu, psa, psaval, psind, retcod, rndp, rtgrp, &
-         & rtsbyr, salen, samax, satyp, updatr, wrtfg
+         ftsbyr, i, j, jw, k, l, l1, l2, len, pfclu, psa, psaval, psind, retcod, rndp, rtgrp, &
+         rtsbyr, salen, samax, satyp, updatr, wrtfg
    CHARACTER(1), DIMENSION(80) :: buff, cclu
    CHARACTER(4) :: cdum
    CHARACTER(1) :: cresp
@@ -679,20 +676,19 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
    !  + + + DATA INITIALIZATIONS + + +
    DATA i80, just, gpflg/80, 0, 1/
    DATA cdstyp/"T", "I", "M", "E", "T", "A", "B", "L", "S", "C", "H", "E", "P", "R", "O", "J", &
-         & "V", "E", "C", "T", "R", "A", "S", "T", "S", "P", "T", "I", "A", "T", "T", "R", "M", "E"&
-         , &
-         &"S", "S"/
+         "V", "E", "C", "T", "R", "A", "S", "T", "S", "P", "T", "I", "A", "T", "T", "R", "M", &
+         "E", "S", "S"/
    DATA blnk/" "/
    DATA cstr/"W", "D", "M", "S", "F", "L", " ", " ", "D", "A", "T", "E", " ", " ", " ", " ", "S", &
-         &"Y", "S", "T", "E", "M", " ", " ", "C", "O", "M", "M", "E", "N", "T", " ", "L", "A", "B",&
-         &"E", "L", " ", " ", " ", "P", "O", "I", "N", "T", " ", " ", " ", "E", "N", "D", " "/
+         "Y", "S", "T", "E", "M", " ", " ", "C", "O", "M", "M", "E", "N", "T", " ", "L", "A", "B",&
+         "E", "L", " ", " ", " ", "P", "O", "I", "N", "T", " ", " ", " ", "E", "N", "D", " "/
    DATA chclu, cdsn, chtyp/"C", "L", "U", "D", "S", "N", "T", "Y", "P", "E"/
    DATA cndn, cnup/"N", "D", "N", "N", "U", "P"/
    DATA cnsa, cnsp, cndp/"N", "S", "A", "N", "S", "P", "N", "D", "P"/
 
    !  + + + EXTERNALS + + +
    EXTERNAL chrchr, decchr, intchr, prwmae, prwmde, prwmme, prwmte, prwmxe, wddsck, wdsagy, &
-         & wtfndt, wtgprv, zipc
+         wtfndt, wtgprv, zipc
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -711,7 +707,7 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
    !     prompt for comment lines
    WRITE(*, 99012)
    99012 FORMAT(/, ' Enter comment line(s) for export file, use "Enter" ', /, &
-         &" (carriage return) to quit:", /)
+         " (carriage return) to quit:", /)
    Loop_1_2: DO
       CALL zipc(i80, blnk, buff)
       READ(*, 99002) buff
@@ -801,15 +797,15 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
                               !               update ATTRs and PTRs (Yes,No,All,Xnone)
                               WRITE(*, 99015)
                               99015 FORMAT(/, " Do you want to update attributes and pointers?", /,&
-                                    &"      Yes - update for this data set,", /, &
-                                    &"       No - not for this data set,", /, &
-                                    &"      All - update all data sets, do not ask again,", /, &
-                                    &"    Xnone - update no data sets, do not ask again", /, &
-                                    &"   (Note: if Yes or All are selected, wdimex will ", /, &
-                                    &'          attempt to provide "better" values for ', /, &
-                                    &"          attributes tsbyr, tgroup, and vbtime and", /, &
-                                    &"          the number of data group pointers.", /, &
-                                    &" Enter Y, N, A, or X:")
+                                    "      Yes - update for this data set,", /, &
+                                    "       No - not for this data set,", /, &
+                                    "      All - update all data sets, do not ask again,", /, &
+                                    "    Xnone - update no data sets, do not ask again", /, &
+                                    "   (Note: if Yes or All are selected, wdimex will ", /, &
+                                    '          attempt to provide "better" values for ', /, &
+                                    "          attributes tsbyr, tgroup, and vbtime and", /, &
+                                    "          the number of data group pointers.", /, &
+                                    " Enter Y, N, A, or X:")
                               READ(*, 99002) cresp
                               IF (cresp == "N" .OR. cresp == "n") THEN
                                  updatr = 0
@@ -825,7 +821,7 @@ SUBROUTINE wdmex(Sucifl, Wdmsfl, Atmsfl)
                               END IF
                            END IF
                            IF (mod(updatr, 2) == 1) CALL wtgprv(Wdmsfl, clu, 99, rtsbyr, rtgrp, &
-                                 & rndp)
+                                 rndp)
                         ELSE
                            !             dont know how to update non timeseries
                            updatr = 0

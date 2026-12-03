@@ -19,7 +19,7 @@ SUBROUTINE proplt(Messfl, Ichk, Bwnnam, Wndflg)
    CHARACTER(1), DIMENSION(49) :: pbuff
    CHARACTER(8), DIMENSION(3) :: pthnam
    EXTERNAL carvar, gettxt, pinaxt, pindev, pinexa, pinscl, pinsiz, pinspc, pinttl, pmxcnw, &
-         & prntxt, qresp, zbldwr, zstcma, zwnsop
+         prntxt, qresp, zbldwr, zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -641,13 +641,13 @@ SUBROUTINE pinttl(Messfl, Sclu, Wndnam)
    DATA nfld/5, 9, 11, 7, 7, 9/
    DATA lent/312, 360, 438, 390, 390, 468/
    DATA lfld/3*78, 2*39, 6*0, 3*78, 2*39, 4*12, 2*0, 3*78, 2*39, 2*39, 4*12, 3*78, 2*39, 2*39, &
-         & 4*0, 3*78, 2*39, 2*39, 4*0, 3*78, 2*39, 2*39, 2*39, 2*0/
+         4*0, 3*78, 2*39, 2*39, 4*0, 3*78, 2*39, 2*39, 2*39, 2*0/
    !                 title, left, aux, right, x
    DATA blen/78, 39, 12, 39, 39/
    DATA brow/3, 2, 4, 2, 2/
    DATA blnt/240, 80, 80, 80, 80/
    DATA bloc/1, 235, 0, 0, 0, 1, 235, 313, 0, 0, 1, 235, 391, 313, 0, 1, 235, 0, 313, 0, 1, 235, &
-         & 0, 0, 313, 1, 235, 0, 313, 391/
+         0, 0, 313, 1, 235, 0, 313, 391/
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -692,13 +692,13 @@ SUBROUTINE pinttl(Messfl, Sclu, Wndnam)
             !       retrieve other titles as appropriate for the option
             !         auxilary axis included
             IF (bloc(3, opt)/=0) CALL pltito(bloc(3, opt), brow(3), blen(3), blnt(3), titles, &
-                  & YAlabl)
+                  YAlabl)
             !         right axis included
             IF (bloc(4, opt)/=0) CALL pltito(bloc(4, opt), brow(4), blen(4), blnt(4), titles, &
-                  & YXlabl)
+                  YXlabl)
             !         x-axis include
             IF (bloc(5, opt)/=0) CALL pltito(bloc(5, opt), brow(5), blen(5), blnt(5), titles, &
-                  & XLabl)
+                  XLabl)
          END IF
          EXIT Loop_1_1
       END IF
@@ -770,7 +770,7 @@ SUBROUTINE pinctm(Messfl, Sclu, Wndnam)
    ! Local variable declarations
    !
    INTEGER :: again, flgan, flgay, flgls, flgrn, flgry, flgvt, i, ic, init, iret, iwrt, j, k, l, &
-         & lpth, m, resp, scle, sgrp, type
+         lpth, m, resp, scle, sgrp, type
    CHARACTER(1), SAVE :: blnk
    CHARACTER(1), DIMENSION(80, TSMAX) :: buff
    INTEGER, DIMENSION(7, 3, TSMAX) :: idum
@@ -779,7 +779,7 @@ SUBROUTINE pinctm(Messfl, Sclu, Wndnam)
    CHARACTER(1), DIMENSION(20), SAVE :: ov
    REAL, DIMENSION(1, TSMAX) :: r
    EXTERNAL chrchr, pmxcnw, q1edit, q1init, qgetco, qrescx, qresp, qsetco, scalem, zgtret, zipc, &
-         & zmnsst, zwnsop
+         zmnsst, zwnsop
    !
    ! End of declarations
    !
@@ -807,7 +807,7 @@ SUBROUTINE pinctm(Messfl, Sclu, Wndnam)
    !     + + + DATA INITIALIZATIONS + + +
    DATA l1, l20, l80, maxl, scnfg, blnk/1, 20, 80, 10, 1, " "/
    DATA ov/"O", "n", "l", "y", " ", "v", "a", "r", "i", "a", "b", "l", "e", " ", " ", " ", " ", &
-         &" ", " ", " "/
+         " ", " ", " "/
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -1062,7 +1062,7 @@ SUBROUTINE pincxy(Messfl, Sclu, Wndnam)
    INTEGER, DIMENSION(2, TSMAX) :: nx
    REAL, DIMENSION(2, TSMAX) :: r
    EXTERNAL carvar, chrchr, intchr, q1edit, q1init, qgeti, qgtcob, qrescx, qrespi, qseti, qstcob, &
-         & zgtret, zipc, zquiet, zstadd, zstadq, zwnsop
+         zgtret, zipc, zquiet, zstadd, zstadq, zwnsop
    !
    ! End of declarations
    !
@@ -1277,7 +1277,7 @@ SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
    CHARACTER(1), DIMENSION(960) :: urspst
    CHARACTER(48), SAVE :: vbad
    EXTERNAL copyi, cvarar, optnax, plscli, q1edit, q1init, qgetco, qgeti, qgetr, qscset, qsetco, &
-         & qseti, qsetr, qstctb, scalit, zipc, zwnsop
+         qseti, qsetr, qstctb, scalit, zipc, zwnsop
    !
    ! End of declarations
    !
@@ -1333,29 +1333,29 @@ SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
    !                 <--- plmn ----> <--- tics ----> <--- bvalfg -->
    !                 (1) (2) (3) (4) (1) (2) (3) (4) (1) (2) (3) (4)
    DATA bloc/1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0, 1, 0, 3, 0, 1, 0, 2, 0, 1, 2, 0, 0, 1, 3, 5, 0, &
-         & 1, 2, 3, 0, 1, 2, 0, 0, 1, 3, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0, 0, 3, 1, 0, 0, 2, 1, &
-         & 2, 3, 4, 1, 3, 0, 5, 1, 2, 0, 3, 1, 2, 3, 4/
+         1, 2, 3, 0, 1, 2, 0, 0, 1, 3, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0, 0, 3, 1, 0, 0, 2, 1, &
+         2, 3, 4, 1, 3, 0, 5, 1, 2, 0, 3, 1, 2, 3, 4/
    !                 <--- mmin ----> <--- desc ---->
    !                 (1) (2) (3) (4) (1) (2) (3) (4)
    DATA pos/3, 0, 0, 0, 1, 0, 0, 0, 5, 0, 7, 0, 1, 0, 21, 0, 7, 9, 11, 0, 1, 21, 41, 0, 5, 7, 0, &
-         & 0, 1, 21, 0, 0, 5, 0, 0, 7, 1, 0, 0, 21, 7, 9, 0, 11, 1, 21, 0, 41/
+         0, 1, 21, 0, 0, 5, 0, 0, 7, 1, 0, 0, 21, 7, 9, 0, 11, 1, 21, 0, 41/
    DATA imin, imax, idef, dnum, dmin, dmax, ddef/3*0, 3*0, 3*0, 1, 0, 0, 0/
    DATA clen, len20, blnk/3*20, 20, " "/
    DATA descy/"<-- Left-Y arith -->", "<--- Left-Y log --->", "<- Right-Y arith -->", &
-         &"<--- Right-Y log -->", "<---- Auxiliary --->", "<---- Auxiliary --->"/
+         "<--- Right-Y log -->", "<---- Auxiliary --->", "<---- Auxiliary --->"/
    DATA descx/"<-- X arithmetic -->", "<- X logarithmic -->", "<- X probability -->"/
    DATA vbad/"CLIP  SKIP  ARROW IGNORECLIP  SKIP  ARROW IGNORE"/
    !                  scale  tic  bound  desc range
    DATA vlinfg/2*0, 0, 2*1, 0, 2*0, 14*0, 4*0, 2*0, 2*1, 2*0, 4*0, 8*0, 6*0, 3*0, 2*1, 3*0, 6*0, &
-         & 2*0, 4*0, 2*0, 2*1, 2*0, 4*0, 8*0, 4*0, 2*0, 4*1, 2*0, 4*0, 6*0, 6*0, 3*0, 4*1, 3*0, 6*0/
+         2*0, 4*0, 2*0, 2*1, 2*0, 4*0, 8*0, 4*0, 2*0, 4*1, 2*0, 4*0, 6*0, 6*0, 3*0, 4*1, 3*0, 6*0/
    !                  bound  desc           bound  desc
    DATA ucdef/2*4, 0, 4*0, 2*4, 2*0, 3*0, 2*4, 3*0, 2*0, 2*4, 2*0, 3*0, 4*4, 2*0, 0, 4*4, 3*0/
    !                        bound                 bound
    DATA uccnt/3*0, 2*4, 17*0, 6*0, 2*4, 14*0, 9*0, 2*4, 11*0, 6*0, 2*4, 14*0, 6*0, 4*4, 12*0, 9*0,&
-         & 4*4, 9*0/
+         4*4, 9*0/
    !                        bound                 bound
    DATA ustrln/3*0, 2*6, 17*0, 6*0, 2*6, 14*0, 9*0, 2*6, 11*0, 6*0, 2*6, 14*0, 6*0, 4*6, 12*0, &
-         & 9*0, 4*6, 9*0/
+         9*0, 4*6, 9*0/
 
    !     + + + DEBUG FORMATS + + +
    !3001 format (//,'  <-- pinscl: xtype=', i5,
@@ -1410,7 +1410,7 @@ SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
          bufi(bloc(5, opt)) = 0
       END IF
       CALL plscli(YType(1), bloc(5, opt), bloc(1, opt), pos(1, opt), imin, imax, idef, rmin, rmax, &
-            & rdef)
+            rdef)
       !       calcualte recommended scale
       CALL scalit(YType(1), mmin(1), mmax(1), PLmn(1), PLmx(1))
       !       put recommended scale and actual limits
@@ -1432,7 +1432,7 @@ SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
          END IF
          CALL plscli(YType(2), bloc(6, opt), bloc(2, opt), pos(2, opt), imin, imax, idef, rmin, &
                rmax,&
-               & rdef)
+               rdef)
          !         calculate recommended scale
          CALL scalit(YType(2), mmin(2), mmax(2), PLmn(2), PLmx(2))
          !         put recommended scale and actual limits
@@ -1448,7 +1448,7 @@ SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
          bufi(bloc(7, opt)) = TIcs(3)
          type = 1
          CALL plscli(type, bloc(7, opt), bloc(3, opt), pos(3, opt), imin, imax, idef, rmin, rmax, &
-               & rdef)
+               rdef)
          !         calculate recommended scale
          CALL scalit(type, mmin(3), mmax(3), PLmn(3), PLmx(3))
          !         put recommended scale and actual limits
@@ -1474,7 +1474,7 @@ SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
             bufi(bloc(8, opt)) = 0
          END IF
          CALL plscli(XType, bloc(8, opt), bloc(4, opt), pos(4, opt), imin, imax, idef, rmin, rmax, &
-               & rdef)
+               rdef)
          !         calculate recommended scale
          CALL scalit(XType, mmin(4), mmax(4), PLmn(4), PLmx(4))
          !         put recommended scale and actual limits
@@ -1488,8 +1488,8 @@ SUBROUTINE pinscl(Messfl, Sclu, Wndnam)
       lpth = 1
       CALL zwnsop(lpth, Wndnam)
       CALL qscset(lent(opt), lenr(opt), dnum, lenc(opt), nfld(opt), imin, imax, idef, rmin, rmax, &
-            & rdef, dmin, dmax, ddef, vlinfg(1, opt), uccnt(1, opt), ucdef(1, opt), ustrln(1, opt)&
-            & , urspst)
+            rdef, dmin, dmax, ddef, vlinfg(1, opt), uccnt(1, opt), ucdef(1, opt), ustrln(1, opt)&
+            , urspst)
 
       !       initialize question and fill in current values
       CALL q1init(Messfl, Sclu, sgrp(opt))
@@ -1577,7 +1577,7 @@ SUBROUTINE pinexa(Messfl, Sclu, Wndnam)
    INTEGER, DIMENSION(2), SAVE :: ll
    REAL, DIMENSION(2) :: rdum, tlclgd
    EXTERNAL prntxt, q1edit, q1init, qgetco, qgetct, qgeti, qgetr, qresp, qsetco, qsetct, qseti, &
-         & qsetr, zwnsop
+         qsetr, zwnsop
    !
    ! End of declarations
    !
@@ -1839,7 +1839,7 @@ SUBROUTINE pinsiz(Messfl, Sclu, Wndnam, Wndw)
       k = strfnd(l80, YLabl, l1, nxtlne)
       IF (k > 0) nly = nly + 1
       CALL sizaxe(XPage, YPage, NCrv, CType, YType, nlt, nlx, nly, XLen, YLen, SIzel, XPhys, &
-            & YPhys)
+            YPhys)
    END IF
 
    CALL copyr(l4, XWinlc, oldwnd)
@@ -2052,7 +2052,7 @@ SUBROUTINE pstupw(Wsid, Retcod)
    !
    REAL :: bcb, bcg, bcr, cb, cg, chsp, chxp, cr, fcb, fcg, fcr, rr
    INTEGER :: bcolor, clrfrc, fcolor, font, i, iblue, ic, ichsp, ichxp, igreen, imet, ired, jr, &
-         & prec, prmind
+         prec, prmind
    REAL, DIMENSION(2), SAVE :: blue, green, red
    CHARACTER(8) :: clrstr
    INTEGER, SAVE :: l1

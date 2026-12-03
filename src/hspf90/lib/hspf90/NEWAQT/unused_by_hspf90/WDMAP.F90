@@ -16,7 +16,7 @@ SUBROUTINE wdboun(Wdmpfl, Retcod, Fname, Numhed, Headnm, Sctrid, Flgchr)
    ! Local variable declarations
    !
    INTEGER :: cont, dsn, dsnacu, dsnall, dsncou, dsnmaj, dsntyp, i, i1, initfg, lamret, mapcov, &
-         & olen, saind
+         olen, saind
    REAL, DIMENSION(1) :: lam0
    CHARACTER(1), DIMENSION(78) :: txt
    CHARACTER(78) :: txtl
@@ -147,7 +147,7 @@ SUBROUTINE wdboun(Wdmpfl, Retcod, Fname, Numhed, Headnm, Sctrid, Flgchr)
                   WRITE(99, *) "coverage available: HYDRO ACCT for reg", dsn - 300
                   !             lam0 needed
                   IF (abs(lam0(1) + 999.0) < 1.0E-2) CALL wdbsgr(Wdmpfl, dsn, saind, i1, lam0, &
-                        & lamret)
+                        lamret)
                END IF
                IF (mapcov/=0 .OR. dsn >= 318) THEN
                   !       hydrography?
@@ -164,7 +164,7 @@ SUBROUTINE wdboun(Wdmpfl, Retcod, Fname, Numhed, Headnm, Sctrid, Flgchr)
                         !             lam0 needed
                         IF (abs(lam0(1) + 999.0) < 1.0E-2) CALL wdbsgr(Wdmpfl, dsn, saind, i1, lam0&
                               , &
-                              & lamret)
+                              lamret)
                         dsn = dsn + 50
                         dsntyp = wdckdt(Wdmpfl, dsn)
                         IF (dsntyp == 5) THEN
@@ -184,7 +184,7 @@ SUBROUTINE wdboun(Wdmpfl, Retcod, Fname, Numhed, Headnm, Sctrid, Flgchr)
                            WRITE(99, *) "coverage available: MLRA"
                            !           lam0 needed
                            IF (abs(lam0(1) + 999.0) < 1.0E-2) CALL wdbsgr(Wdmpfl, dsn, saind, i1, &
-                                 & lam0, lamret)
+                                 lam0, lamret)
                         END IF
                         EXIT Loop_1_1
                      END IF

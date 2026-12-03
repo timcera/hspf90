@@ -578,11 +578,11 @@ SUBROUTINE pqual
             opfgnm = "QSDFG "
             tsnam = "WSSD  "
             CALL hreqts(WSdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, QSdfg(n), WSsd)
+                  secnam, msecnm, opfgnm, QSdfg(n), WSsd)
             !THJ            SCRSD= PAD(CSDFP+IVL1)
             tsnam = "SCRSD "
             CALL hreqts(CSdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, QSdfg(n), SCrsd)
+                  secnam, msecnm, opfgnm, QSdfg(n), SCrsd)
             IF (SLsdfp >= 1) THEN
                !             sediment lateral inflow present
                SLsed = PAd(SLsdfp + IVl1)
@@ -602,8 +602,8 @@ SUBROUTINE pqual
          END IF
 
          CALL qualsd(DAyfg, VPfwfg(qsfp), VPfsfg(qsfp), WSsd, SCrsd, LIfac(1), SLiqsp(qsfp), &
-               & POtfwm(1, qsfp), POtfsm(1, qsfp), MOn, NXtmon, DAy, NDays, POtfw(qsfp), &
-               & POtfs(qsfp), WAshqs(qsfp), SCrqs(qsfp), SOqs(qsfp), SOqsp(qsfp))
+               POtfwm(1, qsfp), POtfsm(1, qsfp), MOn, NXtmon, DAy, NDays, POtfw(qsfp), &
+               POtfs(qsfp), WAshqs(qsfp), SCrqs(qsfp), SOqs(qsfp), SOqsp(qsfp))
          suroqs = SOqs(qsfp)
       ELSE
          !         not a qualsd
@@ -627,14 +627,14 @@ SUBROUTINE pqual
             opfgnm = "QSOFG "
             tsnam = "SURO  "
             CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-                  & msecnm, opfgnm, QSofg(n), SUro)
+                  msecnm, opfgnm, QSofg(n), SUro)
             !           suro is available from pwater
          END IF
          !THJ          PREC= PAD(PRECFP+IVL1)
          reqfg = 2
          tsnam = "PREC  "
          CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, flgval, PRec)
+               msecnm, opfgnm, flgval, PRec)
 
          !           lateral inflow of qualof
          !          ELSE
@@ -654,7 +654,7 @@ SUBROUTINE pqual
             tsnam = "PQADFX"
             tssub(1) = n
             CALL hreqts(PQaffp(n), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, PQadfg(j), atdpfx)
+                  secnam, msecnm, opfgnm, PQadfg(j), atdpfx)
          END IF
          IF (PQadfg(j + 1) <= -1) THEN
             !           conc time series
@@ -664,15 +664,15 @@ SUBROUTINE pqual
             tsnam = "PQADCN"
             tssub(1) = n
             CALL hreqts(PQacfp(n), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, PQadfg(j + 1), atdpcn)
+                  secnam, msecnm, opfgnm, PQadfg(j + 1), atdpcn)
          END IF
          tssub(1) = 1
 
          CALL qualof(DAyfg, VQofg(qofp), ACqopm(1, qofp), REmqom(1, qofp), MOn, NXtmon, DAy, NDays,&
-               & SUro, WSfac(qofp), PRec, PQadfg(j), PQadfg(j + 1), PQafxm(1, n), PQacnm(1, n), &
-               & atdpfx, atdpcn, SLiqo(qofp), DElt60, QSofg(n), ACqop(qofp), REmqop(qofp), &
-               & SQo(qofp), SOqo(qofp), SOqoc(qofp), PQaddr(n), PQadwt(n), PQadep(n), &
-               & ISqo(qofp))
+               SUro, WSfac(qofp), PRec, PQadfg(j), PQadfg(j + 1), PQafxm(1, n), PQacnm(1, n), &
+               atdpfx, atdpcn, SLiqo(qofp), DElt60, QSofg(n), ACqop(qofp), REmqop(qofp), &
+               SQo(qofp), SOqo(qofp), SOqoc(qofp), PQaddr(n), PQadwt(n), PQadep(n), &
+               ISqo(qofp))
 
          suroqo = SOqo(qofp)
       ELSE
@@ -693,7 +693,7 @@ SUBROUTINE pqual
          opfgnm = "QSDFG "
          tsnam = "SURO  "
          CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, QSdfg(n), SUro)
+               msecnm, opfgnm, QSdfg(n), SUro)
          !         suro is available from pwater
       END IF
 
@@ -717,7 +717,7 @@ SUBROUTINE pqual
             opfgnm = "QIFWFG"
             tsnam = "IFWO  "
             CALL hreqts(IOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-                  & msecnm, opfgnm, QIfwfg(n), IFwo)
+                  msecnm, opfgnm, QIfwfg(n), IFwo)
             IF (ILifp >= 1) THEN
                !             interflow lateral inflow present
                IFwli = PAd(ILifp + IVl1)
@@ -737,7 +737,7 @@ SUBROUTINE pqual
          END IF
 
          CALL qualif(DAyfg, VIqcfg(qifp), IFwo, LIfac(3), ILiqc(qifp), IOqcm(1, qifp), MOn, NXtmon,&
-               & DAy, NDays, IOqc(qifp), IOqual(qifp), IOqce(qifp))
+               DAy, NDays, IOqc(qifp), IOqual(qifp), IOqce(qifp))
 
          !         cumulate outflow
          POqual(n) = POqual(n) + IOqual(qifp)
@@ -755,7 +755,7 @@ SUBROUTINE pqual
             opfgnm = "QAGWFG"
             tsnam = "AGWO  "
             CALL hreqts(AOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-                  & msecnm, opfgnm, QAgwfg(n), AGwo)
+                  msecnm, opfgnm, QAgwfg(n), AGwo)
             IF (ALifp >= 1) THEN
                !             baseflow lateral inflow present
                AGwli = PAd(ALifp + IVl1)
@@ -775,7 +775,7 @@ SUBROUTINE pqual
          END IF
 
          CALL qualgw(DAyfg, VAqcfg(qafp), AGwo, LIfac(4), ALiqc(qafp), AOqcm(1, qafp), MOn, NXtmon,&
-               & DAy, NDays, AOqc(qafp), AOqual(qafp), AOqce(qafp))
+               DAy, NDays, AOqc(qafp), AOqual(qafp), AOqce(qafp))
 
          !         cumulate outflow
          POqual(n) = POqual(n) + AOqual(qafp)
@@ -791,7 +791,7 @@ SUBROUTINE pqual
          msecnm = "PWATER"
          tsnam = "PERO  "
          CALL hreqts(POfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, flgval, PEro)
+               msecnm, opfgnm, flgval, PEro)
          !         pero is available from pwater
       END IF
 
@@ -1148,7 +1148,7 @@ SUBROUTINE pqprt(Unitfg, Lev, Printu, Binu)
    INTEGER :: acnt, concfg, fluxfg, i, i0, i1, j, n, qafp, qifp, qofp, qsfp
    REAL, DIMENSION(23 * NQual) :: aprint
    REAL :: cfacta, facta, padtot, pcflx1, pcflx2, pcflx3, pcflx4, pcflx5, pcflx6, pcflx7, pfacta, &
-         & pliflx, ppoqal, psoqal, psoqs, ptiflx
+         pliflx, ppoqal, psoqal, psoqs, ptiflx
    CHARACTER(256), DIMENSION(23 * NQual) :: chead
    INTEGER, DIMENSION(23 * NQual) :: clen
    CHARACTER(8), DIMENSION(7) :: cstat1
@@ -1298,7 +1298,7 @@ SUBROUTINE pqprt(Unitfg, Lev, Printu, Binu)
 
          !         write results
          IF (Printu > 0 .AND. PFlag(7) <= Lev) WRITE(Printu, 99007)(QUalid(j, n), j = 1, 3), &
-               & QTyid(1, n), pstat2
+               QTyid(1, n), pstat2
          IF (Binu > 0 .AND. abs(BFlag(7)) <= Lev) THEN
             DO i = 1, 3
                acnt = acnt + 1
@@ -1315,13 +1315,13 @@ SUBROUTINE pqprt(Unitfg, Lev, Printu, Binu)
    IF (Printu > 0 .AND. PFlag(7) <= Lev) THEN
       WRITE(Printu, 99009)
       99009 FORMAT(/, "     STOR AND OUTFLOW CONC        STORAGE<---------", &
-            &"---------OUTFLOW CONCENTRATIONS------------------>")
+            "---------OUTFLOW CONCENTRATIONS------------------>")
       WRITE(Printu, 99010)
       99010 FORMAT("                            OF FLOW ASSOC    ON SED", &
-            &" FLOW ASSO  TOT SURF INTERFLOW GRNDWATER     TOTAL")
+            " FLOW ASSO  TOT SURF INTERFLOW GRNDWATER     TOTAL")
       WRITE(Printu, 99011)
       99011 FORMAT("                                      SQO     SOQSP", &
-            &"     SOQOC      SOQC      IOQC      AOQC      POQC")
+            "     SOQOC      SOQC      IOQC      AOQC      POQC")
 
       IF (Unitfg == 1) THEN
          !         english system
@@ -1386,7 +1386,7 @@ SUBROUTINE pqprt(Unitfg, Lev, Printu, Binu)
       !       write results
       IF (Printu > 0 .AND. PFlag(7) <= Lev) WRITE(Printu, 99007)(QUalid(j, n), j = 1, 3), QTyid(1, &
             n) &
-            & , pstat1
+            , pstat1
       IF (Binu > 0 .AND. abs(BFlag(7)) <= Lev) THEN
          DO i = 1, 7
             acnt = acnt + 1
@@ -1437,11 +1437,11 @@ SUBROUTINE pqprt(Unitfg, Lev, Printu, Binu)
                IF (Unitfg == 1) THEN
                   !               english system
                   WRITE(Printu, 99018)(QUalid(j, n), j = 1, 3), QTyid(1, n), pcflx6, pcflx7, &
-                        & padtot, pliflx, ptiflx
+                        padtot, pliflx, ptiflx
                ELSE
                   !               metric system
                   WRITE(Printu, 99019)(QUalid(j, n), j = 1, 3), QTyid(1, n), pcflx6, pcflx7, &
-                        & padtot, pliflx, ptiflx
+                        padtot, pliflx, ptiflx
                END IF
             END IF
             IF (Binu > 0 .AND. abs(BFlag(7)) <= Lev) THEN
@@ -1479,13 +1479,13 @@ SUBROUTINE pqprt(Unitfg, Lev, Printu, Binu)
    IF (Printu > 0 .AND. PFlag(7) <= Lev) THEN
       WRITE(Printu, 99020)
       99020 FORMAT(/, "     OUTFLOWS", 18X, "<--------------------SURFACE-", &
-            &"--------------------> INTERFLOW GRNDWATER     TOTAL")
+            "--------------------> INTERFLOW GRNDWATER     TOTAL")
       WRITE(Printu, 99021)
       99021 FORMAT(31X, "<----SEDIMENT ASSOCIATED----->", &
-            &"FLOW ASSOC     TOTAL                       OUTFLOW")
+            "FLOW ASSOC     TOTAL                       OUTFLOW")
       WRITE(Printu, 99022)
       99022 FORMAT(31X, "    WASHQS     SCRQS      SOQS", &
-            &"      SOQO    SOQUAL    IOQUAL    AOQUAL    POQUAL")
+            "      SOQO    SOQUAL    IOQUAL    AOQUAL    POQUAL")
    END IF
 
    DO n = 1, NQual
@@ -1536,11 +1536,11 @@ SUBROUTINE pqprt(Unitfg, Lev, Printu, Binu)
          IF (Unitfg == 1) THEN
             !           english system
             WRITE(Printu, 99018)(QUalid(j, n), j = 1, 3), QTyid(1, n), pcflx1, pcflx2, psoqs, &
-                  & pcflx3, psoqal, pcflx4, pcflx5, ppoqal
+                  pcflx3, psoqal, pcflx4, pcflx5, ppoqal
          ELSE
             !           metric system
             WRITE(Printu, 99019)(QUalid(j, n), j = 1, 3), QTyid(1, n), pcflx1, pcflx2, psoqs, &
-                  & pcflx3, psoqal, pcflx4, pcflx5, ppoqal
+                  pcflx3, psoqal, pcflx4, pcflx5, ppoqal
          END IF
       END IF
       IF (Binu > 0 .AND. abs(BFlag(7)) <= Lev) THEN
@@ -1673,7 +1673,7 @@ END SUBROUTINE pqrst
 !     4.2(1).7.4
 
 SUBROUTINE qualgw(Dayfg, Vaqcfg, Agwo, Lifac, Aliqc, Aoqcm, Mon, Nxtmon, Day, Ndays, Aoqc, Aoqual, &
-      & Aoqce)
+      Aoqce)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1776,7 +1776,7 @@ END SUBROUTINE qualgw
 !     4.2(1).7.3
 
 SUBROUTINE qualif(Dayfg, Viqcfg, Ifwo, Lifac, Iliqc, Ioqcm, Mon, Nxtmon, Day, Ndays, Ioqc, Ioqual, &
-      & Ioqce)
+      Ioqce)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1878,8 +1878,8 @@ END SUBROUTINE qualif
 !     4.2(1).7.2
 
 SUBROUTINE qualof(Dayfg, Vqofg, Acqopm, Remqom, Mon, Nxtmon, Day, Ndays, Suro, Wsfac, Prec, &
-      & Adfxfg, Adcnfg, Adfxmn, Adcnmn, Adflx, Adcnc, Sliqo, Delt60, Qsofg, Acqop, &
-      & Remqop, Sqo, Soqo, Soqoc, Adfxfx, Adcnfx, Adtot, Intot)
+      Adfxfg, Adcnfg, Adfxmn, Adcnmn, Adflx, Adcnc, Sliqo, Delt60, Qsofg, Acqop, &
+      Remqop, Sqo, Soqo, Soqoc, Adfxfx, Adcnfx, Adtot, Intot)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2075,7 +2075,7 @@ END SUBROUTINE qualof
 !     4.2(1).7.1
 
 SUBROUTINE qualsd(Dayfg, Vpfwfg, Vpfsfg, Wssd, Scrsd, Lifac, Sliqsp, Potfwm, Potfsm, Mon, Nxtmon, &
-      & Day, Ndays, Potfw, Potfs, Washqs, Scrqs, Soqs, Soqsp)
+      Day, Ndays, Potfw, Potfs, Washqs, Scrqs, Soqs, Soqsp)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

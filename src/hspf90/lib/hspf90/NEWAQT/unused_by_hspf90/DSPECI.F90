@@ -12,7 +12,7 @@ SUBROUTINE sspeci(Messfl, Pthnam)
    ! Local variable declarations
    !
    INTEGER :: act, clid, cnum, dropfg, i, i0, i1, i3, i8, id, iret, maxlin, nclass, oplen, ops, &
-         & resp, resp2, retflg, sclu, sgrp, tlen, tmpcnt
+         resp, resp2, retflg, sclu, sgrp, tlen, tmpcnt
    CHARACTER(1) :: blnk
    INTEGER, DIMENSION(3) :: clen, mnsel, opval
    CHARACTER(8) :: cons, loc, scen
@@ -23,8 +23,8 @@ SUBROUTINE sspeci(Messfl, Pthnam)
    REAL, DIMENSION(1, MXCLAS) :: rval
    CHARACTER(1), DIMENSION(80, MXCLAS) :: tbuff
    EXTERNAL carvar, cladd, clalls, clcnt, cldel, clfdsn, clget, clput, clsdsn, cvarar, pmxtxi, &
-         & prntxt, q1edit, q1init, qgetct, qgetop, qrescx, qsetct, qsetop, sgscbf, tsespc, &
-         & zgtret, zipc, zipi, zstcma, zwnsop
+         prntxt, q1edit, q1init, qgetct, qgetop, qrescx, qsetct, qsetop, sgscbf, tsespc, &
+         zgtret, zipc, zipi, zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -293,13 +293,13 @@ SUBROUTINE sgscbf(Messfl, Sclu, Clid, Pthnam)
    !
    CHARACTER(8), DIMENSION(3) :: cwnam
    INTEGER :: i0, i3, i8, icnt, iret, itmp, j, just, k, l1, l72, lcnt, line, olen, pos, qflg, &
-         & sgrp, tdsn, wcnt
+         sgrp, tdsn, wcnt
    INTEGER, DIMENSION(1) :: ino, iys, yorn
    INTEGER, DIMENSION(MXTS) :: ldsn
    CHARACTER(1), DIMENSION(80) :: obuff
    CHARACTER(1), DIMENSION(8) :: wnam
    EXTERNAL carvar, clgdsn, intchr, prntxt, q1edit, q1init, qgtcob, qstcob, qstctf, sgntxt, &
-         & tsdsac, tsdsas, zstcma, zwnsop
+         tsdsac, tsdsas, zstcma, zwnsop
    !
    ! End of declarations
    !

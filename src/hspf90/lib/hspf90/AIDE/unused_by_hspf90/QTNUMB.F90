@@ -61,7 +61,7 @@ SUBROUTINE qrspui(Umesfl, Sclu, Sgrp, Imin, Imax, Idef, Ival)
 
    !  set min/max/def to user defined values
    CALL qscset(i1, i1, i1, i1, i1, Imin, Imax, Idef, rdum, rdum, rdum, ddum, ddum, ddum, idum, &
-         & idum, idum, idum1, blnk)
+         idum, idum, idum1, blnk)
 
    CALL qrespi(Umesfl, Sclu, Sgrp, Ival)
 
@@ -220,7 +220,7 @@ SUBROUTINE qrspur(Umesfl, Sclu, Sgrp, Rmin, Rmax, Rdef, Rval)
 
    !  set min/max/def to user defined values
    CALL qscset(i1, i1, i1, i1, i1, idum, idum, idum, Rmin, Rmax, Rdef, ddum, ddum, ddum, idum, &
-         & idum, idum, idum1, blnk)
+         idum, idum, idum1, blnk)
 
    CALL qrespr(Umesfl, Sclu, Sgrp, Rval)
 
@@ -380,7 +380,7 @@ SUBROUTINE qrspud(Umesfl, Sclu, Sgrp, Dmin, Dmax, Ddef, Dval)
 
    !  set min/max/def to user defined values
    CALL qscset(i1, i1, i1, i1, i1, idum, idum, idum, rdum, rdum, rdum, Dmin, Dmax, Ddef, idum, &
-         & idum, idum, idum1, blnk)
+         idum, idum, idum1, blnk)
 
    CALL qrespd(Umesfl, Sclu, Sgrp, Dval)
 

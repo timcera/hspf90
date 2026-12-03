@@ -53,7 +53,8 @@ END SUBROUTINE chkint
 
 
 SUBROUTINE chkrea(Rmin, Rmax, Rdef, Rval, Rchk)
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: r0min, &
+         rp1min
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -114,7 +115,7 @@ SUBROUTINE chkrea(Rmin, Rmax, Rdef, Rval, Rchk)
    !hnb     2  .OR.  ((RVAL.LT.0.0) .AND. (RVAL.GT.RMIN/FACT)))
    !hnb     3        MINCHK= 1
    IF ((abs(Rmin + 999.0) < (RP1min - 1.0)) .OR. ((Rval >= 0.0) .AND. (Rval >= Rmin / fact)) .OR. &
-         & ((Rval < 0.0) .AND. (Rval > Rmin * fact))) minchk = 1
+         ((Rval < 0.0) .AND. (Rval > Rmin * fact))) minchk = 1
 
    maxchk = 0
    !hnb      IF      ((ABS(RMAX+999.).LT.0.01)
@@ -122,7 +123,7 @@ SUBROUTINE chkrea(Rmin, Rmax, Rdef, Rval, Rchk)
    !hnb     2  .OR.  ((RVAL.LT.0.0) .AND. (RVAL.LT.RMAX/FACT)))
    !hnb     3        MAXCHK= 1
    IF ((abs(Rmax + 999.0) < (RP1min - 1.0)) .OR. ((Rval >= 0.0) .AND. (Rval <= Rmax * fact)) .OR. &
-         & ((Rval < 0.0) .AND. (Rval < Rmax / fact))) maxchk = 1
+         ((Rval < 0.0) .AND. (Rval < Rmax / fact))) maxchk = 1
 
    IF (minchk == 1 .AND. maxchk == 1) Rchk = 1
 
@@ -137,7 +138,14 @@ SUBROUTINE numini
          REAL32, &
          REAL64
    USE hspf_numeric_format_functions, ONLY: rnop
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: rprec, &
+         dprec, &
+         r0min, &
+         rp1min, &
+         r0max, &
+         d0min, &
+         dp1min, &
+         d0max
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -290,9 +298,9 @@ SUBROUTINE numini
 
                         !     + + + OUTPUT FORMATS + + +
                         99001 FORMAT( &
-                              &" UNKNOWN DOUBLE PRECISION FORMAT, using default double pre    " // &
+                              " UNKNOWN DOUBLE PRECISION FORMAT, using default double pre    " // &
                               "  cision values!" &
-                              & )
+                              )
                         d1 = 1.0D-20
                         D0min = 2.938735877055719D-19 * d1
                         d1 = 1.0E+19
@@ -326,17 +334,12 @@ SUBROUTINE numini
 
 END SUBROUTINE numini
 
-
 ! SUBROUTINE decprc is unused by hspf90 and was moved to 'unused_by_hspf90/UTNUMB.F90'
-
 
 ! SUBROUTINE shiftd is unused by hspf90 and was moved to 'unused_by_hspf90/UTNUMB.F90'
 
-
 ! SUBROUTINE shifti is unused by hspf90 and was moved to 'unused_by_hspf90/UTNUMB.F90'
 
-
 ! SUBROUTINE shiftr is unused by hspf90 and was moved to 'unused_by_hspf90/UTNUMB.F90'
-
 
 ! SUBROUTINE utvrsn is unused by hspf90 and was moved to 'unused_by_hspf90/UTNUMB.F90'

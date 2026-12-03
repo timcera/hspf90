@@ -115,7 +115,7 @@ SUBROUTINE inwdvb(messfl, wdmfl, fe, infl, dsninc, initfg, dsn)
    CHARACTER(80) :: record
    CHARACTER(15) :: sta
    EXTERNAL cvwtat, inatrb, infree, initax, insvts, inwat2, inwat3, inwatz, inwhdr, inwrec, &
-         & inwsta, wdlbax, zipi, zipr
+         inwsta, wdlbax, zipi, zipr
    !
    ! End of declarations
    !
@@ -234,7 +234,7 @@ SUBROUTINE inwdvb(messfl, wdmfl, fe, infl, dsninc, initfg, dsn)
             !             add data set
             dsn = dsnf
             CALL wdlbax(wdmfl, dsn, dstype, aival(11), aival(12), aival(8), aival(9), aival(10), &
-                  & psa)
+                  psa)
             retc = 1
             !             data set found, copied, or created, add/update attributes
             CALL inatrb(messfl, fe, wdmfl, dsn, ret)
@@ -271,7 +271,7 @@ SUBROUTINE inwdvb(messfl, wdmfl, fe, infl, dsninc, initfg, dsn)
       !     + + + OUTPUT FORMATS + + +
       99002 FORMAT(/, " Warning:  unexpected or invalid record at", i6, ", kount is", i6, &
             " (inwdvx)", &
-            & /, "          ", a40, /, "          ", a40)
+            /, "          ", a40, /, "          ", a40)
       id = " "
    END IF
    !       continue processing if end of file not reached

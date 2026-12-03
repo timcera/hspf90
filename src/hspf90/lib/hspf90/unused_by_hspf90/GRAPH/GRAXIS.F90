@@ -155,7 +155,7 @@ SUBROUTINE miaxis(Xlen, Ylen, Tsmin, Npts, Sizel, Sdatim, Alen, Botom)
    CHARACTER(4) :: chour
    CHARACTER(18) :: cstr
    INTEGER :: cumm, dd, i, i2, ihv, inth, intv, iopt, j, just, len, mpin, myrflg, olen, pass2, &
-         & tbflg, ub
+         tbflg, ub
    INTEGER, EXTERNAL :: daymon
    INTEGER, DIMENSION(6) :: dchk, dt
    REAL :: dpin, fract, inpd, space, xinc, xp, xpos, ypos, yposmx
@@ -199,7 +199,7 @@ SUBROUTINE miaxis(Xlen, Ylen, Tsmin, Npts, Sizel, Sdatim, Alen, Botom)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA mon/"JAN ", "FEB ", "MAR ", "APR ", "MAY ", "JUNE", "JULY", "AUG ", "SEPT", "OCT ", &
-         & "NOV ", "DEC "/
+         "NOV ", "DEC "/
    DATA m/"J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"/
 
    !     + + + END SPECIFICATIONS + + +
@@ -501,7 +501,7 @@ SUBROUTINE dyaxis(Xlen, Ylen, Npts, Sizel, Alen, Ly, Lm, Ld, Botom)
    !
    REAL, EXTERNAL :: anglen
    REAL :: avail, clen, fract, inpdy, inpmo, inpyr, need, space, xp, xpos, ypos, yposdy, yposmo, &
-         & yposyr
+         yposyr
    CHARACTER(1), DIMENSION(4) :: c1
    INTEGER :: cn, cumm, dpm, i, i1, i12, i2, i4, ihv, ild, ilm, ily, just, len, olen, tbflg, ychk
    INTEGER, EXTERNAL :: daymon
@@ -548,10 +548,10 @@ SUBROUTINE dyaxis(Xlen, Ylen, Npts, Sizel, Alen, Ly, Lm, Ld, Botom)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA month/"JANUARY  ", "FEBRUARY ", "MARCH    ", "APRIL    ", "MAY      ", "JUNE     ", &
-         &"JULY     ", "AUGUST   ", "SEPTEMBER", "OCTOBER  ", "NOVEMBER ", "DECEMBER "/
+         "JULY     ", "AUGUST   ", "SEPTEMBER", "OCTOBER  ", "NOVEMBER ", "DECEMBER "/
    DATA llen/7, 8, 5, 5, 3, 4, 4, 6, 9, 7, 8, 8/
    DATA mon/"JAN ", "FEB ", "MAR ", "APR ", "MAY ", "JUNE", "JULY", "AUG ", "SEPT", "OCT ", &
-         & "NOV ", "DEC "/
+         "NOV ", "DEC "/
    DATA slen/3, 3, 3, 3, 3, 4, 4, 3, 4, 3, 3, 3/
    DATA m/"J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"/
 
@@ -859,10 +859,10 @@ SUBROUTINE moaxis(Xlen, Ylen, Npts, Sizel, Alen, Ly, Lm, Ndays, Tstype, Botom)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA month/"JANUARY  ", "FEBRUARY ", "MARCH    ", "APRIL    ", "MAY      ", "JUNE     ", &
-         &"JULY     ", "AUGUST   ", "SEPTEMBER", "OCTOBER  ", "NOVEMBER ", "DECEMBER "/
+         "JULY     ", "AUGUST   ", "SEPTEMBER", "OCTOBER  ", "NOVEMBER ", "DECEMBER "/
    DATA llen/7, 8, 5, 5, 3, 4, 4, 6, 9, 7, 8, 8/
    DATA mon/"JAN ", "FEB ", "MAR ", "APR ", "MAY ", "JUNE", "JULY", "AUG ", "SEPT", "OCT ", &
-         & "NOV ", "DEC "/
+         "NOV ", "DEC "/
    DATA slen/3, 3, 3, 3, 3, 4, 4, 3, 4, 3, 3, 3/
    DATA m/"J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"/
 
@@ -1669,7 +1669,7 @@ SUBROUTINE axaxis(Xlen, Ylen, Lbaxis, Sizel, Xmin, Xmax, Tics, Botom)
    REAL, EXTERNAL :: anglen
    CHARACTER(1) :: blnk
    INTEGER :: decpla, i, i2, idum, iflg, ihv, ispace, k, len, mxdp, olen, sigdig, sign, tbflg, &
-         & tm1, tp1
+         tm1, tp1
    INTEGER, EXTERNAL :: lenstr
    REAL :: one, space, xdelt, xinc, xlge, xp, xvalue, yp, zero
    CHARACTER(1), DIMENSION(14) :: str
@@ -1965,9 +1965,9 @@ SUBROUTINE pbaxis(Xlen, Ylen, Lbaxis, Sizel, Stdev, Porr, Botom)
    !     + + + DATA INITIALIZATIONS + + +
    DATA pct/99.9, 99.8, 99.5, 99.0, 98.0, 95.0, 90.0, 80.0, 70.0, 50.0, 30.0, 20.0, 10.0, 5.0, 2.0,&
          1.0, 0.5, &
-         & 0.2, 0.1/
+         0.2, 0.1/
    DATA rtp/1.001, 1.002, 1.005, 1.01, 1.02, 1.05, 1.1, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0, 20.0, &
-         & 50.0, 100.0, 200.0, 500.0, 1000.0/
+         50.0, 100.0, 200.0, 500.0, 1000.0/
 
    !     + + + END SPECIFICATIONS + + +
 

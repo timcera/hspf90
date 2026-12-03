@@ -1,8 +1,52 @@
 !     z1util.f 2.1 9/4/91
 
 SUBROUTINE zedit1(Nrow, Iret)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: &
+         nflds, &
+         crow, &
+         cfld, &
+         qflag, &
+         fprot, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         dtrwf, &
+         imin, &
+         imax, &
+         apos, &
+         fdval, &
+         fdinv, &
+         winflg, &
+         wrow, &
+         wfld, &
+         rmin, &
+         rmax, &
+         dmin, &
+         dmax, &
+         fti, &
+         ftr, &
+         ftd, &
+         ftf, &
+         ftyp, &
+         asdsfg
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zret, &
+         zmnlen, &
+         zwn2id, &
+         zwn3id, &
+         zgp3, &
+         zmnsav, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         zmntxt, &
+         zmntx1, &
+         zb1f, &
+         zb1n, &
+         zmnnli
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -27,8 +71,8 @@ SUBROUTINE zedit1(Nrow, Iret)
    LOGICAL :: at1, cleard, error
    CHARACTER(4) :: cnone
    INTEGER :: code, erow, fdinvi, fdvali, finc, fleni, fproti, group, i, icha, ilen, iopen, iswi, &
-         & itmp, iwrt, j, ji, k, l, lgrp, m, mi, mnrow, n, ni, pcol, rinc, rowndx, tfld, trow, &
-         & wndid
+         itmp, iwrt, j, ji, k, l, lgrp, m, mi, mnrow, n, ni, pcol, rinc, rowndx, tfld, trow, &
+         wndid
    CHARACTER(1) :: ftypi, key
    CHARACTER(78) :: oldstr, os1, os2, os3, string, tmpstr
    REAL :: rtmax, rtmin, rtmp, rtmp1
@@ -43,7 +87,7 @@ SUBROUTINE zedit1(Nrow, Iret)
 
    !  + + + EXTERNALS + + +
    EXTERNAL sccumv, zarcmp, zbeep, zcurmv, zdrwsc, zfilvf, zgtkyd, zipi, zlimit, zljust, zlocar, &
-         & zstcma, zverif, zwrscr, zwrtb3, zwrtmn, zwrvdr
+         zstcma, zverif, zwrscr, zwrtb3, zwrtmn, zwrvdr
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -166,7 +210,7 @@ SUBROUTINE zedit1(Nrow, Iret)
    ELSE IF (group == 2 .OR. group == 3) THEN
       !     special character or cursor movement keys
       CALL zcurmv(group, code, ZHlcol, ZHllen, ZCrlin, ZCrcol, iswi, icha, ZMntxt(mnrow), &
-            & ZMnlen(mnrow))
+            ZMnlen(mnrow))
       IF ((ZCrcol - 1)/=ZHlcol) at1 = .FALSE.
    END IF
 
@@ -247,7 +291,7 @@ SUBROUTINE zedit1(Nrow, Iret)
                   ELSE
                      !                    numeric or character field, verify validity
                      CALL zverif(FTyp(tfld), rtmin, rtmax, FDval(tfld), FDinv(tfld), FLen(tfld), &
-                           & iwrt, string, ZErr)
+                           iwrt, string, ZErr)
                   END IF
                   !                 ok to rewrite menu text with new value
                   IF (FTyp(tfld) == "C" .OR. FTyp(tfld) == "F") THEN
@@ -466,8 +510,32 @@ END SUBROUTINE zedit1
 
 
 SUBROUTINE zlocar(Code, Nrow)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: &
+         nflds, &
+         crow, &
+         cfld, &
+         qflag, &
+         fprot, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         dtrwf, &
+         dtrwl, &
+         winflg, &
+         wrow, &
+         wfld
+   USE hspf_zcntrl_state, ONLY: zmesfl, &
+         zcmdav, &
+         zwn2id, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         gptr, &
+         hptr, &
+         zmntxt, &
+         zb1n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -502,7 +570,7 @@ SUBROUTINE zlocar(Code, Nrow)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: addhlt, brow, delhlt, i, i2, j, jffld, jinc, jlfld, k, kfrow, kinc, klrow, move, &
-         & newlin, ofld, qhlp, rwflg, tcol, trow, wndid
+         newlin, ofld, qhlp, rwflg, tcol, trow, wndid
 
    !  + + + FUNCTIONS + + +
 
@@ -904,8 +972,14 @@ END SUBROUTINE zlocar
 
 
 SUBROUTINE zwrmn1
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nmhdrw, &
+         dtrwf, &
+         dtrwl
+   USE hspf_zcntrl_state, ONLY: zhllin, &
+         zcrlin, &
+         zmntxt, &
+         zb1n, &
+         zmnnli
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -983,8 +1057,6 @@ SUBROUTINE zwrmn1
 
 END SUBROUTINE zwrmn1
 
-
 ! SUBROUTINE q2init is unused by hspf90 and was moved to 'unused_by_hspf90/Z1UTIL.F90'
-
 
 ! SUBROUTINE q2edit is unused by hspf90 and was moved to 'unused_by_hspf90/Z1UTIL.F90'

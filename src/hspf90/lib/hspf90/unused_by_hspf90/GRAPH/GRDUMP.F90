@@ -50,16 +50,16 @@ SUBROUTINE grdump(Opt, Text)
       WRITE(FE, 99002) XPage, YPage, XLen, YLen, ALen, SIzel
       99002 FORMAT(23X, "         dimensions:  xpage =", f6.2, /, 23X, &
             "                      ypage =", &
-            & f6.2, /, 23X, "                       xlen =", f6.2, /, 23X, &
-            &"                       ylen =", f6.2, /, 23X, "                       alen =", &
-            & f6.2, /, 23X, "                      sizel =", f6.2)
+            f6.2, /, 23X, "                       xlen =", f6.2, /, 23X, &
+            "                       ylen =", f6.2, /, 23X, "                       alen =", &
+            f6.2, /, 23X, "                      sizel =", f6.2)
    END IF
    IF (Opt == 0 .OR. Opt == 2) THEN
       !       relative dimensions
       WRITE(FE, 99003) XPhys, YPhys, XWinlc
       99003 FORMAT(23X, "          locations:  xphys =", f6.2, /, 23X, &
             "                      yphys =", &
-            & f6.2, /, 23X, "                     xwinlc =", 4F6.2)
+            f6.2, /, 23X, "                     xwinlc =", 4F6.2)
    END IF
 
    IF (Opt == 0 .OR. Opt == 3 .OR. Opt == 5) THEN
@@ -67,7 +67,7 @@ SUBROUTINE grdump(Opt, Text)
       WRITE(FE, 99004) DEvtyp, DEvcod, MTplut
       99004 FORMAT(23X, "    units & devices: devtyp =", i6, /, 23X, &
             "                     devcod =", &
-            & i6, /, 23X, "                     mtplut =", i6)
+            i6, /, 23X, "                     mtplut =", i6)
    END IF
 
    IF (Opt == 0 .OR. Opt == 4 .OR. Opt == 5) THEN

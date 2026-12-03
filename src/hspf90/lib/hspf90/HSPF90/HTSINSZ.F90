@@ -214,9 +214,9 @@ SUBROUTINE tinout(Inkey, Getf)
       99003 FORMAT(1X, 5I10, 2X, 2A4, 1PE10.3, i10)
    ELSE
       WRITE(MEssu, 99004) AMode, NComps, VOlcod, FIle, DEltat, FRec, LRec, COmpr, TOtcom, FMtcls, &
-            & BEgyr, TEndr, LGap, TGap, GApval, LTrnfg, VOtsb, VOlfrm, VOtfrm, &
-            & BCwbti, BCwnov, INpstr, YEar, MO, DAy, LPyrfg, NRem, TYrend, FRmtim, &
-            & TZero, TLast, UCnt, ZCnt
+            BEgyr, TEndr, LGap, TGap, GApval, LTrnfg, VOtsb, VOlfrm, VOtfrm, &
+            BCwbti, BCwnov, INpstr, YEar, MO, DAy, LPyrfg, NRem, TYrend, FRmtim, &
+            TZero, TLast, UCnt, ZCnt
       99004 FORMAT(1X, 10I10, /1X, 4I10, 1PE10.3, 5I10, /1X, 10I10, /1X, 3I10)
    END IF
 
@@ -330,7 +330,7 @@ SUBROUTINE tinstr(Start, Endr, Opst, Opnd, Gpkey)
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(" BEGIN GENERATION OF TSGET/TSPUT INSTRUCTIONS", " FOR OPERATIONS ", i3, &
-            & " THROUGH ", i3)
+            " THROUGH ", i3)
    END IF
 
    !     initialize instr to avoid undefined values during debug
@@ -376,8 +376,7 @@ SUBROUTINE tinstr(Start, Endr, Opst, Opnd, Gpkey)
       !       done message
       WRITE(MEssu, 99002) Opst, Opnd
       99002 FORMAT(" END GENERATION OF TSGET/TSPUT INSTRUCTIONS", " FOR OPERATIONS ", i3, &
-            " THROUGH ", &
-            & i3)
+            " THROUGH ", i3)
    END IF
 
 END SUBROUTINE tinstr

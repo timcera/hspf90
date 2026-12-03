@@ -56,8 +56,8 @@ SUBROUTINE addrept(Messfl, Repid)
    ! Local variable declarations
    !
    INTEGER :: blkid, confil, erec, i, i0, i1, i4, i8, icnt, idno, ifound, ifun, init, itmp, itype, &
-         & j, k, key, kgrp, len, match, nbmp, ncons, nimp, nload, nper, nrch, nuimp, nuper, &
-         & opid, optyp, retcod, sno, srec, tclu, tgrp
+         j, k, key, kgrp, len, match, nbmp, ncons, nimp, nload, nper, nrch, nuimp, nuper, &
+         opid, optyp, retcod, sno, srec, tclu, tgrp
    INTEGER, DIMENSION(100) :: bmpid, impid, ipos, perid, rchid
    CHARACTER(20), DIMENSION(100) :: cbmp, cimp, cload, cper, crch, cuimp, cuper
    CHARACTER(4) :: ccons4, ctmp4
@@ -69,7 +69,7 @@ SUBROUTINE addrept(Messfl, Repid)
    CHARACTER(12) :: tname
    CHARACTER(80) :: ucibf
    EXTERNAL addfil, addopb, addopn, asrti, carvar, cvarar, estadd, getnxt, getse, getuci, haopsq, &
-         & hgetc, hgeti, intchr, preuci, putuci, repexso, repmlsc, repuci, rtschk, xtable
+         hgetc, hgeti, intchr, preuci, putuci, repexso, repmlsc, repuci, rtschk, xtable
    !
    ! End of declarations
    !
@@ -247,7 +247,7 @@ SUBROUTINE addrept(Messfl, Repid)
                                              !             look for this rchres id
                                              IF (ucibf(1:3) == "WDM" .AND. ucibf(44:49) == &
                                                    "RCHRES" .AND. &
-                                                   & ucibf(59:64) == "INFLOW") THEN
+                                                   ucibf(59:64) == "INFLOW") THEN
                                                 !               this looks like a point load
                                                 !               if range of operations here expand
                                                 CALL rtschk(key, ucibf)
@@ -431,31 +431,31 @@ SUBROUTINE addrept(Messfl, Repid)
                      CALL carvar(i4, cstr1, i4, ccons4)
                      IF (Repid == 1) THEN
                         ucibf = "    1        91 " // ccons4 // " " // ctmp4 // &
-                              &"    0   16 1000 1000    5   12"
+                              "    0   16 1000 1000    5   12"
                         fname = "totlrept.out"
                      ELSE IF (Repid == 2) THEN
                         ucibf = "    2        92 " // ccons4 // " " // ctmp4 // &
-                              &"    0   16 1000 1000    5   12"
+                              "    0   16 1000 1000    5   12"
                         fname = "pcntrept.out"
                      ELSE IF (Repid == 3) THEN
                         ucibf = "    3        93 " // ccons4 // " " // ctmp4 // &
-                              &"    0   16 1000 1000    5   12"
+                              "    0   16 1000 1000    5   12"
                         fname = "unitrept.out"
                      ELSE IF (Repid == 4) THEN
                         ucibf = "    4        94 " // ccons4 // " " // ctmp4 // &
-                              &"    0   20 1000 1000    5   12"
+                              "    0   20 1000 1000    5   12"
                         fname = "ryldrept.out"
                      ELSE IF (Repid == 5) THEN
                         ucibf = "    5        95 " // ccons4 // " " // ctmp4 // &
-                              &"    0   20 1000 1000    5   12"
+                              "    0   20 1000 1000    5   12"
                         fname = "rdltrept.out"
                      ELSE IF (Repid == 6) THEN
                         ucibf = "    6        96 " // ccons4 // " " // ctmp4 // &
-                              &"    0   20 1000 1000    5   12"
+                              "    0   20 1000 1000    5   12"
                         fname = "pntlrept.out"
                      ELSE IF (Repid == 7) THEN
                         ucibf = "    7        97 " // ccons4 // " " // ctmp4 // &
-                              &"    0   20 1000 1000    5   12"
+                              "    0   20 1000 1000    5   12"
                         fname = "bmprrept.out"
                      END IF
                      ifun = 90 + Repid
@@ -576,25 +576,25 @@ SUBROUTINE addrept(Messfl, Repid)
                      !             summ table
                      IF (Repid == 1) THEN
                         ucibf = "    1           Total Load     SUM  Average" // &
-                              &"              AVER    1"
+                              "              AVER    1"
                      ELSE IF (Repid == 2) THEN
                         ucibf = "    2             Pct Load     PCT  Average" // &
-                              &"              AVER    1"
+                              "              AVER    1"
                      ELSE IF (Repid == 3) THEN
                         ucibf = "    3            Unit Load     AVER Average" // &
-                              &"              AVER    1"
+                              "              AVER    1"
                      ELSE IF (Repid == 4) THEN
                         ucibf = "    4                          SUM  Average" // &
-                              &"              AVER    1"
+                              "              AVER    1"
                      ELSE IF (Repid == 5) THEN
                         ucibf = "    5          Total Delta     AVER Average" // &
-                              &"              AVER    1"
+                              "              AVER    1"
                      ELSE IF (Repid == 6) THEN
                         ucibf = "    6                          AVER Average" // &
-                              &"              AVER    1"
+                              "              AVER    1"
                      ELSE IF (Repid == 7) THEN
                         ucibf = "    7                          AVER Average" // &
-                              &"              AVER    1"
+                              "              AVER    1"
                      END IF
                      IF (ifound == 0) THEN
                         !               table already existed, but this record did not, add it
@@ -613,7 +613,7 @@ SUBROUTINE addrept(Messfl, Repid)
                IF (Repid/=6) THEN
                   !           now call routine to add appropriate mass-link/schematics
                   CALL repmlsc(Repid, nrch, rchid, nbmp, bmpid, nuper, cuper, nuimp, cuimp, nper, &
-                        & perid, cper, nimp, impid, cimp)
+                        perid, cper, nimp, impid, cimp)
                ELSE
                   !           need to add external sources for point loads
                   CALL repexso(ncons, ctstyp)
@@ -728,7 +728,7 @@ END SUBROUTINE delallr
 
 
 SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, Nper, Perid, Cper, &
-      & Nimp, Impid, Cimp)
+      Nimp, Impid, Cimp)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -752,7 +752,7 @@ SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, 
    ! Local variable declarations
    !
    INTEGER :: acnt, blkid, erec, i, i0, i1, i10, i11, i4, i5, i6, i7, idkey, itemp, j, k, key, l, &
-         & mlno, srec
+         mlno, srec
    CHARACTER(4) :: cstr
    CHARACTER(1), DIMENSION(10) :: cstr1
    CHARACTER(10) :: cstr10
@@ -817,7 +817,7 @@ SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, 
             !           look for this reach or bmprac
             IF ((ucibf(1:6) == "PERLND") .AND. (ucibf(44:49) == "BMPRAC" .OR. ucibf(44:49) == &
                   "RCHRES") &
-                  & ) THEN
+                  ) THEN
                !             we need a copy of this record going to this report
                !             look for perlnd to report mass link
                CALL getml(i4, mlno)
@@ -843,7 +843,7 @@ SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, 
                ucibf(72:75) = cstr(1:4)
                CALL putuci(ucibf, i1, idkey)
             ELSE IF ((ucibf(1:6) == "IMPLND") .AND. &
-                     &(ucibf(44:49) == "BMPRAC" .OR. ucibf(44:49) == "RCHRES")) THEN
+                     (ucibf(44:49) == "BMPRAC" .OR. ucibf(44:49) == "RCHRES")) THEN
                CALL getml(i5, mlno)
                ucibf(44:49) = "REPORT"
                CALL intchr(Repid, i4, i0, i, cstr1(1))
@@ -889,7 +889,7 @@ SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, 
                      CALL intchr(Perid(j), i4, i0, k, cstr1(1))
                      CALL carvar(i4, cstr1, i4, cstr)
                      IF ((ucibf(1:6) == "PERLND" .AND. ucibf(7:10) == cstr(1:4)) .AND. &
-                           & (ucibf(44:49) == "BMPRAC" .OR. ucibf(44:49) == "RCHRES")) THEN
+                           (ucibf(44:49) == "BMPRAC" .OR. ucibf(44:49) == "RCHRES")) THEN
                         !                   we need to know this area
                         acnt = acnt + 1
                         READ(ucibf, 99003) rarea(acnt)
@@ -944,7 +944,7 @@ SUBROUTINE repmlsc(Repid, Nrch, Rchid, Nbmp, Bmpid, Nuper, Cuper, Nuimp, Cuimp, 
                      CALL intchr(Impid(j), i4, i0, k, cstr1(1))
                      CALL carvar(i4, cstr1, i4, cstr)
                      IF ((ucibf(1:6) == "IMPLND" .AND. ucibf(7:10) == cstr(1:4)) .AND. &
-                           & (ucibf(44:49) == "BMPRAC" .OR. ucibf(44:49) == "RCHRES")) THEN
+                           (ucibf(44:49) == "BMPRAC" .OR. ucibf(44:49) == "RCHRES")) THEN
                         !                   we need to know this area
                         acnt = acnt + 1
                         READ(ucibf, 99003) rarea(acnt)
@@ -1095,7 +1095,7 @@ SUBROUTINE repexso(Ncons, Ctstyp)
                   !             some records exist
                   !               look for this rchres id
                   IF (ucibf(1:3) == "WDM" .AND. ucibf(44:49) == "RCHRES" .AND. ucibf(59:64) &
-                        & == "INFLOW" .AND. ucibf(12:15) == Ctstyp(i)) THEN
+                        == "INFLOW" .AND. ucibf(12:15) == Ctstyp(i)) THEN
                      !                 this looks like a point load
                      ucibf(44:71) = "REPORT   6     INPUT  TIMSER"
                      CALL intchr(i, i2, i0, k, cstr1(1))

@@ -7,12 +7,12 @@ MODULE moddatetime
    ! PARAMETER definitions
    !
    INTEGER, PARAMETER :: Y_M_D = 0, M_D_Y = 1, D_M_Y = 2, NO_DATE = -693594, DATE_STR_SIZE = 12, &
-         & TIME_STR_SIZE = 9
+         TIME_STR_SIZE = 9
    CHARACTER(3), PARAMETER, DIMENSION(12) :: MONTHTXT = ["JAN", "FEB", "MAR", "APR", "MAY", &
          "JUN", &
-         &"JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+         "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
    INTEGER, PARAMETER, DIMENSION(12, 2) :: DAYSPERMONTH = reshape([31, 28, 31, 30, 31, 30, 31, 31, &
-         & 30, 31, 30, 31, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], [12, 2])
+         30, 31, 30, 31, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], [12, 2])
    INTEGER, PARAMETER :: DATEDELTA = 693594
    REAL(KIND=REAL64), PARAMETER :: SECSPERDAY = 86400.0
    !
@@ -128,7 +128,7 @@ CONTAINS ! seconds per day
       DO i = 1, 12
          IF (uchar(Month(1:1)) == MONTHTXT(i)(1:1) .AND. uchar(Month(2:2)) == MONTHTXT(i)(2:2) &
                .AND. &
-               & uchar(Month(3:3)) == MONTHTXT(i)(3:3)) THEN
+               uchar(Month(3:3)) == MONTHTXT(i)(3:3)) THEN
             datetime_findmonth = i
             RETURN
          END IF
@@ -166,7 +166,7 @@ CONTAINS ! seconds per day
       i = i + 1
       IF ((Year >= 1) .AND. (Year <= 9999) .AND. (Month >= 1) .AND. (Month <= 12) .AND. (mday >= 1)&
             .AND. &
-            & (mday <= DAYSPERMONTH(Month, i))) THEN
+            (mday <= DAYSPERMONTH(Month, i))) THEN
          DO j = 1, Month - 2
             mday = mday + DAYSPERMONTH(j, i)
          END DO

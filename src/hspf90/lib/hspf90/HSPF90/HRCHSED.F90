@@ -372,15 +372,15 @@ SUBROUTINE sedtrn
       msecnm = "HYDR  "
       tsnam = "TAU   "
       CALL hreqts(TAufp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, TAu)
+            msecnm, opfgnm, flgval, TAu)
       !THJ        AVDEP= PAD(AVDFP + IVL1)
       tsnam = "AVDEP "
       CALL hreqts(AVdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AVdep)
+            msecnm, opfgnm, flgval, AVdep)
       !THJ        AVVEL= PAD(AVVFP + IVL1)
       tsnam = "AVVEL "
       CALL hreqts(AVvfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AVvel)
+            msecnm, opfgnm, flgval, AVvel)
 
       IF (SAndfg/=3) THEN
          !         get additional time series
@@ -389,15 +389,15 @@ SUBROUTINE sedtrn
          opfgnm = "SANDFG"
          tsnam = "RO    "
          CALL hreqts(AVdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, SAndfg, AVdep)
+               msecnm, opfgnm, SAndfg, AVdep)
          !THJ          HRAD= PAD(HRADFP + IVL1)
          tsnam = "HRAD  "
          CALL hreqts(HRadfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam,&
-               & msecnm, opfgnm, SAndfg, HRad)
+               msecnm, opfgnm, SAndfg, HRad)
          !THJ          TWID= PAD(TWIDFP + IVL1)
          tsnam = "TWID  "
          CALL hreqts(TWidfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam,&
-               & msecnm, opfgnm, SAndfg, TWid)
+               msecnm, opfgnm, SAndfg, TWid)
       END IF
    END IF
 
@@ -409,7 +409,7 @@ SUBROUTINE sedtrn
       opfgnm = "SANDFG"
       tsnam = "TW    "
       CALL hreqts(TWfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, SAndfg, TW)
+            msecnm, opfgnm, SAndfg, TW)
       !       set undefined temp value to 20 degc
       IF (TW < -100.0) TW = 20.0
    END IF
@@ -435,7 +435,7 @@ SUBROUTINE sedtrn
 
    !     simulate silt and clay
    CALL cohesv(SEdfg, STcor, ISed(1), VOls, SRovol, VOl, ERovol, SOvol(1), EOvol(1), NExits, &
-         & avdepm, avdepe, SDpm(1, 1), TAu, SSed(1), RSed(1), ROsed(1), OSed(1, 1), DEpscr(1))
+         avdepm, avdepe, SDpm(1, 1), TAu, SSed(1), RSed(1), ROsed(1), OSed(1, 1), DEpscr(1))
 
    !     simulate sandload.  done after washload because washload
    !     affects sand transport if the colby method is used
@@ -446,9 +446,9 @@ SUBROUTINE sedtrn
    expsnd = SDpm(5, 1)
 
    CALL sandld(SEdfg, STcor, ISed(1), VOls, SRovol, VOl, ERovol, SOvol(1), EOvol(1), NExits, &
-         & ksand, avvele, expsnd, rom, SAndfg, DB50e, hrade, SLope, TW, WSande, twide, DB50m, &
-         & fsl, RChno, MEssu, MSgfl, DAtim, avdepe, SSed(1), RSed(1), RSed(4), SDecnt(1), &
-         & DEpscr(1), ROsed(1), OSed(1, 1))
+         ksand, avvele, expsnd, rom, SAndfg, DB50e, hrade, SLope, TW, WSande, twide, DB50m, &
+         fsl, RChno, MEssu, MSgfl, DAtim, avdepe, SSed(1), RSed(1), RSed(4), SDecnt(1), &
+         DEpscr(1), ROsed(1), OSed(1, 1))
 
    !     set small concentrations to zero
    DO j = 1, 3
@@ -642,7 +642,7 @@ END SUBROUTINE bdexch
 
 
 SUBROUTINE cohesv(Sedfg, Stcor, Ised, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Avdepm, &
-      & Avdepe, Sdpm, Tau, Ssed, Rsed, Rosed, Osed, Depscr)
+      Avdepe, Sdpm, Tau, Ssed, Rsed, Rosed, Osed, Depscr)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -734,7 +734,7 @@ SUBROUTINE cohesv(Sedfg, Stcor, Ised, Vols, Srovol, Vol, Erovol, Sovol, Eovol, N
 
       dpssed(j) = Ssed(j)
       CALL advect(Ised(j), Vols, Srovol, Vol, Erovol, Sovol(1), Eovol(1), Nexits, dpssed(j), &
-            & Rosed(j), Osed(1, j))
+            Rosed(j), Osed(1, j))
       Ssed(j) = REAL(dpssed(j), KIND=KIND(Ssed(j)))
 
       !       calculate exchange between bed and suspended sediment
@@ -828,9 +828,9 @@ SUBROUTINE colby(V, Db50m, Fhrad, Fsl, Messu, Tempr, Gsi, Ferror, D50err, Hrerr,
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: cfd, cff, cft, db50, fff, gtuc, p1, p2, tcf, tmpr, xd, xdx, xdy, xdz, xn1, xn2, xn3, &
-         & xn4, xnt, xr, xv
+         xn4, xnt, xr, xv
    INTEGER :: i, i1, id1, id2, id501, id502, if1, if2, ip1, ip2, it1, it2, iv1, iv2, j, j1, j3, k,&
-         & k1
+         k1
    INTEGER, DIMENSION(2) :: ii, jj, kk
    REAL, DIMENSION(2, 2) :: x, xf, xt
    REAL, DIMENSION(2) :: xa, xct, xg, xx, yy, zz
@@ -900,7 +900,7 @@ SUBROUTINE colby(V, Db50m, Fhrad, Fsl, Messu, Tempr, Gsi, Ferror, D50err, Hrerr,
    DATA f(1, 10), f(2, 10), f(3, 10), f(4, 10), f(5, 10)/1.0, 1.4, 4.9, 22.0, 120.0/
 
    DATA t/1.2, 1.15, 1.10, 0.96, 0.90, 0.85, 0.82, 1.35, 1.25, 1.12, 0.92, 0.86, 0.80, 0.75, 1.60,&
-         & 1.40, 1.20, 0.89, 0.80, 0.72, 0.66, 2.00, 1.65, 1.30, 0.85, 0.72, 0.63, 0.55/
+         1.40, 1.20, 0.89, 0.80, 0.72, 0.66, 2.00, 1.65, 1.30, 0.85, 0.72, 0.63, 0.55/
 
    DATA df/0.10, 0.20, 0.30, 0.60, 1.00, 2.00, 6.00, 10.00, 20.00, 1.0E2/
 
@@ -999,7 +999,7 @@ SUBROUTINE colby(V, Db50m, Fhrad, Fsl, Messu, Tempr, Gsi, Ferror, D50err, Hrerr,
                      IF (g(i1, j3, k1) > 0.0) EXIT Loop_4_4
                   END DO Loop_4_4
                   x(j, k) = log10(g(i1, j3, k1)) + (log10(vg(j1) / vg(j3))) &
-                        & * (log10(g(i1, j3 + 1, k1) / g(i1, j3, k1))) &
+                        * (log10(g(i1, j3 + 1, k1) / g(i1, j3, k1))) &
                         / (log10(vg(j3 + 1) / vg(j3)))
                END IF
             END DO
@@ -1120,9 +1120,9 @@ END SUBROUTINE colby
 
 
 SUBROUTINE sandld(Sedfg, Stcor, Isand, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Ksand, &
-      & Avvele, Expsnd, Rom, Sandfg, Db50e, Hrade, Slope, Tw, Wsande, Twide, Db50m, Fsl,&
-      & Rchno, Messu, Msgfl, Datim, Avdepe, Sand, Rsand, Bdsand, Sdwct2, Depscr, Rosand,&
-      & Osand)
+      Avvele, Expsnd, Rom, Sandfg, Db50e, Hrade, Slope, Tw, Wsande, Twide, Db50m, Fsl,&
+      Rchno, Messu, Msgfl, Datim, Avdepe, Sand, Rsand, Bdsand, Sdwct2, Depscr, Rosand,&
+      Osand)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1774,7 +1774,7 @@ SUBROUTINE sedprt(Unitfg, Lev, Printu, Binu)
       dif = piflx(i) - pcflx2(i)
 
       CALL balchk(i3, RChno, DAtim, MEssu, Printu, MSgfl, prsds(i), prsd(i), piflx(i), dif, &
-            & unitid, i, SDwct1(1, i))
+            unitid, i, SDwct1(1, i))
    END DO
    IF (Binu > 0 .AND. abs(BFlag(5)) <= Lev) THEN
       CALL exdate(DAtim, exdat)
@@ -2010,8 +2010,8 @@ SUBROUTINE toffal(V, Fdiam, Fhrad, Slope, Tempr, Vset, Gsi)
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: ac, ack4, afunc, c2d, cli, cmi, cnv, cz, d65, fd11, fd25, gsb, gsl, gsm, gsu, k4, &
-         & k4func, oczl, oczm, oczu, p1, rprime, tmpr, tt, ustar, vis, zi, zinv, zm, zn, zo, zo2, &
-         & zp, zq
+         k4func, oczl, oczm, oczu, p1, rprime, tmpr, tt, ustar, vis, zi, zinv, zm, zn, zo, zo2, &
+         zp, zq
 
    !  + + + FUNCTIONS + + +
 
@@ -2093,7 +2093,7 @@ SUBROUTINE toffal(V, Fdiam, Fhrad, Slope, Tempr, Vset, Gsi)
    !     Exceeding the computer overflow limit
 
    cli = 5.6E+22 * oczl * (V**2.333) / Fhrad**(zm) / ((tt * ac * k4 * Fdiam)**1.667) / (1.0 + cnv) &
-         & / ((Fhrad / 11.24)**(zn) - (2.0 * Fdiam)**oczl)
+         / ((Fhrad / 11.24)**(zn) - (2.0 * Fdiam)**oczl)
 
    zo2 = zo / 2.0
    p1 = (2.0 * Fdiam / Fhrad)**zo2

@@ -96,6 +96,7 @@ SUBROUTINE asrtc(Opt, Len, Cnt, Cval, Pos)
 
 END SUBROUTINE asrtc
 
+
 ! SUBROUTINE asrtip was moved from '../UTSORT.F90'
 SUBROUTINE asrtip(Cnt, Ival)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -143,6 +144,7 @@ SUBROUTINE asrtip(Cnt, Ival)
    END DO
 
 END SUBROUTINE asrtip
+
 
 ! SUBROUTINE asrtrp was moved from '../UTSORT.F90'
 SUBROUTINE asrtrp(Cnt, Rval)
@@ -192,6 +194,7 @@ SUBROUTINE asrtrp(Cnt, Rval)
    END DO
 
 END SUBROUTINE asrtrp
+
 
 ! SUBROUTINE asrtd was moved from '../UTSORT.F90'
 SUBROUTINE asrtd(Opt, Cnt, Dval, Pos)
@@ -324,6 +327,7 @@ SUBROUTINE asrtd(Opt, Cnt, Dval, Pos)
    END IF
 
 END SUBROUTINE asrtd
+
 
 ! SUBROUTINE asrtdp was moved from '../UTSORT.F90'
 SUBROUTINE asrtdp(Cnt, Dval)

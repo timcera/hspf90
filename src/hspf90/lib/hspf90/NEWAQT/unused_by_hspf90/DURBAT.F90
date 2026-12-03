@@ -1,10 +1,10 @@
 !
 
 SUBROUTINE daanal(Durnam, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Ncrit, Rlclev, &
-      & Sdate, Edate, Ssdate, Sedate, Tu, Ts, Dtran, Wdmfl, Dsn, Prfg, Punit, Lcout, &
-      & Lcgtlt, Num, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, &
-      & Mpos, Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, &
-      & Delt, Max, Minim, Mean, Sumsq, Lctsto)
+      Sdate, Edate, Ssdate, Sedate, Tu, Ts, Dtran, Wdmfl, Dsn, Prfg, Punit, Lcout, &
+      Lcgtlt, Num, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, &
+      Mpos, Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, &
+      Delt, Max, Minim, Mean, Sumsq, Lctsto)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PBFMAX.INC'
    INCLUDE 'PTSMAX.INC'
@@ -155,20 +155,20 @@ SUBROUTINE daanal(Durnam, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Nc
    ELSE
       !       got data okay, continue
       CALL daanwv(Durnam, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Ncrit, Rlclev, &
-            & Sdate, Edate, Ssdate, Sedate, Tu, Ts, npts, Prfg, Punit, Lcout, Lcgtlt, Num, &
-            & Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, &
-            & Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, &
-            & Minim, Mean, Sumsq, Lctsto)
+            Sdate, Edate, Ssdate, Sedate, Tu, Ts, npts, Prfg, Punit, Lcout, Lcgtlt, Num, &
+            Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, &
+            Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, &
+            Minim, Mean, Sumsq, Lctsto)
    END IF
 
 END SUBROUTINE daanal
 
 
 SUBROUTINE daanwv(Durnam, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Ncrit, Rlclev, &
-      & Sdate, Edate, Ssdate, Sedate, Tu, Ts, Npts, Prfg, Punit, Lcout, Lcgtlt, Num, &
-      & Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, &
-      & Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, &
-      & Minim, Mean, Sumsq, Lctsto)
+      Sdate, Edate, Ssdate, Sedate, Tu, Ts, Npts, Prfg, Punit, Lcout, Lcgtlt, Num, &
+      Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, &
+      Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, &
+      Minim, Mean, Sumsq, Lctsto)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXDUR.INC'
    INCLUDE 'PBFMAX.INC'
@@ -230,7 +230,7 @@ SUBROUTINE daanwv(Durnam, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Nc
    ! Local variable declarations
    !
    INTEGER :: curneg, curpos, durano, finfg, i, i1, imins, j, jtmp, lasneg, laspos, m, sesfg, &
-         & stafg
+         stafg
    INTEGER, DIMENSION(5) :: datim, datime, datims, sesone, sesons
    REAL, DIMENSION(MXDUR, MXLC) :: lcconc
    INTEGER, DIMENSION(MXDUR, MXLC) :: lclev, lctiml, lctsct
@@ -374,11 +374,11 @@ SUBROUTINE daanwv(Durnam, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Nc
       jtmp = Npts + i
       value = YX(jtmp)
       CALL durclc(MXLEV, m, Ncint, MXDUR, Ndura, MXLC, Ncrit, stafg, finfg, Lcout, Punit, Prfg, &
-            & title, Delt, durano, datim, value, Durat, level, lclev, lcconc, Lcgtlt, datims, &
-            & datime, sesfg, sesons, sesone, curpos, curneg, laspos, lasneg, lgtnw1, lgtpos, &
-            & lgtneg, Num, sum, Sumsq, Max, Minim, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, &
-            & Frqneg, Sneg, Sqneg, lctiml, lctsct, Lctsto, Mnw, Mpos, Mneg, Ptnw, Ptpos, &
-            & Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Mean)
+            title, Delt, durano, datim, value, Durat, level, lclev, lcconc, Lcgtlt, datims, &
+            datime, sesfg, sesons, sesone, curpos, curneg, laspos, lasneg, lgtnw1, lgtpos, &
+            lgtneg, Num, sum, Sumsq, Max, Minim, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, &
+            Frqneg, Sneg, Sqneg, lctiml, lctsct, Lctsto, Mnw, Mpos, Mneg, Ptnw, Ptpos, &
+            Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Mean)
       !       need to update current date/time
       tmptim(1) = datim(1)
       tmptim(2) = datim(2)

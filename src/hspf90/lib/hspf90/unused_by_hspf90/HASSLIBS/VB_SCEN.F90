@@ -282,7 +282,7 @@ END SUBROUTINE f90_xtable_xx
 
 !newaqt:scnutl
 SUBROUTINE f90_xtableex_xx(Omcode, Tabno, Uunits, Init, Addfg, Occur, Retkey, Cbuff, Rectyp, &
-      & Retcod)
+      Retcod)
    USE scenmod, ONLY: &
          m_xtableex
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -312,8 +312,8 @@ END SUBROUTINE f90_xtableex_xx
 
 !newaqt:scnutl
 SUBROUTINE f90_xtinfo_xx(Omcode, Tabno, Uunits, Chkest, Lnflds, Lscol, Lflen, Ilftyp, Lapos, &
-      & Limin, Limax, Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect, &
-      & Irept, Retcod)
+      Limin, Limax, Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect, &
+      Irept, Retcod)
    USE scenmod, ONLY: &
          m_xtinfo
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -348,7 +348,7 @@ SUBROUTINE f90_xtinfo_xx(Omcode, Tabno, Uunits, Chkest, Lnflds, Lscol, Lflen, Il
    !        DLL_EXPORT F90_XTINFO_XX
 
    CALL m_xtinfo(Omcode, Tabno, Uunits, Chkest, Lnflds, Lscol, Lflen, Ilftyp, Lapos, Limin, Limax, &
-         & Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect, Irept, Retcod)
+         Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect, Irept, Retcod)
 
    IF (Omcode == 8) THEN
       !special handling for external targets

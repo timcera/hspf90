@@ -1,7 +1,7 @@
 SUBROUTINE zabort(Ifltab, Ierr, Csub, Jerr, Iadd, Ccomet)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsscz_state
-   USE hec_zdssmz_state
+   USE hec_zdsscz_state, ONLY: ckpath
+   USE hec_zdssmz_state, ONLY: munit
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

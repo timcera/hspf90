@@ -38,7 +38,7 @@ SUBROUTINE zsits(Ifltab, Cpath, Itimes, Values, Nvals, Ibdate, Cunits, Ctype, In
    !     INTEGER IFLTAB(*), ITIMES(*)
 
    CALL zsitsx(Ifltab, Cpath, Itimes, Values, Nvals, Ibdate, jqual, .FALSE., Cunits, Ctype, &
-         & iuhead, 0, Inflag, Istat)
+         iuhead, 0, Inflag, Istat)
 
    JComp = 0
    BAsev = 0.0

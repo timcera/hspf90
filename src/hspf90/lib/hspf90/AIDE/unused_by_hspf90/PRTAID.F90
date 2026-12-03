@@ -45,6 +45,7 @@ SUBROUTINE prtxlc(Umesfl, Sclu, Sgrp, Lincnt)
 
 END SUBROUTINE prtxlc
 
+
 ! SUBROUTINE prntxr was moved from '../PRTAID.F90'
 SUBROUTINE prntxr(Umesfl, Sclu, Sgrp, Rval)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -95,6 +96,7 @@ SUBROUTINE prntxr(Umesfl, Sclu, Sgrp, Rval)
    CALL pmxtxr(Umesfl, Sclu, Sgrp, maxlin, scnini, iwrt, rnum, rrval)
 
 END SUBROUTINE prntxr
+
 
 ! SUBROUTINE prntxd was moved from '../PRTAID.F90'
 SUBROUTINE prntxd(Umesfl, Sclu, Sgrp, Dval)
@@ -147,6 +149,7 @@ SUBROUTINE prntxd(Umesfl, Sclu, Sgrp, Dval)
    CALL pmxtxd(Umesfl, Sclu, Sgrp, maxlin, scnini, iwrt, dnum, ddval)
 
 END SUBROUTINE prntxd
+
 
 ! SUBROUTINE prntxa was moved from '../PRTAID.F90'
 SUBROUTINE prntxa(Umesfl, Sclu, Sgrp, Clen, Cval)
@@ -201,6 +204,7 @@ SUBROUTINE prntxa(Umesfl, Sclu, Sgrp, Clen, Cval)
    CALL pmxtxa(Umesfl, Sclu, Sgrp, maxlin, scnini, iwrt, cnum, iclen, Cval)
 
 END SUBROUTINE prntxa
+
 
 ! SUBROUTINE pmxupd was moved from '../PRTAID.F90'
 SUBROUTINE pmxupd(Messfl, Sclu, Sgrp, Init, Ilen, Ival)

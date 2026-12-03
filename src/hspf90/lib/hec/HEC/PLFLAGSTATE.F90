@@ -1,5 +1,6 @@
 MODULE hec_plflag_state
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    ! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
    LOGICAL :: lrun, lmacro, lmenu, lminus, lecho, lexpan, lfile, lfun, lclean, &
@@ -23,4 +24,7 @@ MODULE hec_plflag_state
 
    DATA LAuto/.FALSE./
 
+   PUBLIC :: &
+         lmacro, lmenu, lminus, lecho, lfun, lclean, llearn, lcmd, llog, lbecho, ltobig, lscn, &
+         lkblin, lmov, lpmt, lauto, lvscn, liscn, lpauz, lteach
 END MODULE hec_plflag_state

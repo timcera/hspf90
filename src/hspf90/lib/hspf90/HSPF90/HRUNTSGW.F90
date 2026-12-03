@@ -1,5 +1,26 @@
 SUBROUTINE getwdm(Delt, Width, Wdmsfl, Fstcal)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         deltat, &
+         gapval, &
+         ltrnfg, &
+         inpstr, &
+         mo, &
+         vopadr, &
+         offset, &
+         stkind, &
+         sttran, &
+         inmode, &
+         a, &
+         b, &
+         inpdat, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         qlfg, &
+         pad, &
+         scrsiz
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -25,7 +46,7 @@ SUBROUTINE getwdm(Delt, Width, Wdmsfl, Fstcal)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: brbfg, dtran, fstfg, i, i1, i2, j, ngets, nivls, npts, nvals, nvalsx, place, retcod, &
-         & sclu, sgrp
+         sclu, sgrp
    REAL, DIMENSION(1) :: curval
    INTEGER, DIMENSION(6) :: inpnew, inptim
 
@@ -52,12 +73,10 @@ SUBROUTINE getwdm(Delt, Width, Wdmsfl, Fstcal)
       99001 FORMAT(/, " ENTERING GETWDM")
       WRITE(MEssu, 99003) Delt, DEltat, Width, INpstr, INpdat
       99003 FORMAT(3X, "INPAD DELTA TIME=", i6, 3X, "WDM DELTAT TIME=", i6, 3X, "WIDTH=", i12, /, &
-            3X, &
-            &"INPAD START TIME (MIN)=", i10, /, 3X, "INPAD START TIME (YR,MO,DY,ETC)=", 6I6)
+            3X, "INPAD START TIME (MIN)=", i10, /, 3X, "INPAD START TIME (YR,MO,DY,ETC)=", 6I6)
       WRITE(MEssu, 99004) VOpadr(1), OFfset(1), STkind(1), STtran(1), INmode(1), A(1), B(1)
       99004 FORMAT(3X, "VOPADR=", i6, 3X, "OFFSET=", i6, 3X, "STKIND=", i6, /, 3X, "STTRAN=", i6, &
-            3X, &
-            &"INMODE=", i6, /, 3X, "A=", e18.6, 6X, "B=", e18.6)
+            3X, "INMODE=", i6, /, 3X, "A=", e18.6, 6X, "B=", e18.6)
    END IF
 
    !     set constant values and values based on instruction

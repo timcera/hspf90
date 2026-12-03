@@ -53,11 +53,11 @@ SUBROUTINE hspsta(Iopt, Nopns, Last, Count, Opn, Omcode, Optno)
    !  + + + DATA INITIALIZATIONS + + +
    DATA i1, i2, i6, i78, just, scol/1, 2, 6, 78, 0, 12/
    DATA wbuff1/"O", "P", "x", "x", "x", " ", "O", "F", "x", "x", "x", " ", " ", " ", "T", "I", &
-         & "M", "E", " ", "P", "A", "D", "x", "x", "x", "x", " ", "O", "F", "x", "x", "x", "x"/
+         "M", "E", " ", "P", "A", "D", "x", "x", "x", "x", " ", "O", "F", "x", "x", "x", "x"/
    DATA opnam, bk(1)/"P", "E", "R", "L", "N", "D", "I", "M", "P", "L", "N", "D", "R", "C", "H", &
-         &"R", "E", "S", "C", "O", "P", "Y", " ", " ", "P", "L", "T", "G", "E", "N", "D", "I", "S",&
-         &"P", "L", "Y", "D", "U", "R", "A", "N", "L", "G", "E", "N", "E", "R", " ", "M", "U", "T",&
-         &"S", "I", "N", " "/
+         "R", "E", "S", "C", "O", "P", "Y", " ", " ", "P", "L", "T", "G", "E", "N", "D", "I", "S",&
+         "P", "L", "Y", "D", "U", "R", "A", "N", "L", "G", "E", "N", "E", "R", " ", "M", "U", "T",&
+         "S", "I", "N", " "/
 
    !  + + + EXTERNALS + + +
    EXTERNAL chrchr, intchr, xgtchr, zbldwr, zipc, zquiet, zwrscr, zwrvdr

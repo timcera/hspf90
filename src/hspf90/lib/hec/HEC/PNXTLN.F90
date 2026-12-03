@@ -1,5 +1,6 @@
 SUBROUTINE pnxtln(K, Iss, Nl, Nlx, Ml, Mlx, Clinx, Lend)
-   USE hec_pscnch_state
+   USE hec_pscnch_state, ONLY: cscn, &
+         ib
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

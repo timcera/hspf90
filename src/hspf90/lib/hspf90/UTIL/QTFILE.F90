@@ -101,7 +101,7 @@ SUBROUTINE qfopfn(Mfile, Sclu, Sgrp, Flnext, Prtflg, Dafl, Retcod)
    CHARACTER(1), DIMENSION(64) :: fln1
    CHARACTER(64) :: flname
    INTEGER :: flnlen, fsclu, i, iflg, irecl, iret, j, len, lsgrp, namlen, prvflg, qflg, redo, &
-         & resp, trecl
+         resp, trecl
    CHARACTER(11) :: fmtd
    LOGICAL :: gotnam
    INTEGER(KIND=INT32) :: ios
@@ -118,7 +118,7 @@ SUBROUTINE qfopfn(Mfile, Sclu, Sgrp, Flnext, Prtflg, Dafl, Retcod)
 
    !  + + + EXTERNALS + + +
    EXTERNAL carvar, chrchr, getfun, ioeset, prntxi, prntxt, qresp, qtstr, recset, wmsgtf, zgtret, &
-         & zipc, zmnsst, zmnwld, zstcma
+         zipc, zmnsst, zmnwld, zstcma
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -230,10 +230,10 @@ SUBROUTINE qfopfn(Mfile, Sclu, Sgrp, Flnext, Prtflg, Dafl, Retcod)
                   !               open for direct access files
                   IF (statd == "SCRATCH") THEN
                      OPEN(UNIT = Dafl, ACCESS=accd, STATUS=statd, RECL=irecl, FORM=fmtd, &
-                           & IOSTAT=ios)
+                           IOSTAT=ios)
                   ELSE
                      OPEN(UNIT = Dafl, FILE=flname, ACCESS=accd, STATUS=statd, RECL=irecl, &
-                           & FORM=fmtd, IOSTAT=ios)
+                           FORM=fmtd, IOSTAT=ios)
                   END IF
                ELSE IF (gotnam) THEN
                   !               open for sequential files
@@ -241,7 +241,7 @@ SUBROUTINE qfopfn(Mfile, Sclu, Sgrp, Flnext, Prtflg, Dafl, Retcod)
                      OPEN(UNIT = Dafl, ACCESS=accd, STATUS=statd, FORM=fmtd, IOSTAT=ios)
                   ELSE
                      OPEN(UNIT = Dafl, FILE=flname, ACCESS=accd, STATUS=statd, FORM=fmtd, &
-                           & IOSTAT=ios)
+                           IOSTAT=ios)
                   END IF
                END IF
 
@@ -334,7 +334,12 @@ END SUBROUTINE qfopfn
 SUBROUTINE zmnwld(Pat, Picked)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT16, &
          INT32
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: mxscbf, &
+         zmnlen, &
+         zwldfl, &
+         zwldli, &
+         zmntxt, &
+         zmnnli
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

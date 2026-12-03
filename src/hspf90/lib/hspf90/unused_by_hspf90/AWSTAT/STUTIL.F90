@@ -148,7 +148,7 @@ SUBROUTINE dsinfo(Wdmfl, Dsn, Len, Text)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA cdsn/"D", "a", "t", "a", " ", "s", "e", "t", " ", "n", "u", "m", "b", "e", "r", " "/, &
-         & blnk/" "/
+         blnk/" "/
 
    !     + + + END SPECIFICATIONS + + +
 

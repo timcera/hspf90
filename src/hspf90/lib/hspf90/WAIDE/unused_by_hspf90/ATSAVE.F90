@@ -89,8 +89,8 @@ SUBROUTINE svatr1(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, At
 
          !     + + + OUTPUT FORMATS + + +
          99001 FORMAT(" *** Error writing attribute to wdm file", /, "           dsn =", i10, /, &
-               &"         index =", i10, /, "          name =", 4X, a6, /, "         value =", &
-               & f10.2, /, "        retcod =", i10)
+               "         index =", i10, /, "          name =", 4X, a6, /, "         value =", &
+               f10.2, /, "        retcod =", i10)
          IF (retcnt < MAXCNT) THEN
             retcnt = retcnt + 1
             report(1, retcnt) = Dsn(i)
@@ -110,7 +110,7 @@ END SUBROUTINE svatr1
 
 
 SUBROUTINE svatr2(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, &
-      & Rtcmnd)
+      Rtcmnd)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -216,14 +216,14 @@ SUBROUTINE svatr2(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, At
 
    !     + + + OUTPUT FORMATS + + +
    99001 FORMAT(" *** Error writing attribute to wdm file", /, "           dsn =", i10, /, &
-         &"         index =", i10, /, "          name =", 4X, a6, /, "         value =", &
-         & f10.2, /, "        retcod =", i10)
+         "         index =", i10, /, "          name =", 4X, a6, /, "         value =", &
+         f10.2, /, "        retcod =", i10)
 
 END SUBROUTINE svatr2
 
 
 SUBROUTINE svatr3(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, Attr3, &
-      & Rtcmnd)
+      Rtcmnd)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -334,14 +334,14 @@ SUBROUTINE svatr3(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, At
 
    !     + + + OUTPUT FORMATS + + +
    99001 FORMAT(" *** Error writing attribute to wdm file", /, "           dsn =", i10, /, &
-         &"         index =", i10, /, "          name =", 4X, a6, /, "         value =", &
-         & f10.2, /, "        retcod =", i10)
+         "         index =", i10, /, "          name =", 4X, a6, /, "         value =", &
+         f10.2, /, "        retcod =", i10)
 
 END SUBROUTINE svatr3
 
 
 SUBROUTINE svati2(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, &
-      & Rtcmnd)
+      Rtcmnd)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -448,14 +448,14 @@ SUBROUTINE svati2(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, At
 
    !     + + + OUTPUT FORMATS + + +
    99001 FORMAT(" *** Error writing attribute to wdm file", /, "           dsn =", i10, /, &
-         &"         index =", i10, /, "          name =", 4X, a6, /, "         value =", i10, &
-         & /, "        retcod =", i10)
+         "         index =", i10, /, "          name =", 4X, a6, /, "         value =", i10, &
+         /, "        retcod =", i10)
 
 END SUBROUTINE svati2
 
 
 SUBROUTINE svati4(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, Attr1, Attr2, Attr3, &
-      & Attr4, Rtcmnd)
+      Attr4, Rtcmnd)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -572,8 +572,8 @@ SUBROUTINE svati4(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, At
 
    !     + + + OUTPUT FORMATS + + +
    99001 FORMAT(" *** Error writing attribute to wdm file", /, "           dsn =", i10, /, &
-         &"         index =", i10, /, "          name =", 4X, a6, /, "         value =", i10, &
-         & /, "        retcod =", i10)
+         "         index =", i10, /, "          name =", 4X, a6, /, "         value =", i10, &
+         /, "        retcod =", i10)
 
 END SUBROUTINE svati4
 
@@ -669,7 +669,7 @@ SUBROUTINE svatc1(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntdsn, Dsn, Index, Atname, At
 
          !     + + + OUTPUT FORMATS + + +
          99001 FORMAT(" *** Error writing attribute to wdm file", /, "           dsn =", i10, /, &
-               &"         index =", i10, /, "          name =", 4X, a6)
+               "         index =", i10, /, "          name =", 4X, a6)
          WRITE(Ot, 99002)(Attr1(j, i), j = 1, Lena)
          99002 FORMAT("         value =", 48A)
          WRITE(Ot, 99003) retc1
@@ -781,8 +781,8 @@ SUBROUTINE svatrm(Messfl, Sclu, Sgrp, Wdmsfl, Ot, Cntatr, Dsn, Index, Atname, At
 
          !     + + + OUTPUT FORMATS + + +
          99001 FORMAT(" *** Error writing attribute to wdm file", /, "           dsn =", i10, /, &
-               &"         index =", i10, /, "          name =", 4X, a6, /, "         value =", &
-               & f10.2, /, "        retcod =", i10)
+               "         index =", i10, /, "          name =", 4X, a6, /, "         value =", &
+               f10.2, /, "        retcod =", i10)
          IF (retcnt < MAXCNT) THEN
             !           save info for screen message
             retcnt = retcnt + 1

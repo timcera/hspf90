@@ -31,8 +31,8 @@ SUBROUTINE stspec(Messfl, Lsennm)
    CHARACTER(15) :: cwloc
    CHARACTER(64) :: desc1
    INTEGER :: erec, i, i0, i1, i120, i2, i3, i4, i6, icnt, id, ifound, igroup, ilen, intfg, inum, &
-         & ipos, iret, iret1, itemp, j, nrow, oflow, resp, retcod, retflg, sclu, sgrp, srec, &
-         & urspln, uvqfil
+         ipos, iret, iret1, itemp, j, nrow, oflow, resp, retcod, retflg, sclu, sgrp, srec, &
+         urspln, uvqfil
    CHARACTER(64), DIMENSION(MXROW) :: gacond, gcdesc
    REAL, DIMENSION(MXROW) :: gadef, gamax, gamin, gaval
    INTEGER, DIMENSION(MXROW) :: gaint, gakey, gcon, gdat, grecno
@@ -47,8 +47,8 @@ SUBROUTINE stspec(Messfl, Lsennm)
    REAL :: tdef, tmax, tmin
    CHARACTER(1), DIMENSION(5000) :: urspst
    EXTERNAL carvar, cvarar, getfun, getse, pmxcnw, prntxt, q1edit, q1init, qgetco, qgetct, qgetop, &
-         & qresp, qrspin, qscstv, qsetco, qsetct, qsetop, qupcas, stspar, stspfa, stspgr, stspmo, &
-         & uvq2ws, ws2uvn, zgtret, zipc, zstcma, zwrscr
+         qresp, qrspin, qscstv, qsetco, qsetct, qsetop, qupcas, stspar, stspfa, stspgr, stspmo, &
+         uvq2ws, ws2uvn, zgtret, zipc, zstcma, zwrscr
    !
    ! End of declarations
    !
@@ -141,8 +141,8 @@ SUBROUTINE stspec(Messfl, Lsennm)
 
                   !               call routine to find all occurrances of this UVQUAN
                   CALL stspfa(srec, erec, intfg, uvquan, uvname, desc1, tmin, tmax, tdef, MXUVQ, &
-                        & nrow, datflg, conflg, akey, aval, amin, amax, adef, aint, cac, auvq, &
-                        & cdesc, acond)
+                        nrow, datflg, conflg, akey, aval, amin, amax, adef, aint, cac, auvq, &
+                        cdesc, acond)
                END IF
             END IF
          END IF
@@ -299,8 +299,8 @@ SUBROUTINE stspec(Messfl, Lsennm)
                      IF (icnt == 1) THEN
                         !                   only one line with this uvquan
                         CALL stspmo(Messfl, sclu, datflg(inum), conflg(inum), akey(inum), &
-                              & aval(inum), amin(inum), amax(inum), adef(inum), aint(inum), &
-                              & cac(1, inum), auvq(inum), cdesc(inum), acond(inum))
+                              aval(inum), amin(inum), amax(inum), adef(inum), aint(inum), &
+                              cac(1, inum), auvq(inum), cdesc(inum), acond(inum))
                      ELSE IF (icnt > 1) THEN
                         !                   several lines include this uvquan name
                         !                     can only do as many as fit on one screen
@@ -325,7 +325,7 @@ SUBROUTINE stspec(Messfl, Lsennm)
                         !                   do screen to modify
                         chead = "View table and select row to modify:"
                         CALL stspar(Messfl, sclu, icnt, chead, gdat, gcon, gakey, gaval, gamin, &
-                              & gamax, gadef, gaint, gcac, gauvq, gcdesc, gacond)
+                              gamax, gadef, gaint, gcac, gauvq, gcdesc, gacond)
                         !                   now put records back
                         DO i = 1, icnt
                            datflg(grecno(i)) = gdat(i)
@@ -387,7 +387,7 @@ SUBROUTINE stspec(Messfl, Lsennm)
                      !                 do screen to modify
                      chead = "Group " // gname(resp) // " - " // gdesc(resp)
                      CALL stspar(Messfl, sclu, icnt, chead, gdat, gcon, gakey, gaval, gamin, &
-                           & gamax, gadef, gaint, gcac, gauvq, gcdesc, gacond)
+                           gamax, gadef, gaint, gcac, gauvq, gcdesc, gacond)
                      !                 now put records back
                      DO i = 1, icnt
                         datflg(grecno(i)) = gdat(i)
@@ -402,11 +402,11 @@ SUBROUTINE stspec(Messfl, Lsennm)
                   chead = "View summary table and select row to modify:"
                   IF (nrow <= MXROW) THEN
                      CALL stspar(Messfl, sclu, nrow, chead, datflg, conflg, akey, aval, amin, &
-                           & amax, adef, aint, cac, auvq, cdesc, acond)
+                           amax, adef, aint, cac, auvq, cdesc, acond)
                   ELSE
                      itemp = MXROW
                      CALL stspar(Messfl, sclu, itemp, chead, datflg, conflg, akey, aval, amin, &
-                           & amax, adef, aint, cac, auvq, cdesc, acond)
+                           amax, adef, aint, cac, auvq, cdesc, acond)
                   END IF
                END IF
             END IF
@@ -433,7 +433,7 @@ END SUBROUTINE stspec
 
 
 SUBROUTINE stspar(Messfl, Sclu, Nrow, Chead, Datflg, Conflg, Akey, Aval, Amin, Amax, Adef, Aint, &
-      & Cac, Auvq, Cdesc, Acond)
+      Cac, Auvq, Cdesc, Acond)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -545,7 +545,7 @@ SUBROUTINE stspar(Messfl, Sclu, Nrow, Chead, Datflg, Conflg, Akey, Aval, Amin, A
          IF (cval(1, i) == 2) THEN
             !             modify this row
             CALL stspmo(Messfl, Sclu, Datflg(i), Conflg(i), Akey(i), Aval(i), Amin(i), Amax(i), &
-                  & Adef(i), Aint(i), Cac(1, i), Auvq(i), Cdesc(i), Acond(i))
+                  Adef(i), Aint(i), Cac(1, i), Auvq(i), Cdesc(i), Acond(i))
             retflg = 1
             i = i + 1
          ELSE
@@ -561,7 +561,7 @@ END SUBROUTINE stspar
 
 
 SUBROUTINE stspmo(Messfl, Sclu, Datflg, Conflg, Akey, Aval, Amin, Amax, Adef, Aint, Cac, Auvq, &
-      & Cdesc, Acond)
+      Cdesc, Acond)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -591,7 +591,7 @@ SUBROUTINE stspmo(Messfl, Sclu, Datflg, Conflg, Akey, Aval, Amin, Amax, Adef, Ai
    INTEGER, DIMENSION(6) :: ival
    CHARACTER(80) :: ucibf
    EXTERNAL cvarar, getuci, hdatgt, preuci, q1edit, q1init, qgetct, qgeti, qgetop, qgetr, qscsti, &
-         & qscstr, qsetct, qseti, qsetop, qsetr, repuci
+         qscstr, qsetct, qseti, qsetop, qsetr, repuci
    !
    ! End of declarations
    !

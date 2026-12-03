@@ -110,9 +110,10 @@ SUBROUTINE wdbsad(Wdmsfl, Dsn, Saind, Saupfg, Sarqwd, Salen, Retcod)
 
 END SUBROUTINE wdbsad
 
+
 ! SUBROUTINE wdfnds was moved from '../WDATRB.F90'
 SUBROUTINE wdfnds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin, Saimax, Sarmin, &
-      & Sarmax, Sacond, Saor, Maxdsn, Dsnmin, Dsnmax, Dsn, Dsncnt, Dsbful)
+      Sarmax, Sacond, Saor, Maxdsn, Dsnmin, Dsnmax, Dsn, Dsncnt, Dsbful)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hspf_wdm_file_location_state, ONLY: &
          ptsnum
@@ -221,8 +222,8 @@ SUBROUTINE wdfnds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin
                rind = wdrcgo(Wdmsfl, rrec)
                ndsn = WIbuff(2, rind)
                CALL wdfnck(dsntmp, WIbuff(1, rind), WRbuff(1, rind), Sacnt, Saind, Satyp, Sabeg, &
-                     & Saval, Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, &
-                     & nosa, nomat, nochk, noadd, Dsn, Dsncnt, Dsbful)
+                     Saval, Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, &
+                     nosa, nomat, nochk, noadd, Dsn, Dsncnt, Dsbful)
                dsntmp = ndsn
                IF (Dsbful/=0 .OR. dsntmp <= 0) EXIT Loop_1_1
             END DO Loop_1_1
@@ -238,8 +239,8 @@ SUBROUTINE wdfnds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin
             rind = wdrcgo(Wdmsfl, rrec)
             CALL wdfnck(dsntmp, WIbuff(1, rind), WRbuff(1, rind), Sacnt, Saind, Satyp, Sabeg, Saval&
                   , &
-                  & Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, nosa, nomat, &
-                  & nochk, noadd, Dsn, Dsncnt, Dsbful)
+                  Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, nosa, nomat, &
+                  nochk, noadd, Dsn, Dsncnt, Dsbful)
          END IF
          dsntmp = dsntmp + 1
          IF (dsntmp > Dsnmax .OR. Dsbful/=0) EXIT Loop_1_2
@@ -252,8 +253,8 @@ SUBROUTINE wdfnds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin
          CALL wddsck(Wdmsfl, dsntmp, rrec, retc)
          rind = wdrcgo(Wdmsfl, rrec)
          CALL wdfnck(dsntmp, WIbuff(1, rind), WRbuff(1, rind), Sacnt, Saind, Satyp, Sabeg, Saval, &
-               & Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, nosa, nomat, &
-               & nochk, noadd, Dsn, Dsncnt, Dsbful)
+               Salen, Saimin, Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, nosa, nomat, &
+               nochk, noadd, Dsn, Dsncnt, Dsbful)
          IF (noadd > 0) THEN
             !           dataset met the search criteria
             i = i + 1
@@ -276,6 +277,7 @@ SUBROUTINE wdfnds(Wdmsfl, Type, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin
    END IF
 
 END SUBROUTINE wdfnds
+
 
 ! SUBROUTINE wdvrsn was moved from '../WDATRB.F90'
 SUBROUTINE wdvrsn

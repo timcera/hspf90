@@ -192,7 +192,7 @@ SUBROUTINE pmxtxf(umesfl, funit, sclu, sgrp, onum, otyp, ival, rval, dval, clen,
       initfg = 0
       !     replace delimeters with values to be printed
       CALL txmult(onum, otyp, ival, rval, dval, clen, cval, delim, i150, ocnt, icnt, rcnt, dcnt, &
-            & ccnt, opos, txt, cont, donfg)
+            ccnt, opos, txt, cont, donfg)
 
       !     print this part of the text
       len = lenstr(i150, txt)
@@ -288,7 +288,7 @@ END SUBROUTINE pmxtft
 
 
 SUBROUTINE txmult(onum, otyp, ival, rval, dval, clen, cval, delim, ilen, ocnt, icnt, rcnt, dcnt, &
-      & ccnt, opos, txt, cont, donfg)
+      ccnt, opos, txt, cont, donfg)
    USE, INTRINSIC :: iso_fortran_env, ONLY: real64
    IMPLICIT NONE(TYPE, EXTERNAL)
 

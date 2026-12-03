@@ -235,10 +235,10 @@ CONTAINS
       IF (k > 0) THEN
          IF (Inflow%datatype == FLOW_INFLOW) THEN
             tsv = table_tserlookup2(OTsers(k)%odates, OTsers(k)%ovalues, size(OTsers(k)%odates, 1),&
-                  & Adate, .FALSE.)
+                  Adate, .FALSE.)
          ELSE IF (Inflow%datatype == CONCEN_INFLOW) THEN
             tsv = table_tserlookup2(OTserswq(k)%odates, OTserswq(k)%ovalues, &
-                  & size(OTserswq(k)%odates, 1), Adate, .FALSE.)
+                  size(OTserswq(k)%odates, 1), Adate, .FALSE.)
          END IF
       END IF
       inflow_getextinflow = REAL(cfm * (tsv * sfm + blv), KIND=KIND(inflow_getextinflow))

@@ -1,5 +1,27 @@
 SUBROUTINE bcwupd(Inpend)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         deltat, &
+         totcom, &
+         tendr, &
+         votsb, &
+         votfrm, &
+         bcwbti, &
+         bcwnov, &
+         year, &
+         lpyrfg, &
+         tyrend, &
+         frmtim, &
+         tzero, &
+         tlast, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         vobuff, &
+         endbuf, &
+         bcw
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -148,7 +170,35 @@ END SUBROUTINE bcwupd
 !     4.1.1.2
 
 SUBROUTINE fillws(Inpend)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         ncomps, &
+         file, &
+         deltat, &
+         totcom, &
+         votfrm, &
+         bcwbti, &
+         year, &
+         tyrend, &
+         frmtim, &
+         tzero, &
+         tlast, &
+         offset, &
+         stkind, &
+         xold, &
+         xnew, &
+         xzero, &
+         xlast, &
+         txold, &
+         txnew, &
+         suitfg, &
+         testfg, &
+         undef, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         vobuff, &
+         endbuf
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -210,7 +260,7 @@ SUBROUTINE fillws(Inpend)
       99001 FORMAT(/, " ENTERING FILLWS")
       WRITE(MEssu, 99002) TXnew, FRmtim
       99002 FORMAT(3X, "TXNEW (TIME OF CURRENT VALUE IN WORKSPACE=", i10, 3X, &
-            &"FRMTIM (TIME OF CURRENT FRAME)=", i10)
+            "FRMTIM (TIME OF CURRENT FRAME)=", i10)
    END IF
 
    UNdef = -1.0E30
@@ -395,7 +445,35 @@ END SUBROUTINE fillws
 !     4.1.1
 
 SUBROUTINE gettss(Delt, Width)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         ncomps, &
+         file, &
+         deltat, &
+         ltrnfg, &
+         votsb, &
+         inpstr, &
+         year, &
+         tyrend, &
+         frmtim, &
+         tzero, &
+         tlast, &
+         vopadr, &
+         offset, &
+         stkind, &
+         sttran, &
+         inmode, &
+         a, &
+         b, &
+         xnew, &
+         xvar, &
+         txold, &
+         txnew, &
+         rratio, &
+         ratio, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -446,13 +524,11 @@ SUBROUTINE gettss(Delt, Width)
       99001 FORMAT(/, " ENTERING GETTSS")
       WRITE(MEssu, 99002) Delt, DEltat, NComps, Width, INpstr, TZero, TLast
       99002 FORMAT(3X, "INPAD DELTA TIME=", i6, 3X, "TSS DELTAT TIME=", i6, 3X, &
-            "NO. OF COMPONENTS=", &
-            & i6, 3X, "WIDTH=", i12, 3X, "INPAD START TIME=", i10, /, 3X, &
-            &"TIME ZERO AND LAST (BEGINNING ", "AND END OF TIME FRAME)=", 2I10)
+            "NO. OF COMPONENTS=", i6, 3X, "WIDTH=", i12, 3X, "INPAD START TIME=", i10, /, &
+            3X, "TIME ZERO AND LAST (BEGINNING ", "AND END OF TIME FRAME)=", 2I10)
       WRITE(MEssu, 99004)
-      99004 FORMAT(2X, "COMPONENT", 5X, "VOPADR  OFFSET  STKIND  STTRAN  ", "INMODE", 17X, "A", 17X&
-            , &
-            &"B")
+      99004 FORMAT(2X, "COMPONENT", 5X, "VOPADR  OFFSET  STKIND  STTRAN  ", "INMODE", 17X, "A", &
+            17X, "B")
       DO i = 1, NComps
          WRITE(MEssu, 99005) i, VOpadr(i), OFfset(i), STkind(i), STtran(i), INmode(i), A(i), B(i)
          99005 FORMAT(3X, i6, 2X, i12, 4(2X, i6), 2E18.7)
@@ -491,8 +567,7 @@ SUBROUTINE gettss(Delt, Width)
 
    IF (TEstfg >= 2) WRITE(MEssu, 99003) inpend, TXnew
    99003 FORMAT(3X, "INPAD END TIME=", f10.2, 3X, &
-         "TXNEW (TIME OF CURRENT VALUE IN WORK SPACE)=", &
-         & f10.2)
+         "TXNEW (TIME OF CURRENT VALUE IN WORK SPACE)=", f10.2)
 
    IF (DEltat == Delt) THEN
       !       tss time step=inpad time step
@@ -579,7 +654,23 @@ END SUBROUTINE gettss
 !     4.1.1.1
 
 SUBROUTINE gtssrc(Addr)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         frec, &
+         lrec, &
+         year, &
+         tyrend, &
+         frmtim, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         tssfl, &
+         reclt, &
+         trcno, &
+         vobuff, &
+         endbuf
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

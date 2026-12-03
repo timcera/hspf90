@@ -27,7 +27,7 @@ SUBROUTINE wdtbdl(Wdmsfl, Dsn, Tabnam, Tabind, Retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: aspa, i, j, jp1, jp2, ldatvl, lind, lpos, lrec, nrow, pdat, pdatvl, pos1, pos2, &
-         & rec1, rec2, recn, recx, rin1, rin2, tabcnt, tabdim, tgrppt, tind, totspa, tspa
+         rec1, rec2, recn, recx, rin1, rin2, tabcnt, tabdim, tgrppt, tind, totspa, tspa
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: wdptcl, wdrcdl, wdrcgo

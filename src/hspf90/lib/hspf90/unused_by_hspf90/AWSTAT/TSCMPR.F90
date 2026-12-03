@@ -17,16 +17,16 @@ SUBROUTINE tscmpr(Messfl, Wdmfl, Igr, Selfg, Pthnam, Dsncnt, Dsnbmx, Dsnbuf)
    REAL, DIMENSION(2) :: badval, bound, rval
    CHARACTER(1) :: blnk
    INTEGER :: delfg, fout, i, i0, i1, i2, i3, i64, iplot, iret, iret2, iscn, nci, optc, precfg, &
-         & retcod, sclu, sgrp, tstufg
+         retcod, sclu, sgrp, tstufg
    CHARACTER(64) :: flname
    INTEGER, DIMENSION(1) :: iar
    REAL, DIMENSION(35) :: iclass
    INTEGER, DIMENSION(35) :: ival
    CHARACTER(8) :: lpthnm
    EXTERNAL carvar, chrchr, cvarar, flodr2, getfun, prntxt, prwmse, q1edit, q1init, q2edit, &
-         & q2getr, q2init, q2seti, q2setr, qfclos, qgetco, qgeti, qgetop, qgetr, qgtcob, qgtctf, &
-         & qresp, qsetco, qseti, qsetop, qsetr, qstcob, qstctf, stclas, stflop, wdbsgr, zgtret, &
-         & zipc, zipi, zstcma, zwnsop
+         q2getr, q2init, q2seti, q2setr, qfclos, qgetco, qgeti, qgetop, qgetr, qgtcob, qgtctf, &
+         qresp, qsetco, qseti, qsetop, qsetr, qstcob, qstctf, stclas, stflop, wdbsgr, zgtret, &
+         zipc, zipi, zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -194,7 +194,7 @@ SUBROUTINE tscmpr(Messfl, Wdmfl, Igr, Selfg, Pthnam, Dsncnt, Dsnbmx, Dsnbuf)
             OPEN(UNIT = fout, FILE=flname, STATUS="UNKNOWN")
          END IF
          CALL flodr2(Messfl, sclu, Wdmfl, Dsncnt, Dsnbuf, iplot, iscn, nci, iclass, precfg, &
-               & tstufg, fout, Pthnam, Selfg, badval)
+               tstufg, fout, Pthnam, Selfg, badval)
       END IF
       !         turn off previous command
       i = 4
@@ -318,7 +318,7 @@ END SUBROUTINE tscmpr
 
 
 SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Precfg, Tstufg, &
-      & Fout, Pthnam, Selfg, Badval)
+      Fout, Pthnam, Selfg, Badval)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -343,9 +343,9 @@ SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Pr
    !
    CHARACTER(1) :: blnk
    INTEGER :: cmptyp, cnum, corm, dtran, errflg, grpflg, i, i0, i1, i12, i2, i20, i6, i8, i80, &
-         & iclos, inum, iret, iwait, iwrt, ixtyp, j, ldevcd, ldevty, len, maxl, n, nj, resp, &
-         & retcod, rnum, saind, salen, sclux, scnfg, sgrp, tnum, tstep, tunits, wndflg, wsid, &
-         & xtyp, za, zab, zanb, zb, zbna
+         iclos, inum, iret, iwait, iwrt, ixtyp, j, ldevcd, ldevty, len, maxl, n, nj, resp, &
+         retcod, rnum, saind, salen, sclux, scnfg, sgrp, tnum, tstep, tunits, wndflg, wsid, &
+         xtyp, za, zab, zanb, zb, zbna
    REAL, DIMENSION(35) :: cpcta, cpctb
    CHARACTER(1), DIMENSION(12, 2), SAVE :: ctitl
    INTEGER, DIMENSION(2, 3) :: cval
@@ -363,9 +363,9 @@ SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Pr
    CHARACTER(8), DIMENSION(2) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL anprgt, chrchr, ckdate, copyi, cvarar, dsinfo, gettxt, ggatxb, gplbxb, grfcpr, grfdit, &
-         & mktitl, pdnplt, pltone, pmxcnw, pmxtxi, prntxi, prntxt, proplt, pstupw, q1edit, &
-         & q1init, qresp, qrespm, qseti, qsetr, tscbat, wdbsgi, wtdate, zgtret, zipc, zmnsst, &
-         & zstcma, zwnsop
+         mktitl, pdnplt, pltone, pmxcnw, pmxtxi, prntxi, prntxt, proplt, pstupw, q1edit, &
+         q1init, qresp, qrespm, qseti, qsetr, tscbat, wdbsgi, wtdate, zgtret, zipc, zmnsst, &
+         zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -410,7 +410,7 @@ SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Pr
 
    !     + + + DATA INITIALIZATIONS   + + +
    DATA ctitl/"S", "i", "m", "u", "l", "a", "t", "e", "d", " ", "-", " ", "O", "b", "s", "e", "r", &
-         &"v", "e", "d", " ", " ", "-", " "/
+         "v", "e", "d", " ", " ", "-", " "/
    DATA ichk/1, 2, 1, 1, 1, 1, 1/
 
    !     + + + END SPECIFICATIONS + + +
@@ -647,9 +647,9 @@ SUBROUTINE flodr2(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Iclass, Pr
 
                !             call routine to do comparison
                CALL tscbat(Wdmfl, Dsncnt, Dsn, n, ltitle, Nci, Iclass, Fout, Selfg, Badval, &
-                     & sdatim, edatim, tunits, tstep, dtran, zanb, zb, za, zbna, zab, tnum, &
-                     & tsdif, tpdif, tsdif2, tpdif2, tbias, tpbias, stest, etot, cpcta, cpctb, &
-                     & retcod)
+                     sdatim, edatim, tunits, tstep, dtran, zanb, zb, za, zbna, zab, tnum, &
+                     tsdif, tpdif, tsdif2, tpdif2, tbias, tpbias, stest, etot, cpcta, cpctb, &
+                     retcod)
 
                IF (retcod/=0) THEN
                   !               error reading file, error code &
@@ -804,7 +804,7 @@ SUBROUTINE grfcpr(Messfl, Sclu, Iclass, Cpcta, Cpctb, Ltitle, Nci, Iplot, Lbc)
    INTEGER, DIMENSION(2) :: ctype, ytype
    REAL, EXTERNAL :: gausex
    INTEGER :: i, i1, i2, i20, i240, i3, i80, ilen, ipos, ncim1, ncrv, nvar, retcod, sgrp, var, &
-         & xtype
+         xtype
    CHARACTER(1), DIMENSION(20, 3) :: lbv
    INTEGER, EXTERNAL :: lenstr
    REAL, DIMENSION(4) :: plmn, plmx
@@ -814,7 +814,7 @@ SUBROUTINE grfcpr(Messfl, Sclu, Iclass, Cpcta, Cpctb, Ltitle, Nci, Iplot, Lbc)
    CHARACTER(1), DIMENSION(80) :: ylabl, yxlabl
    REAL, DIMENSION(3) :: ymax, ymin
    EXTERNAL chrchr, gettxt, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpvar, gpwcxy, lftstr, &
-         & scalit, zipc
+         scalit, zipc
    !
    ! End of declarations
    !
@@ -853,11 +853,11 @@ SUBROUTINE grfcpr(Messfl, Sclu, Iclass, Cpcta, Cpctb, Ltitle, Nci, Iplot, Lbc)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA cinvl/"C", "l", "a", "s", "s", " ", "i", "n", "t", "e", "r", "v", "a", "l", " ", " ", " ", &
-         &" ", " ", " "/
+         " ", " ", " "/
    DATA cproba/"N", "o", "r", "m", "a", "l", " ", "d", "e", "v", "i", "a", "t", "e", "s", " ", &
-         & "S", "i", "m", "."/
+         "S", "i", "m", "."/
    DATA cprobb/"N", "o", "r", "m", "a", "l", " ", "d", "e", "v", "i", "a", "t", "e", "s", " ", &
-         & "O", "b", "s", "."/
+         "O", "b", "s", "."/
    DATA lntyp, symbl, color, patrn/1, 2, 0, 0, 1, 1, 0, 0/
    DATA alab/80*" "/, blnk/" "/
 

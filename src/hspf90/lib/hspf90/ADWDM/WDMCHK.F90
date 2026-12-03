@@ -2,7 +2,6 @@
 
 ! SUBROUTINE wdmchk is unused by hspf90 and was moved to 'unused_by_hspf90/WDMCHK.F90'
 
-
 SUBROUTINE wdatfx(wdmsfl, ofl)
    USE hspf_shared_buffer_state, ONLY: &
          wibuff

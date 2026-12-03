@@ -1,8 +1,11 @@
 SUBROUTINE zgetci(Ifltab, Cparti, Jcomp, Dbase, Ldbase, Ldhigh, Npre)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssnz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kcompi, &
+         kcompn, &
+         kcomp
+   USE hec_zdssnz_state, ONLY: ncomp
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

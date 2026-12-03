@@ -222,7 +222,7 @@ SUBROUTINE iwater
    reqfg = 2
    tsnam = "PETINP"
    CALL hreqts(PEtifp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, PEtinp)
+         msecnm, opfgnm, flgval, PEtinp)
 
    IF (CSnofg == 1) THEN
       !       snow is being considered - allow for it
@@ -240,7 +240,7 @@ SUBROUTINE iwater
          msecnm = "ATEMP "
          opfgnm = "CSNOFG"
          CALL hreqts(AIrtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, CSnofg, AIrtmp)
+               msecnm, opfgnm, CSnofg, AIrtmp)
          !         air temperatures, in degrees f, are available from
          !         section atemp
       END IF
@@ -253,15 +253,15 @@ SUBROUTINE iwater
          opfgnm = "CSNOFG"
          tsnam = "RAINF "
          CALL hreqts(RNffp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, CSnofg, RAinf)
+               msecnm, opfgnm, CSnofg, RAinf)
          !thj          SNOCOV= PAD(SNOCFP+ IVL1)
          tsnam = "SNOCOV"
          CALL hreqts(SNocfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, CSnofg, SNocov)
+               msecnm, opfgnm, CSnofg, SNocov)
          !thj        WYIELD= PAD(WYFP+ IVL1)
          tsnam = "WYIELD"
          CALL hreqts(WYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, CSnofg, WYield)
+               msecnm, opfgnm, CSnofg, WYield)
          !         the above time series are available from snow
       END IF
 
@@ -300,7 +300,7 @@ SUBROUTINE iwater
       tsnam = "PREC  "
       opfgnm = "CSNOFG"
       CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, CSnofg, PRec)
+            msecnm, opfgnm, CSnofg, PRec)
       SUpy = PRec
       PEt = PEtinp
 
@@ -364,7 +364,7 @@ SUBROUTINE iwater
       !       determine how much of the moisture supply runs off
       !       in one simulation interval
       CALL iroute(FSmsfg, DAyfg, msupy, SUri, VNnfg, NSurm, LSur, SLsur, RTopfg, DElt60, MOn, &
-            & NXtmon, DAy, NDays, MEssu, MSgfl, LSno, NSur, SUrs, DEc, SRc, SUro)
+            NXtmon, DAy, NDays, MEssu, MSgfl, LSno, NSur, SUrs, DEc, SRc, SUro)
    ELSE
       SUrs = 0.0
       SUro = 0.0
@@ -438,7 +438,7 @@ END SUBROUTINE evretn
 
 
 SUBROUTINE iroute(Fsmsfg, Dayfg, Msupy, Suri, Vnnfg, Nsurm, Lsur, Slsur, Rtopfg, Delt60, Mon, &
-      & Nxtmon, Day, Ndays, Messu, Msgfl, Lsno, Nsur, Surs, Dec, Src, Suro)
+      Nxtmon, Day, Ndays, Messu, Msgfl, Lsno, Nsur, Surs, Dec, Src, Suro)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -499,7 +499,7 @@ SUBROUTINE iroute(Fsmsfg, Dayfg, Msupy, Suri, Vnnfg, Nsurm, Lsur, Slsur, Rtopfg,
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: a1, change, dfact, dfsuro, dsuro, dterm, dummy, fact, ffact, fsuro, ratio, ssupr, &
-         & sterm, surse, sursm, sursnw, tsuro
+         sterm, surse, sursm, sursnw, tsuro
    INTEGER :: count, dumcnt, sclu, sgrp
 
    !  + + + FUNCTIONS + + +
@@ -877,7 +877,7 @@ SUBROUTINE iwaprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
          WRITE(Printu, 99008)
          99008 FORMAT(/, "   FLUXES", 24X, "MOISTURE   OUTFLOW EVAP. POT", &
-               &"    ACTUAL      LATERAL INFLOW")
+               "    ACTUAL      LATERAL INFLOW")
          WRITE(Printu, 99009)
          99009 FORMAT(37X, "SUPY      SURO       PET     IMPEV", 15X, "SURLI")
 
@@ -944,7 +944,7 @@ SUBROUTINE iwaprt(Unitfg, Lev, Printu, Binu)
    END IF
 
    CALL balchk(i2, LSno, DAtim, MEssu, Printu, MSgfl, pimpss, pimps, pcflx2(1), pcflx2(2), unitid, &
-         & i1, IWwcnt(1))
+         i1, IWwcnt(1))
 
    IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
       !       write binary output

@@ -1,6 +1,7 @@
 SUBROUTINE zwrec(Iunit, Irec, Iarray, Nwords, Istat, Jstat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

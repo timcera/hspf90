@@ -45,9 +45,9 @@ SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
    !  + + + LOCAL VARIABLES + + +
    INTEGER, DIMENSION(1) :: drec
    INTEGER :: fmtknd, fmtkst, gpkey, grpnd, grpst, i0, i1, i2, i3, i4, i5, idum1, idum2, iopt, &
-         & ityp, j, messu, msgfl, mxky, netknd, netkst, opnd, opst, optno, pgpkey, schknd, &
-         & schkst, srcknd, srckst, tarknd, tarkst, tssfl, wkey, wknd, wknd1, wknd2, wkndes, &
-         & wkndnt, wkndx, wkst, wkst1, wkst2, wkstes, wkstnt, wkstx, xgrp
+         ityp, j, messu, msgfl, mxky, netknd, netkst, opnd, opst, optno, pgpkey, schknd, &
+         schkst, srcknd, srckst, tarknd, tarkst, tssfl, wkey, wknd, wknd1, wknd2, wkndes, &
+         wkndnt, wkndx, wkst, wkst1, wkst2, wkstes, wkstnt, wkstx, xgrp
    INTEGER, DIMENSION(2) :: optypi
    INTEGER, DIMENSION(4) :: wdmsfl
 
@@ -59,7 +59,7 @@ SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
 
    !  + + + EXTERNALS + + +
    EXTERNAL alloc, chain, chkdss, chktss, chkwdm, dumper, getse, gpfint, hdmes2, hritsi, netblk, &
-         & osvfpt, same, schblk, srcblk, tarblk, tinstr, wkdmp1, wkdmp2, workio
+         osvfpt, same, schblk, srcblk, tarblk, tinstr, wkdmp1, wkdmp2, workio
 
    !     + + + HISTORY + + +
    !     05/06/2004  BRB added IHMFG to allow no data range checking for WDM datasets
@@ -172,7 +172,7 @@ SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
          ityp = 5
          CALL hdmes2(iopt, ityp, i1)
          CALL srcblk(opst, opnd, srckst, srcknd, Sdatim, Edatim, fmtkst, fmtknd, Ihmfg, wkey, &
-               & wkstes, wkndes)
+               wkstes, wkndes)
       END IF
 
       IF (schkst > 0 .OR. netkst > 0) THEN
@@ -301,7 +301,7 @@ SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
          !         dump contents of workfl
          WRITE(messu, 99003)
          99003 FORMAT(/, " SITUATION AFTER OCCURRENCES OF IDENTICAL SOURCES ", &
-               &"AND TARGETS HAVE BEEN CHAINED:")
+               "AND TARGETS HAVE BEEN CHAINED:")
          i1 = 1
          CALL wkdmp1(i1, wkey, messu)
       END IF
@@ -371,7 +371,7 @@ SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
          !         end processing xgrp message
          WRITE(messu, 99010) xgrp, mxky
          99010 FORMAT(/, " FINISHED PROCESSING ENTRIES FOR EXGROUP NO.", i4, &
-               &"                MAXIMUM WRKSPA RECORD = ", i5)
+               "                MAXIMUM WRKSPA RECORD = ", i5)
       END IF
    END DO
 
@@ -379,15 +379,15 @@ SUBROUTINE timser(Sdatim, Edatim, Maxmlk, Mslinx, Nmltbs, Runwid, Ihmfg)
       !       end processing timeseries message
       WRITE(messu, 99011)
       99011 FORMAT(/, " FINISHED PROCESSING BLOCKS CONTAINING TIME ", "SERIES LINKAGES", /, " ", &
-            &132("="))
+            132("="))
    END IF
 
 END SUBROUTINE timser
 
 
 SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Svolno, Sgrpn, &
-      & Smemn, Smemsb, Ssyst, Sgapst, Mfactr, Tran, Tvol, Tvolno, Topfst, Toplst, Tgrpn, &
-      & Tmemn, Tmemsb, Tsyst, Agg, Amdst, Gtcod)
+      Smemn, Smemsb, Ssyst, Sgapst, Mfactr, Tran, Tvol, Tvolno, Topfst, Toplst, Tgrpn, &
+      Tmemn, Tmemsb, Tsyst, Agg, Amdst, Gtcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -499,7 +499,7 @@ SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Sv
    ELSE IF (Tsbkcd == 1) THEN
       !         external sources
       READ(ucibf, 99001, ERR=50) Svol, Svolno, Smemn, csmsub(1), Ssyst, Sgapst, cmfact, Tran, &
-            & Tvol, Topfst, Toplst, Tgrpn, Tmemn, ctmsub
+            Tvol, Topfst, Toplst, Tgrpn, Tmemn, ctmsub
 
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(a6, i4, 1X, a6, a2, 1X, 2A4, a10, a4, 1X, a6, 2(1X, i3), 2(1X, a6), 2A2)
@@ -530,7 +530,7 @@ SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Sv
    ELSE IF (Tsbkcd == 2) THEN
       !         network
       READ(ucibf, 99002, ERR=150) Svol, Svolno, Sgrpn, Smemn, csmsub, cmfact, Tran, Tvol, Topfst, &
-            & Toplst, Tgrpn, Tmemn, ctmsub
+            Toplst, Tgrpn, Tmemn, ctmsub
       99002 FORMAT(a6, i4, 2(1X, a6), 2A2, a10, a4, 1X, a6, 2(1X, i3), 2(1X, a6), 2A2)
       GOTO 200
       !           error - cannot read network line
@@ -546,7 +546,7 @@ SUBROUTINE gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Sv
    ELSE IF (Tsbkcd == 3) THEN
       !         external targets
       READ(ucibf, 99003, ERR=250) Svol, Svolno, Sgrpn, Smemn, csmsub, cmfact, Tran, Tvol, Tvolno, &
-            & Tmemn, ctmsub(1), Tsyst, Agg, Amdst
+            Tmemn, ctmsub(1), Tsyst, Agg, Amdst
       99003 FORMAT(a6, i4, 2(1X, a6), 2A2, a10, a4, 1X, a6, i4, 1X, a6, a2, 3(1X, a4))
       GOTO 300
       !           error - cannot read ext targets line
@@ -589,8 +589,8 @@ END SUBROUTINE gttmrc
 
 
 SUBROUTINE pschem(Msgfl, Messu, Maxopn, Opntab, Opst, Opnd, Svol, Svolno, Tvol, Tvolno, Area, &
-      & Maxmlk, Mslinx, Nmltbs, Mslktb, Maxcnx, Ecount, Sgpnam, Smmnam, Smmsub, Mfct, &
-      & Conv, Transf, Tgpnam, Tmmnam, Tmmsub, Numcon)
+      Maxmlk, Mslinx, Nmltbs, Mslktb, Maxcnx, Ecount, Sgpnam, Smmnam, Smmsub, Mfct, &
+      Conv, Transf, Tgpnam, Tmmnam, Tmmsub, Numcon)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -664,7 +664,7 @@ SUBROUTINE pschem(Msgfl, Messu, Maxopn, Opntab, Opst, Opnd, Svol, Svolno, Tvol, 
    !     REAL         CONV
 
    INTEGER :: bgrp, cnnxn, err, i, i0, i6, key, keynd, mslkfg, sclu, sgrp, snum, sopcod, sttyp, &
-         & tnum, topcod, wcount
+         tnum, topcod, wcount
    CHARACTER(10) :: cconv
    CHARACTER(6) :: chstr, tsvol, ttvol
    CHARACTER(1), DIMENSION(6) :: chstr1
@@ -713,7 +713,7 @@ SUBROUTINE pschem(Msgfl, Messu, Maxopn, Opntab, Opst, Opnd, Svol, Svolno, Tvol, 
             !           process entry
             cnnxn = cnnxn + 1
             READ(ucibf, 99001, ERR=10) Sgpnam(cnnxn), Smmnam(cnnxn), (csmsub(i), i = 1, 2), cconv, &
-                  & Tgpnam(cnnxn), Tmmnam(cnnxn), (ctmsub(i), i = 1, 2)
+                  Tgpnam(cnnxn), Tmmnam(cnnxn), (ctmsub(i), i = 1, 2)
 
             !     + + + INPUT FORMATS + + +
             99001 FORMAT(11X, a6, 1X, a6, 2A2, a10, 20X, a6, 1X, a6, 2A2)
@@ -777,7 +777,7 @@ SUBROUTINE pschem(Msgfl, Messu, Maxopn, Opntab, Opst, Opnd, Svol, Svolno, Tvol, 
          !         generate default connections implied by this schematic entry
          !         from message file
          CALL hrimsi(Msgfl, Area, sttyp, Maxcnx, Sgpnam, Smmnam, Smmsub, Transf, Numcon, Mfct, &
-               & Conv, Tgpnam, Tmmnam, Tmmsub)
+               Conv, Tgpnam, Tmmnam, Tmmsub)
       ELSE
          !         error - invalid entry in schematic block
          chstr = Svol
@@ -797,13 +797,16 @@ END SUBROUTINE pschem
 
 
 SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Ukeyst, Ukeynd, &
-      & Trflag, Mxtstb, Ihmfg, Num, Delt, Unt, Grpn, Nts, Amdcd, Frc, Gapcd, Tabl, Tablr)
+      Trflag, Mxtstb, Ihmfg, Num, Delt, Unt, Grpn, Nts, Amdcd, Frc, Gapcd, Tabl, Tablr)
    USE hspf_crintp_storage, ONLY: &
          ecount => crinv3_ecount, &
          file => crinv3_file, &
          outlev => crinv3_outlev
    USE hspf_crintp_parameters, ONLY: maxttb
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: extkw1, &
+         gapkw1, &
+         syskw1, &
+         amdkw1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -930,7 +933,7 @@ SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Uk
       IF (tssfl/=0) THEN
          !         tssfl available - process entries normally
          CALL tssds(msgfl, messu, tssfl, Memn, Memsb(1), Amdst, Sdatim, Edatim, Volno, Trflag, &
-               & Mxtstb, Num, Delt, Unt, Nts, Amdcd, Frc, Tabl, Tablr)
+               Mxtstb, Num, Delt, Unt, Nts, Amdcd, Frc, Tabl, Tablr)
       ELSE
          !         error - tss file not available, but active reference to tss
          !         dataset encountered in user control input
@@ -943,7 +946,7 @@ SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Uk
       IF (Trflag == 0) THEN
          !         sequential input - process it
          CALL seqds(msgfl, messu, Memn, Memsb(1), Syst, Gapst, Volno, Ukeyst, Ukeynd, Mxtstb, Num, &
-               & Delt, Unt, Nts, Gapcd, Tabl, Tablr)
+               Delt, Unt, Nts, Gapcd, Tabl, Tablr)
       ELSE
          !         sequential output not allowed
          sgrp = 5
@@ -955,8 +958,8 @@ SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Uk
       IF (wdmsfl(Memsb(2))/=0) THEN
          !         wdmsfl is available - process entries
          CALL wdmds(msgfl, messu, wdmsfl(Memsb(2)), Volno, Memn, Memsb, Gapst, GApkw1, Syst, &
-               & SYskw1, AMdkw1, Amdst, Sdatim, Edatim, Trflag, OUtlev, Mxtstb, Ihmfg, ECount, &
-               & Num, Delt, Unt, Nts, Gapcd, Amdcd, Tabl, Tablr)
+               SYskw1, AMdkw1, Amdst, Sdatim, Edatim, Trflag, OUtlev, Mxtstb, Ihmfg, ECount, &
+               Num, Delt, Unt, Nts, Gapcd, Amdcd, Tabl, Tablr)
       ELSE
          !         wdmsfl not available, but active references to wdms
          !         datsets encountered in user control input
@@ -968,7 +971,7 @@ SUBROUTINE extts(Memn, Memsb, Syst, Amdst, Gapst, Sdatim, Edatim, Vol, Volno, Uk
    ELSE IF (n == 4) THEN
       !       dss
       CALL dssds(msgfl, messu, Volno, Gapst, GApkw1, Syst, SYskw1, AMdkw1, Amdst, Sdatim, Edatim, &
-            & Trflag, OUtlev, MAXTTB, ECount, Num, Delt, Unt, Nts, Gapcd, Amdcd, Tabl, Tablr)
+            Trflag, OUtlev, MAXTTB, ECount, Num, Delt, Unt, Nts, Gapcd, Amdcd, Tabl, Tablr)
    ELSE
       !       unknown keyword
       sgrp = 3

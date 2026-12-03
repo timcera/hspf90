@@ -9,7 +9,7 @@ SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
          outlev => crinv3_outlev, &
          relfg => crinv3_relfg
    USE hspf_crintp_parameters, ONLY: mxrow
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: extkw1
    USE hspf_scratch_state, ONLY: &
          scrsiz
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -36,7 +36,7 @@ SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: grp, i0, i1, j, maxrow, messu, mrow, msgfl, opnd, opst, osvrec, osvsz, padvo, &
-         & rowlen, tsgkst, tspkst, width, wknd, wkst
+         rowlen, tsgkst, tspkst, width, wknd, wkst
 
    !  + + + FUNCTIONS + + +
 
@@ -96,14 +96,14 @@ SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
          wknd = OPntab(14, OPno)
 
          CALL target(i0, wkst, wknd, mrow, messu, msgfl, EXtkw1, Runwid, Pgpkey, AVfg, ECount, &
-               & maxrow, RElfg)
+               maxrow, RElfg)
 
          !         consider operation as a target in ext sources block
          wkst = OPntab(9, OPno)
          wknd = OPntab(10, OPno)
 
          CALL target(i1, wkst, wknd, mrow, messu, msgfl, EXtkw1, Runwid, Pgpkey, AVfg, ECount, &
-               & maxrow, RElfg)
+               maxrow, RElfg)
 
          !           release rows occupied by inputs to this operation,
          !           so they can be reused by outputs, as long as no
@@ -122,14 +122,14 @@ SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
          wknd = OPntab(16, OPno)
 
          CALL source(i1, wkst, wknd, mrow, messu, msgfl, EXtkw1, Pgpkey, AVfg, ECount, maxrow, &
-               & RElfg)
+               RElfg)
 
          !         consider this operation as a source in the network block
          wkst = OPntab(11, OPno)
          wknd = OPntab(12, OPno)
 
          CALL source(i0, wkst, wknd, mrow, messu, msgfl, EXtkw1, Pgpkey, AVfg, ECount, maxrow, &
-               & RElfg)
+               RElfg)
 
          !           release rows, as long as no
          !           conditional special actions prevent release
@@ -167,8 +167,7 @@ SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
          !         tell about the pad
          WRITE(messu, 99002) grp, osvsz, width, maxrow, Runwid
          99002 FORMAT(/, " INGROUP NO.", i3, "    OSVSZ=", i5, "    INPAD WIDTH=", i6, &
-               " INTERVALS", &
-               &"    MAXROW=", i5, "  RUNWID=", i5)
+               " INTERVALS", "    MAXROW=", i5, "  RUNWID=", i5)
       END IF
 
    END DO
@@ -388,7 +387,7 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
          opntab => crinv3_opntab, &
          outlev => crinv3_outlev
    USE hspf_crintp_parameters, ONLY: maxopn
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: trnkwl
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -412,7 +411,7 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: grp, i, i1, i2, i3, i4, keynd, keyst, messu, opnd, opst, padvo, width, wknd, wkst1, &
-         & wkst2, wkst3, wkst4
+         wkst2, wkst3, wkst4
 
    !  + + + FUNCTIONS + + +
 
@@ -466,8 +465,8 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
                !             message
                WRITE(messu, 99003)
                99003 FORMAT(/, "     FROM EXTERNAL SOURCES", /, &
-                     &"     TYPE      #  INTERVAL   TRN STR    ", &
-                     &"     MFACT    GROUP   MEMBER  S1  S2   ", /)
+                     "     TYPE      #  INTERVAL   TRN STR    ", &
+                     "     MFACT    GROUP   MEMBER  S1  S2   ", /)
             END IF
 
             wknd = OPntab(10, OPno)
@@ -477,7 +476,7 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
             i4 = 1
 
             CALL osvpro(wkst1, wknd, i1, i2, i3, i4, padvo, width, messu, OUtlev, TRnkwl, MAXOPN, &
-                  & OPntab, MAXOSV, OSv)
+                  OPntab, MAXOSV, OSv)
          END IF
 
          !         process input time series, from network block
@@ -487,8 +486,8 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
                !             message
                WRITE(messu, 99004)
                99004 FORMAT(/, "     FROM OTHER OPERATIONS(NETWORK)", /, &
-                     &"     TYPE      # GROUP   MEMBER  S1  S2 ", &
-                     &"     MFACT    GROUP   MEMBER  S1  S2   ", /)
+                     "     TYPE      # GROUP   MEMBER  S1  S2 ", &
+                     "     MFACT    GROUP   MEMBER  S1  S2   ", /)
             END IF
 
             wknd = OPntab(14, OPno)
@@ -498,7 +497,7 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
             i4 = 2
 
             CALL osvpro(wkst2, wknd, i1, i2, i3, i4, padvo, width, messu, OUtlev, TRnkwl, MAXOPN, &
-                  & OPntab, MAXOSV, OSv)
+                  OPntab, MAXOSV, OSv)
          END IF
 
          !         enhancement to check for missing required input timeseries
@@ -520,8 +519,8 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
                !             message
                WRITE(messu, 99006)
                99006 FORMAT(/, "     TO OTHER OPERATIONS(NETWORK)", /, &
-                     &"     GROUP   MEMBER  S1  S2        MFACT", &
-                     &"  TYPE      # GROUP   MEMBER  S1  S2   ", /)
+                     "     GROUP   MEMBER  S1  S2        MFACT", &
+                     "  TYPE      # GROUP   MEMBER  S1  S2   ", /)
             END IF
 
             wknd = OPntab(12, OPno)
@@ -531,7 +530,7 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
             i4 = 3
 
             CALL osvpro(wkst3, wknd, i1, i2, i3, i4, padvo, width, messu, OUtlev, TRnkwl, MAXOPN, &
-                  & OPntab, MAXOSV, OSv)
+                  OPntab, MAXOSV, OSv)
          END IF
 
          IF (wkst4 > 0) THEN
@@ -539,8 +538,8 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
             IF (OUtlev > 2) THEN
                WRITE(messu, 99007)
                99007 FORMAT(/, "     TO EXTERNAL TARGETS", /, &
-                     &"     GROUP   MEMBER  S1  S2        MFACT", &
-                     &"   TRN STR  TYPE      #  INTERVAL      ", /)
+                     "     GROUP   MEMBER  S1  S2        MFACT", &
+                     "   TRN STR  TYPE      #  INTERVAL      ", /)
             END IF
 
             !           process output time series from the ext targets block
@@ -551,7 +550,7 @@ SUBROUTINE osvfpt(Grpst, Grpnd)
             i4 = 4
 
             CALL osvpro(wkst4, wknd, i1, i2, i3, i4, padvo, width, messu, OUtlev, TRnkwl, MAXOPN, &
-                  & OPntab, MAXOSV, OSv)
+                  OPntab, MAXOSV, OSv)
          END IF
 
          !         write the osv out to osvfl
@@ -564,7 +563,7 @@ END SUBROUTINE osvfpt
 
 
 SUBROUTINE osvpro(Wkst, Wknd, Srtcol, Rowcol, Subcol, Typ, Padvo, Width, Messu, Outlev, Trnkwl, &
-      & Maxopn, Opntab, Maxosv, Osv)
+      Maxopn, Opntab, Maxosv, Osv)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -663,32 +662,29 @@ SUBROUTINE osvpro(Wkst, Wknd, Srtcol, Rowcol, Subcol, Typ, Padvo, Width, Messu, 
             IF (rec(3) < 0) rec(3) = -rec(3)
             trnind = rec(20)
             WRITE(Messu, 99001)(rec(i), i = 1, 3), rec(19), Trnkwl(trnind), omfact, &
-                  & (rec(i), i = 31, 36)
+                  (rec(i), i = 31, 36)
 
             !     + + + OUTPUT FORMATS + + +
             99001 FORMAT(5X, a4, a2, 1X, i4, 5X, i5, 6X, a4, 4X, 1PE10.3, 4X, a4, a2, 2X, a4, a2, &
-                  & 2(1X, i3))
+                  2(1X, i3))
          ELSE IF (Typ == 2) THEN
             j = rec(3)
             WRITE(Messu, 99002)(rec(i), i = 1, 2), Opntab(3, j), (rec(i), i = 5, 10), omfact, &
-                  & (rec(i), i = 31, 36)
+                  (rec(i), i = 31, 36)
             99002 FORMAT(5X, a4, a2, 1X, i4, 1X, a4, a2, 2X, a4, a2, 2(1X, i3), 1X, 1PE10.3, 4X, a4&
-                  , a2, &
-                  & 2X, a4, a2, 2(1X, i3))
+                  , a2, 2X, a4, a2, 2(1X, i3))
          ELSE IF (Typ == 3) THEN
             j = rec(29)
             WRITE(Messu, 99003)(rec(i), i = 5, 10), omfact, (rec(i), i = 27, 28), Opntab(3, j), &
-                  & (rec(i), i = 31, 36)
+                  (rec(i), i = 31, 36)
             99003 FORMAT(5X, a4, a2, 2X, a4, a2, 2(1X, i3), 3X, 1PE10.3, 2X, a4, a2, 1X, i4, 1X, a4&
-                  , a2, &
-                  & 2X, a4, a2, 2(1X, i3))
+                  , a2, 2X, a4, a2, 2(1X, i3))
          ELSE IF (Typ == 4) THEN
             IF (rec(29) < 0) rec(29) = -rec(29)
             trnind = rec(24)
             WRITE(Messu, 99004)(rec(i), i = 5, 10), omfact, Trnkwl(trnind), (rec(i), i = 27, 30)
             99004 FORMAT(5X, a4, a2, 2X, a4, a2, 2(1X, i3), 3X, 1PE10.3, 6X, a4, 2X, a4, a2, 1X, i4&
-                  , 5X, &
-                  & i5)
+                  , 5X, i5)
          END IF
       END IF
 
@@ -821,7 +817,7 @@ END FUNCTION row
 
 
 SUBROUTINE same(Extsfg, Seqcol, Rescol, Chk1, Chk2, Wkst1, Wknd1, Wkst2, Wknd2, Messu, Msgfl, &
-      & Ecount)
+      Ecount)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -866,7 +862,7 @@ SUBROUTINE same(Extsfg, Seqcol, Rescol, Chk1, Chk2, Wkst1, Wknd1, Wkst2, Wknd2, 
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: chkkey, dumkey, findfg, i4, ix, len, mxky, nxtky1, nxtky2, rwfg, sclu, sgrp, wkey, &
-         & wlst
+         wlst
    CHARACTER(4) :: ctmp1, ctmp2
    INTEGER, DIMENSION(50) :: rec1, rec2
 
@@ -1011,7 +1007,7 @@ END SUBROUTINE same
 
 
 SUBROUTINE source(Exttfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Prpkey, Avfg, Ecount, Maxrow, &
-      & Relfg)
+      Relfg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1056,8 +1052,8 @@ SUBROUTINE source(Exttfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Prpkey, Avfg, 
    CHARACTER(4) :: chstr
    CHARACTER(1), DIMENSION(4) :: chstr1
    INTEGER :: i, i0, i17, i18, i2, i4, kwdno, len, mxky, newkey, rwfg, samdcd, schain, sdelt, &
-         & sfrc, sgapcd, snum, soffst, srow, ssnxt, stkind, stnxt, sttran, tamdcd, tchain, &
-         & tdelt, tfrc, tgapcd, tnum, toffst, trow, tsnxt, ttnxt, wkey
+         sfrc, sgapcd, snum, soffst, srow, ssnxt, stkind, stnxt, sttran, tamdcd, tchain, &
+         tdelt, tfrc, tgapcd, tnum, toffst, trow, tsnxt, ttnxt, wkey
    INTEGER, DIMENSION(50) :: rec
    INTEGER, DIMENSION(2) :: sgrpn, smemn, smemsb, svol, tgrpn, tmemn, tmemsb, tvol
    INTEGER, DIMENSION(22) :: sinf, tinf
@@ -1065,16 +1061,16 @@ SUBROUTINE source(Exttfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Prpkey, Avfg, 
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(chstr, chstr1)
    EQUIVALENCE(rec(1), sinf(1)), (rec(1), svol(1)), (rec(3), snum), (rec(4), sdelt), &
-         & (rec(5), sgrpn(1)), (rec(7), smemn(1)), (rec(9), smemsb(1)), (rec(11), soffst), &
-         & (rec(12), samdcd), (rec(13), sgapcd), (rec(14), sfrc), (rec(15), schain), &
-         & (rec(16), stnxt), (rec(17), ssnxt), (rec(18), srow), (rec(23), stkind), &
-         & (rec(24), sttran), (rec(25), a), (rec(26), b)
+         (rec(5), sgrpn(1)), (rec(7), smemn(1)), (rec(9), smemsb(1)), (rec(11), soffst), &
+         (rec(12), samdcd), (rec(13), sgapcd), (rec(14), sfrc), (rec(15), schain), &
+         (rec(16), stnxt), (rec(17), ssnxt), (rec(18), srow), (rec(23), stkind), &
+         (rec(24), sttran), (rec(25), a), (rec(26), b)
    EQUIVALENCE(rec(21), aorig), (rec(22), frac), (rec(45), tsmult)
 
    EQUIVALENCE(rec(27), tinf(1)), (rec(27), tvol(1)), (rec(29), tnum), (rec(30), tdelt), &
-         & (rec(31), tgrpn(1)), (rec(33), tmemn(1)), (rec(35), tmemsb(1)), (rec(37), toffst), &
-         & (rec(38), tamdcd), (rec(39), tgapcd), (rec(40), tfrc), (rec(41), tchain), &
-         & (rec(42), ttnxt), (rec(43), tsnxt), (rec(44), trow)
+         (rec(31), tgrpn(1)), (rec(33), tmemn(1)), (rec(35), tmemsb(1)), (rec(37), toffst), &
+         (rec(38), tamdcd), (rec(39), tgapcd), (rec(40), tfrc), (rec(41), tchain), &
+         (rec(42), ttnxt), (rec(43), tsnxt), (rec(44), trow)
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: chkstr, row
@@ -1133,8 +1129,8 @@ SUBROUTINE source(Exttfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Prpkey, Avfg, 
             !           AORIG is set in PAIRS to WORKFL address 21
             !           FRAC needs to be added for secondary update during run
             CALL tsins(i, tnum, tdelt, srow, toffst, stkind, sttran, i0, a, b, tmemsb, tamdcd, &
-                  & tgapcd, tfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
-                  & tgrpn, tmemn, tmemsb, Prpkey)
+                  tgapcd, tfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
+                  tgrpn, tmemn, tmemsb, Prpkey)
 
             !           flag the row for release - this instruction may be
             !           reversed when network entries are processed
@@ -1158,7 +1154,7 @@ END SUBROUTINE source
 
 
 SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey, Avfg, Ecount, &
-      & Maxrow, Relfg)
+      Maxrow, Relfg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1204,8 +1200,8 @@ SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey
    CHARACTER(4) :: chstr
    CHARACTER(1), DIMENSION(4) :: chstr1
    INTEGER :: i, i0, i1, i2, i2a, i2b, i3, i4, kwdno, len, mxky, newkey, rwfg, samdcd, schain, &
-         & sdelt, sfrc, sgapcd, snum, soffst, srow, ssnxt, stkind, stnxt, sttran, tamdcd, &
-         & tchain, tdelt, tfrc, tgapcd, tnum, toffst, trow, tsnxt, ttnxt, wkey
+         sdelt, sfrc, sgapcd, snum, soffst, srow, ssnxt, stkind, stnxt, sttran, tamdcd, &
+         tchain, tdelt, tfrc, tgapcd, tnum, toffst, trow, tsnxt, ttnxt, wkey
    INTEGER, DIMENSION(50) :: rec
    INTEGER, DIMENSION(2) :: sgrpn, smemn, smemsb, svol, tgrpn, tmemn, tmemsb, tvol
    INTEGER, DIMENSION(22) :: sinf, tinf
@@ -1213,16 +1209,16 @@ SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(chstr, chstr1)
    EQUIVALENCE(rec(1), sinf(1)), (rec(1), svol(1)), (rec(3), snum), (rec(4), sdelt), &
-         & (rec(5), sgrpn(1)), (rec(7), smemn(1)), (rec(9), smemsb(1)), (rec(11), soffst), &
-         & (rec(12), samdcd), (rec(13), sgapcd), (rec(14), sfrc), (rec(15), schain), &
-         & (rec(16), stnxt), (rec(17), ssnxt), (rec(18), srow), (rec(23), stkind), &
-         & (rec(24), sttran), (rec(25), a), (rec(26), b)
+         (rec(5), sgrpn(1)), (rec(7), smemn(1)), (rec(9), smemsb(1)), (rec(11), soffst), &
+         (rec(12), samdcd), (rec(13), sgapcd), (rec(14), sfrc), (rec(15), schain), &
+         (rec(16), stnxt), (rec(17), ssnxt), (rec(18), srow), (rec(23), stkind), &
+         (rec(24), sttran), (rec(25), a), (rec(26), b)
    EQUIVALENCE(rec(21), aorig), (rec(22), frac), (rec(45), tsmult)
 
    EQUIVALENCE(rec(27), tinf(1)), (rec(27), tvol(1)), (rec(29), tnum), (rec(30), tdelt), &
-         & (rec(31), tgrpn(1)), (rec(33), tmemn(1)), (rec(35), tmemsb(1)), (rec(37), toffst), &
-         & (rec(38), tamdcd), (rec(39), tgapcd), (rec(40), tfrc), (rec(41), tchain), &
-         & (rec(42), ttnxt), (rec(43), tsnxt), (rec(44), trow)
+         (rec(31), tgrpn(1)), (rec(33), tmemn(1)), (rec(35), tmemsb(1)), (rec(37), toffst), &
+         (rec(38), tamdcd), (rec(39), tgapcd), (rec(40), tfrc), (rec(41), tchain), &
+         (rec(42), ttnxt), (rec(43), tsnxt), (rec(44), trow)
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: chkstr, row
@@ -1278,8 +1274,8 @@ SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey
                   IF (kwdno/=0) i = 2
                   !               AORIG is set in PAIRS to WORKFL address 21
                   CALL tsins(i, snum, sdelt, srow, soffst, stkind, sttran, i0, 1.0, 0.0, smemsb, &
-                        & samdcd, sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, &
-                        & tvol, tnum, tgrpn, tmemn, tmemsb, Prgkey)
+                        samdcd, sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, &
+                        tvol, tnum, tgrpn, tmemn, tmemsb, Prgkey)
 
                   !               change this, and other references to this source, to
                   !               reflect its new location and, possibly, form
@@ -1329,8 +1325,8 @@ SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey
                IF (kwdno/=0) i = 2
                !             AORIG is set in PAIRS to WORKFL address 21
                CALL tsins(i, snum, sdelt, trow, soffst, stkind, sttran, i0, a, b, smemsb, samdcd, &
-                     & sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
-                     & tgrpn, tmemn, tmemsb, Prgkey)
+                     sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
+                     tgrpn, tmemn, tmemsb, Prgkey)
 
                !             mark the row for later release
                Relfg(trow) = 1
@@ -1347,8 +1343,8 @@ SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey
                IF (kwdno/=0) i = 2
                !             AORIG is set in PAIRS to WORKFL address 21
                CALL tsins(i, snum, sdelt, trow, soffst, stkind, sttran, i1, a, b, smemsb, samdcd, &
-                     & sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
-                     & tgrpn, tmemn, tmemsb, Prgkey)
+                     sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
+                     tgrpn, tmemn, tmemsb, Prgkey)
 
             END IF
 
@@ -1376,16 +1372,16 @@ SUBROUTINE target(Extsfg, Wkst, Wknd, Mrow, Messu, Msgfl, Extkw1, Runwid, Prgkey
             !             values
             !             AORIG is set in PAIRS to WORKFL address 21
             CALL tsins(i3, srow, sdelt, trow, soffst, stkind, sttran, i0, a, b, smemsb, samdcd, &
-                  & sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
-                  & tgrpn, tmemn, tmemsb, Prgkey)
+                  sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
+                  tgrpn, tmemn, tmemsb, Prgkey)
 
          ELSE
             !             target has a row
             !             add source to target
             !             AORIG is set in PAIRS to WORKFL address 21
             CALL tsins(i3, srow, sdelt, trow, soffst, stkind, sttran, i1, a, b, smemsb, samdcd, &
-                  & sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
-                  & tgrpn, tmemn, tmemsb, Prgkey)
+                  sgapcd, sfrc, svol, snum, sgrpn, smemn, smemsb, aorig, frac, tvol, tnum, &
+                  tgrpn, tmemn, tmemsb, Prgkey)
             !               release the source row now
             IF ((stnxt == 0) .AND. (Runwid == 0)) Avfg(srow) = 1
 
@@ -1404,8 +1400,8 @@ END SUBROUTINE target
 
 
 SUBROUTINE tsins(Volume, Num, Deltat, Row, Offset, Stkind, Sttran, Inmode, A, B, Memsb, Amdcd, &
-      & Gapcd, Frc, Svol, Snum, Sgrpn, Smemn, Smemsb, Aorig, Abarea, Tvol, Tnum, Tgrpn, &
-      & Tmemn, Tmemsb, Prkey)
+      Gapcd, Frc, Svol, Snum, Sgrpn, Smemn, Smemsb, Aorig, Abarea, Tvol, Tnum, Tgrpn, &
+      Tmemn, Tmemsb, Prkey)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1669,11 +1665,9 @@ SUBROUTINE wkdmp1(Wkst, Wknd, Messu)
       mxky = 0
       CALL workio(rwfg, len, wkey, rec, mxky)
       WRITE(Messu, 99002) wkey, (rec(j), j = 1, 18), (rec(j), j = 23, 24), a, b, (rec(j), j = 27, &
-            44), &
-            & aorig, frac
+            44), aorig, frac
       99002 FORMAT(" RECORD", i5, /, " ", a4, a2, i3, i4, a4, a2, a4, a2, 2I2, i4, 2I2, i4, 4I3, &
-            2I2, &
-            & 2E10.3, a4, a2, i3, i4, a4, a2, a4, a2, 2I2, i4, 2I2, i4, 4I3, 2E10.3)
+            2I2, 2E10.3, a4, a2, i3, i4, a4, a2, a4, a2, 2I2, i4, 2I2, i4, 4I3, 2E10.3)
       wkey = wkey + 1
    END DO
 

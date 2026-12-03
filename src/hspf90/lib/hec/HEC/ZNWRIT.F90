@@ -1,11 +1,92 @@
 SUBROUTINE znwrit(Ifltab, Cpath, Npath, Nihead, Nchead, Nuhead, Ndata)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdsscz_state
-   USE hec_zdssnz_state
-   USE hec_zdsslz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         kperm, &
+         knrecs, &
+         kfsize, &
+         klwdat, &
+         klwtim, &
+         ktable, &
+         kbnsiz, &
+         kfilew, &
+         kiqual, &
+         klpatl, &
+         kbstat, &
+         kbnpat, &
+         kbpath, &
+         kbainf, &
+         kbnhea, &
+         kbndat, &
+         kbtype, &
+         kblnda, &
+         kbtag, &
+         kiflag, &
+         kicomp, &
+         kbsadd, &
+         kistat, &
+         kinpat, &
+         kipath, &
+         kipass, &
+         kmxprt, &
+         kires, &
+         kiadat, &
+         kilnda, &
+         kindat, &
+         kitype, &
+         kiver, &
+         kiprog, &
+         kidate, &
+         kitime, &
+         kitag, &
+         kiaihe, &
+         kinihe, &
+         kiache, &
+         kinche, &
+         kiauhe, &
+         kinuhe, &
+         kiprec, &
+         kbhash, &
+         kbins, &
+         khused, &
+         kmaxph, &
+         kmaxhc
+   USE hec_zdsscz_state, ONLY: ctime, &
+         cdate, &
+         cprog, &
+         crntag, &
+         ctag
+   USE hec_zdssnz_state, ONLY: &
+         nprogc, &
+         ntagc, &
+         ntag, &
+         npflag, &
+         ndatec, &
+         ntimec, &
+         nperm, &
+         nlbin, &
+         ninfo, &
+         nldata, &
+         icomp, &
+         iqual, &
+         npass
+   USE hec_zdsslz_state, ONLY: lintab
+   USE hec_zdssiz_state, ONLY: &
+         ipbadd, &
+         ipnbin, &
+         info, &
+         ihash, &
+         jpnbin, &
+         nppwrd, &
+         npmwrd, &
+         iploop, &
+         irenam, &
+         irntyp, &
+         ibver, &
+         itype, &
+         iprec
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -51,10 +132,10 @@ SUBROUTINE znwrit(Ifltab, Cpath, Npath, Nihead, Nchead, Nuhead, Ndata)
    !     INTEGER IFLTAB(*)
 
    IF (MLevel >= 12) WRITE(MUnit, 99001) Ifltab(KUnit), Cpath(1:Npath), Nihead, Nchead, Nuhead, &
-         & Ndata
+         Ndata
    99001 FORMAT(/, t10, "-----DSS---Debug: Enter ZNWRIT,  Unit:", i4, /, /, t12, "Pathname: ", a, /&
          , &
-         & t12, "NIHEAD:", i5, ", NCHEAD:", i5, ", NUHEAD:", i5, ", NDATA:", i5)
+         t12, "NIHEAD:", i5, ", NCHEAD:", i5, ", NUHEAD:", i5, ", NDATA:", i5)
 
    Ifltab(KBsadd) = Ifltab(KFsize)
    ctpath = Cpath

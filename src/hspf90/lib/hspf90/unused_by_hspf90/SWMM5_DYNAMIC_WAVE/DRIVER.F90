@@ -72,28 +72,28 @@ SUBROUTINE tongmain
    ! Local variable declarations
    !
    REAL(KIND=REAL64), DIMENSION(NCOND) :: cgeom1 = [4.0, 4.0, 4.5, 4.5, 9.0, 5.5, 6.0, 9.0, 5.0], &
-         & cgeom2 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], &
-         & cgeom3 = [0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 3.0, 0.0], &
-         & cgeom4 = [0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 3.0, 0.0], &
-         & clen = [1800, 2075, 5100, 3500, 4500, 5000, 500, 300, 5000], &
-         & cmann = [0.015, 0.015, 0.015, 0.015, 0.016, 0.0154, 0.015, &
-         & 0.015, 0.034], coff1 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
-         & 0.0, 0.0], coff2 = [0.0, 2.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
-         & 0.0], cq0 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+         cgeom2 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], &
+         cgeom3 = [0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 3.0, 0.0], &
+         cgeom4 = [0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 3.0, 0.0], &
+         clen = [1800, 2075, 5100, 3500, 4500, 5000, 500, 300, 5000], &
+         cmann = [0.015, 0.015, 0.015, 0.015, 0.016, 0.0154, 0.015, &
+         0.015, 0.034], coff1 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
+         0.0, 0.0], coff2 = [0.0, 2.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
+         0.0], cq0 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
    INTEGER :: cnode1, cnode2, j, k, lcopollut, lerrorcode, ln, ltype, messu
    INTEGER, DIMENSION(NCOND) :: cshape = [CIRCULAR, CIRCULAR, CIRCULAR, CIRCULAR, TRAPEZOIDAL, &
-         & CIRCULAR, CIRCULAR, TRAPEZOIDAL, CIRCULAR]
+         CIRCULAR, CIRCULAR, TRAPEZOIDAL, CIRCULAR]
    INTEGER, DIMENSION(5) :: datim
    TYPE(textinflow), TARGET, DIMENSION(NNODE - 1) :: inflows, inflowswq
    LOGICAL :: isok, lsnowflag
    REAL(KIND=REAL64) :: lcdwf, lcofrac
    REAL(KIND=REAL64), DIMENSION(NNODE) :: ndinit = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
          0.0], &
-         & ndmax = [13.4, 16.7, 8.8, 12.5, 42.7, 9.4, 13.5, 18.0, 22.2, &
-         & 0.0], ndsurc = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
-         & 0.0], nelev = [124.6, 118.3, 128.2, 117.5, 112.3, 101.6, &
-         & 111.5, 102.0, 102.8, 89.9], nponda = [0.0, 0.0, 0.0, 0.0, &
-         & 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+         ndmax = [13.4, 16.7, 8.8, 12.5, 42.7, 9.4, 13.5, 18.0, 22.2, &
+         0.0], ndsurc = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, &
+         0.0], nelev = [124.6, 118.3, 128.2, 117.5, 112.3, 101.6, &
+         111.5, 102.0, 102.8, 89.9], nponda = [0.0, 0.0, 0.0, 0.0, &
+         0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
    REAL(KIND=REAL64), DIMENSION(6) :: xc, xn
    REAL(KIND=REAL64), DIMENSION(4) :: xx
    EXTERNAL createobjects, initpointers, node_setparams, setdefaults
@@ -481,20 +481,20 @@ SUBROUTINE tongmain
       WRITE(8, "(1A5,1A15,3A20)") "Node", "Date", "Flow(cfs)", "Depth(ft)", "Volume(ft3)"
    ELSE
       WRITE(8, "(1A5,1A15,4A20)") "Node", "Date", "Flow(cfs)", "Depth(ft)", "Volume(ft3)", &
-            &"Qual(mg/l)"
+            "Qual(mg/l)"
    END IF
 
    DO ln = 1, NNODE
       DO j = 1, OUtputsize
          IF (TSdatetime(j) > 0.0 .OR. ONodes(ln)%oflow(j) > 0.0 .OR. ONodes(ln)%odepth(j) > 0.0 &
                .OR. &
-               & ONodes(ln)%ovolume(j) > 0.0) THEN
+               ONodes(ln)%ovolume(j) > 0.0) THEN
             IF (NObjects(E_POLLUT) == 0) THEN
                WRITE(8, "(1I5,1F15.5,3F20.5)") ln, TSdatetime(j), ONodes(ln)%oflow(j), ONodes(ln) &
-                     & %odepth(j), ONodes(ln)%ovolume(j)
+                     %odepth(j), ONodes(ln)%ovolume(j)
             ELSE
                WRITE(8, "(1I5,1F15.5,4F20.5)") ln, TSdatetime(j), ONodes(ln)%oflow(j), ONodes(ln) &
-                     & %odepth(j), ONodes(ln)%ovolume(j), ONodes(ln)%oqual1(j)
+                     %odepth(j), ONodes(ln)%ovolume(j), ONodes(ln)%oqual1(j)
             END IF
          END IF
       END DO
@@ -504,7 +504,7 @@ SUBROUTINE tongmain
    WRITE(8, "(1A5,3A15)") "Link", "lastDepth", "lastLatFlow", "lastVolume"
    DO ln = 1, NNODE
       WRITE(8, "(1I5,3F15.5)") ln, ONodes(ln)%lastdepth, ONodes(ln)%lastlatflow, ONodes(ln) &
-            & %lastvolume
+            %lastvolume
    END DO
    WRITE(8, *) ""
    WRITE(8, *) "****************************"
@@ -514,33 +514,33 @@ SUBROUTINE tongmain
       WRITE(8, "(1A5,1A15,3A20)") "Link", "Date", "Flow(cfs)", "Depth(ft)", "Volume(ft3)"
    ELSE
       WRITE(8, "(1A5,1A15,4A20)") "Link", "Date", "Flow(cfs)", "Depth(ft)", "Volume(ft3)", &
-            &"Qual(mg/l)"
+            "Qual(mg/l)"
    END IF
    DO ln = 1, NCOND
       DO j = 1, OUtputsize
          IF (TSdatetime(j) > 0 .OR. OLinks(ln)%oflow(j) > 0 .OR. OLinks(ln)%odepth(j) > 0 .OR. &
-               & OLinks(ln)%ovolume(j) > 0) THEN
+               OLinks(ln)%ovolume(j) > 0) THEN
             IF (NObjects(E_POLLUT) == 0) THEN
                WRITE(8, "(1I5,1F15.5,3F20.5)") ln, TSdatetime(j), OLinks(ln)%oflow(j), OLinks(ln) &
-                     & %odepth(j), OLinks(ln)%ovolume(j)
+                     %odepth(j), OLinks(ln)%ovolume(j)
             ELSE
                WRITE(8, "(1I5,1F15.5,4F20.5)") ln, TSdatetime(j), OLinks(ln)%oflow(j), OLinks(ln) &
-                     & %odepth(j), OLinks(ln)%ovolume(j), OLinks(ln)%oqual1(j)
+                     %odepth(j), OLinks(ln)%ovolume(j), OLinks(ln)%oqual1(j)
             END IF
          END IF
       END DO
    END DO
    WRITE(8, *) ""
    WRITE(8, *) "***** More Link Output lastDepth(ft), lastFlow(cfs), lastVolume(ft3)," // &
-         &" lastSetting *****"
+         " lastSetting *****"
    WRITE(8, "(1A5,3A15,1A15)") "Link", "lastDepth", "lastFlow", "lastVolume", "lastSetting"
    DO ln = 1, NCOND
       WRITE(8, "(1I5,3F15.5,1F15.0)") ln, OLinks(ln)%lastdepth, OLinks(ln)%lastflow, OLinks(ln) &
-            & %lastvolume, OLinks(ln)%lastsetting
+            %lastvolume, OLinks(ln)%lastsetting
    END DO
    WRITE(8, *) ""
    WRITE(8, *) &
-         &"***** Conduits Output upstream (q1) & downstream (q2) flows per barrel (cfs) ******"
+         "***** Conduits Output upstream (q1) & downstream (q2) flows per barrel (cfs) ******"
    WRITE(8, "(1A5,2A15)") "Link", "q1", "q2"
    DO ln = 1, NCOND
       IF (ARrlink(j)%datatype == E_CONDUIT) THEN

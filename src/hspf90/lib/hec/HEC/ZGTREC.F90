@@ -3,11 +3,30 @@
 SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
 
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssbz_state
-   USE hec_zdssnz_state
-   USE hec_zdsslz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: nbsize, &
+         kunit, &
+         kmult, &
+         kfsize, &
+         klock, &
+         kmxrec, &
+         key1, &
+         key2, &
+         key3, &
+         khandl
+   USE hec_zdssbz_state, ONLY: mxbuff, &
+         ibuff, &
+         jcrec, &
+         jbunit, &
+         jwrite, &
+         jbuff, &
+         jmxrec, &
+         lsbuff, &
+         lockbf, &
+         nbsize
+   USE hec_zdssnz_state, ONLY: nkey
+   USE hec_zdsslz_state, ONLY: lcofil
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -60,10 +79,10 @@ SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
 
    IF (MLevel >= 14) THEN
       WRITE(MUnit, 99001) ihandl, Jadd, nrec, nword, Narray, Ifltab(KLock), JBuff, Ifltab(KMxrec) &
-            & , Lsaveb
+            , Lsaveb
       99001 FORMAT(t12, "----DSS---Debug:  Enter ZGTREC;  Unit:", i3, /, t16, "Read Address:", i10,&
-            &",  Rec:", i7, ", Word:", i4, ", Size:", i6, /, t16, "Lock:", i2, ",  JBUFF:", i3, &
-            &",  MXREC:", i8, ",  Save Buff:", l2)
+            ",  Rec:", i7, ", Word:", i4, ", Size:", i6, /, t16, "Lock:", i2, ",  JBUFF:", i3, &
+            ",  MXREC:", i8, ",  Save Buff:", l2)
       WRITE(MUnit, 99002) JCrec
       WRITE(MUnit, 99003) JBunit
       WRITE(MUnit, 99004) LSbuff
@@ -166,7 +185,7 @@ SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
       CALL zgetrw(Ifltab(KFsize), irec, iword)
       WRITE(MUnit, 99009) Ifltab(KFsize), irec, iword
       99009 FORMAT(t12, "-----DSS---Debug:  Exit ZGTREC", /, t16, "File Size:", i9, " Words (", i7,&
-            &" Records,", i5, " Words)")
+            " Records,", i5, " Words)")
       WRITE(MUnit, 99002) JCrec
       WRITE(MUnit, 99003) JBunit
       WRITE(MUnit, 99005) JWrite
@@ -177,7 +196,7 @@ SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    !     Bad address
    200 WRITE(MUnit, 99010) Jadd, Ifltab(KFsize)
    99010 FORMAT(///, " ********** DSS ******** ERROR DURING READ", /" ZGTREC, Invalid address:", &
-         & i14, ",  File Size:", i14, /)
+         i14, ",  File Size:", i14, /)
    WRITE(MUnit, 99012) iunit, nrec, nword, Narray, Jadd
 
    jstat = Ifltab(KFsize)
@@ -190,7 +209,7 @@ SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    END IF
    WRITE(MUnit, 99011) Jadd, irec, istat, jstat
    99011 FORMAT(///, " ********* DSS ******** ERROR DURING READ", /, " ZGTREC, ADDRESS:", i9, &
-         &"  RECORD:", i8, "  STATUS:", 8I8)
+         "  RECORD:", i8, "  STATUS:", 8I8)
 
    WRITE(MUnit, 99012) iunit, nrec, nword, Narray, Jadd
 
@@ -198,8 +217,8 @@ SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
 
    400 WRITE(MUnit, 99013) Ifltab(KUnit), NKey, Ifltab(KEy1), Ifltab(KEy2), Ifltab(KEy3)
    99013 FORMAT(///, " ******** DSS: ERROR; IFLTAB HAS BECOME CORRUPT", /, &
-         &"  This is due to a program error (array Overwritten)", /, " UNIT =", i8, &
-         & "  NKEY =", i8, "  KEYS 1, 3, 5 =", 3I8, /, " Note: All keys must equal NKEY", //)
+         "  This is due to a program error (array Overwritten)", /, " UNIT =", i8, &
+         "  NKEY =", i8, "  KEYS 1, 3, 5 =", 3I8, /, " Note: All keys must equal NKEY", //)
 
    i = Ifltab(KEy1)
    CALL zabort(Ifltab, 50, "ZGTREC", i, Ifltab(KEy1), "Corrupt Key")
@@ -207,7 +226,7 @@ SUBROUTINE zgtrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    !     Error on dumping buffer
    500 WRITE(MUnit, 99014) irec, istat, jstat, JCrec
    99014 FORMAT(///, " ********* DSS ********* ERROR ON WRITE REQUEST", /, &
-         &" ROUTINE ZGTREC, RECORD =", i8, "  STATUS =", i8, /, "  Record Buffer: ", 8I9)
+         " ROUTINE ZGTREC, RECORD =", i8, "  STATUS =", i8, /, "  Record Buffer: ", 8I9)
 
    !     WRITE (MUNIT,970) JUNIT, IREC, IWORD, NARRAY
    !970  FORMAT (' UNIT =',I8,' ORIGNAL RECORD =',I8,'  WORD =',I8,/,

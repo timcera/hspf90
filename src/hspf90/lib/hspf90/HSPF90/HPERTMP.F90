@@ -329,7 +329,7 @@ SUBROUTINE pstemp
       reqfg = 2
       tsnam = "AIRTMP"
       CALL hreqts(AIrtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AIrtmp)
+            msecnm, opfgnm, flgval, AIrtmp)
       IF (STfg == 1) AIrts = AIrtmp
       !       air temperatures, in degrees f, are available from section
       !       atemp

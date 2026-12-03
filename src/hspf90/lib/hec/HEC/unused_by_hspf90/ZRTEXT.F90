@@ -65,10 +65,10 @@ SUBROUTINE zrtext(Ifltab, Cpath, Iunit, Iuhead, Kuhead, Nuhead, Lccntl, Nlines, 
    !     If a debug level is on, print out information
    IF (MLevel >= 7) WRITE(MUnit, 99001) Iunit, Kuhead, Lccntl, Cpath(1:npath)
    99001 FORMAT(t5, "----- Enter ZRTEXT  -----", /, t11, "Write to Unit:", i4, &
-         &"  User Header Dimension:", i5, ",  Carriage Control:", l2, /, t11, "Pathname: ", a)
+         "  User Header Dimension:", i5, ",  Carriage Control:", l2, /, t11, "Pathname: ", a)
 
    CALL zreadx(Ifltab, Cpath, nbytes, 1, n, ichead, 0, n, Iuhead, Kuhead, Nuhead, ilbuff, KLBUFF, &
-         & nbuff, 0, lfound)
+         nbuff, 0, lfound)
 
    IF (.NOT.lfound) THEN
       Istat = -1
@@ -80,7 +80,7 @@ SUBROUTINE zrtext(Ifltab, Cpath, Iunit, Iuhead, Kuhead, Nuhead, Lccntl, Nlines, 
 
       IF (MLevel >= 1) WRITE(MUnit, 99002) jtype, Cpath(1:npath)
       99002 FORMAT(/, " *****DSS*** ZRTEXT:  ERROR - Record Not Identified", " as TEXT data.", /, &
-            &" Data Type:", i5, /, " Pathname: ", a)
+            " Data Type:", i5, /, " Pathname: ", a)
       Istat = -2
 
       !     Some day replace this with ZRDBUF!!!!
@@ -89,8 +89,8 @@ SUBROUTINE zrtext(Ifltab, Cpath, Iunit, Iuhead, Kuhead, Nuhead, Lccntl, Nlines, 
       IF (MLevel >= 1) WRITE(MUnit, 99003) Iunit, nbuff, KLBUFF, Cpath(1:npath)
       99003 FORMAT(/, " *****DSS*** ZRTEXT:  ERROR - Insufficient Buffer", " Space to Read" // &
             " Text Data", &
-            & /, " Unit:", i5, ",  Buffer Required", i7, "  Buffer Supplied:", i7, /, &
-            &" Pathname: ", a, /)
+            /, " Unit:", i5, ",  Buffer Required", i7, "  Buffer Supplied:", i7, /, &
+            " Pathname: ", a, /)
       Istat = -3
    ELSE
 
@@ -163,13 +163,13 @@ SUBROUTINE zrtext(Ifltab, Cpath, Iunit, Iuhead, Kuhead, Nuhead, Lccntl, Nlines, 
    100 IF (MLevel >= 7) WRITE(MUnit, 99006) nbuff, nbytes, Nlines, Istat
    99006 FORMAT(t5, "----- Exit ZRTEXT, Number of data values read:", i5, /, t11, &
          "Number Bytes:", &
-         & i6, ",  Number Lines:", i5, ",  Status:", i5)
+         i6, ",  Number Lines:", i5, ",  Status:", i5)
 
    RETURN
 
    200 IF (MLevel >= 1) WRITE(MUnit, 99007) Iunit, jst, Cpath(1:npath)
    99007 FORMAT(/, " *****DSS*** ZRTEXT:  ERROR During Write", /, " Writing to Unit:", i5, &
-         &",  Error:", i5, /, " Pathname: ", a, /)
+         ",  Error:", i5, /, " Pathname: ", a, /)
    Istat = -4
    GOTO 100
    99004 FORMAT(1X, a, a)

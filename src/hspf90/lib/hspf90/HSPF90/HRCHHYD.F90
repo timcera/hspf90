@@ -178,7 +178,7 @@ SUBROUTINE phydr
    CHARACTER(4) :: ctag4
    CHARACTER(8) :: ctag8
    INTEGER :: dd, fg, ftabno, ftbdsn, i, ic, icat, ifound, ig, ix, j, levnd, levst, mm, n, nval, &
-         & oecnt, retcod, rowadd, sclu, sgrp, tbno, tbsb, yy
+         oecnt, retcod, rowadd, sclu, sgrp, tbno, tbsb, yy
    REAL(KIND=REAL64) :: dtmp
    REAL, DIMENSION(MXCUSR * 6) :: rval
    REAL, DIMENSION(100 * 9) :: rvald
@@ -196,7 +196,7 @@ SUBROUTINE phydr
 
    !  + + + EXTERNALS + + +
    EXTERNAL auxil, catsrt, disch, fndrow, ftable, ftbwdm, hsckfl, itable, omsg, omstc, omsti, &
-         & omstr, rtable, shear, tagval, zipd, zipi, zipr
+         omstr, rtable, shear, tagval, zipd, zipi, zipr
 
    !     + + + HISTORY + + +
    !     12/11/2003   JTL   corrected metric GAM from 1000. to 9806.
@@ -1221,16 +1221,16 @@ SUBROUTINE phydr
          !         top width, and hydraulic radius
          !           subroutine DISCH did not find current row
          IF (NOdfv == 0) CALL fndrow(NRows, NCols, RChtab, VOl, RChno, MEssu, MSgfl, sclu, DAtim, &
-               & ROwpt, HYwcnt)
+               ROwpt, HYwcnt)
          rowadd = (ROwpt - 1) * NCols + 1
          CALL auxil(HYdrfg, NCols, RChtab, rowadd, VOl, STcor, LEn, RChno, MEssu, MSgfl, DAtim, &
-               & sclu, AUx1fg, HYecnt, DEp, STage, SArea, AVdep, TWid, HRad)
+               sclu, AUx1fg, HYecnt, DEp, STage, SArea, AVdep, TWid, HRad)
 
          IF (OUtlev > 2) THEN
             !           echo aux1 state variable values
             WRITE(MEssu, 99013)
             99013 FORMAT(/, " AUXILIARY STATE VARIABLES - GROUP 1", /, &
-                  &"        DEP     STAGE     SAREA     ", "AVDEP      TWID      HRAD")
+                  "        DEP     STAGE     SAREA     ", "AVDEP      TWID      HRAD")
             IF (UUnits == 1) THEN
                !             english units
                WRITE(MEssu, 99014)
@@ -1766,10 +1766,10 @@ SUBROUTINE disch(Sclu, Outlev)
 
       !       find corresponding outflow demands
       CALL demand(NCols, RChtab(rowad1), NExits, ODfvfg, ODgtfg, COnvf, COlind, OUtdgt, FUnct, &
-            & MXCAT, NCats, MXEXIT, COtdgt, VOl, DElts, od1, rod1)
+            MXCAT, NCats, MXEXIT, COtdgt, VOl, DElts, od1, rod1)
 
       CALL demand(NCols, RChtab(rowad2), NExits, ODfvfg, ODgtfg, COnvf, COlind, OUtdgt, FUnct, &
-            & MXCAT, NCats, MXEXIT, COtdgt, VOl, DElts, od2, rod2)
+            MXCAT, NCats, MXEXIT, COtdgt, VOl, DElts, od2, rod2)
 
       !       interpolate
       a1 = REAL((v2 - VOl) / (v2 - v1), KIND=KIND(a1))
@@ -1781,7 +1781,7 @@ SUBROUTINE disch(Sclu, Outlev)
    ELSE
       !       no outflow demands have an f(vol) component
       CALL demand(NCols, RChtab, NExits, ODfvfg, ODgtfg, COnvf, COlind, OUtdgt, FUnct, MXCAT, &
-            & NCats, MXEXIT, COtdgt, VOl, DElts, O, RO)
+            NCats, MXEXIT, COtdgt, VOl, DElts, O, RO)
    END IF
 
    IF (NCats >= 1) THEN
@@ -1829,7 +1829,7 @@ SUBROUTINE disch(Sclu, Outlev)
             IF (ix/=IRexit) THEN
                !             normal fvol demand
                CALL catfrc(fo(ix), NCats, CFvol(ix), MXCUSR, CFvolc(1, ix), CFvolp(1, ix), &
-                     & CFvolf(1, ix), coint, cfrac, fco)
+                     CFvolf(1, ix), coint, cfrac, fco)
                DO ic = 1, NCats
                   !               add this to initial gt rate
                   CO(ix, ic) = CO(ix, ic) + fco(ic)
@@ -1917,7 +1917,7 @@ SUBROUTINE ftable(Ftabno, Afact, Vfact, Nrows, Ncols, Rchtab, Vzerpt, Retcod)
    !  + + + LOCAL VARIABLES + + +
    CHARACTER(1) :: cextfg
    INTEGER :: dummy, errfg, extfg, i, i0, ibase, key, keynd, keyst, messu, msgfl, nc, no, nr, &
-         & sclu, sgrp, valset
+         sclu, sgrp, valset
    REAL :: pdepth, pvol
    REAL, DIMENSION(8) :: rval
    REAL, DIMENSION(5) :: rval5
@@ -2223,8 +2223,8 @@ SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vz
    !  + + + LOCAL VARIABLES + + +
    INTEGER, DIMENSION(16) :: acol, alen, tcol, tlen
    INTEGER :: aflds, agrp, aqnu, arecol, aspa, datflg, depcol, dummy, errfg, fstcol, i, i1, lrec, &
-         & lstcol, messu, msgfl, nr, sclu, sgrp, tbcnt, tflds, tgrp, tgrppt, tqnu, volcol, &
-         & wdmsfl
+         lstcol, messu, msgfl, nr, sclu, sgrp, tbcnt, tflds, tgrp, tgrppt, tqnu, volcol, &
+         wdmsfl
    INTEGER, DIMENSION(4) :: anum, tnum
    CHARACTER(1), DIMENSION(16) :: atyp, ttyp
    CHARACTER(1), DIMENSION(2) :: mfid
@@ -2277,7 +2277,7 @@ SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vz
 
       !       check that the table dataset exists and contains table ftabno
       CALL wdtbfx(wdmsfl, Ftbdsn, Ftabno, tabnam, tbcnt, lrec, tgrppt, mfid, tgrp, tqnu, Nrows, &
-            & Retcod)
+            Retcod)
 
       IF (Retcod/=0) THEN
          !         error - dataset does not exist in wdms file, or is not
@@ -2289,7 +2289,7 @@ SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vz
       ELSE
          !         process ftable dataset
          CALL wdtbsp(msgfl, tgrp, tqnu, mtbnam, tflds, ttyp, tlen, tcol, Ncols, tnum, agrp, aqnu, &
-               & aflds, atyp, alen, acol, aspa, anum, Retcod)
+               aflds, atyp, alen, acol, aspa, anum, Retcod)
 
          IF (Retcod/=0) THEN
             !           program bug
@@ -2301,7 +2301,7 @@ SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vz
          ELSE
             !           get table data
             CALL wtbget(wdmsfl, Ftbdsn, tabnam, Ftabno, datflg, i1, Nrows, i1, Ncols, tbrbuf, &
-                  & Retcod)
+                  Retcod)
 
             IF (Retcod/=0) THEN
                !             program bug
@@ -2339,13 +2339,13 @@ SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vz
                         WRITE(messu, 99006)
                         WRITE(messu, 99010)
                         99010 FORMAT("       (ft)   (acres)    (ac-ft)    (ft3/s)", &
-                              &"    (ft3/s)    (ft3/s)")
+                              "    (ft3/s)    (ft3/s)")
                      ELSE IF (Ncols == 7) THEN
                         !                   four discharge columns
                         WRITE(messu, 99007)
                         WRITE(messu, 99011)
                         99011 FORMAT("       (ft)   (acres)    (ac-ft)    (ft3/s)", &
-                              &"    (ft3/s)    (ft3/s)    (ft3/s)")
+                              "    (ft3/s)    (ft3/s)    (ft3/s)")
                      END IF
                   ELSE IF (Uunits == 2) THEN
                      !                 metric units
@@ -2365,13 +2365,13 @@ SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vz
                         WRITE(messu, 99006)
                         WRITE(messu, 99014)
                         99014 FORMAT("        (m)      (ha)      (Mm3)     (m3/s)", &
-                              &"     (m3/s)     (m3/s)")
+                              "     (m3/s)     (m3/s)")
                      ELSE IF (Ncols == 7) THEN
                         !                   four discharge columns
                         WRITE(messu, 99007)
                         WRITE(messu, 99015)
                         99015 FORMAT("        (m)      (ha)      (Mm3)     (m3/s)", &
-                              &"     (m3/s)     (m3/s)     (m3/s)")
+                              "     (m3/s)     (m3/s)     (m3/s)")
                      END IF
                   END IF
                   !               write out ftable values
@@ -2502,7 +2502,7 @@ SUBROUTINE ftbwdm(Ftabno, Ftbdsn, Afact, Vfact, Uunits, Nrows, Ncols, Rchtab, Vz
    99005 FORMAT(/, "      DEPTH      AREA     VOLUME      DISCH", "      DISCH")
    99006 FORMAT(/, "      DEPTH      AREA     VOLUME      DISCH", "      DISCH      DISCH")
    99007 FORMAT(/, "      DEPTH      AREA     VOLUME      DISCH", &
-         &"      DISCH      DISCH      DISCH")
+         "      DISCH      DISCH      DISCH")
 
 END SUBROUTINE ftbwdm
 
@@ -2716,7 +2716,7 @@ SUBROUTINE hydr
 
    !  + + + EXTERNALS + + +
    EXTERNAL auxil, catfrc, catsrt, disch, fndrow, norout, omsg, omstd, omsti, omstr, &
-         & route, shear
+         route, shear
 
    !     + + + HISTORY + + +
    !     2005  BRB added potential et to output summaries
@@ -2786,7 +2786,7 @@ SUBROUTINE hydr
             !           now do actual allocation
             rtmp = REAL(RIrwdl, KIND=KIND(rtmp))
             CALL catfrc(rtmp, NCats, CFvol(IRexit), MXCUSR, CFvolc(1, IRexit), CFvolp(1, IRexit), &
-                  & CFvolf(1, IRexit), CVol, cfrac, cirrwd)
+                  CFvolf(1, IRexit), CVol, cfrac, cirrwd)
          END IF
 
          !         recalculate other state variables needed for interval initial values
@@ -2795,10 +2795,10 @@ SUBROUTINE hydr
          IF (AUx1fg >= 1) THEN
             !           recompute surface area and depth for later calculations
             CALL fndrow(NRows, NCols, RChtab, VOl, RChno, MEssu, MSgfl, sclu, DAtim, ROwpt, &
-                  & HYwcnt)
+                  HYwcnt)
             rowadd = (ROwpt - 1) * NCols + 1
             CALL auxil(HYdrfg, NCols, RChtab, rowadd, VOl, STcor, LEn, RChno, MEssu, MSgfl, DAtim, &
-                  & sclu, AUx1fg, HYecnt, DEp, STage, SArea, AVdep, TWid, HRad)
+                  sclu, AUx1fg, HYecnt, DEp, STage, SArea, AVdep, TWid, HRad)
          END IF
 
          !         set outflow demand for irrigation exit
@@ -2958,7 +2958,7 @@ SUBROUTINE hydr
          volt = volt - VOlev
          !           adjust category volumes
          IF (NCats >= 1) CALL catfrc(VOlev, NCats, CEvap, MXCUSR, CEvapc, CEvapp, CEvapf, cvolt, &
-               & cfrac, cvolev)
+               cfrac, cvolev)
       END IF
 
    ELSE
@@ -3004,71 +3004,73 @@ SUBROUTINE hydr
          !         at least one outflow demand depends on volume
          !         thus, hydraulic routing is required
          CALL route(DAyfg, VConfg, NExits, MXEXIT, COnvfm, DElts, KS, COks, OS, ROs, volt, NRows, &
-               & NCols, RChtab, VZerpt, FActa1, FUnct, MOn, NXtmon, DAy, NDays, ODfvfg, ODgtfg, &
-               & COlind, OUtdgt, COtdgt, RChno, MEssu, MSgfl, sclu, DAtim, MXCAT, NCats, &
-               & MXCUSR, NCogt, COgtc, COgte, CFvol, CFvolc, CFvolp, CFvolf, IRexit, irrdem, &
-               & cirrwd, corels, cvolt, cfrac, COnvf, ROwpt, HYecnt, HYwcnt, VOl, O, RO, OVol, &
-               & ROvol, COrel, CVol, CO, CRo, COvol, CRovol)
+               NCols, RChtab, VZerpt, FActa1, FUnct, MOn, NXtmon, DAy, NDays, ODfvfg, ODgtfg, &
+               COlind, OUtdgt, COtdgt, RChno, MEssu, MSgfl, sclu, DAtim, MXCAT, NCats, &
+               MXCUSR, NCogt, COgtc, COgte, CFvol, CFvolc, CFvolp, CFvolf, IRexit, irrdem, &
+               cirrwd, corels, cvolt, cfrac, COnvf, ROwpt, HYecnt, HYwcnt, VOl, O, RO, OVol, &
+               ROvol, COrel, CVol, CO, CRo, COvol, CRovol)
       ELSE
          !         no outflow demands depend on vol
          CALL norout(volt, KS, COks, OS, ROs, DElts, NExits, MXEXIT, ODgtfg, OUtdgt, COtdgt, &
-               & VZerpt, AUx1fg, NRows, NCols, RChtab, RChno, MEssu, MSgfl, sclu, DAtim, &
-               & NCats, NCogt, COgtc, COgte, IRexit, irrdem, cirrwd, corels, cvolt, cfrac, &
-               & ROwpt, HYwcnt, VOl, O, RO, OVol, ROvol, COrel, CVol, CO, CRo, COvol, CRovol)
+               VZerpt, AUx1fg, NRows, NCols, RChtab, RChno, MEssu, MSgfl, sclu, DAtim, &
+               NCats, NCogt, COgtc, COgte, IRexit, irrdem, cirrwd, corels, cvolt, cfrac, &
+               ROwpt, HYwcnt, VOl, O, RO, OVol, ROvol, COrel, CVol, CO, CRo, COvol, CRovol)
       END IF
 
-   ! SWMM dynamic wave routing algorithm was never finished.  Commented out for
-   ! now.
+      ! SWMM dynamic wave routing algorithm was never finished.  Commented out for
+      ! now.
 
-   ! ELSE IF (HYdrfg == 2) THEN
-   !    !       use new dynamic wave routing algorithm
+      ! ELSE IF (HYdrfg == 2) THEN
+      !    !       use new dynamic wave routing algorithm
 
-   !    DO j = 1, NNode
-   !       !         set input volume to each node
-   !       i = int(NLocin(j))
-   !       IVoldw(j) = 0.0
-   !       IF (i > 0 .AND. i <= NNode) THEN
-   !          IF (IDwfp(i) > 0) IVoldw(j) = PAd(IDwfp(i) + IVl1)
-   !       END IF
-   !       !         if (i.gt.0) then
-   !       !            write(messu,*) 'pad contains ',PAD(IDWFP(I))
-   !       !            write(messu,*) 'pad contains ',PAD(IDWFP(I)+ IVL1)
-   !       !            write(messu,*) 'pad contains ',PAD(IDWFP(I)+ IVL1 +1)
-   !       !          end if
-   !       !          write(messu,*) 'DWROUT:j,ivoldw ',j,ivoldw(j),idwfp(j)
-   !       !          write(messu,*) 'DWROUT: node,previn,invol,idwfp,nlocin ',
-   !       !     1                   j,previn(j),invol(j),IDWFP(J),int(NLOCIN(j))
+      !    DO j = 1, NNode
+      !       !         set input volume to each node
+      !       i = int(NLocin(j))
+      !       IVoldw(j) = 0.0
+      !       IF (i > 0 .AND. i <= NNode) THEN
+      !          IF (IDwfp(i) > 0) IVoldw(j) = PAd(IDwfp(i) + IVl1)
+      !       END IF
+      !       !         if (i.gt.0) then
+      !       !            write(messu,*) 'pad contains ',PAD(IDWFP(I))
+      !       !            write(messu,*) 'pad contains ',PAD(IDWFP(I)+ IVL1)
+      !       !            write(messu,*) 'pad contains ',PAD(IDWFP(I)+ IVL1 +1)
+      !       !          end if
+      !       !          write(messu,*) 'DWROUT:j,ivoldw ',j,ivoldw(j),idwfp(j)
+      !       !          write(messu,*) 'DWROUT: node,previn,invol,idwfp,nlocin ',
+      !       !     1                   j,previn(j),invol(j),IDWFP(J),int(NLOCIN(j))
 
-   !       !         set input concentration to each node
-   !       i = int(NDwqin(j))
-   !       IDwwq(j) = 0.0
-   !       IF (i > 0 .AND. i <= NNode) THEN
-   !          IF (IDwqfp(i) > 0) IDwwq(j) = PAd(IDwqfp(i) + IVl1)
-   !       END IF
-   !    END DO
+      !       !         set input concentration to each node
+      !       i = int(NDwqin(j))
+      !       IDwwq(j) = 0.0
+      !       IF (i > 0 .AND. i <= NNode) THEN
+      !          IF (IDwqfp(i) > 0) IDwwq(j) = PAd(IDwqfp(i) + IVl1)
+      !       END IF
+      !    END DO
 
-   !    !        write(messu,*) 'B4 DWROUT: PREVIN',PREVIN,IDWFP,IVL1
-   !    !        write(messu,*) 'B4 DWROUT: NDINIT',NDINIT
-   !    CALL dwrout(DElts, UUnits, NNode, NCond, DTs, DWunit, OS(1), ROs, volt, IVoldw, IDwwq, MOn, &
-   !          & NXtmon, DAy, NDays, RChno, MEssu, MSgfl, sclu, DAtim, NOdex, CNode1, CNode2, &
-   !          & CShape, NElev, NDmax, NDsurc, NPonda, NLocin, NDwqin, CLenth, CMann, COff1, &
-   !          & COff2, CGeom1, CGeom2, CGeom3, CGeom4, NWeir, WNode1, WNode2, WType, WOff, WCd, &
-   !          & WFlap, WEc, WCd2, WShape, WGeom1, WGeom2, WGeom3, WGeom4, NOrif, ONode1, ONode2, &
-   !          & OType, OOff, OCd, OFlap, ORat, OShape, OGeom1, OGeom2, OGeom3, OGeom4, DWwqfg, &
-   !          & DWwqnm, DWwqun, DWdeca, HYecnt, HYwcnt, NDinit, CQ0, DWhead, PRevin, PRevi2, &
-   !          & PRevwq, PRevw2, NQin, CQic, VOl, O(1), RO, OVol(1), ROvol, ROdwwq)
-   !    IF (DWwqfg > 0) THEN
-   !       !          write(messu,*) 'AF DWROUT: RODWWQ',RODWWQ
-   !    END IF
-   !    !       only uses the first exit, ignore the rest
-   !    O(2) = 0.0
-   !    O(3) = 0.0
-   !    O(4) = 0.0
-   !    O(5) = 0.0
-   !    OVol(2) = 0.0
-   !    OVol(3) = 0.0
-   !    OVol(4) = 0.0
-   !    OVol(5) = 0.0
+      !    !        write(messu,*) 'B4 DWROUT: PREVIN',PREVIN,IDWFP,IVL1
+      !    !        write(messu,*) 'B4 DWROUT: NDINIT',NDINIT
+      !    CALL dwrout(DElts, UUnits, NNode, NCond, DTs, DWunit, OS(1), ROs, volt, IVoldw, IDwwq,
+      ! MOn, &
+      !          & NXtmon, DAy, NDays, RChno, MEssu, MSgfl, sclu, DAtim, NOdex, CNode1, CNode2, &
+      !          & CShape, NElev, NDmax, NDsurc, NPonda, NLocin, NDwqin, CLenth, CMann, COff1, &
+      !          & COff2, CGeom1, CGeom2, CGeom3, CGeom4, NWeir, WNode1, WNode2, WType, WOff, WCd, &
+      !          & WFlap, WEc, WCd2, WShape, WGeom1, WGeom2, WGeom3, WGeom4, NOrif, ONode1, ONode2,
+      ! &
+      !          & OType, OOff, OCd, OFlap, ORat, OShape, OGeom1, OGeom2, OGeom3, OGeom4, DWwqfg, &
+      !          & DWwqnm, DWwqun, DWdeca, HYecnt, HYwcnt, NDinit, CQ0, DWhead, PRevin, PRevi2, &
+      !          & PRevwq, PRevw2, NQin, CQic, VOl, O(1), RO, OVol(1), ROvol, ROdwwq)
+      !    IF (DWwqfg > 0) THEN
+      !       !          write(messu,*) 'AF DWROUT: RODWWQ',RODWWQ
+      !    END IF
+      !    !       only uses the first exit, ignore the rest
+      !    O(2) = 0.0
+      !    O(3) = 0.0
+      !    O(4) = 0.0
+      !    O(5) = 0.0
+      !    OVol(2) = 0.0
+      !    OVol(3) = 0.0
+      !    OVol(4) = 0.0
+      !    OVol(5) = 0.0
    END IF
 
    IF (NCats >= 1) THEN
@@ -3127,7 +3129,7 @@ SUBROUTINE hydr
                   demvol = (cotdgs(fg, ic) * KS + COtdgt(fg, ic) * COks) * DElts
                   !                 there was a deficit
                   IF (demvol > COvol(ix, ic)) CDfvol(ix, ic) = CDfvol(ix, ic) + demvol - &
-                        & COvol(ix, ic)
+                        COvol(ix, ic)
                END IF
             END DO
          END IF
@@ -3139,7 +3141,7 @@ SUBROUTINE hydr
       !       get vol in single precision
       rowadd = (ROwpt - 1) * NCols + 1
       CALL auxil(HYdrfg, NCols, RChtab, rowadd, VOl, STcor, LEn, RChno, MEssu, MSgfl, DAtim, sclu, &
-            & AUx1fg, HYecnt, DEp, STage, SArea, AVdep, TWid, HRad)
+            AUx1fg, HYecnt, DEp, STage, SArea, AVdep, TWid, HRad)
 
       IF (AUx2fg == 1) THEN
          !         calc av velocity and cross section
@@ -3169,7 +3171,7 @@ SUBROUTINE hydr
 
          !           calculate bed shear stress and shear velocity
          IF (AUx3fg == 1) CALL shear(LKfg, AVdep, AVvel, HRad, DB50, AKappa, GAm, GRav, SLope, &
-               & UStar, TAu)
+               UStar, TAu)
       END IF
    END IF
 
@@ -3177,7 +3179,7 @@ END SUBROUTINE hydr
 
 
 SUBROUTINE demand(Ncols, Tabrow, Nexits, Odfvfg, Odgtfg, Convf, Colind, Outdgt, Funct, Mxcat, &
-      & Ncats, Maxex, Corel, Volt, Delts, Od, Rod)
+      Ncats, Maxex, Corel, Volt, Delts, Od, Rod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -3348,8 +3350,8 @@ END SUBROUTINE demand
 
 
 SUBROUTINE catadj(Nexits, Mxcats, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, Fvfg, Cvolt, Cfrac, &
-      & Mxusrc, Cfvol, Cfvolc, Cfvolp, Cfvolf, Ncogt, Cogtc, Cogte, Odgtfg, Corels, &
-      & Oseff, Roseff, Corel)
+      Mxusrc, Cfvol, Cfvolc, Cfvolp, Cfvolf, Ncogt, Cogtc, Cogte, Odgtfg, Corels, &
+      Oseff, Roseff, Corel)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -3475,8 +3477,7 @@ SUBROUTINE catadj(Nexits, Mxcats, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, Fvfg, C
          DO ix = 1, Nexits
             fovol = fos(ix) * Ks * Delts
             CALL catfrc(fovol, Ncats, Cfvol(ix), Mxusrc, Cfvolc(1, ix), Cfvolp(1, ix), Cfvolf(1, ix&
-                  ), &
-                  & cvint, Cfrac, fcov)
+                  ), cvint, Cfrac, fcov)
          END DO
       END IF
 
@@ -3534,8 +3535,8 @@ END SUBROUTINE catadj
 
 
 SUBROUTINE catall(Nexits, Maxex, Oseff, O, Ks, Coks, Delts, Mxcats, Ncats, Cvolt, Corels, Corel, &
-      & Fvfg, Cfvol, Mxusrc, Cfvolc, Cfvolp, Cfvolf, Odgtfg, Ncogt, Cogtc, Cogte, Funct, &
-      & Irexit, Cfrac, Cvol, Co, Cro, Covol, Crovol)
+      Fvfg, Cfvol, Mxusrc, Cfvolc, Cfvolp, Cfvolf, Odgtfg, Ncogt, Cogtc, Cogte, Funct, &
+      Irexit, Cfrac, Cvol, Co, Cro, Covol, Crovol)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -3713,7 +3714,7 @@ SUBROUTINE catall(Nexits, Maxex, Oseff, O, Ks, Coks, Delts, Mxcats, Ncats, Cvolt
             IF (fovol > 0.0) THEN
                !             there is water to allocate
                CALL catfrc(fovol, Ncats, Cfvol(ix), Mxusrc, Cfvolc(1, ix), Cfvolp(1, ix), &
-                     & Cfvolf(1, ix), Cvol, Cfrac, fcovks)
+                     Cfvolf(1, ix), Cvol, Cfrac, fcovks)
             ELSE
                !             no water
                CALL zipr(Ncats, r0, fcovks)
@@ -3724,7 +3725,7 @@ SUBROUTINE catall(Nexits, Maxex, Oseff, O, Ks, Coks, Delts, Mxcats, Ncats, Cvolt
             IF (fovol > 0.0) THEN
                !             there is water to allocate
                CALL catfrc(fovol, Ncats, Cfvol(ix), Mxusrc, Cfvolc(1, ix), Cfvolp(1, ix), &
-                     & Cfvolf(1, ix), Cvol, Cfrac, fcovck)
+                     Cfvolf(1, ix), Cvol, Cfrac, fcovck)
             ELSE
                !             no water
                CALL zipr(Ncats, r0, fcovck)
@@ -3852,9 +3853,9 @@ END SUBROUTINE fndrow
 
 
 SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt, Cotdgt, Vzerpt, &
-      & Aux1fg, Nrows, Ncols, Rchtab, Rchno, Messu, Msgfl, Sclu, Datim, Ncats, Ncogt, &
-      & Cogtc, Cogte, Irexit, Irrdem, Cirrwd, Corels, Cvolt, Cfrac, Rowpt, Hywcnt, Vol, &
-      & O, Ro, Ovol, Rovol, Corel, Cvol, Co, Cro, Covol, Crovol)
+      Aux1fg, Nrows, Ncols, Rchtab, Rchno, Messu, Msgfl, Sclu, Datim, Ncats, Ncogt, &
+      Cogtc, Cogte, Irexit, Irrdem, Cirrwd, Corels, Cvolt, Cfrac, Rowpt, Hywcnt, Vol, &
+      O, Ro, Ovol, Rovol, Corel, Cvol, Co, Cro, Covol, Crovol)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -4003,8 +4004,8 @@ SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt,
    CALL copyr(Nexits, Os, oseff)
    !       categories - see if any categories run out
    IF (Ncats >= 1) CALL catadj(Nexits, MXCAT, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, i0, Cvolt, &
-         & Cfrac, MXCUSR, cdumi, cdumi, cdumi, cdumr, Ncogt, Cogtc, Cogte, &
-         & Odgtfg, Corels, oseff, roseff, Corel)
+         Cfrac, MXCUSR, cdumi, cdumi, cdumi, cdumr, Ncogt, Cogtc, Cogte, &
+         Odgtfg, Corels, oseff, roseff, Corel)
 
    !     find intercept of EQ 4 on VOL axis
    volint = Volt - Ks * roseff * Delts
@@ -4036,7 +4037,7 @@ SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt,
 
       !       find the outflow demands
       CALL demand(Ncols, Rchtab, Nexits, ifive, Odgtfg, r1, rfive, Outdgt, ifive, MXCAT, Ncats, &
-            & MXEXIT, Corel, Volt, Delts, od, rod)
+            MXEXIT, Corel, Volt, Delts, od, rod)
 
       IF (ointsp >= rod) THEN
          !         case 1 -- outflow demands are met in full
@@ -4072,7 +4073,7 @@ SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt,
 
       !         set rchtab row pointer, ready for subroutine auxil
       IF (Aux1fg >= 1) CALL fndrow(Nrows, Ncols, Rchtab, Vol, Rchno, Messu, Msgfl, Sclu, Datim, &
-            & Rowpt, Hywcnt)
+            Rowpt, Hywcnt)
 
       IF ((Irexit >= 1) .AND. (Irrdem > 0.0)) THEN
          !         an irrigation demand was made before routing
@@ -4092,8 +4093,8 @@ SUBROUTINE norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt,
    IF (Ncats >= 1) THEN
       !       allocate outflows among categories
       CALL catall(Nexits, MXEXIT, oseff, O, Ks, Coks, Delts, MXCAT, Ncats, Cvolt, Corels, Corel, &
-            & i0, cdumi, MXCUSR, cdumi, cdumi, cdumr, Odgtfg, Ncogt, Cogtc, Cogte, ifive, &
-            & Irexit, Cfrac, Cvol, Co, Cro, Covol, Crovol)
+            i0, cdumi, MXCUSR, cdumi, cdumi, cdumr, Odgtfg, Ncogt, Cogtc, Cogte, ifive, &
+            Irexit, Cfrac, Cvol, Co, Cro, Covol, Crovol)
 
       IF ((Irexit >= 1) .AND. (Irrdem > 0.0)) THEN
          !         an irrigation demand was made before routing
@@ -4111,11 +4112,11 @@ END SUBROUTINE norout
 
 
 SUBROUTINE route(Dayfg, Vconfg, Nexits, Maxex, Convfm, Delts, Ks, Coks, Os, Ros, Volt, Nrows, &
-      & Ncols, Rchtab, Vzerpt, Facta1, Funct, Mon, Nxtmon, Day, Ndays, Odfvfg, Odgtfg, &
-      & Colind, Outdgt, Cotdgt, Rchno, Messu, Msgfl, Sclu, Datim, Mxcat, Ncats, Mxcusr, &
-      & Ncogt, Cogtc, Cogte, Cfvol, Cfvolc, Cfvolp, Cfvolf, Irexit, Irrdem, Cirrwd, &
-      & Corels, Cvolt, Cfrac, Convf, Rowpt, Hyecnt, Hywcnt, Vol, O, Ro, Ovol, Rovol, &
-      & Corel, Cvol, Co, Cro, Covol, Crovol)
+      Ncols, Rchtab, Vzerpt, Facta1, Funct, Mon, Nxtmon, Day, Ndays, Odfvfg, Odgtfg, &
+      Colind, Outdgt, Cotdgt, Rchno, Messu, Msgfl, Sclu, Datim, Mxcat, Ncats, Mxcusr, &
+      Ncogt, Cogtc, Cogte, Cfvol, Cfvolc, Cfvolp, Cfvolf, Irexit, Irrdem, Cirrwd, &
+      Corels, Cvolt, Cfrac, Convf, Rowpt, Hyecnt, Hywcnt, Vol, O, Ro, Ovol, Rovol, &
+      Corel, Cvol, Co, Cro, Covol, Crovol)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -4307,8 +4308,8 @@ SUBROUTINE route(Dayfg, Vconfg, Nexits, Maxex, Convfm, Delts, Ks, Coks, Os, Ros,
    CALL copyr(Nexits, Os, oseff)
    !       categories - see if any categories run out
    IF (Ncats >= 1) CALL catadj(Nexits, Mxcat, Ncats, Maxex, Cotdgt, Ks, Coks, Delts, i1, Cvolt, &
-         & Cfrac, Mxcusr, Cfvol, Cfvolc, Cfvolp, Cfvolf, Ncogt, Cogtc, Cogte, &
-         & Odgtfg, Corels, oseff, roseff, Corel)
+         Cfrac, Mxcusr, Cfvol, Cfvolc, Cfvolp, Cfvolf, Ncogt, Cogtc, Cogte, &
+         Odgtfg, Corels, oseff, roseff, Corel)
 
    !     find intercept of EQ 4 on VOL axis
    volint = Volt - Ks * roseff * Delts
@@ -4342,14 +4343,14 @@ SUBROUTINE route(Dayfg, Vconfg, Nexits, Maxex, Convfm, Delts, Ks, Coks, Os, Ros,
       !       find outflow demand for zero volume
       rowad = (Vzerpt - 1) * Ncols + 1
       CALL demand(Ncols, Rchtab(rowad), Nexits, Odfvfg, Odgtfg, Convf, Colind, Outdgt, Funct, &
-            & Mxcat, Ncats, MXEXIT, Corel, Volt, Delts, odz, rodz)
+            Mxcat, Ncats, MXEXIT, Corel, Volt, Delts, odz, rodz)
 
       IF (ointsp > rodz) THEN
          !         case 1 -- outflow demands can be met in full
          !         solve simultaneous equations
          CALL solve(Nrows, Ncols, Rchtab, Facta1, oint, Nexits, Odfvfg, Odgtfg, Convf, Colind, &
-               & Outdgt, Funct, Mxcat, Ncats, MXEXIT, Corel, Rchno, Messu, Msgfl, Sclu, Datim, &
-               & Volt, Delts, Rowpt, Hyecnt, Hywcnt, Vol, O, Ro)
+               Outdgt, Funct, Mxcat, Ncats, MXEXIT, Corel, Rchno, Messu, Msgfl, Sclu, Datim, &
+               Volt, Delts, Rowpt, Hyecnt, Hywcnt, Vol, O, Ro)
 
       ELSE
          !         case 2 -- outflow demands cannot be met in full
@@ -4391,8 +4392,8 @@ SUBROUTINE route(Dayfg, Vconfg, Nexits, Maxex, Convfm, Delts, Ks, Coks, Os, Ros,
    IF (Ncats >= 1) THEN
       !       allocate outflows among categories
       CALL catall(Nexits, MXEXIT, oseff, O, Ks, Coks, Delts, Mxcat, Ncats, Cvolt, Corels, Corel, &
-            & i1, Cfvol, Mxcusr, Cfvolc, Cfvolp, Cfvolf, Odgtfg, Ncogt, Cogtc, Cogte, Funct, &
-            & Irexit, Cfrac, Cvol, Co, Cro, Covol, Crovol)
+            i1, Cfvol, Mxcusr, Cfvolc, Cfvolp, Cfvolf, Odgtfg, Ncogt, Cogtc, Cogte, Funct, &
+            Irexit, Cfrac, Cvol, Co, Cro, Covol, Crovol)
 
       IF ((Irexit >= 1) .AND. (Irrdem > 0.0)) THEN
          !         an irrigation demand was made before routing
@@ -4414,8 +4415,8 @@ END SUBROUTINE route
 
 
 SUBROUTINE solve(Nrows, Ncols, Rchtab, Facta1, Oint, Nexits, Odfvfg, Odgtfg, Convf, Colind, &
-      & Outdgt, Funct, Mxcat, Ncats, Maxex, Corel, Rchno, Messu, Msgfl, Sclu, Datim, &
-      & Volt, Delts, Rowpt, Hyecnt, Hywcnt, Vol, O, Ro)
+      Outdgt, Funct, Mxcat, Ncats, Maxex, Corel, Rchno, Messu, Msgfl, Sclu, Datim, &
+      Volt, Delts, Rowpt, Hyecnt, Hywcnt, Vol, O, Ro)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -4525,12 +4526,12 @@ SUBROUTINE solve(Nrows, Ncols, Rchtab, Facta1, Oint, Nexits, Odfvfg, Odgtfg, Con
       rowad1 = (Rowpt - 1) * Ncols + 1
       v1 = Rchtab(rowad1 + 2)
       CALL demand(Ncols, Rchtab(rowad1), Nexits, Odfvfg, Odgtfg, Convf, Colind, Outdgt, Funct, &
-            & Mxcat, Ncats, MXEXIT, Corel, Volt, Delts, od1, rod1)
+            Mxcat, Ncats, MXEXIT, Corel, Volt, Delts, od1, rod1)
 
       rowad2 = (Rowpt) * Ncols + 1
       v2 = Rchtab(rowad2 + 2)
       CALL demand(Ncols, Rchtab(rowad2), Nexits, Odfvfg, Odgtfg, Convf, Colind, Outdgt, Funct, &
-            & Mxcat, Ncats, MXEXIT, Corel, Volt, Delts, od2, rod2)
+            Mxcat, Ncats, MXEXIT, Corel, Volt, Delts, od2, rod2)
 
       !       do a trial solve of the equations
       !       facta1 is evaluated by the run interpreter= 1/(coks*delts)
@@ -4655,7 +4656,7 @@ END SUBROUTINE solve
 
 
 SUBROUTINE auxil(Hydrfg, Ncols, Rchtab, Rowadd, Vol, Stcor, Len, Rchno, Messu, Msgfl, Datim, Sclu, &
-      & Aux1fg, Hyecnt, Dep, Stage, Sarea, Avdep, Twid, Hrad)
+      Aux1fg, Hyecnt, Dep, Stage, Sarea, Avdep, Twid, Hrad)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -5057,7 +5058,7 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: acnt, i, i0, i1, i2, ic, ix, jlen, rlen, tlen, tpos
    REAL :: afacta, l2fact, lfacta, lfactb, pavsec, pavvel, piflx, ppotev, pro, psarea, ptau, &
-         & pustar, pvol, pvols, sfacta, tfacta, vfacta, vfactb, voldif, volin
+         pustar, pvol, pvols, sfacta, tfacta, vfacta, vfactb, voldif, volin
    REAL, DIMENSION(21 + (2 * MXEXIT) + (4 * MXCAT) + (2 * MXCAT * MXEXIT)) :: aprint
    CHARACTER(10), DIMENSION(MXCAT, MXEXIT + 2) :: ccflx
    CHARACTER(10), DIMENSION(3) :: ccflx1, cirflx
@@ -5352,17 +5353,17 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(1) <= Lev) THEN
          WRITE(Printu, 99013)
          99013 FORMAT(/, "   STATE VARIABLES", 18X, "  VOL       DEP     STAGE", &
-               &"     AVDEP      TWID      HRAD     SAREA   OUTFLOW")
+               "     AVDEP      TWID      HRAD     SAREA   OUTFLOW")
          IF (Unitfg == 1) THEN
             !             english units
             WRITE(Printu, 99014)
             99014 FORMAT("     ENTIRE REACH:", 18X, "AC-FT        FT        FT", &
-                  &"        FT        FT        FT     ACRES     FT3/S")
+                  "        FT        FT        FT     ACRES     FT3/S")
          ELSE
             !             metric units
             WRITE(Printu, 99015)
             99015 FORMAT("     ENTIRE REACH:", 18X, "  MM3         M         M", &
-                  &"         M         M         M        HA      M3/S")
+                  "         M         M         M        HA      M3/S")
          END IF
          !           build output buffer
          WRITE(tbuff(tpos:tpos + rlen), 99005) pvol
@@ -5421,17 +5422,17 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(1) <= Lev) THEN
          WRITE(Printu, 99002)
          99002 FORMAT(/, "   STATE VARIABLES", 18X, "  VOL       DEP     STAGE", &
-               &"     AVDEP      TWID      HRAD     SAREA     AVVEL", "    AVSECT")
+               "     AVDEP      TWID      HRAD     SAREA     AVVEL", "    AVSECT")
          IF (Unitfg == 1) THEN
             !               english units
             WRITE(Printu, 99003)
             99003 FORMAT("     ENTIRE REACH:", 18X, "AC-FT        FT        FT", &
-                  &"        FT        FT        FT     ACRES      FT/S", "       FT2")
+                  "        FT        FT        FT     ACRES      FT/S", "       FT2")
          ELSE
             !               metric units
             WRITE(Printu, 99004)
             99004 FORMAT("     ENTIRE REACH:", 18X, "  MM3         M         M", &
-                  &"         M         M         M        HA       M/S", "        M2")
+                  "         M         M         M        HA       M/S", "        M2")
          END IF
          !             build output buffer
          WRITE(tbuff(tpos:tpos + rlen), 99005) pvol
@@ -5551,17 +5552,17 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(1) <= Lev) THEN
          WRITE(Printu, 99010)
          99010 FORMAT(/, "   STATE VARIABLES", 18X, "  VOL       DEP     STAGE", &
-               &"     AVDEP      TWID      HRAD     SAREA     AVVEL", "    AVSECT   OUTFLOW")
+               "     AVDEP      TWID      HRAD     SAREA     AVVEL", "    AVSECT   OUTFLOW")
          IF (Unitfg == 1) THEN
             !               english units
             WRITE(Printu, 99011)
             99011 FORMAT("     ENTIRE REACH:", 18X, "AC-FT        FT        FT", &
-                  &"        FT        FT        FT     ACRES      FT/S", "       FT2     FT3/S")
+                  "        FT        FT        FT     ACRES      FT/S", "       FT2     FT3/S")
          ELSE
             !               metric units
             WRITE(Printu, 99012)
             99012 FORMAT("     ENTIRE REACH:", 18X, "  MM3         M         M", &
-                  &"         M         M         M        HA       M/S", "        M2      M3/S")
+                  "         M         M         M        HA       M/S", "        M2      M3/S")
          END IF
          !             build output buffer
          WRITE(tbuff(tpos:tpos + rlen), 99005) pvol
@@ -5756,22 +5757,21 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
          !         output for each exit
          WRITE(Printu, 99025)
          99025 FORMAT(/, "   FLUXES                           TOTAL    PRECIP", &
-               &"      EVAP     TOTAL    INDIVIDUAL GATE OUTFLOWS")
+               "      EVAP     TOTAL    INDIVIDUAL GATE OUTFLOWS")
 
          WRITE(Printu, 99026)(ix, ix = 1, NExits)
          99026 FORMAT("                                   INFLOW          ", &
-               "      LOSS   OUTFLOW", &
-               & 5I10)
+               "      LOSS   OUTFLOW", 5I10)
          IF (Unitfg == 1) THEN
             !           english units
             WRITE(Printu, 99027)
             99027 FORMAT("     VOLUMES  (AC-FT)                IVOL    PRSUPY", &
-                  &"     VOLEV     ROVOL                OVOL")
+                  "     VOLEV     ROVOL                OVOL")
          ELSE
             !           metric units
             WRITE(Printu, 99028)
             99028 FORMAT("     VOLUMES  (MM3)                  IVOL    PRSUPY", &
-                  &"     VOLEV     ROVOL                OVOL")
+                  "     VOLEV     ROVOL                OVOL")
          END IF
       ELSE
          !         just total output
@@ -5970,7 +5970,7 @@ SUBROUTINE hydprt(Unitfg, Lev, Printu, Binu)
 
    i = 3
    CALL balchk(i, RChno, DAtim, MEssu, Printu, MSgfl, pvols, pvol, volin, voldif, unitid, i1, &
-         & HYwcnt(2))
+         HYwcnt(2))
 
    IF (Binu > 0 .AND. abs(BFlag(1)) <= Lev) THEN
       !       write binary output
@@ -6209,7 +6209,7 @@ SUBROUTINE hydrrp
       DO ic = 1, NCats
          !           volume of water in category
          IF (CVolfp(ic) > 0) PAd(CVolfp(ic) + IVl1) = REAL(CVol(ic), &
-               & KIND=KIND(PAd(CVolfp(ic) + IVl1)))
+               KIND=KIND(PAd(CVolfp(ic) + IVl1)))
          !           rate of outflow from category
          IF (CRofp(ic) > 0) PAd(CRofp(ic) + IVl1) = CRo(ic)
          DO ix = 1, NExits

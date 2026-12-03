@@ -44,7 +44,7 @@ SUBROUTINE fplot(Messfl, Sclu, X, Sz, C, Se, N, Nz, Ilh, Nmdays, Statn, Gdevty, 
    REAL, DIMENSION(MXYRS) :: tmp
    REAL :: xmax, xmin, ymax, ymin, z
    EXTERNAL chrchr, copyi, gettxt, gpcurv, gpdata, gplabl, gplbxb, gpledg, gpncrv, gpscle, gpsize, &
-         & gpvar, gpwcxy, intchr, scalit, zipc
+         gpvar, gpwcxy, intchr, scalit, zipc
    !
    ! End of declarations
    !
@@ -101,12 +101,12 @@ SUBROUTINE fplot(Messfl, Sclu, X, Sz, C, Se, N, Nz, Ilh, Nmdays, Statn, Gdevty, 
    DATA i1, i2, i3, i4, i5, i80, i240, blnk, r0/1, 2, 3, 4, 5, 80, 240, " ", 0.0/
    DATA gcv/6, 6/, gln/0, 1/, gsy/4, 0/, gpt/0, 0/, gcl/1, 1/, l20/20/
    DATA cl/"l", "o", "w", " "/, ch/"h", "i", "g", "h", " "/cf/"f", "l", "o", "w"/, cd/"-", "d", &
-         &"a", "y", " "/
+         "a", "y", " "/
    DATA gbvalf, gtics/4*1, 4*10/
    DATA gsizel, gxpage, gypage, gxphys, gyphys, gxlen, gylen/0.11, 10.0, 8.0, 1.5, 1.5, 7.5, 5.0/
    DATA mc/"J", "a", "n", "F", "e", "b", "M", "a", "r", "A", "p", "r", "M", "a", "y", "J", "u", &
-         &"n", "J", "u", "l", "A", "u", "g", "S", "e", "p", "O", "c", "t", "N", "o", "v", "D", "e",&
-         &"c"/
+         "n", "J", "u", "l", "A", "u", "g", "S", "e", "p", "O", "c", "t", "N", "o", "v", "D", "e",&
+         "c"/
 
    !    + + + OUTPUT FORMATS + + +
    !    (keep in code for general information)

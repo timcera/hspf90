@@ -299,7 +299,7 @@ SUBROUTINE prwmsu(Messfl, Wdmsfl, Sclu)
    !
    CHARACTER(1), DIMENSION(1) :: bk
    INTEGER :: count, dirmax, dirmin, dsctyp, dsnmax, dsnmin, i, i0, i1, i12, idstyp, iflg, im1, j, &
-         & k, l, lincnt, maxln, rind, rrec, sgrp
+         k, l, lincnt, maxln, rind, rrec, sgrp
    CHARACTER(1), DIMENSION(12, 10) :: dsntyp
    CHARACTER(64) :: fname
    INTEGER, DIMENSION(1) :: ival

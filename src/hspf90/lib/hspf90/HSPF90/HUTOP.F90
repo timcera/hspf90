@@ -90,7 +90,7 @@ SUBROUTINE copy(Stivl, Width)
 
       !         special actions are being taken and there is at least one left
       IF (SPafp > 0 .AND. SPafp <= SPaknd) CALL specl(optyp, COpyno, SPaknd, SPopno, DAtim, MEssu, &
-            & msgfl, SPivl, SPout, SPnund, SPafp)
+            msgfl, SPivl, SPout, SPnund, SPafp)
 
       IF (NPt > 0) THEN
          !         copy point-valued time series to osv
@@ -255,7 +255,7 @@ SUBROUTINE mutsin(Stivl, Width)
       IVl1 = IVl1 + 1
       !       increment date/time
       CALL addtim(idelt, NDay, PIvl, pyrend, DAtim, PIvlno, NDays, dum1, dum2, dum3, dum4, dum5, &
-            & dum6)
+            dum6)
 
       !       get date/time to external format
       CALL exdate(DAtim, exdat)
@@ -290,18 +290,17 @@ SUBROUTINE mutsin(Stivl, Width)
 
       !         check date
       400 IF (exdat(1) == seqdat(1) .AND. exdat(2) == seqdat(2) .AND. exdat(3) == seqdat(3) .AND. &
-            exdat(4) &
-            & == seqdat(4) .AND. exdat(5) == seqdat(5)) THEN
+            exdat(4) == seqdat(4) .AND. exdat(5) == seqdat(5)) THEN
          !           dates are equal
          chkdat = 0
       ELSE IF (exdat(1) < seqdat(1) .OR. (exdat(1) == seqdat(1) .AND. exdat(2) < seqdat(2)) .OR. &
-               & (exdat(1) == seqdat(1) .AND. exdat(2) == seqdat(2) .AND. exdat(3) < seqdat(3)) &
+               (exdat(1) == seqdat(1) .AND. exdat(2) == seqdat(2) .AND. exdat(3) < seqdat(3)) &
                .OR. &
-               & (exdat(1) == seqdat(1) .AND. exdat(2) == seqdat(2) .AND. exdat(3) == seqdat(3) &
+               (exdat(1) == seqdat(1) .AND. exdat(2) == seqdat(2) .AND. exdat(3) == seqdat(3) &
                .AND. &
-               & exdat(4) < seqdat(4)) .OR. (exdat(1) == seqdat(1) .AND. exdat(2) == seqdat(2) &
+               exdat(4) < seqdat(4)) .OR. (exdat(1) == seqdat(1) .AND. exdat(2) == seqdat(2) &
                .AND. &
-               & exdat(3) == seqdat(3) .AND. exdat(4) == seqdat(4) .AND. exdat(5) < seqdat(5))) THEN
+               exdat(3) == seqdat(3) .AND. exdat(4) == seqdat(4) .AND. exdat(5) < seqdat(5))) THEN
          !           date from file is greater than internal one
          chkdat = 1
       ELSE
@@ -462,7 +461,7 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
       IVl1 = IVl1 + 1
       !       increment time and set time-related flags
       CALL addtim(idelt, NDay, dpivl, PYrend, DAtim, PIvlno, NDays, NXtmon, HRfg, DAyfg, EDayfg, &
-            & EMonfg, EPyrfg)
+            EMonfg, EPyrfg)
 
       IF (IFp >= 1) THEN
          !         get and linearly transform the data
@@ -500,7 +499,7 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
             ndate = 3
             nrows = 24
             CALL shdisp(HRspan, DAspan, ndate, nrows, FIle1, TItle, DAtim, PDelt, TRan, NIvl, &
-                  & TRncod, FMt1, STval, THrsh1, DAta)
+                  TRncod, FMt1, STval, THrsh1, DAta)
          END IF
 
          IF (EMonfg == 1) THEN
@@ -509,7 +508,7 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
                ndate = 2
                nrows = NDays
                CALL shdisp(DAspan, MNspan, ndate, nrows, FIle1, TItle, DAtim, PDelt, TRan, NIvl, &
-                     & TRncod, FMt1, STval, THrsh1, DAta)
+                     TRncod, FMt1, STval, THrsh1, DAta)
             END IF
 
             IF (EPyrfg == 1) THEN
@@ -517,7 +516,7 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
                IF (PYrfg == 1) THEN
                   ndate = 2
                   CALL yrdisp(ndate, FIle2, TItle, DAtim, TRan, TRncod, PYrend, FMt2, FMt3, FMt4, &
-                        & FMt5, STval, MOnths, NDay, BLankr, DYval)
+                        FMt5, STval, MOnths, NDay, BLankr, DYval)
                END IF
             END IF
          END IF
@@ -532,13 +531,13 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
                ndate = 3
                nrows = 24
                CALL shdisp(HRspan, DAspan, ndate, nrows, FIle1, TItle, DAtim, PDelt, TRan, NIvl, &
-                     & TRncod, FMt1, STval, THrsh1, DAta)
+                     TRncod, FMt1, STval, THrsh1, DAta)
             END IF
          ELSE IF (EMonfg/=1) THEN
             ndate = 2
             nrows = NDays
             CALL shdisp(DAspan, MNspan, ndate, nrows, FIle1, TItle, DAtim, PDelt, TRan, NIvl, &
-                  & TRncod, FMt1, STval, THrsh1, DAta)
+                  TRncod, FMt1, STval, THrsh1, DAta)
          END IF
       END IF
 
@@ -546,7 +545,7 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
          IF (EPyrfg/=1) THEN
             ndate = 2
             CALL yrdisp(ndate, FIle2, TItle, DAtim, TRan, TRncod, PYrend, FMt2, FMt3, FMt4, FMt5, &
-                  & STval, MOnths, NDay, BLankr, DYval)
+                  STval, MOnths, NDay, BLankr, DYval)
          END IF
       END IF
    END IF
@@ -555,7 +554,7 @@ END SUBROUTINE hdispl
 
 
 SUBROUTINE shdisp(Span1, Span2, Ndate, Nrows, File1, Title, Datim, Pdelt, Tran, Nivl, Trncod, &
-      & Fmt1, Stval, Thrsh1, Data)
+      Fmt1, Stval, Thrsh1, Data)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -826,7 +825,7 @@ END SUBROUTINE trans
 !     4.2(13).3
 
 SUBROUTINE yrdisp(Ndate, File2, Title, Datim, Tran, Trncod, Pyrend, Fmt2, Fmt3, Fmt4, Fmt5, Stval, &
-      & Months, Nday, Blankr, Dyval)
+      Months, Nday, Blankr, Dyval)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1071,7 +1070,7 @@ SUBROUTINE gener(Stivl, Width)
 
       !         special actions are being taken and there is at least one left
       IF (SPafp > 0 .AND. SPafp <= SPaknd) CALL specl(optyp, GEnrno, SPaknd, SPopno, DAtim, MEssu, &
-            & MSgfl, SPivl, SPout, SPnund, SPafp)
+            MSgfl, SPivl, SPout, SPnund, SPafp)
 
       IF (OPcode == 24) THEN
          !         no input timeseries required
@@ -1141,16 +1140,16 @@ SUBROUTINE gener(Stivl, Width)
                result(its) = aint(valone(its))
                !               if (result.ne.VALONE.and.VALONE.gt.0)
                !    $            result= result+ 1
-               IF ((abs(result(its) - valone(its))) > 1.0E-5 .AND. valone(its) > 0.0) result(its) &
-                     & = result(its) + 1.0
+               IF ((abs(result(its) - valone(its))) > 1.0E-5 .AND. valone(its) > 0.0) &
+                     result(its) = result(its) + 1.0
                GOTO 20
             CASE (5)
                !             case 5: c= floor(a)
                result(its) = aint(valone(its))
                !               if (result.ne.VALONE.and.VALONE.lt.0)
                !    $            result= result- 1
-               IF ((abs(result(its) - valone(its))) > 1.0E-5 .AND. valone(its) < 0.0) result(its) &
-                     & = result(its) - 1.0
+               IF ((abs(result(its) - valone(its))) > 1.0E-5 .AND. valone(its) < 0.0) &
+                     result(its) = result(its) - 1.0
                GOTO 20
             CASE (6)
                !             case 6: c= ln(a)
@@ -1233,7 +1232,7 @@ SUBROUTINE gener(Stivl, Width)
                !               if (VALONE.ne.0.0.or.VALTWO.gt.0.0)
                !    $            result=VALONE**VALTWO
                IF ((abs(valone(its))) > 0.0 .OR. valtwo(its) > 0.0) result(its) = valone(its) &
-                     & **valtwo(its)
+                     **valtwo(its)
                GOTO 20
             CASE (23)
                !             case 23: c= cumulative departure of a below b
@@ -1428,7 +1427,7 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: dum1, dum2, dum3, dum4, emonfg, epyrfg, errflg, i, idelt, n, nblnk, nc, pdelt, &
-         & pltnow, sclu, sgrp, trncod
+         pltnow, sclu, sgrp, trncod
    REAL(KIND=REAL64) :: dyfrac, jtime
    INTEGER, DIMENSION(6) :: exdat
    REAL :: valnow
@@ -1525,9 +1524,9 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
 
          !     + + + OUTPUT FORMATS + + +
          99001 FORMAT(a4, 1X, "HSPF FILE FOR DRIVING SEPARATE PLOT PROGRAM", /, a4, 1X, &
-               &"Time interval:", i5, " mins", 10X, "Last month in printout year:", i3, /, a4, &
-               & 1X, "No. of curves plotted:  Point-valued:", i3, "   Mean-valued:", i3, &
-               &"   Total", i3)
+               "Time interval:", i5, " mins", 10X, "Last month in printout year:", i3, /, a4, &
+               1X, "No. of curves plotted:  Point-valued:", i3, "   Mean-valued:", i3, &
+               "   Total", i3)
 
          IF (PIvl > 0) THEN
             !           normal plot file
@@ -1544,16 +1543,15 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
          END IF
 
          WRITE(PLotfl, 99005) COde, TItle, COde, YLabl, COde, YMin, THresh, COde, YMax, COde, &
-               & IVlin
+               IVlin
          99005 FORMAT(a4, 1X, "Plot title:   ", 10A4, /, a4, 1X, "Y-axis label: ", 5A4, /, a4, 1X, &
-               &"Scale info:  Ymin: ", g12.5, 10X, " Threshold:", g12.5, /, a4, 1X, &
-               &"             Ymax: ", g12.5, /, a4, 1X, "             Time: ", g12.5, &
-               &" intervals/inch")
+               "Scale info:  Ymin: ", g12.5, 10X, " Threshold:", g12.5, /, a4, 1X, &
+               "             Ymax: ", g12.5, /, a4, 1X, "             Time: ", g12.5, &
+               " intervals/inch")
 
          WRITE(PLotfl, 99006) COde, COde
          99006 FORMAT(a4, 1X, "Data for each curve (Point-valued first,", " then mean-valued):", /,&
-               a4, &
-               & 1X, "Label                   LINTYP     INTEQ", &
+               a4, 1X, "Label                   LINTYP     INTEQ", &
                "    COLCOD      TRAN   TRANCOD")
          DO n = 1, NCurv
             WRITE(PLotfl, 99007) COde, (CUvdat(i, n), i = 1, 9)
@@ -1571,7 +1569,7 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
          !         write heading that goes immed above time series data
          WRITE(PLotfl, 99009) COde, COde, COde, COde
          99009 FORMAT(a4, 1X, "Time series (pt-valued, then mean-valued):", /, a4, /, a4, 1X, &
-               &"Date/time                      Values", /, a4)
+               "Date/time                      Values", /, a4)
 
          !         handle the initial points
 
@@ -1667,11 +1665,11 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
 
       !         special actions are being taken and there is at least one left
       IF ((SPafp > 0) .AND. (SPafp <= SPaknd)) CALL specl(optyp, PLtno, SPaknd, SPopno, DAtim, &
-            & MEssu, MSgfl, SPivl, SPout, SPnund, SPafp)
+            MEssu, MSgfl, SPivl, SPout, SPnund, SPafp)
 
       !       increment date/time
       CALL addtim(idelt, NDay, PIvltm, PYrend, DAtim, PIvlno, NDays, dum1, dum2, dum3, dum4, &
-            & emonfg, epyrfg)
+            emonfg, epyrfg)
 
       IF (TYpefg >= 2) THEN
          !         dtsf or ptsf - need modified julian date

@@ -11,7 +11,7 @@ SUBROUTINE wdplot(Messfl, Wdmsfl)
    ! Local variable declarations
    !
    INTEGER :: cmptyp, fe, i, i1, iclos, inpfg, iwait, resp, retcod, sclu, sgrp, wndchk, wndflg, &
-         & wndopn, wsid
+         wndopn, wsid
    INTEGER, DIMENSION(7) :: ic
    CHARACTER(8), DIMENSION(2) :: pthnam
    EXTERNAL anprgt, gclks, gpopen, pdnplt, pltone, prntxt, proplt, pstupw, qresp, wdpinp, zipi
@@ -50,10 +50,10 @@ SUBROUTINE wdplot(Messfl, Wdmsfl)
 
    99001 FORMAT(23X, "                       wsid =", i6, /, 23X, &
          "                      iclos =", &
-         & i6, /, 23X, "                      iwait =", i6)
+         i6, /, 23X, "                      iwait =", i6)
    99002 FORMAT(23X, "                     wndflg =", i6, /, 23X, &
          "                     wndchk =", &
-         & i6, /, 23X, "                     wndopn =", i6)
+         i6, /, 23X, "                     wndopn =", i6)
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -170,14 +170,14 @@ SUBROUTINE wdpinp(Messfl, Sclu, Wdmsfl, Inpfg)
    ! Local variable declarations
    !
    INTEGER :: blnks, devcod, dmax, i, ind, j, mxcrv, namlen, ncrv, nvar, ptype, resp, retc, sgrp, &
-         & varmax
+         varmax
    INTEGER, DIMENSION(DSNMAX), SAVE :: dsn
    INTEGER, SAVE :: dsncnt, i13, i6, lptype
    INTEGER, EXTERNAL :: lenstr
    CHARACTER(1), DIMENSION(13, MAXVAR), SAVE :: sanam
    CHARACTER(1), DIMENSION(13, MAXVAR) :: varnam
    EXTERNAL anprgt, chrchr, chrdel, ggncrv, gpdvcd, gpinit, prntxt, qresp, wdatrb, wdpini, wdtime, &
-         & wdxypl
+         wdxypl
    !
    ! End of declarations
    !
@@ -305,7 +305,7 @@ SUBROUTINE wdtime(Messfl, Sclu, Wdmsfl, Ptype, Mxcrv, Dsn, Retc)
    INTEGER, DIMENSION(6) :: edatim, sdatim
    REAL, DIMENSION(BUFMAX) :: yx
    EXTERNAL gpdatr, gpncrv, gptime, pmxcnw, prntxt, q1edit, q1init, qgeti, qseti, wdpcdt, wdpstm, &
-         & wdptdt, zipi, zstcma
+         wdptdt, zipi, zstcma
    !
    ! End of declarations
    !
@@ -366,7 +366,7 @@ SUBROUTINE wdtime(Messfl, Sclu, Wdmsfl, Ptype, Mxcrv, Dsn, Retc)
          IF (retcod == 0) THEN
             !           get time period, time step/units
             CALL wdpstm(Messfl, Sclu, Wdmsfl, nvar, Dsn, ncrv, sdatim, edatim, tstep, tunits, &
-                  & dtran, retcod)
+                  dtran, retcod)
             IF (retcod == 0) THEN
                !             number of curves and variables
                CALL gpncrv(ncrv, nvar)
@@ -401,7 +401,7 @@ SUBROUTINE wdtime(Messfl, Sclu, Wdmsfl, Ptype, Mxcrv, Dsn, Retc)
             i1 = 1
             CALL pmxcnw(Messfl, Sclu, sgrp, i1, i1, i1, i)
             CALL wdptdt(Wdmsfl, nvar, Dsn, sdatim, edatim, tstep, tunits, dtran, BUFMAX, yx, &
-                  & bufpos, retcod)
+                  bufpos, retcod)
             IF (retcod == 0) THEN
                !         put retrieved data in common block
                ipos = 1
@@ -453,7 +453,7 @@ SUBROUTINE wdxypl(Messfl, Sclu, Wdmsfl, Ptype, Varmax, Dsn, Retc)
    INTEGER, DIMENSION(MAXCRV) :: tstep, tunits
    REAL, DIMENSION(BUFMAX) :: yx
    EXTERNAL gpdatr, gpncrv, pmxcnw, prntxt, q1edit, q1init, qgeti, qseti, wdpcdt, wdpstx, wdptdx, &
-         & zipi, zstcma
+         zipi, zstcma
    !
    ! End of declarations
    !
@@ -515,7 +515,7 @@ SUBROUTINE wdxypl(Messfl, Sclu, Wdmsfl, Ptype, Varmax, Dsn, Retc)
          IF (retcod == 0) THEN
             !           get time period, time steps and units
             CALL wdpstx(Messfl, Sclu, Wdmsfl, nvar, Dsn, ncrv, sdatim, edatim, tstep, tunits, &
-                  & dtran, retcod)
+                  dtran, retcod)
             !             put number of curves and variables
             IF (retcod == 0) CALL gpncrv(ncrv, nvar)
          END IF
@@ -544,7 +544,7 @@ SUBROUTINE wdxypl(Messfl, Sclu, Wdmsfl, Ptype, Varmax, Dsn, Retc)
             i1 = 1
             CALL pmxcnw(Messfl, Sclu, sgrp, i1, i1, i1, i)
             CALL wdptdx(Wdmsfl, nvar, ncrv, Dsn, sdatim, edatim, tstep, tunits, dtran, BUFMAX, yx, &
-                  & bufpos, retcod)
+                  bufpos, retcod)
             IF (retcod == 0) THEN
                !         put in common block
                ipos = 1
@@ -593,7 +593,7 @@ SUBROUTINE wdatrb(Messfl, Sclu, Wdmsfl, Dmax, Varmax, Dsn, Dsncnt, Sanam, Retc)
    CHARACTER(1) :: blnk
    INTEGER, DIMENSION(2, TSMAX) :: bufpos
    INTEGER :: cnum, i, i0, i1, i6, i7, inum, ipos, iret, j, mxline, n, ncrv, nrow, nv, nvar, &
-         & previd, retcod, rnum, scflag, scinit, sgrp, wrtflg
+         previd, retcod, rnum, scflag, scinit, sgrp, wrtflg
    INTEGER, DIMENSION(6, 3, 5) :: cval
    INTEGER, DIMENSION(5) :: ival, optx, opty, rowarr
    CHARACTER(8) :: pthnam
@@ -604,7 +604,7 @@ SUBROUTINE wdatrb(Messfl, Sclu, Wdmsfl, Dmax, Varmax, Dsn, Dsncnt, Sanam, Retc)
    INTEGER, DIMENSION(TSMAX) :: which
    REAL, DIMENSION(BUFMAX) :: yx
    EXTERNAL chkatr, chrchr, gpdatr, gpncrv, gpvwch, gpwcxy, pmxtxi, pmxtxt, prntxt, prwmse, &
-         & qrescx, wdpadt, zgtret, zipc, zipi, zstcma
+         qrescx, wdpadt, zgtret, zipc, zipi, zstcma
    !
    ! End of declarations
    !
@@ -698,12 +698,12 @@ SUBROUTINE wdatrb(Messfl, Sclu, Wdmsfl, Dmax, Varmax, Dsn, Dsncnt, Sanam, Retc)
          END DO
          !         check attributes specified by user
          CALL chkatr(Messfl, Sclu, nrow, cval, tbuff, Varmax, Sanam, opty, optx, saind, satyp, &
-               & salen, rowarr, ncrv, nvar, retcod)
+               salen, rowarr, ncrv, nvar, retcod)
          scinit = retcod
          !           get the data values
          IF (nvar > 0) CALL wdpadt(Messfl, Sclu, Wdmsfl, saind, satyp, salen, BUFMAX, Dsncnt, Dsn, &
-               & opty, optx, rowarr, nvar, ncrv, scinit, Sanam, yx, bufpos, &
-               & which, wchvr)
+               opty, optx, rowarr, nvar, ncrv, scinit, Sanam, yx, bufpos, &
+               which, wchvr)
 
          IF (scinit < 0) THEN
             !           had some problems
@@ -757,7 +757,7 @@ END SUBROUTINE wdatrb
 
 
 SUBROUTINE chkatr(Messfl, Sclu, Nrow, Cval, Tbuff, Varmax, Sanam, Opty, Optx, Saind, Satyp, Salen, &
-      & Rowarr, Ncrv, Nvar, Retcod)
+      Rowarr, Ncrv, Nvar, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -782,7 +782,7 @@ SUBROUTINE chkatr(Messfl, Sclu, Nrow, Cval, Tbuff, Varmax, Sanam, Opty, Optx, Sa
    ! Local variable declarations
    !
    INTEGER :: atrln1, atrln2, crvnum, i, i0, i6, ind1, ind2, ind3, ind4, init, inum, mxline, &
-         & salen1, salen2, salen3, salen4, satyp1, satyp2, satyp3, satyp4, sgrp, wrtflg
+         salen1, salen2, salen3, salen4, satyp1, satyp2, satyp3, satyp4, sgrp, wrtflg
    CHARACTER(1) :: blnk
    INTEGER, EXTERNAL :: lenstr
    EXTERNAL chkatx, chrchr, pmxtxi, zipc, zipi
@@ -1085,7 +1085,7 @@ END SUBROUTINE wdpcdt
 
 
 SUBROUTINE wdpstn(Messfl, Sclu, Wdmsfl, Ptype, Nvar, Dsn, Bufmax, Sdatim, Edatim, Ts, Tu, Dtran, &
-      & Ncrv, Retcod)
+      Ncrv, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1112,7 +1112,7 @@ SUBROUTINE wdpstn(Messfl, Sclu, Wdmsfl, Ptype, Nvar, Dsn, Bufmax, Sdatim, Edatim
    CHARACTER(1) :: blnk
    CHARACTER(1), DIMENSION(160) :: buff
    INTEGER :: corm, flag, i, i0, i1, i6, ic, ii, ilen, init, iret, iwrt, j, lpth, npts, retc, &
-         & saind, sgrp, totpts
+         saind, sgrp, totpts
    INTEGER, DIMENSION(10, 3) :: cval
    REAL(KIND=REAL64), DIMENSION(1) :: ddum
    INTEGER, DIMENSION(2) :: inum
@@ -1120,7 +1120,7 @@ SUBROUTINE wdpstn(Messfl, Sclu, Wdmsfl, Ptype, Nvar, Dsn, Bufmax, Sdatim, Edatim
    CHARACTER(8), DIMENSION(2) :: pthnam
    REAL, DIMENSION(1) :: rdum
    EXTERNAL copyi, pmxtxi, qrescz, qresp, timdif, wdbsgi, wtdate, zgtret, zipc, zipi, zmnsst, &
-         & zwnsop
+         zwnsop
    !
    ! End of declarations
    !
@@ -1235,7 +1235,7 @@ SUBROUTINE wdpstn(Messfl, Sclu, Wdmsfl, Ptype, Nvar, Dsn, Bufmax, Sdatim, Edatim
          ilen = 20 * Ncrv + 60
          CALL zipc(ilen, blnk, buff)
          CALL qrescz(Messfl, Sclu, sgrp, ii, i1, i1, ic, i1, i1, ilen, ival, rdum, ddum, cval, &
-               & buff)
+               buff)
          !         get user exit command value
          CALL zgtret(iret)
          IF (iret == 1) THEN
@@ -1391,7 +1391,7 @@ END SUBROUTINE wdptdt
 
 
 SUBROUTINE wdptdx(Wdmsfl, Nvar, Ncrv, Dsn, Sdatim, Edatim, Ts, Tu, Dtran, Bufmax, Yx, Bufpos, &
-      & Retcod)
+      Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1491,7 +1491,7 @@ END SUBROUTINE wdptdx
 
 
 SUBROUTINE wdpadt(Messfl, Sclu, Wdmsfl, Saind, Satyp, Salen, Bufmax, Dsncnt, Dsn, Opty, Optx, &
-      & Rowarr, Nvar, Ncrv, Init, Sanam, Yx, Bufpos, Which, Wchvr)
+      Rowarr, Nvar, Ncrv, Init, Sanam, Yx, Bufpos, Which, Wchvr)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1588,7 +1588,7 @@ SUBROUTINE wdpadt(Messfl, Sclu, Wdmsfl, Saind, Satyp, Salen, Bufmax, Dsncnt, Dsn
    DO icrv = 1, Ncrv
       !       fill temporary buffer w/ attribute values for curve ICRV
       CALL filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Rowarr(icrv), Nvar, Sanam, Saind, Satyp, &
-            & Salen, currvr, Init, tempyx, totvls, errflg)
+            Salen, currvr, Init, tempyx, totvls, errflg)
 
       IF (errflg == 0) THEN
          !         increment number of good curves
@@ -1639,7 +1639,7 @@ END SUBROUTINE wdpadt
 
 
 SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind, Satyp, Salen, &
-      & Vrindx, Scinit, Tempyx, Totvls, Errflg)
+      Vrindx, Scinit, Tempyx, Totvls, Errflg)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1666,7 +1666,7 @@ SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind,
    ! Local variable declarations
    !
    INTEGER :: atrln1, atrln2, cnum, count, dsno, errcd1, errcd2, i, i6, inum, mxline, nulvl1, &
-         & nulvl2, numvar, operr1, operr2, optln1, optln2, pos, sgrp, wrtflg
+         nulvl2, numvar, operr1, operr2, optln1, optln2, pos, sgrp, wrtflg
    CHARACTER(1), DIMENSION(6) :: atrnm1, atrnm2, optnm1, optnm2
    REAL :: atrvl1, atrvl2, optvl1, optvl2, r0, rval
    CHARACTER(1) :: blnk
@@ -1791,17 +1791,17 @@ SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind,
    DO dsno = 1, Dsncnt
       !       get value for 1st attrib. in pair
       CALL getval(Wdmsfl, Dsn(dsno), Saind(1, Vrindx), Satyp(1, Vrindx), Salen(1, Vrindx), atrvl1, &
-            & errcd1)
+            errcd1)
       !       get value for 2nd attrib. in pair
       CALL getval(Wdmsfl, Dsn(dsno), Saind(1, Vrindx + 1), Satyp(1, Vrindx + 1), Salen(1, Vrindx + &
             1), &
-            & atrvl2, errcd2)
+            atrvl2, errcd2)
       IF (errcd1 == 0 .AND. errcd2 == 0) THEN
          !         get values for optional attributes, if any
          IF (Saind(2, Vrindx)/=0) THEN
             !           optional attribute to be combined w/ 1st attrib. in pair
             CALL getval(Wdmsfl, Dsn(dsno), Saind(2, Vrindx), Satyp(2, Vrindx), Salen(2, Vrindx), &
-                  & optvl1, operr1)
+                  optvl1, operr1)
             IF (operr1/=0) operr1 = -10
          ELSE
             !           set OPERR1 to undefined value
@@ -1811,7 +1811,7 @@ SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind,
             !           optional attribute to be combined w/ 2nd attrib. in pair
             CALL getval(Wdmsfl, Dsn(dsno), Saind(2, Vrindx + 1), Satyp(2, Vrindx + 1), Salen(2, &
                   Vrindx + 1) &
-                  & , optvl2, operr2)
+                  , optvl2, operr2)
             IF (operr2/=0) operr2 = -10
          ELSE
             !           set OPERR2 to undefined value
@@ -1952,7 +1952,7 @@ SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind,
          CALL chrchr(atrln1, atrnm1(1), cval(1))
          CALL chrchr(atrln2, atrnm2(1), cval(atrln1 + 1))
          CALL pmxtxm(Messfl, Sclu, sgrp, mxline, Scinit, numvar, vartyp, wrtflg, ival, rval, dval, &
-               & clen, cval)
+               clen, cval)
          Scinit = -1
       END IF
 
@@ -1986,7 +1986,7 @@ SUBROUTINE filtmp(Messfl, Sclu, Wdmsfl, Dsncnt, Dsn, Crvnum, Nvar, Sanam, Saind,
             sgrp = 38
          END IF
          CALL pmxtxm(Messfl, Sclu, sgrp, mxline, Scinit, numvar, vartyp, wrtflg, ival, rval, dval, &
-               & clen, cval)
+               clen, cval)
          Scinit = -1
       END IF
 
@@ -2072,8 +2072,8 @@ SUBROUTINE wdpini(Wdmsfl, Lnvar, Dsn, Sanam, Ptype)
    ! Local variable declarations
    !
    INTEGER :: adsnln, anext, baspos, i, i0, i1, i13, i20, i4, i80, iflg1, iflg2, iflg3, iv, ivar, &
-         & j, k, len, loc, ncrv, numaux, nvar, olen, rest, stlen, typind, typlen, typret, &
-         & xdsnln, xnamln, xnext, xtype, ydsnln, ynamln, ynext
+         j, k, len, loc, ncrv, numaux, nvar, olen, rest, stlen, typind, typlen, typret, &
+         xdsnln, xnamln, xnext, xtype, ydsnln, ynamln, ynext
    REAL :: alen, amax, amin, large, lmax, lmin, rmax, rmin, small, xmax, xmin
    CHARACTER(1) :: blnk, comma
    INTEGER, DIMENSION(2, TSMAX) :: bufpos
@@ -2091,8 +2091,8 @@ SUBROUTINE wdpini(Wdmsfl, Lnvar, Dsn, Sanam, Ptype)
    INTEGER, DIMENSION(2) :: ytype
    REAL, DIMENSION(BUFMAX) :: yx
    EXTERNAL chrchr, cvarar, ggatxb, ggatyl, ggatyr, ggbvfg, ggcolr, ggctyp, ggdatx, gglnty, &
-         & ggncrv, ggpatn, ggsymb, ggtran, ggvwch, ggwcxy, gpcurv, gplabl, gplbxb, gpscle, gpvar, &
-         & gpwcxs, intchr, scalit, wdbsgc, zipc, zipi, zipr
+         ggncrv, ggpatn, ggsymb, ggtran, ggvwch, ggwcxy, gpcurv, gplabl, gplbxb, gpscle, gpvar, &
+         gpwcxs, intchr, scalit, wdbsgc, zipc, zipi, zipr
    !
    ! End of declarations
    !
@@ -2541,14 +2541,14 @@ SUBROUTINE chkatx(Messfl, Sclu, Curve, Init, Name, Indx, Type, Length)
       sgrp = 40
       len = lenstr(i6, Name)
       CALL pmxtxm(Messfl, Sclu, sgrp, mxline, Init, onum, otyp, iwrt, [Curve], rdum, ddum, [len], &
-            & Name)
+            Name)
       Init = -1
    ELSE IF (Type > 2) THEN
       !       attrib &a for curve &i cannot be plotted, must be real or integer
       sgrp = 41
       len = lenstr(i6, Name)
       CALL pmxtxm(Messfl, Sclu, sgrp, mxline, Init, onum, otyp, iwrt, [Curve], rdum, ddum, [len], &
-            & Name)
+            Name)
       Init = -1
       Indx = 0
       Type = 0
@@ -2679,7 +2679,7 @@ SUBROUTINE wdpstx(Messfl, Sclu, Wdmsfl, Nvar, Dsn, Ncrv, Sdatim, Edatim, Ts, Tu,
    INTEGER, DIMENSION(14, MAXCRV) :: ival
    REAL, DIMENSION(1, 1) :: rval
    EXTERNAL copyi, dtmcmn, pmxtxi, qrescx, qresp, timdif, wdatim, zgtret, zipc, zipi, zmnsst, &
-         & zstcma
+         zstcma
    !
    ! End of declarations
    !
@@ -2718,7 +2718,7 @@ SUBROUTINE wdpstx(Messfl, Sclu, Wdmsfl, Nvar, Dsn, Ncrv, Sdatim, Edatim, Ts, Tu,
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA ndsn, iwrt, maxl, inum, rnum, cnum, scnf, blnk, cmdid, off/2, -1, 10, 14, 1, 3, 1, " ", &
-         & 4, 0/
+         4, 0/
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -2736,7 +2736,7 @@ SUBROUTINE wdpstx(Messfl, Sclu, Wdmsfl, Nvar, Dsn, Ncrv, Sdatim, Edatim, Ts, Tu,
          !         get common time period and time step
          nc = nc + 1
          CALL dtmcmn(ndsn, sdat, edat, tstep, tcode, ival(2, nc), ival(8, nc), ival(14, nc), &
-               & cval(1, 1, nc), retc)
+               cval(1, 1, nc), retc)
          IF (retc == 0) THEN
             !           good curve, save data set numbers & initialize transformation
             Dsn(nd) = dsnt(nv)
@@ -2810,7 +2810,7 @@ SUBROUTINE wdpstx(Messfl, Sclu, Wdmsfl, Nvar, Dsn, Ncrv, Sdatim, Edatim, Ts, Tu,
                again = 0
                sgrp = 59
                CALL qrescx(Messfl, Sclu, sgrp, inum, rnum, cnum, Ncrv, scnf, ival, rval, cval, &
-                     & buff)
+                     buff)
                CALL zgtret(iret)
                IF (iret == 1) THEN
                   !           accepted, get values
@@ -2907,7 +2907,7 @@ SUBROUTINE wdpstm(Messfl, Sclu, Wdmsfl, Nvar, Dsn, Ncrv, Sdatim, Edatim, Ts, Tu,
    INTEGER, DIMENSION(1) :: itmp1
    INTEGER, DIMENSION(20) :: ival
    EXTERNAL copyi, datcmn, pmxtxi, q1edit, q1init, qgetco, qgeti, qresp, qsetco, qseti, timdif, &
-         & wdatim, zipi, zmnsst, zstcma
+         wdatim, zipi, zmnsst, zstcma
    !
    ! End of declarations
    !

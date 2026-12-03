@@ -71,7 +71,7 @@ SUBROUTINE preprt(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
    CHARACTER(80) :: chstr
    CHARACTER(1), DIMENSION(80) :: chstr1
    INTEGER :: clen, con, cont, i, i4, i7, initfg, nval, osvknd, osvkst, osvrec, ptr, sclu, sgrp, &
-         & src, tbno, tbsb, tim
+         src, tbno, tbsb, tim
    INTEGER, DIMENSION(8 * MAXCON) :: ival
    CHARACTER(1), DIMENSION(24) :: kwdlb1
    CHARACTER(4), DIMENSION(6) :: kwdlib
@@ -117,7 +117,7 @@ SUBROUTINE preprt(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
       !     + + + OUTPUT FORMATS + + +
       99002 FORMAT(/, " ", 132("+"), /, " PROCESSING REPORT NO:", i4, "     TIME STEP(DELT):", i5, &
-            &"  MINS")
+            "  MINS")
    END IF
 
    !     place run interp info into common
@@ -420,7 +420,7 @@ SUBROUTINE report(Stivl, Width, Lstcal)
 
       !       increment date/time
       CALL addtim(idelt, NDay, mpivl, PYrend, DAtim, PIvlno, NDays, dum1, dum2, dum3, EDayfg, &
-            & EMonfg, EPyrfg)
+            EMonfg, EPyrfg)
 
       IF (CUrtim <= MTim) THEN
          !         ready to handle new data
@@ -440,7 +440,7 @@ SUBROUTINE report(Stivl, Width, Lstcal)
          END DO
 
          IF (((PCode == 3) .AND. (EDayfg == 1)) .OR. ((PCode == 4) .AND. (EMonfg == 1)) .OR. &
-               & ((PCode == 5) .AND. (EPyrfg == 1))) THEN
+               ((PCode == 5) .AND. (EPyrfg == 1))) THEN
             !           we have reached the end of the current accumulation period
             IF (PIvlno > 1) THEN
                !             do averaging as needed
@@ -549,8 +549,8 @@ SUBROUTINE report(Stivl, Width, Lstcal)
          END IF
 
          CALL repwrt(REptno, REptfl, FOrmfg, TItle, NSrc, SRcid, NCon, COnid, CUrtim, TImlab, &
-               & MAXCON, MAXACC, ACcum, sumtim, sumsrc, sumts, SDig, DEcpla, TRncod, TRnkwd, &
-               & SRched, TImhed, CWid, PWid, PLin, sclu, MEssu, MSgfl, IFp)
+               MAXCON, MAXACC, ACcum, sumtim, sumsrc, sumts, SDig, DEcpla, TRncod, TRnkwd, &
+               SRched, TImhed, CWid, PWid, PLin, sclu, MEssu, MSgfl, IFp)
       END IF
    END IF
 
@@ -622,8 +622,8 @@ END SUBROUTINE rptlab
 
 
 SUBROUTINE repwrt(Reptno, Reptfl, Formfg, Title, Nsrc, Srcid, Ncon, Conid, Curtim, Timlab, Maxcon,&
-      & Maxacc, Accum, Sumtim, Sumsrc, Sumts, Sdig, Decpla, Trncod, Trnkwd, Srched, &
-      & Timhed, Cwid, Pwid, Plin, Sclu, Messu, Msgfl, Ifp)
+      Maxacc, Accum, Sumtim, Sumsrc, Sumts, Sdig, Decpla, Trncod, Trnkwd, Srched, &
+      Timhed, Cwid, Pwid, Plin, Sclu, Messu, Msgfl, Ifp)
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXFLD = 50, MAXLIN = 40
@@ -676,8 +676,8 @@ SUBROUTINE repwrt(Reptno, Reptfl, Formfg, Title, Nsrc, Srcid, Ncon, Conid, Curti
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: a, atpos, b, bpos, buflen, con, cont, errflg, fld, fmtlen, fpos, i, initfg, j, key, &
-         & kpos, ldec, linect, linept, loopfg, nfld, nxtat, nxtfmt, ptr, rem, sgrp, src, tim, &
-         & valfg, wrtflg
+         kpos, ldec, linect, linept, loopfg, nfld, nxtat, nxtfmt, ptr, rem, sgrp, src, tim, &
+         valfg, wrtflg
    CHARACTER(1), DIMENSION(36) :: atkwd1
    CHARACTER(256), DIMENSION(MAXLIN) :: buff
    CHARACTER(1) :: ctab, delim
@@ -695,7 +695,7 @@ SUBROUTINE repwrt(Reptno, Reptfl, Formfg, Title, Nsrc, Srcid, Ncon, Conid, Curti
 
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(fmt, fmt1), (obuff, obuff1), (tbuff, tbuff1), (atkwd, atkwd1), &
-         & (lvkwd, lvkwd1), (inkwd, inkwd1)
+         (lvkwd, lvkwd1), (inkwd, inkwd1)
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: chkstr, lenstr, repptr, strfnd
@@ -746,7 +746,7 @@ SUBROUTINE repwrt(Reptno, Reptfl, Formfg, Title, Nsrc, Srcid, Ncon, Conid, Curti
                      CALL decchx(val, Cwid, Sdig(con), Decpla(con), obuff1(1))
                      CALL rhtstr(Cwid, obuff1(1))
                      WRITE(Reptfl, 99007)(Conid(j, con), j = 1, 5), (Srcid(j, src), j = 1, 5), &
-                           & (Timlab(j, tim), j = 1, 3), (obuff1(j), j = 1, Cwid)
+                           (Timlab(j, tim), j = 1, 3), (obuff1(j), j = 1, Cwid)
                      99007 FORMAT(2(5A4), 3A4, 100A1)
                   ELSE
                      !                 delimited buffer
@@ -1222,7 +1222,7 @@ END SUBROUTINE repwrt
 
 
 SUBROUTINE rpindx(Reptno, Messu, Msgfl, Sclu, Buff, Levct, Loopfg, Min, Max, Rpecnt, Maxlp, &
-      & Errflg, Index)
+      Errflg, Index)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

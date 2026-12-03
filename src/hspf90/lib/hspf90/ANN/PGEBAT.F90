@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE gnmexe(Wdmsfl, Dsn, Opt, Nin, Tstep, Tunit, Strt, Stpp, Tblsiz, C1, C2, K1, Errflg, &
-      & Sum, Kount)
+      Sum, Kount)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PGNSIZ.INC'
 
@@ -215,7 +215,7 @@ SUBROUTINE gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, Dtran, Tstep, Tunit, Crtflg
    REAL, ALLOCATABLE, DIMENSION(:) :: buff
    INTEGER, DIMENSION(6) :: date, daten, datet
    INTEGER :: dsn1, dsn2, dtovwr, grp, grpi, grpo, i, i1, i6, ilen, ind, n, nget, ngot, nval, &
-         & qfgi, qfgo, retc, wdmfl1, wdmfl2
+         qfgi, qfgo, retc, wdmfl1, wdmfl2
    INTEGER, DIMENSION(1) :: saval
 
    !  + + + FUNCTIONS + + +
@@ -226,7 +226,7 @@ SUBROUTINE gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, Dtran, Tstep, Tunit, Crtflg
 
    !  + + + EXTERNALS + + +
    EXTERNAL copyi, timadd, timdif, tsbget, tsbtim, tsbwds, wdbsai, wdbsgi, wddscl, wdtput, wid2ud, &
-         & wtegrp
+         wtegrp
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -423,7 +423,7 @@ SUBROUTINE gmanex(Messfl, Wdmsfl, Dsn, Tstep, Tunit, Strt, Stpp, Interp, C1, Err
 
    !  + + + EXTERNALS + + +
    EXTERNAL copyi, timbak, timdif, tsbget, tsbtim, tsbwds, wdbcrl, wdbsai, wddsck, wdtput, wid2ud, &
-         & zipr
+         zipr
 
    !  + + + STATEMENT INCLUDES + + +
 

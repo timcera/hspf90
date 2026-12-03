@@ -1,12 +1,53 @@
 SUBROUTINE zcatfi(Ifltab, Lextnd, Lselca, Lcdcat, Ltonly, Lerr)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdsslz_state
-   USE hec_zdsscm_state
-   USE hec_zdssbz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         knrecs, &
+         khash, &
+         ktable, &
+         kbnblk, &
+         kbnsiz, &
+         kafbin, &
+         kbnpat, &
+         kbpath, &
+         kbainf, &
+         kbnhea, &
+         kbndat, &
+         kbtype, &
+         kbtag, &
+         kiflag, &
+         kistat, &
+         kinpat, &
+         kipath, &
+         kilnda, &
+         kitype, &
+         kiver, &
+         kiprog, &
+         kidate, &
+         kitime, &
+         kitag, &
+         kinuhe, &
+         kbhash
+   USE hec_zdsslz_state, ONLY: lcatst
+   USE hec_zdsscm_state, ONLY: ltwcat
+   USE hec_zdssbz_state, ONLY: jcrec, &
+         jbuff, &
+         lsbuff
+   USE hec_zdssnz_state, ONLY: nprogc, &
+         ntagc, &
+         npflag, &
+         ndatec, &
+         ntimec, &
+         nlbin, &
+         ninfo, &
+         ncmw, &
+         ncpw
+   USE hec_zdssiz_state, ONLY: ipnbin, &
+         info, &
+         izero, &
+         jpnbin
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -24,7 +65,7 @@ SUBROUTINE zcatfi(Ifltab, Lextnd, Lselca, Lcdcat, Ltonly, Lerr)
    CHARACTER(3) :: cdtype
    CHARACTER(85) :: cpath
    INTEGER :: i, idtype, ifun, ip, irstat, irvers, jjbuff, jjrec, n, nbin, nbmwpa, nbnsiz, nbpwpa, &
-         & ndata, nhead, npath
+         ndata, nhead, npath
    INTEGER(KIND=INT32) :: iadd, jnpath, nadd, nrecs
    LOGICAL :: lmatch
    EXTERNAL chrwt, hol2ch, holchr, zerror, zgtrec, zmultu, zselca, ztagfi
@@ -133,7 +174,7 @@ SUBROUTINE zcatfi(Ifltab, Lextnd, Lselca, Lcdcat, Ltonly, Lerr)
                ifun = 1
             END IF
             CALL ztagfi(Ifltab, ifun, nrecs, IPnbin(JPnbin + KBtag + nbpwpa), &
-                  & IPnbin(JPnbin + KBhash + nbpwpa))
+                  IPnbin(JPnbin + KBhash + nbpwpa))
          END IF
 
          !     Should the status (% complete) be printed
@@ -164,7 +205,7 @@ SUBROUTINE zcatfi(Ifltab, Lextnd, Lselca, Lcdcat, Ltonly, Lerr)
                CALL holchr(IPnbin(JPnbin + KBtag + nbpwpa), 1, NTagc, cctag, 1)
 
                CALL zselca(cpath, npath, cctag(1:NTagc), ccprog, ccdate, cctime, cdtype, irvers, &
-                     & ndata, nhead, jnpath, Lselca, lmatch, Lcdcat, Lerr)
+                     ndata, nhead, jnpath, Lselca, lmatch, Lcdcat, Lerr)
                IF (Lerr) GOTO 200
 
             ELSE
@@ -204,7 +245,7 @@ SUBROUTINE zcatfi(Ifltab, Lextnd, Lselca, Lcdcat, Ltonly, Lerr)
                   cdtype = "UND"
                END IF
                CALL zselca(cpath, npath, cctag(1:NTagc), ccprog, ccdate, cctime, cdtype, irvers, &
-                     & ndata, nhead, jnpath, Lselca, lmatch, Lcdcat, Lerr)
+                     ndata, nhead, jnpath, Lselca, lmatch, Lcdcat, Lerr)
                IF (Lerr) GOTO 200
 
             END IF

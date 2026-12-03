@@ -70,15 +70,15 @@ SUBROUTINE wdbopn(wdmsfl, wdname, ronwfg, retcod)
    IF (ronwfg == 1) THEN
       !       open file as 'read only'
       OPEN(UNIT = wdmsfl, file=wdname, status="OLD", access="DIRECT", form="UNFORMATTED", &
-            & recl=recrdl, err=200, iostat=ios)
+            recl=recrdl, err=200, iostat=ios)
    ELSE IF (ronwfg == 2) THEN
       !       open new wdm file
       OPEN(UNIT = wdmsfl, file=wdname, status="NEW", access="DIRECT", form="UNFORMATTED", &
-            & recl=recrdl, err=200, iostat=ios)
+            recl=recrdl, err=200, iostat=ios)
    ELSE
       !       open file w/out 'read only'
       OPEN(UNIT = wdmsfl, file=trim(wdname), status="OLD", access="DIRECT", form="UNFORMATTED", &
-            & recl=recrdl, err=200, iostat=ios)
+            recl=recrdl, err=200, iostat=ios)
    END IF
    !     WDM file opened successfully
    IF (initfg == 0) THEN

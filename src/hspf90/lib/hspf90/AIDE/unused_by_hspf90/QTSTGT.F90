@@ -41,6 +41,7 @@ SUBROUTINE q2seti(Inum, Nrow, Ival)
 
 END SUBROUTINE q2seti
 
+
 ! SUBROUTINE q2geti was moved from '../QTSTGT.F90'
 SUBROUTINE q2geti(Inum, Nrow, Ival)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -83,6 +84,7 @@ SUBROUTINE q2geti(Inum, Nrow, Ival)
    CALL q2gtib(Inum, ibas, Nrow, Ival)
 
 END SUBROUTINE q2geti
+
 
 ! SUBROUTINE q2setr was moved from '../QTSTGT.F90'
 SUBROUTINE q2setr(Rnum, Nrow, Rval)
@@ -127,6 +129,7 @@ SUBROUTINE q2setr(Rnum, Nrow, Rval)
 
 END SUBROUTINE q2setr
 
+
 ! SUBROUTINE q2getr was moved from '../QTSTGT.F90'
 SUBROUTINE q2getr(Rnum, Nrow, Rval)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -170,6 +173,7 @@ SUBROUTINE q2getr(Rnum, Nrow, Rval)
 
 END SUBROUTINE q2getr
 
+
 ! SUBROUTINE qsetd was moved from '../QTSTGT.F90'
 SUBROUTINE qsetd(Dnum, Dval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
@@ -211,6 +215,7 @@ SUBROUTINE qsetd(Dnum, Dval)
    CALL qsetdb(Dnum, dbas, Dval)
 
 END SUBROUTINE qsetd
+
 
 ! SUBROUTINE q2setd was moved from '../QTSTGT.F90'
 SUBROUTINE q2setd(Dnum, Nrow, Dval)
@@ -256,6 +261,7 @@ SUBROUTINE q2setd(Dnum, Nrow, Dval)
 
 END SUBROUTINE q2setd
 
+
 ! SUBROUTINE qgetd was moved from '../QTSTGT.F90'
 SUBROUTINE qgetd(Dnum, Dval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
@@ -297,6 +303,7 @@ SUBROUTINE qgetd(Dnum, Dval)
    CALL qgetdb(Dnum, i, Dval)
 
 END SUBROUTINE qgetd
+
 
 ! SUBROUTINE q2getd was moved from '../QTSTGT.F90'
 SUBROUTINE q2getd(Dnum, Nrow, Dval)
@@ -342,6 +349,7 @@ SUBROUTINE q2getd(Dnum, Nrow, Dval)
 
 END SUBROUTINE q2getd
 
+
 ! SUBROUTINE q2stco was moved from '../QTSTGT.F90'
 SUBROUTINE q2stco(Cnum, Nrow, Cval)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -384,6 +392,7 @@ SUBROUTINE q2stco(Cnum, Nrow, Cval)
    CALL q2scob(Cnum, cbas, Nrow, Cval)
 
 END SUBROUTINE q2stco
+
 
 ! SUBROUTINE q2stct was moved from '../QTSTGT.F90'
 SUBROUTINE q2stct(Cnum, Clen, Tlen, Nrow, Ctxt)
@@ -432,6 +441,7 @@ SUBROUTINE q2stct(Cnum, Clen, Tlen, Nrow, Ctxt)
    CALL q2sctb(Cnum, Clen, Tlen, cbas, Nrow, Ctxt)
 
 END SUBROUTINE q2stct
+
 
 ! SUBROUTINE q2sctf was moved from '../QTSTGT.F90'
 SUBROUTINE q2sctf(Cind, Clen, Nrow, Ctxt)
@@ -482,6 +492,7 @@ SUBROUTINE q2sctf(Cind, Clen, Nrow, Ctxt)
 
 END SUBROUTINE q2sctf
 
+
 ! SUBROUTINE q2gtco was moved from '../QTSTGT.F90'
 SUBROUTINE q2gtco(Cnum, Nrow, Cval)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -524,6 +535,7 @@ SUBROUTINE q2gtco(Cnum, Nrow, Cval)
    CALL q2gcob(Cnum, cbas, Nrow, Cval)
 
 END SUBROUTINE q2gtco
+
 
 ! SUBROUTINE q2gtct was moved from '../QTSTGT.F90'
 SUBROUTINE q2gtct(Cnum, Clen, Tlen, Nrow, Ctxt)
@@ -572,6 +584,7 @@ SUBROUTINE q2gtct(Cnum, Clen, Tlen, Nrow, Ctxt)
    CALL q2gctb(Cnum, Clen, Tlen, cbas, Nrow, Ctxt)
 
 END SUBROUTINE q2gtct
+
 
 ! SUBROUTINE q2gctf was moved from '../QTSTGT.F90'
 SUBROUTINE q2gctf(Cind, Clen, Nrow, Ctxt)
@@ -622,6 +635,7 @@ SUBROUTINE q2gctf(Cind, Clen, Nrow, Ctxt)
 
 END SUBROUTINE q2gctf
 
+
 ! SUBROUTINE qsetfn was moved from '../QTSTGT.F90'
 SUBROUTINE qsetfn(Fnum, Flname)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -662,6 +676,7 @@ SUBROUTINE qsetfn(Fnum, Flname)
    CALL qstfnb(Fnum, fbas, Flname)
 
 END SUBROUTINE qsetfn
+
 
 ! SUBROUTINE q2stfn was moved from '../QTSTGT.F90'
 SUBROUTINE q2stfn(Fnum, Nrow, Flname)
@@ -706,6 +721,7 @@ SUBROUTINE q2stfn(Fnum, Nrow, Flname)
 
 END SUBROUTINE q2stfn
 
+
 ! SUBROUTINE qgetf was moved from '../QTSTGT.F90'
 SUBROUTINE qgetf(Fnum, Filun)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -746,6 +762,7 @@ SUBROUTINE qgetf(Fnum, Filun)
    CALL qgetfb(Fnum, fbas, Filun)
 
 END SUBROUTINE qgetf
+
 
 ! SUBROUTINE q2getf was moved from '../QTSTGT.F90'
 SUBROUTINE q2getf(Fnum, Nrow, Filun)
@@ -789,6 +806,7 @@ SUBROUTINE q2getf(Fnum, Nrow, Filun)
    CALL q2gtfb(Fnum, fbas, Nrow, Filun)
 
 END SUBROUTINE q2getf
+
 
 ! SUBROUTINE qstbuf was moved from '../QTSTGT.F90'
 SUBROUTINE qstbuf(Tlen, Nrow, Tbuff)
@@ -836,6 +854,7 @@ SUBROUTINE qstbuf(Tlen, Nrow, Tbuff)
    CALL qstbfb(Tlen, Nrow, brow, Tbuff)
 
 END SUBROUTINE qstbuf
+
 
 ! SUBROUTINE qgtbuf was moved from '../QTSTGT.F90'
 SUBROUTINE qgtbuf(Tlen, Nrow, Tbuff)

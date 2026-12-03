@@ -53,6 +53,7 @@ SUBROUTINE deluci(Ldrec)
 
 END SUBROUTINE deluci
 
+
 ! SUBROUTINE delkwd was moved from '../HIOUCI.F90'
 SUBROUTINE delkwd(Kwdtyp)
    USE hspf_uci_state
@@ -113,6 +114,7 @@ SUBROUTINE delkwd(Kwdtyp)
 
 END SUBROUTINE delkwd
 
+
 ! SUBROUTINE putuci was moved from '../HIOUCI.F90'
 SUBROUTINE putuci(Ucibuf, Ltyprc, Lprerc)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -158,6 +160,7 @@ SUBROUTINE putuci(Ucibuf, Ltyprc, Lprerc)
 
 END SUBROUTINE putuci
 
+
 ! SUBROUTINE preuci was moved from '../HIOUCI.F90'
 SUBROUTINE preuci(Lkey)
    USE hspf_uci_state
@@ -193,6 +196,7 @@ SUBROUTINE preuci(Lkey)
    Lkey = PRerec(Lkey)
 
 END SUBROUTINE preuci
+
 
 ! SUBROUTINE repuci was moved from '../HIOUCI.F90'
 SUBROUTINE repuci(Lrec, Ucibuf)
@@ -232,6 +236,7 @@ SUBROUTINE repuci(Lrec, Ucibuf)
    UCim(Lrec) = Ucibuf
 
 END SUBROUTINE repuci
+
 
 ! SUBROUTINE repucx was moved from '../HIOUCI.F90'
 SUBROUTINE repucx(Lrec, Ucibuf, Indent)
@@ -275,6 +280,7 @@ SUBROUTINE repucx(Lrec, Ucibuf, Indent)
 
 END SUBROUTINE repucx
 
+
 ! SUBROUTINE comkey was moved from '../HIOUCI.F90'
 SUBROUTINE comkey(Lrec)
    USE hspf_uci_state
@@ -311,6 +317,7 @@ SUBROUTINE comkey(Lrec)
    TYprec(Lrec) = -1
 
 END SUBROUTINE comkey
+
 
 ! SUBROUTINE delkwo was moved from '../HIOUCI.F90'
 SUBROUTINE delkwo(Kwdtyp, Kname)

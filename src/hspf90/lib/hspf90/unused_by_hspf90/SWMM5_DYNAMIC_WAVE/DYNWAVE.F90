@@ -9,7 +9,7 @@ MODULE dynwave
    ! PARAMETER definitions
    !
    REAL(KIND=REAL64), PARAMETER :: PMINSURFAREA = 12.566, MAXVELOCITY = 50.0, MINTIMESTEP = 0.5, &
-         & OMEGA_DW = 0.5, STOP_TOL = 0.005
+         OMEGA_DW = 0.5, STOP_TOL = 0.005
    INTEGER, PARAMETER :: MAXSTEPS = 8
    !
    ! Derived Type definitions
@@ -310,7 +310,7 @@ CONTAINS !  number of Picard iterations
             !  --- check if link calculations can be skipped in next step
             DO i = 1, NObjects(LINK)
                IF (XNode(ARrlink(i)%node1)%COnverged .AND. XNode(ARrlink(i)%node2)%COnverged) &
-                     & THEN
+                     THEN
                   XLink(i)%bypassed = .TRUE.
                ELSE
                   XLink(i)%bypassed = .FALSE.
@@ -482,9 +482,9 @@ CONTAINS !  number of Picard iterations
       !  --- add surf. area contributions to upstream/downstream nodes
       barrels = COnduit(ARrlink(I)%subindex)%barrels
       XNode(ARrlink(I)%node1)%newsurfarea = XNode(ARrlink(I)%node1)%newsurfarea + XLink(I) &
-            & %surfarea1 * barrels
+            %surfarea1 * barrels
       XNode(ARrlink(I)%node2)%newsurfarea = XNode(ARrlink(I)%node2)%newsurfarea + XLink(I) &
-            & %surfarea2 * barrels
+            %surfarea2 * barrels
 
       !  --- update summed value of dqdh at each end node
       XNode(ARrlink(I)%node1)%sumdqdh = XNode(ARrlink(I)%node1)%sumdqdh + ARrlink(I)%dqdh
@@ -555,9 +555,9 @@ CONTAINS !  number of Picard iterations
 
       !  --- add surf. area contributions to upstream/downstream nodes
       XNode(ARrlink(I)%node1)%newsurfarea = XNode(ARrlink(I)%node1)%newsurfarea + XLink(I) &
-            & %surfarea1
+            %surfarea1
       XNode(ARrlink(I)%node2)%newsurfarea = XNode(ARrlink(I)%node2)%newsurfarea + XLink(I) &
-            & %surfarea2
+            %surfarea2
 
       !  --- update summed value of dqdh at each end node
       !      (but not for discharge node of Type 4 pumps)
@@ -566,7 +566,7 @@ CONTAINS !  number of Picard iterations
          k = ARrlink(I)%subindex
          m = PUmp(k)%pumpcurve
          IF (CUrve(m)%curvetype/=PUMP4_CURVE) XNode(ARrlink(I)%node2) &
-               & %sumdqdh = XNode(ARrlink(I)%node2)%sumdqdh + ARrlink(I)%dqdh
+               %sumdqdh = XNode(ARrlink(I)%node2)%sumdqdh + ARrlink(I)%dqdh
       ELSE
          XNode(ARrlink(I)%node2)%sumdqdh = XNode(ARrlink(I)%node2)%sumdqdh + ARrlink(I)%dqdh
       END IF
@@ -765,7 +765,7 @@ CONTAINS !  number of Picard iterations
       !
       REAL(KIND=REAL64) :: a1, a2, amid, aold, awtd, barrels, denom, dq1, dq2, dq3, dq4, dq5, h1, &
             h2, &
-            & mlength, q, qlast, qoldb, r1, rho, rmid, rwtd, sigma, v, y1, y2, ymid, z1, z2
+            mlength, q, qlast, qoldb, r1, rho, rmid, rwtd, sigma, v, y1, y2, ymid, z1, z2
       LOGICAL :: isfull, tf
       INTEGER :: k, n1, n2
       TYPE(txsect) :: xsect
@@ -862,7 +862,7 @@ CONTAINS !  number of Picard iterations
 
       !  --- set new flow to zero if conduit is dry or if flap gate is closed
       IF (ARrlink(J)%flowclass == DRY .OR. ARrlink(J)%flowclass == UP_DRY .OR. ARrlink(J) &
-            & %flowclass == DN_DRY .OR. ARrlink(J)%isclosed .OR. amid <= FUDGE) THEN
+            %flowclass == DN_DRY .OR. ARrlink(J)%isclosed .OR. amid <= FUDGE) THEN
          COnduit(k)%a1 = 0.5 * (a1 + a2)
          COnduit(k)%q1 = 0.0
          COnduit(k)%q2 = 0.0
@@ -881,7 +881,7 @@ CONTAINS !  number of Picard iterations
       !  --- compute Froude No.
       ARrlink(J)%FROUDE = link_getfroude(J, v, ymid)
       IF (ARrlink(J)%flowclass == SUBCRITICAL .AND. ARrlink(J)%FROUDE > 1.0) ARrlink(J) &
-            & %flowclass = SUPCRITICAL
+            %flowclass = SUPCRITICAL
 
       !  --- find inertial damping factor (sigma)
       IF (ARrlink(J)%FROUDE <= 0.5) THEN
@@ -955,7 +955,7 @@ CONTAINS !  number of Picard iterations
             ! - LR)
             !  --- check for normal flow limitation based on surface slope & Fr
             IF (y1 < ARrlink(J)%xsect%yfull .AND. &
-                  & (ARrlink(J)%flowclass == SUBCRITICAL .OR. ARrlink(J)%flowclass == SUPCRITICAL))&
+                  (ARrlink(J)%flowclass == SUBCRITICAL .OR. ARrlink(J)%flowclass == SUPCRITICAL))&
                   THEN
                q = checknormalflow(J, q, y1, y2, a1, r1)
             END IF
@@ -1157,7 +1157,7 @@ CONTAINS !  number of Picard iterations
       !
       REAL(KIND=REAL64) :: flowdepth1, flowdepth2, flowdepthmid, surfarea1, surfarea2, width1, &
             width2, &
-            & widthmid
+            widthmid
       INTEGER :: n1, n2
       TYPE(txsect), POINTER :: xsect
       !
@@ -1480,7 +1480,7 @@ CONTAINS !  number of Picard iterations
 
       !  --- check if Fr >= 1.0 at upstream end of conduit
       IF (.NOT.check .AND. (NOrmalflowltd == FROUDE .OR. NOrmalflowltd == BOTH) .AND. &
-            & .NOT.hasoutfall) THEN
+            .NOT.hasoutfall) THEN
          IF (Y1 > FUDGE .AND. Y2 > FUDGE) THEN
             f1 = link_getfroude(J, Q / A1, Y1)
             IF (f1 >= 1.0) check = .TRUE.
@@ -1905,7 +1905,7 @@ CONTAINS !  number of Picard iterations
          h1 = NOde(n1)%newdepth + NOde(n1)%invertelev
          h2 = NOde(n2)%newdepth + NOde(n2)%invertelev
          IF ((h1 - h2) > abs(COnduit(k)%SLOPE) * COnduit(k)%clength) COnduit(k) &
-               & %capacitylimited = .TRUE. ! (5.0.018 - LR)
+               %capacitylimited = .TRUE. ! (5.0.018 - LR)
       END IF
    END SUBROUTINE checkcapacity
 

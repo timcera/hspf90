@@ -1,5 +1,5 @@
 SUBROUTINE pimpln(Outlev, Messug, Messfl, Resmfg, Ndelt, Sdatim, Ndamon, Opno, Emfg, Maxopn, &
-      & Maxosv, Osvkey, Opntab, Ecount)
+      Maxosv, Osvkey, Opntab, Ecount)
    USE hspf_scratch_cilge, ONLY: &
          airtfg, &
          iqalfg, &
@@ -78,7 +78,7 @@ SUBROUTINE pimpln(Outlev, Messug, Messfl, Resmfg, Ndelt, Sdatim, Ndamon, Opno, E
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ", 132("+"), /, " PROCESSING IMPERVIOUS LAND-SEGMENT NO:", i4, &
-            &"     TIME STEP(DELT):", i5, "  MINS")
+            "     TIME STEP(DELT):", i5, "  MINS")
    END IF
 
    IF (Resmfg == 0) THEN
@@ -487,7 +487,7 @@ SUBROUTINE implnd(Stivl, Width)
 
    !  + + + EXTERNALS + + +
    EXTERNAL addtim, atemp, ibarot, iprint, iptot, iqrst, iqual, iwater, iwtgas, snow, solids, &
-         & specl, upquan
+         specl, upquan
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -506,7 +506,7 @@ SUBROUTINE implnd(Stivl, Width)
       SPivl = SPivl + 1
       !       increment time and set time-related flags
       CALL addtim(idelt, NDay, PIvl, PYrend, DAtim, PIvlno, NDays, NXtmon, HRfg, DAyfg, EDayfg, &
-            & EMonfg, EPyrfg)
+            EMonfg, EPyrfg)
       !       hour and day flags are always set on in first interval, to
       !       force calculation of intermittently computed values
       IF (STfg == 1) THEN
@@ -524,7 +524,7 @@ SUBROUTINE implnd(Stivl, Width)
 
       !         special actions are being taken and there is at least one left
       IF (SPafp > 0 .AND. SPafp <= SPaknd) CALL specl(optyp, LSno, SPaknd, SPopno, DAtim, MEssu, &
-            & MSgfl, SPivl, SPout, SPnund, SPafp)
+            MSgfl, SPivl, SPout, SPnund, SPafp)
 
       !       perform the simulation
       IF (AIrtfg == 1) CALL atemp(optyp)
@@ -967,7 +967,7 @@ SUBROUTINE iprint
 
                !     + + + OUTPUT FORMATS + + +
                99001 FORMAT("1", //, " IMPERVIOUS LAND SEGMENT NO. ", i3, 6X, 18X, 5A4, 6X, &
-                     &"REPORT FOR ", i4, " INTERVALS ENDING ", i4, "/", i2, "/", i2, i3, ":", i2)
+                     "REPORT FOR ", i4, " INTERVALS ENDING ", i4, "/", i2, "/", i2, i3, ":", i2)
             END IF
             CALL impprt(unitfg, i2, printu, binu)
          END IF
@@ -978,7 +978,7 @@ SUBROUTINE iprint
                IF (printu > 0 .AND. IMppfg <= 3) THEN
                   WRITE(printu, 99002) LSno, LSid, (DAtim(j), j = 1, 3)
                   99002 FORMAT("1", //, " IMPERVIOUS LAND SEGMENT NO. ", i3, 6X, 18X, 5A4, 30X, &
-                        &"REPORT FOR DAY ", i4, "/", i2, "/", i2)
+                        "REPORT FOR DAY ", i4, "/", i2, "/", i2)
                END IF
                CALL impprt(unitfg, i3, printu, binu)
             END IF
@@ -989,7 +989,7 @@ SUBROUTINE iprint
                   IF (printu > 0 .AND. IMppfg <= 4) THEN
                      WRITE(printu, 99003) LSno, LSid, (DAtim(j), j = 1, 2)
                      99003 FORMAT("1", //, " IMPERVIOUS LAND SEGMENT NO. ", i3, 6X, 18X, 5A4, 31X, &
-                           &"REPORT FOR MONTH ", i4, "/", i2)
+                           "REPORT FOR MONTH ", i4, "/", i2)
                   END IF
                   CALL impprt(unitfg, i4, printu, binu)
                END IF
@@ -999,7 +999,7 @@ SUBROUTINE iprint
                   IF (printu > 0 .AND. IMppfg <= 5) THEN
                      WRITE(printu, 99004) LSno, LSid, (DAtim(j), j = 1, 2)
                      99004 FORMAT("1", //, " IMPERVIOUS LAND SEGMENT NO. ", i3, 6X, 18X, 5A4, 16X, &
-                           &"REPORT FOR PRINTOUT YEAR ENDING ", i4, "/", i2)
+                           "REPORT FOR PRINTOUT YEAR ENDING ", i4, "/", i2)
                   END IF
                   CALL impprt(unitfg, i5, printu, binu)
                END IF

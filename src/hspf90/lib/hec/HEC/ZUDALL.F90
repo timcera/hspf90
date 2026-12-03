@@ -1,9 +1,34 @@
 SUBROUTINE zudall(Ifltab, Junit)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         kperm, &
+         knrecs, &
+         kdead, &
+         khash, &
+         ktable, &
+         kbnblk, &
+         kbnsiz, &
+         kafbin, &
+         kbnpat, &
+         kbpath, &
+         kbainf, &
+         kbnhea, &
+         kbndat, &
+         kiflag, &
+         kistat
+   USE hec_zdssnz_state, ONLY: nperm, &
+         nlbin, &
+         ninfo, &
+         ncmw, &
+         ncpw
+   USE hec_zdssiz_state, ONLY: ipnbin, &
+         info, &
+         jpnbin, &
+         nppwrd, &
+         npmwrd
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

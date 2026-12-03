@@ -147,7 +147,7 @@ SUBROUTINE cmptim(Tcode1, Tstep1, Tcode2, Tstep2, Tstepf, Tcdcmp)
    ts(2) = Tstep2
 
    IF (tc(1) < 1 .OR. tc(1) > 6 .OR. tc(2) < 1 .OR. tc(2) > 6 .OR. ts(1) < 1 .OR. ts(1) > 1440 .OR.&
-         & ts(2) < 1 .OR. ts(2) > 1440) THEN
+         ts(2) < 1 .OR. ts(2) > 1440) THEN
       !       an invalid time units code or time step
       Tstepf = 1
       Tcdcmp = -1
@@ -955,9 +955,9 @@ FUNCTION timchk(Date1, Date2)
 
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(sdat(1), syr), (sdat(2), smo), (sdat(3), sdy), (sdat(4), shr), &
-         & (sdat(5), smn), (sdat(6), ssc)
+         (sdat(5), smn), (sdat(6), ssc)
    EQUIVALENCE(edat(1), eyr), (edat(2), emo), (edat(3), edy), (edat(4), ehr), &
-         & (edat(5), emn), (edat(6), esc)
+         (edat(5), emn), (edat(6), esc)
 
    !  + + + FUNCTIONS + + +
    INTEGER :: timchk
@@ -1243,7 +1243,7 @@ SUBROUTINE timdif(Date1, Date2, Tcode, Tstep, Nvals)
                !           seconds
                Nvals = ((((ndays * 24) + tmpend(4) - tmpstr(4)) * 60 + tmpend(5) - tmpstr &
                      (5)) * 60 + tmpend(6) &
-                     & - tmpstr(6)) / Tstep
+                     - tmpstr(6)) / Tstep
             ELSE IF (Tcode == 2) THEN
                !           minutes
                Nvals = (((ndays * 24) + tmpend(4) - tmpstr(4)) * 60 + tmpend(5) - tmpstr(5)) / Tstep
@@ -1517,6 +1517,5 @@ FUNCTION dhlpyr(Year)
    dhlpyr = leap
 
 END FUNCTION dhlpyr
-
 
 ! SUBROUTINE sbndry is unused by hspf90 and was moved to 'unused_by_hspf90/UTDATE.F90'

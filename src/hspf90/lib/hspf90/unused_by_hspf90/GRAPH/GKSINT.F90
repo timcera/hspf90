@@ -70,13 +70,13 @@ SUBROUTINE gopks(Errfil, Bufa)
 
       !     + + + OUTPUT FILES + + +
       99001 FORMAT(/, " GOPKS:Error file unit number", i5, " is already open.", /, 9X, &
-            &"It will be used for error reporting.", /, 9X, "Its name is:", 5X, a)
+            "It will be used for error reporting.", /, 9X, "Its name is:", 5X, a)
    ELSE
       exname = "error.fil"
       OPEN(UNIT = STderr, FILE=exname)
       WRITE(STderr, 99002) STderr, exname
       99002 FORMAT(/, " GOPKS:Error file unit number", i5, " opened.", /, 9X, &
-            &"It will be used for error reporting.", /, 9X, "Its name is:", 5X, a)
+            "It will be used for error reporting.", /, 9X, "Its name is:", 5X, a)
    END IF
 
    !     set clipping off- clipping not yet supported, may never be!
@@ -363,7 +363,7 @@ SUBROUTINE gacwk(Wkid)
       WRITE(99, *) "INFOGR(30) ", infogr(30)
       WRITE(99, *) "INFOGR(31) ", infogr(31)
       CALL getmon(MOnvec(Wkid), STderr, errind, MOnwid(Wkid), MOnhgt(Wkid), MOnlx(Wkid), &
-            & MOnly(Wkid), IFrvec(Wkid), IBkvec(Wkid))
+            MOnly(Wkid), IFrvec(Wkid), IBkvec(Wkid))
 
       !       clear Interactor graphics screen
       CALL gclear
@@ -1391,7 +1391,7 @@ SUBROUTINE gqdsp(Devcod, Err, Dcunit, Rx, Ry, Lx, Ly)
       WRITE(STderr, 99002) Devcod, MOnvec(wkid)
       99002 FORMAT(/, " ERR:XXX GQDSP expected display type=", i5, " but found", &
             "display type=", i5, &
-            &" instead.")
+            " instead.")
       Err = 22
       EFlag = 1
       RETURN
@@ -2425,7 +2425,7 @@ SUBROUTINE gstxp(Txp)
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ERR:XXX Text path code=", i5, " not yet supported.", /, 5X, &
-            &"Only support text path:right.")
+            "Only support text path:right.")
       EFlag = 1
       Txp = GRIGHT
    END IF
@@ -2476,7 +2476,7 @@ SUBROUTINE gstxal(Txalh, Txalv)
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ERR:XXX Vertical text alignment code=", i5, " not yet", "supported.", /, 5X&
             , &
-            &"Only support vert. text alignm: base.")
+            "Only support vert. text alignm: base.")
       EFlag = 1
       TXalgv = GABASE
    END IF
@@ -2561,7 +2561,7 @@ SUBROUTINE gsclip(Clsw)
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " WRN:XXX Clipping indicator neither CLIP nor NOCLIP", " in GSCLIP.", /, 5X, &
-            &"NOCLIP used.")
+            "NOCLIP used.")
       WFlag = 1
       CLipit = GNCLIP
    ELSE
@@ -3015,7 +3015,7 @@ SUBROUTINE gstxfp(Font, Prec)
       WRITE(STderr, 99002)
       99002 FORMAT(/, " WRN:XXX In GSTXFP text precision ignored.  Only the", " font number", /, 5X&
             , &
-            &"has meaning in this GKS interface.")
+            "has meaning in this GKS interface.")
       WFlag = 1
    ELSE
       WRITE(STderr, 99001)
@@ -3425,7 +3425,7 @@ SUBROUTINE gfa(N, Px, Py)
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ERR:XXX Work space exceeded in GFA. Space needed=", i5, &
             " space available=", &
-            & i5)
+            i5)
    END IF
 
    !     delay clipping unitl later

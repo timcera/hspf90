@@ -1,5 +1,23 @@
 SUBROUTINE tsget(Filear, Tsgkst, Tsgknd, Delt, Stivl, Wid, Fstcal, Extfg, Idebug)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         volcod, &
+         file, &
+         inpstr, &
+         year, &
+         tyrend, &
+         vopadr, &
+         suitfg, &
+         testfg, &
+         undef, &
+         msgfl, &
+         messu, &
+         knt, &
+         tssfl, &
+         blen, &
+         reclt, &
+         instr, &
+         ipad, &
+         pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -53,7 +71,7 @@ SUBROUTINE tsget(Filear, Tsgkst, Tsgknd, Delt, Stivl, Wid, Fstcal, Extfg, Idebug
 
    !  + + + EXTERNALS + + +
    EXTERNAL fdatim, getdss, getseq, gettsi, gettss, getwdm, gpdump, movrow, omsg, omstd, omsti, &
-         & puttsi
+         puttsi
 
    !     + + + HISTORY + + +
    !     12/6/2004 - jlk&pbd - changed I200 to I220 for new
@@ -184,7 +202,23 @@ END SUBROUTINE tsget
 !     4.3
 
 SUBROUTINE tsput(Files, Tspkst, Tspknd, Delt, Stivl, Wid, Fstcal, Lstcal, Extfg)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         volcod, &
+         file, &
+         inpstr, &
+         year, &
+         tyrend, &
+         frmtim, &
+         vopadr, &
+         testfg, &
+         undef, &
+         msgfl, &
+         messu, &
+         knt, &
+         tssfl, &
+         blen, &
+         reclt, &
+         instr
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

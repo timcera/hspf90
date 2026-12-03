@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Lntyp, Color, &
-      & Pattrn, Symbol, Tu, Ts, Sdate, Edate, Dtran, Pltdev, Arhlog)
+      Pattrn, Symbol, Tu, Ts, Sdate, Edate, Dtran, Pltdev, Arhlog)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMAXD.INC'
    INCLUDE 'PBFMAX.INC'
@@ -39,10 +39,10 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
    !
    REAL :: acoef, bcoef, r0, rsquar, rval
    INTEGER :: act, cmptyp, cntcon, cntloc, cntsen, cnum, cstrm, devcod, devfil, i, i0, i1, i2, &
-         & i20, i4, i6, i7, i8, ilen, im1, ipos, iret, isub, ival, jtmp, k, l, len1, len2, &
-         & lincnt, lplt, lts, ltu, mapwin, mnltzo, newdt, npts, nvals, nwin, pltcnt, plttyp, &
-         & pltwin, prevfg, probfg, qflag, reglin, resp, retcod, sclu, sgrp, storms, strmfg, &
-         & tclu, tcol, tdty, tlnt, tpat, tsym, ttyp, twhi, winact
+         i20, i4, i6, i7, i8, ilen, im1, ipos, iret, isub, ival, jtmp, k, l, len1, len2, &
+         lincnt, lplt, lts, ltu, mapwin, mnltzo, newdt, npts, nvals, nwin, pltcnt, plttyp, &
+         pltwin, prevfg, probfg, qflag, reglin, resp, retcod, sclu, sgrp, storms, strmfg, &
+         tclu, tcol, tdty, tlnt, tpat, tsym, ttyp, twhi, winact
    CHARACTER(80) :: alab, tpxlab, tpylab, xlab, yllab, yrlab
    REAL, DIMENSION(1) :: arpcsc, rstrmp, rtemp
    REAL, DIMENSION(MXSTRM) :: avstv1, avstv2, strmp1, strmp2, trstr1, trstr2
@@ -76,11 +76,11 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
    INTEGER, DIMENSION(MXWIN) :: wipeit, wtype
    CHARACTER(48) :: wndnam
    EXTERNAL anprgt, chrchr, cmstrm, copyr, cvarar, dtact, dtadd, dtget, dtput, fitlin, getwin, &
-         & ggtglv, gpledg, matstm, pdnplt, pltxxx, pmxcnw, pmxtxa, prntxi, prntxt, q1edit, &
-         & q1init, q2edit, q2gtco, q2init, q2seti, q2setr, q2stco, qdbrpl, qdfdpl, qdtmpl, &
-         & qdxypt, qdxyrg, qgetco, qgeti, qgetop, qgetr, qrescx, qresp, qsetco, qseti, qsetop, &
-         & qsetr, sgdate, sglabl, stfrpl, timdif, tsbget, tsbtim, tsbwds, wswloc, zgtret, zipi, &
-         & zipr, zmnsst, zstcma, zwnset
+         ggtglv, gpledg, matstm, pdnplt, pltxxx, pmxcnw, pmxtxa, prntxi, prntxt, q1edit, &
+         q1init, q2edit, q2gtco, q2init, q2seti, q2setr, q2stco, qdbrpl, qdfdpl, qdtmpl, &
+         qdxypt, qdxyrg, qgetco, qgeti, qgetop, qgetr, qrescx, qresp, qsetco, qseti, qsetop, &
+         qsetr, sgdate, sglabl, stfrpl, timdif, tsbget, tsbtim, tsbwds, wswloc, zgtret, zipi, &
+         zipr, zmnsst, zstcma, zwnset
    !
    ! End of declarations
    !
@@ -152,7 +152,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
    arpcsc(1) = 100.0
    !     do routine to make labels for plots
    CALL sglabl(Ndsn, Cscenm, Clocnm, Cconnm, Tu, Dtran, which, typind, cntcon, cntsen, cntloc, &
-         & alab, yrlab, yllab, titl, clab, ctran, ctunit)
+         alab, yrlab, yllab, titl, clab, ctran, ctunit)
    !     set default for regression line and no storms
    reglin = 1
    storms = 2
@@ -179,7 +179,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
       CALL dtget(i, act, cdsid, Sdate, Edate, ssdate, sedate, Tu, Ts, Dtran)
       !         update labels for plots
       CALL sglabl(Ndsn, Cscenm, Clocnm, Cconnm, Tu, Dtran, which, typind, cntcon, cntsen, cntloc, &
-            & alab, yrlab, yllab, titl, clab, ctran, ctunit)
+            alab, yrlab, yllab, titl, clab, ctran, ctunit)
       GOTO 200
    CASE (3)
 
@@ -437,8 +437,8 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
             !             do standard timeseries plot
             mnltzo = 0
             CALL qdtmpl(winact, Arhlog, mnltzo, arpcsc, Ndsn, which, npts, MAXD, BUFMAX, YX, &
-                  & Sdate, lts, ltu, dtype, typind, Lntyp, Color, Pattrn, Symbol, clab, yllab, &
-                  & yrlab, alab, titl, cmptyp)
+                  Sdate, lts, ltu, dtype, typind, Lntyp, Color, Pattrn, Symbol, clab, yllab, &
+                  yrlab, alab, titl, cmptyp)
          ELSE IF (plttyp == 2) THEN
             !             do residual timeseries plot
             IF (Ndsn > 1) THEN
@@ -497,8 +497,8 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                CALL zipi(MAXD, i0, lpat)
                rtemp(1) = 100.0
                CALL qdtmpl(winact, Arhlog, mnltzo, rtemp, i1, which, npts, MAXD, BUFMAX, tmpyx, &
-                     & Sdate, lts, ltu, dtype, typind, Lntyp, Color, lpat, Symbol, clab, &
-                     & yllab, yrlab, alab, tptitl, cmptyp)
+                     Sdate, lts, ltu, dtype, typind, Lntyp, Color, lpat, Symbol, clab, &
+                     yllab, yrlab, alab, tptitl, cmptyp)
             ELSE
                !               tell user not enough data sets
                sgrp = 50
@@ -565,8 +565,8 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                CALL zipi(MAXD, i0, lpat)
                rtemp(1) = 100.0
                CALL qdtmpl(winact, Arhlog, mnltzo, rtemp, i1, which, npts, MAXD, BUFMAX, tmpyx, &
-                     & Sdate, lts, ltu, dtype, typind, Lntyp, Color, lpat, Symbol, clab, &
-                     & yllab, yrlab, alab, tptitl, cmptyp)
+                     Sdate, lts, ltu, dtype, typind, Lntyp, Color, lpat, Symbol, clab, &
+                     yllab, yrlab, alab, tptitl, cmptyp)
             ELSE
                !               tell user not enough data sets
                sgrp = 52
@@ -621,8 +621,8 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
             clab(Ndsn + 1) = " "
             !             do plot
             CALL qdbrpl(winact, itmp2, mnltzo, arpcsc, Ndsn + 1, which, npts, MAXD, BUFMAX, tmpyx, &
-                  & Sdate, lts, ltu, dtype, typind, Lntyp, Color, Pattrn, Symbol, clab, yllab, &
-                  & yrlab, alab, titl, cmptyp)
+                  Sdate, lts, ltu, dtype, typind, Lntyp, Color, Pattrn, Symbol, clab, yllab, &
+                  yrlab, alab, titl, cmptyp)
             !             put current user's specs back for this set
             typind(Ndsn + 1) = ttyp
             Symbol(Ndsn + 1) = tsym
@@ -637,7 +637,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
             xlab = "Percent chance flow exceeded"
             lplt = 8
             CALL qdfdpl(lplt, i2, winact, npts, BUFMAX, MAXD, Ndsn, typind, Color, Lntyp, clab, &
-                  & xlab, yllab, yrlab, titl, i1, devcod, cmptyp, YX)
+                  xlab, yllab, yrlab, titl, i1, devcod, cmptyp, YX)
          ELSE IF (plttyp == 6) THEN
             !             do difference xy plot
             IF (Ndsn > 1) THEN
@@ -716,7 +716,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                !                 need a symbol, default to one
                IF (Symbol(1) == 0) tsymbl(1) = 1
                CALL qdxypt(lplt, itmp2, winact, npts, i2, BUFMAX, tmpyx, clab, tpxlab, tpylab, &
-                     & yrlab, tptitl, i1, devcod, tsymbl, Color, tlntyp, cmptyp)
+                     yrlab, tptitl, i1, devcod, tsymbl, Color, tlntyp, cmptyp)
             ELSE
                !               tell user not enough data sets
                sgrp = 54
@@ -805,11 +805,11 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                      strmfg = 1
                      !                   find storms for first data set
                      CALL cmstrm(Sdate, Edate, istrmm(1), istrmm(1), rstrmp(1), BUFMAX, YX, Ts, &
-                           & Tu, nvals, indx, cstrm, ststrm, enstrm, trstr1, strmp1, avstv1)
+                           Tu, nvals, indx, cstrm, ststrm, enstrm, trstr1, strmp1, avstv1)
                      npts = cstrm
                      !                   find storm runoff for second data set for matching days
                      CALL matstm(Wdmsfl, Adsn(2), cstrm, ststrm, enstrm, istrmm(1), BUFMAX, tmpyx, &
-                           & trstr2, strmp2, avstv2, retcod)
+                           trstr2, strmp2, avstv2, retcod)
                      DO i = 1, cstrm
                         !                     build storm table screen
                         cval2(1, i) = 1
@@ -870,7 +870,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                               enddt(5) = enstrm(5, i)
                               enddt(6) = enstrm(6, i)
                               CALL dtput(newdt, i0, cdsid, start, enddt, ssdate, sedate, Tu, Ts, &
-                                    & Dtran)
+                                    Dtran)
                            END IF
                         END DO
                      END IF
@@ -906,8 +906,8 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                      ll(2) = -2.0
                      CALL gpledg(ll)
                      CALL qdxyrg(lplt, itmp2, winact, npts, i2, BUFMAX, tmpyx, clab, tpxlab, &
-                           & tpylab, yrlab, tptitl, i1, devcod, tsymbl, Color(1), cmptyp, &
-                           & acoef, bcoef, rsquar)
+                           tpylab, yrlab, tptitl, i1, devcod, tsymbl, Color(1), cmptyp, &
+                           acoef, bcoef, rsquar)
                      !                   set legend location back to upper left
                      ll(1) = -1.0
                      ll(2) = -1.0
@@ -915,7 +915,7 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                   ELSE
                      !                   no regression line
                      CALL qdxypt(lplt, itmp2, winact, npts, i2, BUFMAX, tmpyx, clab, tpxlab, &
-                           & tpylab, yrlab, tptitl, i1, devcod, tsymbl, Color, tlntyp, cmptyp)
+                           tpylab, yrlab, tptitl, i1, devcod, tsymbl, Color, tlntyp, cmptyp)
                   END IF
                ELSE IF (strmfg == 0) THEN
                   !                 no storms, regular time period
@@ -928,8 +928,8 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                      ll(2) = -2.0
                      CALL gpledg(ll)
                      CALL qdxyrg(lplt, itmp2, winact, npts, i2, BUFMAX, YX, clab, tpxlab, tpylab, &
-                           & yrlab, tptitl, i1, devcod, tsymbl, Color(1), cmptyp, acoef, &
-                           & bcoef, rsquar)
+                           yrlab, tptitl, i1, devcod, tsymbl, Color(1), cmptyp, acoef, &
+                           bcoef, rsquar)
                      !                   set legend location back to upper left
                      ll(1) = -1.0
                      ll(2) = -1.0
@@ -937,14 +937,14 @@ SUBROUTINE sgplot(Messfl, Wdmsfl, Ndsn, Adsn, Cscenm, Clocnm, Cconnm, Grpmax, Ln
                   ELSE
                      !                   no regression line
                      CALL qdxypt(lplt, itmp2, winact, npts, i2, BUFMAX, YX, clab, tpxlab, tpylab, &
-                           & yrlab, tptitl, i1, devcod, tsymbl, Color(1), tlntyp, cmptyp)
+                           yrlab, tptitl, i1, devcod, tsymbl, Color(1), tlntyp, cmptyp)
                   END IF
                END IF
             END IF
          ELSE IF (plttyp == 8) THEN
             !             do frequency plot
             CALL stfrpl(Messfl, Wdmsfl, Ndsn, Adsn, Sdate(1), Edate(1), titl, Arhlog(1), ssdate(1) &
-                  & , sedate(1), Color, winact, cmptyp, clab)
+                  , sedate(1), Color, winact, cmptyp, clab)
          END IF
       END IF
 
@@ -980,7 +980,7 @@ END SUBROUTINE sgplot
 
 
 SUBROUTINE matstm(Wdmsfl, Dsn, Cstrm, Ststrm, Enstrm, Nstrm, Bufmax, Tmpyx, Trstrm, Strmpk, &
-      & Avstvl, Retcod)
+      Avstvl, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

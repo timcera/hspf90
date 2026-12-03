@@ -67,7 +67,7 @@ SUBROUTINE zdebug(Munit, Iarray, Iadd, Ilen)
          creal = "============"
       END IF
       WRITE(Munit, 99002) jadd, jrec, jwrd, i, Iarray(i), c1(1:IWord(2)), creal, ishort, &
-            & (ibytes(k), k = 1, IWord(2))
+            (ibytes(k), k = 1, IWord(2))
       99002 FORMAT(1X, i10, i8, i4, "  (", i3, ")", i16, 1X, a, 1X, a, 1X, 2I8, 1X, 10I4)
    END DO
 

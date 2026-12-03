@@ -4,8 +4,15 @@ SUBROUTINE zgtkey(Group, Code)
    USE hspf_terminal_file_state, ONLY: terifl, &
          tempfl, &
          logfl
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: crow, &
+         nmhdrw, &
+         blnk
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zmntxt, &
+         zitype
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -61,7 +68,7 @@ SUBROUTINE zgtkey(Group, Code)
 
    !  + + + EXTERNALS + + +
    EXTERNAL anprgt, carvar, chrdel, getfun, getkey, intchr, macwin, qfclos, sccumv, scprbf, zbeep, &
-         & zipc, ztutor, zwrmn1, zwrscr, zwrvdr
+         zipc, ztutor, zwrmn1, zwrscr, zwrvdr
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -532,8 +539,6 @@ SUBROUTINE macwin(Messfl, Sclu, Sgrp, Itype, Wndnam)
 
 END SUBROUTINE macwin
 
-
 ! SUBROUTINE arrinp is unused by hspf90 and was moved to 'unused_by_hspf90/UTMISC.F90'
-
 
 ! SUBROUTINE trminl is unused by hspf90 and was moved to 'unused_by_hspf90/UTMISC.F90'

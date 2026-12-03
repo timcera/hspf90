@@ -1,9 +1,20 @@
 SUBROUTINE zreadx(Ifltab, Cpath, Iihead, Kihead, Nihead, Ichead, Kchead, Nchead, Iuhead, Kuhead, &
-      & Nuhead, Idata, Kdata, Ndata, Iplan, Lfound)
+      Nuhead, Idata, Kdata, Ndata, Iplan, Lfound)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kunit, &
+         kiadat, &
+         kindat, &
+         kiaihe, &
+         kinihe, &
+         kiache, &
+         kinche, &
+         kiauhe, &
+         kinuhe, &
+         krbnpa
+   USE hec_zdssiz_state, ONLY: info, &
+         nppwrd
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -48,9 +59,9 @@ SUBROUTINE zreadx(Ifltab, Cpath, Iihead, Kihead, Nihead, Ichead, Kchead, Nchead,
    !ADD C.ZDSSMZ
 
    IF (MLevel >= 11) WRITE(MUnit, 99001) Ifltab(KUnit), Cpath, Kihead, Kchead, Kuhead, Kdata, &
-         & Iplan
+         Iplan
    99001 FORMAT(t6, "-----DSS---Debug: Enter ZREADX", /, t10, "UNIT =", i4, "  PATH: ", a, /, t10, &
-         &"KIHEAD:", i5, ",  KCHEAD:", i5, ",  KUHEAD:", i5, ",  KDATA:", i5, ",  IPLAN:", i4)
+         "KIHEAD:", i5, ",  KCHEAD:", i5, ",  KUHEAD:", i5, ",  KDATA:", i5, ",  IPLAN:", i4)
 
    !     IF (IFLTAB(1).NE.6) THEN
    !     NUHEAD = KUHEAD
@@ -95,6 +106,6 @@ SUBROUTINE zreadx(Ifltab, Cpath, Iihead, Kihead, Nihead, Ichead, Kchead, Nchead,
 
    IF (MLevel >= 11) WRITE(MUnit, 99002) Nihead, Nchead, Nuhead, Ndata
    99002 FORMAT(t6, "-----DSS---Debug: Exit  ZREADX", /, t10, "NIHEAD:", i5, ",  NCHEAD:", i5, &
-         &",  NUHEAD:", i5, ",  NDATA:", i5)
+         ",  NUHEAD:", i5, ",  NDATA:", i5)
 
 END SUBROUTINE zreadx

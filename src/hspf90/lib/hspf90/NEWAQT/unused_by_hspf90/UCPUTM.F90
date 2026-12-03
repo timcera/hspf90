@@ -85,9 +85,9 @@ SUBROUTINE gisrea(File, Rdbfg, Expfg, Retcod)
       END IF
       !       write(99,*) CHR120
       READ(chr120, 99003, ERR=500) CRch(NReach + 1), RChmet(NReach + 1), LEn(NReach + 1), &
-            & DElth(NReach + 1), UPelev(NReach + 1), DNelev(NReach + 1), &
-            & UPlat(NReach + 1), UPlon(NReach + 1), DNlat(NReach + 1), &
-            & DNlon(NReach + 1)
+            DElth(NReach + 1), UPelev(NReach + 1), DNelev(NReach + 1), &
+            UPlat(NReach + 1), UPlon(NReach + 1), DNlat(NReach + 1), &
+            DNlon(NReach + 1)
       99003 FORMAT(a12, 3X, i5, 2F10.3, 2F10.2, 4F10.5)
       !       write(99,*) CRCH(NREACH+1),
       !    1      RCHMET(NREACH+1),LEN(NREACH+1),DELTH(NREACH+1),
@@ -466,7 +466,7 @@ END SUBROUTINE rdbexp
 
 
 SUBROUTINE setuci(Ioutle, Iresmf, Irunfg, Ispout, Iunit, Isdati, Iedati, Irninf, Iwdmfl, Iscen, &
-      & Iwname)
+      Iwname)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
@@ -593,7 +593,7 @@ SUBROUTINE setrat(Fin1)
          READ(line, *, ERR=100)(RAt(i, j, k), k = 1, 4)
          IF (j == 1 .AND. RAt(i, j, 4) > 1E-9) WRITE(99, *) &
                "WARNING: Discharge for first row should" &
-               & , " be zero for HSPF FTABLEs."
+               , " be zero for HSPF FTABLEs."
          NUmrow(i) = j
          j = j + 1
       END IF
@@ -857,7 +857,7 @@ END SUBROUTINE ucpout
 
 
 SUBROUTINE ucprch(Inr, Icrch, Irchme, Ilen, Idelth, Iupele, Idnele, Iuplat, Iuplon, Idnlat, &
-      & Idnlon)
+      Idnlon)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !

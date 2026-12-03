@@ -135,7 +135,7 @@ SUBROUTINE wdbsac(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
    !  + + + LOCAL VARIABLES + + +
    CHARACTER(4) :: c4dum
    INTEGER :: clen, cnum, delfg, dptr, i, j, k, ldsn, lwdmfl, psaval, rind, rrec, sarqwd, satyp, &
-         & saupfg
+         saupfg
    CHARACTER(1), DIMENSION(MLEN) :: lcbuf
 
    !  + + + FUNCTIONS + + +
@@ -243,7 +243,7 @@ SUBROUTINE wdbsai(Wdmsfl, Dsn, Messfl, Saind, Salen, Saval, Retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: delfg, dptr, i, i0, ichk, imax, imin, ldsn, lwdmfl, psaval, rind, rrec, sarqwd, &
-         & satyp, saupfg
+         satyp, saupfg
    REAL :: rmax, rmin
    CHARACTER(1), DIMENSION(6) :: tbuff
 
@@ -772,8 +772,8 @@ END SUBROUTINE wdbsgx
 
 
 SUBROUTINE wdfnck(Dsntmp, Tibuff, Trbuff, Sacnt, Saind, Satyp, Sabeg, Saval, Salen, Saimin, &
-      & Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, Nosa, Nomat, Nochk, Noadd, Dsn, &
-      & Dsncnt, Dsbful)
+      Saimax, Sarmin, Sarmax, Sacond, Saor, Maxdsn, Nosa, Nomat, Nochk, Noadd, Dsn, &
+      Dsncnt, Dsbful)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -951,6 +951,5 @@ SUBROUTINE wdfnck(Dsntmp, Tibuff, Trbuff, Sacnt, Saind, Satyp, Sabeg, Saval, Sal
    Nochk = Nochk + 1
 
 END SUBROUTINE wdfnck
-
 
 ! SUBROUTINE wdvrsn is unused by hspf90 and was moved to 'unused_by_hspf90/WDATRB.F90'

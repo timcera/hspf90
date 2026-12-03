@@ -1,5 +1,6 @@
 MODULE hec_pfiles_state
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    ! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
    CHARACTER(20) :: csctfl, cfunfl, cmacfl, cmenfl, clogfl, cscnfl, chlpfl
@@ -15,4 +16,7 @@ MODULE hec_pfiles_state
 
    DATA LPatt/.FALSE./
 
+   PUBLIC :: &
+         csctfl, cfunfl, cmacfl, cmenfl, clogfl, cscnfl, chlpfl, lmacop, lpatt, lkeyb, isct, &
+         ifun, imac, imen, ilog, iscn
 END MODULE hec_pfiles_state

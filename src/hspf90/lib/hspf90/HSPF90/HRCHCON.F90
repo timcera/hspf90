@@ -234,7 +234,7 @@ SUBROUTINE cons
       reqfg = 3
       tsnam = "SAREA "
       CALL hreqts(SAfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SArea)
+            msecnm, opfgnm, flgval, SArea)
    END IF
 
    DO i = 1, NCons
@@ -258,7 +258,7 @@ SUBROUTINE cons
          tsnam = "COADFX"
          opfgnm = "COADFG"
          CALL hreqts(COaffp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, COadfg(n), coadfx)
+               secnam, msecnm, opfgnm, COadfg(n), coadfx)
          COaddr(i) = SArea * CConv(i) * coadfx
       ELSE IF (COadfg(n) >= 1) THEN
          COaddr(i) = SArea * CConv(i) * dayval(COafxm(MOn, i), COafxm(NXtmon, i), DAy, NDays)
@@ -272,7 +272,7 @@ SUBROUTINE cons
          tsnam = "COADCN"
          opfgnm = "COADFG"
          CALL hreqts(COacfp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, COadfg(n + 1), coadcn)
+               secnam, msecnm, opfgnm, COadfg(n + 1), coadcn)
          COadwt(i) = PRec * SArea * coadcn
       ELSE IF (COadfg(n + 1) >= 1) THEN
          COadwt(i) = PRec * SArea * dayval(COacnm(MOn, i), COacnm(NXtmon, i), DAy, NDays)
@@ -284,7 +284,7 @@ SUBROUTINE cons
       incon = ICon(i) + COadep(i)
 
       CALL advect(incon, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, COn(i), ROcon(i), &
-            & OCon(1, i))
+            OCon(1, i))
       RCon(i) = COn(i) * VOl
    END DO
 
@@ -494,7 +494,7 @@ SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
             IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
                WRITE(Printu, 99006)(CQtyid(j, i), j = 1, 2)
                99006 FORMAT(/, "   FLUXES  (", 2A4, ")", 15X, "TOTAL     TOTAL", 4X, &
-                     &"INDIVIDUAL GATE OUTFLOWS (OCON)")
+                     "INDIVIDUAL GATE OUTFLOWS (OCON)")
                WRITE(Printu, 99007)(j, j = 1, NExits)
                WRITE(Printu, 99008)
                99008 FORMAT(" ", 36X, "ICON     ROCON", 16X, "OCON")
@@ -527,13 +527,13 @@ SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
             IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
                WRITE(Printu, 99010)(CQtyid(j, i), j = 1, 2)
                99010 FORMAT(/, "   FLUXES  (", 2A4, ")", 10X, "<---ATMOSPHERIC DEPOSITION", &
-                     &"--->     OTHER     TOTAL    INDIVIDUAL GATE OUTFLOWS", " (OCON)")
+                     "--->     OTHER     TOTAL    INDIVIDUAL GATE OUTFLOWS", " (OCON)")
                WRITE(Printu, 99011)(j, j = 1, NExits)
                WRITE(Printu, 99012)
                99012 FORMAT(" ", 34X, "COADDR    COADWT   ATM DEP      ICON", "     ROCON", 16X, &
-                     & "OCON")
+                     "OCON")
                WRITE(Printu, 99009) pcflx3, pcflx4, padtot, piflx, pcflx1, &
-                     & (pcflx2(j), j = 1, NExits)
+                     (pcflx2(j), j = 1, NExits)
             END IF
             IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
                acnt = acnt + 1
@@ -600,7 +600,7 @@ SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
          IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
             WRITE(Printu, 99015)(CQtyid(j, i), j = 1, 2)
             99015 FORMAT(/, "   FLUXES  (", 2A4, ")", 10X, "<---ATMOSPHERIC DEPOSITION", &
-                  &"--->     OTHER     TOTAL")
+                  "--->     OTHER     TOTAL")
             WRITE(Printu, 99011)
             WRITE(Printu, 99016)
             99016 FORMAT(" ", 34X, "COADDR    COADWT   ATM DEP      ICON", "     ROCON")
@@ -647,7 +647,7 @@ SUBROUTINE conprt(Lev, Printu, Unitfg, Binu)
 
       j = 3
       CALL balchk(j, RChno, DAtim, MEssu, Printu, MSgfl, prcons, prcon, conin, condif, unitid, i1, &
-            & CNwcnt(i))
+            CNwcnt(i))
 
    END DO
 

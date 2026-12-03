@@ -27,7 +27,7 @@ PROGRAM hspfbat
    INTEGER :: i, i0, i1, icomma, iopt, ispace, messu, rcl, retcod, sclu, sgrp, slen, usrfl
    INTEGER, EXTERNAL :: lenstr, strfnd
    EXTERNAL dssclo, filblk, filopn, get_hspf_msg_file, hdmesc, hdmesi, hdmest, hspf, scclal, &
-         & uciinp, wdbfin, wdbopn, xgtarg, zipi
+         uciinp, wdbfin, wdbopn, xgtarg, zipi
 
    !  + + + FUNCTIONS + + +
 

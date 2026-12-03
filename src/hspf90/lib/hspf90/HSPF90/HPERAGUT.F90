@@ -1,5 +1,5 @@
 SUBROUTINE firstp(Outlev, Uunits, Delt60, Gnum, Gsub, Gnvals, Num, Subbas, Nvals, Cnum, Bnum, &
-      & Lsno, Messu, Msgfl, Wcount, Gparm, Sparm, Uparm, Lparm, Aparm)
+      Lsno, Messu, Msgfl, Wcount, Gparm, Sparm, Uparm, Lparm, Aparm)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -90,7 +90,7 @@ SUBROUTINE firstp(Outlev, Uunits, Delt60, Gnum, Gsub, Gnvals, Num, Subbas, Nvals
    END IF
    sub = Subbas + 1
    CALL fsttab(Num, sub, Nvals, Uunits, Delt60, Cnum, Bnum, Lsno, Messu, Msgfl, layid(1), Wcount, &
-         & Sparm)
+         Sparm)
 
    IF (Outlev > 2) THEN
       !       upper layer message
@@ -99,7 +99,7 @@ SUBROUTINE firstp(Outlev, Uunits, Delt60, Gnum, Gsub, Gnvals, Num, Subbas, Nvals
    END IF
    sub = Subbas + 2
    CALL fsttab(Num, sub, Nvals, Uunits, Delt60, Cnum, Bnum, Lsno, Messu, Msgfl, layid(2), Wcount, &
-         & Uparm)
+         Uparm)
 
    IF (Outlev > 2) THEN
       !       lower layer message
@@ -108,7 +108,7 @@ SUBROUTINE firstp(Outlev, Uunits, Delt60, Gnum, Gsub, Gnvals, Num, Subbas, Nvals
    END IF
    sub = Subbas + 3
    CALL fsttab(Num, sub, Nvals, Uunits, Delt60, Cnum, Bnum, Lsno, Messu, Msgfl, layid(3), Wcount, &
-         & Lparm)
+         Lparm)
 
    IF (Outlev > 2) THEN
       !       active groundwater layer message
@@ -117,13 +117,13 @@ SUBROUTINE firstp(Outlev, Uunits, Delt60, Gnum, Gsub, Gnvals, Num, Subbas, Nvals
    END IF
    sub = Subbas + 4
    CALL fsttab(Num, sub, Nvals, Uunits, Delt60, Cnum, Bnum, Lsno, Messu, Msgfl, layid(4), Wcount, &
-         & Aparm)
+         Aparm)
 
 END SUBROUTINE firstp
 
 
 SUBROUTINE fsttab(Tnum, Tsub, Nvals, Uunits, Delt60, Cnum, Bnum, Lsno, Messu, Msgfl, Layid, &
-      & Wcount, Rval)
+      Wcount, Rval)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -239,7 +239,7 @@ END SUBROUTINE fsttab
 
 
 SUBROUTINE plntpm(Messu, Vutfg, Num1, Uunits, Delt60, Outlev, Num2, Kpl, Skplm, Ukplm, Lkplm, &
-      & Akplm)
+      Akplm)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -314,7 +314,7 @@ SUBROUTINE plntpm(Messu, Vutfg, Num1, Uunits, Delt60, Outlev, Num2, Kpl, Skplm, 
 
          !     + + + OUTPUT FORMATS + + +
          99001 FORMAT(/, " PLANT UPTAKE RATE PARAMETERS FOR SURFACE, ", &
-               &"UPPER, LOWER, AND GROUNDWATER LAYERS (1/DAY)")
+               "UPPER, LOWER, AND GROUNDWATER LAYERS (1/DAY)")
       END IF
 
       CALL rtable(Num2, i1, i12, Uunits, Skplm)
@@ -338,7 +338,7 @@ END SUBROUTINE plntpm
 
 
 SUBROUTINE svalp(Outlev, Messu, Uunits, Gnum, Gsub, Num, Subbas, Gparm, Sparm, Uparm, Lparm, &
-      & Aparm)
+      Aparm)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -402,7 +402,7 @@ SUBROUTINE svalp(Outlev, Messu, Uunits, Gnum, Gsub, Num, Subbas, Gparm, Sparm, U
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " PARAMETERS TO BE USED FOR SINGLE-VALUED ", &
-            &"FREUNDLICH ADSORPTION/DESORPTION CALCULATIONS")
+            "FREUNDLICH ADSORPTION/DESORPTION CALCULATIONS")
    END IF
 
    !     get cmax - maximum solubility
@@ -572,7 +572,7 @@ END SUBROUTINE soldat
 
 
 SUBROUTINE storge(Messu, Outlev, Uunits, Num, Nvals, Headg, Numi, Nvalsi, Sub, Subi, Smat, Umat, &
-      & Imat, Lmat, Amat, Tmat, Totmat)
+      Imat, Lmat, Amat, Tmat, Totmat)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -833,7 +833,7 @@ END SUBROUTINE topmov
 
 
 SUBROUTINE agrget(Messu, Msgfl, Datim, Lsno, Sedfg, Mstlfg, Pstfg, Tmpfg, Ivl1, Sosdfp, Mstfp, &
-      & Fracfp, Sltfp, Ultfp, Lgtfp, Secnam, Sosed, Mst, Frac, Sltmp, Ultmp, Lgtmp)
+      Fracfp, Sltfp, Ultfp, Lgtfp, Secnam, Sosed, Mst, Frac, Sltmp, Ultmp, Lgtmp)
    USE hspf_scratch_state, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -922,7 +922,7 @@ SUBROUTINE agrget(Messu, Msgfl, Datim, Lsno, Sedfg, Mstlfg, Pstfg, Tmpfg, Ivl1, 
       msecnm = "SEDMNT"
       tsnam = "SOSED "
       CALL hreqts(Sosdfp, Ivl1, reqfg, Messu, Msgfl, Datim, optyp, Lsno, tsnam, tssub, Secnam, &
-            & msecnm, opfgnm, flgval, Sosed)
+            msecnm, opfgnm, flgval, Sosed)
       !       the above time series are available from sedmnt
    END IF
 
@@ -933,14 +933,14 @@ SUBROUTINE agrget(Messu, Msgfl, Datim, Lsno, Sedfg, Mstlfg, Pstfg, Tmpfg, Ivl1, 
       DO j = 1, 5
          !THJ          MST(J)= PAD(MSTFP(J)+IVL1)
          CALL hreqts(Mstfp(j), Ivl1, reqfg, Messu, Msgfl, Datim, optyp, Lsno, tsnam, tssub, &
-               & Secnam, msecnm, opfgnm, flgval, Mst(j))
+               Secnam, msecnm, opfgnm, flgval, Mst(j))
       END DO
 
       tsnam = "FRAC  "
       DO j = 1, 8
          !THJ          FRAC(J)= PAD(FRACFP(J)+IVL1)
          CALL hreqts(Fracfp(j), Ivl1, reqfg, Messu, Msgfl, Datim, optyp, Lsno, tsnam, tssub, &
-               & Secnam, msecnm, opfgnm, flgval, Frac(j))
+               Secnam, msecnm, opfgnm, flgval, Frac(j))
       END DO
       !       the above time series are available from mstlay
    END IF
@@ -959,7 +959,7 @@ END SUBROUTINE agrget
 
 
 SUBROUTINE iter(Tcm, Moistm, Soilm, Kf, Ni, Xfix, Itmax, Cmid, Layid, Lsno, Messu, Msgfl, Datim, &
-      & Fixcap, C, Ecnt, X)
+      Fixcap, C, Ecnt, X)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1295,7 +1295,7 @@ END SUBROUTINE submov
 
 
 SUBROUTINE sv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Msgfl, Datim, Itmax, &
-      & Cmid, Layid, Cmsu, Ecnt, Cmcy, Cmad)
+      Cmid, Layid, Cmsu, Ecnt, Cmcy, Cmad)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1410,7 +1410,7 @@ SUBROUTINE sv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Msgfl
 
             !           find values on freundlich isotherm
             CALL iter(Tcm, Moistm, Soilm, Kf1, N1i, Xfix, Itmax, Cmid, Layid, Lsno, Messu, Msgfl, &
-                  & Datim, fixcap, c, Ecnt, x)
+                  Datim, fixcap, c, Ecnt, x)
 
             !           convert the freundlich isotherm concentration
             !           to mass/area units
@@ -1579,7 +1579,7 @@ END SUBROUTINE sedmov
 
 
 SUBROUTINE cyldpm(Messu, Msgfl, Uunits, Outlev, Nday, Soild, Ecount, Wiltpt, Ncrp, Crpdat, Crpday, &
-      & Crpfrc)
+      Crpfrc)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1789,8 +1789,8 @@ END SUBROUTINE ckcrdt
 
 
 SUBROUTINE yuptgt(Delt60, Yr, Mon, Day, Ndays, Ncrp, Crpdat, Crpday, Crpfrc, Tuptgt, Uptfm, Suptm, &
-      & Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg, Sdfc, Udfc, Ldfc, Adfc, Tdfc, &
-      & Suptg, Uuptg, Luptg, Auptg)
+      Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg, Sdfc, Udfc, Ldfc, Adfc, Tdfc, &
+      Suptg, Uuptg, Luptg, Auptg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1919,16 +1919,16 @@ SUBROUTINE yuptgt(Delt60, Yr, Mon, Day, Ndays, Ncrp, Crpdat, Crpday, Crpfrc, Tup
 
       !       find target for surface layer
       CALL yuplay(Delt60, lpyrfg, Mon, Day, curday, Ndays, icrop, Crpdat, Crpday, Crpfrc, Tuptgt, &
-            & Uptfm, Suptm, Sputg, Suptg)
+            Uptfm, Suptm, Sputg, Suptg)
       !       find target for upper layer
       CALL yuplay(Delt60, lpyrfg, Mon, Day, curday, Ndays, icrop, Crpdat, Crpday, Crpfrc, Tuptgt, &
-            & Uptfm, Uuptm, Uputg, Uuptg)
+            Uptfm, Uuptm, Uputg, Uuptg)
       !       find target for lower layer
       CALL yuplay(Delt60, lpyrfg, Mon, Day, curday, Ndays, icrop, Crpdat, Crpday, Crpfrc, Tuptgt, &
-            & Uptfm, Luptm, Lputg, Luptg)
+            Uptfm, Luptm, Lputg, Luptg)
       !       find target for active groundwater layer
       CALL yuplay(Delt60, lpyrfg, Mon, Day, curday, Ndays, icrop, Crpdat, Crpday, Crpfrc, Tuptgt, &
-            & Uptfm, Auptm, Aputg, Auptg)
+            Uptfm, Auptm, Aputg, Auptg)
 
    END IF
 
@@ -1936,7 +1936,7 @@ END SUBROUTINE yuptgt
 
 
 SUBROUTINE yuplay(Delt60, Lpyrfg, Mon, Day, Curday, Ndays, Icrop, Crpdat, Crpday, Crpfrc, Tuptgt, &
-      & Uptfm, Uptm, Putg, Uptg)
+      Uptfm, Uptm, Putg, Uptg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1993,7 +1993,7 @@ SUBROUTINE yuplay(Delt60, Lpyrfg, Mon, Day, Curday, Ndays, Icrop, Crpdat, Crpday
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA sumday/1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, &
-         & 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496/
+         231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496/
 
    !  + + + EXTERNALS + + +
 
@@ -2037,7 +2037,7 @@ END SUBROUTINE yuplay
 
 
 SUBROUTINE yupini(Delt60, Yr, Mon, Day, Nday, Ncrp, Crpdat, Crpday, Crpfrc, Tuptgt, Uptfm, Suptm, &
-      & Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg)
+      Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2167,8 +2167,8 @@ SUBROUTINE yupini(Delt60, Yr, Mon, Day, Nday, Ncrp, Crpdat, Crpday, Crpfrc, Tupt
                lday = 28
             END IF
             CALL yuptgt(Delt60, year, mth, lday, lday, Ncrp, Crpdat, Crpday, Crpfrc, Tuptgt, &
-                  & Uptfm, Suptm, Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg, sdfc, udfc, &
-                  & ldfc, adfc, tdfc, suptg, uuptg, luptg, auptg)
+                  Uptfm, Suptm, Uuptm, Luptm, Auptm, Sputg, Uputg, Lputg, Aputg, sdfc, udfc, &
+                  ldfc, adfc, tdfc, suptg, uuptg, luptg, auptg)
          END IF
          !       end do-until
          IF (mth == Mon) EXIT Loop_1_1

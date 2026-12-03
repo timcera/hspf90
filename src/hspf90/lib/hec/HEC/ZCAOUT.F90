@@ -1,8 +1,16 @@
 SUBROUTINE zcaout(Ifltab, Icunit, Icdunt, Lcdcat, Norecs)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssca_state
-   USE hec_zdssmz_state
-   USE hec_zdsscm_state
+   USE hec_zdssca_state, ONLY: lextnd, &
+         iorder, &
+         isunit, &
+         maxprt, &
+         mtotal, &
+         int32
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdsscm_state, ONLY: lmap, &
+         lccdat, &
+         mapunt
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -22,7 +30,7 @@ SUBROUTINE zcaout(Ifltab, Icunit, Icdunt, Lcdcat, Norecs)
    CHARACTER(80) :: cpath
    CHARACTER(8) :: ctag
    INTEGER :: i, ibegin, iblock, iday, idum1, idum2, iend, iendl, ierr, iloop, imon, ist, istat, &
-         & iyr, j, mpart, n, nstr, nvals
+         iyr, j, mpart, n, nstr, nvals
    INTEGER, DIMENSION(6) :: ibpart, iepart, ilpart, ilprtl
    INTEGER(KIND=INT32) :: intl, inumb, julel, juls, julsl
    LOGICAL, DIMENSION(6) :: lblank
@@ -130,7 +138,7 @@ SUBROUTINE zcaout(Ifltab, Icunit, Icdunt, Lcdcat, Norecs)
 
             !     Test for equality of parts.
          ELSE IF ((cpath(ibpart(mpart):iepart(mpart)) == cpart(mpart)(1:ilprtl(mpart))) .AND. &
-                  & (lblank(mpart))) THEN
+                  (lblank(mpart))) THEN
             cline(ibegin:iend - 1) = cdash
 
             !     Otherwise write part to CLINE and update the lagging variables.
@@ -169,7 +177,7 @@ SUBROUTINE zcaout(Ifltab, Icunit, Icdunt, Lcdcat, Norecs)
             ELSE IF (ist == 1) THEN
                !     Irregular interval
                CALL zirbeg(Ifltab, julel, cpath(ibpart(5):iepart(5)), iyr, imon, iday, iblock, &
-                     & idum1, idum2)
+                     idum1, idum2)
             ELSE
                !     Not time series
                julel = -5
@@ -242,7 +250,7 @@ SUBROUTINE zcaout(Ifltab, Icunit, Icdunt, Lcdcat, Norecs)
    !     Error during write.
    200 WRITE(MUnit, 99008)
    99008 FORMAT(/" **** ERROR - ZCAT:   Error during write to", " the catalog file ****", /, &
-         &" Unable to complete catalog ")
+         " Unable to complete catalog ")
    GOTO 100
    99003 FORMAT(i6, 2X, a)
    99004 FORMAT(a)

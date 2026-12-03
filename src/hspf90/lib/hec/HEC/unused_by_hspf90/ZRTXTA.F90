@@ -65,10 +65,10 @@ SUBROUTINE zrtxta(Ifltab, Cpath, Carray, Karray, Nlines, Iuhead, Kuhead, Nuhead,
    !     If a debug level is on, print out information
    IF (MLevel >= 7) WRITE(MUnit, 99001) Karray, Kuhead, Cpath(1:npath)
    99001 FORMAT(t5, "----- Enter ZRTXTA  -----", /, t11, "Character Array Dimension:", i4, &
-         &"  User Header Dimension:", i5, /, t11, "Pathname: ", a)
+         "  User Header Dimension:", i5, /, t11, "Pathname: ", a)
 
    CALL zreadx(Ifltab, Cpath, nbytes, 1, n, ichead, 0, n, Iuhead, Kuhead, Nuhead, ilbuff, KLBUFF, &
-         & nbuff, 0, lfound)
+         nbuff, 0, lfound)
 
    IF (.NOT.lfound) THEN
       Istat = -1
@@ -80,7 +80,7 @@ SUBROUTINE zrtxta(Ifltab, Cpath, Carray, Karray, Nlines, Iuhead, Kuhead, Nuhead,
 
       IF (MLevel >= 1) WRITE(MUnit, 99002) jtype, Cpath(1:npath)
       99002 FORMAT(/, " *****DSS*** ZRTXTA:  ERROR - Record Not Identified", " as TEXT data.", /, &
-            &" Data Type:", i5, /, " Pathname: ", a)
+            " Data Type:", i5, /, " Pathname: ", a)
       Istat = -2
 
       !     Some day replace this with ZRDBUF!!!!
@@ -89,7 +89,7 @@ SUBROUTINE zrtxta(Ifltab, Cpath, Carray, Karray, Nlines, Iuhead, Kuhead, Nuhead,
       IF (MLevel >= 1) WRITE(MUnit, 99003) nbuff, KLBUFF, Cpath(1:npath)
       99003 FORMAT(/, " *****DSS*** ZRTXTA:  ERROR - Insufficient Buffer", " Space to Read" // &
             " Text Data", &
-            & /, " Buffer Required", i7, "  Buffer Supplied:", i7, /, " Pathname: ", a, /)
+            /, " Buffer Required", i7, "  Buffer Supplied:", i7, /, " Pathname: ", a, /)
       Istat = -3
    ELSE
 
@@ -158,7 +158,7 @@ SUBROUTINE zrtxta(Ifltab, Cpath, Carray, Karray, Nlines, Iuhead, Kuhead, Nuhead,
    100 IF (MLevel >= 7) WRITE(MUnit, 99004) nbuff, nbytes, Nlines, Istat
    99004 FORMAT(t5, "----- Exit ZRTXTA, Number of data values read:", i5, /, t11, &
          "Number Bytes:", &
-         & i6, ",  Number Lines:", i5, ",  Status:", i5)
+         i6, ",  Number Lines:", i5, ",  Status:", i5)
 
    RETURN
 

@@ -42,7 +42,7 @@ END FUNCTION closefile
 
 !_________________________________________________________________________________________
 FUNCTION read_modflow_unformatted(Xarray, Ncol, Nrow, Layno, Infsource, Inftype, Infunit, Infname, &
-      & Outftype, Outfunit, Outfname)
+      Outftype, Outfunit, Outfname)
    ! ************************************************************
    ! Reads Unformatted Files (Head, Drawdown, or Cell-by-Cell Flow) Written by MODFLOW
    ! and stores one in xArray.
@@ -92,7 +92,7 @@ FUNCTION read_modflow_unformatted(Xarray, Ncol, Nrow, Layno, Infsource, Inftype,
    !
    INTEGER(KIND=INT32) :: errflag, ic, ilay, ir, kper, kstp, ncolfile, nlay, nrowfile, nsper, &
          ntrans, &
-         & ntstep
+         ntstep
    LOGICAL :: fileopened
    REAL(KIND=REAL32) :: pertime, totime
    CHARACTER(16) :: text
@@ -113,7 +113,7 @@ FUNCTION read_modflow_unformatted(Xarray, Ncol, Nrow, Layno, Infsource, Inftype,
    ELSE IF (Inftype == 1 .AND. (.NOT.fileopened)) THEN ! input file is unformatted
       !              WRITE(*,*)'Opening Input Unformatted File: ',INFNAME
       OPEN(UNIT = Infunit, FILE=Infname, STATUS="OLD", ERR=100, ACCESS="SEQUENTIAL", &
-            &FORM="UNFORMATTED")
+            FORM="UNFORMATTED")
       !             WRITE(*,*)' Input file is already opened'
    END IF
 
@@ -123,10 +123,10 @@ FUNCTION read_modflow_unformatted(Xarray, Ncol, Nrow, Layno, Infsource, Inftype,
    DO
 
       IF (Infsource == 1) READ(Infunit, ERR=200, END=300) kstp, kper, pertime, totime, text, &
-            & ncolfile, nrowfile, ilay
+            ncolfile, nrowfile, ilay
       ! READ IDENTIFYING RECORD
       IF (Infsource == 2) READ(Infunit, ERR=200, END=300) ntrans, kstp, kper, totime, text, &
-            & ncolfile, nrowfile, ilay
+            ncolfile, nrowfile, ilay
 
       ! check if file contains the expected information
       IF (Ncol/=ncolfile) THEN
@@ -215,7 +215,7 @@ END FUNCTION read_modflow_unformatted
 
 !_________________________________________________________________________________________
 FUNCTION read_modflow_3d_unformatted(Xarray, Ncol, Nrow, Nlay, Infsource, Inftype, Infunit, &
-      & Infname, Outftype, Outfunit, Outfname)
+      Infname, Outftype, Outfunit, Outfname)
    ! ************************************************************
    ! Reads Unformatted Files (Head, Drawdown, or Cell-by-Cell Flow) Written by MODFLOW
    ! and stores one in xArray.
@@ -285,7 +285,7 @@ FUNCTION read_modflow_3d_unformatted(Xarray, Ncol, Nrow, Nlay, Infsource, Inftyp
    ELSE IF (Inftype == 1 .AND. (.NOT.fileopened)) THEN ! input file is unformatted
       !              WRITE(*,*)'Opening Input Unformatted File: ',INFNAME
       OPEN(UNIT = Infunit, FILE=Infname, STATUS="OLD", ERR=100, ACCESS="SEQUENTIAL", &
-            &FORM="UNFORMATTED")
+            FORM="UNFORMATTED")
       !             WRITE(*,*)' Input file is already opened'
    END IF
 
@@ -293,7 +293,7 @@ FUNCTION read_modflow_3d_unformatted(Xarray, Ncol, Nrow, Nlay, Infsource, Inftyp
    ntstep = 0
 
    IF (Infsource == 3) READ(Infunit, ERR=200, END=300) kstp, kper, text, ncolfile, nrowfile, &
-         & layno
+         layno
 
    ! Alaa - change this later layNo = (-1)*layNo
 
@@ -374,7 +374,7 @@ END FUNCTION read_modflow_3d_unformatted
 !_________________________________________________________________________________________
 
 FUNCTION read_modflow_list(Xarray, Layarray, Colarray, Rowarray, Ncol, Nrow, Ncells, Inftype, &
-      & Infunit, Infname, Outftype, Outfunit, Outfname)
+      Infunit, Infname, Outftype, Outfunit, Outfname)
    ! ************************************************************
    ! Reads List Unformatted Files Written by MODFLOW-96 (subroutine UBDSVA)
    ! and stores it in xArray and stores location in layArray, rowArray, and colArray.
@@ -422,7 +422,7 @@ FUNCTION read_modflow_list(Xarray, Layarray, Colarray, Rowarray, Ncol, Nrow, Nce
    !
    REAL(KIND=REAL32) :: delt, pertim, pertime, q, totim, totime
    INTEGER(KIND=INT32) :: errflag, fileflag, ic, icell, icrl, ierr, il, ilay, infsource, ir, kper, &
-         & kstp, ncellsfile, ncolfile, nlay, nrowfile, nsper, ntrans, ntstep
+         kstp, ncellsfile, ncolfile, nlay, nrowfile, nsper, ntrans, ntstep
    LOGICAL :: fileopened
    CHARACTER(16) :: text
    !
@@ -435,14 +435,14 @@ FUNCTION read_modflow_list(Xarray, Layarray, Colarray, Rowarray, Ncol, Nrow, Nce
    read_modflow_list = 0
 
    99001 FORMAT(" READING ", A16, " T.STEP ", I3, " S.PERIOD ", I3, " Nlay ", I2, " Ncol=", I4, &
-         &" Nrow=", I4)
+         " Nrow=", I4)
    99002 FORMAT(" LENGTH OF STRESS PERIOD = ", F10.2, "  TOTAL TIME ELAPSED = ", F10.2)
    99003 FORMAT(" Reading Array...... ")
    99004 FORMAT(" Finished Reading Array. ")
 
    99005 FORMAT(" READING ", A16, "TransStep ", I3, " T.STEP ", I3, " S.PERIOD ", I3, " LAYER ", I2&
          , &
-         &" Ncol=", I4, " Nrow=", I4)
+         " Ncol=", I4, " Nrow=", I4)
    99006 FORMAT("  TOTAL TIME ELAPSED = ", F10.2)
 
    INQUIRE(UNIT = Infunit, OPENED=fileopened)
@@ -453,7 +453,7 @@ FUNCTION read_modflow_list(Xarray, Layarray, Colarray, Rowarray, Ncol, Nrow, Nce
    ELSE IF (Inftype == 1 .AND. (.NOT.fileopened)) THEN ! input file is unformatted
       !          WRITE(*,*)'Opening Input Unformatted File: ',INFNAME
       OPEN(UNIT = Infunit, FILE=Infname, STATUS="OLD", ERR=100, ACCESS="SEQUENTIAL", &
-            &FORM="UNFORMATTED")
+            FORM="UNFORMATTED")
       !         WRITE(*,*)' Input file is already opened'
    END IF
 
@@ -463,12 +463,12 @@ FUNCTION read_modflow_list(Xarray, Layarray, Colarray, Rowarray, Ncol, Nrow, Nce
    ELSE IF (Outftype == 1) THEN ! output file is unformatted
       !        WRITE(*,*)'Opening Output Unformatted File: ',OUTFNAME
       OPEN(UNIT = Outfunit, FILE=Outfname, STATUS="REPLACE", ACCESS="SEQUENTIAL", &
-            &FORM="UNFORMATTED", ACTION="WRITE")
+            FORM="UNFORMATTED", ACTION="WRITE")
    ELSE IF (Outftype == 2 .OR. Outftype == 3) THEN ! OUTFYPE = 2 ==> output file is ASCII
       !        WRITE(*,*)'Opening Output ASCII File: ',OUTFNAME
       OPEN(UNIT = Outfunit, FILE=Outfname, STATUS="REPLACE", ACCESS="SEQUENTIAL", FORM= &
             "FORMATTED", &
-            & ACTION="WRITE")
+            ACTION="WRITE")
    END IF
 
    ! initialize variables
@@ -643,9 +643,9 @@ FUNCTION read_integer_array(Ia, Aname, Ii, Jj, K, Infunit, Infname)
       INQUIRE(UNIT = iabs(Infunit), OPENED=opd)
       IF (.NOT.opd) THEN
          IF (Infunit > 0) OPEN(UNIT = iabs(Infunit), FILE=Infname, STATUS="OLD", ERR=100, &
-               &ACCESS="SEQUENTIAL", FORM="FORMATTED", ACTION="READ")
+               ACCESS="SEQUENTIAL", FORM="FORMATTED", ACTION="READ")
          IF (Infunit < 0) OPEN(UNIT = iabs(Infunit), FILE=Infname, STATUS="OLD", ERR=100, &
-               &ACTION="READ")
+               ACTION="READ")
       END IF
       ! Make infUnit ready for usage
       Infunit = iabs(Infunit)
@@ -739,7 +739,7 @@ FUNCTION read_integer_array(Ia, Aname, Ii, Jj, K, Infunit, Infname)
             IF (.NOT.opd) THEN
                IF (iread > 0) THEN
                   OPEN(UNIT = iabs(iread), FILE=Infname, STATUS="OLD", ERR=100, &
-                        & ACCESS="SEQUENTIAL", FORM="FORMATTED", ACTION="READ")
+                        ACCESS="SEQUENTIAL", FORM="FORMATTED", ACTION="READ")
                   DO i = 1, Ii
                      READ(iread, fmtin)(Ia(j, i), j = 1, Jj)
                   END DO
@@ -839,9 +839,9 @@ FUNCTION read_real_array(A, Aname, Ii, Jj, K, Infunit, Infname)
       INQUIRE(UNIT = iabs(Infunit), OPENED=opd)
       IF (.NOT.opd) THEN
          IF (Infunit > 0) OPEN(UNIT = iabs(Infunit), FILE=Infname, STATUS="OLD", ERR=100, &
-               &ACCESS="SEQUENTIAL", FORM="FORMATTED", ACTION="READ")
+               ACCESS="SEQUENTIAL", FORM="FORMATTED", ACTION="READ")
          IF (Infunit < 0) OPEN(UNIT = iabs(Infunit), FILE=Infname, STATUS="OLD", ERR=100, &
-               &ACTION="READ")
+               ACTION="READ")
       END IF
       !
       !--READ ARRAY CONTROL RECORD
@@ -930,7 +930,7 @@ FUNCTION read_real_array(A, Aname, Ii, Jj, K, Infunit, Infname)
             IF (.NOT.opd) THEN
                IF (iread > 0) THEN
                   OPEN(UNIT = iabs(iread), FILE=Infname, STATUS="OLD", ERR=100, &
-                        & ACCESS="SEQUENTIAL", FORM="FORMATTED", ACTION="READ")
+                        ACCESS="SEQUENTIAL", FORM="FORMATTED", ACTION="READ")
                   DO i = 1, Ii
                      READ(iread, fmtin)(A(j, i), j = 1, Jj)
                   END DO
@@ -975,7 +975,7 @@ END FUNCTION read_real_array
 
 !_________________________________________________________________________________
 FUNCTION write_integer_array(Iarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype, Outfname, Ihead, &
-      & Headerunit)
+      Headerunit)
    ! ************************************************************
    ! Writes A Real 1 or 2D Integer Array To a File.
    ! [MODIFIED FROM MCDONALD AND HARBAUGH (1988)].
@@ -1034,10 +1034,10 @@ FUNCTION write_integer_array(Iarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype,
       IF (.NOT.opd) THEN
          IF (Outfunit > 0 .AND. Outftype == 0) THEN
             OPEN(UNIT = Outfunit, FILE=Outfname, ERR=100, ACCESS="SEQUENTIAL", FORM="FORMATTED", &
-                  & ACTION="WRITE")
+                  ACTION="WRITE")
          ELSE IF (Outfunit > 0 .AND. Outftype == 1) THEN
             OPEN(UNIT = Outfunit, FILE=Outfname, STATUS="REPLACE", ERR=100, ACCESS="SEQUENTIAL", &
-                  & FORM="FORMATTED", ACTION="WRITE")
+                  FORM="FORMATTED", ACTION="WRITE")
          ELSE IF (Outfunit < 0 .AND. Outftype == 0) THEN
             OPEN(UNIT=-Outfunit, FILE=Outfname, ERR=100, ACTION="WRITE")
          ELSE IF (Outfunit < 0 .AND. Outftype == 1) THEN
@@ -1055,7 +1055,7 @@ FUNCTION write_integer_array(Iarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype,
 
       !--Write the header
       IF (Ihead == 1) WRITE(Outfunit, 99001) Headerunit, const, "(", Ncol, "I5)", iprn, Text, &
-            & Ilay
+            Ilay
       99001 FORMAT(I10, I10, A1, I6, A3, I12, 5X, A24, " - IN LAYER", I3)
 
       !--Write array values
@@ -1077,7 +1077,7 @@ END FUNCTION write_integer_array
 !
 !________________________________________________________________________________________
 FUNCTION write_real_array(Rarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype, Outfname, Ihead, &
-      & Headerunit)
+      Headerunit)
    ! ****************************************************************
    ! Writes A Real 1 or 2D Real Array To a File.
    ! [MODIFIED FROM MCDONALD AND HARBAUGH (1988)].
@@ -1136,10 +1136,10 @@ FUNCTION write_real_array(Rarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype, Ou
       IF (.NOT.opd) THEN
          IF (Outfunit > 0 .AND. Outftype == 0) THEN
             OPEN(UNIT = Outfunit, FILE=Outfname, ERR=100, ACCESS="SEQUENTIAL", FORM="FORMATTED", &
-                  & ACTION="WRITE")
+                  ACTION="WRITE")
          ELSE IF (Outfunit > 0 .AND. Outftype == 1) THEN
             OPEN(UNIT = Outfunit, FILE=Outfname, STATUS="REPLACE", ERR=100, ACCESS="SEQUENTIAL", &
-                  & FORM="FORMATTED", ACTION="WRITE")
+                  FORM="FORMATTED", ACTION="WRITE")
          ELSE IF (Outfunit < 0 .AND. Outftype == 0) THEN
             OPEN(UNIT=-Outfunit, FILE=Outfname, ERR=100, ACTION="WRITE")
          ELSE IF (Outfunit < 0 .AND. Outftype == 1) THEN
@@ -1156,7 +1156,7 @@ FUNCTION write_real_array(Rarray, Text, Ncol, Nrow, Ilay, Outfunit, Outftype, Ou
 
       !--Write the header
       IF (Ihead == 1) WRITE(Outfunit, 99001) Headerunit, const, "(", Ncol, "I5)", iprn, Text, &
-            & Ilay
+            Ilay
       99001 FORMAT(I10, F10.3, A1, I6, A3, I12, 5X, A24, " - IN LAYER", I3)
 
       !--Write array values
@@ -1176,7 +1176,7 @@ END FUNCTION write_real_array
 
 
 FUNCTION write_binout(Binname, Nval, Values, Namelen, Namestring, Opname, Opid, Section, Unitflag, &
-      & Printlevel, Curdate, Firstloop, Openflag)
+      Printlevel, Curdate, Firstloop, Openflag)
    ! ****************************************************************
    ! Writes a real array of values as a record of an HSPF Binary Output file
    ! Binname      Name of binary output file
@@ -1238,12 +1238,12 @@ FUNCTION write_binout(Binname, Nval, Values, Namelen, Namestring, Opname, Opid, 
       IF (Firstloop == 1) THEN
          !open new file to write
          OPEN(binu, FILE=Binname, ACCESS="SEQUENTIAL", FORM="UNFORMATTED", STATUS="UNKNOWN", &
-               & IOSTAT=ios, ERR=100)
+               IOSTAT=ios, ERR=100)
       ELSE
          !open the file this interval for append
          i = 0
          20 OPEN(binu, FILE=Binname, ACCESS="SEQUENTIAL", FORM="UNFORMATTED", STATUS="OLD", &
-               & POSITION="APPEND", IOSTAT=ios, ERR=40)
+               POSITION="APPEND", IOSTAT=ios, ERR=40)
          40 i = i + 1
          IF (ios/=0 .AND. i < 1000) GOTO 20
          IF (ios/=0) GOTO 100
@@ -1252,12 +1252,12 @@ FUNCTION write_binout(Binname, Nval, Values, Namelen, Namestring, Opname, Opid, 
 
    !at start of run, write the header
    IF (Firstloop == 1) WRITE(binu) i0, lopname, Opid, lsection, &
-         & (Namelen(i), Namestring(10 * (i - 1) + 1:10 * (i - 1) + Namelen(i)), i = 1, &
-         & Nval)
+         (Namelen(i), Namestring(10 * (i - 1) + 1:10 * (i - 1) + Namelen(i)), i = 1, &
+         Nval)
 
    !always write data
    WRITE(binu) i1, lopname, Opid, lsection, Unitflag, Printlevel, (Curdate(i), i = 1, 5), &
-         & (Values(i), i = 1, Nval)
+         (Values(i), i = 1, Nval)
 
    !last time through this interval
    IF (Openflag == 2) CLOSE(binu)

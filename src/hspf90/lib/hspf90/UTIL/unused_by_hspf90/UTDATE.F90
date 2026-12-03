@@ -119,6 +119,7 @@ SUBROUTINE datnxt(Intrvl, Upback, Date)
 
 END SUBROUTINE datnxt
 
+
 ! SUBROUTINE jdmody was moved from '../UTDATE.F90'
 SUBROUTINE jdmody(Year, Jday, Mon, Day)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -153,7 +154,7 @@ SUBROUTINE jdmody(Year, Jday, Mon, Day)
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA mocum/31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365, 31, 60, 91, 121, 152, 182, &
-         & 213, 244, 274, 305, 335, 366/
+         213, 244, 274, 305, 335, 366/
 
    !  + + + EXTERNALS + + +
 
@@ -178,6 +179,7 @@ SUBROUTINE jdmody(Year, Jday, Mon, Day)
    END DO Loop_1_1
 
 END SUBROUTINE jdmody
+
 
 ! SUBROUTINE dtmcmn was moved from '../UTDATE.F90'
 SUBROUTINE dtmcmn(Ndat, Strt, Stop, Tstep, Tcode, Sdat, Edat, Ts, Tc, Retcod)
@@ -298,6 +300,7 @@ SUBROUTINE dtmcmn(Ndat, Strt, Stop, Tstep, Tcode, Sdat, Edat, Ts, Tc, Retcod)
 
 END SUBROUTINE dtmcmn
 
+
 ! SUBROUTINE gtmonc was moved from '../UTDATE.F90'
 SUBROUTINE gtmonc(Indx, Len, Loru, Leno, Month)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -346,13 +349,13 @@ SUBROUTINE gtmonc(Indx, Len, Loru, Leno, Month)
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA mos/"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", &
-         &"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"/
+         "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"/
    DATA mol/"January  ", "February ", "March    ", "April    ", "May      ", "June     ", &
-         &"July     ", "August   ", "September", "October  ", "November ", "December ", "JANUARY  "&
+         "July     ", "August   ", "September", "October  ", "November ", "December ", "JANUARY  "&
          , &
-         &"FEBRUARY ", "MARCH    ", "APRIL    ", "MAY      ", "JUNE     ", "JULY     ", "AUGUST   "&
+         "FEBRUARY ", "MARCH    ", "APRIL    ", "MAY      ", "JUNE     ", "JULY     ", "AUGUST   "&
          , &
-         &"SEPTEMBER", "OCTOBER  ", "NOVEMBER ", "DECEMBER "/
+         "SEPTEMBER", "OCTOBER  ", "NOVEMBER ", "DECEMBER "/
    DATA noc/7, 8, 5, 5, 3, 4, 4, 6, 9, 7, 8, 8/
 
    !  + + + EXTERNALS + + +
@@ -400,6 +403,7 @@ SUBROUTINE gtmonc(Indx, Len, Loru, Leno, Month)
    99001 FORMAT(9A1)
 
 END SUBROUTINE gtmonc
+
 
 ! SUBROUTINE dhleap was moved from '../UTDATE.F90'
 SUBROUTINE dhleap(Datbgn, Stmo, Edmo, Lpday, Lpyrs)
@@ -458,7 +462,7 @@ SUBROUTINE dhleap(Datbgn, Stmo, Edmo, Lpday, Lpyrs)
    tsstep = 1
 
    IF ((Stmo == 2 .OR. Edmo == 2) .OR. (Stmo > 2 .AND. Edmo >= 2 .AND. Stmo > Edmo) .OR. &
-         & (Stmo == 1 .AND. Edmo >= 2)) THEN
+         (Stmo == 1 .AND. Edmo >= 2)) THEN
       !       February is included in season, which positon is leap day
       IF (Stmo <= 2) THEN
          !         February in starting year of season
@@ -482,6 +486,7 @@ SUBROUTINE dhleap(Datbgn, Stmo, Edmo, Lpday, Lpyrs)
    END IF
 
 END SUBROUTINE dhleap
+
 
 ! SUBROUTINE dhbegn was moved from '../UTDATE.F90'
 SUBROUTINE dhbegn(Datbgn, Datend, Stmo, Edmo, Season, Seasbg, Seasnd, Ipt)
@@ -603,6 +608,7 @@ SUBROUTINE dhbegn(Datbgn, Datend, Stmo, Edmo, Season, Seasbg, Seasnd, Ipt)
 
 END SUBROUTINE dhbegn
 
+
 ! SUBROUTINE dhincr was moved from '../UTDATE.F90'
 SUBROUTINE dhincr(Seasbg, Seasnd, Datbgn, Datend, Season, More)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -674,6 +680,7 @@ SUBROUTINE dhincr(Seasbg, Seasnd, Datbgn, Datend, Season, More)
 
 END SUBROUTINE dhincr
 
+
 ! SUBROUTINE dbndry was moved from '../UTDATE.F90'
 SUBROUTINE dbndry(Fwdbak, Date)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -728,6 +735,7 @@ SUBROUTINE dbndry(Fwdbak, Date)
    END IF
 
 END SUBROUTINE dbndry
+
 
 ! SUBROUTINE dcalct was moved from '../UTDATE.F90'
 SUBROUTINE dcalct(Ind)
@@ -784,6 +792,7 @@ SUBROUTINE dcalct(Ind)
    END IF
 
 END SUBROUTINE dcalct
+
 
 ! SUBROUTINE sbndry was moved from '../UTDATE.F90'
 SUBROUTINE sbndry(Fwdbak, Mon, Day, Date)

@@ -1,5 +1,22 @@
 SUBROUTINE gtword(Addr, Word)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         frec, &
+         lrec, &
+         year, &
+         tyrend, &
+         frmtim, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         tssfl, &
+         badr, &
+         bmtflg, &
+         reclt, &
+         trcno, &
+         vobuff, &
+         endbuf
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -83,7 +100,26 @@ END SUBROUTINE gtword
 !     4.3.1.2
 
 SUBROUTINE bufint(Vtsb, Vtfrm)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         frec, &
+         lrec, &
+         totcom, &
+         year, &
+         tyrend, &
+         frmtim, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         tssfl, &
+         badr, &
+         blen, &
+         bmtflg, &
+         extf, &
+         reclt, &
+         trcno, &
+         vobuff
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -224,7 +260,15 @@ END SUBROUTINE bufint
 !     4.3.1.3.3.1
 
 SUBROUTINE clstsb
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: totcom, &
+         votsb, &
+         volfrm, &
+         votfrm, &
+         bcwbti, &
+         bcwnov, &
+         xvar, &
+         cwf, &
+         forflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -291,7 +335,28 @@ END SUBROUTINE clstsb
 !     4.3.1.3
 
 SUBROUTINE filtss(Comp, Nts)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         amode, &
+         file, &
+         deltat, &
+         totcom, &
+         gapval, &
+         bcwbti, &
+         bcwnov, &
+         year, &
+         tyrend, &
+         frmtim, &
+         tlast, &
+         ucnt, &
+         zcnt, &
+         offset, &
+         xvar, &
+         txvar, &
+         uflag, &
+         zflag, &
+         msgfl, &
+         messu, &
+         knt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -464,7 +529,25 @@ END SUBROUTINE filtss
 !     4.3.1.3.3
 
 SUBROUTINE finis
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         frec, &
+         tendr, &
+         votsb, &
+         votfrm, &
+         bcwbti, &
+         bcwnov, &
+         year, &
+         lpyrfg, &
+         tyrend, &
+         tlast, &
+         uflag, &
+         zflag, &
+         tssfl, &
+         cwf, &
+         forflg, &
+         extf, &
+         reclt, &
+         bcw
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -594,7 +677,19 @@ END SUBROUTINE finis
 !     4.3.1.4
 
 SUBROUTINE hframe(Delt)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         ncomps, &
+         deltat, &
+         gapval, &
+         bcwnov, &
+         inpstr, &
+         vopadr, &
+         stkind, &
+         xvar, &
+         txvar, &
+         uflag, &
+         zflag, &
+         pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -668,7 +763,24 @@ END SUBROUTINE hframe
 !     4.3.1.3.3.3
 
 SUBROUTINE newtsb
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         deltat, &
+         compr, &
+         totcom, &
+         votsb, &
+         votfrm, &
+         bcwbti, &
+         bcwnov, &
+         frmtim, &
+         tzero, &
+         tlast, &
+         ucnt, &
+         zcnt, &
+         xvar, &
+         uflag, &
+         zflag, &
+         cwf, &
+         forflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -741,7 +853,15 @@ END SUBROUTINE newtsb
 !     4.3.1.1
 
 SUBROUTINE ptfram(Vofrm)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: ncomps, &
+         offset, &
+         stkind, &
+         xvar, &
+         tbuff, &
+         tssfl, &
+         bmtflg, &
+         reclt, &
+         trcno
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -800,7 +920,26 @@ END SUBROUTINE ptfram
 !     4.3.1.03
 
 SUBROUTINE ptval(N, Off, Val, Vo)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         lrec, &
+         year, &
+         tyrend, &
+         frmtim, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         tssfl, &
+         badr, &
+         blen, &
+         cwf, &
+         forflg, &
+         bmtflg, &
+         extf, &
+         reclt, &
+         trcno, &
+         vobuff
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -958,7 +1097,48 @@ END SUBROUTINE ptval
 !     4.3.1
 
 SUBROUTINE puttss(Fstcal, Lstcal, Delt, Width)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         amode, &
+         ncomps, &
+         file, &
+         deltat, &
+         compr, &
+         totcom, &
+         lgap, &
+         tgap, &
+         gapval, &
+         ltrnfg, &
+         votsb, &
+         volfrm, &
+         votfrm, &
+         inpstr, &
+         year, &
+         nrem, &
+         tyrend, &
+         frmtim, &
+         vopadr, &
+         offset, &
+         stkind, &
+         sttran, &
+         a, &
+         b, &
+         pvar, &
+         xold, &
+         xnew, &
+         xvar, &
+         txold, &
+         txnew, &
+         txvar, &
+         rratio, &
+         ratio, &
+         testfg, &
+         uflag, &
+         zflag, &
+         msgfl, &
+         messu, &
+         knt, &
+         bmtflg, &
+         pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1088,7 +1268,7 @@ SUBROUTINE puttss(Fstcal, Lstcal, Delt, Width)
       END IF
 
       IF (Delt < DEltat) CALL xvinit(NComps, FIle, FRmtim, MEssu, STtran, TYrend, YEar, MSgfl, &
-            & TEstfg, KNt, XVar)
+            TEstfg, KNt, XVar)
    END IF
 
    !     initialize xold from first column of pad
@@ -1154,7 +1334,7 @@ SUBROUTINE puttss(Fstcal, Lstcal, Delt, Width)
             CALL filtss(COmpr, NComps)
             TXvar = TXvar + DEltat
             CALL xvinit(NComps, FIle, FRmtim, MEssu, STtran, TYrend, YEar, MSgfl, TEstfg, KNt, &
-                  & XVar)
+                  XVar)
          END IF
          DO j = 1, NComps
             XOld(j) = XNew(j)
@@ -1227,7 +1407,24 @@ END SUBROUTINE puttss
 !     4.3.1.3.1
 
 SUBROUTINE replc(Off, Nts)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         deltat, &
+         totcom, &
+         tendr, &
+         votsb, &
+         votfrm, &
+         bcwbti, &
+         year, &
+         tyrend, &
+         frmtim, &
+         tlast, &
+         xvar, &
+         msgfl, &
+         messu, &
+         knt, &
+         bmtflg, &
+         bcw
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1336,7 +1533,20 @@ END SUBROUTINE replc
 !     4.3.1.01
 
 SUBROUTINE rget(Vo, Word)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         lrec, &
+         year, &
+         tyrend, &
+         frmtim, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         tssfl, &
+         reclt, &
+         trcno, &
+         vobuff
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1429,7 +1639,26 @@ END SUBROUTINE rget
 !     4.3.1.3.1.2
 
 SUBROUTINE rinit
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         ncomps, &
+         file, &
+         deltat, &
+         totcom, &
+         votsb, &
+         votfrm, &
+         bcwbti, &
+         bcwnov, &
+         year, &
+         tyrend, &
+         frmtim, &
+         tzero, &
+         tlast, &
+         offset, &
+         xvar, &
+         msgfl, &
+         messu, &
+         knt, &
+         bcw
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1493,7 +1722,20 @@ END SUBROUTINE rinit
 !     4.3.1.02
 
 SUBROUTINE rput(N, Off, Val, Vo)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         lrec, &
+         year, &
+         tyrend, &
+         frmtim, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         tssfl, &
+         reclt, &
+         trcno, &
+         vobuff
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1588,7 +1830,21 @@ END SUBROUTINE rput
 !     4.3.1.3.5
 
 SUBROUTINE squish(Cnt, Bti)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         deltat, &
+         totcom, &
+         votsb, &
+         volfrm, &
+         votfrm, &
+         bcwbti, &
+         bcwnov, &
+         frmtim, &
+         tzero, &
+         badr, &
+         cwf, &
+         forflg, &
+         extf, &
+         reclt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1741,7 +1997,22 @@ END SUBROUTINE updlab
 !     4.3.1.5
 
 SUBROUTINE wfbuff
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         amode, &
+         file, &
+         lrec, &
+         year, &
+         tyrend, &
+         frmtim, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         tssfl, &
+         badr, &
+         blen, &
+         reclt, &
+         trcno
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1858,7 +2129,16 @@ END SUBROUTINE xvexp
 !     4.3.1.3.4
 
 SUBROUTINE xvput
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: deltat, &
+         totcom, &
+         volfrm, &
+         votfrm, &
+         bcwnov, &
+         frmtim, &
+         tlast, &
+         xvar, &
+         cwf, &
+         forflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

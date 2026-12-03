@@ -225,8 +225,8 @@ SUBROUTINE psnow
    IF ((abs(PAck)) <= 1.0E-5) THEN
       !       set state variables to values for no pack
       CALL nopack(SNopfg, COvind, HR6fg, PAckf, PAcki, PAckw, PAck, PDepth, RDenpf, COvinx, &
-            & SNocov, DUll, ALbedo, XLnmlt, MNeghs, PAktmp, NEghts, PAckwc, NEght, GMeltr, &
-            & COmpct, SNowep, MOstht, VAp)
+            SNocov, DUll, ALbedo, XLnmlt, MNeghs, PAktmp, NEghts, PAckwc, NEght, GMeltr, &
+            COmpct, SNowep, MOstht, VAp)
    ELSE
       !       if (covinx.eq.0.0) covinx= 0.1*covind
       IF ((abs(COvinx)) <= 1.0E-5) COvinx = 0.1 * COvind
@@ -389,7 +389,7 @@ SUBROUTINE snow(Optyp)
 
    !  + + + EXTERNALS + + +
    EXTERNAL compac, cooler, degday, effprc, gmelt, hexchr, hreqts, icing, liquid, melter, meteor, &
-         & nopack, omsg, omstd, omsti, omstr, snowev, warmup
+         nopack, omsg, omstd, omsti, omstr, snowev, warmup
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -401,7 +401,7 @@ SUBROUTINE snow(Optyp)
    reqfg = 2
    tsnam = "PREC  "
    CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, Optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, PRec)
+         msecnm, opfgnm, flgval, PRec)
 
    IF (AIrtfg == 0) THEN
       !       if air temperature is an input series, not from atemp
@@ -409,7 +409,7 @@ SUBROUTINE snow(Optyp)
       reqfg = 3
       tsnam = "AIRTMP"
       CALL hreqts(AIrtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, Optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AIrtmp)
+            msecnm, opfgnm, flgval, AIrtmp)
    END IF
 
    IF (SNopfg == 0) THEN
@@ -420,7 +420,7 @@ SUBROUTINE snow(Optyp)
       opfgnm = "SNOPFG"
       flgval = 0
       CALL hreqts(DTgfp, IVl1, reqfg, MEssu, MSgfl, DAtim, Optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, DTmpg)
+            msecnm, opfgnm, flgval, DTmpg)
    ELSE IF (DTgfp >= 1) THEN
       !       dewpoint is input - optional for degree-day
       DTmpg = PAd(DTgfp + IVl1)
@@ -438,16 +438,16 @@ SUBROUTINE snow(Optyp)
       flgval = 0
       tsnam = "WINMOV"
       CALL hreqts(WInmfp, IVl1, reqfg, MEssu, MSgfl, DAtim, Optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, WInmov)
+            msecnm, opfgnm, flgval, WInmov)
       tsnam = "SOLRAD"
       CALL hreqts(SOlrfp, IVl1, reqfg, MEssu, MSgfl, DAtim, Optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SOlrad)
+            msecnm, opfgnm, flgval, SOlrad)
    END IF
 
    !     estimate meteorological conditions
 
    CALL meteor(SNopfg, PRec, HRfg, AIrtmp, TSnow, DTmpg, SNowcf, RDcsn, DElt, CCfp, IVl1, SNotmp, &
-         & DRyfg, SKyclr, DEwtmp, SNoffg, SNowf, RAinfg, RAinf, RDnsn)
+         DRyfg, SKyclr, DEwtmp, SNoffg, SNowf, RAinfg, RAinf, RDnsn)
 
    !     do the pack simulation if a pack already exists
    !     or if it is snowing
@@ -473,7 +473,7 @@ SUBROUTINE snow(Optyp)
       !       on the pack
 
       CALL effprc(SNopfg, SNoffg, SNowf, RAinfg, RAinf, RDnsn, COvind, DElt60, SNocov, COvinx, &
-            & PAckf, PDepth, DUll, PRain)
+            PAckf, PDepth, DUll, PRain)
 
       !       simulate compaction of the pack
 
@@ -485,7 +485,7 @@ SUBROUTINE snow(Optyp)
          !         estimate vapor pressures and rate of evaporation from snow
 
          CALL snowev(IRegfg, SVp, DEwtmp, AIrtmp, SNocov, SNoevp, WInmov, LSno, MEssu, MSgfl, &
-               & DAtim, SNowep, PAckf, PDepth, PAcki, ecnt1, SNowe, VAp)
+               DAtim, SNowep, PAckf, PDepth, PAcki, ecnt1, SNowe, VAp)
       ELSE
          !         evaporation subsumed under other parameters
          SNowe = 0.0
@@ -498,11 +498,11 @@ SUBROUTINE snow(Optyp)
          IF (SNopfg == 0) THEN
             !           energy balance approach
             CALL hexchr(CCfact, WInmov, VAp, AIrtmp, MElev, MOn, LAt, DUll, SOlrad, SHade, DElt60, &
-                  & SKyclr, MOstht, ALbedo)
+                  SKyclr, MOstht, ALbedo)
          ELSE
             !           degree-day approach
             CALL degday(AIrtmp, TBase, DAyfg, VKmfg, KMeltm, MOn, DAy, NXtmon, NDays, KMelt, &
-                  & MOstht)
+                  MOstht)
          END IF
       END IF
 
@@ -555,7 +555,7 @@ SUBROUTINE snow(Optyp)
       !       handle liquid water
 
       CALL liquid(IRegfg, PDepth, MWater, PAckf, MElt, PRain, rnfrz, DElt60, PAckw, PAckwc, &
-            & WYield)
+            WYield)
 
       !         simulate the effects of frozen ground
       IF (ICefg/=0) CALL icing(HR, SNocov, AIrtmp, HR6fg, XLnmlt, WYield, PAckf, PAcki, PDepth)
@@ -603,8 +603,8 @@ SUBROUTINE snow(Optyp)
          MElt = MElt + PAckf
          WYield = WYield + PAckf + PAckw
          CALL nopack(SNopfg, COvind, HR6fg, PAckf, PAcki, PAckw, PAck, PDepth, RDenpf, COvinx, &
-               & SNocov, DUll, ALbedo, XLnmlt, MNeghs, PAktmp, NEghts, PAckwc, NEght, GMeltr, &
-               & COmpct, SNowep, MOstht, VAp)
+               SNocov, DUll, ALbedo, XLnmlt, MNeghs, PAktmp, NEghts, PAckwc, NEght, GMeltr, &
+               COmpct, SNowep, MOstht, VAp)
       END IF
    ELSE
       !       there is no snow or pack
@@ -764,7 +764,7 @@ END SUBROUTINE cooler
 
 
 SUBROUTINE effprc(Snopfg, Snoffg, Snowf, Rainfg, Rainf, Rdnsn, Covind, Delt60, Snocov, Covinx, &
-      & Packf, Pdepth, Dull, Prain)
+      Packf, Pdepth, Dull, Prain)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -964,7 +964,7 @@ END SUBROUTINE gmelt
 
 
 SUBROUTINE hexchr(Ccfact, Winmov, Vap, Airtmp, Melev, Mon, Lat, Dull, Solrad, Shade, Delt60, &
-      & Skyclr, Mostht, Albedo)
+      Skyclr, Mostht, Albedo)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1181,7 +1181,7 @@ END SUBROUTINE icing
 
 
 SUBROUTINE liquid(Iregfg, Pdepth, Mwater, Packf, Melt, Prain, Rnfrz, Delt60, Packw, Packwc, &
-      & Wyield)
+      Wyield)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1336,7 +1336,7 @@ END SUBROUTINE melter
 
 
 SUBROUTINE meteor(Snopfg, Prec, Hrfg, Airtmp, Tsnow, Dtmpg, Snowcf, Rdcsn, Delt, Ccfp, Ivl1, &
-      & Snotmp, Dryfg, Skyclr, Dewtmp, Snoffg, Snowf, Rainfg, Rainf, Rdnsn)
+      Snotmp, Dryfg, Skyclr, Dewtmp, Snoffg, Snowf, Rainfg, Rainf, Rdnsn)
    USE hspf_scratch_state, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1515,8 +1515,8 @@ END SUBROUTINE meteor
 
 
 SUBROUTINE nopack(Snopfg, Covind, Hr6fg, Packf, Packi, Packw, Pack, Pdepth, Rdenpf, Covinx, &
-      & Snocov, Dull, Albedo, Xlnmlt, Mneghs, Paktmp, Neghts, Packwc, Neght, Gmeltr, &
-      & Compct, Snowep, Mostht, Vap)
+      Snocov, Dull, Albedo, Xlnmlt, Mneghs, Paktmp, Neghts, Packwc, Neght, Gmeltr, &
+      Compct, Snowep, Mostht, Vap)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1674,7 +1674,7 @@ END SUBROUTINE snoacc
 
 
 SUBROUTINE snowev(Iregfg, Svp, Dewtmp, Airtmp, Snocov, Snoevp, Winmov, Lsno, Messu, Msgfl, Datim, &
-      & Snowep, Packf, Pdepth, Packi, Ecnt1, Snowe, Vap)
+      Snowep, Packf, Pdepth, Packi, Ecnt1, Snowe, Vap)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2119,7 +2119,7 @@ SUBROUTINE snoprt(Unitfg, Lev, Printu, Operfg, Binu)
          !         write out state variables
          WRITE(Printu, 99002)
          99002 FORMAT(/, "   STATE VARIABLES                   PACK     PACKF", &
-               &"     PACKW     PACKI    PDEPTH    COVINX    NEGHTS    XLNMLT")
+               "     PACKW     PACKI    PDEPTH    COVINX    NEGHTS    XLNMLT")
 
          IF (Unitfg == 1) THEN
             WRITE(Printu, 99003)
@@ -2159,7 +2159,7 @@ SUBROUTINE snoprt(Unitfg, Lev, Printu, Operfg, Binu)
          IF (Printu > 0 .AND. PFlag(2) <= Lev) THEN
             WRITE(Printu, 99006)
             99006 FORMAT(/, " ", 30X, "    RDENPF    SKYCLR    SNOCOV      DULL", &
-                  &"    ALBEDO    PAKTMP    DEWTMP   SNOWTMP")
+                  "    ALBEDO    PAKTMP    DEWTMP   SNOWTMP")
 
             IF (Unitfg == 1) THEN
                WRITE(Printu, 99007)
@@ -2231,7 +2231,7 @@ SUBROUTINE snoprt(Unitfg, Lev, Printu, Operfg, Binu)
       IF (Printu > 0 .AND. PFlag(2) <= Lev) THEN
          WRITE(Printu, 99014)
          99014 FORMAT(/, "   FLUXES", 22X, &
-               &"    PRECIP     SNOWF     PRAIN     SNOWE    WYIELD      MELT")
+               "    PRECIP     SNOWF     PRAIN     SNOWE    WYIELD      MELT")
 
          IF (Unitfg == 1) THEN
             WRITE(Printu, 99015)
@@ -2270,7 +2270,7 @@ SUBROUTINE snoprt(Unitfg, Lev, Printu, Operfg, Binu)
       END IF
 
       CALL balchk(i1, LSno, DAtim, MEssu, Printu, MSgfl, ppacks, ppack, pcflx2(1), pcflx2(2), &
-            & unitid, i1, SNwcnt(1))
+            unitid, i1, SNwcnt(1))
 
    ELSE
       !       no fluxes to report

@@ -116,7 +116,7 @@ SUBROUTINE indsop(Messfl, Wdmfl, Fe, Ot, Lpth, Pthnam, Dstype, Dsstat, Dscfrm, D
          ELSE IF (opt == 4) THEN
             !           data-set number
             CALL indsgt(Messfl, Wdmfl, Fe, Lpth, Pthnam, Dsstat, Dscfrm, Dstype, Dsninc, Dsn, &
-                  & Retc)
+                  Retc)
             IF (Retc == 1) THEN
                !             found or created new data set
                dsnflg = 1
@@ -132,7 +132,7 @@ SUBROUTINE indsop(Messfl, Wdmfl, Fe, Ot, Lpth, Pthnam, Dstype, Dsstat, Dscfrm, D
 
    !       user did not select a dsn, do it
    IF (dsnflg == 0) CALL indsgt(Messfl, Wdmfl, Fe, Lpth, Pthnam, Dsstat, Dscfrm, Dstype, Dsninc, &
-         & Dsn, Retc)
+         Dsn, Retc)
 
 END SUBROUTINE indsop
 
@@ -296,7 +296,7 @@ SUBROUTINE indssp(Messfl, Lpth, Pthnam, Dstype, Rtc)
             num = 1
             CALL qgetr(num, ARval(1))
             CALL ckspac(Messfl, len3, path, AIval(8), AIval(9), AIval(10), AIval(11), AIval(12), &
-                  & retc)
+                  retc)
             IF (retc == 0) THEN
                !             data set space allocation is ok
                Rtc = 1
@@ -331,7 +331,7 @@ SUBROUTINE indssp(Messfl, Lpth, Pthnam, Dstype, Rtc)
             num = 3
             CALL qgeti(num, AIval(8))
             CALL ckspac(Messfl, len3, path, AIval(8), AIval(9), AIval(10), AIval(11), AIval(12), &
-                  & retc)
+                  retc)
             IF (retc == 0) THEN
                !             data set space allocation is ok
                Rtc = 1
@@ -440,7 +440,7 @@ SUBROUTINE indsgt(Messfl, Wdmfl, Fe, Lpth, Pthnam, Dsstat, Dscfrm, Dstype, Dsnin
       END IF
       !       look for the data set
       CALL indsfn(Wdmfl, Dstype, ACval(17), ACval(1), AIval(13), tsstep, tcode, dsnmax, dsnfnd, &
-            & dsnknt)
+            dsnknt)
       IF (dsnknt == 1) THEN
          !         found a single matching data set, use it
          Dsn = dsnfnd(1)
@@ -666,9 +666,9 @@ SUBROUTINE inoptn(Messfl, Lpth, Pthnam, Optv, Opts, Dsns, Clnd, Rtc)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA sclu/103/, sgrp/10, 11, 12, 13, 14/opcnt/2, 3, 3, 2, 2/oplen/2, 3, 3, 2, 2/dslen/2, 2, 2, &
-         & 3, 3/calen/0, 2, 0, 0, 0/mxsel/1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0/mnsel/1, 1, 0&
+         3, 3/calen/0, 2, 0, 0, 0/mxsel/1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0/mnsel/1, 1, 0&
          , &
-         & 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0/
+         1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0/
 
    !     + + + END SPECIFICATIONS + + +
 

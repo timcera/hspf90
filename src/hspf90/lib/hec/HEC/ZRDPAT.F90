@@ -2,7 +2,7 @@ SUBROUTINE zrdpat(Iunit, Ipos, Inumb, Ctag, Cpath, Npath, Lend)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_zdss_catalog_state, ONLY: CPdate, &
          CPprog
-   USE hec_zdssmz_state
+   USE hec_zdssmz_state, ONLY: munit
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -69,7 +69,7 @@ SUBROUTINE zrdpat(Iunit, Ipos, Inumb, Ctag, Cpath, Npath, Lend)
             !     Now read the reference number, tag, and pathname
             IF (ltag) THEN
                READ(cline, cformt, ERR=600, IOSTAT=jerr) Ipos, Ctag, CPprog, CPdate, &
-                     & Cpath(1:nlen)
+                     Cpath(1:nlen)
             ELSE
                READ(cline, cformt, ERR=600, IOSTAT=jerr) Ipos, Cpath(1:nlen)
                Ctag = " "
@@ -85,7 +85,7 @@ SUBROUTINE zrdpat(Iunit, Ipos, Inumb, Ctag, Cpath, Npath, Lend)
 
       IF (ltag) THEN
          READ(Iunit, cformt, END=400, ERR=600, IOSTAT=jerr) Ipos, Ctag, CPprog, CPdate, &
-               & Cpath(1:nlen)
+               Cpath(1:nlen)
       ELSE
          READ(Iunit, cformt, END=400, ERR=600, IOSTAT=jerr) Ipos, Cpath(1:nlen)
          Ctag = " "
@@ -111,7 +111,7 @@ SUBROUTINE zrdpat(Iunit, Ipos, Inumb, Ctag, Cpath, Npath, Lend)
    600 WRITE(MUnit, 99005) jerr, cformt
    99005 FORMAT(/" -----DSS--- ZRDPAT:  Error during Read from", " the Catalog File ", / &
          " Error:", &
-         & i5, ",  Format: ", a, /)
+         i5, ",  Format: ", a, /)
    GOTO 400
 
 END SUBROUTINE zrdpat

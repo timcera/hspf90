@@ -290,10 +290,10 @@ SUBROUTINE acidph(Fstcal)
    !  + + + LOCAL VARIABLES + + +
    REAL(KIND=REAL64) :: alfl, alkal, alkco2, alkfe, alkh2o, aloh, also4, co2, dacpm1, dacpm2, &
          dacpm4, &
-         & dacpm5, dph, fefl, feoh, feso4, flfree, rkal1, rkal2, rkal3, rkal4, rkalf1, &
-         & rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, rkals1, rkals2, rkco21, rkco22, rkfe1, &
-         & rkfe2, rkfe3, rkfe4, rkfef1, rkfef2, rkfef3, rkfes1, rkfes2, rkh2o, rkhco2, &
-         & rksp, so4fre, twkelv
+         dacpm5, dph, fefl, feoh, feso4, flfree, rkal1, rkal2, rkal3, rkal4, rkalf1, &
+         rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, rkals1, rkals2, rkco21, rkco22, rkfe1, &
+         rkfe2, rkfe3, rkfe4, rkfef1, rkfef2, rkfef3, rkfes1, rkfes2, rkh2o, rkhco2, &
+         rksp, so4fre, twkelv
    REAL :: avdepe
    REAL(KIND=REAL64), DIMENSION(7) :: daccnc, daccns, dmolwt
    INTEGER :: flgval, i, inum, reqfg, sclu, sgrp
@@ -335,7 +335,7 @@ SUBROUTINE acidph(Fstcal)
       tsnam = "SAREA "
       msecnm = "HYDR  "
       CALL hreqts(AVdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AVdep)
+            msecnm, opfgnm, flgval, AVdep)
       !       get depth from section hydr
    END IF
 
@@ -361,7 +361,7 @@ SUBROUTINE acidph(Fstcal)
    DO i = 1, NUmchm
       daccnc(i) = ACconc(i)
       CALL advect(ACinfl(i, 1), VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, daccnc(i), &
-            & ACflx1(i, 1), ACflx2(1, i, 1))
+            ACflx1(i, 1), ACflx2(1, i, 1))
       ACconc(i) = REAL(daccnc(i), KIND=KIND(ACconc(i)))
    END DO
 
@@ -381,7 +381,7 @@ SUBROUTINE acidph(Fstcal)
          tsnam = "TW    "
          msecnm = "HTRCH "
          CALL hreqts(TWfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, flgval, TW)
+               msecnm, opfgnm, flgval, TW)
          twkelv = TW + 273.16
       ELSE
          !           get user-specified temperature from input parameters
@@ -396,9 +396,9 @@ SUBROUTINE acidph(Fstcal)
          dacpm1 = ACparm(1)
          dacpm2 = ACparm(2)
          CALL acdata(twkelv, ACflag(2), ACflag(3), dacpm1, dacpm2, rksp, co2, rkhco2, rkh2o, &
-               & rkco21, rkco22, rkal1, rkal2, rkal3, rkal4, rkals1, rkals2, rkalf1, rkalf2, &
-               & rkalf3, rkalf4, rkalf5, rkalf6, rkfe1, rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, &
-               & rkfef1, rkfef2, rkfef3)
+               rkco21, rkco22, rkal1, rkal2, rkal3, rkal4, rkals1, rkals2, rkalf1, rkalf2, &
+               rkalf3, rkalf4, rkalf5, rkalf6, rkfe1, rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, &
+               rkfef1, rkfef2, rkfef3)
 
          !         assign double-precision versions of concs
          !         and save previous time step values
@@ -412,37 +412,37 @@ SUBROUTINE acidph(Fstcal)
          IF (ACflag(2) == 1) THEN
             !           option 1: al(oh)3 (gibbsite) saturation and fe
             CALL accal1(daccns(1), daccns(3), COn(1), COn(2), co2, rkal1, rkal2, rkal3, rkal4, &
-                  & rkals1, rkals2, rkalf1, rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, rkfe1, &
-                  & rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, rkfef1, rkfef2, rkfef3, rkco21, &
-                  & rkco22, rkh2o, rksp, twkelv, rkhco2, daccnc(5), dph, daccnc(2), aloh, &
-                  & also4, alfl, daccnc(4), feoh, feso4, fefl, daccnc(7), alkh2o, alkco2, &
-                  & alkal, alkfe, daccnc(6), flfree, so4fre, inum)
+                  rkals1, rkals2, rkalf1, rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, rkfe1, &
+                  rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, rkfef1, rkfef2, rkfef3, rkco21, &
+                  rkco22, rkh2o, rksp, twkelv, rkhco2, daccnc(5), dph, daccnc(2), aloh, &
+                  also4, alfl, daccnc(4), feoh, feso4, fefl, daccnc(7), alkh2o, alkco2, &
+                  alkal, alkfe, daccnc(6), flfree, so4fre, inum)
 
          ELSE IF (ACflag(2) == 2) THEN
             !           option 2: fe(oh)3 saturation and al
             CALL accal2(daccns(1), daccns(3), COn(1), COn(2), co2, rkal1, rkal2, rkal3, rkal4, &
-                  & rkals1, rkals2, rkalf1, rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, rkfe1, &
-                  & rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, rkfef1, rkfef2, rkfef3, rkco21, &
-                  & rkco22, rkh2o, rksp, twkelv, rkhco2, daccnc(5), dph, daccnc(2), aloh, &
-                  & also4, alfl, daccnc(4), feoh, feso4, fefl, daccnc(7), alkh2o, alkco2, &
-                  & alkal, alkfe, daccnc(6), flfree, so4fre, inum)
+                  rkals1, rkals2, rkalf1, rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, rkfe1, &
+                  rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, rkfef1, rkfef2, rkfef3, rkco21, &
+                  rkco22, rkh2o, rksp, twkelv, rkhco2, daccnc(5), dph, daccnc(2), aloh, &
+                  also4, alfl, daccnc(4), feoh, feso4, fefl, daccnc(7), alkh2o, alkco2, &
+                  alkal, alkfe, daccnc(6), flfree, so4fre, inum)
 
          ELSE IF (ACflag(2) == 3) THEN
             !           option 3: no solid saturated and al and fe
             CALL accal3(daccns(1), daccns(3), COn(1), COn(2), daccns(7), co2, rkal1, rkal2, rkal3, &
-                  & rkal4, rkals1, rkals2, rkalf1, rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, &
-                  & rkfe1, rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, rkfef1, rkfef2, rkfef3, &
-                  & rkco21, rkco22, rkh2o, twkelv, rkhco2, daccnc(5), dph, daccnc(2), aloh, &
-                  & also4, alfl, daccnc(4), feoh, feso4, fefl, alkh2o, alkco2, alkal, alkfe, &
-                  & daccnc(6), flfree, so4fre, inum)
+                  rkal4, rkals1, rkals2, rkalf1, rkalf2, rkalf3, rkalf4, rkalf5, rkalf6, &
+                  rkfe1, rkfe2, rkfe3, rkfe4, rkfes1, rkfes2, rkfef1, rkfef2, rkfef3, &
+                  rkco21, rkco22, rkh2o, twkelv, rkhco2, daccnc(5), dph, daccnc(2), aloh, &
+                  also4, alfl, daccnc(4), feoh, feso4, fefl, alkh2o, alkco2, alkal, alkfe, &
+                  daccnc(6), flfree, so4fre, inum)
 
          ELSE IF (ACflag(2) == 4) THEN
             !           option 4: WV method (Al, Fe, Mn, acidity, conductivity)
             dacpm4 = ACparm(4)
             dacpm5 = ACparm(5)
             CALL accal4(daccns(1), daccns(2), daccns(3), daccns(4), COn(1), dmolwt(1), dmolwt(2), &
-                  & dmolwt(3), dacpm4, dacpm5, daccnc(5), dph, daccnc(1), daccnc(2), daccnc(3) &
-                  & , daccnc(4))
+                  dmolwt(3), dacpm4, dacpm5, daccnc(5), dph, daccnc(1), daccnc(2), daccnc(3) &
+                  , daccnc(4))
 
          ELSE
             !           error no. 2, invalid value of acflag(2) (this is a fatal error)
@@ -485,10 +485,10 @@ END SUBROUTINE acidph
 
 
 SUBROUTINE accal1(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1, Rkals2, Rkalf1, &
-      & Rkalf2, Rkalf3, Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, Rkfes1, &
-      & Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Rksp, Twkelv, Rkhco2, H, Ph, &
-      & Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alk, Alkw, Alkc, Alkal, Alkfe, &
-      & Tic, F1, S1, Inum)
+      Rkalf2, Rkalf3, Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, Rkfes1, &
+      Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Rksp, Twkelv, Rkhco2, H, Ph, &
+      Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alk, Alkw, Alkc, Alkal, Alkfe, &
+      Tic, F1, S1, Inum)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -609,8 +609,8 @@ SUBROUTINE accal1(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1,
    !  + + + LOCAL VARIABLES + + +
    REAL(KIND=REAL64) :: a, aal0, aal1, aal2, aal3, aal4, ac0, ac1, ac2, afe0, afe1, afe2, afe3, &
          afe4, &
-         & altmax, b, c, d, e, ermax, ermin, error, f, fet, frtio1, frtio2, g, hmax, hmin, &
-         & slope, slope1, srtio1, srtio2
+         altmax, b, c, d, e, ermax, ermin, error, f, fet, frtio1, frtio2, g, hmax, hmin, &
+         slope, slope1, srtio1, srtio2
    REAL(KIND=REAL64), DIMENSION(3) :: fetx
    INTEGER :: i, iter, max, min, nxx
 
@@ -700,7 +700,7 @@ SUBROUTINE accal1(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1,
             F1 = newton(nxx, Ft, a, b, c, d, e, f, g)
             frtio1 = aal0 &
                   * (Rkalf1 * F1 + Rkalf2 * F1**2.0D0 + Rkalf3 * F1**3.0D0 + Rkalf4 * F1**4.0D0 + &
-                  & Rkalf5 * F1**5.0D0 + Rkalf6 * F1**6.0D0)
+                  Rkalf5 * F1**5.0D0 + Rkalf6 * F1**6.0D0)
             frtio2 = afe0 * (Rkfef1 * F1 + Rkfef2 * F1**2.0D0 + Rkfef3 * F1**3.0D0)
          END IF
 
@@ -779,10 +779,10 @@ END SUBROUTINE accal1
 
 
 SUBROUTINE accal2(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1, Rkals2, Rkalf1, &
-      & Rkalf2, Rkalf3, Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, Rkfes1, &
-      & Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Rksp, Twkelv, Rkhco2, H, Ph, &
-      & Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alk, Alkw, Alkc, Alkal, Alkfe, &
-      & Tic, F1, S1, Inum)
+      Rkalf2, Rkalf3, Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, Rkfes1, &
+      Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Rksp, Twkelv, Rkhco2, H, Ph, &
+      Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alk, Alkw, Alkc, Alkal, Alkfe, &
+      Tic, F1, S1, Inum)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -903,8 +903,8 @@ SUBROUTINE accal2(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1,
    !  + + + LOCAL VARIABLES + + +
    REAL(KIND=REAL64) :: a, aal0, aal1, aal2, aal3, aal4, ac0, ac1, ac2, afe0, afe1, afe2, afe3, &
          afe4, &
-         & alt, b, c, d, e, ermax, ermin, error, f, fetmax, frtio1, frtio2, g, hmax, hmin, &
-         & slope, slope1, srtio1, srtio2
+         alt, b, c, d, e, ermax, ermin, error, f, fetmax, frtio1, frtio2, g, hmax, hmin, &
+         slope, slope1, srtio1, srtio2
    REAL(KIND=REAL64), DIMENSION(3) :: altx
    INTEGER :: i, iter, max, min, nxx
 
@@ -994,7 +994,7 @@ SUBROUTINE accal2(Total, Totfe, St, Ft, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1,
             F1 = newton(nxx, Ft, a, b, c, d, e, f, g)
             frtio1 = aal0 &
                   * (Rkalf1 * F1 + Rkalf2 * F1**2.0D0 + Rkalf3 * F1**3.0D0 + Rkalf4 * F1**4.0D0 + &
-                  & Rkalf5 * F1**5.0D0 + Rkalf6 * F1**6.0D0)
+                  Rkalf5 * F1**5.0D0 + Rkalf6 * F1**6.0D0)
             frtio2 = afe0 * (Rkfef1 * F1 + Rkfef2 * F1**2.0D0 + Rkfef3 * F1**3.0D0)
          END IF
 
@@ -1071,10 +1071,10 @@ END SUBROUTINE accal2
 
 
 SUBROUTINE accal3(Total, Totfe, St, Ft, Alk, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1, Rkals2, &
-      & Rkalf1, Rkalf2, Rkalf3, Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, &
-      & Rkfes1, Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Twkelv, Rkhco2, H, Ph, &
-      & Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alkw, Alkc, Alkal, Alkfe, Tic, &
-      & F1, S1, Inum)
+      Rkalf1, Rkalf2, Rkalf3, Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, &
+      Rkfes1, Rkfes2, Rkfef1, Rkfef2, Rkfef3, Rkc1, Rkc2, Rkw, Twkelv, Rkhco2, H, Ph, &
+      Alfree, Aloh, Als, Alf, Fefree, Feoh, Fes, Fef, Alkw, Alkc, Alkal, Alkfe, Tic, &
+      F1, S1, Inum)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1193,8 +1193,8 @@ SUBROUTINE accal3(Total, Totfe, St, Ft, Alk, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rk
    !  + + + LOCAL VARIABLES + + +
    REAL(KIND=REAL64) :: a, aal0, aal1, aal2, aal3, aal4, ac0, ac1, ac2, afe0, afe1, afe2, afe3, &
          afe4, &
-         & alkt, alt1, b, c, d, e, ermax, ermin, error, f, fet1, frtio1, frtio2, g, hmax, &
-         & hmin, slope, slope1, slope2, srtio1, srtio2
+         alkt, alt1, b, c, d, e, ermax, ermin, error, f, fet1, frtio1, frtio2, g, hmax, &
+         hmin, slope, slope1, slope2, srtio1, srtio2
    REAL(KIND=REAL64), DIMENSION(3) :: altx, fetx
    INTEGER :: i, iter, max, min, nxx
 
@@ -1284,7 +1284,7 @@ SUBROUTINE accal3(Total, Totfe, St, Ft, Alk, Co2, Rkal1, Rkal2, Rkal3, Rkal4, Rk
             F1 = newton(nxx, Ft, a, b, c, d, e, f, g)
             frtio1 = aal0 &
                   * (Rkalf1 * F1 + Rkalf2 * F1**2.0D0 + Rkalf3 * F1**3.0D0 + Rkalf4 * F1**4.0D0 + &
-                  & Rkalf5 * F1**5.0D0 + Rkalf6 * F1**6.0D0)
+                  Rkalf5 * F1**5.0D0 + Rkalf6 * F1**6.0D0)
             frtio2 = afe0 * (Rkfef1 * F1 + Rkfef2 * F1**2.0D0 + Rkfef3 * F1**3.0D0)
          END IF
 
@@ -1370,7 +1370,7 @@ END SUBROUTINE accal3
 
 
 SUBROUTINE accal4(Total, Totfe, Totmn, Totac, Cond, Rmlwal, Rmlwfe, Rmlwmn, Rcoefm, Rcoefh, H, Ph, &
-      & Newal, Newfe, Newmn, Newac)
+      Newal, Newfe, Newmn, Newac)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1422,8 +1422,8 @@ SUBROUTINE accal4(Total, Totfe, Totmn, Totac, Cond, Rmlwal, Rmlwfe, Rmlwmn, Rcoe
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: ivalal, ivalfe, ivalmn
    REAL(KIND=REAL64) :: rac, racth, ractoh, ral, rcac, rcal, rcfe, rcmn, rfacta, rfactb, rfactc, &
-         & rfactd, rfe, rgamma, rhpow, rih, rion, riph, rk, rkpow, rksp1, rksp2, rmn, &
-         & rpartps, rstdpot, tmpal, tmpalr, tmpfe, tmpfer, tmpmc, tmpmn, tmpmnr
+         rfactd, rfe, rgamma, rhpow, rih, rion, riph, rk, rkpow, rksp1, rksp2, rmn, &
+         rpartps, rstdpot, tmpal, tmpalr, tmpfe, tmpfer, tmpmc, tmpmn, tmpmnr
 
    !  + + + FUNCTIONS + + +
 
@@ -1568,9 +1568,9 @@ END SUBROUTINE accal4
 
 
 SUBROUTINE acdata(Twkelv, Optflg, Kspflg, Fraco2, Rkspin, Rksp, Co2, Rkhco2, Rkh2o, Rkco21, &
-      & Rkco22, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1, Rkals2, Rkalf1, Rkalf2, Rkalf3, &
-      & Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, Rkfes1, Rkfes2, Rkfef1, &
-      & Rkfef2, Rkfef3)
+      Rkco22, Rkal1, Rkal2, Rkal3, Rkal4, Rkals1, Rkals2, Rkalf1, Rkalf2, Rkalf3, &
+      Rkalf4, Rkalf5, Rkalf6, Rkfe1, Rkfe2, Rkfe3, Rkfe4, Rkfes1, Rkfes2, Rkfef1, &
+      Rkfef2, Rkfef3)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -2115,17 +2115,17 @@ SUBROUTINE aciprt(Unitfg, Lev, Printu, Binu)
 
       !       molar conc units
       IF (ACflag(1) == 1 .OR. ACflag(1) == 3) WRITE(Printu, 99004) concu(1), &
-            & (ACconc(i), i = 1, NUmchm)
+            (ACconc(i), i = 1, NUmchm)
 
       !       mass conc units (mg/l)
       IF (ACflag(1) == 2 .OR. ACflag(1) == 3) WRITE(Printu, 99004) concu(2), &
-            & (ACconv(i) * ACconc(i) * 1000.0, i = 1, NUmchm)
+            (ACconv(i) * ACconc(i) * 1000.0, i = 1, NUmchm)
 
       !       storages
 
       !       molar units
       IF (ACflag(1) == 1 .OR. ACflag(1) == 3) WRITE(Printu, 99005) massum, &
-            & ((ACstor(i, 1) * factc), i = 1, NUmchm)
+            ((ACstor(i, 1) * factc), i = 1, NUmchm)
 
       !       mass units
       IF (ACflag(1) == 2 .OR. ACflag(1) == 3) WRITE(Printu, 99005) massu, (prst2(i), i = 1, NUmchm)
@@ -2142,7 +2142,7 @@ SUBROUTINE aciprt(Unitfg, Lev, Printu, Binu)
 
       !       molar units
       IF (ACflag(1) == 1 .OR. ACflag(1) == 3) WRITE(Printu, 99008) massum, &
-            & ((ACinfl(i, Lev) * factc), i = 1, NUmchm)
+            ((ACinfl(i, Lev) * factc), i = 1, NUmchm)
 
       !       mass units
       IF (ACflag(1) == 2 .OR. ACflag(1) == 3) WRITE(Printu, 99008) massu, (prif(i), i = 1, NUmchm)
@@ -2151,7 +2151,7 @@ SUBROUTINE aciprt(Unitfg, Lev, Printu, Binu)
 
       !       molar units
       IF (ACflag(1) == 1 .OR. ACflag(1) == 3) WRITE(Printu, 99009) massum, &
-            & ((ACflx1(i, Lev) * factc), i = 1, NUmchm)
+            ((ACflx1(i, Lev) * factc), i = 1, NUmchm)
 
       !       mass units
       IF (ACflag(1) == 2 .OR. ACflag(1) == 3) WRITE(Printu, 99009) massu, (prcf1(i), i = 1, NUmchm)
@@ -2302,7 +2302,7 @@ SUBROUTINE aciprt(Unitfg, Lev, Printu, Binu)
 
       j = 3
       CALL balchk(j, RChno, DAtim, MEssu, Printu, MSgfl, prst2s(i), prst2(i), chmin, chmdif, &
-            & unitid, i, ACwcnt(1))
+            unitid, i, ACwcnt(1))
    END DO
 
    IF (Binu > 0 .AND. abs(BFlag(11)) <= Lev) THEN

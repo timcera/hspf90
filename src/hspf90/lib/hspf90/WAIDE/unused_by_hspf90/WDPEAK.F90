@@ -22,8 +22,8 @@ SUBROUTINE gettb(Messfl, Tname, Wdmsfl, Dsn, Mrec, J407fg, Initfg, Nrow, Pk, Wyr
    !
    INTEGER, DIMENSION(12) :: acol, alen, anum, xcol, xlen
    INTEGER :: aflds, agrp, aqnu, aspa, chgfg, datflg, ecol, errcod, etemp, frow, fspa, grp, i, i1, &
-         & i80, j, k, lclu, lgrp, lmesfl, maxyr, minyr, mxtbtl, qnu, saind, salen, stemp, &
-         & tabid, xflds, xspa
+         i80, j, k, lclu, lgrp, lmesfl, maxyr, minyr, mxtbtl, qnu, saind, salen, stemp, &
+         tabid, xflds, xspa
    CHARACTER(1), DIMENSION(12) :: atyp, xtyp
    CHARACTER(80) :: buf
    CHARACTER(5) :: fmti
@@ -83,7 +83,7 @@ SUBROUTINE gettb(Messfl, Tname, Wdmsfl, Dsn, Mrec, J407fg, Initfg, Nrow, Pk, Wyr
    IF (Retcod == 0) THEN
       !       get info on table format
       CALL wdtbsp(lmesfl, lclu, lgrp, mname, xflds, xtyp, xlen, xcol, xspa, xnum, agrp, aqnu, &
-            & aflds, atyp, alen, acol, aspa, anum, Retcod)
+            aflds, atyp, alen, acol, aspa, anum, Retcod)
       IF (mname == Tname) THEN
          datflg = 1
          !         get the table data
@@ -179,7 +179,7 @@ SUBROUTINE getts(Wdmsfl, Dsn, Mrec, Pk, Wyr, Qflg, Nrec)
    !
    CHARACTER(1), SAVE :: blk
    INTEGER :: delt, dtran, errcod, etemp, flg, gpflg, j, jyr, nval, retcod, saind, salen, stemp, &
-         & tdsfrc, tunits
+         tdsfrc, tunits
    INTEGER, DIMENSION(6) :: eyr, syr
    INTEGER, SAVE :: l12
    REAL, DIMENSION(200) :: val

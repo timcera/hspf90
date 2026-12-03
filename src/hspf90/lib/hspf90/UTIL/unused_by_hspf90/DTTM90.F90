@@ -46,6 +46,7 @@ SUBROUTINE sydate(Yr, Mo, Da)
 
 END SUBROUTINE sydate
 
+
 ! SUBROUTINE sytime was moved from '../DTTM90.F90'
 SUBROUTINE sytime(Hr, Mn, Sc)
    IMPLICIT NONE(TYPE, EXTERNAL)

@@ -2,15 +2,15 @@
 
 ! SUBROUTINE wdiini is unused by hspf90 and was moved to 'unused_by_hspf90/WDMID.F90'
 
-
 ! SUBROUTINE widadd is unused by hspf90 and was moved to 'unused_by_hspf90/WDMID.F90'
-
 
 ! SUBROUTINE wud2id is unused by hspf90 and was moved to 'unused_by_hspf90/WDMID.F90'
 
-
 SUBROUTINE wua2id(Wdmsfl, Dsn, Wdid, Id)
-   USE hspf_wdm_identifier_state
+   USE hspf_wdm_identifier_state, ONLY: widcnt, &
+         widfun, &
+         widbse, &
+         widnam
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -113,7 +113,10 @@ END SUBROUTINE wid2ud
 
 
 SUBROUTINE wid2ua(Wdflg, Id, Wdmsfl, Dsn, Wdid)
-   USE hspf_wdm_identifier_state
+   USE hspf_wdm_identifier_state, ONLY: widcnt, &
+         widfun, &
+         widbse, &
+         widnam
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -180,7 +183,9 @@ END SUBROUTINE wid2ua
 
 
 SUBROUTINE wch2ud(Wdid, Wdmsfl)
-   USE hspf_wdm_identifier_state
+   USE hspf_wdm_identifier_state, ONLY: mxwdid, &
+         widfun, &
+         widnam
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

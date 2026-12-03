@@ -1,5 +1,6 @@
 MODULE hec_pnums_state
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    ! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
    INTEGER :: ikb, ikba, iin, idsp, idspa, ipu, ilp, idig, iplot
@@ -17,4 +18,6 @@ MODULE hec_pnums_state
 
    DATA IPlot/22/
 
+   PUBLIC :: &
+         ikb, iin, idsp, idig
 END MODULE hec_pnums_state

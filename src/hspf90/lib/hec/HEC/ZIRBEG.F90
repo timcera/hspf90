@@ -1,6 +1,11 @@
 SUBROUTINE zirbeg(Ifltab, Jul, Ce, Iyr, Imon, Iday, Iblock, Minblk, Incblk)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
+   USE hec_zdsskz_state, ONLY: kitsin, &
+         kitsda, &
+         kitsmo, &
+         kitsye, &
+         kitsde, &
+         kitsce
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

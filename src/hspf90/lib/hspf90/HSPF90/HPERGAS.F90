@@ -291,14 +291,14 @@ SUBROUTINE pwtgas
       msecnm = "PWATER"
       tsnam = "SURO  "
       CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUro)
+            msecnm, opfgnm, flgval, SUro)
       !THJ        IFWO= PAD(IOFP+IVL1)
       tsnam = "SURO  "
       CALL hreqts(IOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, IFwo)
+            msecnm, opfgnm, flgval, IFwo)
       !THJ        AGWO= PAD(AOFP+IVL1)
       CALL hreqts(AOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AGwo)
+            msecnm, opfgnm, flgval, AGwo)
       IF (SLifp >= 1) THEN
          !         surface lateral inflow present
          SUrli = PAd(SLifp + IVl1)
@@ -332,15 +332,15 @@ SUBROUTINE pwtgas
       msecnm = "PSTEMP"
       tsnam = "SLTMP "
       CALL hreqts(SLtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SLtmp)
+            msecnm, opfgnm, flgval, SLtmp)
       !THJ        ULTMP= PAD(ULTFP+IVL1)
       tsnam = "ULTMP "
       CALL hreqts(ULtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, ULtmp)
+            msecnm, opfgnm, flgval, ULtmp)
       !THJ        LGTMP= PAD(LGTFP+IVL1)
       tsnam = "LGTMP "
       CALL hreqts(LGtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, LGtmp)
+            msecnm, opfgnm, flgval, LGtmp)
       !       soil temperatures have been calculated in pstemp
    END IF
 
@@ -392,7 +392,7 @@ SUBROUTINE pwtgas
             tsnam = "WYIELD"
             msecnm = "SNOW  "
             CALL hreqts(WYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-                  & msecnm, opfgnm, CSnofg, WYield)
+                  msecnm, opfgnm, CSnofg, WYield)
             !           wyield is available from snow
          END IF
          !           snowmelt is occurring - use min temp
@@ -801,7 +801,7 @@ SUBROUTINE pwgprt(Unitfg, Lev, Printu, Binu)
    !       there is gas conc of lateral inflow
    IF ((SLdofp >= 1) .OR. (ILdofp >= 1) .OR. (ALdofp >= 1) .OR. (SLcofp >= 1) .OR. (ILcofp >= 1) &
          .OR. &
-         & (ALcofp >= 1)) latgas = 1
+         (ALcofp >= 1)) latgas = 1
 
    !     state variables with temperature units
    CALL trnvec(i3, PGst1, tfacta, tfactb, pstat1)
@@ -863,7 +863,7 @@ SUBROUTINE pwgprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(6) <= Lev) THEN
          WRITE(Printu, 99007)
          99007 FORMAT("     WATER TEMPERATURES", 12X, "SLITMP     SOTMP", &
-               &"    ILITMP     IOTMP    ALITMP     AOTMP")
+               "    ILITMP     IOTMP    ALITMP     AOTMP")
          IF (Unitfg == 1) THEN
             !           english
             WRITE(Printu, 99008) plitmp(1), pstat1(1), plitmp(2), pstat1(2), plitmp(3), pstat1(3)
@@ -894,7 +894,7 @@ SUBROUTINE pwgprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(6) <= Lev) THEN
          WRITE(Printu, 99010)
          99010 FORMAT(/, "     DISSOLVED GASES", 16X, &
-               &"SODOX     SOCO2     IODOX     IOCO2     AODOX     AOCO2")
+               "SODOX     SOCO2     IODOX     IOCO2     AODOX     AOCO2")
          WRITE(Printu, 99011) PGst2
          99011 FORMAT(7X, "(MG/L)", 18X, 6G10.3)
       END IF
@@ -913,11 +913,11 @@ SUBROUTINE pwgprt(Unitfg, Lev, Printu, Binu)
          99012 FORMAT(/, "     DISSOLVED GAS CONC (MG/L)")
          WRITE(Printu, 99013)
          99013 FORMAT(7X, "LATERAL INFLOW", 10X, "    SLIDOX    SLICO2", &
-               &"    ILIDOX    ILICO2    ALIDOX    ALICO2")
+               "    ILIDOX    ILICO2    ALIDOX    ALICO2")
          WRITE(Printu, 99015) SLidox, SLico2, ILidox, ILico2, ALidox, ALico2
          WRITE(Printu, 99014)
          99014 FORMAT(7X, "OUTFLOW", 17X, "     SODOX     SOCO2     IODOX", &
-               &"     IOCO2     AODOX     AOCO2")
+               "     IOCO2     AODOX     AOCO2")
          WRITE(Printu, 99015) PGst2
       END IF
       IF (Binu > 0 .AND. abs(BFlag(6)) <= Lev) THEN
@@ -995,13 +995,13 @@ SUBROUTINE pwgprt(Unitfg, Lev, Printu, Binu)
       IF (Unitfg/=1) THEN
          WRITE(Printu, 99022)
          99022 FORMAT(7X, "DISSOLVED GASES (KG/HA)", 5X, &
-               &"SODOXM    SOCO2M    IODOXM    IOCO2M    AODOXM    AOCO2M", &
-               &"    PODOXM    POCO2M")
+               "SODOXM    SOCO2M    IODOXM    IOCO2M    AODOXM    AOCO2M", &
+               "    PODOXM    POCO2M")
       ELSE
          WRITE(Printu, 99021)
          99021 FORMAT(7X, "DISSOLVED GASES (LB/AC)", 5X, &
-               &"SODOXM    SOCO2M    IODOXM    IOCO2M    AODOXM    AOCO2M", &
-               &"    PODOXM    POCO2M")
+               "SODOXM    SOCO2M    IODOXM    IOCO2M    AODOXM    AOCO2M", &
+               "    PODOXM    POCO2M")
       END IF
 
       WRITE(Printu, 99023) pcflx2, ppodox, ppoco2

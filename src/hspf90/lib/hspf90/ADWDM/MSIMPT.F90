@@ -47,7 +47,7 @@ SUBROUTINE prwmsi(wdmsfl, sucifl, clu, retcod)
    DATA blnk, cgrou/" ", "#", "G", "R", "O", "U"/
    DATA chtyp, chclas/"T", "Y", "P", "E", "C", "L", "A", "S", "S"/
    DATA cltyp/"P", "R", "M", "1", "P", "R", "M", "2", "T", "E", "X", "T", "M", "E", "N", "U", "F", &
-         &"I", "L", "E"/
+         "I", "L", "E"/
 
    !  + + + EXTERNALS + + +
    EXTERNAL prmsfi, prmsmi, prmspa, prmsti, wmsqck, zipc, zljust
@@ -231,8 +231,8 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: aclu, agrp, cnmset, curset, fcol, flen, forder, fprot, fstfg, ftyp, i, id, ilen, &
-         & ipos, irec, irecl, islot, j, k, l, lnlin, nxtfg, opbox, opdef, ophide, opset, &
-         & optflg, opwid, order, pcode, pflg, scnfg, tlen, ucode, uflg, valfg, wdmflg
+         ipos, irec, irecl, islot, j, k, l, lnlin, nxtfg, opbox, opdef, ophide, opset, &
+         optflg, opwid, order, pcode, pflg, scnfg, tlen, ucode, uflg, valfg, wdmflg
    CHARACTER(10) :: cacces
    CHARACTER(11) :: cform
    CHARACTER(7) :: cstat
@@ -331,7 +331,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                WRITE(99, 99003) lnlin
                99003 FORMAT(" the $SCREEN directive.  The following ", &
                      "directive appears in line ", &
-                     & i4)
+                     i4)
                tbuff = "Directive is >> " // ibuff(1:62)
                WRITE(99, 99002) tbuff
                retcod = -150
@@ -678,7 +678,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                ELSE
                   !                 '_RANGE' not valid subdirective for this type field
                   tbuff = "WARNING: _RANGE subdirective being ignored," // &
-                        &" not valid for this field type."
+                        " not valid for this field type."
                   WRITE(99, 99002) tbuff
                   retcod = -150
                END IF
@@ -716,7 +716,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                      IF (retcod/=0) THEN
                         !                       problem with file specifications
                         tbuff = "Problem with _VALID file specifications" // &
-                              &" for File type data field."
+                              " for File type data field."
                         WRITE(99, 99002) tbuff
                         tbuff = "Record is >> " // ibuff(1:65)
                         WRITE(99, 99002) tbuff
@@ -756,7 +756,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                IF (ftyp/=5) THEN
                   !                 ignore _SET subdirective if not type OPTION
                   tbuff = "WARNING: _SET subdirective being ignored as" // &
-                        &" field type is not OPTION."
+                        " field type is not OPTION."
                   WRITE(99, 99002) tbuff
                   retcod = -150
                ELSE IF (optflg/=0) THEN
@@ -784,12 +784,12 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                END IF
             ELSE IF (ibuff(1:6) == "_ONOFF" .OR. ibuff(1:5) == "_ONON" .OR. ibuff(1:6) == &
                      "_OFFON" .OR. &
-                     & ibuff(1:7) == "_OFFOFF") THEN
+                     ibuff(1:7) == "_OFFOFF") THEN
                !              option conditionals for other option fields
                IF (ftyp/=5) THEN
                   !                 ignore directive if not type OPTION
                   tbuff = "WARNING: This subdirective being ignored as" // &
-                        &" field type is not OPTION."
+                        " field type is not OPTION."
                   WRITE(99, 99002) tbuff
                   tbuff = "Directive is >> " // ibuff(1:62)
                   WRITE(99, 99002) tbuff
@@ -844,7 +844,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                                  !                                field was not found, let 'em know
                                  WRITE(99, 99013) ibuff(ipos:ipos + l - 1)
                                  99013 FORMAT(" ERROR: Conditional field", a, &
-                                       &" not found in screen text.")
+                                       " not found in screen text.")
                                  retcod = -150
                               END IF
                               ipos = ipos + ilen + 1
@@ -859,7 +859,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                         !                       put all of record on WDM file
                         id = 22
                         CALL wmsadi(wdmsfl, clu, gnum, class, id, order, i120, ibuf1, i1, ival, &
-                              & i0)
+                              i0)
                         EXIT loop_2_5
                      END IF
                   END DO loop_2_5
@@ -882,7 +882,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                IF (ftyp/=5) THEN
                   !                 ignore directive if not type OPTION
                   tbuff = "WARNING: This subdirective being ignored as" // &
-                        &" field type is not OPTION."
+                        " field type is not OPTION."
                   WRITE(99, 99002) tbuff
                   tbuff = "Directive is >> " // ibuff(1:62)
                   WRITE(99, 99002) tbuff
@@ -953,11 +953,11 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                                        ipos = ipos + ilen
                                        IF (j >= 4 .OR. k/=0) THEN
                                           IF (k/=0 .OR. ival(1) > ival(3) .OR. ival(2) > ival(4)) &
-                                                & THEN
+                                                THEN
                                              !                                        problem with
                                              ! row/column specs
                                              tbuff = "ERROR:  Invalid row/column spec" // &
-                                                   &"ifications for _HIDE subdirective."
+                                                   "ifications for _HIDE subdirective."
                                              WRITE(99, 99002) tbuff
                                              retcod = -150
                                           END IF
@@ -968,7 +968,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                                     !                                   no row/column specs for
                                     ! hidden field
                                     tbuff = "ERROR:  No row/column specifica" // &
-                                          &"tions for _HIDE subdirective."
+                                          "tions for _HIDE subdirective."
                                     WRITE(99, 99002) tbuff
                                     retcod = -150
                                  END IF
@@ -976,7 +976,7 @@ SUBROUTINE prmspa(wdmsfl, clu, gnum, sucifl, class, obuff, cont, retcod)
                                  !                                field was not found, let 'em know
                                  WRITE(99, 99014) xbuff(1:ipos - 1)
                                  99014 FORMAT(" ERROR: For _HIDE subdirective, field ", a, &
-                                       &" not found in screen text.")
+                                       " not found in screen text.")
                                  retcod = -150
                               END IF
                               EXIT loop_2_7
@@ -1452,7 +1452,7 @@ SUBROUTINE prmsmi(wdmsfl, clu, gnum, sucifl, obuff, cont, retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: i, icol, id, idef, ilen, inopt, intfg, iwid, j, k, l, lnlin, numb, nxtfg, order, &
-         & scrfg, titfg
+         scrfg, titfg
    CHARACTER(1), DIMENSION(120) :: ibuf1
    CHARACTER(120) :: ibuff, xbuff
    INTEGER, DIMENSION(1) :: imenvl
@@ -1563,12 +1563,12 @@ SUBROUTINE prmsmi(wdmsfl, clu, gnum, sucifl, obuff, cont, retcod)
                   !                 cant have parameter fields past line 10
                   nxtfg = 1
                   tbuff = "ERROR: Parameter fields must appear " // &
-                        &"in line numbers 1 through 10 of"
+                        "in line numbers 1 through 10 of"
                   WRITE(99, 99002) tbuff
                   WRITE(99, 99003) lnlin
                   99003 FORMAT(" the $SCREEN directive.  The following ", &
                         "directive appears in line ", &
-                        & i4)
+                        i4)
                   tbuff = "Directive is >> " // ibuff(1:62)
                   WRITE(99, 99002) tbuff
                   retcod = -150
@@ -1928,7 +1928,7 @@ SUBROUTINE prmsfi(wdmsfl, clu, gnum, sucifl, obuff, cont, retcod)
                WRITE(99, 99003) lnlin
                99003 FORMAT(" the $SCREEN directive.  The following ", &
                      "directive appears in line ", &
-                     & i4)
+                     i4)
                tbuff = "Directive is >> " // ibuff(1:62)
                WRITE(99, 99002) tbuff
                retcod = -150
@@ -2091,7 +2091,7 @@ SUBROUTINE prmsit(sucifl, wdmsfl, clu, gnum, class, id, order, ilen, ibuf1, nxtf
 
    !       info begins on this line
    IF (lenstr(ilen, ibuf1) > 0) CALL wmsadi(wdmsfl, clu, gnum, class, id, order, ilen, ibuf1, i1, &
-         & idum, i0)
+         idum, i0)
    loop_1_1: DO
 
       !     continue to look for more info
@@ -2101,7 +2101,7 @@ SUBROUTINE prmsit(sucifl, wdmsfl, clu, gnum, class, id, order, ilen, ibuf1, nxtf
       99001 FORMAT(256A1)
       IF (ibuf1(1) == "$" .OR. ibuf1(1) == "#" .OR. ibuf1(1) == "_" .OR. strfnd(i10, ibuf1, i5, &
             cend)/=0) &
-            & THEN
+            THEN
          !        done with this info
          nxtfg = 1
       ELSE
@@ -2265,7 +2265,7 @@ SUBROUTINE fspars(fsptxt, cstat, cacces, cform, irecl, names, wdmflg, retcod)
          ELSE
             !           can't process this keyword
             WRITE(99, *) "Unable to process FILE type field identifier", &
-                  &" in _VALID subdirective."
+                  " in _VALID subdirective."
             WRITE(99, *) "Subdirective is >> ", fsptxt(ipos:lpos - 1)
          END IF
          ipos = lps2 + 1

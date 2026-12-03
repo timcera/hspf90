@@ -1,6 +1,8 @@
 SUBROUTINE psfscn(Ival)
-   USE hec_pchar_state
-   USE hec_pint_state
+   USE hec_pchar_state, ONLY: cfunct, &
+         ckey
+   USE hec_pint_state, ONLY: nkey, &
+         ikey
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

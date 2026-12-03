@@ -1,13 +1,39 @@
 SUBROUTINE zuprts(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Ndata, Nvals, Values, Jqual, Lqual, &
-      & Iplan, Lerr)
+      Iplan, Lerr)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdsscz_state
-   USE hec_zdssnz_state
-   USE hec_zdsslz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
-   USE hec_zdssts_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         kperm, &
+         klwdat, &
+         klwtim, &
+         kfilew, &
+         kbainf, &
+         kiadat, &
+         kiver, &
+         kiprog, &
+         kidate, &
+         kitime, &
+         kiprec
+   USE hec_zdsscz_state, ONLY: ctime, &
+         cdate, &
+         cprog
+   USE hec_zdssnz_state, ONLY: nprogc, &
+         ndatec, &
+         ntimec, &
+         nperm, &
+         ninfo
+   USE hec_zdsslz_state, ONLY: ltol, &
+         tol
+   USE hec_zdssiz_state, ONLY: ipnbin, &
+         info, &
+         jpnbin, &
+         nppwrd, &
+         iprec
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdssts_state, ONLY: ilbuff, &
+         buff, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -101,7 +127,7 @@ SUBROUTINE zuprts(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Ndata, Nvals, Value
       !     (This error will be picked up by ZMOVBK!)
       WRITE(MUnit, 99002) Juls, Istime
       99002 FORMAT(/, " ****ERROR - ZUPRTS:  Illegal starting date/time", /, " Julian date:", i8, &
-            &"  Time:", i8, /)
+            "  Time:", i8, /)
       Lerr = .TRUE.
    ELSE
 
@@ -117,16 +143,16 @@ SUBROUTINE zuprts(Ifltab, Juls, Istime, Intl, Julsd, Nstart, Ndata, Nvals, Value
          CALL juldat(Juls, 114, cdate1, n)
          CALL juldat(Julsd, 114, cdate2, n)
          WRITE(MUnit, 99003) Nstart, Nvals, Juls, Istime, Ndata, Julsd, cdate1, cdate2, Lqual, &
-               & LTol, Iplan
+               LTol, Iplan
          99003 FORMAT(t10, "NSTART:", i5, t25, "NVALS:", i5, t40, "JULS:", i8, t55, "ISTIME:", i6, &
                /, &
-               & t10, "NDATA:", i5, t25, "JULSD:", i8, /, t10, "JULS: ", a, t30, "JULSD: ", a, /, &
-               & t10, "Quality Flag: ", l1, "   Tol: ", l1, "   Plan:", i3)
+               t10, "NDATA:", i5, t25, "JULSD:", i8, /, t10, "JULS: ", a, t30, "JULSD: ", a, /, &
+               t10, "Quality Flag: ", l1, "   Tol: ", l1, "   Plan:", i3)
 
          WRITE(MUnit, 99004) npos, Ndata, nstore
          99004 FORMAT(t10, " --- ZUPRTS Calculations:   ", "NPOS:", i5, "   NDATA:", i5, "  " // &
                " NSTORE:", &
-               & i5)
+               i5)
       END IF
 
       !     If we don't have data quality flags, store data directly

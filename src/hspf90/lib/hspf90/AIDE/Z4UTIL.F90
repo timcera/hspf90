@@ -12,7 +12,29 @@ SUBROUTINE zslmnn(Numb, Width, Clen, Ans, Id, Iret)
          zoplen, &
          tans, &
          uans
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zret, &
+         zmesfl, &
+         zdtyp, &
+         zclen, &
+         zcwid, &
+         zmnlen, &
+         zwn2id, &
+         zwn3id, &
+         zgp3, &
+         zmnsav, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         gptr, &
+         hptr, &
+         hpinit, &
+         zmntxt, &
+         zb1f, &
+         zb1n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -43,8 +65,8 @@ SUBROUTINE zslmnn(Numb, Width, Clen, Ans, Id, Iret)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: ccol, clin, code, group, i, i1, ign, ilen, inum, iwrt, j, k, l, lcol, lrow, m, max, &
-         & min, minh, minv, mxcol, oans, prmind, prmval, qhlp, tmpans, ulen, wndid, zconct, &
-         & zresp, ztest
+         min, minh, minv, mxcol, oans, prmind, prmval, qhlp, tmpans, ulen, wndid, zconct, &
+         zresp, ztest
    INTEGER, DIMENSION(64) :: zconfl
 
    !  + + + FUNCTIONS + + +
@@ -56,7 +78,7 @@ SUBROUTINE zslmnn(Numb, Width, Clen, Ans, Id, Iret)
 
    !  + + + EXTERNALS + + +
    EXTERNAL anprgt, qupcas, sccumv, z4pos, zdrwsc, zgtkey, zgtkyd, zipi, zmvmse, zstcma, zwrhlp, &
-         & zwrscr, zwrtb3, zwrtmn, zwrvdr
+         zwrscr, zwrtb3, zwrtmn, zwrvdr
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -286,7 +308,7 @@ SUBROUTINE zslmnn(Numb, Width, Clen, Ans, Id, Iret)
             CALL qupcas(i1, UAns(ulen))
             !               get rid of old option
             IF (ZHllen > 0) CALL zwrscr(ZMntxt(ZHllin)(ZHlcol:ZHlcol + ZHllen - 1), ZHllin + 1, &
-                  & ZHlcol + 1)
+                  ZHlcol + 1)
             !           no conflicts yet
             zconct = 0
             CALL zipi(NAns, zconct, zconfl)
@@ -342,7 +364,7 @@ SUBROUTINE zslmnn(Numb, Width, Clen, Ans, Id, Iret)
                   !                   write old option in inverse video
                   IF (ZHllen > 0) CALL zwrvdr(ZMntxt(ZHllin)(ZHlcol:ZHlcol + ZHllen - 1), ZHllin + &
                         1, &
-                        & ZHlcol + 1)
+                        ZHlcol + 1)
                END IF
                IF (ulen > LAns) EXIT Loop_1_1
             END DO Loop_1_1

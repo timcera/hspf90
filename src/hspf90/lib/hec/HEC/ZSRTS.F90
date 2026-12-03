@@ -47,7 +47,7 @@ SUBROUTINE zsrts(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Cunits, Ctype, Ipla
    nhead = -1
 
    CALL zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, iqual, .FALSE., Cunits, Ctype, ihead, &
-         & nhead, Iplan, JComp, BAsev, LBasev, LDhigh, NPrec, Istat)
+         nhead, Iplan, JComp, BAsev, LBasev, LDhigh, NPrec, Istat)
 
    JComp = 0
    BAsev = 0.0

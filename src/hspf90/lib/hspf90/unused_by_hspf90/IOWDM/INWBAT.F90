@@ -82,8 +82,8 @@ SUBROUTINE insvts(wdmfl, dsn, retc)
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(1X, "Warning:  problem writing to wdm file    (insvts)", /, 1X, &
             "            dsn =", &
-            & i5, /, 1X, "          start =", i5, 5I3, /, 1X, "           nval =", i5, /, 1X, &
-            &"           retc =", i5)
+            i5, /, 1X, "          start =", i5, 5I3, /, 1X, "           nval =", i5, /, 1X, &
+            "           retc =", i5)
    END IF
 
 END SUBROUTINE insvts
@@ -294,11 +294,11 @@ SUBROUTINE wdtptq(wdmfl, dsn, delt, date, nval, dtovwr, qual, tunits, valu, retc
             !     + + + OUTPUT FORMATS + + +
             99001 FORMAT(1X, "in wdtptq, after call to wdtput", /, 1X, "         ", i5, &
                   " = wdmfl", /, &
-                  & 1X, "         ", i5, " = dsn", /, 1X, "         ", i5, i2, " = time step", /, &
-                  & 1X, "         ", 2I4, " = dtovwr, qflag")
+                  1X, "         ", i5, " = dsn", /, 1X, "         ", i5, i2, " = time step", /, &
+                  1X, "         ", 2I4, " = dtovwr, qflag")
             WRITE(99, 99002) datew, knt, retc
             99002 FORMAT(1X, "         ", 3(i5, 5I3), " = dates", /, 1X, "         ", 2I5, &
-                  & " = ipt, ret")
+                  " = ipt, ret")
          END IF
          IF (cont == 2) THEN
             !           there is still more data, update date, flags, and pointers

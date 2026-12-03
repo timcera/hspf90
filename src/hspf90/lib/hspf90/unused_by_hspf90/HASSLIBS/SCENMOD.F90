@@ -502,7 +502,7 @@ CONTAINS
       CALL m_filsta(m)
       i = 7 !debug
       WRITE(s, *) "M_SIMSCN:about to call FILSET", MSg%fun, UCi%fun, WDm(1)%fun, WDm(2)%fun, &
-            & WDm(3)%fun, WDm(4)%fun
+            WDm(3)%fun, WDm(4)%fun
       l = len_trim(s)
       CALL updatestatusx(i, l, s)
 
@@ -638,7 +638,7 @@ CONTAINS
          IF (DBgpau) READ(*, *)
       END IF
       CALL globlk(I0, MSg%fun, I0, ECount, sedat, sdatim, edatim, runmin, Outlev, Spout, resmfg, &
-            & Runfg, Emfg, rninfo, Ihmfg)
+            Runfg, Emfg, rninfo, Ihmfg)
       IF (DBglev > 0) THEN
          WRITE(*, *) "M_GLOBLK:back ", ECount, Outlev, runmin
          IF (DBgpau) READ(*, *)
@@ -856,7 +856,7 @@ CONTAINS
 
       IF (MSg%fun > 0) THEN
          CALL xtableex(MSg%fun, Omcode, Tabno, Uunits, Init, Addfg, Occur, Retkey, cbuff, Rectyp, &
-               & Retcod)
+               Retcod)
       ELSE
          WRITE(*, *) "SCENMOD:M_XTABLE:no message file open"
          cbuff = ""
@@ -878,8 +878,8 @@ CONTAINS
 
    !newaqt:scnutl
    SUBROUTINE m_xtinfo(Omcode, Tnum, Uunits, Chkest, Lnflds, Lscol, Lflen, Ilftyp, Lapos, Limin, &
-         & Limax, Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect, Irept, &
-         & Retcod)
+         Limax, Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Ifdnam, Isect, Irept, &
+         Retcod)
       !
       ! Dummy argument declarations
       !
@@ -930,7 +930,7 @@ CONTAINS
       IF (sgrp == 0 .AND. Retcod == 0) Retcod = 2
       IF (Retcod == 0) THEN
          CALL wmsgtx(MSg%fun, sclu, sgrp, Lnflds, Lscol, Lflen, lftyp, Lapos, Limin, Limax, Lidef, &
-               & Lrmin, Lrmax, Lrdef, Lnmhdr, hdrbuf, Retcod)
+               Lrmin, Lrmax, Lrdef, Lnmhdr, hdrbuf, Retcod)
          lpname = ""
          CALL wmsgpn(MSg%fun, sclu, sgrp, lpname)
          IF (DBglev > 0) THEN
@@ -1419,7 +1419,7 @@ CONTAINS
             WRITE(d, "(I5)") k
             s = "  unit " // trim(c) // " file " // trim(f) // " is open, access:" // trim(a) &
                   // " form:" // &
-                  & trim(m) // " r/w:" // trim(w) // " recl:" // trim(d)
+                  trim(m) // " r/w:" // trim(w) // " recl:" // trim(d)
             l = len_trim(s)
             CALL updatestatusx(j, l, s)
          END IF
@@ -1527,13 +1527,13 @@ CONTAINS
                      WRITE(vstr(iv), "(A6,1X,20I10)") varnam(iv), (ival(iv, ix), ix = 1, mxsub(iv))
                   ELSE IF (vartyp(iv) == 3) THEN
                      WRITE(vstr(iv), "(A6,1X,20(1PE12.4,1X))") varnam(iv), &
-                           & (rval(iv, ix), ix = 1, mxsub(iv))
+                           (rval(iv, ix), ix = 1, mxsub(iv))
                   END IF
                   vlen(iv) = len_trim(vstr(iv)) + 1
                   vstr(iv)(vlen(iv):vlen(iv)) = " "
                END DO
                WRITE(updstr, *) "(HSPF BINOUT_ID ", (cstr(j:j), j = 1, clen1), " ", &
-                     & (binnam(j:j), j = 1, clen2), " "
+                     (binnam(j:j), j = 1, clen2), " "
                clen3 = len_trim(updstr) + 1
                DO iv = 1, nvlib
                   DO j = 1, vlen(iv)
@@ -1546,7 +1546,7 @@ CONTAINS
                WRITE(lfil, "(A512)") updstr
             ELSE
                WRITE(lfil, *) "(HSPF BINOUT_ID ", (cstr(j:j), j = 1, clen1), " ", &
-                     & (binnam(j:j), j = 1, clen2), ")"
+                     (binnam(j:j), j = 1, clen2), ")"
             END IF
 
             CYCLE

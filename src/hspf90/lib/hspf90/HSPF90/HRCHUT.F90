@@ -138,7 +138,7 @@ SUBROUTINE adcalc
          !THJ          O(N) = PAD(OFP(N)+IVL1)
          tssub(1) = n
          CALL hreqts(OFp(n), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, flgval, O(n))
+               msecnm, opfgnm, flgval, O(n))
          ROs = ROs + OS(n)
          RO = RO + O(n)
       END DO
@@ -149,7 +149,7 @@ SUBROUTINE adcalc
       reqfg = 3
       tsnam = "VOL   "
       CALL hreqts(VOlfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, volsp)
+            msecnm, opfgnm, flgval, volsp)
       VOl = volsp
       !       above time series are available from hydr
    END IF
@@ -322,7 +322,7 @@ END SUBROUTINE advect
 
 
 SUBROUTINE oxrea(Lkfg, Wind, Cforea, Avvele, Avdepe, Tcginv, Reamfg, Reak, Reakt, Expred, Exprev, &
-      & Len, Delth, Tw, Delts, Delt60, Uunits, Korea)
+      Len, Delth, Tw, Delts, Delt60, Uunits, Korea)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

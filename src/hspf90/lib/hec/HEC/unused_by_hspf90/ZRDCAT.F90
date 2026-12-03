@@ -120,7 +120,7 @@ SUBROUTINE zrdcat(Iunit, Lall, Junit, Ctags, Ntags, Cpath, Npath, Nfound)
    600 IF (MLevel >= 1) WRITE(MUnit, 99005) jerr
    99005 FORMAT(/" -----DSS--- ZRDCAT:  Error during Read from", " the Catalog File ", / &
          " Error:", &
-         & i5, /)
+         i5, /)
    GOTO 300
 
    700 IF (MLevel >= 1) WRITE(MUnit, 99006) Junit, jerr

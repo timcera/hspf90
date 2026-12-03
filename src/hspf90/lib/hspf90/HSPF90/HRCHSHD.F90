@@ -90,7 +90,7 @@ SUBROUTINE pshade(Rval)
 
    !     get vegetation data
    CALL rveg(VEgfl, NSsp, MXSP, MXPL, RChno, TSal, TSar, SKop, VSal, VSar, NVpl, NVpr, DIsl, DIsr, &
-         & WIdl, WIdr, HAbsl, HAbsr, HDeml, HDemr, DEnl, DEnr, vegerr)
+         WIdl, WIdr, HAbsl, HAbsr, HDeml, HDemr, DEnl, DEnr, vegerr)
 
    IF (vegerr == 1) THEN
       !       error reading vegetation data file
@@ -275,7 +275,7 @@ END SUBROUTINE rtopog
 
 
 SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nvpl, Nvpr, Disl, &
-      & Disr, Widl, Widr, Habsl, Habsr, Hdeml, Hdemr, Denl, Denr, Errfg)
+      Disr, Widl, Widr, Habsl, Habsr, Hdeml, Hdemr, Denl, Denr, Errfg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -393,7 +393,7 @@ SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nv
                !             left bank
                Nvpl(i) = Nvpl(i) + 1
                READ(Vegfl, 99002, ERR=100) Disl(i, Nvpl(i)), Widl(i, Nvpl(i)), Habsl(i, Nvpl(i)), &
-                     & Hdeml(i, Nvpl(i)), Denl(i, Nvpl(i))
+                     Hdeml(i, Nvpl(i)), Denl(i, Nvpl(i))
                IF (mxhl < Hdeml(i, Nvpl(i))) THEN
                   mxhl = Hdeml(i, Nvpl(i))
                   nmxhl = Nvpl(i)
@@ -403,7 +403,7 @@ SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nv
             IF (bank == "R") THEN
                Nvpr(i) = Nvpr(i) + 1
                READ(Vegfl, 99002, ERR=100) Disr(i, Nvpr(i)), Widr(i, Nvpr(i)), Habsr(i, Nvpr(i)), &
-                     & Hdemr(i, Nvpr(i)), Denr(i, Nvpr(i))
+                     Hdemr(i, Nvpr(i)), Denr(i, Nvpr(i))
                IF (mxhr < Hdemr(i, Nvpr(i))) THEN
                   mxhr = Hdemr(i, Nvpr(i))
                   nmxhr = Nvpr(i)
@@ -563,15 +563,15 @@ SUBROUTINE shadeh(Srad)
    IF (UUnits == 1) twidm = TWid * 0.3048
 
    CALL shdclc(twidm, HR, DLt1, LAtrad, DEc, NSsp, MXSP, MXPL, TSa, SO, NVpl, NVpr, DIsl, DIsr, &
-         & WIdr, WIdl, HAbsl, HAbsr, HDeml, HDemr, DEnl, DEnr, SKop, hradg, hradd, hradb, &
-         & Srad, SHdfac)
+         WIdr, WIdl, HAbsl, HAbsr, HDeml, HDemr, DEnl, DEnr, SKop, hradg, hradd, hradb, &
+         Srad, SHdfac)
 
 END SUBROUTINE shadeh
 
 
 SUBROUTINE shdclc(Twid, Hr, Dlt1, Latrad, Dec, Nssp, Mxsp, Mxpl, Tsa, So, Nvpl, Nvpr, Disl, Disr, &
-      & Widr, Widl, Habsl, Habsr, Hdeml, Hdemr, Denl, Denr, Skop, Hradg, Hradd, Hradb, &
-      & Radshd, Shdfac)
+      Widr, Widl, Habsl, Habsr, Hdeml, Hdemr, Denl, Denr, Skop, Hradg, Hradd, Hradb, &
+      Radshd, Shdfac)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -646,8 +646,8 @@ SUBROUTINE shdclc(Twid, Hr, Dlt1, Latrad, Dec, Nssp, Mxsp, Mxpl, Tsa, So, Nvpl, 
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: acden, aldo, alt, altdeg, avepl, az, az1, az2, azdeg, coszen, denmax, frcshd, hfcv, &
-         & hmin, lamda, lha, loh, ovhshd, pi, plmax, plmin, radbsp, raddsp, sinaz, sinfac, sosp, &
-         & temp, tsaz, vegshd, zen, zendeg
+         hmin, lamda, lha, loh, ovhshd, pi, plmax, plmin, radbsp, raddsp, sinaz, sinfac, sosp, &
+         temp, tsaz, vegshd, zen, zendeg
    REAL, DIMENSION(Mxpl) :: den, dis, habs, hdem, shdden, shdwid, wid
    INTEGER :: ib, isp, j, jmax, k, k1, k2, l, naz, ncb, nvp
    CHARACTER(1) :: swbk

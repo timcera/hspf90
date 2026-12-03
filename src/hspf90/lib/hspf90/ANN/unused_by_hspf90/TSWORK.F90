@@ -209,8 +209,8 @@ SUBROUTINE prwmtm(Messfl, Sclu, Wdmsfl)
    INTEGER, DIMENSION(6) :: bledat, blsdat, curdat, datex, gpsdat, sdate, tbsdat
    CHARACTER(1), DIMENSION(1), SAVE :: blnk
    INTEGER :: curbks, curcmp, curpos, curqua, currec, curtst, curtun, delfg, dind, dsfrc, dsn, &
-         & dstyp, gposst, grcnt, i, i0, i1, i64, i80, iret, j, knt, lentx, oldqua, open, outfl, &
-         & pdat, pdatv, qupd, retcod, rind, sgrp, tgrnum, tgroup, tgrpst, tsptad, vorq
+         dstyp, gposst, grcnt, i, i0, i1, i64, i80, iret, j, knt, lentx, oldqua, open, outfl, &
+         pdat, pdatv, qupd, retcod, rind, sgrp, tgrnum, tgroup, tgrpst, tsptad, vorq
    INTEGER(KIND=INT32) :: curcnt, curnov, grpoff, nval
    REAL :: curval, oldval, preval, tolr, tsfill
    INTEGER, DIMENSION(6), SAVE :: datmax, datmin
@@ -223,9 +223,9 @@ SUBROUTINE prwmtm(Messfl, Sclu, Wdmsfl)
    INTEGER, EXTERNAL :: wdrcgo
    CHARACTER(22) :: wndnam
    EXTERNAL copyi, datlst, gettxt, intchr, pmxcnw, prterr, prtstr, q1edit, q1init, qfclos, qfopfn, &
-         & qgeti, qgetr, qgtctf, qrespi, qscsti, qseti, qsetr, qstctf, timadd, timcvt, timdif, &
-         & tsbclr, wdmodt, wdrcup, wdscha, wtdspm, wtfndt, wtsgrp, wtskvx, zbldwr, zgtret, zipc, &
-         & zipi, zmnsst, zstcma
+         qgeti, qgetr, qgtctf, qrespi, qscsti, qseti, qsetr, qstctf, timadd, timcvt, timdif, &
+         tsbclr, wdmodt, wdrcup, wdscha, wtdspm, wtfndt, wtsgrp, wtskvx, zbldwr, zgtret, zipc, &
+         zipi, zmnsst, zstcma
    !
    ! End of declarations
    !
@@ -371,7 +371,7 @@ SUBROUTINE prwmtm(Messfl, Sclu, Wdmsfl)
                dind = wdrcgo(Wdmsfl, dsfrc)
                !                 get units for data group pointer and start of data
                CALL wtdspm(Wdmsfl, WIbuff(1, dind), WRbuff(1, dind), tsfill, tgroup, tolr, tbsdat, &
-                     & tsptad)
+                     tsptad)
                !                 calculate pointer to first group pointer
                pdat = WIbuff(11, dind)
                tgrpst = pdat + 2
@@ -395,9 +395,9 @@ SUBROUTINE prwmtm(Messfl, Sclu, Wdmsfl)
                   !                   skip values in this group as required, dont need VBTIME
                   !                   because ADDAFG is 0
                   CALL wtskvx(Wdmsfl, gposst, gpsdat, datstr, dsfrc, tsfill, tgroup, badjfg, &
-                        & addafg, addafg, currec, curbks, curpos, curnov, curval, preval, &
-                        & curtst, curtun, curcmp, curqua, curcnt, curdat, retcod, blsdat, &
-                        & bledat)
+                        addafg, addafg, currec, curbks, curpos, curnov, curval, preval, &
+                        curtst, curtun, curcmp, curqua, curcnt, curdat, retcod, blsdat, &
+                        bledat)
                   nval = 1
                   CALL timadd(curdat, curtun, curtst, nval, datex)
                   !                   write out where we are
@@ -450,7 +450,7 @@ SUBROUTINE prwmtm(Messfl, Sclu, Wdmsfl)
                         rind = wdrcgo(Wdmsfl, currec)
                         !                         recalc BCW
                         IF (curqua/=oldqua) WIbuff(curbks, rind) &
-                              & = wbcwcl(curnov, curtst, curtun, curcmp, curqua)
+                              = wbcwcl(curnov, curtst, curtun, curcmp, curqua)
                         WRbuff(curpos, rind) = curval
                         !                       update WDM record
                         CALL wdrcup(Wdmsfl, rind)
@@ -526,8 +526,8 @@ SUBROUTINE prwmtc(Messfl, Sclu, Wdmsfl)
    ! Local variable declarations
    !
    INTEGER :: ans, cnum, copyfg, dlen, dsnfg, gpflg, i, i0, i1, inum, iret, j, k, lcopfg, len, &
-         & ntype, nwdmfl, resp, retcod, rnum, sdsfrc, sdsn, sgrp, slen, tdsfrc, tdsn, trdtfg, &
-         & updt, uptfl, xwdmsf
+         ntype, nwdmfl, resp, retcod, rnum, sdsfrc, sdsn, sgrp, slen, tdsfrc, tdsn, trdtfg, &
+         updt, uptfl, xwdmsf
    CHARACTER(1) :: blnk
    INTEGER, DIMENSION(6) :: cedat, csdat, erdat, sedat, ssdat, tdat, tedat, tsdat
    INTEGER, DIMENSION(3) :: cval
@@ -538,7 +538,7 @@ SUBROUTINE prwmtc(Messfl, Sclu, Wdmsfl)
    INTEGER, EXTERNAL :: timchk
    CHARACTER(25) :: wndnam
    EXTERNAL chrchr, datchk, datesq, intchr, pmxcnw, pmxtxi, prntxt, prterr, qfclos, qfopen, qresp, &
-         & qrespm, timadd, wdatcp, wddscl, wtdscu, wtfndt, zgtret, zipc, zmnsst, zstcma, zwnset
+         qrespm, timadd, wdatcp, wddscl, wtdscu, wtfndt, zgtret, zipc, zmnsst, zstcma, zwnset
    !
    ! End of declarations
    !
@@ -918,7 +918,7 @@ SUBROUTINE prwmtd(Messfl, Sclu, Wdmsfl)
    INTEGER, EXTERNAL :: timchk
    CHARACTER(22) :: wndnam
    EXTERNAL pmxcnw, prntxi, prntxt, prterr, q1edit, q1init, qgeti, qresp, qrespi, qscsti, qseti, &
-         & tsbclr, wdatcp, wtddel, wtfndt, zgtret, zmnsst, zstcma
+         tsbclr, wdatcp, wtddel, wtfndt, zgtret, zmnsst, zstcma
    !
    ! End of declarations
    !
@@ -1082,7 +1082,7 @@ SUBROUTINE prwmta(Messfl, Sclu, Wdmsfl)
    CHARACTER(1), DIMENSION(80) :: buf
    INTEGER, SAVE :: cnum, inum, rnum
    INTEGER :: datlen, dsdelt, dsfrc, dsn, dstyp, dtovwr, flg, grcnt, i, i0, i1, iret, nval, qflg, &
-         & retcod, saind, salen, sgrp, tunits
+         retcod, saind, salen, sgrp, tunits
    INTEGER, DIMENSION(6) :: edatim, err, sdatim
    INTEGER, DIMENSION(9) :: ival
    REAL, DIMENSION(MXB) :: obuff
@@ -1090,7 +1090,7 @@ SUBROUTINE prwmta(Messfl, Sclu, Wdmsfl)
    INTEGER, DIMENSION(1, 3) :: tu
    CHARACTER(23) :: wndnam
    EXTERNAL ckdate, cktstu, copyi, datchk, prntxt, prterr, qrespi, qrespm, qrspra, timcvt, wdbsgi, &
-         & wdscha, wdtput, wtfndt, zgtret, zstcma
+         wdscha, wdtput, wtfndt, zgtret, zstcma
    !
    ! End of declarations
    !
@@ -1259,7 +1259,7 @@ SUBROUTINE prwmta(Messfl, Sclu, Wdmsfl)
                   !               user wants to continue, add values to wdm
                   dtovwr = 0
                   CALL wdtput(Wdmsfl, dsn, dsdelt, sdatim, nval, dtovwr, qflg, tunits, obuff, &
-                        & retcod)
+                        retcod)
                   IF (retcod/=0) THEN
                      !                 problem writing to data set
                      wndnam = "Add - 3 (DTA) Problem"

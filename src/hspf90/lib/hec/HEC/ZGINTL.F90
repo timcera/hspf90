@@ -38,12 +38,12 @@ SUBROUTINE zgintl(Intl, Chintl, Nodata, Istat)
    !     INTEGER   JVALS(MAXINT), INTL
 
    DATA jvals/525600, 43200, 10080, 1440, 720, 480, 360, 240, 180, 120, 60, 30, 20, 15, 10, 5, 4, &
-         & 3, 2, 1, -5, -4, -3, -2, -1/
+         3, 2, 1, -5, -4, -3, -2, -1/
    DATA nvals/100, 120, 522, 366, 62, 93, 124, 186, 248, 372, 744, 48, 72, 96, 144, 288, 360, 480, &
-         & 720, 1440, 0, 0, 0, 0, 0/
+         720, 1440, 0, 0, 0, 0, 0/
    DATA cvals/"1YEAR", "1MON", "1WEEK", "1DAY", "12HOUR", "8HOUR", "6HOUR", "4HOUR", "3HOUR", &
-         &"2HOUR", "1HOUR", "30MIN", "20MIN", "15MIN", "10MIN", "5MIN", "4MIN", "3MIN", "2MIN", &
-         &"1MIN", "IR-CENTURY", "IR-DECADE ", "IR-YEAR  ", "IR-MONTH  ", "IR-DAY    "/
+         "2HOUR", "1HOUR", "30MIN", "20MIN", "15MIN", "10MIN", "5MIN", "4MIN", "3MIN", "2MIN", &
+         "1MIN", "IR-CENTURY", "IR-DECADE ", "IR-YEAR  ", "IR-MONTH  ", "IR-DAY    "/
 
    IF (Istat == 1) THEN
 

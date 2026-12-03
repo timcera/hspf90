@@ -2,6 +2,7 @@ MODULE hec_zdssiz_state
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_zdsskz_state, ONLY: nbsize
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    !     ---------------------------------------
 
    !     DSS integer values common block
@@ -20,4 +21,8 @@ MODULE hec_zdssiz_state
 
    DATA IZero/0/
 
+   PUBLIC :: &
+         ipbadd, ipnbin, info, izero, ipass, info_real, ihash, jpnbin, nppwrd, npmwrd, iploop, &
+         irenam, irntyp, &
+         ibver, jtagfl, itype, ihsize, iprec
 END MODULE hec_zdssiz_state

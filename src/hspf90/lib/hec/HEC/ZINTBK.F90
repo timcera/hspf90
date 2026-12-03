@@ -1,7 +1,8 @@
 SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Julswk, Intlw, &
-      & Ofsetw, Istat, Iflag)
+      Ofsetw, Istat, Iflag)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -24,7 +25,7 @@ SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Jul
    ! Local variable declarations
    !
    INTEGER :: i, idayof, idummy, ieday, iemon, ieyr, it, k, kint, lim, m, mn, n, nday, nnn, nswks, &
-         & nx
+         nx
    INTEGER(KIND=INT32) :: ibeg, iend, iofs, j
    INTEGER, EXTERNAL :: idaywk, inctim, jliymd, nopers
    REAL :: ofsetd, r, r1, r11, r2, r21, rfrac, rint, rm, temp
@@ -55,7 +56,7 @@ SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Jul
    Istat = 0
    IF (MLevel >= 9) WRITE(MUnit, 99001) Nsd, Ned, Juls, Istime, Ndinws, Julswk
    99001 FORMAT(t20, "----- ENTERING ZINTBK ", /, t10, "NSD = ", i5, t25, "NED = ", i5, /, t10, &
-         &"JULS = ", i5, t25, "ISTIME = ", i5, /, t10, "NDINWS = ", i5, t25, "JULSWK = ", i5)
+         "JULS = ", i5, t25, "ISTIME = ", i5, /, t10, "NDINWS = ", i5, t25, "JULSWK = ", i5)
 
    !     Get the number of periods from start of WRKSPC to data.
    !     Update the time to prevent truncation.
@@ -101,7 +102,7 @@ SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Jul
       IF (MLevel >= 9) WRITE(MUnit, 99004) nswks, Ndinws, n, lim, kint
       99004 FORMAT(t20, " --- ZINTBK CALCULATIONS --", /, t10, "NSWKS = ", i5, t25, "NDINWS = ", i5&
             , /, &
-            & t10, "N = ", i5, t25, "LIM = ", i5, /, t10, "KINT = ", i5)
+            t10, "N = ", i5, t25, "LIM = ", i5, /, t10, "KINT = ", i5)
 
       !     Determine if we need to interpolate the data.
       IF ((Intd == 43200) .AND. (Intlw == 1440)) THEN
@@ -174,12 +175,12 @@ SUBROUTINE zintbk(Data, Nsd, Ned, Juls, Istime, Intd, Ndinws, Wrkspc, Ndata, Jul
                   !     Check for missing data values
                   IF ((rfrac > 0.001) .AND. (Wrkspc(iend + 36) < -900.0) .AND. (Wrkspc(iend + 36) >&
                         -903.0)) &
-                        & THEN
+                        THEN
 
                      !     Missing data flag
                      Data(i) = Wrkspc(iend + 36)
                   ELSE IF ((rfrac < 0.99) .AND. (Wrkspc(iend + 35) < -900.0) .AND. &
-                           & (Wrkspc(iend + 35) > -903.0)) THEN
+                           (Wrkspc(iend + 35) > -903.0)) THEN
                      Data(i) = Wrkspc(iend + 35)
                   ELSE
 

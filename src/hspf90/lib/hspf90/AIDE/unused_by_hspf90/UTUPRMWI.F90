@@ -142,12 +142,12 @@ SUBROUTINE anprrd(Messfl, Uprmct, Uparms)
       IF (apbuff(13) == "C") THEN
          !        character type parameter
          READ(ubuff, 99002)(aprmnm(i, Uprmct), i = 1, i6), aprmty(Uprmct), apmin(Uprmct), &
-               & Uparms(Uprmct), (apchvl(i, Uprmct), i = 1, 44)
+               Uparms(Uprmct), (apchvl(i, Uprmct), i = 1, 44)
          99002 FORMAT(5X, 6A1, 1X, a1, 1X, 2I5, 1X, 44A1)
       ELSE
          !        integer parameter
          READ(ubuff, 99001)(aprmnm(i, Uprmct), i = 1, i6), aprmty(Uprmct), Uparms(Uprmct), &
-               & apmin(Uprmct), apmax(Uprmct)
+               apmin(Uprmct), apmax(Uprmct)
 
          !        + + + INPUT FORMATS + + +
          99001 FORMAT(5X, 6A1, 1X, a1, 1X, i10, 1X, 2I10)

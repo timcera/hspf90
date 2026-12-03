@@ -558,7 +558,7 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
    CHARACTER(1), DIMENSION(80) :: cstr1
    CHARACTER(80) :: ctmp, ucibf
    INTEGER :: dsn, found, i, i0, i1, i10, i20, i4, ifield, istart, itmp, just, key, reccnt, sclu, &
-         & sgrp, terec, tlen, tsrec
+         sgrp, terec, tlen, tsrec
    CHARACTER(8), SAVE :: itmnam
    CHARACTER(4) :: memnam, wdid
    CHARACTER(6) :: opname
@@ -566,7 +566,7 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
    INTEGER, DIMENSION(10) :: sedat
    CHARACTER(12) :: tname
    EXTERNAL addbat, carvar, cvarar, decchr, delblk, delkwd, deluci, getse, getuci, hgetlc, intchr, &
-         & preuci, putuci, repuci, wid2ua
+         preuci, putuci, repuci, wid2ua
    !
    ! End of declarations
    !
@@ -709,11 +709,11 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
          IF (stpos == -1) THEN
             !           want a precip record
             ucibf = "WDM        PRCP     ENGL                " // &
-                  &"   RCHRES         EXTNL  PREC           "
+                  "   RCHRES         EXTNL  PREC           "
          ELSE IF (stpos == -2) THEN
             !           add a evap record
             ucibf = "WDM        EVAP     ENGL                " // &
-                  &"   RCHRES         EXTNL  POTEV          "
+                  "   RCHRES         EXTNL  POTEV          "
          END IF
          !         put target rchres id into record
          ucibf(50:50 + len - 1) = Ctxt(20 - len + 1:20)
@@ -801,7 +801,7 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
          IF (srec/=0) THEN
             !           this table exists
             ucibf = "RCHRES     HYDR   ROVOL  1              " // &
-                  &"   RCHRES         EXTNL  IVOL           "
+                  "   RCHRES         EXTNL  IVOL           "
             ucibf(stpos:stpos + len - 1) = Ctxt(20 - len + 1:20)
             !           put target rchres id into record
             CALL intchr(Idno, i4, i0, i, cstr1)
@@ -817,7 +817,7 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
             IF (tsrec/=0) THEN
                !             this table exists
                ucibf = "RCHRES     HYDR   ROVOL  1              " // &
-                     &"   RCHRES         EXTNL  IVOL           "
+                     "   RCHRES         EXTNL  IVOL           "
                !             put source id in
                ucibf(stpos:stpos + len - 1) = Ctxt(20 - len + 1:20)
                !             put target rchres id into record
@@ -850,7 +850,7 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
                      !                 look for a perlnd/implnd to reach record
                      !                   drop this record
                      IF (ucibf(1:6) == opname .AND. ucibf(19:22) == memnam .AND. ucibf(44:49) &
-                           &== "RCHRES") CALL deluci(key)
+                           == "RCHRES") CALL deluci(key)
                      !                 get next record
                      CALL getuci(i0, key, ucibf)
                      IF (key == erec) EXIT Loop_1_5
@@ -870,7 +870,7 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
                         !                   look for a perlnd/implnd to reach record
                         !                     drop this record
                         IF (ucibf(1:6) == opname .AND. ucibf(19:22) == memnam .AND. ucibf(44:49) &
-                              &== "RCHRES") CALL deluci(key)
+                              == "RCHRES") CALL deluci(key)
                         !                   get next record
                         CALL getuci(i0, key, ucibf)
                         IF (key == erec) EXIT Loop_1_6
@@ -883,10 +883,10 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
             !             this table exists
             IF (itab == -1) THEN
                ucibf = "PERLND     PWATER PERO                  " // &
-                     &"   RCHRES         EXTNL  IVOL           "
+                     "   RCHRES         EXTNL  IVOL           "
             ELSE IF (itab == -2) THEN
                ucibf = "IMPLND     IWATER SURO                  " // &
-                     &"   RCHRES         EXTNL  IVOL           "
+                     "   RCHRES         EXTNL  IVOL           "
             END IF
             CALL cvarar(i20, Ctxt, i20, cstr1)
             rtmp = chrdec(i20, cstr1)
@@ -914,10 +914,10 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
                !               this table exists
                IF (itab == -1) THEN
                   ucibf = "PERLND     PWATER PERO                  " // &
-                        &"   RCHRES         EXTNL  IVOL           "
+                        "   RCHRES         EXTNL  IVOL           "
                ELSE IF (itab == -2) THEN
                   ucibf = "IMPLND     IWATER SURO                  " // &
-                        &"   RCHRES         EXTNL  IVOL           "
+                        "   RCHRES         EXTNL  IVOL           "
                END IF
                CALL cvarar(i20, Ctxt, i20, cstr1)
                rtmp = chrdec(i20, cstr1)
@@ -997,7 +997,7 @@ SUBROUTINE hput(Litem, Idno, Idum, Vtype, Ctxt)
                CALL addbat(MESSFL, sclu, sgrp, blkid, i0, tname, srec, erec)
             END IF
             ucibf = "RCHRES     HYDR   ROVOL  1 0          SAME WDM" // &
-                  &"        SFLO     ENGL      REPL   "
+                  "        SFLO     ENGL      REPL   "
             CALL wid2ua(i0, chrint(i20, cstr1), i, dsn, wdid)
             ucibf(44:47) = wdid(1:4)
             just = 0
@@ -1049,7 +1049,7 @@ SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
    CHARACTER(1), DIMENSION(80) :: cstr1, ctmp1
    CHARACTER(80) :: ctmp, rninfo, ucibf
    INTEGER :: dsn, found, i, i0, i1, i4, i5, id, ifield, ifrst, istart, itmp, itmp2, j, just, key, &
-         & nflds, nmhdrw, retcod, sclu, serec, sgrp, ssrec, terec, tkey, tlen, tsrec
+         nflds, nmhdrw, retcod, sclu, serec, sgrp, ssrec, terec, tkey, tlen, tsrec
    CHARACTER(1), DIMENSION(30) :: ftyp
    CHARACTER(1), DIMENSION(78, 5) :: hdrbuf
    CHARACTER(8), SAVE :: itmnam
@@ -1119,7 +1119,7 @@ SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
          !           look up blkid, operno, sgrp, fldno
          sclu = 120 + operno
          CALL wmsgtx(MESSFL, sclu, sgrp, nflds, scol, flen, ftyp, apos, imin, imax, idef, rmin, &
-               & rmax, rdef, nmhdrw, hdrbuf, retcod)
+               rmax, rdef, nmhdrw, hdrbuf, retcod)
          len = flen(ifield)
          stpos = scol(ifield)
          IF (ftyp(ifield) == "R") THEN
@@ -1415,7 +1415,7 @@ SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
                !             look for rchres
                IF (ucibf(1:6) == opname .AND. ucibf(19:22) == memnam .AND. ucibf(44:49) == &
                      "RCHRES") &
-                     & THEN
+                     THEN
                   !               read mfactr
                   found = 1
                   tlen = 10
@@ -1448,7 +1448,7 @@ SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
                Loop_1_10: DO
                   !               look for perlnd/implnd to rchres
                   IF (ucibf(1:6) == opname .AND. ucibf(19:22) == memnam .AND. ucibf(44:49) &
-                        & == "RCHRES") THEN
+                        == "RCHRES") THEN
                      !                 read mfactr
                      found = 1
                      Ctxt = " " // ucibf(50:53) // " " // ucibf(7:10) // ucibf(29:38)
@@ -1495,7 +1495,7 @@ SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
                         IF (ucibf(1:3) == "WDM" .AND. itmp == idum_local .AND. ucibf(44:49) == &
                               opname &
                               .AND. &
-                              & ucibf(12:15) == cmet) THEN
+                              ucibf(12:15) == cmet) THEN
                            !                       yes, found this land segment
                            CALL cvarar(i4, ucibf(7:10), i4, cstr1)
                            dsn = chrint(i4, cstr1)
@@ -1550,7 +1550,7 @@ SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
                            !                       look for this land segment id
                            READ(ucibf, 99004) itmp
                            IF (ucibf(1:3) == "WDM" .AND. itmp == idum_local .AND. ucibf(44:49) &
-                                 & == opname .AND. ucibf(12:15) == cmet) THEN
+                                 == opname .AND. ucibf(12:15) == cmet) THEN
                               !                         yes, found this land segment
                               CALL cvarar(i4, ucibf(7:10), i4, cstr1)
                               dsn = chrint(i4, cstr1)
@@ -1595,7 +1595,7 @@ SUBROUTINE hget(Litem, Idno, Idum, Ilen, Ctxt)
                   !               look for this rchres id
                   READ(ucibf, 99004) itmp
                   IF (ucibf(1:3) == "WDM" .AND. itmp == Idno .AND. ucibf(44:49) == "RCHRES" .AND. &
-                        & ucibf(12:15) == cmet) THEN
+                        ucibf(12:15) == cmet) THEN
                      !                 yes, found this rchres id
                      CALL cvarar(i4, ucibf(7:10), i4, cstr1)
                      dsn = chrint(i4, cstr1)
@@ -1726,7 +1726,7 @@ SUBROUTINE rtschk(Key, Ucibf)
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(49X, 2I4, 23X)
       IF (eno/=sno .AND. (Ucibf(44:49) == "PERLND" .OR. Ucibf(44:49) == "IMPLND" .OR. Ucibf(44:49) &
-            &== "RCHRES")) THEN
+            == "RCHRES")) THEN
          !         need to expand out this range
          Ucibf(54:57) = blnk4
          !         look for operation of this type
@@ -2227,20 +2227,20 @@ SUBROUTINE hdel(Blkid, Len, Cstr1)
             !           in operation type blocks
             !             delete this record
             IF (ucibf(1:Len) == cstr(1:Len) .AND. &
-                  & (ucibf(6:6 + Len - 1) == cstr(1:Len) .OR. ucibf(6:6 + Len - 1) == "     ")) THEN
+                  (ucibf(6:6 + Len - 1) == cstr(1:Len) .OR. ucibf(6:6 + Len - 1) == "     ")) THEN
                CALL deluci(key)
             END IF
          ELSE IF (Blkid == 5) THEN
             !           in external sources block
             !             delete this record
             IF (ucibf(44:44 + Len - 1) == cstr(1:Len) .AND. &
-                  & (ucibf(54:57) == cstr(7:10) .OR. ucibf(54:57) == "    ")) CALL deluci(key)
+                  (ucibf(54:57) == cstr(7:10) .OR. ucibf(54:57) == "    ")) CALL deluci(key)
          ELSE IF (Blkid == 7 .OR. Blkid == 10) THEN
             !           in network block or schematic block
             !             delete this record
             IF ((ucibf(44:44 + Len - 1) == cstr(1:Len) .AND. &
-                  & (ucibf(54:57) == cstr(7:10) .OR. ucibf(54:57) == "    ")) .OR. ucibf(1:Len) &
-                  & == cstr(1:Len)) CALL deluci(key)
+                  (ucibf(54:57) == cstr(7:10) .OR. ucibf(54:57) == "    ")) .OR. ucibf(1:Len) &
+                  == cstr(1:Len)) CALL deluci(key)
          ELSE IF (Blkid == 8) THEN
             !           in external targets block
             !             delete this record
@@ -2249,7 +2249,7 @@ SUBROUTINE hdel(Blkid, Len, Cstr1)
             !           in spec actions block
             !             delete this record
             IF (ucibf(3:3 + Len - 1) == cstr(1:Len) .AND. &
-                  &(ucibf(11:13) == cstr(7:9) .OR. ucibf(10:13) == "    ")) CALL deluci(key)
+                  (ucibf(11:13) == cstr(7:9) .OR. ucibf(10:13) == "    ")) CALL deluci(key)
          END IF
          CALL getuci(i0, key, ucibf)
          IF (key == erec) EXIT Loop_1_1
@@ -2540,7 +2540,7 @@ SUBROUTINE haddft(Idno, Likeop)
    ! Local variable declarations
    !
    INTEGER :: blkid, erec, found, ftabno, i0, i1, i3, i80, im1, key, morefg, skey, srec, tkey, &
-         & tmpkey
+         tmpkey
    CHARACTER(1), DIMENSION(3), SAVE :: cend, cmnt
    INTEGER, EXTERNAL :: chrint, strfnd
    INTEGER, DIMENSION(2) :: datkey
@@ -2841,7 +2841,7 @@ SUBROUTINE hadd(Operno, Idno, Likeop)
       !         see if this record contains the keyword we desire
       IF ((Operno == 3 .AND. ucibf(1:6) == "RCHRES") .OR. (Operno == 10 .AND. ucibf(1:6) == &
             "BMPRAC") &
-            & .OR. (Operno == 11 .AND. ucibf(1:6) == "REPORT")) THEN
+            .OR. (Operno == 11 .AND. ucibf(1:6) == "REPORT")) THEN
          !           yes, found keyword we want
          found = 1
          key = srec
@@ -2853,7 +2853,7 @@ SUBROUTINE hadd(Operno, Idno, Likeop)
                !               this looks like an operation line
                CALL rngchk(Operno, key, ucibf)
                IF (ucibf(1:len) == lstr(1:len) .AND. &
-                     & (ucibf(6:6 + len - 1) == lstr(1:len) .OR. ucibf(6:6 + len - 1) == &
+                     (ucibf(6:6 + len - 1) == lstr(1:len) .OR. ucibf(6:6 + len - 1) == &
                      "     ")) THEN
                   !                 found a record to copy for the new operation
                   ucibf(1:len) = istr(1:len)
@@ -2917,9 +2917,9 @@ SUBROUTINE getseo(Operno, Srec, Erec)
       CALL getuci(i1, key, ucibf)
       IF ((Operno == 1 .AND. ucibf(1:6) == "PERLND") .OR. (Operno == 3 .AND. ucibf(1:6) == &
             "RCHRES") .OR. &
-            & (Operno == 10 .AND. ucibf(1:6) == "BMPRAC") .OR. (Operno == 11 .AND. ucibf(1:6) == &
+            (Operno == 10 .AND. ucibf(1:6) == "BMPRAC") .OR. (Operno == 11 .AND. ucibf(1:6) == &
             "REPORT")) &
-            & THEN
+            THEN
          j = 12
       ELSE
          j = j + 1
@@ -3144,7 +3144,7 @@ SUBROUTINE hcopts(Blkid, Len, Lstr1, Nstr1)
          IF (Blkid == 5) THEN
             !           in external sources block
             IF (ucibf(44:44 + Len - 1) == cstr(1:Len) .AND. &
-                  & (ucibf(54:57) == cstr(7:10) .OR. ucibf(54:57) == "    ")) THEN
+                  (ucibf(54:57) == cstr(7:10) .OR. ucibf(54:57) == "    ")) THEN
                !             found one, copy it
                ucibf(44:44 + Len - 1) = nstr(1:Len)
                CALL putuci(ucibf, i1, key)
@@ -3152,7 +3152,7 @@ SUBROUTINE hcopts(Blkid, Len, Lstr1, Nstr1)
          ELSE IF (Blkid == 7 .OR. Blkid == 10) THEN
             !           in network block or schematic block
             IF (ucibf(44:44 + Len - 1) == cstr(1:Len) .AND. &
-                  & (ucibf(54:57) == cstr(7:10) .OR. ucibf(54:57) == "    ")) THEN
+                  (ucibf(54:57) == cstr(7:10) .OR. ucibf(54:57) == "    ")) THEN
                !             found one, copy it
                ucibf(44:44 + Len - 1) = nstr(1:Len)
                CALL putuci(ucibf, i1, key)

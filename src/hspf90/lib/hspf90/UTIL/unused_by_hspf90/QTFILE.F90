@@ -43,6 +43,7 @@ SUBROUTINE qfstat(Funit, Fname)
 
 END SUBROUTINE qfstat
 
+
 ! SUBROUTINE ckname was moved from '../QTFILE.F90'
 SUBROUTINE ckname(Path, Filnam, Rwflg, Funit)
    IMPLICIT NONE(TYPE, EXTERNAL)

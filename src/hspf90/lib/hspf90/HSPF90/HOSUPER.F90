@@ -29,10 +29,10 @@ SUBROUTINE osuper(Files, Retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: count, cumext, cumwid, delt, exkey, extfg, extwid, exupfg, fopkey, fstcal, gkey, &
-         & grp, idebug, inkey, inspac, iopt, ivldon, ivls, iw, last, lopkey, lstcal, messu, &
-         & msgfl, mupfg, ngrps, nopns, nxgrps, omcode, opkey, opn, optno, osupky, osvknd, &
-         & osvkst, pkey, repeat, replst, runwid, statfg, stecnt, stfil, stivl, tsgknd, tsgkst, &
-         & tspknd, tspkst, wid, widrem, width, wlast, xcount, xdelt, xgrp, xrepet, xwidth
+         grp, idebug, inkey, inspac, iopt, ivldon, ivls, iw, last, lopkey, lstcal, messu, &
+         msgfl, mupfg, ngrps, nopns, nxgrps, omcode, opkey, opn, optno, osupky, osvknd, &
+         osvkst, pkey, repeat, replst, runwid, statfg, stecnt, stfil, stivl, tsgknd, tsgkst, &
+         tspknd, tspkst, wid, widrem, width, wlast, xcount, xdelt, xgrp, xrepet, xwidth
    INTEGER, DIMENSION(6) :: curdat, nxtdat
    INTEGER, DIMENSION(4) :: exginf
    INTEGER, DIMENSION(9) :: inginf
@@ -43,14 +43,14 @@ SUBROUTINE osuper(Files, Retcod)
    EQUIVALENCE(runinf(1), nxgrps)
 
    EQUIVALENCE(exginf(1), xrepet), (exginf(2), xwidth), (exginf(3), xdelt), &
-         & (exginf(4), ngrps)
+         (exginf(4), ngrps)
 
    EQUIVALENCE(inginf(1), repeat), (inginf(2), replst), (inginf(3), wid), &
-         & (inginf(4), wlast), (inginf(5), delt), (inginf(6), nopns), (inginf(7), runwid), &
-         & (inginf(8), exupfg), (inginf(9), extwid)
+         (inginf(4), wlast), (inginf(5), delt), (inginf(6), nopns), (inginf(7), runwid), &
+         (inginf(8), exupfg), (inginf(9), extwid)
 
    EQUIVALENCE(opinf(1), omcode), (opinf(2), optno), (opinf(3), tsgkst), (opinf(4), tsgknd) &
-         & , (opinf(5), tspkst), (opinf(6), tspknd), (opinf(7), osvkst), (opinf(8), osvknd)
+         , (opinf(5), tspkst), (opinf(6), tspknd), (opinf(7), osvkst), (opinf(8), osvknd)
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: ckuser
@@ -65,8 +65,8 @@ SUBROUTINE osuper(Files, Retcod)
 
    !  + + + EXTERNALS + + +
    EXTERNAL bmprac, copy, copyi, duranl, exdate, ext_update, gener, getosv, gstvfl, hdispl, &
-         & hspsta, implnd, mutsin, perlnd, pltgen, pstvfl, putosv, rchres, report, speclm, &
-         & speclx, timadd, tsget, tsput
+         hspsta, implnd, mutsin, perlnd, pltgen, pstvfl, putosv, rchres, report, speclm, &
+         speclx, timadd, tsget, tsput
 
    !     + + + HISTORY + + +
    !     2002  THJ allowed external control and interaction for IHM

@@ -188,7 +188,7 @@ SUBROUTINE solids
    reqfg = 2
    tsnam = "PREC  "
    CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, PRec)
+         msecnm, opfgnm, flgval, PRec)
 
    IF (SLsdfp > 0) THEN
       !       lateral input of solids is considered
@@ -204,11 +204,11 @@ SUBROUTINE solids
       msecnm = "IWATER"
       tsnam = "SURO  "
       CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUro)
+            msecnm, opfgnm, flgval, SUro)
       !THJ        SURS= PAD(SSFP+IVL1)
       tsnam = "SURS  "
       CALL hreqts(SSfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUrs)
+            msecnm, opfgnm, flgval, SUrs)
 
       !       the above time series are available from iwater
    END IF
@@ -224,13 +224,13 @@ SUBROUTINE solids
 
    !     accumulate and remove solids independent of runoff
    CALL accum(DAyfg, PRec, VAsdfg, ACcsdm, REmsdm, VRsdfg, MOn, NXtmon, DAy, NDays, DRydfg, &
-         & ACcsdp, REmsdp, SLds)
+         ACcsdp, REmsdp, SLds)
 
 END SUBROUTINE solids
 
 
 SUBROUTINE accum(Dayfg, Prec, Vasdfg, Accsdm, Remsdm, Vrsdfg, Mon, Nxtmon, Day, Ndays, Drydfg, &
-      & Accsdp, Remsdp, Slds)
+      Accsdp, Remsdp, Slds)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

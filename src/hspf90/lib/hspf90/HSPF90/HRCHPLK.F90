@@ -518,8 +518,8 @@ SUBROUTINE pplank
          lspo4(i) = REAL(RSpo4(i) / VOl, KIND=KIND(lspo4(i)))
       END DO
       CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, &
-            & CVnrbo, PHyto, ZOo, ORn, ORp, ORc, NO3, TAm, NO2, lsnh4(1), lsnh4(2), lsnh4(3), &
-            & PO4, lspo4(1), lspo4(2), lspo4(3), BOd, TOrn, TOrp, TOrc, POtbod, TN, TP)
+            CVnrbo, PHyto, ZOo, ORn, ORp, ORc, NO3, TAm, NO2, lsnh4(1), lsnh4(2), lsnh4(3), &
+            PO4, lspo4(1), lspo4(2), lspo4(3), BOd, TOrn, TOrp, TOrc, POtbod, TN, TP)
    ELSE
       !       undefined summary concentrations
       TOrn = -1.0E30
@@ -921,7 +921,7 @@ SUBROUTINE plank
       tsnam = "SAREA "
       msecnm = "HYDR  "
       CALL hreqts(SAfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SArea)
+            msecnm, opfgnm, flgval, SArea)
    END IF
 
    !     compute atmospheric deposition influx
@@ -934,7 +934,7 @@ SUBROUTINE plank
          tsnam = "PLADFX"
          opfgnm = "PLADFG"
          CALL hreqts(PLaffp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, PLadfg(n), pladfx)
+               secnam, msecnm, opfgnm, PLadfg(n), pladfx)
          PLaddr(i) = SArea * pladfx
       ELSE IF (PLadfg(n) >= 1) THEN
          PLaddr(i) = SArea * dayval(PLafxm(MOn, i), PLafxm(NXtmon, i), DAy, NDays)
@@ -948,7 +948,7 @@ SUBROUTINE plank
          tsnam = "PLADCN"
          opfgnm = "PLADFG"
          CALL hreqts(PLacfp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, PLadfg(n + 1), pladcn)
+               secnam, msecnm, opfgnm, PLadfg(n + 1), pladcn)
          PLadwt(i) = PRec * SArea * pladcn
       ELSE IF (PLadfg(n + 1) >= 1) THEN
          PLadwt(i) = PRec * SArea * dayval(PLacnm(MOn, i), PLacnm(NXtmon, i), DAy, NDays)
@@ -984,7 +984,7 @@ SUBROUTINE plank
       END IF
       !       advect phytoplankton
       CALL advplk(IPhyto, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, ORef, MXstay, SEed, &
-            & DElts, PHyto, ROphyt, OPhyt)
+            DElts, PHyto, ROphyt, OPhyt)
 
       dphyto = PHyto
       CALL sink(VOl, AVdepe, PHyset, dphyto, SNkphy)
@@ -1000,7 +1000,7 @@ SUBROUTINE plank
          END IF
          !         advect zooplankton
          CALL advplk(IZoo, VOls, SRovol, VOl, ERovol, SOvol, EOvol, NExits, ORef, MXstay, SEed, &
-               & DElts, ZOo, ROzoo, OZoo)
+               DElts, ZOo, ROzoo, OZoo)
       END IF
    END IF
 
@@ -1097,7 +1097,7 @@ SUBROUTINE plank
       reqfg = 2
       tsnam = "SOLRAD"
       CALL hreqts(SOlfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SOlrad)
+            msecnm, opfgnm, flgval, SOlrad)
       inlit = 0.97 * CFsaex * SOlrad / DElt * PAradf
 
       IF (SDltfg == 1) THEN
@@ -1111,7 +1111,7 @@ SUBROUTINE plank
             msecnm = "SEDTRN"
             opfgnm = "SDLTFG"
             CALL hreqts(SSedfp(4), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, SDltfg, SSed(4))
+                  secnam, msecnm, opfgnm, SDltfg, SSed(4))
             tssub(1) = 1
             !           data are available from module section sedtrn
          END IF
@@ -1144,16 +1144,16 @@ SUBROUTINE plank
 
       !       calculate light available for algal growth
       CALL litrch(inlit, EXtb, extcla, extsed, AVdepe, BAldep, PHyfg, BAlfg, phylit, ballit, &
-            & cflit)
+            cflit)
 
       IF (PHyfg == 1) THEN
          !         simulate phytoplankton
          CALL phyrx(phylit, TW, TAlgrl, TAlgrh, TAlgrm, MAlgr, CMmp, CMmnp, TAmfg, AMrfg, NSfg, &
-               & CMmn, CMmlt, DElt60, cflit, ALr20, CVbpn, PHfg, DEcfg, CVbpc, PAldh, NAldh, &
-               & CLaldh, ALdl, ALdh, ANaer, OXald, ALnpr, CVbo, refr, CVnrbo, CVpb, CVbcl, CO2, &
-               & NMingr, PMingr, CMingr, LMingr, NMinc, PHfxfg, PHmxfx, PHfxad, PO4, NO3, TAm, &
-               & DOx, ORn, ORp, ORc, BOd, PHyto, LImphy, PYco2, PHycla, dophy, bodphy, tamphy, &
-               & no3phy, po4phy, phdth, phgro, ornphy, orpphy, orcphy)
+               CMmn, CMmlt, DElt60, cflit, ALr20, CVbpn, PHfg, DEcfg, CVbpc, PAldh, NAldh, &
+               CLaldh, ALdl, ALdh, ANaer, OXald, ALnpr, CVbo, refr, CVnrbo, CVpb, CVbcl, CO2, &
+               NMingr, PMingr, CMingr, LMingr, NMinc, PHfxfg, PHmxfx, PHfxad, PO4, NO3, TAm, &
+               DOx, ORn, ORp, ORc, BOd, PHyto, LImphy, PYco2, PHycla, dophy, bodphy, tamphy, &
+               no3phy, po4phy, phdth, phgro, ornphy, orpphy, orcphy)
 
          !         compute associated fluxes
          PHydox = dophy * volsp
@@ -1170,9 +1170,9 @@ SUBROUTINE plank
          IF (ZOofg == 1) THEN
             !           simulate zooplankton
             CALL zorx(ZFil20, TCzfil, TW, PHyto, MZoeat, ZExdel, CVpb, ZRes20, TCzres, ANaer, &
-                  & ZOmass, TAmfg, refr, ZFood, ZD, OXzd, CVbn, CVbp, CVbc, CVnrbo, CVbo, DOx, &
-                  & BOd, ZOo, ORn, ORp, ORc, TAm, NO3, PO4, zeat, ZOco2, dozoo, bodzoo, nitzoo, &
-                  & po4zoo, zgro, zdth, zorn, zorp, zorc)
+                  ZOmass, TAmfg, refr, ZFood, ZD, OXzd, CVbn, CVbp, CVbc, CVnrbo, CVbo, DOx, &
+                  BOd, ZOo, ORn, ORp, ORc, TAm, NO3, PO4, zeat, ZOco2, dozoo, bodzoo, nitzoo, &
+                  po4zoo, zgro, zdth, zorn, zorp, zorc)
 
             !           compute associated fluxes
             ZOodox = -dozoo * volsp
@@ -1207,11 +1207,11 @@ SUBROUTINE plank
       IF (BAlfg == 1) THEN
          !         simulate benthic algae
          CALL balrx(ballit, TW, TAlgrl, TAlgrh, TAlgrm, MAlgr, CMmp, CMmnp, TAmfg, AMrfg, NSfg, &
-               & CMmn, CMmlt, DElt60, cflit, ALr20, CVbpn, PHfg, DEcfg, CVbpc, PAldh, NAldh, &
-               & ALdl, ALdh, ANaer, OXald, CFbalg, CFbalr, ALnpr, CVbo, refr, CVnrbo, CVpb, &
-               & MBal, DEpcor, CVbcl, CO2, NMingr, PMingr, CMingr, LMingr, NMinc, PO4, NO3, &
-               & TAm, DOx, ORn, ORp, ORc, BOd, BEnal(1), LImbal(1), BAco2, BAlcla(1), dobalg, &
-               & bodbal, tambal, no3bal, po4bal, bgro(1), bdth(1), ornbal, orpbal, orcbal)
+               CMmn, CMmlt, DElt60, cflit, ALr20, CVbpn, PHfg, DEcfg, CVbpc, PAldh, NAldh, &
+               ALdl, ALdh, ANaer, OXald, CFbalg, CFbalr, ALnpr, CVbo, refr, CVnrbo, CVpb, &
+               MBal, DEpcor, CVbcl, CO2, NMingr, PMingr, CMingr, LMingr, NMinc, PO4, NO3, &
+               TAm, DOx, ORn, ORp, ORc, BOd, BEnal(1), LImbal(1), BAco2, BAlcla(1), dobalg, &
+               bodbal, tambal, no3bal, po4bal, bgro(1), bdth(1), ornbal, orpbal, orcbal)
 
          !         compute associated fluxes
          BAldox = dobalg * volsp
@@ -1234,7 +1234,7 @@ SUBROUTINE plank
             tsnam = "BINV"
             opfgnm = "BINVFG"
             CALL hreqts(BInvfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, BInvfg, BInv)
+                  secnam, msecnm, opfgnm, BInvfg, BInv)
             !         ELSE IF (BINVFG .EQ. 3) THEN
             !           varies monthly
             !             interpolate a new value
@@ -1243,12 +1243,12 @@ SUBROUTINE plank
 
          !         then perform reactions
          CALL balrx2(ballit, TW, TAmfg, NSfg, DElt60, CVbpn, PHfg, DEcfg, CVbpc, ALnpr, CVbo, &
-               & refr, CVnrbo, CVpb, DEpcor, CVbcl, CO2, NUmbal, MBalgr, CMmpb, CMmnb, BAlr20, &
-               & TCbalg, BAlvel, CMmv, BFixfg, CSlit, CMmd1, CMmd2, TCbalr, FRrif, CRemvl, &
-               & CMmbi, BInv, TCgraz, CSlof1, CSlof2, MInbal, FRavl, BNpfg, CAmpr, NMingr, &
-               & PMingr, CMingr, LMingr, NMinc, NMaxfx, GRores, PO4, NO3, TAm, DOx, ORn, ORp, &
-               & ORc, BOd, BEnal, LImbal, BAco2, BAlcla, dobalg, bodbal, tambal, no3bal, &
-               & po4bal, bgro, bdth, ornbal, orpbal, orcbal)
+               refr, CVnrbo, CVpb, DEpcor, CVbcl, CO2, NUmbal, MBalgr, CMmpb, CMmnb, BAlr20, &
+               TCbalg, BAlvel, CMmv, BFixfg, CSlit, CMmd1, CMmd2, TCbalr, FRrif, CRemvl, &
+               CMmbi, BInv, TCgraz, CSlof1, CSlof2, MInbal, FRavl, BNpfg, CAmpr, NMingr, &
+               PMingr, CMingr, LMingr, NMinc, NMaxfx, GRores, PO4, NO3, TAm, DOx, ORn, ORp, &
+               ORc, BOd, BEnal, LImbal, BAco2, BAlcla, dobalg, bodbal, tambal, no3bal, &
+               po4bal, bgro, bdth, ornbal, orpbal, orcbal)
 
          !         compute associated fluxes
          BAldox = dobalg * volsp
@@ -1367,8 +1367,8 @@ SUBROUTINE plank
          lspo4(i) = REAL(RSpo4(i) / VOl, KIND=KIND(lspo4(i)))
       END DO
       CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, &
-            & CVnrbo, PHyto, ZOo, ORn, ORp, ORc, NO3, TAm, NO2, lsnh4(1), lsnh4(2), lsnh4(3), &
-            & PO4, lspo4(1), lspo4(2), lspo4(3), BOd, TOrn, TOrp, TOrc, POtbod, TN, TP)
+            CVnrbo, PHyto, ZOo, ORn, ORp, ORc, NO3, TAm, NO2, lsnh4(1), lsnh4(2), lsnh4(3), &
+            PO4, lspo4(1), lspo4(2), lspo4(3), BOd, TOrn, TOrp, TOrc, POtbod, TN, TP)
    ELSE
       !       undefined summary concentrations
       TOrn = -1.0E30
@@ -1401,24 +1401,24 @@ SUBROUTINE plank
    intam = ITam + NUadep(2)
    inpo4 = IPo4 + NUadep(3)
    CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, CVnrbo, &
-         & IPhyto, IZoo, inorn, inorp, inorc, inno3, intam, INo2, ISnh4(1), ISnh4(2), ISnh4(3) &
-         & , inpo4, ISpo4(1), ISpo4(2), ISpo4(3), IBod, ITorn, ITorp, ITorc, dumval, ITotn, &
-         & ITotp)
+         IPhyto, IZoo, inorn, inorp, inorc, inno3, intam, INo2, ISnh4(1), ISnh4(2), ISnh4(3) &
+         , inpo4, ISpo4(1), ISpo4(2), ISpo4(3), IBod, ITorn, ITorp, ITorc, dumval, ITotn, &
+         ITotp)
 
    !     total outflows
    CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, CVnrbo, &
-         & ROphyt, ROzoo, ROorn, ROorp, ROorc, ROno3, ROtam, ROno2, ROsnh4(1), ROsnh4(2), &
-         & ROsnh4(3), ROpo4, ROspo4(1), ROspo4(2), ROspo4(3), RObod, ROtorn, ROtorp, ROtorc, &
-         & dumval, ROtotn, ROtotp)
+         ROphyt, ROzoo, ROorn, ROorp, ROorc, ROno3, ROtam, ROno2, ROsnh4(1), ROsnh4(2), &
+         ROsnh4(3), ROpo4, ROspo4(1), ROspo4(2), ROspo4(3), RObod, ROtorn, ROtorp, ROtorc, &
+         dumval, ROtotn, ROtotp)
 
    IF (NExits > 1) THEN
       !       outflows by exit
       DO i = 1, NExits
          CALL pksums(PHyfg, ZOofg, TAmfg, NO2fg, PO4fg, ADnhfg, ADpofg, CVbn, CVbp, CVbc, CVbo, &
-               & CVnrbo, OPhyt(i), OZoo(i), OOrn(i), OOrp(i), OOrc(i), ONo3(i), OTam(i), &
-               & ONo2(i), OSnh4(i, 1), OSnh4(i, 2), OSnh4(i, 3), OPo4(i), OSpo4(i, 1), OSpo4(i, 2),&
-               & OSpo4(i, 3), OBod(i), OTorn(i), OTorp(i), OTorc(i), dumval, OTotn(i), OTotp(i) &
-               & )
+               CVnrbo, OPhyt(i), OZoo(i), OOrn(i), OOrp(i), OOrc(i), ONo3(i), OTam(i), &
+               ONo2(i), OSnh4(i, 1), OSnh4(i, 2), OSnh4(i, 3), OPo4(i), OSpo4(i, 1), OSpo4(i, 2),&
+               OSpo4(i, 3), OBod(i), OTorn(i), OTorp(i), OTorc(i), dumval, OTotn(i), OTotp(i) &
+               )
       END DO
    END IF
 
@@ -1430,7 +1430,7 @@ END SUBROUTINE plank
 
 
 SUBROUTINE advplk(Iplank, Vols, Srovol, Vol, Erovol, Sovol, Eovol, Nexits, Oref, Mxstay, Seed, &
-      & Delts, Plank, Roplk, Oplk)
+      Delts, Plank, Roplk, Oplk)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1546,8 +1546,8 @@ END SUBROUTINE advplk
 
 
 SUBROUTINE algro(Light, Po4, No3, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, &
-      & Tam, Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, Phfxfg, &
-      & Phmxfx, Phfxad, Lim, Gro, Res)
+      Tam, Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, Phfxfg, &
+      Phmxfx, Phfxad, Lim, Gro, Res)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1775,7 +1775,7 @@ END SUBROUTINE algro
 
 
 SUBROUTINE baldth(Nsfg, No3, Tam, Po4, Paldh, Naldh, Aldl, Aldh, Mbal, Dox, Anaer, Oxald, Bal, &
-      & Depcor, Dthbal)
+      Depcor, Dthbal)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1890,11 +1890,11 @@ END SUBROUTINE baldth
 
 
 SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Nsfg, Cmmn, &
-      & Cmmlt, Delt60, Cflit, Alr20, Cvbpn, Phfg, Decfg, Cvbpc, Paldh, Naldh, Aldl, Aldh, &
-      & Anaer, Oxald, Cfbalg, Cfbalr, Alnpr, Cvbo, Refr, Cvnrbo, Cvpb, Mbal, Depcor, &
-      & Cvbcl, Co2, Nmingr, Pmingr, Cmingr, Lmingr, Nminc, Po4, No3, Tam, Dox, Orn, Orp, &
-      & Orc, Bod, Benal, Limbal, Baco2, Balcla, Dobalg, Bodbal, Tambal, No3bal, Po4bal, &
-      & Balgro, Bdth, Balorn, Balorp, Balorc)
+      Cmmlt, Delt60, Cflit, Alr20, Cvbpn, Phfg, Decfg, Cvbpc, Paldh, Naldh, Aldl, Aldh, &
+      Anaer, Oxald, Cfbalg, Cfbalr, Alnpr, Cvbo, Refr, Cvnrbo, Cvpb, Mbal, Depcor, &
+      Cvbcl, Co2, Nmingr, Pmingr, Cmingr, Lmingr, Nminc, Po4, No3, Tam, Dox, Orn, Orp, &
+      Orc, Bod, Benal, Limbal, Baco2, Balcla, Dobalg, Bodbal, Tambal, No3bal, Po4bal, &
+      Balgro, Bdth, Balorn, Balorp, Balorc)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2067,8 +2067,8 @@ SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
    !     compute unit growth and respiration rates for benthic algae;
    !     determine growth limiting factor
    CALL algro(Ballit, Po4, No3, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Tam, &
-         & Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, i0, r0, r0, Limbal, &
-         & gro, res)
+         Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, i0, r0, r0, Limbal, &
+         gro, res)
 
    !     calculate net growth rate of algae; grobal is expressed as
    !     umoles phosphorus per liter per interval; benthic algae growth
@@ -2088,12 +2088,12 @@ SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
       !       availability of required nutrients
       grtotn = grobal
       CALL grochk(Po4, No3, Tam, Phfg, Decfg, Co2, Cvbpc, Cvbpn, Nsfg, Nmingr, Pmingr, Cmingr, i0, &
-            & grtotn, grobal)
+            grtotn, grobal)
    END IF
 
    !     calculate benthic algae death
    CALL baldth(Nsfg, No3, Tam, Po4, Paldh, Naldh, Aldl, Aldh, Mbal, Dox, Anaer, Oxald, bal, &
-         & Depcor, dthbal)
+         Depcor, dthbal)
 
    !     determine the new benthic algae population
    bal = bal + grobal
@@ -2141,7 +2141,7 @@ SUBROUTINE balrx(Ballit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
    !     perform materials balance resulting from uptake of nutrients
    !     by benthic algae
    CALL nutrup(grobal, Nsfg, Cvbpn, Alnpr, Cvbpc, Phfg, Decfg, Nminc, Po4, Tam, No3, Baco2, &
-         & Tambal, No3bal, Po4bal)
+         Tambal, No3bal, Po4bal)
    Baco2 = -Baco2
 
    !     convert bal back to external units; benal is expressed as
@@ -2155,7 +2155,7 @@ END SUBROUTINE balrx
 
 
 SUBROUTINE grochk(Po4, No3, Tam, Phfg, Decfg, Co2, Cvbpc, Cvbpn, Nsfg, Nmingr, Pmingr, Cmingr, &
-      & Nfixfg, Grtotn, Grow)
+      Nfixfg, Grtotn, Grow)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2269,7 +2269,7 @@ END SUBROUTINE grochk
 
 
 SUBROUTINE litrch(Inlit, Extb, Extcla, Extsed, Avdepe, Baldep, Phyfg, Balfg, Phylit, Ballit, &
-      & Cflit)
+      Cflit)
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    REAL, PARAMETER :: LN01 = 4.60517
@@ -2376,7 +2376,7 @@ END SUBROUTINE litrch
 
 
 SUBROUTINE nutrup(Grow, Nsfg, Cvbpn, Alnpr, Cvbpc, Phfg, Decfg, Nminc, Po4, Tam, No3, Alco2, &
-      & Tamalg, No3alg, Po4alg)
+      Tamalg, No3alg, Po4alg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2583,7 +2583,7 @@ END SUBROUTINE orgbal
 
 
 SUBROUTINE phydth(Nsfg, No3, Tam, Po4, Paldh, Naldh, Phycla, Claldh, Aldl, Aldh, Dox, Anaer, &
-      & Oxald, Stc, Dthphy)
+      Oxald, Stc, Dthphy)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2682,11 +2682,11 @@ END SUBROUTINE phydth
 
 
 SUBROUTINE phyrx(Phylit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Nsfg, Cmmn, &
-      & Cmmlt, Delt60, Cflit, Alr20, Cvbpn, Phfg, Decfg, Cvbpc, Paldh, Naldh, Claldh, &
-      & Aldl, Aldh, Anaer, Oxald, Alnpr, Cvbo, Refr, Cvnrbo, Cvpb, Cvbcl, Co2, Nmingr, &
-      & Pmingr, Cmingr, Lmingr, Nminc, Phfxfg, Phmxfx, Phfxad, Po4, No3, Tam, Dox, Orn, &
-      & Orp, Orc, Bod, Phyto, Limphy, Pyco2, Phycla, Dophy, Bodphy, Tamphy, No3phy, &
-      & Po4phy, Phdth, Phgro, Phyorn, Phyorp, Phyorc)
+      Cmmlt, Delt60, Cflit, Alr20, Cvbpn, Phfg, Decfg, Cvbpc, Paldh, Naldh, Claldh, &
+      Aldl, Aldh, Anaer, Oxald, Alnpr, Cvbo, Refr, Cvnrbo, Cvpb, Cvbcl, Co2, Nmingr, &
+      Pmingr, Cmingr, Lmingr, Nminc, Phfxfg, Phmxfx, Phfxad, Po4, No3, Tam, Dox, Orn, &
+      Orp, Orc, Bod, Phyto, Limphy, Pyco2, Phycla, Dophy, Bodphy, Tamphy, No3phy, &
+      Po4phy, Phdth, Phgro, Phyorn, Phyorp, Phyorc)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2856,8 +2856,8 @@ SUBROUTINE phyrx(Phylit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
    !     compute unit growth and respiration rates for phytoplankton;
    !     determine growth limiting factor
    CALL algro(Phylit, Po4, No3, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, Amrfg, Tam, &
-         & Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, Phfxfg, Phmxfx, &
-         & Phfxad, Limphy, gro, res)
+         Nsfg, Cmmn, Cmmlt, Alr20, Cflit, Delt60, Nmingr, Pmingr, Lmingr, Phfxfg, Phmxfx, &
+         Phfxad, Limphy, gro, res)
 
    !     calculate net growth rate of phytoplankton; grophy is
    !     expressed as umol phosphorus per liter per interval
@@ -2868,13 +2868,13 @@ SUBROUTINE phyrx(Phylit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
       !       availability of required nutrients
       grtotn = grophy
       CALL grochk(Po4, No3, Tam, Phfg, Decfg, Co2, Cvbpc, Cvbpn, Nsfg, Nmingr, Pmingr, Cmingr, &
-            & Phfxfg, grtotn, grophy)
+            Phfxfg, grtotn, grophy)
 
    END IF
 
    !     calculate phytoplankton death
    CALL phydth(Nsfg, No3, Tam, Po4, Paldh, Naldh, Phycla, Claldh, Aldl, Aldh, Dox, Anaer, Oxald, &
-         & stc, dthphy)
+         stc, dthphy)
 
    !     determine the new phytoplankton population
    stc = stc + grophy
@@ -2922,7 +2922,7 @@ SUBROUTINE phyrx(Phylit, Tw, Talgrl, Talgrh, Talgrm, Malgr, Cmmp, Cmmnp, Tamfg, 
    !     perform materials balance resulting from uptake of nutrients
    !     by phytoplankton
    CALL nutrup(grophy, Nsfg, Cvbpn, Alnpr, Cvbpc, Phfg, Decfg, Nminc, Po4, Tam, No3, Pyco2, &
-         & Tamphy, No3phy, Po4phy)
+         Tamphy, No3phy, Po4phy)
    Pyco2 = -Pyco2
 
    !     convert stc to units of mg biomass/l (phyto) and
@@ -3320,7 +3320,7 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
 
       WRITE(Printu, 99012)
       99012 FORMAT(/, "     ORGANIC CONSTITUENTS", 13X, "ORN       ORP", 7X, &
-            &"ORC      TORN      TORP      TORC    POTBOD")
+            "ORC      TORN      TORP      TORC    POTBOD")
       WRITE(Printu, 99013)
       99013 FORMAT(31X, 7(6X, "MG/L"))
       WRITE(Printu, 99014) PKst3
@@ -3371,7 +3371,7 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          ELSE
             WRITE(Printu, 99026)
             99026 FORMAT(/, " ", "  FLUXES", 22X, "<---ATMOSPHERIC DEPOSITION--->", &
-                  &"     OTHER     TOTAL    INDIVIDUAL GATE OUTFLOWS")
+                  "     OTHER     TOTAL    INDIVIDUAL GATE OUTFLOWS")
             WRITE(Printu, 99027)(j, j = 1, NExits)
             99027 FORMAT(" ", 37X, "DRY       WET     TOTAL    INFLOW   OUTFLOW", 5I10)
 
@@ -3392,21 +3392,21 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
             WRITE(Printu, 99021)
             WRITE(Printu, 99031) Fluxid
             99031 FORMAT(/, " ", "    NITROGEN (", a3, ")", 13X, "PLADDR(1)", &
-                  &" PLADWT(1)   ATM DEP      IORN     ROORN", 16X, "OORN")
+                  " PLADWT(1)   ATM DEP      IORN     ROORN", 16X, "OORN")
             WRITE(Printu, 99023) pcflx3(1), pcflx4(1), padtot(1), piflx(3), pcflx1(3), &
-                  & (pcflx2(j, 3), j = 1, NExits)
+                  (pcflx2(j, 3), j = 1, NExits)
 
             WRITE(Printu, 99032) Fluxid
             99032 FORMAT(/, "  ", "   PHOSPHORUS (", a3, ")", 11X, "PLADDR(2)", &
-                  &" PLADWT(2)   ATM DEP      IORP     ROORP", 16X, "OORP")
+                  " PLADWT(2)   ATM DEP      IORP     ROORP", 16X, "OORP")
             WRITE(Printu, 99023) pcflx3(2), pcflx4(2), padtot(2), piflx(4), pcflx1(4), &
-                  & (pcflx2(j, 4), j = 1, NExits)
+                  (pcflx2(j, 4), j = 1, NExits)
 
             WRITE(Printu, 99033) Fluxid
             99033 FORMAT(/, " ", "    CARBON (", a3, ")", 15X, "PLADDR(3)", &
-                  &" PLADWT(3)   ATM DEP      IORC     ROORC", 16X, "OORC")
+                  " PLADWT(3)   ATM DEP      IORC     ROORC", 16X, "OORC")
             WRITE(Printu, 99023) pcflx3(3), pcflx4(3), padtot(3), piflx(5), pcflx1(5), &
-                  & (pcflx2(j, 5), j = 1, NExits)
+                  (pcflx2(j, 5), j = 1, NExits)
 
          END IF
          !         single exit
@@ -3460,17 +3460,17 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          WRITE(Printu, 99021)
          WRITE(Printu, 99043) Fluxid
          99043 FORMAT(/, "     NITROGEN (", a3, ")", 13X, "PLADDR(1)", &
-               &" PLADWT(1)   ATM DEP      IORN     ROORN")
+               " PLADWT(1)   ATM DEP      IORN     ROORN")
          WRITE(Printu, 99023) pcflx3(1), pcflx4(1), padtot(1), piflx(3), pcflx1(3)
 
          WRITE(Printu, 99044) Fluxid
          99044 FORMAT(/, "     PHOSPHORUS (", a3, ")", 11X, "PLADDR(2)", &
-               &" PLADWT(2)   ATM DEP      IORP     ROORP")
+               " PLADWT(2)   ATM DEP      IORP     ROORP")
          WRITE(Printu, 99023) pcflx3(2), pcflx4(2), padtot(2), piflx(4), pcflx1(4)
 
          WRITE(Printu, 99045) Fluxid
          99045 FORMAT(/, "     CARBON (", a3, ")", 15X, "PLADDR(3)", &
-               &" PLADWT(3)   ATM DEP      IORC     ROORC")
+               " PLADWT(3)   ATM DEP      IORC     ROORC")
          WRITE(Printu, 99023) pcflx3(3), pcflx4(3), padtot(3), piflx(5), pcflx1(5)
       END IF
 
@@ -3481,7 +3481,7 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
       IF (PHyfg == 1) THEN
          WRITE(Printu, 99047) Fluxid
          99047 FORMAT(/, "     PHYTOPLANKTON (", a3, ")", 12X, "TOTAL        SINK", &
-               &"   ZOO GRAZE       DEATH      GROWTH")
+               "   ZOO GRAZE       DEATH      GROWTH")
          WRITE(Printu, 99048) tcflx5, pcflx5
          IF (ZOofg == 1) THEN
             WRITE(Printu, 99049) Fluxid
@@ -3511,15 +3511,15 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
       WRITE(Printu, 99021)
       WRITE(Printu, 99053) Fluxid
       99053 FORMAT(/, "     NITROGEN (", a3, ")", 17X, "TOTAL", &
-            &"        SINK PHYTO DEATH   ZOO DEATH BENAL DEATH")
+            "        SINK PHYTO DEATH   ZOO DEATH BENAL DEATH")
       WRITE(Printu, 99048) tcflx8, pcflx8
       WRITE(Printu, 99054) Fluxid
       99054 FORMAT(/, "     PHOSPHORUS (", a3, ")", 15X, "TOTAL", &
-            &"        SINK PHYTO DEATH   ZOO DEATH BENAL DEATH")
+            "        SINK PHYTO DEATH   ZOO DEATH BENAL DEATH")
       WRITE(Printu, 99048) tcflx9, pcflx9
       WRITE(Printu, 99055) Fluxid
       99055 FORMAT(/, "     CARBON (", a3, ")", 19X, "TOTAL        SINK", &
-            &" PHYTO DEATH   ZOO DEATH BENAL DEATH")
+            " PHYTO DEATH   ZOO DEATH BENAL DEATH")
       WRITE(Printu, 99048) tcfx10, pcfx10
 
       !       summary fluxes
@@ -3531,12 +3531,12 @@ SUBROUTINE plkprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
          WRITE(Printu, 99057)(j, j = 1, NExits)
          WRITE(Printu, 99058) Fluxid
          99058 FORMAT(/, "     TOTAL ORGANIC NITROGEN (", a3, ")", 13X, "ITORN", &
-               & "    ROTORN     OTORN")
+               "    ROTORN     OTORN")
          WRITE(Printu, 99059) ptiflx(1), ptflx1(1), (ptflx2(j, 1), j = 1, NExits)
 
          WRITE(Printu, 99060) Fluxid
          99060 FORMAT(/, "     TOTAL ORGANIC PHOSPHORUS (", a3, ")", 11X, "ITORP", &
-               &"    ROTORP     OTORP")
+               "    ROTORP     OTORP")
          WRITE(Printu, 99059) ptiflx(2), ptflx1(2), (ptflx2(j, 2), j = 1, NExits)
 
          WRITE(Printu, 99061) Fluxid
@@ -4378,9 +4378,9 @@ END SUBROUTINE plkrst
 
 
 SUBROUTINE zorx(Zfil20, Tczfil, Tw, Phyto, Mzoeat, Zexdel, Cvpb, Zres20, Tczres, Anaer, Zomass, &
-      & Tamfg, Refr, Zfood, Zd, Oxzd, Cvbn, Cvbp, Cvbc, Cvnrbo, Cvbo, Dox, Bod, Zoo, Orn, &
-      & Orp, Orc, Tam, No3, Po4, Zeat, Zco2, Dozoo, Zbod, Znit, Zpo4, Zogr, Zdth, Zorn, &
-      & Zorp, Zorc)
+      Tamfg, Refr, Zfood, Zd, Oxzd, Cvbn, Cvbp, Cvbc, Cvnrbo, Cvbo, Dox, Bod, Zoo, Orn, &
+      Orp, Orc, Tam, No3, Po4, Zeat, Zco2, Dozoo, Zbod, Znit, Zpo4, Zogr, Zdth, Zorn, &
+      Zorp, Zorc)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -4650,8 +4650,8 @@ END SUBROUTINE zorx
 
 
 SUBROUTINE pksums(Phyfg, Zoofg, Tamfg, No2fg, Po4fg, Adnhfg, Adpofg, Cvbn, Cvbp, Cvbc, Cvbo, &
-      & Cvnrbo, Phyto, Zoo, Orn, Orp, Orc, No3, Tam, No2, Snh41, Snh42, Snh43, Po4, &
-      & Spo41, Spo42, Spo43, Bod, Torn, Torp, Torc, Potbod, Tn, Tp)
+      Cvnrbo, Phyto, Zoo, Orn, Orp, Orc, No3, Tam, No2, Snh41, Snh42, Snh43, Po4, &
+      Spo41, Spo42, Spo43, Bod, Torn, Torp, Torc, Potbod, Tn, Tp)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -4776,8 +4776,8 @@ END SUBROUTINE pksums
 
 
 SUBROUTINE algro2(Ballit, Po4, No3, Tw, Mbalgr, Cmmp, Tamfg, Tam, Nsfg, Cmmn, Balr20, Delt60, &
-      & Tcbalg, Balvel, Cmmv, Bfixfg, Cslit, Cmmd1, Cmmd2, Sumba, Tcbalr, Nmingr, &
-      & Pmingr, Lmingr, Nmaxfx, Grores, Nfixfg, Lim, Groba, Resba)
+      Tcbalg, Balvel, Cmmv, Bfixfg, Cslit, Cmmd1, Cmmd2, Sumba, Tcbalr, Nmingr, &
+      Pmingr, Lmingr, Nmaxfx, Grores, Nfixfg, Lim, Groba, Resba)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -4979,7 +4979,7 @@ END SUBROUTINE algro2
 
 
 SUBROUTINE balrem(Crem, Sumba, Sumbal, Cmmbi, Tcgraz, Tw, Binv, Bal, Cslof1, Cslof2, Balvel, &
-      & Remba)
+      Remba)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -5060,7 +5060,7 @@ END SUBROUTINE balrem
 
 
 SUBROUTINE nutup2(Grow, Nsfg, Cvbpn, Alnpr, Cvbpc, Phfg, Decfg, Bnpfg, Campr, Sumgrn, Nminc, Po4, &
-      & Tam, No3, Alco2, Tamalg, No3alg, Po4alg)
+      Tam, No3, Alco2, Tamalg, No3alg, Po4alg)
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    REAL, PARAMETER :: NMGPUM = 0.0140067, CMGPUM = 0.012011, PMGPUM = 0.0309738, PRCT99 = 0.99
@@ -5227,12 +5227,12 @@ END SUBROUTINE nutup2
 
 
 SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Alnpr, Cvbo, Refr, &
-      & Cvnrbo, Cvpb, Depcor, Cvbcl, Co2, Numbal, Mbalgr, Cmmpb, Cmmnb, Balr20, Tcbalg, &
-      & Balvel, Cmmv, Bfixfg, Cslit, Cmmd1, Cmmd2, Tcbalr, Frrif, Cremvl, Cmmbi, Binv, &
-      & Tcgraz, Cslof1, Cslof2, Minbal, Fravl, Bnpfg, Campr, Nmingr, Pmingr, Cmingr, &
-      & Lmingr, Nminc, Nmaxfx, Grores, Po4, No3, Tam, Dox, Orn, Orp, Orc, Bod, Benal, &
-      & Limbal, Baco2, Balcla, Dobalg, Bodbal, Tambal, No3bal, Po4bal, Balgro, Bdth, &
-      & Balorn, Balorp, Balorc)
+      Cvnrbo, Cvpb, Depcor, Cvbcl, Co2, Numbal, Mbalgr, Cmmpb, Cmmnb, Balr20, Tcbalg, &
+      Balvel, Cmmv, Bfixfg, Cslit, Cmmd1, Cmmd2, Tcbalr, Frrif, Cremvl, Cmmbi, Binv, &
+      Tcgraz, Cslof1, Cslof2, Minbal, Fravl, Bnpfg, Campr, Nmingr, Pmingr, Cmingr, &
+      Lmingr, Nminc, Nmaxfx, Grores, Po4, No3, Tam, Dox, Orn, Orp, Orc, Bod, Benal, &
+      Limbal, Baco2, Balcla, Dobalg, Bodbal, Tambal, No3bal, Po4bal, Balgro, Bdth, &
+      Balorn, Balorp, Balorc)
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    REAL, PARAMETER :: NMGPUM = 0.0140067, CMGPUM = 0.012011, PMGPUM = 0.0309738
@@ -5394,7 +5394,7 @@ SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Al
    !     conversions for elements in mg per umol
 
    REAL :: avlnit, avlpho, balmin, crem, groba, groban, grotm2, grotmp, grotot, grtotn, resba, &
-         & sumba, sumbal, sumdth, sumgrn, sumgro
+         sumba, sumbal, sumdth, sumgrn, sumgro
    REAL, DIMENSION(4) :: bal, dthbal, grobal
    INTEGER :: i, nfixfg
 
@@ -5436,9 +5436,9 @@ SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Al
 
       !       compute unit growth and respiration rates
       CALL algro2(Ballit, Po4, No3, Tw, Mbalgr(i), Cmmpb(i), Tamfg, Tam, Nsfg, Cmmnb(i), Balr20(i) &
-            & , Delt60, Tcbalg(i), Balvel, Cmmv, Bfixfg(i), Cslit(i), Cmmd1(i), Cmmd2(i), &
-            & sumba, Tcbalr(i), Nmingr, Pmingr, Lmingr, Nmaxfx, Grores(i), nfixfg, Limbal(i), &
-            & groba, resba)
+            , Delt60, Tcbalg(i), Balvel, Cmmv, Bfixfg(i), Cslit(i), Cmmd1(i), Cmmd2(i), &
+            sumba, Tcbalr(i), Nmingr, Pmingr, Lmingr, Nmaxfx, Grores(i), nfixfg, Limbal(i), &
+            groba, resba)
 
       !       calculate net growth rate of algae; grobal is expressed as
       !       umoles phosphorus per liter per interval; benthic algae growth
@@ -5473,7 +5473,7 @@ SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Al
          grotmp = grotot
 
          CALL grochk(Po4, No3, Tam, Phfg, Decfg, Co2, Cvbpc, Cvbpn, Nsfg, Nmingr, Pmingr, Cmingr, &
-               & nfixfg, grtotn, grotot)
+               nfixfg, grtotn, grotot)
          !           this should never happen
          IF (grotot < 0.0) grotot = 0.0
 
@@ -5496,7 +5496,7 @@ SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Al
       !       calculate benthic algae removal
       crem = Cremvl * Depcor * Frrif
       CALL balrem(crem, sumba, sumbal, Cmmbi, Tcgraz, Tw, Binv, bal(i), Cslof1(i), Cslof2(i), &
-            & Balvel, dthbal(i))
+            Balvel, dthbal(i))
 
       !       add the net growth
       bal(i) = bal(i) + grobal(i)
@@ -5577,7 +5577,7 @@ SUBROUTINE balrx2(Ballit, Tw, Tamfg, Nsfg, Delt60, Cvbpn, Phfg, Decfg, Cvbpc, Al
    !     perform materials balance resulting from uptake of nutrients
    !     by benthic algae
    CALL nutup2(sumgro, Nsfg, Cvbpn, Alnpr, Cvbpc, Phfg, Decfg, Bnpfg, Campr, sumgrn, Nminc, Po4, &
-         & Tam, No3, Baco2, Tambal, No3bal, Po4bal)
+         Tam, No3, Baco2, Tambal, No3bal, Po4bal)
    Baco2 = -Baco2
 
    !     update available nutrient pools with nutrients immediately

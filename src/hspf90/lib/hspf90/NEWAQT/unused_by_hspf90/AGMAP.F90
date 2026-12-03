@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE prwmap(Messfl, Mxloc, Wdmsfl, Wdmpfl, Mxcov, Pthnam, Brsfg, Nsta, Staid, Lat, Lng, &
-      & Locxfg, Mapcov)
+      Locxfg, Mapcov)
    IMPLICIT NONE (TYPE, EXTERNAL)
    INCLUDE 'PMXWIN.INC'
    INCLUDE 'CMAPRM.INC'
@@ -25,8 +25,8 @@ SUBROUTINE prwmap(Messfl, Mxloc, Wdmsfl, Wdmpfl, Mxcov, Pthnam, Brsfg, Nsta, Sta
    ! Local variable declarations
    !
    INTEGER :: aclu, cmptyp, cnum, curmap, i, i0, i1, i2, i4, i8, icnt, inum, iret, iwait, lpth, &
-         & mapdev, mapopt, mapwin, nwin, pltwin, resp, retcod, rnum, sbcolr, sclu, sfcolr, &
-         & sgrp, ubcolr, ufcolr, zerofg
+         mapdev, mapopt, mapwin, nwin, pltwin, resp, retcod, rnum, sbcolr, sclu, sfcolr, &
+         sgrp, ubcolr, ufcolr, zerofg
    INTEGER, DIMENSION(200) :: att1, att2, type
    INTEGER, DIMENSION(2) :: backcl
    INTEGER, DIMENSION(4) :: cval
@@ -42,8 +42,8 @@ SUBROUTINE prwmap(Messfl, Mxloc, Wdmsfl, Wdmpfl, Mxcov, Pthnam, Brsfg, Nsta, Sta
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL animan, anprgt, gepmap, getwin, gpxloc, mapcur, mbkget, mbkput, mdvget, mdvput, &
-         & mopget, mopput, mrkmod, pdnplt, prntxt, q1edit, q1init, qgetco, qgetr, qgtcob, qresp, &
-         & qsetco, qsetr, qstcob, sgmaps, sspeci, wdllsu, wswloc, zstcma, zwnset, zwnsop
+         mopget, mopput, mrkmod, pdnplt, prntxt, q1edit, q1init, qgetco, qgetr, qgtcob, qresp, &
+         qsetco, qsetr, qstcob, sgmaps, sspeci, wdllsu, wswloc, zstcma, zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -380,8 +380,8 @@ SUBROUTINE prwmap(Messfl, Mxloc, Wdmsfl, Wdmpfl, Mxcov, Pthnam, Brsfg, Nsta, Sta
                drawn(mapwin) = 0
             END IF
             CALL gepmap(Messfl, sclu, Mxloc, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, Lng, Mapcov,&
-                  & mapwin, windim, Pthnam(1), i0, Staid, drawn(mapwin), modfid, mkid, mkx, &
-                  & mky, mkdis)
+                  mapwin, windim, Pthnam(1), i0, Staid, drawn(mapwin), modfid, mkid, mkx, &
+                  mky, mkdis)
          END IF
       ELSE IF (mapopt == 10) THEN
          !         produce the map with animation
@@ -445,8 +445,8 @@ SUBROUTINE prwmap(Messfl, Mxloc, Wdmsfl, Wdmpfl, Mxcov, Pthnam, Brsfg, Nsta, Sta
                END IF
                modfid(5) = 1
                CALL gepmap(Messfl, sclu, Mxloc, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, Lng, &
-                     & Mapcov, mapwin, windim, Pthnam(1), i1, Staid, drawn(mapwin), modfid, &
-                     & mkid, mkx, mky, mkdis)
+                     Mapcov, mapwin, windim, Pthnam(1), i1, Staid, drawn(mapwin), modfid, &
+                     mkid, mkx, mky, mkdis)
             END IF
          END IF
       END IF
@@ -474,7 +474,7 @@ SUBROUTINE sgmaps(Messfl, Sclu, Pthnam, Drawn)
    CHARACTER(64), DIMENSION(MXMAP) :: basnam
    CHARACTER(1) :: blnk
    INTEGER :: cbas, cnum, curmap, i, i0, i1, i4, i6, i8, id, intact, iret, lpth, mapbrd, mapdev, &
-         & mapid, nmaps, oplen, ops, retflg, sbcolr, sfcolr, sgrp, tlen, ubcolr, ufcolr
+         mapid, nmaps, oplen, ops, retflg, sbcolr, sfcolr, sgrp, tlen, ubcolr, ufcolr
    CHARACTER(8), DIMENSION(MXMAP) :: cmsid
    CHARACTER(1), DIMENSION(56) :: ctxt
    INTEGER, DIMENSION(6, MXMAP) :: cval
@@ -489,8 +489,8 @@ SUBROUTINE sgmaps(Messfl, Sclu, Pthnam, Drawn)
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL carvar, curput, cvarar, mapadd, mapdel, mapget, mapput, pmxtxi, prntxt, q1edit, &
-         & q1init, q2edit, q2gtco, q2init, q2sctf, q2setr, q2stco, qgetct, qgetop, qgetr, qgtcob,&
-         & qsetct, qsetop, qsetr, qstcob, zipc, zipi, zipr, zstcma, zwnset, zwnsop
+         q1init, q2edit, q2gtco, q2init, q2sctf, q2setr, q2stco, qgetct, qgetop, qgetr, qgtcob,&
+         qsetct, qsetop, qsetr, qstcob, zipc, zipi, zipr, zstcma, zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -540,8 +540,8 @@ SUBROUTINE sgmaps(Messfl, Sclu, Pthnam, Drawn)
       retflg = 0
       !       get details for individual maps
       CALL mapget(MXMAP, nmaps, mapdev, mapbrd, intact, mpnmfg, mpnmcl, sfcolr, ufcolr, sbcolr, &
-            & ubcolr, backcl, mpnmsz, rlat, rlng, lsize, curmap, basnam, legflg, basey, basex,&
-            & lgsize, legcol, cmsid)
+            ubcolr, backcl, mpnmsz, rlat, rlng, lsize, curmap, basnam, legflg, basey, basex,&
+            lgsize, legcol, cmsid)
       !       clear screen buffer arrays
       CALL zipi(6 * nmaps, i0, cval)
       CALL zipr(4 * nmaps, r0, rval)
@@ -662,7 +662,7 @@ SUBROUTINE sgmaps(Messfl, Sclu, Pthnam, Drawn)
                   CALL qgetr(i8, rtmp)
                   IF ((abs(rtmp(1) - rlat(2, i)) > 0.01) .OR. (abs(rtmp(2) - rlat(1, i)) > 0.01) &
                         .OR. &
-                        & (abs(rtmp(3) - rlng(2, i)) > 0.01) .OR. (abs(rtmp(4) - rlng(1, i)) > 0.01&
+                        (abs(rtmp(3) - rlng(2, i)) > 0.01) .OR. (abs(rtmp(4) - rlng(1, i)) > 0.01&
                         )) THEN
                      !                 at least one boundary has changed, need to redraw
                      rlat(2, i) = rtmp(1)
@@ -701,8 +701,8 @@ SUBROUTINE sgmaps(Messfl, Sclu, Pthnam, Drawn)
                   !               put map specs back to common
                   CALL mapput(i, mpnmfg(i), mpnmcl(i), mpnmsz(i), rlat(1, i), rlat(2, i), rlng(1, i&
                         ),&
-                        & rlng(2, i), basnam(i), legflg(i), basey(i), basex(i), lgsize(i), &
-                        & legcol(i), cmsid(i))
+                        rlng(2, i), basnam(i), legflg(i), basey(i), basex(i), lgsize(i), &
+                        legcol(i), cmsid(i))
                END IF
                i = i + 1
             ELSE IF (cval(1, i) == 4) THEN
@@ -893,7 +893,7 @@ END SUBROUTINE mrkmod
 
 
 SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, Lng, Mapcov, &
-      & Window, Windim, Pthnam, Doanim, Staid, Drawn, Modfid, Mkid, Mkx, Mky, Mkdis)
+      Window, Windim, Pthnam, Doanim, Staid, Drawn, Modfid, Mkid, Mkx, Mky, Mkdis)
    USE, INTRINSIC :: iso_fortran_env, ONLY:&
          REAL64
    IMPLICIT NONE (TYPE, EXTERNAL)
@@ -932,14 +932,14 @@ SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, 
    ! Local variable declarations
    !
    INTEGER :: actflg, albx, alby, at1, at2, clickd, cmptyp, devfil, dsn, fillit, hancnt, i, i0, &
-         & i1, i2, i6, iact, ians, iclos, iclr, icol, ifil, imet, inpt, intact, iret, isty, &
-         & iwait, j, jclr, k, l, ldevcd, legflg, lpth, mapbrd, mapdev, mapnum, mclr, mpnmcl, &
-         & mpnmfg, mtyp, nclact, nclas, ncoli, ndsn, newmap, pltcnt, resp, sgrp, storfg, &
-         & tmploc, winact, zoomed
+         i1, i2, i6, iact, ians, iclos, iclr, icol, ifil, imet, inpt, intact, iret, isty, &
+         iwait, j, jclr, k, l, ldevcd, legflg, lpth, mapbrd, mapdev, mapnum, mclr, mpnmcl, &
+         mpnmfg, mtyp, nclact, nclas, ncoli, ndsn, newmap, pltcnt, resp, sgrp, storfg, &
+         tmploc, winact, zoomed
    INTEGER, DIMENSION(MXDSN) :: adsn, mkstat
    INTEGER, DIMENSION(2) :: backcl
    REAL :: basex, basey, bmsize, lgsize, mpnmsz, msizf, rxdc, rydc, txmax, txmin, txpage, txphys, &
-         & tymax, tymin, typage, typhys, xyout
+         tymax, tymin, typage, typhys, xyout
    CHARACTER(64) :: basnam
    INTEGER, DIMENSION(MXCLAS) :: clact
    CHARACTER(8) :: con, loc, sen
@@ -954,9 +954,9 @@ SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, 
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL calll1, clcnt, clfdsn, clgdsn, clget, clgetg, cllal1, dnpltw, gedopt, gelegd, gemadr, &
-         & gemagt, getitl, gmark1, gpinit, gsetmp, gspmci, mapadd, mapcur, mapseg, mapspa, &
-         & mbkget, mbrget, mdvget, minget, mlgget, mllget, mllput, mnmget, msetup, pdnplt, &
-         & pltxxx, pmxcnw, prntxi, qresp, tsdsac, tsdsas, tsdslc, zipi, zquiet, zwnset, zwnsop
+         gemagt, getitl, gmark1, gpinit, gsetmp, gspmci, mapadd, mapcur, mapseg, mapspa, &
+         mbkget, mbrget, mdvget, minget, mlgget, mllget, mllput, mnmget, msetup, pdnplt, &
+         pltxxx, pmxcnw, prntxi, qresp, tsdsac, tsdsas, tsdslc, zipi, zquiet, zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -1075,7 +1075,7 @@ SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, 
       WRITE(99, *) "befor GSETMP:", ldevcd
       WRITE(99, *) "             ", txphys, typhys, txpage, typage
       CALL gsetmp(txphys, typhys, txpage, typage, ldevcd, winact, Drawn, xyout, ncoli, rxdc, rydc,&
-            & inpt)
+            inpt)
       !       find out if map interaction is on
       CALL minget(intact)
       WRITE(99, *) "after GSETMP:", ncoli, inpt, intact
@@ -1411,7 +1411,7 @@ SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, 
       CALL mlgget(mapnum, legflg, basey, basex, lgsize, icol)
       !         user wants map to have legend
       IF (legflg == 1) CALL gelegd(xyout, tymin, tymax, txpage, txphys, bmsize, basey, basex, &
-            & lgsize, icol)
+            lgsize, icol)
 
       WRITE(99, *) "MAPDEV,INPT,HANCNT,INTACT,DOANIM", mapdev, inpt, hancnt, intact, Doanim
       IF (mapdev == 1 .AND. inpt > 0 .AND. intact > 0 .AND. Doanim == 0) THEN
@@ -1419,7 +1419,7 @@ SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, 
          ians = -intact
          !         display option identifiers
          CALL gedopt(i1, xyout, tymin, txmin, POPCNT, optid, optnam, ians, ldevcd, hancnt, Mkid, &
-               & Mkx, Mky)
+               Mkx, Mky)
          !         identify stations
          !         WRITE(99,*) 'befor GEMAGT:',NSTA,HANCNT
          !         WRITE(99,*) 'select stat :',(MKSTAT(I),I=1,NSTA)
@@ -1439,8 +1439,8 @@ SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, 
             CALL zquiet
          END IF
          CALL gemagt(inpt, ldevcd, hancnt, Brsfg, rxdc, rydc, xyout, txphys, typhys, POPCNT, &
-               & optid, optnam, Wdmsfl, Mkid, Mkx, Mky, winact, nclact, clact, msiz, Mkdis, &
-               & mkstat, txmin, txmax, tymin, tymax, ians, zoomed, clickd)
+               optid, optnam, Wdmsfl, Mkid, Mkx, Mky, winact, nclact, clact, msiz, Mkdis, &
+               mkstat, txmin, txmax, tymin, tymax, ians, zoomed, clickd)
          !           draw or zoom option has been selected, must allow redraw
          IF (ians == -2 .OR. zoomed == 1) Drawn = 0
          !         WRITE(99,*) 'select stat :',(MKSTAT(I),I=1,NSTA)
@@ -1486,7 +1486,7 @@ SUBROUTINE gepmap(Messfl, Sclu, Mxsta, Wdmsfl, Wdmpfl, Mxcov, Brsfg, Nsta, Lat, 
          IF (mapdev == 1 .AND. cmptyp == 5) THEN
             !       turn off option identifiers
             CALL gedopt(i1, xyout, tymin, txmin, POPCNT, optid, optnam, i0, ldevcd, hancnt, Mkid, &
-                  & Mkx, Mky)
+                  Mkx, Mky)
             !         zoom hasn't been used this time through, ok to set
             !         drawn flag to yes
             IF (zoomed == 0) Drawn = 1
@@ -1589,7 +1589,7 @@ SUBROUTINE gemadr(Wdmpfl, Dsn, At1, At2, Jclr, Iclr, Ifil, Isty)
    !
    INTEGER, DIMENSION(250) :: at1tm, at2tm, attyp
    INTEGER :: atuse, cpts, dopoly, fe, i, id, ipos, itype, k, lpts, mxpts, npts, retcod, rpts, &
-         & xpts
+         xpts
    REAL, DIMENSION(TPTS2) :: dlgbuf
    REAL, DIMENSION(TPTS) :: dlgx, dlgy
    EXTERNAL gfa, gpl, gsfaci, gsfai, gsfais, gsfasi, gsplci, wdlget, wdllsu
@@ -1655,7 +1655,7 @@ SUBROUTINE gemadr(Wdmpfl, Dsn, At1, At2, Jclr, Iclr, Ifil, Isty)
          Loop_3_2: DO
             id = 2
             CALL wdlget(Wdmpfl, Dsn, itype, at1tm(k), at2tm(k), TPTS, id, npts, dlgbuf(ipos), &
-                  & retcod)
+                  retcod)
             !           WRITE(99,*) 'WDLGET:',TPTS,NPTS,IPOS,RETCOD
             xpts = npts / 2
             DO i = ipos, ipos + xpts

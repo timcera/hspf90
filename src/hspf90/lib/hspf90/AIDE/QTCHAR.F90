@@ -52,8 +52,11 @@ END SUBROUTINE gettxt
 
 
 SUBROUTINE qtstr(Umesfl, Sclu, Sgrp, Len, Str)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: scol, &
+         flen, &
+         flin
+   USE hspf_zcntrl_state, ONLY: zmntxt, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

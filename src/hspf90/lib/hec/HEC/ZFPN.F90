@@ -68,6 +68,6 @@ SUBROUTINE zfpn(Ca, Na, Cb, Nb, Cc, Nc, Cd, Nd, Ce, Ne, Cf, Nf, Cpath, Npath)
    END DO
 
    CALL zpath(cpart(1)(1:ilen(1)), cpart(2)(1:ilen(2)), cpart(3)(1:ilen(3)), cpart(4)(1:ilen(4)), &
-         & cpart(5)(1:ilen(5)), cpart(6)(1:ilen(6)), Cpath, Npath)
+         cpart(5)(1:ilen(5)), cpart(6)(1:ilen(6)), Cpath, Npath)
 
 END SUBROUTINE zfpn

@@ -320,5 +320,4 @@ SUBROUTINE c1in(I2char)
 
 END SUBROUTINE c1in
 
-
 ! SUBROUTINE c1int is unused by hspf90 and was moved to 'unused_by_hspf90/UTSC90.F90'

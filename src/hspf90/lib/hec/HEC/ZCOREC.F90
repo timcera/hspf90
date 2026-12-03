@@ -1,11 +1,49 @@
 SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdsscz_state
-   USE hec_zdssnz_state
-   USE hec_zdsslz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         kreado, &
+         kiqual, &
+         kbainf, &
+         kicomp, &
+         kipass, &
+         kiadat, &
+         kilnda, &
+         kitype, &
+         kiver, &
+         kiprog, &
+         kidate, &
+         kitime, &
+         kitag, &
+         kiaihe, &
+         kiache, &
+         kiauhe, &
+         kiprec, &
+         kcompn
+   USE hec_zdsscz_state, ONLY: ctime, &
+         cdate, &
+         cprog, &
+         ctag
+   USE hec_zdssnz_state, ONLY: nprogc, &
+         ntagc, &
+         ndatec, &
+         ntimec, &
+         ninfo, &
+         nldata, &
+         npass
+   USE hec_zdsslz_state, ONLY: ltscmp, &
+         lwrite, &
+         lprotc
+   USE hec_zdssiz_state, ONLY: ipnbin, &
+         info, &
+         ipass, &
+         jpnbin, &
+         nppwrd, &
+         ibver, &
+         itype, &
+         iprec
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -27,14 +65,14 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
    CHARACTER(8) :: csprog, ctype, cunits
    CHARACTER(4) :: cstime, ctim
    INTEGER :: i, idata, ierr, isize, isprec, isver, itime, iuhead, j, jdata, jhead, jstat, n, &
-         & nchead, nd, ndata, ndtot, nh, nhtot, nihead, nlen, npnew, nuhead, nvals
+         nchead, nd, ndata, ndtot, nh, nhtot, nihead, nlen, npnew, nuhead, nvals
    INTEGER, DIMENSION(6) :: ibpart, iepart, ilpart
    INTEGER(KIND=INT32) :: idadd, idum, ihadd, intl, iofset, jdadd, jhadd, jul
    INTEGER(KIND=INT32), DIMENSION(20) :: inforn
    LOGICAL :: l, lfound, lretag
    INTEGER, EXTERNAL :: m2ihm
    EXTERNAL chrlnb, datjul, holchr, juldat, zcheck, zgintl, zgtrec, zmultu, znwrit, zofset, &
-         & zowrit, zptrec, zreadx, zrrtsx, zsrtsx, zupath
+         zowrit, zptrec, zreadx, zrrtsx, zsrtsx, zupath
    !
    ! End of declarations
    !
@@ -65,9 +103,9 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
    !ADD C.ZDSSMZ
 
    IF (MLevel >= 11) WRITE(MUnit, 99001) Iftold(KUnit), Cpold, Iftnew(KUnit), Cpnew, Kbuff1, &
-         & Kbuff2
+         Kbuff2
    99001 FORMAT(t6, "-----DSS---Debug: Enter ZCOREC", /, t5, "From:  Unit:", i4, "  Path: ", a, /, &
-         & t5, "  To:  Unit:", i4, "  Path: ", a, /, t5, "KBUFF1:", i8, ",  KBUFF2:", i8)
+         t5, "  To:  Unit:", i4, "  Path: ", a, /, t5, "KBUFF1:", i8, ",  KBUFF2:", i8)
 
    !     Is ISTAT -5 to indicate that we are retagging?
    IF (Istat == -5) THEN
@@ -84,7 +122,7 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
       99002 FORMAT(/, " -----DSS---ZCOREC:  ERROR;  Null length buffer(s)", &
             " supplied for copy", / &
             , &
-            &" Buffer Sizes:", 2I8, /)
+            " Buffer Sizes:", 2I8, /)
    ELSE
 
       !     Are we in a read only state?
@@ -94,7 +132,7 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
       CALL zmultu(Iftnew, .TRUE.)
 
       CALL zreadx(Iftold, Cpold, Ibuff1, Kbuff1, nihead, Ibuff2, Kbuff2, nchead, iuhead, 0, &
-            & nuhead, idata, 0, ndata, 0, lfound)
+            nuhead, idata, 0, ndata, 0, lfound)
       IF (.NOT.lfound) THEN
          Istat = 1
          GOTO 100
@@ -105,7 +143,7 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
          IF (MLevel >= 2) WRITE(MUnit, 99003) nihead, Kbuff1, nchead, Kbuff2
          99003 FORMAT(/, " -----DSS---ZCOREC:  ERROR;  Insufficient buffer(s)", " supplied for" // &
                " copy", &
-               & /, " Needed:", i9, ",  Supplied:", i9, ";    Needed:", i9, ",  Supplied:", i9)
+               /, " Needed:", i9, ",  Supplied:", i9, ";    Needed:", i9, ",  Supplied:", i9)
       ELSE
 
          !     Save pertainent info from the info block
@@ -137,13 +175,13 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
                cdat = " "
                nvals = Kbuff1
                CALL zrrtsx(Iftold, Cpold, cdat, ctim, nvals, Ibuff1, idum, .FALSE., l, cunits, &
-                     & ctype, Ibuff2, Kbuff2, nuhead, iofset, j, jstat)
+                     ctype, Ibuff2, Kbuff2, nuhead, iofset, j, jstat)
                IF (jstat >= 5) THEN
 
                   Istat = 1
                   IF (MLevel >= 2) WRITE(MUnit, 99005) Cpold, jstat
                   99005 FORMAT(/, " -----DSS---ZCOREC:  ERROR;  Unable to Retrieve Data", /, &
-                        &" Pathname: ", a, /, " Status:", i5)
+                        " Pathname: ", a, /, " Status:", i5)
                ELSE
 
                   !     Reset the record information to match the old record
@@ -171,7 +209,7 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
                   n = m2ihm(itime, ctim)
 
                   CALL zsrtsx(Iftnew, Cpnew, cdat, ctim, nvals, Ibuff1, idum, .FALSE., cunits, &
-                        & ctype, Ibuff2, nuhead, 0, 0, b, l, l, n, jstat)
+                        ctype, Ibuff2, nuhead, 0, 0, b, l, l, n, jstat)
 
                   !     Reset the record information
                   IBver = isver
@@ -201,7 +239,7 @@ SUBROUTINE zcorec(Iftold, Iftnew, Cpold, Cpnew, Ibuff1, Kbuff1, Ibuff2, Kbuff2, 
             Istat = 2
             IF (MLevel >= 2) WRITE(MUnit, 99006) Cpnew
             99006 FORMAT(" -----DSS---ZCOREC:  Write Protection for Existing", &
-                  &" Record (no data written)", /, " Pathname: ", a)
+                  " Record (no data written)", /, " Pathname: ", a)
             GOTO 200
          ELSE
             CALL zowrit(Iftnew, Cpnew, npnew, nihead, nchead, nuhead, ndata)

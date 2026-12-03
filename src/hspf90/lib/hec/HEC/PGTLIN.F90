@@ -2,11 +2,29 @@ SUBROUTINE pgtlin(Leof)
    USE hec_getline_state, ONLY: &
          LBoot
    USE hec_plot_state, ONLY: LPsetp
-   USE hec_pnums_state
-   USE hec_pfiles_state
-   USE hec_plflag_state
-   USE hec_pint_state
-   USE hec_pchar_state
+   USE hec_pnums_state, ONLY: ikb
+   USE hec_pfiles_state, ONLY: cmacfl, &
+         lmacop, &
+         lkeyb, &
+         imac, &
+         ilog
+   USE hec_plflag_state, ONLY: lmacro, &
+         llog, &
+         lscn, &
+         lkblin, &
+         lmov, &
+         lpmt
+   USE hec_pint_state, ONLY: inchr, &
+         imacp, &
+         jump, &
+         npromt, &
+         imxmcp
+   USE hec_pchar_state, ONLY: imxmcp, &
+         clbufm, &
+         cline, &
+         ckblin, &
+         cspl, &
+         cpromt
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations

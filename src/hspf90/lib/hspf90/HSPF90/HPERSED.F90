@@ -260,7 +260,7 @@ SUBROUTINE sedmnt
    reqfg = 2
    tsnam = "PREC  "
    CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, prec)
+         msecnm, opfgnm, flgval, prec)
    IF (CSnofg/=1) THEN
       !       all precipitation is assumed to be rain
       rain = prec
@@ -272,11 +272,11 @@ SUBROUTINE sedmnt
       msecnm = "SNOW  "
       tsnam = "RAINF "
       CALL hreqts(RNffp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, rain)
+            msecnm, opfgnm, flgval, rain)
       !THJ          SNOCOV= PAD(SNOCFP+IVL1)
       tsnam = "SNOCOV"
       CALL hreqts(SNocfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SNocov)
+            msecnm, opfgnm, flgval, SNocov)
    ELSE
       rain = RAinf
       !       snocov is not required
@@ -300,11 +300,11 @@ SUBROUTINE sedmnt
       msecnm = "PWATER"
       tsnam = "SURO  "
       CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUro)
+            msecnm, opfgnm, flgval, SUro)
       !THJ        SURS= PAD(SSFP+IVL1)
       tsnam = "SURS  "
       CALL hreqts(SSfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUrs)
+            msecnm, opfgnm, flgval, SUrs)
 
       !       the above time series are available from pwater
    END IF
@@ -313,7 +313,7 @@ SUBROUTINE sedmnt
    !     soil surface by rainfall and augment the detached sediment
    !     storage
    CALL detach(DAyfg, CRvfg, COverm, MOn, NXtmon, DAy, NDays, rain, CSnofg, SNocov, DElt60, SMpf, &
-         & KRer, JRer, NCanpy, COver, DEts, DEt)
+         KRer, JRer, NCanpy, COver, DEts, DEt)
 
    IF (DAyfg == 1) THEN
       !       it is the first interval of the day
@@ -423,7 +423,7 @@ END SUBROUTINE atach
 !     4.2(1).4.1
 
 SUBROUTINE detach(Dayfg, Crvfg, Coverm, Mon, Nxtmon, Day, Ndays, Rain, Csnofg, Snocov, Delt60, &
-      & Smpf, Krer, Jrer, Ncanpy, Cover, Dets, Det)
+      Smpf, Krer, Jrer, Ncanpy, Cover, Dets, Det)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -750,19 +750,19 @@ SUBROUTINE sdprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(4) <= Lev) THEN
          WRITE(Printu, 99007)
          99007 FORMAT(/, "   FLUXES", 35X, "WASHOFF", 15X, "SCOUR", 5X, "TOTAL", 12X, &
-               &"VERTICAL ADDITIONS", 6X, "LATERAL INFLOW")
+               "VERTICAL ADDITIONS", 6X, "LATERAL INFLOW")
          WRITE(Printu, 99008)
          99008 FORMAT(" ", 46X, "WSSD", 15X, "SCRSD", 5X, "SOSED", 17X, "DET", 6X, "NVSI", 15X, &
-               & "SLSED")
+               "SLSED")
 
          IF (Unitfg == 1) THEN
             WRITE(Printu, 99009)
             99009 FORMAT(" ", 40X, "   TONS/AC", 10X, "   TONS/AC   TONS/AC", 10X, &
-                  &"   TONS/AC   TONS/AC", 10X, "   TONS/AC")
+                  "   TONS/AC   TONS/AC", 10X, "   TONS/AC")
          ELSE
             WRITE(Printu, 99010)
             99010 FORMAT(" ", 40X, " TONNES/HA", 10X, " TONNES/HA TONNES/HA", 10X, &
-                  &" TONNES/HA TONNES/HA", 10X, " TONNES/HA")
+                  " TONNES/HA TONNES/HA", 10X, " TONNES/HA")
          END IF
 
          WRITE(Printu, 99011) pcflx1, SOsed, pcflx3, psdif
@@ -797,18 +797,18 @@ SUBROUTINE sdprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(4) <= Lev) THEN
          WRITE(Printu, 99012)
          99012 FORMAT(/, "   FLUXES", 35X, "WASHOFF", 15X, "SCOUR", 5X, "TOTAL", 12X, &
-               &"VERTICAL ADDITIONS")
+               "VERTICAL ADDITIONS")
          WRITE(Printu, 99013)
          99013 FORMAT(" ", 46X, "WSSD", 15X, "SCRSD", 5X, "SOSED", 17X, "DET", 6X, "NVSI")
 
          IF (Unitfg == 1) THEN
             WRITE(Printu, 99014)
             99014 FORMAT(" ", 40X, "   TONS/AC", 10X, "   TONS/AC   TONS/AC", 10X, &
-                  &"   TONS/AC   TONS/AC")
+                  "   TONS/AC   TONS/AC")
          ELSE
             WRITE(Printu, 99015)
             99015 FORMAT(" ", 40X, " TONNES/HA", 10X, " TONNES/HA TONNES/HA", 10X, &
-                  &" TONNES/HA TONNES/HA")
+                  " TONNES/HA TONNES/HA")
          END IF
 
          WRITE(Printu, 99016) pcflx1, SOsed, pcflx3

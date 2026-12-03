@@ -1,10 +1,22 @@
 SUBROUTINE zwritx(Ifltab, Cpath, Npath, Iihead, Nihead, Ichead, Nchead, Iuhead, Nuhead, Idata, &
-      & Ndata, Jtype, Iplan, Istat, Lfound)
+      Ndata, Jtype, Iplan, Istat, Lfound)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdsslz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kunit, &
+         kfsize, &
+         kreado, &
+         kiadat, &
+         kiver, &
+         kiaihe, &
+         kiache, &
+         kiauhe
+   USE hec_zdsslz_state, ONLY: lwrite, &
+         lprotc
+   USE hec_zdssiz_state, ONLY: info, &
+         nppwrd, &
+         itype
+   USE hec_zdssmz_state, ONLY: l80col, &
+         munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -58,10 +70,10 @@ SUBROUTINE zwritx(Ifltab, Cpath, Npath, Iihead, Nihead, Ichead, Nchead, Iuhead, 
    Istat = 0
 
    IF (MLevel >= 12) WRITE(MUnit, 99001) Ifltab(KUnit), Nihead, Nchead, Nuhead, Ndata, Jtype, &
-         & Iplan, Ifltab(KFsize), Cpath(1:Npath)
+         Iplan, Ifltab(KFsize), Cpath(1:Npath)
    99001 FORMAT(/, t8, "-----DSS---Debug: Enter ZWRITX,  Unit:", i4, /, t12, "NIHEAD:", i5, &
-         &"  NCHEAD:", i5, "  NUHEAD:", i5, /, t12, "NDATA:", i6, "  TYPE:", i4, "  PLAN =", &
-         & i3, "  File Size:", i9, /, t12, "Pathname: ", a)
+         "  NCHEAD:", i5, "  NUHEAD:", i5, /, t12, "NDATA:", i6, "  TYPE:", i4, "  PLAN =", &
+         i3, "  File Size:", i9, /, t12, "Pathname: ", a)
 
    !     Check for garbage write
    IF ((Npath <= 3) .OR. (Npath > 80)) GOTO 300
@@ -111,8 +123,8 @@ SUBROUTINE zwritx(Ifltab, Cpath, Npath, Iihead, Nihead, Ichead, Nchead, Iuhead, 
 
                IF (MLevel >= 2) WRITE(MUnit, 99004) Cpath(1:Npath)
                99004 FORMAT(" -----DSS---ZWRITE;  Record Does Not Exist", /, " IPLAN", &
-                     &" set to write for existing records only (no data written)", /, &
-                     &" Pathname: ", a)
+                     " set to write for existing records only (no data written)", /, &
+                     " Pathname: ", a)
                Istat = -1
                GOTO 100
             END IF
@@ -180,7 +192,7 @@ SUBROUTINE zwritx(Ifltab, Cpath, Npath, Iihead, Nihead, Ichead, Nchead, Iuhead, 
 
    200 IF (MLevel >= 2) WRITE(MUnit, 99008) Cpath(1:Npath)
    99008 FORMAT(" -----DSS---ZWRITE;  Record Already Exists", /, &
-         &" IPLAN set to write for new records only (no data written)", /, " Pathname: ", a)
+         " IPLAN set to write for new records only (no data written)", /, " Pathname: ", a)
    Istat = -2
    GOTO 100
 

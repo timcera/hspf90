@@ -149,7 +149,7 @@ SUBROUTINE pbmprc(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ", 132("+"), /, " PROCESSING BMP GENERATOR NO:", i4, &
             "     TIME STEP(DELT):", &
-            & i5, "  MINS")
+            i5, "  MINS")
    END IF
 
    !     id for this bmp
@@ -665,7 +665,7 @@ SUBROUTINE bmprac(Stivl, Width)
 
       !       increment date/time
       CALL addtim(idelt, NDay, PIvl, PYrend, DAtim, PIvlno, NDays, NXtmon, HRfg, DAyfg, EDayfg, &
-            & EMonfg, EPyrfg)
+            EMonfg, EPyrfg)
       IF (STfg == 1) THEN
          !         first interval of run
          STfg = 0
@@ -723,7 +723,7 @@ SUBROUTINE bmprac(Stivl, Width)
          DO i = 1, NGqual
             IF ((ISqfp(1, i) >= 1) .OR. (ISqfp(2, i) >= 1) .OR. (ISqfp(3, i) >= 1) .OR. (IDqfp(i) &
                   >= 1)) &
-                  & THEN
+                  THEN
                BMppfg = min0(BMppfg, PFlag(5))
                actfg = 1
             END IF
@@ -740,9 +740,9 @@ SUBROUTINE bmprac(Stivl, Width)
          !         check nutrients
          IF ((IDnutx(1) >= 1) .OR. (IDnutx(2) >= 1) .OR. (IDnutx(3) >= 1) .OR. (IDnutx(4) >= 1) &
                .OR. &
-               & (ISnutx(1, 1) >= 1) .OR. (ISnutx(1, 2) >= 1) .OR. (ISnutx(2, 1) >= 1) .OR. (ISnutx&
+               (ISnutx(1, 1) >= 1) .OR. (ISnutx(1, 2) >= 1) .OR. (ISnutx(2, 1) >= 1) .OR. (ISnutx&
                (2, 2) >= 1) &
-               & .OR. (ISnutx(3, 1) >= 1) .OR. (ISnutx(3, 2) >= 1)) THEN
+               .OR. (ISnutx(3, 1) >= 1) .OR. (ISnutx(3, 2) >= 1)) THEN
             BMppfg = min0(BMppfg, PFlag(7))
          ELSE
             PFlag(7) = 6
@@ -751,7 +751,7 @@ SUBROUTINE bmprac(Stivl, Width)
          !         check plankton components
          IF ((IPlkfp(1) >= 1) .OR. (IPlkfp(2) >= 1) .OR. (IPlkfp(3) >= 1) .OR. (IPlkfp(4) >= 1) &
                .OR. &
-               & (IPlkfp(5) >= 1)) THEN
+               (IPlkfp(5) >= 1)) THEN
             BMppfg = min0(BMppfg, PFlag(8))
          ELSE
             PFlag(8) = 6
@@ -777,7 +777,7 @@ SUBROUTINE bmprac(Stivl, Width)
 
       !         special actions are being taken and there is at least one left
       IF (SPafp > 0 .AND. SPafp <= SPaknd) CALL specl(optyp, BMpno, SPaknd, SPopno, DAtim, MEssu, &
-            & MSgfl, SPivl, SPout, SPnund, SPafp)
+            MSgfl, SPivl, SPout, SPnund, SPafp)
 
       !       perform removals
 
@@ -820,7 +820,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             the fraction is allowed to vary throughout the year
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (COnffg(i) >= 1)) COnfrc(i) &
-                  & = dayval(COnfrm(MOn, i), COnfrm(NXtmon, i), DAy, NDays)
+                  = dayval(COnfrm(MOn, i), COnfrm(NXtmon, i), DAy, NDays)
             RMcon(i) = ICon(i) * COnfrc(i)
             ROcon(i) = ICon(i) - RMcon(i)
          ELSE
@@ -853,7 +853,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             the fraction is allowed to vary throughout the year
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (SEdffg(i) >= 1)) SEdfrc(i) &
-                  & = dayval(SEdfrm(MOn, i), SEdfrm(NXtmon, i), DAy, NDays)
+                  = dayval(SEdfrm(MOn, i), SEdfrm(NXtmon, i), DAy, NDays)
             RMsed(i) = ISed(i) * SEdfrc(i)
             ROsed(i) = ISed(i) - RMsed(i)
          ELSE
@@ -872,7 +872,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             the fraction is allowed to vary throughout the year
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (GQffg(n) >= 1)) GQdfrc(i) &
-                  & = dayval(GQdfrm(MOn, i), GQdfrm(NXtmon, i), DAy, NDays)
+                  = dayval(GQdfrm(MOn, i), GQdfrm(NXtmon, i), DAy, NDays)
             RMdqal(i) = IDqal(i) * GQdfrc(i)
             ROdqal(i) = IDqal(i) - RMdqal(i)
          ELSE
@@ -889,7 +889,7 @@ SUBROUTINE bmprac(Stivl, Width)
                !               the fraction is allowed to vary throughout the year
                !               interpolate for the daily value
                IF ((DAyfg == 1) .AND. (GQffg(n) >= 1)) GQsfrc(j, i) &
-                     & = dayval(GQsfrm(MOn, j, i), GQsfrm(NXtmon, j, i), DAy, NDays)
+                     = dayval(GQsfrm(MOn, j, i), GQsfrm(NXtmon, j, i), DAy, NDays)
                RMsqal(j, i) = ISqal(j, i) * GQsfrc(j, i)
                ROsqal(j, i) = ISqal(j, i) - RMsqal(j, i)
             ELSE
@@ -909,7 +909,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (OXffg(i) >= 1)) OXfrc(i) = dayval(OXfrm(MOn, i), &
                   OXfrm(NXtmon, i), &
-                  & DAy, NDays)
+                  DAy, NDays)
             RMox(i) = IOx(i) * OXfrc(i)
             ROox(i) = IOx(i) - RMox(i)
          ELSE
@@ -927,7 +927,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             the fraction is allowed to vary throughout the year
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (NUtffg(i) >= 1)) DNufrc(i) &
-                  & = dayval(DNufrm(MOn, i), DNufrm(NXtmon, i), DAy, NDays)
+                  = dayval(DNufrm(MOn, i), DNufrm(NXtmon, i), DAy, NDays)
             RMdnut(i) = IDnut(i) * DNufrc(i)
             ROdnut(i) = IDnut(i) - RMdnut(i)
          ELSE
@@ -960,7 +960,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             the fraction is allowed to vary throughout the year
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (PLkffg(i) >= 1)) PLkfrc(i) &
-                  & = dayval(PLkfrm(MOn, i), PLkfrm(NXtmon, i), DAy, NDays)
+                  = dayval(PLkfrm(MOn, i), PLkfrm(NXtmon, i), DAy, NDays)
             RMplk(i) = IPlk(i) * PLkfrc(i)
             ROplk(i) = IPlk(i) - RMplk(i)
          ELSE
@@ -979,7 +979,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (PHffg(i) >= 1)) PHfrc(i) = dayval(PHfrm(MOn, i), &
                   PHfrm(NXtmon, i), &
-                  & DAy, NDays)
+                  DAy, NDays)
             RMph(i) = IPh(i) * PHfrc(i)
             ROph(i) = IPh(i) - RMph(i)
          ELSE
@@ -997,7 +997,7 @@ SUBROUTINE bmprac(Stivl, Width)
             !             the fraction is allowed to vary throughout the year
             !             interpolate for the daily value
             IF ((DAyfg == 1) .AND. (ACiffg(i) >= 1)) ACifrc(i) &
-                  & = dayval(ACifrm(MOn, i), ACifrm(NXtmon, i), DAy, NDays)
+                  = dayval(ACifrm(MOn, i), ACifrm(NXtmon, i), DAy, NDays)
             RMacid(i) = IAcid(i) * ACifrc(i)
             ROacid(i) = IAcid(i) - RMacid(i)
          ELSE
@@ -1746,7 +1746,7 @@ SUBROUTINE bmpprt(Unitfg, Lev, Printu, Binu)
          prflux = CNrf(i, Lev)
          IF (Printu > 0 .AND. PFlag(2) <= Lev) THEN
             WRITE(Printu, 99008)(COnid(j, i), j = 1, 5), (CQtyid(j, i), j = 1, 2), piflux, poflux, &
-                  & prflux
+                  prflux
             99008 FORMAT(4X, 5A4, " (", 2A4, ")", 5X, 3(1PG12.3))
          END IF
          IF (Binu > 0 .AND. abs(BFlag(2)) <= Lev) THEN
@@ -2325,7 +2325,7 @@ SUBROUTINE bprint
 
                !     + + + OUTPUT FORMATS + + +
                99001 FORMAT("1", //, " BMP SCENARIO NO.", i4, 15X, 20X, 5A4, 6X, "REPORT FOR", i4, &
-                     &" INTERVALS ENDING ", i4, "/", i2, "/", i2, " ", i2, ":", i2)
+                     " INTERVALS ENDING ", i4, "/", i2, "/", i2, " ", i2, ":", i2)
             END IF
             CALL bmpprt(unitfg, i2, printu, binu)
          END IF
@@ -2337,7 +2337,7 @@ SUBROUTINE bprint
                   WRITE(printu, 99002) BMpno, BMpid, (DAtim(j), j = 1, 3)
                   99002 FORMAT("1", //, " BMP SCENARIO NO.", i4, 15X, 20X, 5A4, 30X, &
                         "REPORT FOR DAY ", &
-                        & i4, "/", i2, "/", i2)
+                        i4, "/", i2, "/", i2)
                END IF
                CALL bmpprt(unitfg, i3, printu, binu)
             END IF
@@ -2348,7 +2348,7 @@ SUBROUTINE bprint
                   IF (printu > 0 .AND. BMppfg <= 4) THEN
                      WRITE(printu, 99003) BMpno, BMpid, (DAtim(j), j = 1, 2)
                      99003 FORMAT("1", //, " BMP SCENARIO NO.", i4, 15X, 20X, 5A4, 31X, &
-                           &"REPORT FOR MONTH ", i4, "/", i2)
+                           "REPORT FOR MONTH ", i4, "/", i2)
                   END IF
                   CALL bmpprt(unitfg, i4, printu, binu)
                END IF
@@ -2358,7 +2358,7 @@ SUBROUTINE bprint
                   IF (printu > 0 .AND. BMppfg <= 5) THEN
                      WRITE(printu, 99004) BMpno, BMpid, (DAtim(j), j = 1, 2)
                      99004 FORMAT("1", //, " BMP SCENARIO NO.", i4, 15X, 20X, 5A4, 16X, &
-                           &"REPORT FOR PRINTOUT YEAR ENDING ", i4, "/", i2)
+                           "REPORT FOR PRINTOUT YEAR ENDING ", i4, "/", i2)
                   END IF
                   CALL bmpprt(unitfg, i5, printu, binu)
                END IF

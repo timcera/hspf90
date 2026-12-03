@@ -1,6 +1,7 @@
 SUBROUTINE zhash(Cpath, Npath, Max, Ihash)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -89,7 +90,7 @@ SUBROUTINE zhash(Cpath, Npath, Max, Ihash)
 
             IF (MLevel >= 12) WRITE(MUnit, 99001) Max, Ihash, Cpath(1:Npath)
             99001 FORMAT(t8, "-----DSS---Debug:  Exit ZHASH;", /, t12, "Maximum Hash:", i6, &
-                  &",  Computed Hash:", i6, /, t12, "Path: ", a)
+                  ",  Computed Hash:", i6, /, t12, "Path: ", a)
             EXIT Loop_1_1
          ELSE
             ic = ichar(ct(ibyte:ibyte))

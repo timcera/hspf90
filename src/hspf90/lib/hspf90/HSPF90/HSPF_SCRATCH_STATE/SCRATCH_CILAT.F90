@@ -77,12 +77,12 @@ MODULE hspf_scratch_cilat
 
    PUBLIC :: airtfg, airtfp, airtmp, airts, asvec, bflag, bivl, bivlno, bunit, byrend, datim, day, &
          dayfg, delt, &
-         & delt60, dumgen, dumimp, dumw, dumx, dumy, dumz, ebyrfg, edayfg, eldat, emonfg, epyrfg, &
+         delt60, dumgen, dumimp, dumw, dumx, dumy, dumz, ebyrfg, edayfg, eldat, emonfg, epyrfg, &
          gatfp, gatmp, hr, &
-         & hrfg, impbfg, imppfg, iqalfg, iunits, ivl, ivl1, iwatfg, iwgfg, lapse, lsid, lsno, messu&
+         hrfg, impbfg, imppfg, iqalfg, iunits, ivl, ivl1, iwatfg, iwgfg, lapse, lsid, lsno, messu&
          , min, mon, msgfl, &
-         & nday, ndays, nxtmon, ounits, pflag, pivl, pivlno, preca, precfp, punit, pyrend, sldfg, &
+         nday, ndays, nxtmon, ounits, pflag, pivl, pivlno, preca, precfp, punit, pyrend, sldfg, &
          snowfg, spafp, &
-         & spaknd, spivl, spnund, spopno, spout, stfg, timfg, unit, uunits, yr
+         spaknd, spivl, spnund, spopno, spout, stfg, timfg, unit, uunits, yr
 
 END MODULE hspf_scratch_cilat

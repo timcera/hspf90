@@ -225,7 +225,7 @@ SUBROUTINE attdcd(Contrl, Cstat, Nbit, Caccs, Nlen, Ctype, Cform, Cmode, Cprmp, 
 
             10 WRITE(Istdot, 99001) cl, cr
             99001 FORMAT(" UNRECOGNIZED ARGUMENT: [", a2, a1, &
-                  &"] IN CALL TO ATTACH.        DEFAULT USED.)")
+                  "] IN CALL TO ATTACH.        DEFAULT USED.)")
 
             !-----------------------------------------------------------------------
             !  CONTINUE LOOP

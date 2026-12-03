@@ -133,8 +133,16 @@ END SUBROUTINE q2stib
 
 
 SUBROUTINE q2sibr(Inum, Ibas, Nrow, Brow, Ival)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         idef, &
+         flin, &
+         fti, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -344,8 +352,16 @@ END SUBROUTINE q2gtib
 
 
 SUBROUTINE q2gibr(Inum, Ibas, Nrow, Brow, Ival)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         flin, &
+         fti, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntxt, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -575,9 +591,16 @@ END SUBROUTINE q2strb
 
 
 SUBROUTINE q2srbr(Rnum, Rbas, Nrow, Brow, Rval)
-   USE hspf_numeric_constant_state
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         flin, &
+         rdef, &
+         ftr, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -789,8 +812,16 @@ END SUBROUTINE q2gtrb
 
 
 SUBROUTINE q2grbr(Rnum, Rbas, Nrow, Brow, Rval)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         flin, &
+         ftr, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntxt, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -988,9 +1019,16 @@ END SUBROUTINE q2stdb
 SUBROUTINE q2sdbr(Dnum, Dbas, Nrow, Brow, Dval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_numeric_constant_state
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         flin, &
+         ddef, &
+         ftd, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1167,8 +1205,16 @@ END SUBROUTINE q2gtdb
 
 SUBROUTINE q2gdbr(Dnum, Dbas, Nrow, Brow, Dval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         flin, &
+         ftd, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntxt, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1401,8 +1447,19 @@ END SUBROUTINE q2scob
 
 
 SUBROUTINE q2scox(Cnum, Cbas, Nrow, Brow, Cval)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         cdef, &
+         flin, &
+         fdval, &
+         ftc, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: mxrsln, &
+         zdtyp, &
+         rspstr, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1482,7 +1539,7 @@ SUBROUTINE q2scox(Cnum, Cbas, Nrow, Brow, Cval)
                IF (Cval(tbscnt, ibsrow)/=0 .AND. FDval(lfld)/=0) THEN
                   !                 character with valids and current value exists, put in menu
                   CALL zchrch(FLen(lfld), FDval(lfld), Cval(tbscnt, ibsrow), lmxrsl, RSpstr, &
-                        & ZMntx1(SCol(lfld), llin))
+                        ZMntx1(SCol(lfld), llin))
                ELSE IF (FDval(lfld)/=0) THEN
                   !                 character with valids, no value, use 'none'
                   IF (FLen(lfld) < 4) THEN
@@ -1697,8 +1754,18 @@ END SUBROUTINE q2sctb
 
 
 SUBROUTINE q2sctx(Cnum, Clen, Tlen, Cbas, Nrow, Brow, Ctxt)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         ccnt, &
+         flin, &
+         fdval, &
+         ftc, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         rspstr, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1935,8 +2002,18 @@ END SUBROUTINE q2gcob
 
 
 SUBROUTINE q2gcox(Cnum, Cbas, Nrow, Brow, Cval)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         ccnt, &
+         flin, &
+         fdval, &
+         ftc, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         rspstr, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2010,7 +2087,7 @@ SUBROUTINE q2gcox(Cnum, Cbas, Nrow, Brow, Cval)
                   CALL wmspis(FDval(lfld), ipos, ilen)
                   CALL lftstr(FLen(lfld), ZMntx1(SCol(lfld), llin))
                   Cval(tbscnt, ibsrow) = zchkst(FLen(lfld), CCnt(lfld), ZMntx1(SCol(lfld), llin), &
-                        & RSpstr(ipos))
+                        RSpstr(ipos))
                ELSE
                   !                 character without valids, no order value
                   Cval(tbscnt, ibsrow) = 0
@@ -2220,8 +2297,14 @@ END SUBROUTINE q2gctb
 
 
 SUBROUTINE q2gctx(Cnum, Clen, Tlen, Cbas, Nrow, Brow, Ctxt)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         nmhdrw, &
+         flin, &
+         ftc, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2319,8 +2402,10 @@ SUBROUTINE qsetop(Opcnt, Oplen, Mxsel, Mnsel, Opval)
          hidval, &
          hidtfl, &
          hidflg
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flin
+   USE hspf_zcntrl_state, ONLY: zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2564,7 +2649,7 @@ END SUBROUTINE flseti
 
 
 SUBROUTINE flsetr(Rdef, Flen, Rval, Fldstr)
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: r0min
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2635,7 +2720,7 @@ END SUBROUTINE flsetr
 SUBROUTINE flsetd(Ddef, Flen, Dval, Fldstr)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: d0min
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2866,8 +2951,15 @@ END SUBROUTINE q2sfnb
 
 
 SUBROUTINE q2sfnx(Fnum, Fbas, Nrow, Brow, Flname)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         flin, &
+         ftf, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntxt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3046,8 +3138,10 @@ END SUBROUTINE q2gtfb
 
 
 SUBROUTINE q2gfbr(Fnum, Fbas, Nrow, Brow, Filun)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         zfilun, &
+         ftf, &
+         ftyp
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3123,8 +3217,27 @@ END SUBROUTINE q2gfbr
 
 SUBROUTINE qstbfb(Tlen, Nrow, Brow, Tbuff)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: &
+         nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         idef, &
+         cdef, &
+         apos, &
+         flin, &
+         fdval, &
+         rdef, &
+         ddef, &
+         ftc, &
+         fti, &
+         ftr, &
+         ftd, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: mxrsln, &
+         zdtyp, &
+         rspstr, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3233,8 +3346,14 @@ END SUBROUTINE qstbfb
 
 
 SUBROUTINE qgtbfb(Tlen, Nrow, Brow, Tbuff)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         flin, &
+         blnk
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

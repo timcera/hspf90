@@ -79,7 +79,7 @@ SUBROUTINE zfilst(Ifltab)
 
    WRITE(MUnit, 99003) cscrat(1:nname), cd, cv, Ifltab(KNrecs), pointu
    99003 FORMAT(t5, "DSS File ", a, ";   Created on ", a, ";   DSS Version ", a, /, t5, &
-         &"Number of Records:", i6, ";", t37, "Pointer Utilization:", f6.2)
+         "Number of Records:", i6, ";", t37, "Pointer Utilization:", f6.2)
 
    WRITE(MUnit, 99004) bytesk, deads
    99004 FORMAT(t5, "File Size:", f9.1, " Kilobytes;", t37, "Percent Inactive Space: ", f5.2)
@@ -92,7 +92,7 @@ SUBROUTINE zfilst(Ifltab)
 
    WRITE(MUnit, 99005) Ifltab(KHash), cscrat(1:18), Ifltab(KBnblk), Ifltab(KBnsiz)
    99005 FORMAT(t5, "Max Hash Code:", i5, ";", t37, a, /, t5, "Numb Bins per Block:", i4, ";", t37,&
-         &"Size of Bin:", i5, " words")
+         "Size of Bin:", i5, " words")
 
    IF (Ifltab(KHused) > 0) THEN
       asrch = real(Ifltab(KNrecs)) / real(Ifltab(KHused))
@@ -100,11 +100,11 @@ SUBROUTINE zfilst(Ifltab)
       asrch = 0.0
    END IF
    WRITE(MUnit, 99006) Ifltab(KBins), Ifltab(KBover), Ifltab(KHused), Ifltab(KMaxph), asrch, &
-         & Ifltab(KMaxhc)
+         Ifltab(KMaxhc)
    99006 FORMAT(t5, "Bins Used:", i7, ";", t37, "Overflow Bins:", i7, /, t5, "Hash Codes Used:", i6&
          , &
-         &";", t37, "Max Paths for one Hash Code:", i5, /, t5, &
-         &"Average Number of Paths to search:", f6.1, ";    (Max Hash Code:", i5, ")")
+         ";", t37, "Max Paths for one Hash Code:", i5, /, t5, &
+         "Average Number of Paths to search:", f6.1, ";    (Max Hash Code:", i5, ")")
 
    CALL chrfil(cscrat(1:66), "-")
    WRITE(MUnit, 99002) cscrat(1:66)

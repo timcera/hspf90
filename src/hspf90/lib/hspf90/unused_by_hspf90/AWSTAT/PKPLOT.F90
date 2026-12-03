@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE frqplg(Headng, Npkplt, Pklog, Syspp, Wrcpp, Weiba, Nplot, Sysrfc, Wrcfc, Fcxpg, Hstflg, &
-      & Noclim, Climl, Climu)
+      Noclim, Climl, Climu)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXPK.INC'
    !
@@ -34,13 +34,13 @@ SUBROUTINE frqplg(Headng, Npkplt, Pklog, Syspp, Wrcpp, Weiba, Nplot, Sysrfc, Wrc
    INTEGER, DIMENSION(MXCV), SAVE :: bvflg, color, pattrn
    CHARACTER(32), SAVE :: c1, c2, c3
    INTEGER :: cmptyp, cpr, i, iclos, idx, iwait, j, just, kntcv, lenobs, loc, lst, nchr, ncrv, &
-         & nplot1, nplot2, nvar, olen, retcod, wsid, xtyp
+         nplot1, nplot2, nvar, olen, retcod, wsid, xtyp
    CHARACTER(1), DIMENSION(120) :: ctxt
    INTEGER, DIMENSION(MXCV) :: ctype, lntyp, symbl
    CHARACTER(33), SAVE :: cw
    REAL :: fxt, fyt, pmax, pmin, sizel, xlen, xpage, xphys, ylen, ypage, yphys
    INTEGER, SAVE :: l1, l10, l11, l12, l15, l2, l20, l21, l240, l3, l32, l33, l4, l40, l5, l50, &
-         & l6, l7, l8, l80, l9
+         l6, l7, l8, l80, l9
    CHARACTER(1), DIMENSION(20, MXCV) :: lbc
    CHARACTER(1), DIMENSION(160), SAVE :: lbv
    REAL, DIMENSION(2) :: loclgd
@@ -56,7 +56,7 @@ SUBROUTINE frqplg(Headng, Npkplt, Pklog, Syspp, Wrcpp, Weiba, Nplot, Sysrfc, Wrc
    INTEGER, DIMENSION(2) :: ytyp
    REAL, DIMENSION(MXPK) :: yx
    EXTERNAL anprgt, cvarar, decchr, gpcurv, gpdata, gplabl, gplbxb, gpledg, gpncrv, gpscle, &
-         & gpsize, gptext, gpvar, gpwcxy, lftstr, pdnplt, pltone, pstupw, scalit, zipc
+         gpsize, gptext, gpvar, gpwcxy, lftstr, pdnplt, pltone, pstupw, scalit, zipc
    !
    ! End of declarations
    !

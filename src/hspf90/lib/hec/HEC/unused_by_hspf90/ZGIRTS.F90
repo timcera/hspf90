@@ -1,5 +1,5 @@
 SUBROUTINE zgirts(Ifltab, Cpath, Npath, Juls, Istime, Jule, Ietime, Ibuff, Kbuff, Idum, Ndum, &
-      & Kvals, Dates, Values, Nvals, Bdate, Cunits, Ctype, Istat)
+      Kvals, Dates, Values, Nvals, Bdate, Cunits, Ctype, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
@@ -54,7 +54,7 @@ SUBROUTINE zgirts(Ifltab, Cpath, Npath, Juls, Istime, Jule, Ietime, Ibuff, Kbuff
    Istat = 0
 
    CALL zritsx(Ifltab, Cpath(1:Npath), Juls, Istime, Jule, Ietime, Dates, Values, Kvals, Nvals, &
-         & ibdate, jqual, .FALSE., lqual, Cunits, Ctype, iuhead, 0, Ndum, inflag, Istat)
+         ibdate, jqual, .FALSE., lqual, Cunits, Ctype, iuhead, 0, Ndum, inflag, Istat)
 
    Bdate = ibdate
    CALL zmin2r(Dates, Dates, 0.0, Nvals)

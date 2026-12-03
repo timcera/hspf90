@@ -1,8 +1,8 @@
 !
 
 SUBROUTINE qdtmpl(Window, Arhlog, Mnltzo, Arpcsc, Nvar, Which, Npts, Ntype, Bufmax, Yx, Date, Ts, &
-      & Tu, Dtype, Typind, Lntyp, Color, Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl, &
-      & Cmptyp)
+      Tu, Dtype, Typind, Lntyp, Color, Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl, &
+      Cmptyp)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
@@ -48,7 +48,7 @@ SUBROUTINE qdtmpl(Window, Arhlog, Mnltzo, Arpcsc, Nvar, Which, Npts, Ntype, Bufm
    REAL, DIMENSION(4) :: plmn, plmx
    REAL, SAVE :: sizel, xphys, yphys
    EXTERNAL gpcurv, gpdatr, gplabl, gpncrv, gpscle, gpsize, gptime, gpvar, gpwctm, gpxlen, hvxlin, &
-         & pdnplt, pltone, pstupw, scalit, timadd, zipi
+         pdnplt, pltone, pstupw, scalit, timadd, zipi
    !
    ! End of declarations
    !
@@ -369,7 +369,7 @@ END SUBROUTINE qdtmpl
 
 
 SUBROUTINE qdfdpl(Iplt, Arhlog, Window, Npts, Bufmax, Ntype, Ncrv, Typind, Color, Lntyp, Clab, &
-      & Xlab, Yllab, Yrlab, Titl, Devtyp, Devcod, Cmptyp, Yx)
+      Xlab, Yllab, Yrlab, Titl, Devtyp, Devcod, Cmptyp, Yx)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
@@ -403,7 +403,7 @@ SUBROUTINE qdfdpl(Iplt, Arhlog, Window, Npts, Bufmax, Ntype, Ncrv, Typind, Color
    REAL :: c, clog, cr, lmax, lmin, r, xlen, xpage, ylen, ypage
    REAL, DIMENSION(35) :: class, cpcta, suma
    INTEGER :: cnuma, gxtyp, i, i1, iclos, iexp, ii, indx, ipos, iwait, j, l, n, nci, ncim1, nvar, &
-         & retcod, tnum
+         retcod, tnum
    INTEGER, DIMENSION(TSMAX) :: cnumb, gcolor, gctyp, glntyp, gpatrn, gsymbl, gtranf, which
    REAL, DIMENSION(TSMAX, 35) :: cpctb, sumb
    REAL, EXTERNAL :: gausex
@@ -416,7 +416,7 @@ SUBROUTINE qdfdpl(Iplt, Arhlog, Window, Npts, Bufmax, Ntype, Ncrv, Typind, Color
    CHARACTER(1), DIMENSION(20, TSMAX) :: olab
    REAL, DIMENSION(4) :: plmn, plmx
    EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy, gpxlen, pdnplt, &
-         & pltone, pstupw, scalit, zipc, zipi, zipr
+         pltone, pstupw, scalit, zipc, zipi, zipr
    !
    ! End of declarations
    !
@@ -876,7 +876,7 @@ END SUBROUTINE layplt
 
 
 SUBROUTINE qdxypt(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Yllab, Yrlab, Titl, &
-      & Devtyp, Devcod, Gsymbl, Gcolor, Glntyp, Cmptyp)
+      Devtyp, Devcod, Gsymbl, Gcolor, Glntyp, Cmptyp)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
@@ -914,7 +914,7 @@ SUBROUTINE qdxypt(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Ylla
    REAL, DIMENSION(4) :: plmn, plmx
    REAL :: xmax, xmin, ymax, ymin
    EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy, pdnplt, pltone, &
-         & pstupw, scalit, zipc, zipi
+         pstupw, scalit, zipc, zipi
    !
    ! End of declarations
    !
@@ -954,7 +954,7 @@ SUBROUTINE qdxypt(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Ylla
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA sizel, xpage, ypage, xphys, yphys, xlen, ylen, alen/0.12, 10.0, 8.0, 2.5, 1.5, 5.0, 5.0, &
-         & 0.0/
+         0.0/
    DATA blnk/" "/
 
    !     + + + END SPECIFICATIONS + + +
@@ -1089,8 +1089,8 @@ END SUBROUTINE qdxypt
 
 
 SUBROUTINE qdbrpl(Window, Arhlog, Mnltzo, Arpcsc, Nvar, Which, Npts, Ntype, Bufmax, Yx, Date, Ts, &
-      & Tu, Dtype, Typind, Lntyp, Color, Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl, &
-      & Cmptyp)
+      Tu, Dtype, Typind, Lntyp, Color, Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl, &
+      Cmptyp)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
@@ -1131,14 +1131,14 @@ SUBROUTINE qdbrpl(Window, Arhlog, Mnltzo, Arpcsc, Nvar, Which, Npts, Ntype, Bufm
    INTEGER, DIMENSION(3) :: gtics
    REAL, DIMENSION(TSMAX) :: gvmax, gvmin
    INTEGER :: gxtyp, i, iclos, iflg1, iflg2, iflg3, iwait, j, lftrt, lnpts, loc, maxy, miny, n, &
-         & ncrv, retcod
+         ncrv, retcod
    INTEGER, DIMENSION(2) :: gytyp
    INTEGER, SAVE :: l0, l1, l4
    REAL, DIMENSION(4) :: plmn, plmx
    REAL, SAVE :: sizel, xphys, yphys
    EXTERNAL araxis, auxaxe, gpcurv, gpdatr, gplabl, gpncrv, gpscle, gpsize, gptime, gpvar, gpwctm, &
-         & gpxlen, gschh, gsfaci, gsln, gsplci, gspmci, gstxci, gstxp, legndc, matchl, pdnplt, &
-         & pltitl, pstupw, rhtbdr, scalit, timadd, tmaxis, tmcrvm, zipi
+         gpxlen, gschh, gsfaci, gsln, gsplci, gspmci, gstxci, gstxp, legndc, matchl, pdnplt, &
+         pltitl, pstupw, rhtbdr, scalit, timadd, tmaxis, tmcrvm, zipi
    !
    ! End of declarations
    !
@@ -1469,7 +1469,7 @@ END SUBROUTINE qdbrpl
 
 
 SUBROUTINE qdxyrg(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Yllab, Yrlab, Titl, &
-      & Devtyp, Devcod, Gsymbl, Gcolor, Cmptyp, Acoef, Bcoef, Rsquar)
+      Devtyp, Devcod, Gsymbl, Gcolor, Cmptyp, Acoef, Bcoef, Rsquar)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
@@ -1512,7 +1512,7 @@ SUBROUTINE qdxyrg(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Ylla
    REAL, DIMENSION(4) :: plmn, plmx
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL addtxt, cvarar, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpsize, gpvar, gpwcxy, &
-         & pdnplt, pltone, pstupw, scalit, zipc, zipi
+         pdnplt, pltone, pstupw, scalit, zipc, zipi
    !
    ! End of declarations
    !
@@ -1556,7 +1556,7 @@ SUBROUTINE qdxyrg(Iplt, Arhlog, Window, Npts, Nvar, Bufmax, Yx, Clab, Xlab, Ylla
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA sizel, xpage, ypage, xphys, yphys, xlen, ylen, alen/0.12, 10.0, 8.0, 2.5, 1.5, 5.0, 5.0, &
-         & 0.0/
+         0.0/
    DATA blnk/" "/
 
    !     + + + END SPECIFICATIONS + + +
@@ -1775,7 +1775,7 @@ END SUBROUTINE qdxyrg
 
 
 SUBROUTINE qtfrpl(Ndsn, Arhlog, Window, Ilh, Cmptyp, Glb, Cy, Cx, Gtitl, Lcolor, Nzi, Ccpa, C, Sz, &
-      & Se, X, N)
+      Se, X, N)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PTSMAX.INC'
    !
@@ -1811,14 +1811,14 @@ SUBROUTINE qtfrpl(Ndsn, Arhlog, Window, Ilh, Cmptyp, Glb, Cy, Cx, Gtitl, Lcolor,
    REAL, SAVE :: gsizel, gxlen, gxpage, gxphys, gylen, gypage, gyphys, r0
    INTEGER, DIMENSION(2 * TSMAX) :: gtran, which
    INTEGER :: i, iclos, idsn, iimax, iimin, imax, imin, ipos, iwait, j, k, len, lx, np, nzp, &
-         & retcod
+         retcod
    INTEGER, SAVE :: i80
    INTEGER, DIMENSION(2) :: ll
    REAL, DIMENSION(120) :: tmp
    REAL, DIMENSION(2 * TSMAX) :: vmax, vmin
    REAL :: xmax, xmin, ymax, ymin, z
    EXTERNAL gpcurv, gpdatr, gplabl, gplbxb, gpledg, gpncrv, gpscle, gpsize, gpvar, gpwcxy, pdnplt, &
-         & pltone, pstupw, scalit, zipc
+         pltone, pstupw, scalit, zipc
    !
    ! End of declarations
    !

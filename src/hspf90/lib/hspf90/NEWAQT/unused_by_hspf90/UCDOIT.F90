@@ -17,8 +17,8 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
    CHARACTER(20) :: chstr
    CHARACTER(1), DIMENSION(20) :: chstr1
    INTEGER :: clen, cont, copcnt, dsn, ecount, endsav, erec, exttar, fstart, i, i0, i1, i12, i8, &
-         & icnt, id, ifound, im1, im2, initfg, itmp, j, k, kcnt, key, key1, key2, kgrp, m, &
-         & mlend, mlrec, operno, pcnt, prerec, retcod, sclu, sgrp, srec, tmpdsn, tmpkey, typrec
+         icnt, id, ifound, im1, im2, initfg, itmp, j, k, kcnt, key, key1, key2, kgrp, m, &
+         mlend, mlrec, operno, pcnt, prerec, retcod, sclu, sgrp, srec, tmpdsn, tmpkey, typrec
    CHARACTER(1), DIMENSION(8) :: cscen1
    INTEGER, DIMENSION(1) :: kwddim, kwdtyp
    CHARACTER(1), DIMENSION(12) :: kwdlib, tnmbuf
@@ -28,7 +28,7 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
    CHARACTER(12) :: tname
    CHARACTER(80) :: txt
    EXTERNAL addblb, addtab, cvarar, deluci, dmpkey, getse, getuci, iniuci, keyuci, putglo, putkwd, &
-         & putnxt, putuci, rchord, repuci, wmsgtt, wrftab
+         putnxt, putuci, rchord, repuci, wmsgtt, wrftab
    !
    ! End of declarations
    !
@@ -323,12 +323,12 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
                      pcnt = pcnt + 1
                      WRITE(txt, 99017) tmpdsn, chr4, (j * 100) + pcnt
                      99017 FORMAT("WDM  ", i5, 1X, a4, "     ENGL                   PERLND ", i3, &
-                           &"     EXTNL  PREC")
+                           "     EXTNL  PREC")
                   ELSE
                      icnt = icnt + 1
                      WRITE(txt, 99018) tmpdsn, chr4, (j * 100) + icnt
                      99018 FORMAT("WDM  ", i5, 1X, a4, "     ENGL                   IMPLND ", i3, &
-                           &"     EXTNL  PREC")
+                           "     EXTNL  PREC")
                   END IF
                   CALL putnxt(i0, txt, key)
                END DO
@@ -359,12 +359,12 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
                      pcnt = pcnt + 1
                      WRITE(txt, 99021) tmpdsn, (j * 100) + pcnt
                      99021 FORMAT("WDM  ", i5, " EVAP     ENGL          0.75DIV  PERLND ", i3, &
-                           &"     EXTNL  PETINP")
+                           "     EXTNL  PETINP")
                   ELSE
                      icnt = icnt + 1
                      WRITE(txt, 99022) tmpdsn, (j * 100) + icnt
                      99022 FORMAT("WDM  ", i5, " EVAP     ENGL          0.75DIV  IMPLND ", i3, &
-                           &"     EXTNL  PETINP")
+                           "     EXTNL  PETINP")
                   END IF
                   CALL putnxt(i0, txt, key)
                END DO
@@ -378,7 +378,7 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
          DO i = 1, NUmext
             WRITE(txt, 99019) EXtsrc(i, 1), EXtsrc(i, 2)
             99019 FORMAT("WDM  ", i5, " FLOW     ENGL      1.983471DIV  RCHRES ", i3, &
-                  &"     EXTNL  IVOL")
+                  "     EXTNL  IVOL")
             CALL putnxt(i0, txt, key)
          END DO
       END IF
@@ -403,7 +403,7 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
             rdif = 1.983471 * LArea(i) / AReain(dsn)
             WRITE(txt, 99020) DSnin(dsn), rdif, i
             99020 FORMAT("WDM  ", i5, " FLOW     ENGL    ", f10.6, "DIV  RCHRES ", i3, &
-                  &"     EXTNL  IVOL")
+                  "     EXTNL  IVOL")
             CALL putnxt(i0, txt, key)
          END DO
       END IF
@@ -583,7 +583,7 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
             !           MFACT = 12/TAREA
             WRITE(txt, 99008) k, mfact, RChdsn(k, 1)
             99008 FORMAT("RCHRES ", i3, " HYDR   RO       ", f10.7, " SUM  WDM   ", i4, &
-                  &" FLOW     ENGL AGGR REPL")
+                  " FLOW     ENGL AGGR REPL")
             CALL putnxt(i0, txt, key)
          END IF
       END DO
@@ -601,36 +601,36 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
                mfact = 12 / UParea(k)
                WRITE(txt, 99009) k, mfact, RChdsn(k, 2)
                99009 FORMAT("RCHRES ", i3, " ROFLOW ROVOL  1  ", g10.4, "     WDM   ", i4, &
-                     &" SIMQ     ENGL AGGR REPL")
+                     " SIMQ     ENGL AGGR REPL")
                CALL putnxt(i0, txt, key)
                mfact = 1 / UParea(k)
                WRITE(txt, 99010) copcnt, mfact, RChdsn(k, 3)
                99010 FORMAT("COPY   ", i3, " OUTPUT MEAN   1  ", g10.4, "     WDM   ", i4, &
-                     &" SURO     ENGL AGGR REPL")
+                     " SURO     ENGL AGGR REPL")
                CALL putnxt(i0, txt, key)
                WRITE(txt, 99011) copcnt, mfact, RChdsn(k, 4)
                99011 FORMAT("COPY   ", i3, " OUTPUT MEAN   2  ", g10.4, "     WDM   ", i4, &
-                     &" IFWO     ENGL AGGR REPL")
+                     " IFWO     ENGL AGGR REPL")
                CALL putnxt(i0, txt, key)
                WRITE(txt, 99012) copcnt, mfact, RChdsn(k, 5)
                99012 FORMAT("COPY   ", i3, " OUTPUT MEAN   3  ", g10.4, "     WDM   ", i4, &
-                     &" AGWO     ENGL AGGR REPL")
+                     " AGWO     ENGL AGGR REPL")
                CALL putnxt(i0, txt, key)
                WRITE(txt, 99013) copcnt, mfact, RChdsn(k, 6)
                99013 FORMAT("COPY   ", i3, " OUTPUT MEAN   4  ", g10.4, "     WDM   ", i4, &
-                     &" PETX     ENGL AGGR REPL")
+                     " PETX     ENGL AGGR REPL")
                CALL putnxt(i0, txt, key)
                WRITE(txt, 99014) copcnt, mfact, RChdsn(k, 7)
                99014 FORMAT("COPY   ", i3, " OUTPUT MEAN   5  ", g10.4, "     WDM   ", i4, &
-                     &" SAET     ENGL AGGR REPL")
+                     " SAET     ENGL AGGR REPL")
                CALL putnxt(i0, txt, key)
                WRITE(txt, 99015) copcnt, mfact, RChdsn(k, 8)
                99015 FORMAT("COPY   ", i3, " OUTPUT MEAN   6  ", g10.4, "AVER WDM   ", i4, &
-                     &" UZSX     ENGL AGGR REPL")
+                     " UZSX     ENGL AGGR REPL")
                CALL putnxt(i0, txt, key)
                WRITE(txt, 99016) copcnt, mfact, RChdsn(k, 9)
                99016 FORMAT("COPY   ", i3, " OUTPUT MEAN   7  ", g10.4, "AVER WDM   ", i4, &
-                     &" LZSX     ENGL AGGR REPL")
+                     " LZSX     ENGL AGGR REPL")
                CALL putnxt(i0, txt, key)
             END IF
          END DO
@@ -696,13 +696,13 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
                   CALL getuci(im1, key1, txt)
                   CALL getuci(im1, key1, txt)
                   txt = "IMPLND     IWATER SURO                     COPY  " // &
-                        &"         INPUT  MEAN   1"
+                        "         INPUT  MEAN   1"
                   CALL putnxt(i0, txt, key1)
                   txt = "IMPLND     IWATER PET                      COPY  " // &
-                        &"         INPUT  MEAN   5"
+                        "         INPUT  MEAN   5"
                   CALL putnxt(i0, txt, key1)
                   txt = "IMPLND     IWATER IMPEV                    COPY  " // &
-                        &"         INPUT  MEAN   6"
+                        "         INPUT  MEAN   6"
                   CALL putuci(txt, i0, key1)
                END IF
                IF (pcnt > 0) THEN
@@ -720,25 +720,25 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
                   CALL getuci(im1, key1, txt)
                   CALL getuci(im1, key1, txt)
                   txt = "PERLND     PWATER SURO                     COPY  " // &
-                        &"         INPUT  MEAN   1"
+                        "         INPUT  MEAN   1"
                   CALL putnxt(i0, txt, key1)
                   txt = "PERLND     PWATER IFWO                     COPY  " // &
-                        &"         INPUT  MEAN   2"
+                        "         INPUT  MEAN   2"
                   CALL putnxt(i0, txt, key1)
                   txt = "PERLND     PWATER AGWO                     COPY  " // &
-                        &"         INPUT  MEAN   3"
+                        "         INPUT  MEAN   3"
                   CALL putnxt(i0, txt, key1)
                   txt = "PERLND     PWATER PET                      COPY  " // &
-                        &"         INPUT  MEAN   4"
+                        "         INPUT  MEAN   4"
                   CALL putnxt(i0, txt, key1)
                   txt = "PERLND     PWATER TAET                     COPY  " // &
-                        &"         INPUT  MEAN   5"
+                        "         INPUT  MEAN   5"
                   CALL putnxt(i0, txt, key1)
                   txt = "PERLND     PWATER UZS                      COPY  " // &
-                        &"         INPUT  MEAN   6"
+                        "         INPUT  MEAN   6"
                   CALL putnxt(i0, txt, key1)
                   txt = "PERLND     PWATER LZS                      COPY  " // &
-                        &"         INPUT  MEAN   7"
+                        "         INPUT  MEAN   7"
                   CALL putuci(txt, i0, key1)
                END IF
                EXIT Loop_1_4
@@ -762,7 +762,7 @@ SUBROUTINE ucimak(Messfl, Messu, Expfg)
    CALL deluci(srec)
    !     create ftables
    CALL wrftab(MXRCH, MAXRAT, MAXROW, UParea, ARea, NUmrat, i0, fstart, FTabno, NUmrow, NReach, &
-         & LEn, RAt)
+         LEn, RAt)
 
    !     put blank line
    txt = " "
@@ -935,10 +935,10 @@ SUBROUTINE addtab(Messfl, Operno, Kgrp)
                   99002 FORMAT(2X, i3, 5X, a12, "            1    1    1    1    0    0")
                ELSE IF (Kgrp == 11) THEN
                   WRITE(txt, 99008) (j * 100) + cnt, FOrest(i, j), LZsn(i, j), INfilt(i, j), &
-                        & LSur(i, j), SLsur(i, j), KVary(i, j), AGwrc(i, j)
+                        LSur(i, j), SLsur(i, j), KVary(i, j), AGwrc(i, j)
                ELSE IF (Kgrp == 13) THEN
                   WRITE(txt, 99008) (j * 100) + cnt, CEpsc(i, j), UZsn(i, j), NSur(i, j), &
-                        & INtfw(i, j), IRc(i, j), LZetp(i, j)
+                        INtfw(i, j), IRc(i, j), LZetp(i, j)
                END IF
                IF (cnt == 1 .AND. j == 1) THEN
                   CALL repuci(key, txt)
@@ -955,7 +955,7 @@ SUBROUTINE addtab(Messfl, Operno, Kgrp)
                   99004 FORMAT(2X, i3, 5X, a12, "            1    1    1    0    0")
                ELSE IF (Kgrp == 11) THEN
                   WRITE(txt, 99008) (j * 100) + cnt, LSur(i, j), SLsur(i, j), NSur(i, j), &
-                        & REtsc(i, j)
+                        REtsc(i, j)
                END IF
                IF (cnt == 1 .AND. j == 1) THEN
                   CALL repuci(key, txt)
@@ -1108,8 +1108,8 @@ END SUBROUTINE putnxt
 
 
 SUBROUTINE simnet(Mxrch, Mxlu, Nlandu, Dbglev, Crank, Clarge, Csmall, Arealr, Onr, Onr2r, Ocon, &
-      & Oname, Olarea, Otarea, Snr, Snr2r, Scon, Sname, Slarea, Starea, Slaa, Staa, &
-      & Otaa, Xid, Xdown, Xup, Xrank, Retcod)
+      Oname, Olarea, Otarea, Snr, Snr2r, Scon, Sname, Slarea, Starea, Slaa, Staa, &
+      Otaa, Xid, Xdown, Xup, Xrank, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1150,7 +1150,7 @@ SUBROUTINE simnet(Mxrch, Mxlu, Nlandu, Dbglev, Crank, Clarge, Csmall, Arealr, On
    CHARACTER(1), DIMENSION(12) :: ctemp
    CHARACTER(12) :: ctmp12
    INTEGER :: donefg, i, idend, idown, itemp, j, jlen, k, l, named, newnum, nord, ntarg, nup, &
-         & outlet, rcurr, rdn, rup, tmpdn, tmpup
+         outlet, rcurr, rdn, rup, tmpdn, tmpup
    INTEGER, DIMENSION(10) :: ndn
    INTEGER, DIMENSION(2, 10) :: rcup
    EXTERNAL carvar, intchr, zipi, zipr
@@ -1773,7 +1773,7 @@ SUBROUTINE exsmak
    REAL, DIMENSION(MXSITE) :: barea
    CHARACTER(1) :: blnk
    INTEGER :: bufmax, cursit, datcnt, dcnvfg, dtran, i, i0, i1, i12, i64, k, nanal, nsite, nstats, &
-         & nvals, nwdm, odsn, outfl, outlet, qflag, retcod, saind, salen, ts, tu, uncald
+         nvals, nwdm, odsn, outfl, outlet, qflag, retcod, saind, salen, ts, tu, uncald
    CHARACTER(8), DIMENSION(MXCAL * MXSITE) :: calinm, sitenm
    INTEGER, DIMENSION(6) :: enddt, start
    INTEGER, DIMENSION(6, MXSTRM) :: enstrm, ststrm
@@ -1801,7 +1801,7 @@ SUBROUTINE exsmak
    INTEGER, DIMENSION(MXSITE) :: statdn
    REAL, DIMENSION(1000) :: yx
    EXTERNAL carvar, cmstrm, cvarar, exsnew, hsxini, hsxput, timdif, tsbget, tsbtim, tsbwds, &
-         & wdbsgc, winini, zipc, zipi
+         wdbsgc, winini, zipc, zipi
    !
    ! End of declarations
    !
@@ -1908,7 +1908,7 @@ SUBROUTINE exsmak
    IF (nvals > bufmax) nvals = bufmax
    !       need at least 100 values to search for storms
    IF (nvals >= 100 .AND. retcod >= 0) CALL cmstrm(start, enddt, MXSTRM, MXSTRM, fstrm, bufmax, yx,&
-         & ts, tu, nvals, indx, datcnt, ststrm, enstrm, rdum1, rdum2, rdum3)
+         ts, tu, nvals, indx, datcnt, ststrm, enstrm, rdum1, rdum2, rdum3)
    IF (datcnt == 0) THEN
       !       no storm dates found
       datcnt = 1
@@ -1947,10 +1947,10 @@ SUBROUTINE exsmak
    END IF
    !     write out exs file
    CALL hsxput(outfl, MXSEN, MXCOV, MXLINE, MXCAL, MXSITE, MXSTRM, i1, plclr, plntyp, psymbl, &
-         & ppatrn, arhlog, mapcov, rlat, rlng, ucipth, ivar, rparm1, rparm2, rderr, varcnt, &
-         & uncald, rchnge, rerror, ipctfg, isubjc, rertrm, nstats, stat1, sitenm, calinm, &
-         & barea, nsite, cursit, datcnt, nwdm, dcnvfg, ststrm, enstrm, statdn, sitnam, pltpre, &
-         & lwdid, WDmnam, CScen, nanal, adsn, retcod)
+         ppatrn, arhlog, mapcov, rlat, rlng, ucipth, ivar, rparm1, rparm2, rderr, varcnt, &
+         uncald, rchnge, rerror, ipctfg, isubjc, rertrm, nstats, stat1, sitenm, calinm, &
+         barea, nsite, cursit, datcnt, nwdm, dcnvfg, ststrm, enstrm, statdn, sitnam, pltpre, &
+         lwdid, WDmnam, CScen, nanal, adsn, retcod)
 
    !     close file
    CLOSE(UNIT = outfl)
@@ -1959,7 +1959,7 @@ END SUBROUTINE exsmak
 
 
 SUBROUTINE giswrt(Mxr, Mxlu, Newid, Nr, Nlu, Xlarea, Xname, Xdown, Xup, Xncon, Xrconn, Funrch, &
-      & Funare, Funcon)
+      Funare, Funcon)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTS.INC'
    INCLUDE 'CGISIN.INC'
@@ -2033,8 +2033,8 @@ SUBROUTINE giswrt(Mxr, Mxlu, Newid, Nr, Nlu, Xlarea, Xname, Xdown, Xup, Xncon, X
          END IF
       END DO
       WRITE(file, 99002) Xname(i), RChmet(Xdown(i)), tlen, tdelth, UPelev(Xup(i)), &
-            & DNelev(Xdown(i)), UPlat(Xup(i)), UPlon(Xup(i)), DNlat(Xdown(i)), &
-            & DNlon(Xdown(i))
+            DNelev(Xdown(i)), UPlat(Xup(i)), UPlon(Xup(i)), DNlat(Xdown(i)), &
+            DNlon(Xdown(i))
       99002 FORMAT(a12, 3X, i5, 2F10.3, 2F10.2, 4F10.5)
    END DO
 

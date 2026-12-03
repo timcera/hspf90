@@ -150,7 +150,7 @@ SUBROUTINE pnitr
 
    !  + + + EXTERNALS + + +
    EXTERNAL cyldpm, firstp, itable, mdatbl, omsg, omsti, omstr, plntpm, rtable, soldat, storge, &
-         & svalp, zipr
+         svalp, zipr
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -282,7 +282,7 @@ SUBROUTINE pnitr
       i2a = 101
       i2b = 102
       CALL plntpm(MEssu, VNutfg, i2a, UUnits, DElt60, OUtlev, i2b, KPln, SKplnm, UKplnm, LKplnm, &
-            & AKplnm)
+            AKplnm)
    ELSE IF (NUptfg == 1) THEN
       !       get yield-based plant uptake parameters
 
@@ -293,7 +293,7 @@ SUBROUTINE pnitr
 
       !       get crop and soil parameters
       CALL cyldpm(MEssu, MSgfl, UUnits, OUtlev, NDay, SOild, ECount, WIltpt, NCrp, CRpdat, CRpday, &
-            & CRpfrc)
+            CRpfrc)
 
       !       get monthly total uptake fractions - table-type mon-nupt-fr1
       i2a = 115
@@ -627,7 +627,7 @@ SUBROUTINE pnitr
    i4a = 10
    i4b = 7
    CALL firstp(OUtlev, UUnits, DElt60, i2a, i1, i4a, i2b, i0, i4b, CNumn, BNumn, LSno, MEssu, &
-         & MSgfl, NWcnt(6), GNpm(1), SNpm(1), UNpm(1), LNpm(1), ANpm(1))
+         MSgfl, NWcnt(6), GNpm(1), SNpm(1), UNpm(1), LNpm(1), ANpm(1))
    !     check that no3utf and nh4utf sum to one
    sumfrc = GNpm(1) + GNpm(2)
    IF (abs(sumfrc - 1.0) > toler) THEN
@@ -644,7 +644,7 @@ SUBROUTINE pnitr
       i2a = 105
       i2b = 106
       CALL svalp(OUtlev, MEssu, UUnits, i2a, i1, i2b, i0, GNpm(11), SNpm(8), UNpm(8), LNpm(8), &
-            & ANpm(8))
+            ANpm(8))
    END IF
 
    !     get parameters for organic nitrogen table-type nit-orgpm
@@ -666,7 +666,7 @@ SUBROUTINE pnitr
    i4a = 6
    i4b = 6
    CALL storge(MEssu, OUtlev, UUnits, i2a, i4a, headg, i2b, i4b, i0, i00, lsn, lun, lin, lln, lan, &
-         & ltn, ltotn)
+         ltn, ltotn)
 
    !     copy surface, upper, lower, and groundwater inorganic and plant storages
    DO i = 2, 5
@@ -1054,14 +1054,14 @@ SUBROUTINE nitr
    !       the time series for the agri-chemical sections
    !       are already available
    IF ((PEstfg == 0) .OR. (tmpfg/=0)) CALL agrget(MEssu, MSgfl, DAtim, LSno, SEdfg, MStlfg, PStfg, &
-         & tmpfg, IVl1, SOsdfp, MStfp, FRacfp, SLtfp, ULtfp, LGtfp, secnam, SOsed, MSt, FRac, SLtmp&
+         tmpfg, IVl1, SOsdfp, MStfp, FRacfp, SLtfp, ULtfp, LGtfp, secnam, SOsed, MSt, FRac, SLtmp&
          , &
-         & ULtmp, LGtmp)
+         ULtmp, LGtmp)
    !THJ      PREC= PAD(PRECFP+IVL1)
    reqfg = 2
    tsnam = "PREC  "
    CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, PRec)
+         msecnm, opfgnm, flgval, PRec)
 
    !     get lateral inflows
    DO i = 1, 5
@@ -1115,7 +1115,7 @@ SUBROUTINE nitr
             tssub(1) = j
             tssub(2) = i
             CALL hreqts(NIaffp(j, i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, NIadfg(n), niadfx)
+                  secnam, msecnm, opfgnm, NIadfg(n), niadfx)
             NIaddr(j, i) = niadfx
          ELSE IF (NIadfg(n) >= 1) THEN
             !           deposition input as monthly values
@@ -1134,7 +1134,7 @@ SUBROUTINE nitr
             tssub(1) = j
             tssub(2) = i
             CALL hreqts(NIacfp(j, i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, NIadfg(n + 1), niadcn)
+                  secnam, msecnm, opfgnm, NIadfg(n + 1), niadcn)
             NIadwt(j, i) = PRec * niadcn
          ELSE IF (NIadfg(n + 1) >= 1) THEN
             !           deposition input as monthly values
@@ -1246,11 +1246,11 @@ SUBROUTINE nitr
 
          !           get initial values of previous month's final daily uptake target
          IF (STfg == 1) CALL yupini(DElt60, YR, MOn, DAy, NDay, NCrp, CRpdat, CRpday, CRpfrc, &
-               & NUptgt, NUptfm, SNuptm, UNuptm, LNuptm, ANuptm, SPnutg, &
-               & UPnutg, LPnutg, APnutg)
+               NUptgt, NUptfm, SNuptm, UNuptm, LNuptm, ANuptm, SPnutg, &
+               UPnutg, LPnutg, APnutg)
          CALL yuptgt(DElt60, YR, MOn, DAy, NDays, NCrp, CRpdat, CRpday, CRpfrc, NUptgt, NUptfm, &
-               & SNuptm, UNuptm, LNuptm, ANuptm, SPnutg, UPnutg, LPnutg, APnutg, SNdfc, UNdfc, &
-               & LNdfc, ANdfc, TNdfc, SNuptg, UNuptg, LNuptg, ANuptg)
+               SNuptm, UNuptm, LNuptm, ANuptm, SPnutg, UPnutg, LPnutg, APnutg, SNdfc, UNdfc, &
+               LNdfc, ANdfc, TNdfc, SNuptg, UNuptg, LNuptg, ANuptg)
 
       END IF
    END IF
@@ -1368,16 +1368,16 @@ SUBROUTINE nitr
 
    !     perform reactions on nitrogen in the surface layer storage
    CALL nitrxn(LSno, MSgfl, DAtim, MEssu, ITmaxa, GNpm, brxnfg, crxnfg, FOrafg, SLtmp, MSt(1), &
-         & SLsm, SNpm, layid(1), SKpln, NUptfg, FIxnfg, ALpnfg, AMvofg, SNuptg, NMxrat, &
-         & WIltpt(1), SOrnpm, SKvol, THvol, TRfvol, SKsatn, SCsatn, KRetbn(1), KRetbn(5), &
-         & ANutf(1), SUrs, SNdfc, NWcnt, NEcnt, AGpltn, SN, SNrxf)
+         SLsm, SNpm, layid(1), SKpln, NUptfg, FIxnfg, ALpnfg, AMvofg, SNuptg, NMxrat, &
+         WIltpt(1), SOrnpm, SKvol, THvol, TRfvol, SKsatn, SCsatn, KRetbn(1), KRetbn(5), &
+         ANutf(1), SUrs, SNdfc, NWcnt, NEcnt, AGpltn, SN, SNrxf)
 
    !     perform reactions on nitrogen in the upper layer
    !     principal storage
    CALL nitrxn(LSno, MSgfl, DAtim, MEssu, ITmaxa, GNpm, brxnfg, crxnfg, FOrafg, ULtmp, MSt(2), &
-         & ULsm, UNpm, layid(2), UKpln, NUptfg, FIxnfg, ALpnfg, AMvofg, UNuptg, NMxrat, &
-         & WIltpt(2), UOrnpm, UKvol, THvol, TRfvol, UKsatn, UCsatn, KRetbn(2), KRetbn(5), &
-         & ANutf(2), UZs, UNdfc, NWcnt, NEcnt, AGpltn, UN, UNrxf)
+         ULsm, UNpm, layid(2), UKpln, NUptfg, FIxnfg, ALpnfg, AMvofg, UNuptg, NMxrat, &
+         WIltpt(2), UOrnpm, UKvol, THvol, TRfvol, UKsatn, UCsatn, KRetbn(2), KRetbn(5), &
+         ANutf(2), UZs, UNdfc, NWcnt, NEcnt, AGpltn, UN, UNrxf)
 
    !     add lateral inflows
    LN(3) = LN(3) + LIams(4)
@@ -1403,9 +1403,9 @@ SUBROUTINE nitr
 
    !     perform reactions on nitrogen in the lower layer storage
    CALL nitrxn(LSno, MSgfl, DAtim, MEssu, ITmaxa, GNpm, brxnfg, crxnfg, FOrafg, LGtmp, MSt(4), &
-         & LLsm, LNpm, layid(3), LKpln, NUptfg, FIxnfg, ALpnfg, AMvofg, LNuptg, NMxrat, &
-         & WIltpt(3), LOrnpm, LKvol, THvol, TRfvol, LKsatn, LCsatn, KRetbn(3), KRetbn(5), &
-         & ANutf(3), LZs, LNdfc, NWcnt, NEcnt, AGpltn, LN, LNrxf)
+         LLsm, LNpm, layid(3), LKpln, NUptfg, FIxnfg, ALpnfg, AMvofg, LNuptg, NMxrat, &
+         WIltpt(3), LOrnpm, LKvol, THvol, TRfvol, LKsatn, LCsatn, KRetbn(3), KRetbn(5), &
+         ANutf(3), LZs, LNdfc, NWcnt, NEcnt, AGpltn, LN, LNrxf)
 
    !     perform reactions on nitrogen in the active
    !     groundwater storage
@@ -1418,9 +1418,9 @@ SUBROUTINE nitr
    IF (FRac(8) >= 1.0) moistm = 0.0
 
    CALL nitrxn(LSno, MSgfl, DAtim, MEssu, ITmaxa, GNpm, brxnfg, crxnfg, FOrafg, LGtmp, moistm, &
-         & ALsm, ANpm, layid(4), AKpln, NUptfg, FIxnfg, ALpnfg, AMvofg, ANuptg, NMxrat, &
-         & WIltpt(4), AOrnpm, AKvol, THvol, TRfvol, AKsatn, ACsatn, KRetbn(4), KRetbn(5), &
-         & ANutf(4), AGws, ANdfc, NWcnt, NEcnt, AGpltn, AN, ANrxf)
+         ALsm, ANpm, layid(4), AKpln, NUptfg, FIxnfg, ALpnfg, AMvofg, ANuptg, NMxrat, &
+         WIltpt(4), AOrnpm, AKvol, THvol, TRfvol, AKsatn, ACsatn, KRetbn(4), KRetbn(5), &
+         ANutf(4), AGws, ANdfc, NWcnt, NEcnt, AGpltn, AN, ANrxf)
 
    !     find total nitrogen outflows due to overland flow erosion
    SOsedn = SEdn(1) + SEdn(2) + SEdn(3)
@@ -1772,8 +1772,8 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    REAL, DIMENSION(231) :: aprint
    CHARACTER(32), DIMENSION(3, 2) :: cadtot, ccfl10, ccfl11
    CHARACTER(32), DIMENSION(5) :: ccfl12, ccfl17, ccfl18, ccfl19, ccfl20, ccfl21, ccfl22, ccfl23, &
-         & ccfl27, ccfl28, ccflx2, ccflx6, ccflx7, ccflx8, ccflx9, cdefct, &
-         & clatins, clifx1
+         ccfl27, ccfl28, ccflx2, ccflx6, ccflx7, ccflx8, ccflx9, cdefct, &
+         clatins, clifx1
    CHARACTER(32), DIMENSION(3) :: ccfl25, ccfl26, ccflx3
    CHARACTER(256), DIMENSION(231) :: chead
    INTEGER, DIMENSION(231) :: clen
@@ -1782,8 +1782,8 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    REAL :: matdif, matin, nstor, nstors, padall, pponh4, pponit, ppono3, ppoorn, psosd, r0, total
    REAL, DIMENSION(3, 2) :: padtot, pcfl10, pcfl11
    REAL, DIMENSION(5) :: pcfl12, pcfl13, pcfl15, pcfl17, pcfl18, pcfl19, pcfl20, pcfl21, pcfl22, &
-         & pcfl23, pcfl27, pcfl28, pcflx2, pcflx4, pcflx6, pcflx7, pcflx8, pcflx9, &
-         & pdefct, plitot
+         pcfl23, pcfl27, pcfl28, pcflx2, pcflx4, pcflx6, pcflx7, pcflx8, pcflx9, &
+         pdefct, plitot
    REAL, DIMENSION(3) :: pcfl14, pcfl16, pcfl25, pcfl26, pcflx1, pcflx3, pcflx5
    REAL, DIMENSION(1) :: pcfl24, pstata, rval
    REAL, DIMENSION(4) :: piflx, plifx2, pstati
@@ -1962,7 +1962,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
             " REFR  ADS REFR")
       WRITE(Printu, 99004)
       99004 FORMAT(31X, " NH4-N SOL NH4-N ADS   NO3/2-N ORGANIC N", &
-            &" ORGANIC N ORGANIC N ORGANIC N   PLANT N", 13X, "TOTAL N")
+            " ORGANIC N ORGANIC N ORGANIC N   PLANT N", 13X, "TOTAL N")
    END IF
 
    IF (ALpnfg == 1) THEN
@@ -2003,7 +2003,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    total = pstat(1) + pstat(2) + pstat(3) + pstat(4) + pstat(5) + pstat(6) + pstat(7) + pstat(8)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99007) pstat(3), pstat(2), pstat(4), pstat(6), pstat(1), pstat(8), pstat(7), &
-            & pstat(5), total
+            pstat(5), total
       99007 FORMAT(/, 7X, "SURFACE LAYER", 11X, 8F10.3, 10X, f10.3)
    END IF
 
@@ -2051,7 +2051,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    total = pstat(1) + pstat(2) + pstat(3) + pstat(4) + pstat(5) + pstat(6) + pstat(7) + pstat(8)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99008) pstat(3), pstat(2), pstat(4), pstat(6), pstat(1), pstat(8), pstat(7), &
-            & pstat(5), total
+            pstat(5), total
       99008 FORMAT(7X, "UPPER PRINCIPAL", 9X, 8F10.3, 10X, f10.3)
    END IF
 
@@ -2130,7 +2130,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    total = pstat(1) + pstat(2) + pstat(3) + pstat(4) + pstat(5) + pstat(6) + pstat(7) + pstat(8)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99010) pstat(3), pstat(2), pstat(4), pstat(6), pstat(1), pstat(8), pstat(7), &
-            & pstat(5), total
+            pstat(5), total
       99010 FORMAT(7X, "LOWER LAYER", 13X, 8F10.3, 10X, f10.3)
    END IF
 
@@ -2178,7 +2178,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    total = pstat(1) + pstat(2) + pstat(3) + pstat(4) + pstat(5) + pstat(6) + pstat(7) + pstat(8)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99011) pstat(3), pstat(2), pstat(4), pstat(6), pstat(1), pstat(8), pstat(7), &
-            & pstat(5), total
+            pstat(5), total
       99011 FORMAT(7X, "ACTIVE GROUNDWATER", 6X, 8F10.3, 10X, f10.3)
    END IF
 
@@ -2226,7 +2226,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    total = pstat(1) + pstat(2) + pstat(3) + pstat(4) + pstat(5) + pstat(6) + pstat(7) + pstat(8)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99012) pstat(3), pstat(2), pstat(4), pstat(6), pstat(1), pstat(8), pstat(7), &
-            & pstat(5), total
+            pstat(5), total
       99012 FORMAT(/, 5X, "TOTALS", 20X, 8F10.3, 10X, f10.3)
    END IF
 
@@ -2275,7 +2275,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
          WRITE(Printu, 99013)
          99013 FORMAT(/, 5X, "UPTAKE DEFICITS BY LAYER", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-               &"LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
+               "LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
          WRITE(Printu, 99014)
          99014 FORMAT(46X, "SNDFC", 15X, "UNDFC", 15X, "LNDFC", 15X, "ANDFC", 15X, "TNDFC")
          WRITE(Printu, 99015) pdefct
@@ -2328,7 +2328,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
          WRITE(Printu, 99017)
          99017 FORMAT(/, "     ATMOSPHERIC DEPOSITION    <-------SURFACE", &
-               &" LAYER--------><------UPPER LAYER PRIN------>")
+               " LAYER--------><------UPPER LAYER PRIN------>")
          WRITE(Printu, 99018)
          99018 FORMAT(31X, "       DRY       WET     TOTAL       DRY", "       WET     TOTAL")
       END IF
@@ -2361,13 +2361,13 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       !       print fluxes
       IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
          WRITE(Printu, 99019) pcfl10(2, 1), pcfl11(2, 1), padtot(2, 1), pcfl10(2, 2), &
-               & pcfl11(2, 2), padtot(2, 2)
+               pcfl11(2, 2), padtot(2, 2)
          99019 FORMAT(7X, "NH4-N", 19X, 6(1PE10.3))
          WRITE(Printu, 99020) pcfl10(1, 1), pcfl11(1, 1), padtot(1, 1), pcfl10(1, 2), &
-               & pcfl11(1, 2), padtot(1, 2)
+               pcfl11(1, 2), padtot(1, 2)
          99020 FORMAT(7X, "NO3-N", 19X, 6(1PE10.3))
          WRITE(Printu, 99021) pcfl10(3, 1), pcfl11(3, 1), padtot(3, 1), pcfl10(3, 2), &
-               & pcfl11(3, 2), padtot(3, 2)
+               pcfl11(3, 2), padtot(3, 2)
          99021 FORMAT(7X, "ORGN", 20X, 6(1PE10.3))
       END IF
       IF (Binu > 0 .AND. abs(BFlag(10)) <= Lev) THEN
@@ -2479,10 +2479,10 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
          WRITE(Printu, 99025)
          99025 FORMAT(/, "     LATERAL INFLOWS       ", &
                "    <---ON---><--------------------SOLUTION-", &
-               &"------------------->")
+               "------------------->")
          WRITE(Printu, 99026)
          99026 FORMAT(31X, "<SEDIMENT>   SURFACE     UPPER INTERFLOW", &
-               & "     LOWER ACTIVE GW     TOTAL")
+               "     LOWER ACTIVE GW     TOTAL")
          WRITE(Printu, 99027) plifx2(2), (plifx1(i, 1), i = 1, 5), plitot(1)
          99027 FORMAT(7X, "NH4-N IN SOLUTION", 7X, 7(1PE10.3))
          WRITE(Printu, 99028)(plifx1(i, 2), i = 1, 5), plitot(2)
@@ -2532,10 +2532,10 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99032)
       99032 FORMAT(/, "     FLOWS OF N IN SOLUTION    <--SURFACE LAYER--->", &
-            &"<-UPPER LAYER PRIN-> INTERFLOW", 10X, "<---LOWER LAYER---->", 9X, "GROUNDWATER")
+            "<-UPPER LAYER PRIN-> INTERFLOW", 10X, "<---LOWER LAYER---->", 9X, "GROUNDWATER")
       WRITE(Printu, 99033)
       99033 FORMAT(31X, "   OUTFLOW      PERC      PERC  TO TRANS", "   OUTFLOW", 16X, &
-            & "PERC DEEP PERC", 13X, "OUTFLOW")
+            "PERC DEEP PERC", 13X, "OUTFLOW")
    END IF
 
    !     solution ammonia
@@ -2633,15 +2633,15 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99038)
       99038 FORMAT(/, "     OTHER OUTFLOWS", 13X, "<-----SEDIMENT ASSOCIATED", " OUTFLOW----->", &
             10X, &
-            &"<------------TOTAL OUTFLOW", "------------->")
+            "<------------TOTAL OUTFLOW", "------------->")
       WRITE(Printu, 99039)
       99039 FORMAT(31X, "              LABILE    REFRAC")
       WRITE(Printu, 99040)
       99040 FORMAT(31X, " NH4-N ADS ORGANIC N ORGANIC N     TOTAL", 15X, &
-            &"NH4-N     NO3-N      ORGN  NITROGEN")
+            "NH4-N     NO3-N      ORGN  NITROGEN")
       WRITE(Printu, 99041)
       99041 FORMAT(31X, "     SDAMA    SDLORN    SDRORN    SOSEDN", 15X, &
-            &"PONH4     PONO3     POORN ALL FORMS")
+            "PONH4     PONO3     POORN ALL FORMS")
    END IF
 
    !     print sediment and total fluxes
@@ -2650,7 +2650,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    pponh4 = pcflx1(2) + pcflx2(1) + pcflx2(5) + pcflx3(3)
    ppono3 = pcflx4(1) + pcflx4(5) + pcflx5(3)
    ppoorn = pcflx1(1) + pcfl13(1) + pcfl13(5) + pcfl14(3) + pcflx1(3) + pcfl15(1) + pcfl15(5) &
-         & + pcfl16(3)
+         + pcfl16(3)
    pponit = pponh4 + ppono3 + ppoorn
    IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
       WRITE(Printu, 99042) pcflx1(2), pcflx1(1), pcflx1(3), psosd, pponh4, ppono3, ppoorn, pponit
@@ -2756,7 +2756,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99050)
       99050 FORMAT("               TO LABILE ORGN", 16X, "SRTLBN", 14X, "URTLBN", 14X, "LRTLBN", &
             14X, &
-            &"ARTLBN", 14X, "TRTLBN")
+            "ARTLBN", 14X, "TRTLBN")
    END IF
    CALL trnvec(i5, NCfx27(1, Lev), Mfacta, Mfactb, pcfl27)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) WRITE(Printu, 99015) pcfl27
@@ -2775,7 +2775,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99051)
       99051 FORMAT("               TO REFRAC ORGN", 16X, "SRTRBN", 14X, "URTRBN", 14X, "LRTRBN", &
             14X, &
-            &"ARTRBN", 14X, "TRTRBN")
+            "ARTRBN", 14X, "TRTRBN")
    END IF
    CALL trnvec(i5, NCfx28(1, Lev), Mfacta, Mfactb, pcfl28)
    IF (Printu > 0 .AND. PFlag(10) <= Lev) WRITE(Printu, 99015) pcfl28
@@ -2793,7 +2793,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
          WRITE(Printu, 99052)
          99052 FORMAT(/, "  ABOVE-GRND NH3 PLANT UPTAKE", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-               &"LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
+               "LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
          WRITE(Printu, 99053)
          99053 FORMAT(45X, "SAMUPA", 14X, "UAMUPA", 14X, "LAMUPA", 14X, "AAMUPA", 14X, "TAMUPA")
       END IF
@@ -2814,7 +2814,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99054)
       99054 FORMAT(/, "  BELOW-GRND NH3 PLANT UPTAKE", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99055)
       99055 FORMAT(45X, "SAMUPB", 14X, "UAMUPB", 14X, "LAMUPB", 14X, "AAMUPB", 14X, "TAMUPB")
    END IF
@@ -2834,7 +2834,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
          WRITE(Printu, 99056)
          99056 FORMAT(/, "  ABOVE-GRND NO3 PLANT UPTAKE", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-               &"LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
+               "LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
          WRITE(Printu, 99057)
          99057 FORMAT(45X, "SNIUPA", 14X, "UNIUPA", 14X, "LNIUPA", 14X, "ANIUPA", 14X, "TNIUPA")
       END IF
@@ -2855,7 +2855,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99058)
       99058 FORMAT(/, "  BELOW-GRND NO3 PLANT UPTAKE", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99059)
       99059 FORMAT(45X, "SNIUPB", 14X, "UNIUPB", 14X, "LNIUPB", 14X, "ANIUPB", 14X, "TNIUPB")
    END IF
@@ -2875,7 +2875,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99060)
       99060 FORMAT(/, "              DENITRIFICATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99061)
       99061 FORMAT(46X, "SDENI", 15X, "UDENI", 15X, "LDENI", 15X, "ADENI", 15X, "TDENI")
    END IF
@@ -2895,7 +2895,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99062)
       99062 FORMAT(/, "            NH3 NITRIFICATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99063)
       99063 FORMAT(45X, "SAMNIT", 14X, "UAMNIT", 14X, "LAMNIT", 14X, "AAMNIT", 14X, "TAMNIT")
    END IF
@@ -2915,7 +2915,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99064)
       99064 FORMAT(/, "           NH3 IMMOBILIZATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99065)
       99065 FORMAT(45X, "SAMIMB", 14X, "UAMIMB", 14X, "LAMIMB", 14X, "AAMIMB", 14X, "TAMIMB")
    END IF
@@ -2935,7 +2935,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99066)
       99066 FORMAT(/, "          ORGN MINERALIZATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99067)
       99067 FORMAT(45X, "SORNMN", 14X, "UORNMN", 14X, "LORNMN", 14X, "AORNMN", 14X, "TORNMN")
    END IF
@@ -2955,7 +2955,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99068)
       99068 FORMAT(/, "           NO3 IMMOBILIZATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99069)
       99069 FORMAT(45X, "SNIIMB", 14X, "UNIIMB", 14X, "LNIIMB", 14X, "ANIIMB", 14X, "TNIIMB")
    END IF
@@ -2975,7 +2975,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99070)
       99070 FORMAT(/, "  LABILE/REFR ORGN CONVERSION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99071)
       99071 FORMAT(45X, "SREFON", 14X, "UREFON", 14X, "LREFON", 14X, "AREFON", 14X, "TREFON")
    END IF
@@ -2995,7 +2995,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
          WRITE(Printu, 99072)
          99072 FORMAT(/, "            NITROGEN FIXATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-               &"LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
+               "LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
          WRITE(Printu, 99073)
          99073 FORMAT(45X, " SFIXN", 14X, " UFIXN", 14X, " LFIXN", 14X, " AFIXN", 14X, " TFIXN")
       END IF
@@ -3016,7 +3016,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(10) <= Lev) THEN
          WRITE(Printu, 99074)
          99074 FORMAT(/, "           NH3 VOLATILIZATION", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-               &"LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
+               "LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
          WRITE(Printu, 99075)
          99075 FORMAT(45X, "SAMVOL", 14X, "UAMVOL", 14X, "LAMVOL", 14X, "AAMVOL", 14X, "TAMVOL")
       END IF
@@ -3054,7 +3054,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (AMvofg == 1) matdif = matdif - pcfl20(5)
 
    CALL balchk(i1, LSno, DAtim, MEssu, Printu, MSgfl, nstors, nstor, matin, matdif, unitid, i1, &
-         & NWcnt(1))
+         NWcnt(1))
 
    IF (Binu > 0 .AND. abs(BFlag(10)) <= Lev) THEN
       !       write binary output
@@ -3077,7 +3077,7 @@ SUBROUTINE nitprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    99047 FORMAT(41X, 1PE10.3, 10X, 1PE10.3, 50X, 1PE10.3)
    99049 FORMAT(/, "  BELOW-GROUND PLANT N RETURN", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
          "LOWER", &
-         & 11X, "ACTIVE GW", 15X, "TOTAL")
+         11X, "ACTIVE GW", 15X, "TOTAL")
 
 END SUBROUTINE nitprt
 
@@ -3515,9 +3515,9 @@ END SUBROUTINE nitrst
 
 
 SUBROUTINE nitrxn(Lsno, Msgfl, Datim, Messu, Itmaxa, Gnpm, Brxnfg, Crxnfg, Forafg, Tmp, Moistm, &
-      & Soilm, Npm, Layid, Kpln, Nuptfg, Fixnfg, Alpnfg, Amvofg, Nuptg, Nmxrat, Wiltpt, &
-      & Ornpm, Kvol, Thvol, Trfvol, Ksat, Csat, Kret, Kretf, Anutf, Smst, Ndefc, Nwcnt, &
-      & Necnt, Agpltn, Nit, Nitrxf)
+      Soilm, Npm, Layid, Kpln, Nuptfg, Fixnfg, Alpnfg, Amvofg, Nuptg, Nmxrat, Wiltpt, &
+      Ornpm, Kvol, Thvol, Trfvol, Ksat, Csat, Kret, Kretf, Anutf, Smst, Ndefc, Nwcnt, &
+      Necnt, Agpltn, Nit, Nitrxf)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3617,17 +3617,17 @@ SUBROUTINE nitrxn(Lsno, Msgfl, Datim, Messu, Itmaxa, Gnpm, Brxnfg, Crxnfg, Foraf
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: adsam, agutf, amad, amconc, amcy, amdefc, ammif, amsu, amsulo, amvo, cmaxam, csiam, &
-         & csini, csuam, csuni, deni, desam, dif35, frac, immam, immni, kadam, kam, kamk, kdni, &
-         & kdnik, kdsam, kf1am, kimam, kimamk, kimni, kimnik, klon, kni, knik, konlr, konlrk, &
-         & kplnk, kron, ksiam, ksiamk, ksini, ksinik, ksuam, ksuamk, ksuni, ksunik, kvolk, maxupt, &
-         & n1iam, nfix, nh4utf, niconc, nitrf, no3, no3utf, plon, pltn, pret, pretl, pretr, pron, &
-         & rfon, slon, sron, tamad, tamsu, tfrac, thkada, thkam, thkdni, thkdsa, thkima, thkimn, &
-         & thkni, thnlr, thpln, tlon, tnh4, tno3
+         csini, csuam, csuni, deni, desam, dif35, frac, immam, immni, kadam, kam, kamk, kdni, &
+         kdnik, kdsam, kf1am, kimam, kimamk, kimni, kimnik, klon, kni, knik, konlr, konlrk, &
+         kplnk, kron, ksiam, ksiamk, ksini, ksinik, ksuam, ksuamk, ksuni, ksunik, kvolk, maxupt, &
+         n1iam, nfix, nh4utf, niconc, nitrf, no3, no3utf, plon, pltn, pret, pretl, pretr, pron, &
+         rfon, slon, sron, tamad, tamsu, tfrac, thkada, thkam, thkdni, thkdsa, thkima, thkimn, &
+         thkni, thnlr, thpln, tlon, tnh4, tno3
    CHARACTER(4) :: chstr
    CHARACTER(1), DIMENSION(4) :: chstr1
    INTEGER :: i4, sclu, sgrp
    REAL :: tplon, tpltn, tron, utam, utama, utamab, utamfr, utnact, utni, utnia, utntot, xfixam, &
-         & xmaxam
+         xmaxam
 
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(chstr, chstr1)
@@ -3758,7 +3758,7 @@ SUBROUTINE nitrxn(Lsno, Msgfl, Datim, Messu, Itmaxa, Gnpm, Brxnfg, Crxnfg, Foraf
          tnh4 = amad + amsu
 
          CALL sv(Moistm, Soilm, tnh4, xfixam, cmaxam, xmaxam, kf1am, n1iam, Lsno, Messu, Msgfl, &
-               & Datim, Itmaxa, nh4id, Layid, amsu, Necnt(1), amcy, amad)
+               Datim, Itmaxa, nh4id, Layid, amsu, Necnt(1), amcy, amad)
 
          !         zero fluxes since this method is based on
          !         instantaneous equilibrium

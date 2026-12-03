@@ -106,8 +106,6 @@ SUBROUTINE sydatm(Yr, Mo, Dy, Hr, Mn, Sc)
 
 END SUBROUTINE sydatm
 
-
 ! SUBROUTINE sydate is unused by hspf90 and was moved to 'unused_by_hspf90/DTTM90.F90'
-
 
 ! SUBROUTINE sytime is unused by hspf90 and was moved to 'unused_by_hspf90/DTTM90.F90'

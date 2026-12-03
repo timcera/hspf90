@@ -26,7 +26,7 @@ SUBROUTINE zdcinf(Jcomp, Base, Lbase, Isize, Idcpre, Istat)
 
    IF (NDch > 0) THEN
       CALL dhinfo(IDch, NDch, Jcomp, nrept, Base, Lbase, nelms, Isize, Idcpre, lrpeat, ldelta, &
-            & lsigdt, Istat)
+            lsigdt, Istat)
    ELSE
       Istat = -1
    END IF

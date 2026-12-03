@@ -23,7 +23,7 @@ SUBROUTINE prwmme(wdmsfl, sucifl, clu)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: bcword, class, dpos, drec, dstyp, gnum, i, id, ipos, order, qchk, qcnt, qucnt, &
-         & retcod, tlen
+         retcod, tlen
 
    !  + + + FUNCTIONS + + +
 
@@ -31,7 +31,7 @@ SUBROUTINE prwmme(wdmsfl, sucifl, clu)
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA cltyp/"P", "R", "M", "1", "P", "R", "M", "2", "T", "E", "X", "T", "M", "E", "N", "U", "F", &
-         &"I", "L", "E", "A", "T", "T", "R"/
+         "I", "L", "E", "A", "T", "T", "R"/
 
    !  + + + EXTERNALS + + +
    EXTERNAL prmsfe, prmsme, prmspe, prmste, wdschk, wmsbcs, wmsfbc, wmsqck
@@ -139,7 +139,7 @@ SUBROUTINE prmspe(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: bcword, fcol, flen, forder, fprot, ftyp, i, ij, j, k, opbox, opdef, ophide, opset, &
-         & opwid
+         opwid
    INTEGER, DIMENSION(2) :: ival
    REAL, DIMENSION(2) :: rval
    CHARACTER(1), DIMENSION(31) :: tmpstr
@@ -155,21 +155,21 @@ SUBROUTINE prmspe(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
    DATA i8, i10, sigdig, decpla/8, 10, 5, 3/
    DATA blnk/" "/
    DATA hdbuff/"$", "S", "C", "R", "E", "E", "N", " ", "$", "F", "I", "E", "L", "D", " ", " ", &
-         & "_", "D", "E", "F", "A", "U", "L", "T", "_", "R", "A", "N", "G", "E", " ", " ", "_", "V"&
+         "_", "D", "E", "F", "A", "U", "L", "T", "_", "R", "A", "N", "G", "E", " ", " ", "_", "V"&
          , &
-         &"A", "L", "I", "D", " ", " ", "_", "I", "N", "V", "A", "L", "I", "D", "_", "R", "E", "C",&
-         &"O", "R", "D", " ", "_", "S", "L", "O", "T", " ", " ", " ", "_", "P", "A", "C", "K", " ",&
-         &" ", " ", "_", "H", "E", "L", "P", " ", " ", " ", "_", "P", "C", "O", "D", "E", " ", " ",&
-         &"_", "U", "C", "O", "D", "E", " ", " ", "_", "F", "O", "R", "M", "A", "T", " ", "$", "O",&
-         &"U", "T", "P", "U", "T", " ", "_", "H", "E", "A", "D", "E", "R", " ", "_", "T", "R", "A",&
-         &"I", "L", "E", "R", "$", "H", "E", "L", "P", " ", " ", " ", "$", "H", "E", "A", "D", "E",&
-         &"R", " ", "$", "W", "I", "N", "D", "O", "W", " ", "$", "T", "N", "A", "M", "E", " ", " ",&
-         &"_", "A", "C", "L", "U", "S", "T", " ", "_", "A", "G", "R", "O", "U", "P", " ", "_", "P",&
-         &"N", "A", "M", "E", " ", " ", "_", "H", "I", "D", "E", " ", " ", " "/
+         "A", "L", "I", "D", " ", " ", "_", "I", "N", "V", "A", "L", "I", "D", "_", "R", "E", "C",&
+         "O", "R", "D", " ", "_", "S", "L", "O", "T", " ", " ", " ", "_", "P", "A", "C", "K", " ",&
+         " ", " ", "_", "H", "E", "L", "P", " ", " ", " ", "_", "P", "C", "O", "D", "E", " ", " ",&
+         "_", "U", "C", "O", "D", "E", " ", " ", "_", "F", "O", "R", "M", "A", "T", " ", "$", "O",&
+         "U", "T", "P", "U", "T", " ", "_", "H", "E", "A", "D", "E", "R", " ", "_", "T", "R", "A",&
+         "I", "L", "E", "R", "$", "H", "E", "L", "P", " ", " ", " ", "$", "H", "E", "A", "D", "E",&
+         "R", " ", "$", "W", "I", "N", "D", "O", "W", " ", "$", "T", "N", "A", "M", "E", " ", " ",&
+         "_", "A", "C", "L", "U", "S", "T", " ", "_", "A", "G", "R", "O", "U", "P", " ", "_", "P",&
+         "N", "A", "M", "E", " ", " ", "_", "H", "I", "D", "E", " ", " ", " "/
 
    !  + + + EXTERNALS + + +
    EXTERNAL chrchr, decchx, intchr, prmsta, prtstr, wdnxdv, wmsbcs, wmsgto, wmsp2s, wmspis, &
-         & wmspos, zipc
+         wmspos, zipc
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -473,7 +473,7 @@ SUBROUTINE prmste(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA hdbuff/"$", "T", "E", "X", "T", " ", " ", "$", "H", "E", "L", "P", " ", " ", "$", "W", &
-         & "I", "N", "D", "O", "W"/
+         "I", "N", "D", "O", "W"/
 
    !  + + + EXTERNALS + + +
    EXTERNAL prmsta, prtstr, wdnxdv, wmsbcs, wmsgto
@@ -574,13 +574,13 @@ SUBROUTINE prmsme(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
    !  + + + DATA INITIALIZATIONS + + +
    DATA i0, i3, i9, i12/0, 3, 9, 12/
    DATA hdbuff/"$", "T", "I", "T", "L", "E", " ", " ", " ", "$", "D", "E", "F", "A", "U", "L", &
-         & "T", " ", "$", "L", "E", "N", "G", "T", "H", " ", " ", "$", "N", "U", "M", "B", "E", "R"&
+         "T", " ", "$", "L", "E", "N", "G", "T", "H", " ", " ", "$", "N", "U", "M", "B", "E", "R"&
          , &
-         &" ", " ", "$", "W", "I", "D", "T", "H", " ", " ", " ", "$", "C", "O", "L", "E", "N", "G",&
-         &"T", "H", "$", "O", "P", "T", "I", "O", "N", " ", " ", "_", "D", "E", "S", "C", " ", " ",&
-         &" ", " ", "_", "H", "E", "L", "P", " ", " ", " ", " ", "$", "H", "E", "L", "P", " ", " ",&
-         &" ", " ", "$", "W", "I", "N", "D", "O", "W", " ", " ", "$", "S", "C", "R", "E", "E", "N",&
-         &" ", " "/
+         " ", " ", "$", "W", "I", "D", "T", "H", " ", " ", " ", "$", "C", "O", "L", "E", "N", "G",&
+         "T", "H", "$", "O", "P", "T", "I", "O", "N", " ", " ", "_", "D", "E", "S", "C", " ", " ",&
+         " ", " ", "_", "H", "E", "L", "P", " ", " ", " ", " ", "$", "H", "E", "L", "P", " ", " ",&
+         " ", " ", "$", "W", "I", "N", "D", "O", "W", " ", " ", "$", "S", "C", "R", "E", "E", "N",&
+         " ", " "/
 
    !  + + + EXTERNALS + + +
    EXTERNAL chrchr, intchr, prmsta, prtstr, wdnxdv, wmsbcs, wmsgto, wmsmns
@@ -728,10 +728,10 @@ SUBROUTINE prmsfe(wdmsfl, sucifl, drec, dpos, class, id, order, tlen)
    !  + + + DATA INITIALIZATIONS + + +
    DATA i0, i5, i7, i12/0, 5, 7, 12/
    DATA hdbuff/"$", "S", "C", "R", "E", "E", "N", "$", "N", "A", "M", "E", " ", " ", "$", "S", &
-         & "T", "A", "T", "U", "S", "$", "A", "C", "C", "E", "S", "S", "$", "F", "O", "R", "M", " "&
+         "T", "A", "T", "U", "S", "$", "A", "C", "C", "E", "S", "S", "$", "F", "O", "R", "M", " "&
          , &
-         &" ", "$", "H", "E", "L", "P", " ", " ", "$", "R", "E", "C", "L", " ", " ", "$", "W", "I",&
-         &"N", "D", "O", "W"/
+         " ", "$", "H", "E", "L", "P", " ", " ", "$", "R", "E", "C", "L", " ", " ", "$", "W", "I",&
+         "N", "D", "O", "W"/
 
    !  + + + EXTERNALS + + +
    EXTERNAL chrchr, intchr, prmsta, prtstr, wdnxdv, wmsbcs, wmsgto

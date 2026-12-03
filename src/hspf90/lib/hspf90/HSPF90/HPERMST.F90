@@ -249,71 +249,71 @@ SUBROUTINE mstlay
       reqfg = 3
       tsnam = "SURO  "
       CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUro)
+            msecnm, opfgnm, flgval, SUro)
       SUrss = SUrs
       !THJ        SURS = PAD(SSFP+IVL1)
       tsnam = "SURS  "
       CALL hreqts(SSfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUrs)
+            msecnm, opfgnm, flgval, SUrs)
       !THJ        INFIL= PAD(INFFP+IVL1)
       tsnam = "INFIL "
       CALL hreqts(INffp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, INfil)
+            msecnm, opfgnm, flgval, INfil)
       !THJ        IFWI = PAD(IIFP+IVL1)
       tsnam = "IFWI  "
       CALL hreqts(IIfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, IFwi)
+            msecnm, opfgnm, flgval, IFwi)
       !THJ        UZI  = PAD(UZIFP+IVL1)
       tsnam = "UZI   "
       CALL hreqts(UZifp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, UZi)
+            msecnm, opfgnm, flgval, UZi)
       !THJ        UZS  = PAD(UZSFP+IVL1)
       tsnam = "UZS   "
       CALL hreqts(UZsfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, UZs)
+            msecnm, opfgnm, flgval, UZs)
       !THJ        PERC = PAD(PCFP+IVL1)
       tsnam = "PERC  "
       CALL hreqts(PCfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, PErc)
+            msecnm, opfgnm, flgval, PErc)
       !THJ        IFWS = PAD(ISFP+IVL1)
       tsnam = "IFWS  "
       CALL hreqts(ISfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, IFws)
+            msecnm, opfgnm, flgval, IFws)
       !THJ        IFWO = PAD(IOFP+IVL1)
       tsnam = "IFWO  "
       CALL hreqts(IOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, IFwo)
+            msecnm, opfgnm, flgval, IFwo)
       !THJ        SURI= PAD(SURIFP+IVL1)
       tsnam = "SURI  "
       CALL hreqts(SUrifp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUri)
+            msecnm, opfgnm, flgval, SUri)
       !THJ        LZS = PAD(LZSFP+IVL1)
       tsnam = "LZS   "
       CALL hreqts(LZsfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, LZs)
+            msecnm, opfgnm, flgval, LZs)
       !THJ        IGWI= PAD(IGIFP+IVL1)
       tsnam = "IGWI  "
       CALL hreqts(IGifp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, IGwi)
+            msecnm, opfgnm, flgval, IGwi)
       !THJ        AGWI= PAD(AIFP+IVL1)
       tsnam = "AGWI  "
       CALL hreqts(AIfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AGwi)
+            msecnm, opfgnm, flgval, AGwi)
       !THJ        AGWS= PAD(AGWSFP+IVL1)
       tsnam = "AGWS  "
       CALL hreqts(AGwsfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AGws)
+            msecnm, opfgnm, flgval, AGws)
       !THJ        AGWO= PAD(AOFP+IVL1)
       tsnam = "AGWO  "
       CALL hreqts(AOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AGwo)
+            msecnm, opfgnm, flgval, AGwo)
       !       the above time series and uzsn are available
       !       from pwater
    END IF
 
    !     estimate for surface and upper layers
    CALL toplay(SUrss, SUri, CFinma, SUro, INfil, IFwi, UZi, SLmpf, UZs, ULpf, PErc, UZsn, IFws, &
-         & IFwo, MSt, FRac)
+         IFwo, MSt, FRac)
 
    !     estimate for lower and groundwater layers
    CALL sublay(LZs, IGwi, AGwi, CFinma, LZsn, LLpf, AGws, AGwo, MSt, FRac)
@@ -464,16 +464,16 @@ SUBROUTINE mstprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       99001 FORMAT(/, " *** MSTLAY ***")
       WRITE(Printu, 99002)
       99002 FORMAT(/, "   STATE VARIABLES", 13X, "<--SURFACE LAYER--->", &
-            &"<---UPPER LAYER----><----INTERFLOW-----><---LOWER LAYER---->", &
-            &"<---GROUNDWATER---->")
+            "<---UPPER LAYER----><----INTERFLOW-----><---LOWER LAYER---->", &
+            "<---GROUNDWATER---->")
       WRITE(Printu, 99003)
       99003 FORMAT(" ", 33X, "OUTFLOW    PERCOL  TO INTER    PERCOL", 10X, &
-            &"   OUTFLOW      PERC DEEP PERC", 13X, "OUTFLOW")
+            "   OUTFLOW      PERC DEEP PERC", 13X, "OUTFLOW")
 
       !       write fractions to unit printu
       WRITE(Printu, 99004)
       99004 FORMAT(" ", "    SOLUTE FRACTIONS", 17X, "FSO       FSP", 7X, "FII       FUP", 17X, &
-            &"FIO       FLP      FLDP", 17X, "FAO")
+            "FIO       FLP      FLDP", 17X, "FAO")
       WRITE(Printu, 99005) FRac
       99005 FORMAT(" ", 30X, 4F10.4, 10X, 3F10.4, 10X, f10.4)
 
@@ -652,7 +652,7 @@ END SUBROUTINE sublay
 !     4.2(1).8.1
 
 SUBROUTINE toplay(Surss, Suri, Cfinma, Suro, Infil, Ifwi, Uzi, Slmpf, Uzs, Ulpf, Perc, Uzsn, Ifws, &
-      & Ifwo, Mst, Frac)
+      Ifwo, Mst, Frac)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

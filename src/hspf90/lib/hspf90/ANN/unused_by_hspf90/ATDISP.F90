@@ -16,7 +16,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
    ! Local variable declarations
    !
    INTEGER :: begend, buflen, cnum, delfg, err, flines, fullfg, funit, i, i0, i1, i78, ilen, inum, &
-         & iret, j, k, knt, left, lknt, lort, maxatr, olen, pnt, resp, sclu, sgrp, slines, torf
+         iret, j, k, knt, left, lknt, lort, maxatr, olen, pnt, resp, sclu, sgrp, slines, torf
    CHARACTER(1), DIMENSION(1) :: blnk, dash
    INTEGER, DIMENSION(3, 3) :: cval
    INTEGER, DIMENSION(40) :: dpla, saind, salng, sapnt, satyp, sawid, sgfd
@@ -28,7 +28,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
    CHARACTER(1), DIMENSION(118) :: tbuff
    CHARACTER(1), DIMENSION(120) :: txt
    EXTERNAL chrchr, ctrstr, lensat, prntxi, prntxt, qfclos, qfopen, qrescz, qresp, tbaadd, tbadef, &
-         & tbaexc, tbalis, tbalst, tbaout, wmsgtt, zgtret, zipc, zipi, zquiet, zstadq, zstcma
+         tbaexc, tbalis, tbalst, tbaout, wmsgtt, zgtret, zipc, zipi, zquiet, zstadq, zstcma
    !
    ! End of declarations
    !
@@ -98,7 +98,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
       !         init to table defaults
       sgrp = 13
       CALL tbadef(Messfl, sclu, sgrp, maxatr, knt, pnt, begend, saind, sanam, salng, satyp, sgfd, &
-            & dpla)
+            dpla)
       !         don't use full set when using standard
       fullfg = 0
       GOTO 200
@@ -148,7 +148,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
 
       !         add attributes to be tabled
       CALL tbaadd(Messfl, sclu, buflen, maxatr, begend, lort, knt, pnt, saind, sanam, salng, &
-            & satyp, sgfd, dpla)
+            satyp, sgfd, dpla)
       !         wont need to update Status, done in TBAADD
       lknt = knt
       GOTO 200
@@ -156,7 +156,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
 
       !         remove attributes to be tabled
       CALL tbaexc(Messfl, sclu, maxatr, buflen, lort, knt, pnt, begend, saind, sanam, salng, &
-            & satyp, sgfd, dpla)
+            satyp, sgfd, dpla)
       !         wont need to update Status, done in TBAEXC
       lknt = knt
       GOTO 200
@@ -201,12 +201,12 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
             END DO
          END IF
          CALL tbaout(Wdmsfl, funit, torf, buflen, begend, maxatr, slines, flines, head, knt, &
-               & Dsncnt, Dsnbuf, saind, satyp, salng, sawid, sapnt, sgfd, dpla)
+               Dsncnt, Dsnbuf, saind, satyp, salng, sawid, sapnt, sgfd, dpla)
          !           list attributes for datasets
       ELSE IF (knt > 0 .OR. begend == 1) THEN
          !             something to list
          CALL tbalis(Messfl, sclu, Wdmsfl, Dsncnt, Dsnbuf, fullfg, knt, maxatr, begend, saind, &
-               & torf, funit, head, slines, flines)
+               torf, funit, head, slines, flines)
       END IF
       GOTO 200
    CASE (8)
@@ -242,7 +242,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
       !           get user specifications
       sgrp = 24
       CALL qrescz(Messfl, sclu, sgrp, inum, i1, i1, cnum, i1, i1, ilen, ival, rval, dval, cval, &
-            & tbuff)
+            tbuff)
       !           get user exit command value
       CALL zgtret(iret)
       IF (iret == 1) THEN
@@ -312,7 +312,7 @@ SUBROUTINE prwmlv(Messfl, Wdmsfl, Dsnbmx, Dsncnt, Dsnbuf)
    200 IF (knt/=lknt) THEN
       !         show what is to be tabled
       CALL tbalst(Messfl, sclu, buflen, maxatr, knt, pnt, lort, begend, saind, sanam, salng, &
-            & satyp)
+            satyp)
       lknt = knt
    END IF
 
@@ -328,7 +328,7 @@ END SUBROUTINE prwmlv
 
 
 SUBROUTINE tbadef(Messfl, Sclu, Sgrp, Maxatr, Knt, Pnt, Begend, Saind, Sanam, Salng, Satyp, Sgfd, &
-      & Dpla)
+      Dpla)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -416,7 +416,7 @@ END SUBROUTINE tbadef
 
 
 SUBROUTINE tbaadd(Messfl, Sclu, Buflen, Maxatr, Begend, Lort, Knt, Pnt, Saind, Sanam, Salng, &
-      & Satyp, Sgfd, Dpla)
+      Satyp, Sgfd, Dpla)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -543,7 +543,7 @@ SUBROUTINE tbaadd(Messfl, Sclu, Buflen, Maxatr, Begend, Lort, Knt, Pnt, Saind, S
                Pnt = Pnt + lsawid + 2
                !               show current attributes being tabled in Status
                CALL tbalst(Messfl, Sclu, Buflen, Maxatr, Knt, Pnt, Lort, Begend, Saind, Sanam, &
-                     & Salng, Satyp)
+                     Salng, Satyp)
                IF (Pnt + 20 >= Buflen .AND. Lort == 2) THEN
                   !                 approaching end of output buffer
                   sgrp = 17
@@ -566,7 +566,7 @@ END SUBROUTINE tbaadd
 
 
 SUBROUTINE tbaexc(Messfl, Sclu, Maxatr, Buflen, Lort, Knt, Pnt, Begend, Saind, Sanam, Salng, &
-      & Satyp, Sgfd, Dpla)
+      Satyp, Sgfd, Dpla)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -695,7 +695,7 @@ SUBROUTINE tbaexc(Messfl, Sclu, Maxatr, Buflen, Lort, Knt, Pnt, Begend, Saind, S
             END IF
             !           show current attributes being tabled in Status
             CALL tbalst(Messfl, Sclu, Buflen, Maxatr, Knt, Pnt, Lort, Begend, Saind, Sanam, Salng, &
-                  & Satyp)
+                  Satyp)
          ELSE
             !           back to main Contents menu
             donfg = 1
@@ -717,7 +717,7 @@ END SUBROUTINE tbaexc
 
 
 SUBROUTINE tbalst(Messfl, Sclu, Buflen, Maxatr, Knt, Pnt, Lort, Begend, Saind, Sanam, Salng, &
-      & Satyp)
+      Satyp)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -984,7 +984,7 @@ END SUBROUTINE lensat
 
 
 SUBROUTINE tbaout(Wdmsfl, Funit, Torf, Buflen, Begend, Maxatr, Slines, Flines, Head, Knt, Dsncnt, &
-      & Dsnbuf, Saind, Satyp, Salng, Sawid, Sapnt, Sgfd, Dpla)
+      Dsnbuf, Saind, Satyp, Salng, Sawid, Sapnt, Sgfd, Dpla)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1020,7 +1020,7 @@ SUBROUTINE tbaout(Wdmsfl, Funit, Torf, Buflen, Begend, Maxatr, Slines, Flines, H
    REAL, DIMENSION(1) :: savalr
    CHARACTER(14) :: wndnam
    EXTERNAL chrchr, datchr, decchx, intchr, prtstr, wdbsgc, wdbsgi, wdbsgr, wtfndt, zbldwr, &
-         & zgtret, zipc, zstcma, zwnset
+         zgtret, zipc, zstcma, zwnset
    !
    ! End of declarations
    !
@@ -1217,7 +1217,7 @@ END SUBROUTINE tbaout
 
 
 SUBROUTINE tbalis(Messfl, Sclu, Wdmsfl, Dsncnt, Dsnbuf, Fullfg, Knt, Maxatr, Begend, Saind, Torf, &
-      & Funit, Headr, Slines, Flines)
+      Funit, Headr, Slines, Flines)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1242,13 +1242,13 @@ SUBROUTINE tbalis(Messfl, Sclu, Wdmsfl, Dsncnt, Dsnbuf, Fullfg, Knt, Maxatr, Beg
    !
    CHARACTER(1), DIMENSION(1) :: blnk
    INTEGER :: drec, dsaind, fkount, i, i0, i1, i50, iap, ids, iind, ilen, init, iret, isc, j, &
-         & lsacnt, psa, psind, retcod, samax, scfg, sgrp, skount
+         lsacnt, psa, psind, retcod, samax, scfg, sgrp, skount
    INTEGER, DIMENSION(6) :: edat, sdat
    INTEGER, EXTERNAL :: lenstr, wdgivl
    INTEGER, DIMENSION(20) :: scind
    CHARACTER(1), DIMENSION(78) :: tbuff
    EXTERNAL datlst, gettxt, pmxtfi, pmxtxi, prtstr, wddsck, wdsalv, wtfndt, zbldwr, zgtret, zipc, &
-         & zstcma
+         zstcma
    !
    ! End of declarations
    !

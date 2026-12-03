@@ -1,5 +1,5 @@
 SUBROUTINE addtim(Dmin, Nday, Pivl, Pyrend, Datim, Pivlno, Ndays, Nxtmon, Hrfg, Dayfg, Edayfg, &
-      & Emonfg, Epyrfg)
+      Emonfg, Epyrfg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

@@ -81,13 +81,13 @@ SUBROUTINE prwmim(Messfl, Wdmsfl, Sclu)
    INTEGER, EXTERNAL :: chrint, lenstr, strfnd
    CHARACTER(1), DIMENSION(40) :: ctype
    INTEGER :: donfg, drec, dsn, dstype, i, iret, j, k, ndn, ndp, nsa, nsp, nup, psa, retcod, &
-         & saind, salen, satyp, sgrp, skipfg, sucifl
+         saind, salen, satyp, sgrp, skipfg, sucifl
    INTEGER, SAVE :: i0, i1, i10, i3, i4, i40, i6, i80
    INTEGER, DIMENSION(10) :: ival
    REAL, DIMENSION(10) :: rval
    EXTERNAL chrchr, gettxt, pmxcnw, pmxtxi, pmxtxt, prntxt, prwmai, prwmdi, prwmsi, prwmti, &
-         & prwmxi, qfclos, qfopen, qresp, qrespi, wdbsac, wdbsai, wdbsar, wdbsgx, wddsck, wddsdl, &
-         & wdlbax, zbldwr, zgtret, zmnsst, zstcma
+         prwmxi, qfclos, qfopen, qresp, qrespi, wdbsac, wdbsai, wdbsar, wdbsgx, wddsck, wddsdl, &
+         wdlbax, zbldwr, zgtret, zmnsst, zstcma
    !
    ! End of declarations
    !
@@ -450,9 +450,9 @@ SUBROUTINE prwmex(Messfl, Wdmsfl, Sclu)
    ! Local variable declarations
    !
    INTEGER :: atans, cnum, dind, dlen, donfg, drec, dsaind, dscoun, dsfrec, dsmxtp, dsn, dsnxt, &
-         & dstype, dtans, exdtfg, expfg, gpflg, i, init, ipau, iret, ival, j, jw, k, l, l1, l2, &
-         & len, pfdsn, psa, psaval, psind, resp, retc, retcod, salen, samax, satyp, sgrp, &
-         & sucifl, wrtfg
+         dstype, dtans, exdtfg, expfg, gpflg, i, init, ipau, iret, ival, j, jw, k, l, l1, l2, &
+         len, pfdsn, psa, psaval, psind, resp, retc, retcod, salen, samax, satyp, sgrp, &
+         sucifl, wrtfg
    CHARACTER(1), SAVE :: blnk
    CHARACTER(1), DIMENSION(80) :: buff, cdsn
    CHARACTER(1), DIMENSION(78, 5) :: cbuff
@@ -467,8 +467,8 @@ SUBROUTINE prwmex(Messfl, Wdmsfl, Sclu)
    CHARACTER(8) :: pthnam
    REAL :: rval
    EXTERNAL chrchr, datesq, decchr, gettxt, intchr, pmxtxi, prntxt, prwmae, prwmde, prwmme, &
-         & prwmse, prwmte, prwmxe, qfclos, qfopen, qrescz, qresp, qrespm, wdatcp, wddsck, wdsagy, &
-         & wtfndt, zgtret, zipc, zipi, zstcma
+         prwmse, prwmte, prwmxe, qfclos, qfopen, qrescz, qresp, qrespm, wdatcp, wddsck, wdsagy, &
+         wtfndt, zgtret, zipc, zipi, zstcma
    !
    ! End of declarations
    !
@@ -553,7 +553,7 @@ SUBROUTINE prwmex(Messfl, Wdmsfl, Sclu)
       cnum = 5
       sgrp = 33
       CALL qrescz(Messfl, Sclu, sgrp, i1, i1, i1, cnum, i1, i1, 5 * i78, ival, rval, dval, cval, &
-            & cbuff)
+            cbuff)
       GOTO 200
    CASE (5)
 
@@ -759,7 +759,7 @@ SUBROUTINE prwmex(Messfl, Wdmsfl, Sclu)
 
                            !                   write end label
                            WRITE(sucifl, 99002) blnk, blnk, (cstr(j), j = 49, 52), &
-                                 & (cstr(i), i = 33, 40)
+                                 (cstr(i), i = 33, 40)
                         END IF
 
                         !                 *** add pointer write here ****
@@ -1006,7 +1006,7 @@ SUBROUTINE wdmdmp(Messfl, Wdmsfl, Sclu)
    !
    CHARACTER(4), SAVE :: bad
    INTEGER :: bflg, i, i0, i1, icnt, ie, imxrec, inum, ipos, is, ite, j, k, l, olen, pe, ps, &
-         & retcod, sgrp, sunit
+         retcod, sgrp, sunit
    CHARACTER(1), SAVE :: blnk
    CHARACTER(4), DIMENSION(512, 4) :: cbuff
    CHARACTER(1), DIMENSION(132) :: cstr
@@ -1041,7 +1041,7 @@ SUBROUTINE wdmdmp(Messfl, Wdmsfl, Sclu)
 
    !     + + + EQUIVALENCES + + +
    EQUIVALENCE(ibuff(1, 1), rbuff(1, 1)), (ival(1), is), (ival(2), ie), (ival(3), ps), &
-         & (ival(4), pe)
+         (ival(4), pe)
 
    !     + + + FUNCTIONS + + +
 

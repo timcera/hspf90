@@ -224,14 +224,14 @@ SUBROUTINE wdsagx(Messfl, Saind, Sanam, Satyp, Salen, Donfg)
    CHARACTER(1), DIMENSION(6) :: att
    CHARACTER(1), DIMENSION(1), SAVE :: blnk
    INTEGER :: cont, dpos, dptr, drec, flg, glen, hlen, i, ia, ib, ic, ilen, j, j1, j2, k, numl, &
-         & sahlen, sahtyp, saindx, sclu, sgrp, tlen
+         sahlen, sahtyp, saindx, sclu, sgrp, tlen
    INTEGER, SAVE :: i0, i1
    INTEGER, EXTERNAL :: lenstr
    CHARACTER(1), DIMENSION(90) :: mbuff
    REAL, DIMENSION(2) :: rtmp
    CHARACTER(1), DIMENSION(MLEN) :: tbuff
    EXTERNAL chrchr, chrdel, gettxt, intchr, pmxcnw, pmxtxr, prntxt, qtstr, wadgds, wadghl, wadgra, &
-         & wadgva, wdbsgx, wdsafn, wdsagy, wmsgte, zbldwr, zipc
+         wadgva, wdbsgx, wdsafn, wdsagy, wmsgte, zbldwr, zipc
    !
    ! End of declarations
    !
@@ -435,7 +435,7 @@ SUBROUTINE wdsalv(Messfl, Wdmsfl, Drec, Saind, Tbuff, Retcod)
    CHARACTER(1), SAVE :: colon
    INTEGER, SAVE :: dec, i0, i11, i6, lenb, lrec, lwdm, sig
    INTEGER :: doit, dsaind, i, ip, itmp, j, jlen, k, k1, k2, l, len, lsaind, psaval, psind, salen, &
-         & satyp
+         satyp
    CHARACTER(1), DIMENSION(53), SAVE :: errtxt
    INTEGER, EXTERNAL :: lenstr, wdgivl
    INTEGER, SAVE :: psa, samax
@@ -476,10 +476,10 @@ SUBROUTINE wdsalv(Messfl, Wdmsfl, Drec, Saind, Tbuff, Retcod)
    !     + + + DATA INITIALIZATIONS + + +
    DATA colon, blnk, sig, dec, lenb, i0, i6, i11, lwdm, lrec/":", " ", 5, 3, 78, 0, 6, 11, 0, 0/
    DATA errtxt/"A", "t", "t", "r", "i", "b", "u", "t", "e", " ", "i", "n", "d", "e", "x", " ", &
-         & "n", "u", "m", "b", "e", "r", " ", " ", " ", " ", " ", "n", "o", "t", " ", "f", "o", "u"&
+         "n", "u", "m", "b", "e", "r", " ", " ", " ", " ", " ", "n", "o", "t", " ", "f", "o", "u"&
          , &
-         &"n", "d", " ", "o", "n", " ", "m", "e", "s", "s", "a", "g", "e", " ", "f", "i", "l", "e",&
-         &"."/
+         "n", "d", " ", "o", "n", " ", "m", "e", "s", "s", "a", "g", "e", " ", "f", "i", "l", "e",&
+         "."/
 
    !     + + + END SPECIFICATIONS + + +
 

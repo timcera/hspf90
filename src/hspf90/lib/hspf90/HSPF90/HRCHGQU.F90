@@ -121,8 +121,8 @@ SUBROUTINE pgqual(Osvrec)
    CHARACTER(80) :: chstr
    CHARACTER(1), DIMENSION(80) :: chstr1
    INTEGER :: clen, cont, i, i1, i2, i4, idelt, idum1, idum2, idum3, idum4, idum5, idum6, idum7, &
-         & idum8, idum9, initfg, j, jcitmp, k, l, light, n, newmo, retcod, sclu, sgrp, sub1, &
-         & sub2, sub3, sub4, sub5, sub51, sub6, sub7, subk
+         idum8, idum9, initfg, j, jcitmp, k, l, light, n, newmo, retcod, sclu, sgrp, sub1, &
+         sub2, sub3, sub4, sub5, sub51, sub6, sub7, subk
    INTEGER, DIMENSION(5) :: ival, newdat
    REAL :: r0
    REAL, DIMENSION(10) :: rval
@@ -590,7 +590,7 @@ SUBROUTINE pgqual(Osvrec)
       END DO
 
       CALL addtim(idelt, NDay(1), PIvl, PYrend, newdat(1), idum1, idum2, idum3, idum4, idum5, &
-            & idum6, idum7, idum8)
+            idum6, idum7, idum8)
 
       newmo = newdat(2)
       LSet = newmo / 3
@@ -934,7 +934,7 @@ SUBROUTINE gqual
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: a, avdepe, avdepm, avvele, cldl, expnt, gqadcn, gqadfx, indqal, kl, tmpdqal, tmpsqal1, &
-         & tmpsqal2, tmpsqal3, tmpsqal4, tmpsqal5, tmpsqal6, tw20, volsp
+         tmpsqal2, tmpsqal3, tmpsqal4, tmpsqal5, tmpsqal6, tw20, volsp
    REAL(KIND=REAL64), DIMENSION(MXGQAL) :: dpdqal
    REAL, DIMENSION(18) :: fact2
    INTEGER :: flgval, fpt, i, idmk, itobe, j, k, l, n, reqfg
@@ -968,7 +968,7 @@ SUBROUTINE gqual
       reqfg = 3
       tsnam = "AVDEP "
       CALL hreqts(AVdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AVdep)
+            msecnm, opfgnm, flgval, AVdep)
       !       it is obtained directly from section hydr
    END IF
 
@@ -1012,7 +1012,7 @@ SUBROUTINE gqual
          msecnm = "PHCARB"
          opfgnm = "PHFLAG"
          CALL hreqts(PHvfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, PHflag, PHval)
+               msecnm, opfgnm, PHflag, PHval)
 
          !       case 2
          !         user-supplied value, read in by run interpreter
@@ -1050,7 +1050,7 @@ SUBROUTINE gqual
       msecnm = "HTRCH "
       opfgnm = "TEMPFG"
       CALL hreqts(TWfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, TEmpfg, TW)
+            msecnm, opfgnm, TEmpfg, TW)
    END IF
 
    !     case 2
@@ -1098,7 +1098,7 @@ SUBROUTINE gqual
       !       case 2
       !         user-supplied value, read in by the run interpreter
       CALL hreqts(ROcfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, ROxfg, ROc)
+            msecnm, opfgnm, ROxfg, ROc)
 
       !       endcase
    END IF
@@ -1154,7 +1154,7 @@ SUBROUTINE gqual
          msecnm = "SEDTRN"
          opfgnm = "SDFG  "
          CALL hreqts(SSedfp(4), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, SDfg, SSed(4))
+               secnam, msecnm, opfgnm, SDfg, SSed(4))
          tssub(1) = 1
          SDcnc = SSed(4)
 
@@ -1188,7 +1188,7 @@ SUBROUTINE gqual
          msecnm = "PLANK "
          opfgnm = "PHYTFG"
          CALL hreqts(PYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, PHytfg, PHyto)
+               msecnm, opfgnm, PHytfg, PHyto)
 
       ELSE IF (PHyfg/=1) THEN
          !             use last simulated value
@@ -1198,7 +1198,7 @@ SUBROUTINE gqual
          tsnam = "PHYTO "
          opfgnm = "PHYTFG"
          CALL hreqts(PYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, PHytfg, PHyto)
+               msecnm, opfgnm, PHytfg, PHyto)
 
       END IF
 
@@ -1232,7 +1232,7 @@ SUBROUTINE gqual
       tsnam = "CLOUD "
       opfgnm = "CLDFG "
       CALL hreqts(CCfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, CLdfg, CLoud)
+            msecnm, opfgnm, CLdfg, CLoud)
 
       !       case 2
       !         single user-supplied value, read by run interpreter
@@ -1278,7 +1278,7 @@ SUBROUTINE gqual
          tsnam = "WIND  "
          opfgnm = "LKFG  "
          CALL hreqts(WDfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, LKfg, WInd)
+               msecnm, opfgnm, LKfg, WInd)
          IF (HYdrfg == 0) THEN
             !THJ            AVDEP= PAD(AVDFP + IVL1)
             reqfg = 5
@@ -1286,7 +1286,7 @@ SUBROUTINE gqual
             msecnm = "HYDR  "
             opfgnm = "LKFG  "
             CALL hreqts(AVdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, LKfg, AVdep)
+                  secnam, msecnm, opfgnm, LKfg, AVdep)
          END IF
          !         water body is not a lake
 
@@ -1298,7 +1298,7 @@ SUBROUTINE gqual
             msecnm = "HYDR  "
             opfgnm = "REAMFG"
             CALL hreqts(AVdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, REamfg, AVdep)
+                  secnam, msecnm, opfgnm, REamfg, AVdep)
          END IF
          !THJ            AVVEL= PAD(AVVFP + IVL1)
          reqfg = 5
@@ -1306,7 +1306,7 @@ SUBROUTINE gqual
          msecnm = "HYDR  "
          opfgnm = "LKFG  "
          CALL hreqts(AVvfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, LKfg, AVvel)
+               msecnm, opfgnm, LKfg, AVvel)
       END IF
 
       IF (UUnits == 1) THEN
@@ -1323,8 +1323,8 @@ SUBROUTINE gqual
 
       !         rchres depth is not sufficient to consider volatilization
       IF (avdepe > 0.17) CALL oxrea(LKfg, WInd, CForea, avvele, avdepe, TCginv, REamfg, REak, &
-            & REakt, EXpred, EXprev, LEn, DElth, TWat, DElts, DElt60, &
-            & UUnits, KOrea)
+            REakt, EXpred, EXprev, LEn, DElth, TWat, DElts, DElt60, &
+            UUnits, KOrea)
 
    END IF
 
@@ -1341,7 +1341,7 @@ SUBROUTINE gqual
       reqfg = 3
       tsnam = "SAREA "
       CALL hreqts(SAfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SArea)
+            msecnm, opfgnm, flgval, SArea)
    END IF
 
    !     main loop-simulate each quality constituent
@@ -1380,7 +1380,7 @@ SUBROUTINE gqual
          tssub(1) = i
          opfgnm = "GQADFG"
          CALL hreqts(GQaffp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, GQadfg(n), gqadfx)
+               secnam, msecnm, opfgnm, GQadfg(n), gqadfx)
          GQaddr(i) = SArea * COnv(i) * gqadfx
       ELSE IF (GQadfg(n) >= 1) THEN
          GQaddr(i) = SArea * COnv(i) * dayval(GQafxm(MOn, i), GQafxm(NXtmon, i), DAy, NDays)
@@ -1395,7 +1395,7 @@ SUBROUTINE gqual
          tssub(1) = i
          opfgnm = "GQADFG"
          CALL hreqts(GQacfp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, GQadfg(n + 1), gqadcn)
+               secnam, msecnm, opfgnm, GQadfg(n + 1), gqadcn)
          GQadwt(i) = PRec * SArea * gqadcn
       ELSE IF (GQadfg(n + 1) >= 1) THEN
          GQadwt(i) = PRec * SArea * dayval(GQacnm(MOn, i), GQacnm(NXtmon, i), DAy, NDays)
@@ -1411,7 +1411,7 @@ SUBROUTINE gqual
       dpdqal(i) = DQal(i)
 
       CALL advect(indqal, VOls, SRovol, VOl, ERovol, SOvol(1), EOvol(1), NExits, dpdqal(i), &
-            & ROdqal(i), ODqal(1, i))
+            ROdqal(i), ODqal(1, i))
 
       DQal(i) = REAL(dpdqal(i), KIND=KIND(DQal(i)))
 
@@ -1443,7 +1443,7 @@ SUBROUTINE gqual
          tssub(1) = i
          opfgnm = "GQPM27"
          CALL hreqts(BIofp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, idmk, BIo(i))
+               secnam, msecnm, opfgnm, idmk, BIo(i))
 
          !         case 2
          !           single user-supplied value-read by run interpreter
@@ -1455,8 +1455,8 @@ SUBROUTINE gqual
          !         simulate decay of dissolved material
 
          CALL ddecay(QAlfg(1, i), tw20, HYdpm(1, i), PHval, ROxpm(1, i), ROc, fact2(1), FAct1, &
-               & PHotpm(1, i), KOrea, CFgas(i), BIopm(1, i), BIo(i), GEnpm(1, i), volsp, DQal(i), &
-               & HR, DElt60, DDqal(1, i))
+               PHotpm(1, i), KOrea, CFgas(i), BIopm(1, i), BIo(i), GEnpm(1, i), volsp, DQal(i), &
+               HR, DElt60, DDqal(1, i))
 
          PDqal(i) = 0.0
 
@@ -1515,8 +1515,8 @@ SUBROUTINE gqual
             !           and scour
 
             CALL advqal(ISqal(j, i), RSed(j), RSed(j + 3), DEpscr(j), ROsed(j), OSed(1, j), NExits,&
-                  & RChno, MEssu, MSgfl, DAtim, GQid(1, i), j, RSqal(j, i), RSqal(j + 4, i), &
-                  & GQecnt(1), SQal(j, i), SQal(j + 3, i), DSqal(j, i), ROsqal(j, i), OSqal(1, j, i&
+                  RChno, MEssu, MSgfl, DAtim, GQid(1, i), j, RSqal(j, i), RSqal(j + 4, i), &
+                  GQecnt(1), SQal(j, i), SQal(j + 3, i), DSqal(j, i), ROsqal(j, i), OSqal(1, j, i&
                   ))
 
             ISqal(4, i) = ISqal(4, i) + ISqal(j, i)
@@ -1821,7 +1821,7 @@ END SUBROUTINE adsdes
 !     4.2(3).6.2
 
 SUBROUTINE advqal(Isqal, Rsed, Bsed, Depscr, Rosed, Osed, Nexits, Rchno, Messu, Msgfl, Datim, &
-      & Gqid, J, Rsqals, Rbqals, Ecnt, Sqal, Bqal, Dsqal, Rosqal, Osqal)
+      Gqid, J, Rsqals, Rbqals, Ecnt, Sqal, Bqal, Dsqal, Rosqal, Osqal)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2026,7 +2026,7 @@ END SUBROUTINE advqal
 !     4.2(3).6.1
 
 SUBROUTINE ddecay(Qalfg, Tw20, Hydpm, Phval, Roxpm, Roc, Fact2, Fact1, Photpm, Korea, Cfgas, &
-      & Biopm, Bio, Genpm, Volsp, Dqal, Hr, Delt60, Ddqal)
+      Biopm, Bio, Genpm, Volsp, Dqal, Hr, Delt60, Ddqal)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2378,7 +2378,7 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
    CHARACTER(1), DIMENSION(2) :: cstr
    INTEGER, DIMENSION(5) :: exdat
    REAL :: facta, gqdif, gqin, padtot, pgcf10, pgcf11, pgqcf1, pgqcf3, pgqif1, pgqst, pgqsts, &
-         & prdqal, rzero, totin, totout, totsto
+         prdqal, rzero, totin, totout, totsto
    CHARACTER(20) :: gqname
    REAL, DIMENSION(7) :: pgqcf2, pgqcf6, pgqcf7
    REAL, DIMENSION(4) :: pgqcf4, pgqcf5, pgqif2
@@ -2615,10 +2615,10 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
          IF (QAlfg(7, i) == 1) THEN
             WRITE(Printu, 99007)
             99007 FORMAT(/, "     CONCENTRATION ASSOCIATED", 12X, "SUSP. SAND  ", &
-                  &"SUSP. SILT  SUSP. CLAY    BED SAND    BED SILT    ", "BED CLAY")
+                  "SUSP. SILT  SUSP. CLAY    BED SAND    BED SILT    ", "BED CLAY")
             WRITE(Printu, 99008) COncid(i), (SQal(j, i), j = 1, 6)
             99008 FORMAT("     WITH SEDIMENT", 2X, "(", a4, "/MG)", 12X, 1PE10.3, 2X, 1PE10.3, 2X, &
-                  & 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3)
+                  1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3)
          END IF
 
          WRITE(Printu, 99009)(QTyid(j, i), j = 1, 2), prdqal
@@ -2627,10 +2627,10 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
          IF (QAlfg(7, i) == 1) THEN
             WRITE(Printu, 99010)(QTyid(j, i), j = 1, 2)
             99010 FORMAT(/, "     STORAGE ON SEDIMENT", 2X, "(", 2A4, ")", 8X, "ON SAND", &
-                  &"     ON SILT     ON CLAY       TOTAL")
+                  "     ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99011) prsqal
             99011 FORMAT(" ", 6X, "SUSPENDED", 25X, 3(1PE10.3, 2X), 1PE10.3/" ", 6X, "BED", 31X, &
-                  & 3(1PE10.3, 2X), 1PE10.3/" ", 6X, "TOTAL", 29X, 3(1PE10.3, 2X), 1PE10.3)
+                  3(1PE10.3, 2X), 1PE10.3/" ", 6X, "TOTAL", 29X, 3(1PE10.3, 2X), 1PE10.3)
          END IF
       END IF
       IF (Binu > 0 .AND. abs(BFlag(6)) <= Lev) THEN
@@ -2713,7 +2713,7 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
          IF (Printu > 0 .AND. PFlag(6) <= Lev) THEN
             WRITE(Printu, 99015)
             99015 FORMAT("     INFLOW OF DISSOLVED QUAL", 2X, "<---ATMOSPHERIC", &
-                  &" DEPOSITION--->     OTHER")
+                  " DEPOSITION--->     OTHER")
             WRITE(Printu, 99016)
             99016 FORMAT(" ", 37X, "DRY       WET     TOTAL    INFLOW")
             WRITE(Printu, 99017)
@@ -2745,7 +2745,7 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
          IF (Printu > 0 .AND. PFlag(6) <= Lev) THEN
             WRITE(Printu, 99019)
             99019 FORMAT(/, "     INFLOW OF QUAL ON SEDIMENT", 10X, "   ON SAND", &
-                  &"     ON SILT     ON CLAY       TOTAL")
+                  "     ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99020) pgqif2
             99020 FORMAT(" ", 38X, 4(2X, 1PE10.3))
          END IF
@@ -2774,31 +2774,31 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
          IF (QAlgfg(i) == 1) THEN
             WRITE(Printu, 99023)
             99023 FORMAT(/, "     DECAY OF DISSOLVED QUAL", 13X, "HYDROLYSIS   ", &
-                  &"OXIDATION  PHOTOLYSIS  VOLATILIZ.   BIODEGRD.  ", "GEN. DECAY       TOTAL")
+                  "OXIDATION  PHOTOLYSIS  VOLATILIZ.   BIODEGRD.  ", "GEN. DECAY       TOTAL")
             WRITE(Printu, 99024) pgqcf2
             99024 FORMAT(" ", 40X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X,&
-                  & 1PE10.3, 2X, 1PE10.3)
+                  1PE10.3, 2X, 1PE10.3)
          END IF
 
          IF (QAlfg(7, i) == 1) THEN
             WRITE(Printu, 99025)
             99025 FORMAT(/, "     DECAY OF QUAL ON SEDIMENT", 11X, "SUSP. SAND  ", &
-                  &"SUSP. SILT  SUSP. CLAY    BED SAND    BED SILT    ", "BED CLAY       TOTAL")
+                  "SUSP. SILT  SUSP. CLAY    BED SAND    BED SILT    ", "BED CLAY       TOTAL")
             WRITE(Printu, 99026) pgqcf6
             99026 FORMAT(" ", 40X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X,&
-                  & 1PE10.3, 2X, 1PE10.3)
+                  1PE10.3, 2X, 1PE10.3)
             WRITE(Printu, 99027)
             99027 FORMAT(/, "     ADSORPTION/DESORPTION", 15X, "SUSP. SAND  ", &
-                  &"SUSP. SILT  SUSP. CLAY    BED SAND    BED SILT    ", "BED CLAY       TOTAL")
+                  "SUSP. SILT  SUSP. CLAY    BED SAND    BED SILT    ", "BED CLAY       TOTAL")
             WRITE(Printu, 99028) pgqcf7
             99028 FORMAT(" ", 6X, "(POSITIVE INDICATES ADSORPTION)", 3X, 1PE10.3, 2X, 1PE10.3, 2X, &
-                  & 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3)
+                  1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3)
             WRITE(Printu, 99029)
             99029 FORMAT(/, "     DEPOSITION/SCOUR", 20X, "   ON SAND     ", &
-                  &"ON SILT     ON CLAY       TOTAL")
+                  "ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99030) pgqcf4
             99030 FORMAT(" ", 6X, "(POSITIVE INDICATES DEPOSITION)", 3X, 1PE10.3, 2X, 1PE10.3, 2X, &
-                  & 1PE10.3, 2X, 1PE10.3)
+                  1PE10.3, 2X, 1PE10.3)
          END IF
 
          WRITE(Printu, 99031) pgqcf3
@@ -2807,7 +2807,7 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
          IF (QAlfg(7, i) == 1) THEN
             WRITE(Printu, 99032)
             99032 FORMAT(/, "     TOTAL OUTFLOW OF QUAL ON SEDIMENT", 3X, &
-                  &"   ON SAND     ON SILT     ON CLAY       TOTAL")
+                  "   ON SAND     ON SILT     ON CLAY       TOTAL")
             WRITE(Printu, 99033) pgqcf5
             99033 FORMAT(" ", 40X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3, 2X, 1PE10.3)
          END IF
@@ -2883,7 +2883,7 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
             IF (QAlfg(7, i) == 1) THEN
                WRITE(Printu, 99037)
                99037 FORMAT(/, "     OUTFLOW ON SEDIMENT FOR EACH EXIT", 3X, &
-                     &"   ON SAND     ON SILT     ON CLAY       TOTAL")
+                     "   ON SAND     ON SILT     ON CLAY       TOTAL")
                DO n = 1, NExits
                   WRITE(Printu, 99038) n, (pgqcf9(n, k), k = 1, 4)
                   99038 FORMAT(" ", 6X, "EXIT", i3, 25X, 4(2X, 1PE10.3))
@@ -2935,7 +2935,7 @@ SUBROUTINE gqprt(Lev, Printu, Unitfg, Binu)
       gqdif = gqin - pgqcf2(7) - pgqcf6(7) - pgqcf3 - pgqcf5(4)
 
       CALL balchk(i3, RChno, DAtim, MEssu, Printu, MSgfl, pgqsts, pgqst, gqin, gqdif, unitid, i1, &
-            & GQwcnt(i))
+            GQwcnt(i))
    END DO
 
    IF (Binu > 0 .AND. abs(BFlag(6)) <= Lev) THEN

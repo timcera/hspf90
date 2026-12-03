@@ -27,12 +27,12 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
    !
    CHARACTER(85) :: cpath
    INTEGER :: i, ibeg, ip, isize, ist, iw, iwrd, j, jdata, jhead, n, nchead, ndata, nihead, nlen, &
-         & npath, ntot, nuhead
+         npath, ntot, nuhead
    INTEGER(KIND=INT32) :: iadd, ichadd, idadd, iihadd, irec, iuhadd, nrecs
    INTEGER(KIND=INT32), DIMENSION(30) :: infoco
    LOGICAL :: lfound, lprot2
    EXTERNAL chrwt, holchr, zcatfi, zcheck, zcorec, zgetad, zgetrw, zgtrec, zmultu, znwrit, zowrit, &
-         & zptrec
+         zptrec
    !
    ! End of declarations
    !
@@ -77,15 +77,15 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
 
       WRITE(MUnit, 99002) Karray, Kbuff, NBSIZE
       99002 FORMAT(/, " ----- DSS --- ZCOFIL:  ERROR;  Buffer size(s) not", &
-            &" Large enough to copy file", /, " Sizes provided:", 2I8, ";   Size Required:", i5, &
-            & /)
+            " Large enough to copy file", /, " Sizes provided:", 2I8, ";   Size Required:", i5, &
+            /)
 
       !     Make sure that we are copying the same version
    ELSE IF ((Iftold(1)/=6) .OR. (Iftnew(1)/=6)) THEN
 
       WRITE(MUnit, 99003) Iftold(1), Iftnew(1)
       99003 FORMAT(/, " ----- DSS --- ZCOFIL:  ERROR;  DSS File(s) not", " Version 6.", /, &
-            & " Versions:", 2I8, /)
+            " Versions:", 2I8, /)
    ELSE
       lprot2 = LProtc
       LCofil = .TRUE.
@@ -129,7 +129,7 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
                WRITE(MUnit, 99006) irec
                99006 FORMAT(//, " **** Caution:  Reached End of File at Physical", " Record:", i8, &
                      /, &
-                     &" **** Probable Incomplete File Copy", /)
+                     " **** Probable Incomplete File Copy", /)
                GOTO 100
             END IF
 
@@ -146,7 +146,7 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
 
                   IF (MLevel >= 10) WRITE(MUnit, 99007) iadd, INfo(KIstat), INfo(KInpat)
                   99007 FORMAT(t5, "Found a INFO Flag at address", i13, /, t5, "Status:", i5, &
-                        &";  Pathname Length:", i5)
+                        ";  Pathname Length:", i5)
                   !     Is this an undelete of a renamed or deleted record?
                   IF ((INfo(KIstat) == 2) .AND. (Lrcdel)) INfo(KIstat) = 1
                   !     Check for a valid status flag (1)
@@ -167,7 +167,7 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
                         !     If this data is time-series, and we need to use the compression
                         !     method of the new file, call ZRRTSX, then ZSRTSX via ZCOREC
                         IF ((INfo(NPpwrd + KItype) == 100) .AND. (LTscmp) .AND. &
-                              & (INfo(NPpwrd + KIqual) == 0)) THEN
+                              (INfo(NPpwrd + KIqual) == 0)) THEN
 
                            IF ((Iftnew(KCompn) > 0) .OR. (INfo(NPpwrd + KIcomp) > 0)) THEN
                               IF (Lretag) THEN
@@ -176,7 +176,7 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
                                  ist = 0
                               END IF
                               CALL zcorec(Iftold, Iftnew, cpath(1:npath), cpath(1:npath), Ibuff, &
-                                    & Kbuff, Iarray, Karray, ist)
+                                    Kbuff, Iarray, Karray, ist)
                               LProtc = lprot2
                               !     Re-read the record that we just destroyed
                               CALL zgetad(iadd, irec, 1)
@@ -229,8 +229,8 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
                            IF (MLevel >= 1) WRITE(MUnit, 99008) idadd, cpath(1:npath)
                            99008 FORMAT( &
                                  " -----DSS*** ZCOFIL;  Error: Data Address out of Range", &
-                                 &/" Unable to Copy Record.  Data Address:", i12, /, &
-                                 &" Pathname: ", a)
+                                 /" Unable to Copy Record.  Data Address:", i12, /, &
+                                 " Pathname: ", a)
                            CYCLE
                         END IF
 
@@ -247,17 +247,17 @@ SUBROUTINE zcofil(Iftold, Iftnew, Iarray, Karray, Ibuff, Kbuff, Lrcdel, Lretag)
 
                         IF (.NOT.lfound) THEN
                            CALL znwrit(Iftnew, cpath(1:npath), npath, nihead, nchead, nuhead, &
-                                 & ndata)
+                                 ndata)
                         ELSE
                            IF (lprot2) THEN
                               IF (MLevel >= 2) WRITE(MUnit, 99009) cpath(1:npath)
                               99009 FORMAT(" -----DSS---ZCOFIL:  Write Protection for Existing", &
-                                    &" Record (no data written)", /, " Pathname: ", a)
+                                    " Record (no data written)", /, " Pathname: ", a)
                               CALL zmultu(Iftnew, .FALSE.)
                               CYCLE
                            END IF
                            CALL zowrit(Iftnew, cpath(1:npath), npath, nihead, nchead, nuhead, &
-                                 & ndata)
+                                 ndata)
                         END IF
 
                         !     Update the information block to contain what the old one had

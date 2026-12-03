@@ -507,10 +507,10 @@ CONTAINS ! defined in massbal.c
             NOdestats(J)%timeflooded = NOdestats(J)%timeflooded + Tstep
             NOdestats(J)%volflooded = NOdestats(J)%volflooded + NOde(J)%overflow * Tstep
             IF (canpond) NOdestats(J)%maxpondedvol = max(NOdestats(J)%maxpondedvol, &
-                  & (newvolume - NOde(J)%fullvolume))
+                  (newvolume - NOde(J)%fullvolume))
          END IF
          IF (newdepth + NOde(J)%invertelev + FUDGE >= NOde(J)%crownelev) NOdestats(J) &
-               & %timesurcharged = NOdestats(J)%timesurcharged + Tstep !(5.0.022 - LR)
+               %timesurcharged = NOdestats(J)%timesurcharged + Tstep !(5.0.022 - LR)
       END IF
       !!  End of modified code segment.  !!                                      !(5.0.019 - LR)
 
@@ -536,7 +536,7 @@ CONTAINS ! defined in massbal.c
                OUtfallstats(k)%totalperiods))
          DO p = 1, NObjects(E_POLLUT)
             OUtfallstats(k)%totalload(p) = OUtfallstats(k)%totalload(p) + NOde(J)%inflow * NOde(J) &
-                  & %newqual(p) * LPERFT3 * Tstep * POllut(p)%mcf
+                  %newqual(p) * LPERFT3 * Tstep * POllut(p)%mcf
          END DO
          SYsoutfallflow = SYsoutfallflow + NOde(J)%inflow
       END IF
@@ -545,7 +545,7 @@ CONTAINS ! defined in massbal.c
       ! !(5.0.012 - LR)
       NOdestats(J)%totlatflow = NOdestats(J)%totlatflow + ( &
             (NOde(J)%oldlatflow + NOde(J)%newlatflow) &
-            & * 0.5 * Tstep)
+            * 0.5 * Tstep)
       !(5.0.012 - LR)
 
       NOdestats(J)%maxlatflow = max(NOde(J)%newlatflow, NOdestats(J)%maxlatflow)
@@ -624,13 +624,13 @@ CONTAINS ! defined in massbal.c
             PUmpstats(k)%energy = PUmpstats(k)%energy + link_getpower(J) * Tstep / 3600.0 !(5.0.012 - LR)
             !(5.0.022 - LR)
             IF (ARrlink(J)%flowclass == DN_DRY) PUmpstats(k)%offcurvelow = PUmpstats(k) &
-                  & %offcurvelow + Tstep !(5.0.022 - LR)
+                  %offcurvelow + Tstep !(5.0.022 - LR)
             !(5.0.022 - LR)
             IF (ARrlink(J)%flowclass == UP_DRY) PUmpstats(k)%offcurvehigh = PUmpstats(k) &
-                  & %offcurvehigh + Tstep !(5.0.022 - LR)
+                  %offcurvehigh + Tstep !(5.0.022 - LR)
             !(5.0.022 - LR)
             IF (ARrlink(J)%oldflow < MIN_RUNOFF_FLOW) PUmpstats(k)%startups = INT(PUmpstats(k) &
-                  & %startups + 1, KIND=KIND(PUmpstats(k)%startups))!(5.0.022 - LR)
+                  %startups + 1, KIND=KIND(PUmpstats(k)%startups))!(5.0.022 - LR)
             PUmpstats(k)%totalperiods = INT(PUmpstats(k)%totalperiods + 1, KIND=KIND(PUmpstats(k)%&
                   totalperiods))!(5.0.012 - LR)
             LInkstats(J)%timesurcharged = LInkstats(J)%timesurcharged + Tstep !(5.0.012 - LR)
@@ -645,14 +645,14 @@ CONTAINS ! defined in massbal.c
          ! --- update flow classification distribution
          k = ARrlink(J)%flowclass
          IF (k >= 1 .AND. k <= MAX_FLOW_CLASSES) LInkstats(J)%timeinflowclass(k) = LInkstats(J) &
-               & %timeinflowclass(k) + 1
+               %timeinflowclass(k) + 1
 
          ! --- update time conduit is full
          k = ARrlink(J)%subindex
          IF (q >= ARrlink(J)%qfull) LInkstats(J)%timefullflow = LInkstats(J)%timefullflow + Tstep
          !(5.0.012 - LR) )
          IF (COnduit(k)%capacitylimited) LInkstats(J)%timecapacitylimited = LInkstats(J) &
-               & %timecapacitylimited + Tstep
+               %timecapacitylimited + Tstep
          !(5.0.012 - LR)
          IF (ARrlink(J)%newdepth >= ARrlink(J)%xsect%yfull) THEN !(5.0.012 - LR)
             LInkstats(J)%timesurcharged = LInkstats(J)%timesurcharged + Tstep
@@ -669,7 +669,7 @@ CONTAINS ! defined in massbal.c
       k = LInkstats(J)%flowturnsign !(5.0.010 - LR)
       LInkstats(J)%flowturnsign = INT(sgn(dq), KIND=KIND(LInkstats(J)%flowturnsign))!(5.0.010 - LR)
       IF (abs(dq) > 0.001 .AND. k * LInkstats(J)%flowturnsign < 0) LInkstats(J) &
-            & %flowturns = LInkstats(J)%flowturns + 1
+            %flowturns = LInkstats(J)%flowturns + 1
       !(5.0.010 - LR)
    END SUBROUTINE stats_updatelinkstats
    !

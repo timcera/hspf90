@@ -1,10 +1,10 @@
 !
 
 SUBROUTINE wsgsys(Messfl, Fname, Mxsen, Mxloc, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid, &
-      & Modlid, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Mapcov, Nselec, Seldsn, Mxintv, &
-      & Uedfg, Brsfg, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, &
-      & Lwdnam, Lwdid, Ucipth, Bascur, Wdmsfl, Nloc, Lat, Lng, Lcid, Tu, Sdate, Edate, &
-      & Sactiv, Unsave, Jstsav)
+      Modlid, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Mapcov, Nselec, Seldsn, Mxintv, &
+      Uedfg, Brsfg, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, &
+      Lwdnam, Lwdid, Ucipth, Bascur, Wdmsfl, Nloc, Lat, Lng, Lcid, Tu, Sdate, Edate, &
+      Sactiv, Unsave, Jstsav)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -158,8 +158,8 @@ SUBROUTINE wsgsys(Messfl, Fname, Mxsen, Mxloc, Mxline, Mxcov, Mxwdm, Mxbasn, Nwd
          INQUIRE(UNIT = filun(1), NAME=tfname(1))
          CLOSE(UNIT = filun(1))
          CALL wstwr(tfname(1), Mxsen, Mxline, Mxcov, Mxwdm, Mxbasn, Nwdm, Wdname, Wdid, Modlid, &
-               & Uedfg, Brsfg, Tu, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, &
-               & Nselec, Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
+               Uedfg, Brsfg, Tu, Arhlog, Plclr, Plntyp, Ppatrn, Psymbl, Sdate, Edate, Mapcov, &
+               Nselec, Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm)
       END IF
       !         make previous unavailable
       i = 4
@@ -169,8 +169,8 @@ SUBROUTINE wsgsys(Messfl, Fname, Mxsen, Mxloc, Mxline, Mxcov, Mxwdm, Mxbasn, Nwd
 
       !         change basins or basin specifications
       CALL sbasin(Messfl, sclu, Mxbasn, Mxwdm, Nwdm, Wdname, Wdid, Mxintv, Mxloc, Mxline, Nselec, &
-            & Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, Lwdnam, &
-            & Lwdid, Ucipth, Bascur, Wdmsfl, Nloc, Lat, Lng, Lcid, Sactiv, Unsave, Jstsav)
+            Seldsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, Lwdnam, &
+            Lwdid, Ucipth, Bascur, Wdmsfl, Nloc, Lat, Lng, Lcid, Sactiv, Unsave, Jstsav)
       GOTO 200
    CASE (5)
       GOTO 200
@@ -198,7 +198,7 @@ SUBROUTINE sgdate(Messfl, Sclu, Pthnam)
    ! Local variable declarations
    !
    INTEGER :: act, activ, dtag, dtid, dtts, dttu, i, i0, i1, i11, i15, i3, i4, i7, i8, id, iret, &
-         & j, lpth, ndate, resp, retflg, sgrp
+         j, lpth, ndate, resp, retflg, sgrp
    CHARACTER(1) :: blnk
    CHARACTER(8) :: cdsid
    INTEGER, DIMENSION(7, MXDATE) :: cval
@@ -212,8 +212,8 @@ SUBROUTINE sgdate(Messfl, Sclu, Pthnam)
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL carvar, cvarar, dtadd, dtcnt, dtdel, dtget, dtput, dtseta, dtseti, pmxtxi, prntxt, &
-         & q1edit, q1init, q2edit, q2gtco, q2init, q2sctf, q2seti, q2stco, qgetco, qgeti, qgtctf, &
-         & qsetco, qseti, qstctf, zipc, zipi, zstcma, zwnset, zwnsop
+         q1edit, q1init, q2edit, q2gtco, q2init, q2sctf, q2seti, q2stco, qgetco, qgeti, qgtctf, &
+         qsetco, qseti, qstctf, zipc, zipi, zstcma, zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -481,7 +481,7 @@ SUBROUTINE wswloc(Messfl, Pthnam)
    !
    INTEGER, DIMENSION(4, MXWIN) :: cval
    INTEGER :: cwncnt, i, i0, i1, i4, im1, iret, j, lincnt, lpth, mapwin, nwin, pltwin, resp, &
-         & retflg, rnum, sclu, sgrp, tmptyp, wid
+         retflg, rnum, sclu, sgrp, tmptyp, wid
    INTEGER, DIMENSION(1, MXWIN) :: ival
    INTEGER, DIMENSION(1) :: ival1, msel, opval
    REAL, DIMENSION(4, MXWIN) :: olddim, rval, windim
@@ -491,8 +491,8 @@ SUBROUTINE wswloc(Messfl, Pthnam)
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL copyr, getwin, pmxcnw, pmxtxi, prntxt, putwin, q1edit, q1init, q2edit, q2gtco, q2init, &
-         & q2seti, q2setr, q2stco, qgetop, qgetr, qsetop, qsetr, zipi, zipr, zstcma, zwnset, &
-         & zwnsop
+         q2seti, q2setr, q2stco, qgetop, qgetr, qsetop, qsetr, zipi, zipr, zstcma, zwnset, &
+         zwnsop
    !
    ! End of declarations
    !
@@ -811,7 +811,7 @@ SUBROUTINE animan(Messfl, Wdmpfl, Sclu)
    INTEGER, DIMENSION(200) :: att1, att2, idum, type
    CHARACTER(8) :: cnone, gloid
    INTEGER :: curani, flen, i, i0, i1, i20, i3, i4, i8, id, ilen, inum, ipos, iret, j, nani, olen, &
-         & resp, retcod, retflg, sgrp
+         resp, retcod, retflg, sgrp
    INTEGER, DIMENSION(3, MXANI) :: cval
    REAL, DIMENSION(8) :: dlgbuf
    CHARACTER(8), DIMENSION(200) :: dlghed
@@ -819,8 +819,8 @@ SUBROUTINE animan(Messfl, Wdmpfl, Sclu)
    CHARACTER(20), DIMENSION(MXANI) :: namani
    CHARACTER(1), DIMENSION(8 * 200) :: strin1
    EXTERNAL carvar, copani, cvarar, delani, getani, gstglv, gtcura, gtnani, mindiv, modani, &
-         & prntxt, q1edit, q1init, q2edit, q2gtco, q2init, q2sctf, q2stco, qgtctf, qstctf, &
-         & stcura, wdlget, wdllsu, zstcma
+         prntxt, q1edit, q1init, q2edit, q2gtco, q2init, q2sctf, q2stco, qgtctf, qstctf, &
+         stcura, wdlget, wdllsu, zstcma
    !
    ! End of declarations
    !
@@ -1023,8 +1023,8 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
    ! Local variable declarations
    !
    INTEGER :: atmaj, atmin, clr1, clr2, clr3, dsn, dsnid, dtid, i, i0, i1, i11, i2, i3, i4, i5, &
-         & i7, i8, id, iret, j, k, kname, nseg, resp, retflg, sgrp, tatmaj, tatmin, tclr1, &
-         & tclr2, tclr3, tdsn, tkname
+         i7, i8, id, iret, j, k, kname, nseg, resp, retflg, sgrp, tatmaj, tatmin, tclr1, &
+         tclr2, tclr3, tdsn, tkname
    CHARACTER(8) :: cnone
    CHARACTER(1), DIMENSION(4) :: ctxt
    INTEGER, DIMENSION(7, MXSEG) :: cval
@@ -1040,8 +1040,8 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
    CHARACTER(4) :: twdid, wdid
    CHARACTER(1), DIMENSION(4, MXSEG) :: wdid1
    EXTERNAL carvar, copseg, cvarar, delseg, getseg, gtnseg, modseg, pmxtxi, prntxt, q1edit, &
-         & q1init, q2edit, q2gtco, q2init, q2sctf, q2seti, q2setr, q2stco, qgetco, qgeti, qgetop, &
-         & qgetr, qgtctf, qsetco, qseti, qsetop, qsetr, qstctf, wid2ua, wua2id, zipi
+         q1init, q2edit, q2gtco, q2init, q2sctf, q2seti, q2setr, q2stco, qgetco, qgeti, qgetop, &
+         qgetr, qgtctf, qsetco, qseti, qsetop, qsetr, qstctf, wid2ua, wua2id, zipi
    !
    ! End of declarations
    !
@@ -1139,7 +1139,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
             sgrp = 11
             CALL q1init(Messfl, Sclu, sgrp)
             CALL getseg(Anaid, i, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsnid, wid1, wid2, &
-                  & wid3)
+                  wid3)
             !             translate dsn as an id to a wdm file and data set number
             CALL wid2ua(i0, dsnid, j, dsn, wdid)
             !             translate atmaj and atmin to a segment name
@@ -1196,7 +1196,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                CALL wua2id(j, dsn, wdid, dsnid)
                !               put specs back to common
                CALL modseg(Anaid, i, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsnid, wid1, &
-                     & wid2, wid3)
+                     wid2, wid3)
             END IF
             i = i + 1
          ELSE IF (cval(1, i) == 3) THEN
@@ -1236,7 +1236,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
             CALL q1init(Messfl, Sclu, sgrp)
             !             get specs for defaults
             CALL getseg(Anaid, i, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsnid, wid1, wid2, &
-                  & wid3)
+                  wid3)
             !             translate dsn as an id to a wdm file and data set number
             CALL wid2ua(i0, dsnid, j, dsn, wdid)
             !             translate atmaj and atmin to a segment name
@@ -1298,17 +1298,17 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                   !                 user wants global segment name
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, tatmaj, tatmin, clr1, clr2, clr3, rmin, rmax, dsn, &
-                           & wid1, wid2, wid3)
+                           wid1, wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 2 .OR. opval(2) == 2) THEN
                   !                 user wants global WDM file
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsnid, &
-                           & wid1, wid2, wid3)
+                           wid1, wid2, wid3)
                      !                   translate dsn as an id to a wdm file and dsn
                      CALL wid2ua(i0, dsnid, k, dsn, twdid)
                      !                   translate dsn and wdm file number to a dsnid
@@ -1316,7 +1316,7 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                      CALL wua2id(j, dsn, wdid, dsnid)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsnid, &
-                           & wid1, wid2, wid3)
+                           wid1, wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 3 .OR. opval(2) == 3 .OR. opval(3) == 3) THEN
@@ -1326,107 +1326,107 @@ SUBROUTINE mindiv(Messfl, Sclu, Anaid, Inum, Att1, Att2, Dlghed)
                   CALL wua2id(j, tdsn, wdid, dsnid)
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsnid, &
-                           & wid1, wid2, wid3)
+                           wid1, wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 4 .OR. opval(2) == 4 .OR. opval(3) == 4 .OR. opval(4) == 4) THEN
                   !                 user wants global min value
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, trmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 5 .OR. opval(2) == 5 .OR. opval(3) == 5 .OR. opval(4) == 5 .OR. &
                      opval(5) &
-                     & == 5) THEN
+                     == 5) THEN
                   !                 user wants global max value
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, trmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 6 .OR. opval(2) == 6 .OR. opval(3) == 6 .OR. opval(4) == 6 .OR. &
                      opval(5) &
-                     & == 6 .OR. opval(6) == 6) THEN
+                     == 6 .OR. opval(6) == 6) THEN
                   !                 user wants global first color
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, tclr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 7 .OR. opval(2) == 7 .OR. opval(3) == 7 .OR. opval(4) == 7 .OR. &
                      opval(5) &
-                     & == 7 .OR. opval(6) == 7 .OR. opval(7) == 7) THEN
+                     == 7 .OR. opval(6) == 7 .OR. opval(7) == 7) THEN
                   !                 user wants global second color
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid3, wid3)
+                           wid3, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, tclr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 8 .OR. opval(2) == 8 .OR. opval(3) == 8 .OR. opval(4) == 8 .OR. &
                      opval(5) &
-                     & == 8 .OR. opval(6) == 8 .OR. opval(7) == 8 .OR. opval(8) == 8) THEN
+                     == 8 .OR. opval(6) == 8 .OR. opval(7) == 8 .OR. opval(8) == 8) THEN
                   !                 user wants global third color
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid3, wid3)
+                           wid3, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, tclr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 9 .OR. opval(2) == 9 .OR. opval(3) == 9 .OR. opval(4) == 9 .OR. &
                      opval(5) &
-                     & == 9 .OR. opval(6) == 9 .OR. opval(7) == 9 .OR. opval(8) == 9 .OR. opval(9) &
+                     == 9 .OR. opval(6) == 9 .OR. opval(7) == 9 .OR. opval(8) == 9 .OR. opval(9) &
                      == 9) THEN
                   !                 user wants global width 1
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, twid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 10 .OR. opval(2) == 10 .OR. opval(3) == 10 .OR. opval(4) == 10 .OR. &
-                     & opval(5) == 10 .OR. opval(6) == 10 .OR. opval(7) == 10 .OR. opval(8) == 10 &
+                     opval(5) == 10 .OR. opval(6) == 10 .OR. opval(7) == 10 .OR. opval(8) == 10 &
                      .OR. &
-                     & opval(9) == 10 .OR. opval(10) == 10) THEN
+                     opval(9) == 10 .OR. opval(10) == 10) THEN
                   !                 user wants global width 2
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & twid2, wid3)
+                           twid2, wid3)
                   END DO
                END IF
                IF (opval(1) == 11 .OR. opval(2) == 11 .OR. opval(3) == 11 .OR. opval(4) == 11 .OR. &
-                     & opval(5) == 11 .OR. opval(6) == 11 .OR. opval(7) == 11 .OR. opval(8) == 11 &
+                     opval(5) == 11 .OR. opval(6) == 11 .OR. opval(7) == 11 .OR. opval(8) == 11 &
                      .OR. &
-                     & opval(9) == 11 .OR. opval(10) == 11 .OR. opval(11) == 11) THEN
+                     opval(9) == 11 .OR. opval(10) == 11 .OR. opval(11) == 11) THEN
                   !                 user wants global width 3
                   DO j = 1, nseg
                      CALL getseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, wid3)
+                           wid2, wid3)
                      !                   put specs back to common
                      CALL modseg(Anaid, j, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, dsn, wid1, &
-                           & wid2, twid3)
+                           wid2, twid3)
                   END DO
                END IF
             END IF
@@ -1444,8 +1444,8 @@ END SUBROUTINE mindiv
 
 
 SUBROUTINE sbasin(Messfl, Sclu, Mxbasn, Mxwdm, Nwdm, Wdname, Wdid, Mxintv, Mxloc, Mxline, Nanal, &
-      & Adsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, Lwdnam, Lwdid, &
-      & Ucipth, Bascur, Wdmsfl, Nloc, Lat, Lng, Lcid, Sactiv, Unsave, Jstsav)
+      Adsn, Nbasin, Nbwdm, Bwdid, Basnam, Basdes, Bucipa, Bwdmnm, Lwdm, Lwdnam, Lwdid, &
+      Ucipth, Bascur, Wdmsfl, Nloc, Lat, Lng, Lcid, Sactiv, Unsave, Jstsav)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1488,7 +1488,7 @@ SUBROUTINE sbasin(Messfl, Sclu, Mxbasn, Mxwdm, Nwdm, Wdname, Wdid, Mxintv, Mxloc
    CHARACTER(1) :: blnk
    INTEGER, DIMENSION(7) :: clen
    INTEGER :: cnum, i, i0, i1, i20, i3, i4, i48, i8, id, iret, iwdm, len1, len2, len3, len4, &
-         & lincnt, nclas, reinit, resp, retflg, sgrp, tlen, tmpbas, tmpwdm, wdmerr
+         lincnt, nclas, reinit, resp, retflg, sgrp, tlen, tmpbas, tmpwdm, wdmerr
    INTEGER, DIMENSION(3, 5) :: cval
    INTEGER, DIMENSION(1, 5) :: ival
    INTEGER, DIMENSION(1) :: ival1
@@ -1502,8 +1502,8 @@ SUBROUTINE sbasin(Messfl, Sclu, Mxbasn, Mxwdm, Nwdm, Wdname, Wdid, Mxintv, Mxloc
    CHARACTER(1), DIMENSION(4) :: wdid1
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL carvar, clcnt, clfdsn, cvarar, drscan, inwseg, pmxcnw, pmxtxi, prntxt, q1edit, q1init, &
-         & q2edit, q2gtco, q2init, q2sctb, q2seti, q2stco, qgetct, qsetct, qupcas, wdiini, &
-         & wdmset, zipc, zipi, zquiet, zstadd, zstcma
+         q2edit, q2gtco, q2init, q2sctb, q2seti, q2stco, qgetct, qsetct, qupcas, wdiini, &
+         wdmset, zipc, zipi, zquiet, zstadd, zstcma
    !
    ! End of declarations
    !
@@ -1721,9 +1721,9 @@ SUBROUTINE sbasin(Messfl, Sclu, Mxbasn, Mxwdm, Nwdm, Wdname, Wdid, Mxintv, Mxloc
                   IF (Bascur == i) THEN
                      !                 the current active basin
                      IF (tbasna(i)/=Basnam(i) .OR. tbasde(i)/=Basdes(i) .OR. tbwdid(i, 1) &
-                           & /=Bwdid(i, 1) .OR. tbwdmn(i, 1)/=Bwdmnm(i, 1) .OR. tbwdid(i, 2)/=Bwdid&
+                           /=Bwdid(i, 1) .OR. tbwdmn(i, 1)/=Bwdmnm(i, 1) .OR. tbwdid(i, 2)/=Bwdid&
                            (i, 2) &
-                           & .OR. tbwdmn(i, 2)/=Bwdmnm(i, 2) .OR. tbucip(i)/=Bucipa(i)) THEN
+                           .OR. tbwdmn(i, 2)/=Bwdmnm(i, 2) .OR. tbucip(i)/=Bucipa(i)) THEN
                         !                   we made some changes
                         reinit = 1
                         !                   update wdm file variables to include basin specific

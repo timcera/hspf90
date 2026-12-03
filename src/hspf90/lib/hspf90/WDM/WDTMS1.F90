@@ -52,7 +52,7 @@ SUBROUTINE wdtget(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, R
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: compfg, getqk, gpflg, gpind, gposen, ldsn, ltstep, ltunit, lwdmfl, rind, tcode, &
-         & tdsfrc, tgroup, tsform, tspsc1, tspsc2, tsptad, tsstep, vbtime
+         tdsfrc, tgroup, tsform, tspsc1, tspsc2, tsptad, tsstep, vbtime
    REAL :: defval, getqra, rtmp, tolr, tsfill
    INTEGER, DIMENSION(6) :: enddat, getdat, gpsdat
    INTEGER(KIND=INT32) :: i4nval
@@ -82,8 +82,8 @@ SUBROUTINE wdtget(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, R
    CALL wtpmck(gpflg, Dtran, Dates, Nval, Qualfg, ltstep, ltunit, Retcod)
    !       check the data set and figure out which groups have been req.
    IF (Retcod == 0) CALL wtfndg(lwdmfl, ldsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, &
-         & tsfill, tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, &
-         & Retcod)
+         tsfill, tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, &
+         Retcod)
    !  fill in RVAL with defaults
    defval = tsfill
    !  max
@@ -121,7 +121,7 @@ SUBROUTINE wdtget(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, R
       CALL wdatcp(Dates, getdat)
       !     get the data
       CALL wtgtvl(lwdmfl, ldsn, gposen, Nval, ltunit, ltstep, Dtran, Qualfg, enddat, tdsfrc, &
-            & tsfill, tgroup, getqk, getqra, vbtime, Rval, getdat, gpsdat, gpind, Retcod)
+            tsfill, tgroup, getqk, getqra, vbtime, Rval, getdat, gpsdat, gpind, Retcod)
    END IF
 
 END SUBROUTINE wdtget
@@ -243,9 +243,9 @@ SUBROUTINE wtpmck(Gpflg, Dxx, Dates, Nval, Qualvl, Ltstep, Ltunit, Retcod)
    !  check dates
    IF (Dates(1) < 1 .OR. Dates(1) > 32000 .OR. Dates(2) < 1 .OR. Dates(2) > 12 .OR. Dates(3) < 1 &
          .OR. &
-         & Dates(3) > 31 .OR. Dates(4) < 0 .OR. Dates(4) > 24 .OR. Dates(5) < 0 .OR. Dates(5) > 59 &
+         Dates(3) > 31 .OR. Dates(4) < 0 .OR. Dates(4) > 24 .OR. Dates(5) < 0 .OR. Dates(5) > 59 &
          .OR. &
-         & Dates(6) < 0 .OR. Dates(6) > 59) Retcod = -8
+         Dates(6) < 0 .OR. Dates(6) > 59) Retcod = -8
    !  check DXX (DTRAN for get, DTOVWR for put)
    !       bad parameter
    IF (Dxx < 0 .OR. (Gpflg == 1 .AND. Dxx > 3) .OR. (Gpflg == 2 .AND. Dxx > 0)) Retcod = -20
@@ -276,7 +276,7 @@ END SUBROUTINE wtpmck
 
 
 SUBROUTINE wtfndg(Wdmsfl, Dsn, Gpflg, Dates, Ltstep, Ltunit, I4nval, Tdsfrc, Tsfill, Tgroup, Tolr, &
-      & Tsptad, Gposst, Gposen, Gpsdat, Enddat, Retcod)
+      Tsptad, Gposst, Gposen, Gpsdat, Enddat, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hspf_shared_buffer_state, ONLY: &
          wibuff, &
@@ -555,7 +555,7 @@ SUBROUTINE wtbyfx(Wdmsfl, Dsn, Tgroup, Tbsyr)
    !  + + + LOCAL VARIABLES + + +
    INTEGER, DIMENSION(6) :: basdat, gpdat
    INTEGER :: dpcnt, gind, goff, gpind, gpptr, grec, gval, i, pdat, psaval, retcod, rind, saind, &
-         & salen, satyp, tdsfrc
+         salen, satyp, tdsfrc
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: wdrcgo
@@ -742,8 +742,8 @@ END SUBROUTINE wtdspx
 
 
 SUBROUTINE wtskvl(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, Addafg, Vbtime, &
-      & Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
-      & Curcnt, Curdat, Retcod)
+      Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
+      Curcnt, Curdat, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -829,15 +829,15 @@ SUBROUTINE wtskvl(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, 
    !  + + + END SPECIFICATIONS + + +
 
    CALL wtskvx(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, Addafg, Vbtime, &
-         & Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
-         & Curcnt, Curdat, Retcod, blsdat, bledat)
+         Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
+         Curcnt, Curdat, Retcod, blsdat, bledat)
 
 END SUBROUTINE wtskvl
 
 
 SUBROUTINE wtskvx(Wdmsfl, Gpind, Gpsdat, Stdat, Tdsfrc, Tsfill, Tgroup, Badjfg, Addafg, Vbtime, &
-      & Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
-      & Curcnt, Curdat, Retcod, Blsdat, Bledat)
+      Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
+      Curcnt, Curdat, Retcod, Blsdat, Bledat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hspf_shared_buffer_state, ONLY: &
          recno, &
@@ -1195,9 +1195,21 @@ END SUBROUTINE wdskbk
 
 
 SUBROUTINE wtgtvl(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat, Tdsfrc, Tsfill, &
-      & Tgroup, Getqk, Getqra, Vbtime, Rval, Getdat, Gpsdat, Gpind, Retcod)
+      Tgroup, Getqk, Getqra, Vbtime, Rval, Getdat, Gpsdat, Gpind, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hspf_current_timeseries_state
+   USE hspf_current_timeseries_state, ONLY: &
+         currec, &
+         curbks, &
+         curpos, &
+         curtst, &
+         curtun, &
+         curcmp, &
+         curqua, &
+         curdat, &
+         curnov, &
+         curcnt, &
+         curval, &
+         preval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1295,8 +1307,8 @@ SUBROUTINE wtgtvl(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat
          IF (Gpind == Gposen) CALL wdatcp(Enddat, gpedat)
          !        skip values in group as required
          CALL wtskvl(Wdmsfl, Gpind, Gpsdat, tmpdat, Tdsfrc, Tsfill, Tgroup, badjfg, addafg, &
-               & Vbtime, CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, CUrtst, CUrtun, &
-               & CUrcmp, CUrqua, CUrcnt, CUrdat, Retcod)
+               Vbtime, CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, CUrtst, CUrtun, &
+               CUrcmp, CUrqua, CUrcnt, CUrdat, Retcod)
          !           data has not started yet, this is ok
          IF (Retcod == -11) Retcod = 0
          !        how many intervals in group
@@ -1314,7 +1326,7 @@ SUBROUTINE wtgtvl(Wdmsfl, Dsn, Gposen, Nval, Gttun, Gttst, Gttrn, Qualfg, Enddat
             !           calculate new ending date on WDMS date
             !           get the next WDS value
             CALL wtgtnv(Wdmsfl, CUrcnt, CUrnov, CUrcmp, CUrrec, CUrbks, CUrtst, CUrtun, CUrqua, &
-                  & CUrpos, CUrdat, CUrval, curnxt)
+                  CUrpos, CUrdat, CUrval, curnxt)
             tmptun = Gttun
             IF (CUrtun < tmptun) tmptun = CUrtun
          END IF
@@ -1517,7 +1529,7 @@ END SUBROUTINE wtgtvl
 
 
 SUBROUTINE wtgtnv(Wdmsfl, Curcnt, Curnov, Curcmp, Currec, Curbks, Curtst, Curtun, Curqua, Curpos, &
-      & Curdat, Curval, Curnxt)
+      Curdat, Curval, Curnxt)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hspf_shared_buffer_state, ONLY: &
          wibuff, &
@@ -1617,7 +1629,19 @@ END SUBROUTINE wtgtnv
 
 SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hspf_current_timeseries_state
+   USE hspf_current_timeseries_state, ONLY: &
+         currec, &
+         curbks, &
+         curpos, &
+         curtst, &
+         curtun, &
+         curcmp, &
+         curqua, &
+         curdat, &
+         curnov, &
+         curcnt, &
+         curval, &
+         preval
    USE hspf_shared_buffer_state, ONLY: &
          wibuff
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1674,7 +1698,7 @@ SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, 
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: alterd, compfg, gpflg, gpind, gposen, ltstep, ltunit, remtst, remtun, rind, tcdcmp, &
-         & tcode, tdsfrc, tgroup, tsform, tsptad, tsstep, tstepf, vbtime
+         tcode, tdsfrc, tgroup, tsform, tsptad, tsstep, tstepf, vbtime
    INTEGER, DIMENSION(6) :: datnow, enddat, gpedat, gpsdat, tdat
    INTEGER(KIND=INT32) :: dpos, i4nval, i4one, tval
    REAL :: remval, tolr, tsfill
@@ -1705,7 +1729,7 @@ SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, 
    CALL wtpmck(gpflg, Dtovwr, Dates, Nval, Qualfg, ltstep, ltunit, Retcod)
    !       check the data set and figure out which groups have been req.
    IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill, &
-         & tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
+         tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
    IF (Retcod == 0) THEN
       !     get additional parameters
       rind = wdrcgo(Wdmsfl, tdsfrc)
@@ -1726,8 +1750,8 @@ SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, 
 
          !        skip values in this group as required
          CALL wtgpck(Wdmsfl, gpind, gpsdat, datnow, ltunit, tdsfrc, tsfill, tgroup, vbtime, &
-               & CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, CUrtst, CUrtun, CUrcmp, &
-               & CUrqua, CUrcnt, CUrdat, Retcod)
+               CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, CUrtst, CUrtun, CUrcmp, &
+               CUrqua, CUrcnt, CUrdat, Retcod)
          IF (Retcod == 0) THEN
             !           update current date if part value starts this group
             IF (remtun > 0) THEN
@@ -1741,8 +1765,8 @@ SUBROUTINE wdtpfx(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, 
             CALL timdif(datnow, gpedat, ltunit, ltstep, tval)
             !           put the data for this group
             CALL wtptvl(Wdmsfl, Nval, ltunit, ltstep, tdsfrc, tsfill, tolr, Qualfg, Rval, tval, &
-                  & tsptad, gpedat, compfg, CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, &
-                  & CUrtst, CUrtun, CUrcmp, CUrqua, CUrdat, dpos, remtun, remtst, remval)
+                  tsptad, gpedat, compfg, CUrrec, CUrbks, CUrpos, CUrnov, CUrval, PReval, &
+                  CUrtst, CUrtun, CUrcmp, CUrqua, CUrdat, dpos, remtun, remtst, remval)
             gpind = gpind + 1
             alterd = 1
 
@@ -1762,8 +1786,8 @@ END SUBROUTINE wdtpfx
 
 
 SUBROUTINE wtgpck(Wdmsfl, Gpind, Gpsdat, Datnow, Ltunit, Tdsfrc, Tsfill, Tgroup, Vbtime, Currec, &
-      & Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, Curcnt, &
-      & Curdat, Retcod)
+      Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, Curcnt, &
+      Curdat, Retcod)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hspf_shared_buffer_state, ONLY: &
          wibuff
@@ -1832,7 +1856,7 @@ SUBROUTINE wtgpck(Wdmsfl, Gpind, Gpsdat, Datnow, Ltunit, Tdsfrc, Tsfill, Tgroup,
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: addafg, badjfg, dind, drec, i, jx, jy, jz, orec, pdat, sind, spos, squa, srec, tpos, &
-         & trec
+         trec
    INTEGER(KIND=INT32) :: i4tmp, snov, tdfree
 
    !  + + + FUNCTIONS + + +
@@ -1856,8 +1880,8 @@ SUBROUTINE wtgpck(Wdmsfl, Gpind, Gpsdat, Datnow, Ltunit, Tdsfrc, Tsfill, Tgroup,
 
    !  skip to place to start write
    CALL wtskvl(Wdmsfl, Gpind, Gpsdat, Datnow, Tdsfrc, Tsfill, Tgroup, badjfg, addafg, Vbtime, &
-         & Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
-         & Curcnt, Curdat, Retcod)
+         Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, Curcmp, Curqua, &
+         Curcnt, Curdat, Retcod)
 
    IF (Retcod == 0) THEN
       !     update CURNOV for overwriting
@@ -1915,8 +1939,8 @@ END SUBROUTINE wtgpck
 
 
 SUBROUTINE wtptvl(Wdmsfl, Nval, Ltunit, Ltstep, Tdsfrc, Tsfill, Tolr, Qualfg, Rval, Tval, Tsptad, &
-      & Gpedat, Compfg, Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, &
-      & Curcmp, Curqua, Curdat, Dpos, Remtun, Remtst, Remval)
+      Gpedat, Compfg, Currec, Curbks, Curpos, Curnov, Curval, Preval, Curtst, Curtun, &
+      Curcmp, Curqua, Curdat, Dpos, Remtun, Remtst, Remval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hspf_shared_buffer_state, ONLY: &
          wibuff, &
@@ -2373,7 +2397,7 @@ SUBROUTINE wdtput(Wdmsfl, Dsn, Delt, Dates, Nval, Dtovwr, Qualfg, Tunits, Rval, 
       CALL wtddel(lwdmfl, ldsn, Dates, allflg, Retcod)
       !         data successfully deleted, add data
       IF (Retcod == 0) CALL wdtpfx(lwdmfl, ldsn, Delt, Dates, Nval, dxx, Qualfg, Tunits, Rval, &
-            & Retcod)
+            Retcod)
    END IF
    !  clear modified data from time-series buffer
    CALL tsbclr(lwdmfl, ldsn)

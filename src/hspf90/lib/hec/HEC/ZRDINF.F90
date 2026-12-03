@@ -1,9 +1,18 @@
 SUBROUTINE zrdinf(Ifltab, Cpath, Nhead, Ndata, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssiz_state
-   USE hec_zdssnz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kunit, &
+         kbainf, &
+         kinpat, &
+         kipath, &
+         kipass
+   USE hec_zdssiz_state, ONLY: ipnbin, &
+         info, &
+         jpnbin, &
+         nppwrd, &
+         npmwrd
+   USE hec_zdssnz_state, ONLY: ninfo
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

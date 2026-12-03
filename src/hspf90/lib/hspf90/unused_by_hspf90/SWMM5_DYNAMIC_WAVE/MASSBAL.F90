@@ -699,7 +699,7 @@ CONTAINS ! total drainage area (ft2)
          ELSE
             NOdeoutflow(j) = NOdeoutflow(j) + NOde(j)%outflow * Tstep !(5.0.012 - LR)
             IF (NOde(j)%newvolume <= NOde(j)%fullvolume) NOdeoutflow(j) = NOdeoutflow(j) + NOde(j) &
-                  & %overflow * Tstep
+                  %overflow * Tstep
             !(5.0.012 - LR)
          END IF
       END DO
@@ -966,9 +966,9 @@ CONTAINS ! total drainage area (ft2)
 
       ! --- compute % difference between total inflow and outflow
       totalinflow = FLowtotals%dwinflow + FLowtotals%wwinflow + FLowtotals%gwinflow + &
-            & FLowtotals%iiinflow + FLowtotals%exinflow + FLowtotals%initstorage
+            FLowtotals%iiinflow + FLowtotals%exinflow + FLowtotals%initstorage
       totaloutflow = FLowtotals%flooding + FLowtotals%outflow + FLowtotals%reacted + &
-            & FLowtotals%finalstorage
+            FLowtotals%finalstorage
       FLowtotals%pcterror = 0.0
       IF (abs(totalinflow - totaloutflow) < 1.0) THEN
          FLowtotals%pcterror = P_TINY
@@ -1014,9 +1014,9 @@ CONTAINS ! total drainage area (ft2)
 
          ! --- compute % difference between total inflow and outflow
          totalinflow = QUaltotals(p)%dwinflow + QUaltotals(p)%wwinflow + QUaltotals(p)%gwinflow + &
-               & QUaltotals(p)%iiinflow + QUaltotals(p)%exinflow + QUaltotals(p)%initstorage
+               QUaltotals(p)%iiinflow + QUaltotals(p)%exinflow + QUaltotals(p)%initstorage
          totaloutflow = QUaltotals(p)%flooding + QUaltotals(p)%outflow + QUaltotals(p)%reacted + &
-               & QUaltotals(p)%finalstorage
+               QUaltotals(p)%finalstorage
          !(5.0.019 - LR)
          QUaltotals(p)%pcterror = 0.0
          IF (abs(totalinflow - totaloutflow) < 0.001) THEN
@@ -1029,7 +1029,7 @@ CONTAINS ! total drainage area (ft2)
 
          ! --- update max. error among all pollutants
          IF (abs(QUaltotals(p)%pcterror) > abs(maxqualerror)) maxqualerror = QUaltotals(p) &
-               & %pcterror
+               %pcterror
 
          ! --- convert totals to reporting units (lbs, kg, or Log(Count))
          cf = LPERFT3
@@ -1157,7 +1157,7 @@ CONTAINS ! total drainage area (ft2)
 
       ! --- compute % difference between total inflow and outflow
       totalinflow = STepflowtotals%dwinflow + STepflowtotals%wwinflow + STepflowtotals%gwinflow + &
-            & STepflowtotals%iiinflow + STepflowtotals%exinflow
+            STepflowtotals%iiinflow + STepflowtotals%exinflow
       totaloutflow = STepflowtotals%flooding + STepflowtotals%outflow + STepflowtotals%reacted
       IF (totalinflow > 0.0) THEN
          massbal_getstepflowerror = REAL(1.0 - totaloutflow / totalinflow, KIND=KIND(&

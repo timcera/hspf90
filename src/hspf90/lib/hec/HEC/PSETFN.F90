@@ -1,8 +1,13 @@
 SUBROUTINE psetfn(Cinkey, Cstrng, Nstrng)
-   USE hec_pchar_state
-   USE hec_pint_state
-   USE hec_pnums_state
-   USE hec_pfiles_state
+   USE hec_pchar_state, ONLY: c133, &
+         cfunct, &
+         ckey, &
+         cspl
+   USE hec_pint_state, ONLY: nkey, &
+         ikey
+   USE hec_pnums_state, ONLY: idsp
+   USE hec_pfiles_state, ONLY: cfunfl, &
+         ifun
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

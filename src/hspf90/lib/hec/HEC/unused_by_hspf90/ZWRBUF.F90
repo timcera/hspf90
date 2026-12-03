@@ -50,8 +50,8 @@ SUBROUTINE zwrbuf(Ifltab, Cpath, Ihead, Nhead, Nthead, Idata, Ndata, Ntdata, Len
 
    IF (MLevel >= 11) WRITE(MUnit, 99001) Ifltab(KUnit), Cpath, Nhead, Nthead, Ndata, Ntdata, Lend
    99001 FORMAT(t6, "-----DSS---Debug: Enter ZWRBUF", /, t10, "UNIT =", i4, "  PATH: ", a, /, t10, &
-         &"NHEAD:", i7, ";  NTHEAD:", i7, /, t10, "NDATA:", i7, ";  NTDATA:", i7, /, t10, &
-         &"LEND: ", l1)
+         "NHEAD:", i7, ";  NTHEAD:", i7, /, t10, "NDATA:", i7, ";  NTDATA:", i7, /, t10, &
+         "LEND: ", l1)
 
    CALL chrlnb(Cpath, npath)
    NPpwrd = (npath - 1) / NCpw + 1
@@ -141,10 +141,10 @@ SUBROUTINE zwrbuf(Ifltab, Cpath, Ihead, Nhead, Nthead, Idata, Ndata, Ntdata, Len
 
          WRITE(MUnit, 99002) Cpath(1:npath), INfo(NPpwrd + KInuhe), NSize
          99002 FORMAT(/, " -----DSS***  ZWRBUF;  Error:  Insufficient Header", &
-               & " Space Allocated -----", /, &
-               &" The total amount of header space allocated is less than", /, &
-               &" the amount attempting to store", /, " Pathname: ", a, /, " Allocated Size:", &
-               & i8, ";  Current Size:", i8, /)
+               " Space Allocated -----", /, &
+               " The total amount of header space allocated is less than", /, &
+               " the amount attempting to store", /, " Pathname: ", a, /, " Allocated Size:", &
+               i8, ";  Current Size:", i8, /)
          CALL zabort(Ifltab, 320, "ZWRBUF", 0, nadd, " ")
          GOTO 200
       ELSE
@@ -215,14 +215,14 @@ SUBROUTINE zwrbuf(Ifltab, Cpath, Ihead, Nhead, Nthead, Idata, Ndata, Ntdata, Len
 
    200 WRITE(MUnit, 99006) Cpath(1:npath), INfo(NPpwrd + KIndat), NSize
    99006 FORMAT(/, " -----DSS***  ZWRBUF;  Error:  Insufficient Data", " Space Allocated -----", /,&
-         &" The total amount of data space allocated is less than", /, &
-         &" the amount attempting to store", /, " Pathname: ", a, /, " Allocated Size:", i8, &
-         &";  Current Size:", i8, /)
+         " The total amount of data space allocated is less than", /, &
+         " the amount attempting to store", /, " Pathname: ", a, /, " Allocated Size:", i8, &
+         ";  Current Size:", i8, /)
    CALL zabort(Ifltab, 330, "ZWRBUF", 0, nadd, " ")
 
    300 IF (MLevel >= 2) WRITE(MUnit, 99007) Cpath(1:npath)
    99007 FORMAT(" -----DSS---ZWRITE;  Record Already Exists", /, &
-         &" IPLAN set to write for new records only (no data written)", /, " Pathname: ", a)
+         " IPLAN set to write for new records only (no data written)", /, " Pathname: ", a)
    GOTO 100
 
 END SUBROUTINE zwrbuf

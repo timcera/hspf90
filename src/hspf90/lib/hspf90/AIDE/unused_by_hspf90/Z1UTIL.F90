@@ -46,6 +46,7 @@ SUBROUTINE q2init(Messfl, Sclu, Sgrp)
 
 END SUBROUTINE q2init
 
+
 ! SUBROUTINE q2edit was moved from '../Z1UTIL.F90'
 SUBROUTINE q2edit(Nrow, Iret)
    IMPLICIT NONE(TYPE, EXTERNAL)

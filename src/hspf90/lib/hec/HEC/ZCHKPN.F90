@@ -1,5 +1,6 @@
 SUBROUTINE zchkpn(Cpath, Npath, Istat)
-   USE hec_zdssmz_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -151,13 +152,13 @@ SUBROUTINE zchkpn(Cpath, Npath, Istat)
          i = ichar(Cpath(ii:ii))
          WRITE(MUnit, 99008) ii
          99008 FORMAT(" The pathname contains an invalid character:", /, " Decimal Value:", i4, &
-               &",  position:", i3)
+               ",  position:", i3)
          WRITE(MUnit, 99006) Cpath(1:80)
 
       ELSE IF (Istat == +6 .AND. MLevel > 3) THEN
          WRITE(MUnit, 99009) null
          99009 FORMAT(" Caution:", i4, " Characters in the pathname were ", &
-               &"converted from null to blank characters.")
+               "converted from null to blank characters.")
 
       END IF
    END IF

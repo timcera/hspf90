@@ -62,7 +62,7 @@ SUBROUTINE pperln(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
    !  + + + EXTERNALS + + +
    EXTERNAL patemp, perrst, pmstla, pnitr, ppest, ppgen, pphos, ppqual, ppstmp, ppwatr, ppwtgs, &
-         & psedmt, psnow, ptracr, putosv
+         psedmt, psnow, ptracr, putosv
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -84,7 +84,7 @@ SUBROUTINE pperln(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ", 132("+"), /, " PROCESSING PERVIOUS LAND-SEGMENT NO:", i4, &
-            &"     TIME STEP(DELT):", i5, "  MINS")
+            "     TIME STEP(DELT):", i5, "  MINS")
    END IF
 
    !     minimum size of osv for this operation
@@ -560,7 +560,7 @@ SUBROUTINE perlnd(Stivl, Width)
 
    !  + + + EXTERNALS + + +
    EXTERNAL addtim, atemp, mstlay, nitr, pbarot, pest, phos, pprint, pptot, pqrst, pqual, pstemp, &
-         & pwater, pwtgas, sedmnt, snow, specl, tracer, upquan
+         pwater, pwtgas, sedmnt, snow, specl, tracer, upquan
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -579,7 +579,7 @@ SUBROUTINE perlnd(Stivl, Width)
       SPivl = SPivl + 1
       !       increment time and set time-related flags
       CALL addtim(idelt, NDay, PIvl, PYrend, DAtim, PIvlno, NDays, NXtmon, HRfg, DAyfg, EDayfg, &
-            & EMonfg, EPyrfg)
+            EMonfg, EPyrfg)
 
       !       hour and day flags are always set on in first interval,to
       !       force calculation of intermittently computed values
@@ -597,7 +597,7 @@ SUBROUTINE perlnd(Stivl, Width)
 
       !         special actions are being taken and there is at least one left
       IF (SPafp > 0 .AND. SPafp <= SPaknd) CALL specl(optyp, LSno, SPaknd, SPopno, DAtim, MEssu, &
-            & MSgfl, SPivl, SPout, SPnund, SPafp)
+            MSgfl, SPivl, SPout, SPnund, SPafp)
 
       !       perform the simulation
       IF (AIrtfg == 1) CALL atemp(optyp)
@@ -851,7 +851,7 @@ SUBROUTINE perprt(Unitfg, Lev, Printu, Binu)
 
    !  + + + EXTERNALS + + +
    EXTERNAL airprt, mstprt, nitprt, pesprt, phoprt, pqprt, ptprt, pwaprt, pwgprt, sdprt, snoprt, &
-         & traprt
+         traprt
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -1012,7 +1012,7 @@ SUBROUTINE perprt(Unitfg, Lev, Printu, Binu)
          END IF
          !           section mstlay produces printout at this level
          IF (lprtu > 0 .OR. lbinu > 0) CALL mstprt(Lev, lprtu, agmaid, mfacta, mfactb, Unitfg, &
-               & lbinu)
+               lbinu)
       END IF
 
       IF (PEstfg == 1) THEN
@@ -1029,7 +1029,7 @@ SUBROUTINE perprt(Unitfg, Lev, Printu, Binu)
          END IF
          !           section pest produces printout at this level
          IF (lprtu > 0 .OR. lbinu > 0) CALL pesprt(Lev, lprtu, agmaid, mfacta, mfactb, Unitfg, &
-               & lbinu)
+               lbinu)
       END IF
 
       IF (NItrfg == 1) THEN
@@ -1046,7 +1046,7 @@ SUBROUTINE perprt(Unitfg, Lev, Printu, Binu)
          END IF
          !           section nitr produces printout at this level
          IF (lprtu > 0 .OR. lbinu > 0) CALL nitprt(Lev, lprtu, agmaid, mfacta, mfactb, Unitfg, &
-               & lbinu)
+               lbinu)
       END IF
 
       IF (PHosfg == 1) THEN
@@ -1063,7 +1063,7 @@ SUBROUTINE perprt(Unitfg, Lev, Printu, Binu)
          END IF
          !           section phos produces printout at this level
          IF (lprtu > 0 .OR. lbinu > 0) CALL phoprt(Lev, lprtu, agmaid, mfacta, mfactb, Unitfg, &
-               & lbinu)
+               lbinu)
       END IF
 
       IF (TRacfg == 1) THEN
@@ -1080,7 +1080,7 @@ SUBROUTINE perprt(Unitfg, Lev, Printu, Binu)
          END IF
          !           section tracer produces printout at this level
          IF (lprtu > 0 .OR. lbinu > 0) CALL traprt(Lev, lprtu, agmaid, mfacta, mfactb, Unitfg, &
-               & lbinu)
+               lbinu)
       END IF
    END IF
 
@@ -1259,7 +1259,7 @@ SUBROUTINE pprint
 
                !     + + + OUTPUT FORMATS + + +
                99001 FORMAT("1", //, " PERVIOUS LAND SEGMENT NO. ", i3, 6X, 20X, 5A4, 6X, &
-                     & "REPORT FOR ", i4, " INTERVALS ENDING ", i4, "/", i2, "/", i2, i3, ":", i2)
+                     "REPORT FOR ", i4, " INTERVALS ENDING ", i4, "/", i2, "/", i2, i3, ":", i2)
             END IF
             CALL perprt(unitfg, i2, printu, binu)
          END IF
@@ -1270,7 +1270,7 @@ SUBROUTINE pprint
                IF (printu > 0 .AND. PErpfg <= 3) THEN
                   WRITE(printu, 99002) LSno, LSid, (DAtim(j), j = 1, 3)
                   99002 FORMAT("1", //, " PERVIOUS LAND SEGMENT NO. ", i3, 6X, 20X, 5A4, 30X, &
-                        &"REPORT FOR DAY ", i4, "/", i2, "/", i2)
+                        "REPORT FOR DAY ", i4, "/", i2, "/", i2)
                END IF
                CALL perprt(unitfg, i3, printu, binu)
             END IF
@@ -1281,7 +1281,7 @@ SUBROUTINE pprint
                   IF (printu > 0 .AND. PErpfg <= 4) THEN
                      WRITE(printu, 99003) LSno, LSid, (DAtim(j), j = 1, 2)
                      99003 FORMAT("1", //, " PERVIOUS LAND SEGMENT NO. ", i3, 6X, 20X, 5A4, 31X, &
-                           &"REPORT FOR MONTH ", i4, "/", i2)
+                           "REPORT FOR MONTH ", i4, "/", i2)
                   END IF
                   CALL perprt(unitfg, i4, printu, binu)
                END IF
@@ -1291,7 +1291,7 @@ SUBROUTINE pprint
                   IF (printu > 0 .AND. PErpfg <= 5) THEN
                      WRITE(printu, 99004) LSno, LSid, (DAtim(j), j = 1, 2)
                      99004 FORMAT("1", //, " PERVIOUS LAND SEGMENT NO. ", i3, 6X, 20X, 5A4, 16X, &
-                           &"REPORT FOR PRINTOUT YEAR ENDING ", i4, "/", i2)
+                           "REPORT FOR PRINTOUT YEAR ENDING ", i4, "/", i2)
                   END IF
                   CALL perprt(unitfg, i5, printu, binu)
                END IF
@@ -1339,7 +1339,7 @@ SUBROUTINE pptot
          tracfg
    IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL airtpt, mstlpt, nitrpt, pestpt, phospt, pqalpt, pstpt, pwatpt, pwgspt, sedtpt, snowpt, &
-         & tracpt
+         tracpt
 
    !  + + + PURPOSE + + +
    !     Place the current values of all point-valued output

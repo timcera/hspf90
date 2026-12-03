@@ -1,5 +1,6 @@
 MODULE hec_zdsscc_state
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    !     ---------------------------------------
 
    !     Catalog Character information
@@ -9,4 +10,6 @@ MODULE hec_zdsscc_state
    CHARACTER(32), DIMENSION(6) :: cpart
 
    !     ---------------------------------------
+   PUBLIC :: &
+         csprog, cpart
 END MODULE hec_zdsscc_state

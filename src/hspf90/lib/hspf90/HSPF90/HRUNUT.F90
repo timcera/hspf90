@@ -42,7 +42,7 @@ END SUBROUTINE accvec
 
 
 SUBROUTINE balchk(Optyp, Opno, Datim, Messu, Printu, Msgfl, Stors, Stor, Matin, Matdif, Unitid, &
-      & Hdrfg, Wcount)
+      Hdrfg, Wcount)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -332,7 +332,7 @@ END SUBROUTINE setvec
 
 
 SUBROUTINE hreqts(Flagpt, Ivl1, Reqfg, Messu, Msgfl, Datim, Optyp, Optno, Tsnam, Tssub, Secnam, &
-      & Msecnm, Opfgnm, Flgval, Value)
+      Msecnm, Opfgnm, Flgval, Value)
    USE hspf_scratch_state, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)

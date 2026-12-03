@@ -1,6 +1,7 @@
 MODULE hec_zdssca_state
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    !     ---------------------------------------
 
    !     Catalog information
@@ -13,4 +14,8 @@ MODULE hec_zdssca_state
          iepmax(6), mtotal, ilwflg
 
    !     ---------------------------------------
+   PUBLIC :: &
+         lextnd, lsort, lsprog, nopths, jullw, jcunit, jnunit, iorder, jpart, isunit, maxprt, &
+         ibpmax, iepmax, &
+         mtotal, ilwflg, int32
 END MODULE hec_zdssca_state

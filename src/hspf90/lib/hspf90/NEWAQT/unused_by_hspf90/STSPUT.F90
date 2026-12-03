@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE stspfa(Srec, Erec, Intfg, Uvquan, Uvname, Desc1, Tmin, Tmax, Tdef, Mxuvq, Nrow, Datflg, &
-      & Conflg, Akey, Aval, Amin, Amax, Adef, Aint, Cac, Auvq, Cdesc, Acond)
+      Conflg, Akey, Aval, Amin, Amax, Adef, Aint, Cac, Auvq, Cdesc, Acond)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -747,7 +747,7 @@ SUBROUTINE stspfn(Uvname, Intfg, Akey, Idat, Aval, Cac, Acond)
          ccond(concnt) = ".NOT. " // ctemp
       ELSE IF ((ucibf(3:8) == "UVQUAN") .OR. (ucibf(3:8) == "DISTRB") .OR. (ucibf(3:8) == &
                "UVNAME")) &
-               & THEN
+               THEN
          !           ignore this line
       ELSE IF (Uvname == ucibf(43:48)) THEN
          !           action line, see if record contains a real value

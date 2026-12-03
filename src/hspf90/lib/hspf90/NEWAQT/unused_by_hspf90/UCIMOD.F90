@@ -18,7 +18,7 @@ SUBROUTINE ucimod(Messfl, Hspmfl, Pthnam, Dpraqf, Emfg)
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL qresp, umblck, umform, umftab, umglob, ummltb, umoper, umopns, umspec, zstcma, zwnset, &
-         & zwnsop
+         zwnsop
    !
    ! End of declarations
    !
@@ -261,7 +261,7 @@ SUBROUTINE umglob(Messfl, Sclu, Pthnam, Emfg)
    !     get info from global block
    ecount = 0
    CALL globlk(i0, Messfl, ecount, sedat, dumstr, dumend, runmin, outlvl(1), spout(1), resfg(1), &
-         & runfg(1), Emfg(1), rninfo)
+         runfg(1), Emfg(1), rninfo)
    !     put run info into c*78
    ucinfo(1) = rninfo
    CALL copyi(i5, sedat(1), start)
@@ -342,7 +342,7 @@ SUBROUTINE umopns(Messfl, Sclu, Pthnam)
    ! Local variable declarations
    !
    INTEGER :: back, brow, contfg, erec, i, i0, i1, i78, iret, key, lpth, nrow, oplen, ops, rptflg, &
-         & sgrp, srec, tmpkey, totrow
+         sgrp, srec, tmpkey, totrow
    INTEGER, DIMENSION(1, 200) :: cval
    INTEGER, DIMENSION(2) :: hrmin, opval
    INTEGER, DIMENSION(1) :: mnsel, mxsel
@@ -352,7 +352,7 @@ SUBROUTINE umopns(Messfl, Sclu, Pthnam)
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL carvar, comuci, cvarar, deluci, getse, getuci, prntxt, putuci, q1edit, q1init, q2edit, &
-         & q2gtco, q2init, qgeti, qgetop, qgtbfb, qseti, qsetop, qstbfb, repuci, zwnset, zwnsop
+         q2gtco, q2init, qgeti, qgetop, qgtbfb, qseti, qsetop, qstbfb, repuci, zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -571,7 +571,7 @@ SUBROUTINE umoper(Messfl, Sclu, Pthnam, Emfg, Operno, Dpraqf)
    ! Local variable declarations
    !
    INTEGER :: cont, grpbas, i0, i1, initfg, iret, lmxtbl, lpth, mxtbad, olen, opid, retprv, sgrp, &
-         & tabind, tclu
+         tabind, tclu
    REAL :: depsum
    INTEGER, DIMENSION(2) :: grpbsi, mxtbdi
    INTEGER, DIMENSION(7) :: grpbsp, mxtbdp
@@ -584,7 +584,7 @@ SUBROUTINE umoper(Messfl, Sclu, Pthnam, Emfg, Operno, Dpraqf)
    INTEGER, EXTERNAL :: zlntxt
    INTEGER :: dpraqf_local
    EXTERNAL getdep, getnxt, modopn, prntxt, q1edit, q1init, qgetop, qsetop, wmsgtt, zgtret, zipi, &
-         & zwnset, zwnsop
+         zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -789,7 +789,7 @@ SUBROUTINE umoper(Messfl, Sclu, Pthnam, Emfg, Operno, Dpraqf)
                      tclu = 121
                      sgrp = 50 + tbmofg(tabind)
                      CALL modopn(Messfl, tclu, Sclu, sgrp, Operno, grpbsp(tbmofg(tabind)), Emfg, &
-                           & mxtbdp(tbmofg(tabind)), wndnam)
+                           mxtbdp(tbmofg(tabind)), wndnam)
                      IF (tbmofg(tabind) == 1) THEN
                         !                     check DEEPFR values to maybe set subjective parameter
                         CALL getdep(depsum)
@@ -800,12 +800,12 @@ SUBROUTINE umoper(Messfl, Sclu, Pthnam, Emfg, Operno, Dpraqf)
                      tclu = 122
                      sgrp = 50 + tbmofg(tabind)
                      CALL modopn(Messfl, tclu, Sclu, sgrp, Operno, grpbsi(tbmofg(tabind)), Emfg, &
-                           & mxtbdi(tbmofg(tabind)), wndnam)
+                           mxtbdi(tbmofg(tabind)), wndnam)
                   ELSE IF (Operno == 3) THEN
                      tclu = 123
                      sgrp = 50 + tbmofg(tabind)
                      CALL modopn(Messfl, tclu, Sclu, sgrp, Operno, grpbsr(tbmofg(tabind)), Emfg, &
-                           & mxtbdr(tbmofg(tabind)), wndnam)
+                           mxtbdr(tbmofg(tabind)), wndnam)
                   END IF
                   !                 get response from previous screen
                   CALL zgtret(retprv)
@@ -926,7 +926,7 @@ SUBROUTINE modopn(Messfl, Tclu, Sclu, Sgrp, Operno, Grpbas, Emfg, Mxtbad, Wndnam
    ! Local variable declarations
    !
    INTEGER :: brow, cont, erec, hedgrp, i, i0, i1, i12, i4, i78, idno, im1, initfg, iret, key, &
-         & kgrp, nrow, numrec, olen, srec, srtflg, tabind, tgrp
+         kgrp, nrow, numrec, olen, srec, srtflg, tabind, tgrp
    INTEGER, DIMENSION(1) :: clen, mnsel, mxsel
    CHARACTER(1), DIMENSION(12) :: cvalc
    INTEGER, EXTERNAL :: lenstr
@@ -938,8 +938,8 @@ SUBROUTINE modopn(Messfl, Tclu, Sclu, Sgrp, Operno, Grpbas, Emfg, Mxtbad, Wndnam
    CHARACTER(1), DIMENSION(78, 1) :: tbuff
    CHARACTER(1), DIMENSION(12, 136) :: tnmbuf
    EXTERNAL adjlen, carvar, chkadj, chrchr, cvarar, estchk, getse, getuci, pmxtxa, q1edit, q1init, &
-         & q2edit, q2init, qgetop, qgtbfb, qsetop, qstbfb, repuci, rngchk, wmsgtt, zipi, zmnsst, &
-         & zstcma, zwnset
+         q2edit, q2init, qgetop, qgtbfb, qsetop, qstbfb, repuci, rngchk, wmsgtt, zipi, zmnsst, &
+         zstcma, zwnset
    !
    ! End of declarations
    !
@@ -1255,7 +1255,7 @@ SUBROUTINE umblck(Messfl, Sclu, Blkcod, Pthnam)
    !
    CHARACTER(4) :: blnk4, chdef
    INTEGER :: brow, donfg, erec, i0, i1, i4, i78, id, iret, itmp, key, lpth, nrow, rptflg, sgrp, &
-         & srec, totrow
+         srec, totrow
    INTEGER, DIMENSION(1, 250) :: cval
    CHARACTER(78) :: tbuf78
    CHARACTER(1), DIMENSION(78, 1) :: tbuff
@@ -1263,7 +1263,7 @@ SUBROUTINE umblck(Messfl, Sclu, Blkcod, Pthnam)
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL addblk, carvar, comuci, cvarar, delblk, delkwd, deluci, getse, getuci, putuci, q2edit, &
-         & q2gtco, q2init, qgtbfb, qstbfb, repuci, zstcma, zwnset, zwnsop
+         q2gtco, q2init, qgtbfb, qstbfb, repuci, zstcma, zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -1447,7 +1447,7 @@ SUBROUTINE umblck(Messfl, Sclu, Blkcod, Pthnam)
                IF (ucibf(39:42) == blnk4) WRITE(ucibf(39:42), 99001) chdef
                !                 update wdm for multiple wdm files, default to wdm1
                IF (ucibf(44:47) == "WDM " .OR. ucibf(44:47) == " WDM") WRITE(ucibf(44:47), 99001) &
-                     & "WDM1"
+                     "WDM1"
                !                 change agg string from blank to default for editing
                IF (ucibf(69:72) == blnk4) WRITE(ucibf(69:72), 99001) chdef
             END IF
@@ -1745,8 +1745,8 @@ SUBROUTINE umspec(Messfl, Sclu, Pthnam)
    ! Local variable declarations
    !
    INTEGER :: adrcty, anorow, brow, count, donfg, erec, found, i, i0, i1, i3, i4, i5, i78, id, &
-         & indent, iret, key, key1, lkey, lpth, nrow, prvrow, repflg, resp, sgrp, srec, totrow, &
-         & trow
+         indent, iret, key, key1, lkey, lpth, nrow, prvrow, repflg, resp, sgrp, srec, totrow, &
+         trow
    INTEGER, DIMENSION(1, MXSPEC) :: cval
    CHARACTER(1) :: space
    CHARACTER(78) :: tbuf78
@@ -1755,8 +1755,8 @@ SUBROUTINE umspec(Messfl, Sclu, Pthnam)
    CHARACTER(48) :: wndnam
    INTEGER, EXTERNAL :: zlntxt
    EXTERNAL addblk, carvar, chrins, comuci, cvarar, delblk, delkwd, deluci, getind, getse, getuci, &
-         & mlcchk, preuci, prntxt, putuci, q2edit, q2gtco, q2init, qgtbfb, qresp, qstbfb, repuci, &
-         & umspad, umspmd, umspna, zstcma, zwnset, zwnsop
+         mlcchk, preuci, prntxt, putuci, q2edit, q2gtco, q2init, qgtbfb, qresp, qstbfb, repuci, &
+         umspad, umspmd, umspna, zstcma, zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -1947,7 +1947,7 @@ SUBROUTINE umspec(Messfl, Sclu, Pthnam)
                      !                       this is a secondary line, action should be taken
                      !                       on line above
                      IF (cval(1, trow)/=1 .AND. tbuf78(9:14) == "      ") cval(1, trow - 1) &
-                           & = cval(1, trow)
+                           = cval(1, trow)
                      trow = trow - 1
                      IF (trow <= 1) EXIT Loop_1_2
                   END DO Loop_1_2
@@ -2352,8 +2352,8 @@ SUBROUTINE umspmd(Messfl, Sclu, Wndnam, Key)
    ! Local variable declarations
    !
    INTEGER :: blkcnt, buflen, cexist, cnum, donefg, errcod, i, i0, i1, i10, i2, i4, id, indent, &
-         & ipos, iret, itmtyp, j, lcnt, lkey, lused, p1cnt, p2cnt, pos, q1cnt, retflg, sgrp, &
-         & spcnt, stwor2, stword, tlen
+         ipos, iret, itmtyp, j, lcnt, lkey, lused, p1cnt, p2cnt, pos, q1cnt, retflg, sgrp, &
+         spcnt, stwor2, stword, tlen
    CHARACTER(1) :: blnk
    CHARACTER(1), DIMENSION(3) :: cactcd
    CHARACTER(1), DIMENSION(10) :: cacval
@@ -2374,8 +2374,8 @@ SUBROUTINE umspmd(Messfl, Sclu, Wndnam, Key)
    CHARACTER(1), DIMENSION(38) :: txt
    CHARACTER(80) :: ucibf
    EXTERNAL carvar, cvarar, deluci, getind, getuci, lftstr, preuci, prntxt, putucx, q1edit, &
-         & q1init, q2edit, q2gctb, q2gtco, q2init, q2sctb, q2stco, qgetct, qgeti, qgetop, qsetct, &
-         & qseti, qsetop, repucx, spitem, zipc, zwnset
+         q1init, q2edit, q2gctb, q2gtco, q2init, q2sctb, q2stco, qgetct, qgeti, qgetop, qsetct, &
+         qseti, qsetop, repucx, spitem, zipc, zwnset
    !
    ! End of declarations
    !
@@ -2397,7 +2397,7 @@ SUBROUTINE umspmd(Messfl, Sclu, Wndnam, Key)
 
    !     + + + EQUIVALENCES + + +
    EQUIVALENCE(coptyp, txt(1)), (cdtcod, txt(7)), (cvname, txt(9)), (cvsub, txt(15)), &
-         & (cactcd, txt(24)), (cacval, txt(27)), (crtcod, txt(37))
+         (cactcd, txt(24)), (cacval, txt(27)), (crtcod, txt(37))
 
    !     + + + FUNCTIONS + + +
 
@@ -2422,7 +2422,7 @@ SUBROUTINE umspmd(Messfl, Sclu, Wndnam, Key)
    !       set dummy stword on blank line
    IF (stword < 1) stword = 1
    IF ((ucibf(stword:stword + 2) == "IF ") .OR. (ucibf(stword:stword + 3) == "ELSE") .OR. &
-         & (ucibf(stword:stword + 5) == "END IF")) THEN
+         (ucibf(stword:stword + 5) == "END IF")) THEN
       !       this is a condition line
       CALL zwnset(Wndnam)
       sgrp = 46
@@ -2811,12 +2811,12 @@ SUBROUTINE umspmd(Messfl, Sclu, Wndnam, Key)
       ival(1) = indent + 3
       txt(35) = " "
       READ(ucibf, 99001, ERR=100) coptyp, ival(2), ival(3), cdtcod, (ival(i), i = 4, 11), cvname, &
-            & cvsub, cactcd, cacval, crtcod, ival(15), ival(16)
+            cvsub, cactcd, cacval, crtcod, ival(15), ival(16)
 
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(2X, 6A1, i3, i4, 2A1, i3, i4, 4(1X, i2), 2I2, 2X, 6A1, 3(3A1), 3A1, 10A1, 1X, &
             2A1, &
-            & 1X, 2I3)
+            1X, 2I3)
       i = 3
       CALL lftstr(i, cactcd)
       sgrp = 45
@@ -2857,12 +2857,12 @@ SUBROUTINE umspmd(Messfl, Sclu, Wndnam, Key)
          IF (opval(1) == 1) THEN
             !           dated special action
             WRITE(ucibf, 99002) coptyp, ival(2), ival(3), cdtcod, (ival(i), i = 4, 11), cvname, &
-                  & cvsub, cactcd, cacval, crtcod, ival(15), ival(16)
+                  cvsub, cactcd, cacval, crtcod, ival(15), ival(16)
 
             !     + + + OUTPUT FORMATS + + +
             99002 FORMAT(2X, 6A1, i3, i4, 2A1, i3, i4, 4(1X, i2), 2I2, 2X, 6A1, 3(3A1), 3A1, 10A1, &
                   1X, &
-                  & 2A1, 1X, 2I3)
+                  2A1, 1X, 2I3)
          ELSE IF (opval(1) == 2) THEN
             !           undated special action
             WRITE(ucibf, 99003) coptyp, ival(2), ival(3), ival(11), cvname, cvsub, cactcd, cacval
@@ -2899,7 +2899,7 @@ SUBROUTINE umspna(Messfl, Sclu, Wndnam, Key)
    CHARACTER(4), DIMENSION(MXUDNL) :: acode
    INTEGER, DIMENSION(10) :: clen
    INTEGER :: count, i, i0, i1, i2, i3, i4, i5, i6, i80, id, indent, iret, j, lcnt, lkey, lused, &
-         & remain, retflg, sgrp, tlen
+         remain, retflg, sgrp, tlen
    CHARACTER(3), DIMENSION(3, MXUDNL) :: csub
    CHARACTER(1), DIMENSION(19, MXUDNL) :: ctxt
    INTEGER, DIMENSION(1, MXUDNL) :: cval
@@ -2910,7 +2910,7 @@ SUBROUTINE umspna(Messfl, Sclu, Wndnam, Key)
    CHARACTER(6) :: udname
    CHARACTER(6), DIMENSION(MXUDNL) :: vname
    EXTERNAL carvar, chrins, cvarar, deluci, getind, getuci, preuci, prntxt, putuci, q2edit, &
-         & q2gctb, q2getr, q2gtco, q2init, q2sctb, q2setr, q2stco, repuci, repucx, rhtstr, zwnset
+         q2gctb, q2getr, q2gtco, q2init, q2sctb, q2setr, q2stco, repuci, repucx, rhtstr, zwnset
    !
    ! End of declarations
    !
@@ -2965,7 +2965,7 @@ SUBROUTINE umspna(Messfl, Sclu, Wndnam, Key)
          i = i + 2
          READ(ucibf, 99001, ERR=200) vname(i - 1), (csub(j, i - 1), j = 1, 3), rval(i - 1), acode(i&
                - 1), &
-               & vname(i), (csub(j, i), j = 1, 3), rval(i), acode(i)
+               vname(i), (csub(j, i), j = 1, 3), rval(i), acode(i)
 
          !     + + + INPUT FORMATS + + +
          99001 FORMAT(20X, a6, 3A3, 1X, f5.3, 1X, a4, 4X, a6, 3A3, 1X, f5.3, 1X, a4)
@@ -3112,14 +3112,14 @@ SUBROUTINE umspna(Messfl, Sclu, Wndnam, Key)
             IF (lcnt == 0) THEN
                !             first time to write this
                WRITE(ucibf, 99007) udname, count, vname(i - 1), csub(1, i - 1), csub(2, i - 1), &
-                     & csub(3, i - 1), rval(i - 1), acode(i - 1), vname(i), csub(1, i), &
-                     & csub(2, i), csub(3, i), rval(i), acode(i)
+                     csub(3, i - 1), rval(i - 1), acode(i - 1), vname(i), csub(1, i), &
+                     csub(2, i), csub(3, i), rval(i), acode(i)
                99007 FORMAT("  UVNAME", 2X, a6, i3, 1X, a6, 3A3, 1X, f5.3, 1X, a4, 4X, a6, 3A3, 1X,&
-                     & f5.3, 1X, a4)
+                     f5.3, 1X, a4)
             ELSE
                WRITE(ucibf, 99004) vname(i - 1), csub(1, i - 1), csub(2, i - 1), csub(3, i - 1), &
-                     & rval(i - 1), acode(i - 1), vname(i), csub(1, i), csub(2, i), &
-                     & csub(3, i), rval(i), acode(i)
+                     rval(i - 1), acode(i - 1), vname(i), csub(1, i), csub(2, i), &
+                     csub(3, i), rval(i), acode(i)
 
                !     + + + OUTPUT FORMATS + + +
                99004 FORMAT(20X, a6, 3A3, 1X, f5.3, 1X, a4, 4X, a6, 3A3, 1X, f5.3, 1X, a4)
@@ -3144,11 +3144,11 @@ SUBROUTINE umspna(Messfl, Sclu, Wndnam, Key)
             IF (lcnt == 0) THEN
                !             first time to write this
                WRITE(ucibf, 99006) udname, count, vname(i), csub(1, i), csub(2, i), csub(3, i), &
-                     & rval(i), acode(i)
+                     rval(i), acode(i)
                99006 FORMAT("  UVNAME", 2X, a6, i3, 1X, a6, 3A3, 1X, f5.3, 1X, a4)
             ELSE
                WRITE(ucibf, 99005) vname(i), csub(1, i), csub(2, i), csub(3, i), rval(i), &
-                     & acode(i)
+                     acode(i)
                99005 FORMAT(20X, a6, 3A3, 1X, f5.3, 1X, a4)
             END IF
             remain = remain - 1
@@ -3203,7 +3203,7 @@ SUBROUTINE ummltb(Messfl, Sclu, Pthnam)
    !
    CHARACTER(1) :: blnk
    INTEGER :: brow, erec, i, i0, i1, i3, i4, i78, i80, i9, id, iret, j, key, lpth, nrow, rptflg, &
-         & savkey, sgrp, srec, tabno, tmpkey, totrow
+         savkey, sgrp, srec, tabno, tmpkey, totrow
    CHARACTER(1), DIMENSION(3), SAVE :: cend
    CHARACTER(1), DIMENSION(9), SAVE :: cmass
    CHARACTER(1), DIMENSION(4, 50) :: cmlnos
@@ -3217,8 +3217,8 @@ SUBROUTINE ummltb(Messfl, Sclu, Pthnam)
    CHARACTER(80) :: tmpbf, ucibf
    CHARACTER(48) :: wndnam
    EXTERNAL carvar, comuci, cvarar, deluci, getse, getuci, intchr, prntxt, putuci, q1edit, q1init, &
-         & q2edit, q2gtco, q2init, qgetco, qgtbfb, qscstv, qsetco, qstbfb, repuci, zipc, zwnset, &
-         & zwnsop
+         q2edit, q2gtco, q2init, qgetco, qgtbfb, qscstv, qsetco, qstbfb, repuci, zipc, zwnset, &
+         zwnsop
    !
    ! End of declarations
    !
@@ -3437,8 +3437,8 @@ SUBROUTINE umftab(Messfl, Sclu, Pthnam)
    !
    CHARACTER(1) :: blnk
    INTEGER :: brow, cnum, cplace, erec, i, i0, i1, i3, i78, i80, ilen, im1, inum, iret, itab, j, &
-         & key, keynd, keyst, ktyp, lnftab, lpth, morefg, nftab, nrow, rnum, rows, savkey, &
-         & sgrp, tmpkey
+         key, keynd, keyst, ktyp, lnftab, lpth, morefg, nftab, nrow, rnum, rows, savkey, &
+         sgrp, tmpkey
    CHARACTER(1), DIMENSION(3), SAVE :: cend, cmnt
    INTEGER, EXTERNAL :: chrint, strfnd, zlntxt
    INTEGER, DIMENSION(200) :: cmtkey, ftabcl, ftabno, ftabrw, ncmt
@@ -3455,7 +3455,7 @@ SUBROUTINE umftab(Messfl, Sclu, Pthnam)
    CHARACTER(80) :: tmpbf, ucibf
    CHARACTER(48) :: wndnam
    EXTERNAL carvar, cvarar, getse, getuci, prntxt, q2edit, q2init, qgtbfb, qrescx, qstbfb, repuci, &
-         & zgtret, zipc, zipi, zwnset, zwnsop
+         zgtret, zipc, zipi, zwnset, zwnsop
    !
    ! End of declarations
    !
@@ -3577,7 +3577,7 @@ SUBROUTINE umftab(Messfl, Sclu, Pthnam)
                   END IF
                   CALL zwnset(wndnam)
                   CALL qrescx(Messfl, Sclu, sgrp, inum, i1, cnum, lnftab, i1, ival, rval, cval, &
-                        & tbuff)
+                        tbuff)
                   !       get user exit command value
                   CALL zgtret(iret)
                   IF (iret == 1) THEN
@@ -3602,7 +3602,7 @@ SUBROUTINE umftab(Messfl, Sclu, Pthnam)
                                  !                 remove comment marks from header for screen
                                  IF (headr(j) == "*" .AND. headr(j + 1) == "*" .AND. headr(j + 2) &
                                        == "*") &
-                                       & THEN
+                                       THEN
                                     headr(j) = " "
                                     headr(j + 1) = " "
                                     headr(j + 2) = " "
@@ -3613,7 +3613,7 @@ SUBROUTINE umftab(Messfl, Sclu, Pthnam)
                            END DO
                            CALL zwnset(wndnam)
                            CALL qrescx(Messfl, Sclu, sgrp, i1, i1, cnum, rows, i1, ival2, rval2, &
-                                 & cval2, tbuff)
+                                 cval2, tbuff)
                            !             get user exit command value
                            CALL zgtret(iret)
                            IF (iret == 1) THEN
@@ -3627,7 +3627,7 @@ SUBROUTINE umftab(Messfl, Sclu, Pthnam)
                                  !                 write headers for each row to common
                                  CALL carvar(i80, headr, i80, ucibf)
                                  IF ((zlntxt(ucibf) > 0) .AND. (strfnd(i80, ucibf, i3, cmnt) == 0))&
-                                       & THEN
+                                       THEN
                                     !                   this is a header line and no comment marks
                                     ! appear,
                                     !                   comment marks need to be added

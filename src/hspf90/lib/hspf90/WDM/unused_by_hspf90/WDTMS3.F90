@@ -54,7 +54,7 @@ SUBROUTINE wdtgtq(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Q
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: compfg, getqk, gpflg, gpind, gposen, ltstep, ltunit, rind, tcode, tdsfrc, tgroup, &
-         & tsform, tspsc1, tspsc2, tsptad, tsstep, vbtime
+         tsform, tspsc1, tspsc2, tsptad, tsstep, vbtime
    REAL :: defval, getqra, rtmp, tolr, tsfill
    INTEGER(KIND=INT32) :: dvalq, i4nval
    INTEGER, DIMENSION(6) :: enddat, getdat, gpsdat
@@ -88,7 +88,7 @@ SUBROUTINE wdtgtq(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Q
    CALL wtpmck(gpflg, Dtran, Dates, Nval, Qualfg, ltstep, ltunit, Retcod)
    !       check the data set and figure out which groups have been req.
    IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill, &
-         & tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
+         tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
    !  fill in RVAL with defaults
    defval = tsfill
    !  max
@@ -127,11 +127,12 @@ SUBROUTINE wdtgtq(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Q
       CALL wdatcp(Dates, getdat)
       !     get the data
       CALL wtgtvq(Wdmsfl, Dsn, gposen, Nval, ltunit, ltstep, Dtran, Qualfg, enddat, tdsfrc, &
-            & tsfill, tgroup, getqk, getqra, vbtime, Rval, Qval, getdat, gpsdat, gpind, &
-            & Retcod)
+            tsfill, tgroup, getqk, getqra, vbtime, Rval, Qval, getdat, gpsdat, gpind, &
+            Retcod)
    END IF
 
 END SUBROUTINE wdtgtq
+
 
 ! SUBROUTINE wdtgqr was moved from '../WDTMS3.F90'
 SUBROUTINE wdtgqr(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfl, Qualfh, Tunits, Rval, Retcod)
@@ -189,7 +190,7 @@ SUBROUTINE wdtgqr(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfl, Qualfh, Tunits,
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: compfg, getqk, gpflg, gpind, gposen, ltstep, ltunit, rind, tcode, tdsfrc, tgroup, &
-         & tsform, tspsc1, tspsc2, tsptad, tsstep, vbtime
+         tsform, tspsc1, tspsc2, tsptad, tsstep, vbtime
    REAL :: defval, getqra, rtmp, tolr, tsfill
    INTEGER, DIMENSION(6) :: enddat, getdat, gpsdat
    INTEGER(KIND=INT32) :: i4nval
@@ -222,7 +223,7 @@ SUBROUTINE wdtgqr(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfl, Qualfh, Tunits,
    CALL wtpmck(gpflg, Dtran, Dates, Nval, Qualfh, ltstep, ltunit, Retcod)
    !       check the data set and figure out which groups have been req.
    IF (Retcod == 0) CALL wtfndg(Wdmsfl, Dsn, gpflg, Dates, ltstep, ltunit, i4nval, tdsfrc, tsfill, &
-         & tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
+         tgroup, tolr, tsptad, gpind, gposen, gpsdat, enddat, Retcod)
    !  fill in RVAL with defaults
    defval = tsfill
    !  max
@@ -260,8 +261,8 @@ SUBROUTINE wdtgqr(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfl, Qualfh, Tunits,
       CALL wdatcp(Dates, getdat)
       !     get the data
       CALL wtgtqr(Wdmsfl, Dsn, gposen, Nval, ltunit, ltstep, Dtran, Qualfl, Qualfh, enddat, &
-            & tdsfrc, tsfill, tgroup, getqk, getqra, vbtime, Rval, getdat, gpsdat, gpind, &
-            & Retcod)
+            tdsfrc, tsfill, tgroup, getqk, getqra, vbtime, Rval, getdat, gpsdat, gpind, &
+            Retcod)
    END IF
 
 END SUBROUTINE wdtgqr

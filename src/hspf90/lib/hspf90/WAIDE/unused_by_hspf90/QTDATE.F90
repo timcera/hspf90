@@ -45,6 +45,7 @@ SUBROUTINE datesq(Dlen, Strt, Stop)
 
 END SUBROUTINE datesq
 
+
 ! SUBROUTINE datest was moved from '../QTDATE.F90'
 SUBROUTINE datest(Dlen, Strt)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -87,6 +88,7 @@ SUBROUTINE datest(Dlen, Strt)
    CALL dates(delt, flag, Dlen, Strt, stop, nval, tbuf)
 
 END SUBROUTINE datest
+
 
 ! SUBROUTINE gttstu was moved from '../QTDATE.F90'
 SUBROUTINE gttstu(Wndnam, Tsstep, Tunits)

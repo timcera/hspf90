@@ -36,6 +36,7 @@ SUBROUTINE wmsgtw(id, buf)
 
 END SUBROUTINE wmsgtw
 
+
 ! SUBROUTINE wmsgfd was moved from '../ZTWDMF.F90'
 SUBROUTINE wmsgfd(lfdfmt)
    USE hspf_screen_field_state
@@ -89,6 +90,7 @@ SUBROUTINE wmsgfd(lfdfmt)
    END DO
 
 END SUBROUTINE wmsgfd
+
 
 ! SUBROUTINE wmsgpn was moved from '../ZTWDMF.F90'
 SUBROUTINE wmsgpn(wdmsfl, dsn, gnum, pname)
@@ -155,6 +157,7 @@ SUBROUTINE wmsgpn(wdmsfl, dsn, gnum, pname)
    END DO loop_1_1
 
 END SUBROUTINE wmsgpn
+
 
 ! SUBROUTINE wmsgtv was moved from '../ZTWDMF.F90'
 SUBROUTINE wmsgtv(colno, init, vtext, retcod)
@@ -242,6 +245,7 @@ SUBROUTINE wmsgtv(colno, init, vtext, retcod)
    END IF
 
 END SUBROUTINE wmsgtv
+
 
 ! SUBROUTINE wmsgth was moved from '../ZTWDMF.F90'
 SUBROUTINE wmsgth(genptr, fptr)

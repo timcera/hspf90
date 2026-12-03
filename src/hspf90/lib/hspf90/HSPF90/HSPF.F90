@@ -26,7 +26,7 @@ SUBROUTINE hspf(Files, Retcod)
    CHARACTER(20) :: chstr, versn
    CHARACTER(1), DIMENSION(20) :: chstr1
    INTEGER :: clen, cont, ecount, emfg, i0, i1, initfg, iopt, itim, kcnt, messu, mkfils, msgfl, &
-         & sclu, sgrp, vercod
+         sclu, sgrp, vercod
    CHARACTER(80) :: cmsg
    INTEGER, DIMENSION(1) :: kwddim, kwdtyp
    CHARACTER(1), DIMENSION(12) :: kwdlib
@@ -42,7 +42,7 @@ SUBROUTINE hspf(Files, Retcod)
 
    !  + + + EXTERNALS + + +
    EXTERNAL dmpkey, filclo, hdmes3, hdmest, inikey, interp, keyuci, osuper, pmxtft, sdelay, &
-         & wmsgtt, wmsqck
+         wmsgtt, wmsqck
 
    !  + + + STATEMENT INCLUDES + + +
    INCLUDE 'HSPFVER.INC'
@@ -213,7 +213,7 @@ SUBROUTINE interp(Uclofg, Mkfils, Files, Emfg, Retcod)
    CHARACTER(80) :: chstr, dumchr
    CHARACTER(1), DIMENSION(80) :: chstr1
    INTEGER :: condfg, i, i0, i1, ihmfg, iopt, keynd, keyst, ktyp, lkwopr, messu, msgfl, nkwopr, &
-         & nmltbs, runfg, runmin, runwid, sclu, sgrp, spout, stfil
+         nmltbs, runfg, runmin, runwid, sclu, sgrp, spout, stfil
    INTEGER, DIMENSION(5) :: edatim, sdatim
    CHARACTER(1), DIMENSION(8, MAXBLK) :: kwdopr
    INTEGER, DIMENSION(MAXMLK, 3) :: mslinx
@@ -231,7 +231,7 @@ SUBROUTINE interp(Uclofg, Mkfils, Files, Emfg, Retcod)
 
    !  + + + EXTERNALS + + +
    EXTERNAL clouci, dumper, getse, gstvfl, hdmes3, mdatbk, mslkbk, opnblk, osup, pmxtft, pspecl, &
-         & pthblk, setpst, tabblk, timser, ucigen, zipi
+         pthblk, setpst, tabblk, timser, ucigen, zipi
 
    !     + + + HISTORY + + +
    !     05/06/2004  BRB added IHMFG to allow no data range checking for WDM datasets
@@ -268,8 +268,8 @@ SUBROUTINE interp(Uclofg, Mkfils, Files, Emfg, Retcod)
    ECount = 0
 
    CALL ucigen(msgfl, messu, Files(8), Mkfils, MAXOPN, MAXBLK, ECount, WCount, sedat, sdatim, &
-         & edatim, runmin, OUtlev, REsmfg, runfg, Emfg, ihmfg, dumchr, NIvls, IVllib, EXgtab, &
-         & GRptab, OPntab, NXgrps, NGrps, NOpns, lkwopr, nkwopr, kwdopr, spout)
+         edatim, runmin, OUtlev, REsmfg, runfg, Emfg, ihmfg, dumchr, NIvls, IVllib, EXgtab, &
+         GRptab, OPntab, NXgrps, NGrps, NOpns, lkwopr, nkwopr, kwdopr, spout)
 
    !       pest supplemental file
    IF (FIle(7) > 0) CALL setpst(messu, msgfl, FIle(7), OUtlev, ECount)
@@ -425,8 +425,8 @@ SUBROUTINE opnblk(Sdatim, Edatim, Ndamon, Emfg, Sclu, Lkwopr, Nkwopr, Kwdopr, Ru
    CHARACTER(1), DIMENSION(80) :: chstr1
    INTEGER, DIMENSION(1) :: clen
    INTEGER :: cnum, cont, grp, i, i0, i1, i12, i2, initfg, iopt, ix, j, k, kcnt, keynd, keyst, &
-         & ktyp, lclu, ltabt, messu, msgfl, ndelt, ntabt, omcnt, omcode, osvkey, sgrp, start, &
-         & tabbas, tkeynd, tkeyst
+         ktyp, lclu, ltabt, messu, msgfl, ndelt, ntabt, omcnt, omcode, osvkey, sgrp, start, &
+         tabbas, tkeynd, tkeyst
    CHARACTER(1), DIMENSION(12) :: optnm1
    INTEGER, DIMENSION(MAXTTP) :: tabxxx
 
@@ -442,8 +442,8 @@ SUBROUTINE opnblk(Sdatim, Edatim, Ndamon, Emfg, Sclu, Lkwopr, Nkwopr, Kwdopr, Ru
 
    !  + + + EXTERNALS + + +
    EXTERNAL dumper, getknm, getse, hdmes2, hdmes3, hdmesn, keyuci, pbmprc, pcopy, pdispl, pduran, &
-         & pgener, pimpln, pirgtf, pirstf, pmutsn, pmxtfc, pperln, ppirrg, ppltgn, prchre, &
-         & preprt, wmsgtt, zipi
+         pgener, pimpln, pirgtf, pirstf, pmutsn, pmxtfc, pperln, ppirrg, ppltgn, prchre, &
+         preprt, wmsgtt, zipi
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -575,7 +575,7 @@ SUBROUTINE opnblk(Sdatim, Edatim, Ndamon, Emfg, Sclu, Lkwopr, Nkwopr, Kwdopr, Ru
                      ELSE IF (omcode == 2) THEN
                         !               implnd module
                         CALL pimpln(OUtlev, messu, msgfl, REsmfg, ndelt, Sdatim, Ndamon, OPno, &
-                              & Emfg, MAXOPN, MAXOSV, osvkey, OPntab, ECount)
+                              Emfg, MAXOPN, MAXOSV, osvkey, OPntab, ECount)
 
                      ELSE IF (omcode == 3) THEN
                         !               rchres module

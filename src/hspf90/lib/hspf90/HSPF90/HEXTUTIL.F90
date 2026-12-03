@@ -1,9 +1,8 @@
 ! SUBROUTINE uciget is unused by hspf90 and was moved to 'unused_by_hspf90/HEXTUTIL.F90'
 
-
 SUBROUTINE ucigen(Hmsgfl, Outpfl, Updfil, Mkfils, Maxopn, Maxblk, Ecount, Wcount, Sedat, Sdatim, &
-      & Edatim, Runmin, Outlev, Resmfg, Runfg, Emfg, Ihmfg, Rninfo, Nivls, Ivllib, &
-      & Exgtab, Grptab, Opntab, Nxgrps, Ngrps, Nopns, Lkwopr, Nkwopr, Kwdopr, Spout)
+      Edatim, Runmin, Outlev, Resmfg, Runfg, Emfg, Ihmfg, Rninfo, Nivls, Ivllib, &
+      Exgtab, Grptab, Opntab, Nxgrps, Ngrps, Nopns, Lkwopr, Nkwopr, Kwdopr, Spout)
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MAXBK = 30
@@ -156,14 +155,14 @@ SUBROUTINE ucigen(Hmsgfl, Outpfl, Updfil, Mkfils, Maxopn, Maxblk, Ecount, Wcount
 
          IF (Ecount == 0) THEN
             CALL globlk(Outpfl, Hmsgfl, Updfil, Ecount, Sedat, Sdatim, Edatim, Runmin, Outlev, &
-                  & Spout, Resmfg, Runfg, Emfg, Rninfo, Ihmfg)
+                  Spout, Resmfg, Runfg, Emfg, Rninfo, Ihmfg)
 
             !       process the category block
             CALL catblk(Outpfl, Outlev, Hmsgfl, Ecount)
 
             !       operation sequence block
             CALL seqblk(Outpfl, Hmsgfl, Nivls, Ivllib, Outlev, Runmin, Maxopn, Lkwopr, Nkwopr, &
-                  & Kwdopr, Wcount, Ecount, Exgtab, Grptab, Opntab, Nxgrps, Ngrps, Nopns)
+                  Kwdopr, Wcount, Ecount, Exgtab, Grptab, Opntab, Nxgrps, Ngrps, Nopns)
          END IF
          EXIT Loop_1_1
       END IF

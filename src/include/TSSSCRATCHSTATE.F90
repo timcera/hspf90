@@ -105,4 +105,14 @@ MODULE hspf_tss_scratch_state
          scrsiz, &
          scrsz2
    IMPLICIT NONE
+   PRIVATE
+   PUBLIC :: &
+         amode, ncomps, volcod, file, deltat, frec, lrec, compr, totcom, fmtcls, begyr, tendr, &
+         lgap, tgap, gapval, ltrnfg, votsb, volfrm, votfrm, bcwbti, bcwnov, inpstr, endf, year, &
+         mo, day, lpyrfg, nrem, tyrend, frmtim, tzero, tlast, ucnt, zcnt, vopadr, offset, &
+         stkind, sttran, inmode, a, b, pvar, inpdat, svol, snum, sgrpn, smemn, smemsb, aratio, &
+         tvol, tnum, tgrpn, tmemn, tmemsb, xold, xnew, xvar, xzero, xlast, txold, txnew, txvar, &
+         rratio, ratio, suitfg, testfg, uflag, zflag, undef, msgfl, messu, knt, tbuff, tssfl, &
+         badr, blen, cwf, forflg, bmtflg, extf, reclt, trcno, vobuff, endbuf, bcw, crdno, &
+         crdseq, instr, oldoff, qlfg, aggrfg, ctypi, crdval, ipad, pad, scrsiz
 END MODULE hspf_tss_scratch_state

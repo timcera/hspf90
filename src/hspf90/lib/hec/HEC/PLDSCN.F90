@@ -1,9 +1,15 @@
 SUBROUTINE pldscn(Cscrn)
-   USE hec_pint_state
-   USE hec_pfiles_state
-   USE hec_pnums_state
-   USE hec_plflag_state
-   USE hec_pscnch_state
+   USE hec_pint_state, ONLY: iscrn
+   USE hec_pfiles_state, ONLY: cscnfl, &
+         iscn
+   USE hec_pnums_state, ONLY: idsp
+   USE hec_plflag_state, ONLY: lscn
+   USE hec_pscnch_state, ONLY: kib, &
+         kscn, &
+         kslots, &
+         cscn, &
+         ib, &
+         ic
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

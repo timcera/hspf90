@@ -72,9 +72,10 @@ SUBROUTINE qrescn(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Nrow, Scnfg, Ival, Rval,
 
 END SUBROUTINE qrescn
 
+
 ! SUBROUTINE qrescd was moved from '../QTSCN1.F90'
 SUBROUTINE qrescd(Messfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival, Rval, Dval, Cval, &
-      & Tbuff)
+      Tbuff)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -152,13 +153,14 @@ SUBROUTINE qrescd(Messfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival,
    CALL zipc(i, bk(1), Tbuff)
 
    CALL qrescr(Messfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival, Rval, Dval, Cval, &
-         & Tbuff)
+         Tbuff)
 
 END SUBROUTINE qrescd
 
+
 ! SUBROUTINE qscset was moved from '../QTSCN1.F90'
 SUBROUTINE qscset(Inum, Rnum, Dnum, Cnum, Nmflds, Uimin, Uimax, Uidef, Urmin, Urmax, Urdef, Udmin, &
-      & Udmax, Uddef, Vlinfg, Uccnt, Ucdef, Ustrln, Urspst)
+      Udmax, Uddef, Vlinfg, Uccnt, Ucdef, Ustrln, Urspst)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
    USE hspf_screen_field_state
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -255,6 +257,7 @@ SUBROUTINE qscset(Inum, Rnum, Dnum, Cnum, Nmflds, Uimin, Uimax, Uidef, Urmin, Ur
 
 END SUBROUTINE qscset
 
+
 ! SUBROUTINE queset was moved from '../QTSCN1.F90'
 SUBROUTINE queset(Uquest)
    USE hspf_response_state, ONLY: &
@@ -300,6 +303,7 @@ SUBROUTINE queset(Uquest)
    CALL chrchr(i, Uquest, QUest)
 
 END SUBROUTINE queset
+
 
 ! SUBROUTINE hlpset was moved from '../QTSCN1.F90'
 SUBROUTINE hlpset(Messfl, Sclu, Sgrp, Class)

@@ -4,11 +4,39 @@ SUBROUTINE zinqir(Ifltab, Cflg, Calpha, Inumb)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_word_state, ONLY: IWord
    USE hec_zdss_state, ONLY: LFirst
-   USE hec_zdsskz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdsscz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         knrecs, &
+         kfsize, &
+         khsize, &
+         kdead, &
+         kvers, &
+         kcreat, &
+         kreado, &
+         ktable, &
+         kiqual, &
+         kdtype, &
+         kbtag, &
+         kiflag, &
+         kiver, &
+         kiprog, &
+         kidate, &
+         kitime, &
+         kiprec
+   USE hec_zdssnz_state, ONLY: nprogc, &
+         nversc, &
+         ntagc, &
+         npflag, &
+         ndatec, &
+         ntimec
+   USE hec_zdssiz_state, ONLY: ipnbin, &
+         info, &
+         jpnbin, &
+         nppwrd
+   USE hec_zdsscz_state, ONLY: cvers
+   USE hec_zdssmz_state, ONLY: l80col, &
+         munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -192,7 +220,7 @@ SUBROUTINE zinqir(Ifltab, Cflg, Calpha, Inumb)
    ELSE IF (cflag(1:3) == "TAG") THEN
       ctemp = " "
       IF ((JPnbin >= 1) .AND. (NPpwrd > 1)) CALL holchr(IPnbin(JPnbin + NPpwrd + KBtag), 1, NTagc, &
-            & ctemp, 1)
+            ctemp, 1)
       Calpha = ctemp
 
       !     Read Only Access

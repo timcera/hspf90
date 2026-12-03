@@ -1,7 +1,22 @@
 !     zutilx.f 2.1 9/4/91
 
 SUBROUTINE zb2on
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         mxscbf, &
+         zdtyp, &
+         zqufg, &
+         zclen, &
+         zcwid, &
+         zmnlen, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zmntxt, &
+         zb1f, &
+         zb1n, &
+         zb2n, &
+         zmnnli, &
+         zmncsl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -39,7 +54,7 @@ SUBROUTINE zb2on
 
    !       uncenter existing text
    IF (ZMncsl == 1 .AND. ZDtyp <= 2) CALL zuncnt(ZClen, ZCwid, ZHllen, lmxscb, ZMnnli, ZMntxt, &
-         & ZMnlen, ZHllin, ZHlcol)
+         ZMnlen, ZHllin, ZHlcol)
    !  turn off quiet
    ZQufg = 0
    !  may turn back on later
@@ -49,7 +64,7 @@ SUBROUTINE zb2on
    ZB2n = 4
    !       try to center again
    IF (ZMncsl == 1 .AND. ZDtyp <= 2) CALL zcnter(ZB1n, ZHllen, ZMnnli, ZMntxt, ZMnlen, ZHllin, &
-         & ZHlcol, ZClen, ZCwid)
+         ZHlcol, ZClen, ZCwid)
    IF (ZDtyp/=0) THEN
       !     redraw boxes (if not at very beginning)
       CALL zdrwsc
@@ -66,7 +81,12 @@ END SUBROUTINE zb2on
 
 
 SUBROUTINE zcolor(Itype, Bord, Fcol, Bcol, Rfcol, Rbcol)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zitype, &
+         znfcol, &
+         znbcol, &
+         zrfcol, &
+         zrbcol, &
+         zbord
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -125,7 +145,6 @@ END SUBROUTINE zcolor
 
 
 FUNCTION zckint(String, Ival)
-   USE hspf_numeric_constant_state
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -325,8 +344,27 @@ END SUBROUTINE zdrwdw
 SUBROUTINE zdrwsc
    USE hspf_response_state, ONLY: &
          dans
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: cfld
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zmesfl, &
+         zdtyp, &
+         zqufg, &
+         zwn2id, &
+         zwn3id, &
+         zgp3, &
+         zstnln, &
+         zcmdst, &
+         gptr, &
+         hptr, &
+         zapnam, &
+         zscnam, &
+         zitype, &
+         zb1f, &
+         zb1n, &
+         zb2n, &
+         zmnnli, &
+         zmncsl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -452,7 +490,7 @@ END SUBROUTINE zdrwsc
 
 
 SUBROUTINE zemstp
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zxptxt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -517,7 +555,7 @@ END SUBROUTINE zemstp
 
 
 SUBROUTINE zgtret(Iret)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zret
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -611,7 +649,7 @@ END FUNCTION zlnstr
 
 
 SUBROUTINE zmnsst
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zmnsav
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -649,7 +687,10 @@ END SUBROUTINE zmnsst
 
 
 SUBROUTINE zstadq(Stpos, Sttxt, Stdifg)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zstlen, &
+         zstnln, &
+         zstcsl, &
+         zsttxt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -728,7 +769,21 @@ END SUBROUTINE zstadq
 
 
 SUBROUTINE zstwrt(Qflg)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zescst, &
+         zqufg, &
+         zwn2id, &
+         zstlen, &
+         zstnln, &
+         zstcsl, &
+         zcrlin, &
+         zcrcol, &
+         zsttxt, &
+         zwnnam, &
+         zitype, &
+         zb2f, &
+         zb2n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -939,7 +994,23 @@ END SUBROUTINE zuncnt
 
 
 SUBROUTINE zwrtcm(Qflg)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zmesfl, &
+         zsclu, &
+         zcmdav, &
+         zescst, &
+         zqufg, &
+         zwn2id, &
+         zhlpln, &
+         zcrlin, &
+         zcrcol, &
+         zhltxt, &
+         zwnnam, &
+         zhltx1, &
+         zitype, &
+         zb2f, &
+         zb2n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1109,7 +1180,12 @@ SUBROUTINE zwrtmn(Frow, Nrow, Flag, Ztxt, Zlen)
          numhid, &
          hidbox, &
          hidflg
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         zmntxt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1224,7 +1300,8 @@ END SUBROUTINE zwrtmn
 
 
 SUBROUTINE zwnset(Wnname)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zscnam, &
+         zwnflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1265,7 +1342,7 @@ END SUBROUTINE zwnset
 
 
 FUNCTION zcmdon(Icmd)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zcmdav
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1311,7 +1388,7 @@ END FUNCTION zcmdon
 
 
 SUBROUTINE zckrea(Rmin, Rmax, Rval, Rchk)
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: rp1min
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1357,11 +1434,11 @@ SUBROUTINE zckrea(Rmin, Rmax, Rval, Rchk)
 
    minchk = 0
    IF ((abs(Rmin + 999.0) < (RP1min - 1.0)) .OR. ((Rval >= 0.0) .AND. (Rval >= Rmin / fact)) .OR. &
-         & ((Rval < 0.0) .AND. (Rval > Rmin * fact))) minchk = 1
+         ((Rval < 0.0) .AND. (Rval > Rmin * fact))) minchk = 1
 
    maxchk = 0
    IF ((abs(Rmax + 999.0) < (RP1min - 1.0)) .OR. ((Rval >= 0.0) .AND. (Rval <= Rmax * fact)) .OR. &
-         & ((Rval < 0.0) .AND. (Rval < Rmax / fact))) maxchk = 1
+         ((Rval < 0.0) .AND. (Rval < Rmax / fact))) maxchk = 1
 
    IF (minchk == 1 .AND. maxchk == 1) Rchk = 1
 
@@ -1372,7 +1449,7 @@ END SUBROUTINE zckrea
 
 
 SUBROUTINE zwnsop(Cnum, Cval)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zscnop
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

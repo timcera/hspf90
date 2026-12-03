@@ -13,7 +13,7 @@ SUBROUTINE tsdrre(Wdmsfl, Datopt, Dostus)
    ! Local variable declarations
    !
    INTEGER :: barcnt, dsfrec, dsn, dstype, i, i0, i6, j, jpos, ldsn, lwdmfl, retcod, saind, salen, &
-         & status
+         status
    CHARACTER(1), DIMENSION(12) :: ctmp1
    CHARACTER(8) :: ctmp8
    REAL :: rintvl
@@ -735,7 +735,7 @@ SUBROUTINE tsdsvl(Wdmsfl, Mxloc, Dostus, Ucipth, Nloc, Lat, Lng, Mkstat, Lcid, L
    CHARACTER(8) :: curnam
    CHARACTER(1), DIMENSION(64) :: filnam
    INTEGER :: flen, found, i, i0, i1, i4, i64, i8, ilen, intvl1, intvl2, ipos, j, k, namfnd, &
-         & npass, numnam, pthlen, remlen, retcod, saind, salen, senlen, spos, status
+         npass, numnam, pthlen, remlen, retcod, saind, salen, senlen, spos, status
    CHARACTER(8), DIMENSION(3) :: gloid
    LOGICAL :: iexist
    INTEGER, DIMENSION(MXTS) :: ival

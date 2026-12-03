@@ -53,6 +53,7 @@ FUNCTION wdgrvl(wdmsfl, rec, pos)
 
 END FUNCTION wdgrvl
 
+
 ! FUNCTION wdgcvl was moved from '../UTWDMD.F90'
 FUNCTION wdgcvl(wdmsfl, rec, pos)
    USE hspf_shared_buffer_state, ONLY: &
@@ -112,6 +113,7 @@ FUNCTION wdgcvl(wdmsfl, rec, pos)
 
 END FUNCTION wdgcvl
 
+
 ! SUBROUTINE wdgdrt was moved from '../UTWDMD.F90'
 SUBROUTINE wdgdrt(lptsnm)
    USE hspf_wdm_file_location_state, ONLY: &
@@ -149,6 +151,7 @@ SUBROUTINE wdgdrt(lptsnm)
    lptsnm = ptsnum
 
 END SUBROUTINE wdgdrt
+
 
 ! SUBROUTINE wddsnx was moved from '../UTWDMD.F90'
 SUBROUTINE wddsnx(wdmsfl, dsn)
@@ -195,6 +198,7 @@ SUBROUTINE wddsnx(wdmsfl, dsn)
    CALL wddsnp(wdmsfl, incr, dsn)
 
 END SUBROUTINE wddsnx
+
 
 ! SUBROUTINE awvrsn was moved from '../UTWDMD.F90'
 SUBROUTINE awvrsn

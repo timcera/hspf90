@@ -1,7 +1,7 @@
 SUBROUTINE zerror(Ifltab, Jerr, Csub, Istat, Iadd, Cstr1, Nstr1, Cstr2, Nstr2)
 
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
+   USE hec_zdssmz_state, ONLY: munit
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -48,12 +48,12 @@ SUBROUTINE zerror(Ifltab, Jerr, Csub, Istat, Iadd, Cstr1, Nstr1, Cstr2, Nstr2)
          WRITE(MUnit, 99001) Ifltab(1), Csub
          99001 FORMAT(/, " -----DSS***  Error:  DSS File Not Opened, or ", "Invalid IFLTAB" // &
                " Array ***", &
-               & /, " IFLTAB(1):", i7, ",   Called from Subroutine ", a, /)
+               /, " IFLTAB(1):", i7, ",   Called from Subroutine ", a, /)
          ierr = 70
       ELSE
          WRITE(MUnit, 99002) Ifltab(1), Csub
          99002 FORMAT(/, " -----DSS***  Error:  Incorrect DSS Version ", /, " Version:", i7, &
-               &",   Called from Subroutine ", a, /)
+               ",   Called from Subroutine ", a, /)
          ierr = 300
       END IF
 
@@ -65,9 +65,9 @@ SUBROUTINE zerror(Ifltab, Jerr, Csub, Istat, Iadd, Cstr1, Nstr1, Cstr2, Nstr2)
       IF (n1 <= 0) n1 = 1
       WRITE(MUnit, 99003) Cstr1(1:n1), Nstr1, Nstr2, Cstr2(1:n2)
       99003 FORMAT(/, " -----DSS***  Error:  DSS Data Base File is Damaged", " ***", /, &
-            &" A file pointer points to an invalid data area.", /, " Record: ", a, /, &
-            &" Squeeze the file with DSSUTL to recover file"/, " Pathname Length supplied:", i4, &
-            &"  Read from file:", i8, /, " Pathname read: ", a, /)
+            " A file pointer points to an invalid data area.", /, " Record: ", a, /, &
+            " Squeeze the file with DSSUTL to recover file"/, " Pathname Length supplied:", i4, &
+            "  Read from file:", i8, /, " Pathname read: ", a, /)
       CALL zabort(Ifltab, ierr, Csub, Istat, Iadd, "Damaged File")
 
    ELSE IF (Jerr == 41) THEN
@@ -89,8 +89,8 @@ SUBROUTINE zerror(Ifltab, Jerr, Csub, Istat, Iadd, Cstr1, Nstr1, Cstr2, Nstr2)
 
       WRITE(MUnit, 99004)
       99004 FORMAT(/, " -----DSS***  Error:  DSS Data Base File is Damaged", " ***", /, &
-            &" An invalid value was found in the main section of", " the file.", /, &
-            &" Squeeze the file with DSSUTL to recover file"/)
+            " An invalid value was found in the main section of", " the file.", /, &
+            " Squeeze the file with DSSUTL to recover file"/)
       CALL zabort(Ifltab, ierr, Csub, 0, Iadd, "Bad KTABLE value")
 
    END IF

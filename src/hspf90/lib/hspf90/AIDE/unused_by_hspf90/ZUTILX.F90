@@ -38,6 +38,7 @@ SUBROUTINE zstadd(Stpos, Sttxt)
 
 END SUBROUTINE zstadd
 
+
 ! SUBROUTINE zstore was moved from '../ZUTILX.F90'
 SUBROUTINE zstore(Value, Dtyp, Fmt, Pos, String)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
@@ -125,6 +126,7 @@ SUBROUTINE zstore(Value, Dtyp, Fmt, Pos, String)
 
    99999 END SUBROUTINE zstore
 
+
 ! SUBROUTINE zwtrea was moved from '../ZUTILX.F90'
 SUBROUTINE zwtrea(Rval, String)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -193,6 +195,7 @@ SUBROUTINE zwtrea(Rval, String)
    CALL zljust(String)
 
 END SUBROUTINE zwtrea
+
 
 ! SUBROUTINE zanset was moved from '../ZUTILX.F90'
 SUBROUTINE zanset(Appnam)

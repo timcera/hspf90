@@ -24,8 +24,8 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
    !
    CHARACTER(1), DIMENSION(1) :: blnk, dash
    INTEGER :: count, drow, first, flag, getnum, i, i0, i1, i6, id, ilen, init, inum, ipos, iret, &
-         & iwrt, j, k, lenbuf, lret, npos, numb, nval, olen, lpause, qualfg, retcod, saind, &
-         & sgrp, sumflg, wrtflg
+         iwrt, j, k, lenbuf, lret, npos, numb, nval, olen, lpause, qualfg, retcod, saind, &
+         sgrp, sumflg, wrtflg
    REAL, DIMENSION(MAXD) :: data, odata
    INTEGER, DIMENSION(6) :: date, lsdat, tdate
    INTEGER, DIMENSION(300) :: dpos
@@ -36,8 +36,8 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
    REAL, DIMENSION(LSUM) :: scnt, sum
    CHARACTER(1), DIMENSION(250) :: tbuff
    EXTERNAL copyi, copyr, gettxt, pmxtxi, prntxt, prsued, prtlin, prtlno, q2init, timadd, timcnv, &
-         & timdif, tsbget, tsbtim, tsbwds, tsdrow, tsgdat, tslwrt, wdbsgr, wtegrp, zbldwr, &
-         & zgtret, zipc, zipi, zipr, zmnsst, zstcma, zwnsop
+         timdif, tsbget, tsbtim, tsbwds, tsdrow, tsgdat, tslwrt, wdbsgr, wtegrp, zbldwr, &
+         zgtret, zipc, zipi, zipr, zmnsst, zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -369,7 +369,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                      drow = drow + 1
                      !               build edit buffer values for screen
                      CALL tsdrow(data(1), drow, Numdsn, olen, tbuff, WIdth, npos, SGfd, DPla, &
-                           & LOrs, THrsh, dtfg(1))
+                           LOrs, THrsh, dtfg(1))
                      !                 store offset in data-set array for this data value
                      IF (Tdsn > 0) dpos(drow) = inum
                      lPAUSE = lPAUSE + 1
@@ -396,7 +396,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                   !             print sums if requested
                   !               some summary requested
                   IF (sumflg == 1) CALL prsued(Messfl, Sclu, Numdsn, ENdmo, WIdth, date, TOtave, &
-                        & SGfd, DPla, THrsh, LSUM, sum, scnt, LInes, lpause, drow, dpos, iret)
+                        SGfd, DPla, THrsh, LSUM, sum, scnt, LInes, lpause, drow, dpos, iret)
 
                   !PRH            ELSE IF (IRET.EQ.2) THEN
                   !PRHC             back up one screen of values
@@ -445,7 +445,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                      IF (Tdsn > 0) THEN
                         !             store edited data on temp data set
                         CALL tslwrt(Wdmsfl, Dsn(1), Tdsn, wrtflg, TUnits, TStep, qualfg, lsdat, &
-                              & getnum, YX)
+                              getnum, YX)
                         wrtflg = 1
                      END IF
 
@@ -493,7 +493,7 @@ SUBROUTINE tslegn(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Tdsn, Title, Numhdr
                   drow = drow + 1
                   !           build edit buffer values for screen
                   CALL tsdrow(sum(1), drow, Numdsn, ilen, tbuff, WIdth, j + 1, SGfd, DPla, LOrs, &
-                        & THrsh, dtfg(1))
+                        THrsh, dtfg(1))
                   !           allow user to edit 1st column of values
                   CALL tsgdat(drow, dpos, iret)
                END IF
@@ -618,7 +618,7 @@ END SUBROUTINE tsdrow
 
 
 SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, Thrsh, Lsum, Sum, &
-      & Scnt, Lines, lPause, Drow, Dpos, Iret)
+      Scnt, Lines, lPause, Drow, Dpos, Iret)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -751,7 +751,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
             !           build edit buffer values for screen
             Drow = Drow + 1
             CALL tsdrow(Sum(ipos), Drow, Numdsn, olen, tbuff, Wdth, npos, Sgfd, Dpla, i1, Thrsh, &
-                  & i1)
+                  i1)
             lPAUSE = lPAUSE + 1
             DO i = 1, Numdsn
                j = ipos - 1 + i
@@ -801,7 +801,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                !             build edit buffer values for screen
                Drow = Drow + 1
                CALL tsdrow(Sum(ipos), Drow, Numdsn, olen, tbuff, Wdth, npos, Sgfd, Dpla, i1, &
-                     & Thrsh, i1)
+                     Thrsh, i1)
                lPAUSE = lPAUSE + 1
                DO i = 1, Numdsn
                   j = ipos - 1 + i
@@ -851,7 +851,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                   !               build edit buffer values for screen
                   Drow = Drow + 1
                   CALL tsdrow(Sum(ipos), Drow, Numdsn, olen, tbuff, Wdth, npos, Sgfd, Dpla, i1, &
-                        & Thrsh, i1)
+                        Thrsh, i1)
                   lPAUSE = lPAUSE + 1
                   DO i = 1, Numdsn
                      j = ipos - 1 + i
@@ -901,7 +901,7 @@ SUBROUTINE prsued(Messfl, Sclu, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, T
                      !                 build edit buffer values for screen
                      Drow = Drow + 1
                      CALL tsdrow(Sum(ipos), Drow, Numdsn, olen, tbuff, Wdth, npos, Sgfd, Dpla, i1,&
-                           & Thrsh, i1)
+                           Thrsh, i1)
                      lPAUSE = lPAUSE + 1
                      DO i = 1, Numdsn
                         j = ipos - 1 + i

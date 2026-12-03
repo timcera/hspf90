@@ -2,7 +2,6 @@
 
 ! SUBROUTINE aninit is unused by hspf90 and was moved to 'unused_by_hspf90/ANINIT.F90'
 
-
 SUBROUTINE aninix(Wdmsfl, Wdname)
    IMPLICIT NONE(TYPE, EXTERNAL)
 

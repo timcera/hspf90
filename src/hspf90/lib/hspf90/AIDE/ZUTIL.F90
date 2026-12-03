@@ -10,8 +10,48 @@ SUBROUTINE zemife(Messfl, Ztutds, Ztutgn)
          opbox
    USE hspf_hidden_field_state, ONLY: &
          numhid
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: spinit, &
+         winflg
+   USE hspf_zcntrl_state, ONLY: &
+         mxscbf, &
+         zmesfl, &
+         zsclu, &
+         zcmdav, &
+         zfkey, &
+         zescst, &
+         ztutps, &
+         zdtyp, &
+         zqufg, &
+         zmnlen, &
+         zwn2id, &
+         zmnsav, &
+         zstnln, &
+         zstcsl, &
+         zcmdst, &
+         zxplen, &
+         zxpnln, &
+         zxpcsl, &
+         zxplin, &
+         zxpcol, &
+         zwldfl, &
+         hpinit, &
+         zmntxt, &
+         zsttxt, &
+         zxptxt, &
+         zapnam, &
+         zscnam, &
+         zscnop, &
+         zwnam1, &
+         zcmdn1, &
+         zb1f, &
+         zb2f, &
+         zb3f, &
+         zb1n, &
+         zb2n, &
+         zb3n, &
+         zmnnli, &
+         zmnlni, &
+         zwnflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -39,7 +79,7 @@ SUBROUTINE zemife(Messfl, Ztutds, Ztutgn)
    !  + + + LOCAL VARIABLES + + +
    CHARACTER(8) :: aidpth
    INTEGER :: b1, b2, bord, cmptyp, f1, f2, fun, i, i0, ilen, iparm, itype, lmxfld, pthlen, sgrp, &
-         & trmtyp
+         trmtyp
    CHARACTER(64) :: filnam
    CHARACTER(12) :: iflnam
    CHARACTER(52) :: pthnam
@@ -230,8 +270,21 @@ END SUBROUTINE zemife
 
 
 SUBROUTINE zgtkyd(Igrp, Lfld, Group, Code)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: crow, &
+         fprot, &
+         nmhdrw, &
+         winflg
+   USE hspf_zcntrl_state, ONLY: zcmdav, &
+         zfkey, &
+         zescst, &
+         zdtyp, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zmntxt, &
+         zb1n, &
+         zmnnli, &
+         zmncsl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -436,7 +489,23 @@ END SUBROUTINE zgtkyd
 
 
 SUBROUTINE zcmdex(Cmdcod, Cfld, Getkey, Lmov)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zret, &
+         zmesfl, &
+         zcmdav, &
+         zcmdmx, &
+         zdtyp, &
+         zmnlen, &
+         zwn2id, &
+         gptr, &
+         hptr, &
+         zmntxt, &
+         zcmdn1, &
+         zb1f, &
+         zb1n, &
+         zmnnli, &
+         zmncsl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -470,7 +539,7 @@ SUBROUTINE zcmdex(Cmdcod, Cfld, Getkey, Lmov)
 
    !  + + + EXTERNALS + + +
    EXTERNAL chkanq, zcmdis, zgtkey, zlimit, zquiet, zstcma, zstwrt, zwindo, zwrhlp, zwrtb3, &
-         & zwrtcm, zwrtmn, zxpad
+         zwrtcm, zwrtmn, zxpad
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -727,7 +796,25 @@ END SUBROUTINE zcmdex
 
 
 SUBROUTINE zxpad(Qflg)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zescst, &
+         zqufg, &
+         zb2len, &
+         zwn2id, &
+         zxplen, &
+         zxpnln, &
+         zxpcsl, &
+         zxplin, &
+         zxpcol, &
+         zcrlin, &
+         zcrcol, &
+         zxptxt, &
+         zwnnam, &
+         zxptx1, &
+         zitype, &
+         zb2f, &
+         zb2n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -952,7 +1039,13 @@ SUBROUTINE zcmdis(Hcmd, Cmdval)
          frd, &
          frs, &
          bks
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zcmdav, &
+         zfkey, &
+         zcmdmx, &
+         zcmdst, &
+         zcrlin, &
+         zcrcol, &
+         zcmdna
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1124,8 +1217,10 @@ END SUBROUTINE zcmdis
 SUBROUTINE zverif(Dattyp, Rmin, Rmax, Valid, Inval, Flen, Iwrt, Value, Ierr)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_numeric_constant_state
-   USE hspf_zcntrl_state
+   USE hspf_numeric_constant_state, ONLY: r0max, &
+         d0max
+   USE hspf_zcntrl_state, ONLY: mxrsln, &
+         rspstr
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1407,7 +1502,9 @@ END SUBROUTINE zverif
 
 
 SUBROUTINE zwrtb2(Zb2txt, Zbxlen)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zb2len, &
+         zb2f, &
+         zb2n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1458,7 +1555,21 @@ SUBROUTINE zwrtb3(Wndid, Lgrp)
          frs, &
          bke, &
          bks
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zmesfl, &
+         zsclu, &
+         zescst, &
+         zmslen, &
+         zwn3id, &
+         zgp3, &
+         zcrlin, &
+         zcrcol, &
+         zmstxt, &
+         zwnnam, &
+         zitype, &
+         zb3f, &
+         zb3n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1554,7 +1665,25 @@ END SUBROUTINE zwrtb3
 
 
 SUBROUTINE zwrhlp(Messfl, Ghlp, Shlp, Wndid, Qhlp)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zescst, &
+         zqufg, &
+         zwn2id, &
+         zhlpln, &
+         zcmdst, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         zmntxt, &
+         zhltxt, &
+         zwnnam, &
+         zhltx1, &
+         zitype, &
+         zb2f, &
+         zb2n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1582,7 +1711,7 @@ SUBROUTINE zwrhlp(Messfl, Ghlp, Shlp, Wndid, Qhlp)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: class, cont, dpos, drec, glen, hcnt, i, i0, i78, id, igky, iptr, itop, j, k, lgrp, &
-         & lwndid, mlen, nrec, olen, order, tlen
+         lwndid, mlen, nrec, olen, order, tlen
 
    !  + + + FUNCTIONS + + +
 
@@ -1592,7 +1721,7 @@ SUBROUTINE zwrhlp(Messfl, Ghlp, Shlp, Wndid, Qhlp)
 
    !  + + + EXTERNALS + + +
    EXTERNAL sccumv, wmsbcx, wmsbtr, wmsgte, zb2on, zcmdis, zcnter, zdrwdw, zgtkey, zwrtb2, zwrtb3, &
-         & zwrvdr
+         zwrvdr
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -1758,7 +1887,25 @@ END SUBROUTINE zwrhlp
 
 
 SUBROUTINE zbldwr(Olen, String, Init, Iwrt, Donfg)
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         mxscbf, &
+         zerr, &
+         zret, &
+         zdtyp, &
+         zclen, &
+         zcwid, &
+         zmnlen, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         zmntxt, &
+         zmntx1, &
+         zb1f, &
+         zb1n, &
+         zmnnli, &
+         zmncsl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1933,9 +2080,53 @@ END SUBROUTINE zbldwr
 
 
 SUBROUTINE zlimit
-   USE hspf_numeric_constant_state
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_numeric_constant_state, ONLY: r0min
+   USE hspf_screen_field_state, ONLY: &
+         crow, &
+         cfld, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         imin, &
+         imax, &
+         idef, &
+         ccnt, &
+         apos, &
+         fdval, &
+         fdinv, &
+         rmin, &
+         rmax, &
+         rdef, &
+         dmin, &
+         dmax, &
+         ddef, &
+         fti, &
+         ftr, &
+         ftd, &
+         ftf, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: &
+         mxrsln, &
+         zerr, &
+         zmesfl, &
+         zsclu, &
+         zescst, &
+         zdtyp, &
+         zqufg, &
+         zwn2id, &
+         zhlpln, &
+         zhllin, &
+         zcrlin, &
+         zcrcol, &
+         zmntxt, &
+         zhltxt, &
+         rspstr, &
+         zwnnam, &
+         zmntx1, &
+         zhltx1, &
+         zitype, &
+         zb2f, &
+         zb2n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1961,7 +2152,7 @@ SUBROUTINE zlimit
    CHARACTER(11) :: cform
    CHARACTER(4) :: cnone
    INTEGER :: cresp, hlin, hpos, i, i1, i13, icnt, igky, ilen, ilin, ind, inone, irecl, j, just, &
-         & lgrp, llin, lpos, lwndid, namlen, opos, qflg, retcod, tlen, tlin, tresp, wdmflg
+         lgrp, llin, lpos, lwndid, namlen, opos, qflg, retcod, tlen, tlin, tresp, wdmflg
    CHARACTER(7) :: cstat
    CHARACTER(120) :: fsptxt
    INTEGER, DIMENSION(50) :: ipos
@@ -1982,7 +2173,7 @@ SUBROUTINE zlimit
    !hnb 2010 FORMAT (G13.4)
 
    EXTERNAL carvar, chkanq, chrchr, ckfspc, decchr, dprchr, fspars, gettxt, ggtglv, sccumv, &
-         & wmspis, zb2on, zcmdis, zdrwdw, zgtkey, zljust, zstrpr, zvalps, zwrtb2, zwrtb3
+         wmspis, zb2on, zcmdis, zdrwdw, zgtkey, zljust, zstrpr, zvalps, zwrtb2, zwrtb3
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -2059,7 +2250,7 @@ SUBROUTINE zlimit
          !        real field
          IF (abs(RMin(ind) - rnone) > rchk .OR. abs(RMax(ind) - rnone) > rchk .OR. abs(RDef(ind) - &
                rnone) &
-               & > rchk) THEN
+               > rchk) THEN
             !           some limits exist
             CALL gettxt(ZMesfl, ZSclu, lgrp, ilen, ZHltx1(1, hlin))
             IF (abs(RDef(ind) - rnone) > rchk) THEN
@@ -2098,7 +2289,7 @@ SUBROUTINE zlimit
          !        double precision field
          IF (abs(DMin(ind) - rnone) > rchk .OR. abs(DMax(ind) - rnone) > rchk .OR. abs(DDef(ind) - &
                rnone) &
-               & > rchk) THEN
+               > rchk) THEN
             !           some limits exist
             CALL gettxt(ZMesfl, ZSclu, lgrp, ilen, ZHltx1(1, hlin))
             IF (abs(DDef(ind) - rnone) > rchk) THEN
@@ -2690,7 +2881,10 @@ END SUBROUTINE zcurmv
 
 
 SUBROUTINE ztxini
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: gptr, &
+         hptr, &
+         zscnam, &
+         zwnflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2733,7 +2927,15 @@ END SUBROUTINE ztxini
 
 
 SUBROUTINE zquiet
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: zdtyp, &
+         zqufg, &
+         zmnlen, &
+         zwn2id, &
+         zmntxt, &
+         zb1f, &
+         zb1n, &
+         zb2n, &
+         zmncsl
    IMPLICIT NONE(TYPE, EXTERNAL)
    EXTERNAL zdrwsc, zstcma, zwrmn1, zwrtmn
 
@@ -2787,7 +2989,11 @@ END SUBROUTINE zquiet
 
 
 SUBROUTINE zwindo
-   USE hspf_screen_field_state
+   USE hspf_screen_field_state, ONLY: crow, &
+         cfld, &
+         winflg, &
+         wrow, &
+         wfld
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

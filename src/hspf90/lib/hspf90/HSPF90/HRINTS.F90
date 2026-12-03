@@ -2,7 +2,12 @@ SUBROUTINE hritsi(Msgfl)
    USE hspf_crintp_storage, ONLY: &
          fmtinf => crinv3_fmtinf, &
          trntab => crinv3_trntab
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: extkwl, &
+         amdkwl, &
+         syskwl, &
+         gapkwl, &
+         trnkwl, &
+         fmtkwl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -186,7 +191,7 @@ END SUBROUTINE gpfint
 
 
 SUBROUTINE hrimsi(Msgfl, Area, Sttyp, Maxcnx, Sgpnam, Smmnam, Smmsub, Transf, Numcon, Mfct, Conv, &
-      & Tgpnam, Tmmnam, Tmmsub)
+      Tgpnam, Tmmnam, Tmmsub)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -261,8 +266,8 @@ SUBROUTINE hrimsi(Msgfl, Area, Sttyp, Maxcnx, Sgpnam, Smmnam, Smmsub, Transf, Nu
       initfg = 0
       Numcon = Numcon + 1
       READ(inbuff, 99001) Sgpnam(Numcon), Smmnam(Numcon), (Smmsub(i, Numcon), i = 1, 2), &
-            & Conv(Numcon), Tgpnam(Numcon), Tmmnam(Numcon), &
-            & (Tmmsub(i, Numcon), i = 1, 2)
+            Conv(Numcon), Tgpnam(Numcon), Tmmnam(Numcon), &
+            (Tmmsub(i, Numcon), i = 1, 2)
 
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(a6, 2X, a6, 2I2, 4X, f10.0, 4X, a6, 2X, a6, 2I2, 26X, i4)
@@ -385,14 +390,14 @@ SUBROUTINE finstr(Sky, Eky, Getf, Vopad, Width, Start, Endr, Stime, Fmin, Delt, 
    !  + + + LOCAL VARIABLES + + +
    REAL :: aorigt, at, bt
    INTEGER :: blnk, clen, cont, fiflg, frc, i, i0, i2, i220, i35, imatch, initfg, j, key, nts, &
-         & row, sclu, sgrp, tkey, trec
+         row, sclu, sgrp, tkey, trec
    CHARACTER(1), DIMENSION(80) :: inbuf1
    CHARACTER(80) :: inbuff, ucibf
    INTEGER, DIMENSION(35) :: veca, vecb, vect
 
    !  + + + EQUIVALENCES + + +
    EQUIVALENCE(veca(4), row), (veca(9), at), (veca(10), bt), (veca(15), frc), &
-         & (veca(25), aorigt)
+         (veca(25), aorigt)
    EQUIVALENCE(inbuf1, inbuff)
 
    !  + + + FUNCTIONS + + +
@@ -405,7 +410,7 @@ SUBROUTINE finstr(Sky, Eky, Getf, Vopad, Width, Start, Endr, Stime, Fmin, Delt, 
 
    !  + + + EXTERNALS + + +
    EXTERNAL gettsi, getuci, ginit, omsg, omsti, pinit, puttsi, rbuff, timbak, timhtw, tinout, &
-         & wmsgtt
+         wmsgtt
 
    !     + + + HISTORY + + +
    !     12/6/2004 - jlk&pbd - changed I200 to I220 for new
@@ -763,7 +768,12 @@ SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
          tvolno => crinv3_tvolno
    USE hspf_crintp_parameters, ONLY: maxopn, &
          maxttb
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: svolc, &
+         sgrpn, &
+         tvolc, &
+         tgrpn, &
+         svolc1, &
+         tvolc1
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -794,7 +804,7 @@ SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: bgrp, dumtvn, eunits, grp, gtcod, i6, itsr, messu, msgfl, rwfg, sclu, sgrp, start, &
-         & sxgrp, tgrp, topfst, toplst, tsbkcd, txgrp
+         sxgrp, tgrp, topfst, toplst, tsbkcd, txgrp
    CHARACTER(4) :: dumamd, dumtgp, dumtsy, sgapst, ssyst, tran
    REAL :: mfactr
    CHARACTER(6) :: smemn, tmemn
@@ -835,8 +845,8 @@ SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
 
    !       get a network entry (first network entry if first time through)
    100 CALL gttmrc(tsbkcd, Keynd, messu, msgfl, sclu, bgrp, itsr, ECount, SVolc, SVolno, SGrpn, &
-         & smemn, smemsb, ssyst, sgapst, mfactr, tran, TVolc, dumtvn, topfst, toplst, &
-         & TGrpn, tmemn, tmemsb, dumtsy, dumtgp, dumamd, gtcod)
+         smemn, smemsb, ssyst, sgapst, mfactr, tran, TVolc, dumtvn, topfst, toplst, &
+         TGrpn, tmemn, tmemsb, dumtsy, dumtgp, dumamd, gtcod)
 
    IF (gtcod == 2) THEN
       !         network entry, process, check the source opn-id
@@ -856,7 +866,7 @@ SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
          !           reading timseries
          rwfg = 2
          CALL opnts(SNum, MAXOPN, OPntab, msgfl, messu, SGrpn, rwfg, smemn, smemsb, MAXOSV, &
-               & MAXTTB, ECount, eunits, OSv, SNts, STabl, STablr)
+               MAXTTB, ECount, eunits, OSv, SNts, STabl, STablr)
 
          !           check the supplied target opn-ids
          !           check that the opn-type numbers are valid
@@ -871,7 +881,7 @@ SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
                !               skip info message
                WRITE(messu, 99002)
                99002 FORMAT(/, " THE FOLLOWING TARGET OPN-ID SPECIFICATION ", &
-                     &"IMPLIES NO OPERATION WHICH IS IN THE")
+                     "IMPLIES NO OPERATION WHICH IS IN THE")
                WRITE(messu, 99003) TVolc, topfst, toplst
                99003 FORMAT(" SAME EXGRP AS THE SOURCE OPN - ENTRY IGNORED    ", a6, 2I4)
             END IF
@@ -890,7 +900,7 @@ SUBROUTINE netblk(Opst, Opnd, Keyst, Keynd, Wkey)
                rwfg = 1
                !                 check and expand supplied group and member ids
                CALL opnts(TNum, MAXOPN, OPntab, msgfl, messu, TGrpn, rwfg, tmemn, tmemsb, MAXOSV, &
-                     & MAXTTB, ECount, eunits, OSv, TNts, TTabl, TTablr)
+                     MAXTTB, ECount, eunits, OSv, TNts, TTabl, TTablr)
 
                !                 check that source/target relationship is valid
                txgrp = OPntab(6, TNum)
@@ -930,7 +940,7 @@ END SUBROUTINE netblk
 
 
 SUBROUTINE opnts(Opno, Maxopn, Opntab, Msgfl, Messu, Grpn, Rwfg, Memn, Memsb, Maxosv, Mxttb, &
-      & Ecount, Eunits, Osv, Nts, Tabl, Tablr)
+      Ecount, Eunits, Osv, Nts, Tabl, Tablr)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXTTB.INC'
    ! PARAMETER definitions
@@ -992,7 +1002,7 @@ SUBROUTINE opnts(Opno, Maxopn, Opntab, Msgfl, Messu, Grpn, Rwfg, Memn, Memsb, Ma
    CHARACTER(6) :: chstr, optyp
    CHARACTER(1), DIMENSION(6) :: chstr1
    INTEGER :: clen, clu, cont, grpno, i6, initfg, j, n, omcode, optno, osvknd, osvkst, sgrp, &
-         & uunits
+         uunits
    CHARACTER(1), DIMENSION(MAXTT6) :: gkywd1, mkywd1
    CHARACTER(1), DIMENSION(80) :: inbuf1
    CHARACTER(80) :: inbuff
@@ -1127,7 +1137,7 @@ SUBROUTINE opnts(Opno, Maxopn, Opntab, Msgfl, Messu, Grpn, Rwfg, Memn, Memsb, Ma
          DO n = 1, mmax
             sgrp = n + ggrp(grpno)
             CALL memts(Messu, Msgfl, sclu, sgrp, Memsb, optyp, optno, Grpn, Eunits, uunits, &
-                  & Maxosv, Osv, Rwfg, Mxttb, Nts, Ecount, Tabl, Tablr)
+                  Maxosv, Osv, Rwfg, Mxttb, Nts, Ecount, Tabl, Tablr)
          END DO
       ELSE
          !         only one member is involved, check the name
@@ -1150,7 +1160,7 @@ SUBROUTINE opnts(Opno, Maxopn, Opntab, Msgfl, Messu, Grpn, Rwfg, Memn, Memsb, Ma
             !           ok - process this member
             sgrp = n + ggrp(grpno)
             CALL memts(Messu, Msgfl, sclu, sgrp, Memsb, optyp, optno, Grpn, Eunits, uunits, &
-                  & Maxosv, Osv, Rwfg, Mxttb, Nts, Ecount, Tabl, Tablr)
+                  Maxosv, Osv, Rwfg, Mxttb, Nts, Ecount, Tabl, Tablr)
          END IF
       END IF
    END IF
@@ -1162,7 +1172,7 @@ END SUBROUTINE opnts
 
 
 SUBROUTINE memts(Messu, Msgfl, Sclu, Sgrp, Memsb, Optyp, Optno, Grpn, Eunits, Uunits, Maxosv, Osv, &
-      & Rwfg, Maxttb, Nts, Ecount, Tabl, Tablr)
+      Rwfg, Maxttb, Nts, Ecount, Tabl, Tablr)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1216,8 +1226,8 @@ SUBROUTINE memts(Messu, Msgfl, Sclu, Sgrp, Memsb, Optyp, Optno, Grpn, Eunits, Uu
    CHARACTER(6) :: chstr, memn
    CHARACTER(1), DIMENSION(6) :: chstr1
    INTEGER :: clen, clu, cont, errfg, grp, i6, initfg, j, k, k1, l, maxsb1, maxsb2, mdim1, mio, &
-         & mkind, msect, ofonfg, osvbas, osvoff, procfg, sptrn, sub1, sub1hi, sub1lo, sub2, &
-         & sub2hi, sub2lo
+         mkind, msect, ofonfg, osvbas, osvoff, procfg, sptrn, sub1, sub1hi, sub1lo, sub2, &
+         sub2hi, sub2lo
    CHARACTER(1), DIMENSION(80) :: inbuf1
    CHARACTER(80) :: inbuff
    REAL, DIMENSION(2, 2, 2) :: ltval
@@ -1248,7 +1258,7 @@ SUBROUTINE memts(Messu, Msgfl, Sclu, Sgrp, Memsb, Optyp, Optno, Grpn, Eunits, Uu
    clen = 80
    CALL wmsgtt(Msgfl, Sclu, Sgrp, initfg, clen, inbuf1, cont)
    READ(inbuff, 99001) memn, mdim1, maxsb1, maxsb2, mkind, sptrn, msect, mio, osvbas, osvoff, &
-         & ((ltval(k, l, 1), k = 1, 2), l = 1, 2)
+         ((ltval(k, l, 1), k = 1, 2), l = 1, 2)
 
    !     + + + INPUT FORMATS + + +
    99001 FORMAT(a6, i3, 3X, 2I6, 4I2, i5, i6, 13X, 2(f4.0, f8.0))
@@ -1479,7 +1489,14 @@ SUBROUTINE pairs(Tran, Area, Mlfact, Mfactr, Wkey)
          ttabl => crinv3_ttabl, &
          ttablr => crinv3_ttablr, &
          tvolno => crinv3_tvolno
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: extkwl, &
+         svolc, &
+         sgrpn, &
+         tvolc, &
+         tgrpn, &
+         trnkw1, &
+         svolc1, &
+         tvolc1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1508,7 +1525,7 @@ SUBROUTINE pairs(Tran, Area, Mlfact, Mfactr, Wkey)
    !  + + + LOCAL VARIABLES + + +
    REAL :: a, b, sadd, smult, tadd, tmult
    INTEGER :: case, diff, errfg, i0, i4, i6, i8, j, len, messu, msgfl, mxky, n, numbr, rwfg, sclu, &
-         & sgrp, skind, sptrn, stkind, sttran, tkind
+         sgrp, skind, sptrn, stkind, sttran, tkind
    CHARACTER(6) :: chstr
    CHARACTER(1), DIMENSION(6) :: chstr1
    INTEGER, DIMENSION(8) :: idum1
@@ -1682,7 +1699,7 @@ SUBROUTINE pairs(Tran, Area, Mlfact, Mfactr, Wkey)
                      !                 change default intp or last to aver if wdm or dss
                      !                 source, or dss target
                      IF ((SVolc(1:3) == EXtkwl(3)(1:3)) .OR. (SVolc(1:4) == EXtkwl(4)) .OR. &
-                           & (TVolc(1:4) == EXtkwl(4))) THEN
+                           (TVolc(1:4) == EXtkwl(4))) THEN
                         IF (sttran == 7 .OR. sttran == 8) sttran = 3
                      END IF
                   END IF
@@ -1705,7 +1722,7 @@ SUBROUTINE pairs(Tran, Area, Mlfact, Mfactr, Wkey)
                      IF (TRntab(sttran, stkind, case) == 0) errfg = 1
                      !                 check wdm and dss source, and dss target separately
                      IF ((SVolc(1:3) == EXtkwl(3)(1:3)) .OR. (SVolc(1:4) == EXtkwl(4)) .OR. &
-                           & (TVolc(1:4) == EXtkwl(4))) THEN
+                           (TVolc(1:4) == EXtkwl(4))) THEN
                         IF ((sttran == 7) .OR. (sttran == 8)) THEN
                            !                     intp/last not valid
                            errfg = 1
@@ -1855,7 +1872,12 @@ SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
          tvolno => crinv3_tvolno
    USE hspf_crintp_parameters, ONLY: maxopn, &
          maxttb
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: svolc, &
+         sgrpn, &
+         tvolc, &
+         tgrpn, &
+         svolc1, &
+         tvolc1
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -1896,7 +1918,7 @@ SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
    !  + + + LOCAL VARIABLES + + +
    REAL :: area, mfactr, mlfact
    INTEGER :: bgrp, cnnxn, dumtpl, eunits, grp, gtcod, i, i6, itsr, messu, msgfl, mslktb, numcon, &
-         & rwfg, sclu, sgrp, sxgrp, tgrp, tsbkcd, txgrp
+         rwfg, sclu, sgrp, sxgrp, tgrp, tsbkcd, txgrp
    REAL, DIMENSION(MAXCNX) :: conv, mfct
    INTEGER, DIMENSION(2) :: dtmsub, dumsms, smemsb, tmemsb
    CHARACTER(4) :: dumamd, dumsgp, dumssy, dumtgp, dumtrn, dumtsy, tran
@@ -1942,14 +1964,14 @@ SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
 
       !       get a schematic entry (first schematic entry if first time through)
       CALL gttmrc(tsbkcd, Keynd, messu, msgfl, sclu, bgrp, itsr, ECount, SVolc, SVolno, dumsgn, &
-            & dumsmb, dumsms, dumssy, dumsgp, area, dumtrn, TVolc, TVolno, mslktb, dumtpl, &
-            & dumtgn, dumtmb, dtmsub, dumtsy, dumtgp, dumamd, gtcod)
+            dumsmb, dumsms, dumssy, dumsgp, area, dumtrn, TVolc, TVolno, mslktb, dumtpl, &
+            dumtgn, dumtmb, dtmsub, dumtsy, dumtgp, dumamd, gtcod)
 
       IF (gtcod == 4) THEN
          !         schematic entry, expand it
          CALL pschem(msgfl, messu, MAXOPN, OPntab, Opst, Opnd, SVolc, SVolno, TVolc, TVolno, area, &
-               & Maxmlk, Mslinx, Nmltbs, mslktb, MAXCNX, ECount, sgpnam, smmnam, smmsub, mfct, &
-               & conv, transf, tgpnam, tmmnam, tmmsub, numcon)
+               Maxmlk, Mslinx, Nmltbs, mslktb, MAXCNX, ECount, sgpnam, smmnam, smmsub, mfct, &
+               conv, transf, tgpnam, tmmnam, tmmsub, numcon)
          IF (numcon > 0) THEN
             !           process each connection implied by the schematic entry
             DO cnnxn = 1, numcon
@@ -1989,7 +2011,7 @@ SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
                   !               reading timseries
                   rwfg = 2
                   CALL opnts(SNum, MAXOPN, OPntab, msgfl, messu, SGrpn, rwfg, smemn, smemsb, &
-                        & MAXOSV, MAXTTB, ECount, eunits, OSv, SNts, STabl, STablr)
+                        MAXOSV, MAXTTB, ECount, eunits, OSv, SNts, STabl, STablr)
 
                   !               check the supplied target opn-id
                   !               check that the opn-type number is valid
@@ -2010,7 +2032,7 @@ SUBROUTINE schblk(Opst, Opnd, Keyst, Keynd, Maxmlk, Mslinx, Nmltbs, Wkey)
                      rwfg = 1
                      !                 check and expand supplied group and member ids
                      CALL opnts(TNum, MAXOPN, OPntab, msgfl, messu, TGrpn, rwfg, tmemn, tmemsb, &
-                           & MAXOSV, MAXTTB, ECount, eunits, OSv, TNts, TTabl, TTablr)
+                           MAXOSV, MAXTTB, ECount, eunits, OSv, TNts, TTabl, TTablr)
 
                      !                 check that source/target relationship is valid
                      txgrp = OPntab(6, TNum)
@@ -2057,7 +2079,7 @@ END SUBROUTINE schblk
 
 
 SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmfg, Wkey, Wkstes, &
-      & Wkndes)
+      Wkndes)
    USE hspf_crintp_storage, ONLY: &
          ecount => crinv3_ecount, &
          file => crinv3_file, &
@@ -2085,7 +2107,10 @@ SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmf
          tvolno => crinv3_tvolno
    USE hspf_crintp_parameters, ONLY: maxopn, &
          maxttb
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: svolc, &
+         sgrpn, &
+         tvolc, &
+         tgrpn
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -2130,7 +2155,7 @@ SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmf
    !  + + + LOCAL VARIABLES + + +
    CHARACTER(4) :: amdst, dumamd, dumtgp, dumtsy, sgapst, ssyst, tran
    INTEGER :: bgrp, dumtvn, gtcod, i1, i2, i3, i4, itsr, messu, msgfl, rwfg, sclu, start, tgrp, &
-         & topfst, toplst, tsbkcd, wknd, wkst
+         topfst, toplst, tsbkcd, wknd, wkst
    REAL :: mfactr
    CHARACTER(6) :: smemn, tmemn
    INTEGER, DIMENSION(2) :: smemsb, tmemsb
@@ -2176,8 +2201,8 @@ SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmf
 
    !       get an ext sources entry (first entry if first time through)
    100 CALL gttmrc(tsbkcd, Keynd, messu, msgfl, sclu, bgrp, itsr, ECount, SVolc, SVolno, SGrpn, &
-         & smemn, smemsb, ssyst, sgapst, mfactr, tran, TVolc, dumtvn, topfst, toplst, &
-         & TGrpn, tmemn, tmemsb, dumtsy, dumtgp, dumamd, gtcod)
+         smemn, smemsb, ssyst, sgapst, mfactr, tran, TVolc, dumtvn, topfst, toplst, &
+         TGrpn, tmemn, tmemsb, dumtsy, dumtgp, dumamd, gtcod)
    IF (gtcod == 1) THEN
       !         ext sources entry, process
 
@@ -2195,8 +2220,8 @@ SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmf
          amdst = "    "
          i1 = 0
          CALL extts(smemn, smemsb, ssyst, amdst, sgapst, Sdatim, Edatim, SVolc, SVolno, Sftkst, &
-               & Sftknd, i1, MAXTTB, Ihmfg, SNum, SDelt, SUnits, SGrpn, SNts, SAmdcd, SFrc, &
-               & SGapcd, STabl, STablr)
+               Sftknd, i1, MAXTTB, Ihmfg, SNum, SDelt, SUnits, SGrpn, SNts, SAmdcd, SFrc, &
+               SGapcd, STabl, STablr)
          Loop_1_1: DO
 
             !           whiledo tnum not= 0
@@ -2212,7 +2237,7 @@ SUBROUTINE srcblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Sftkst, Sftknd, Ihmf
                rwfg = 1
                !               check target reference
                CALL opnts(TNum, MAXOPN, OPntab, msgfl, messu, TGrpn, rwfg, tmemn, tmemsb, MAXOSV, &
-                     & MAXTTB, ECount, SUnits, OSv, TNts, TTabl, TTablr)
+                     MAXTTB, ECount, SUnits, OSv, TNts, TTabl, TTablr)
 
                !               match source and target entries,
                !               write matched pairs to workfl
@@ -2282,7 +2307,10 @@ SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmf
          tvolno => crinv3_tvolno
    USE hspf_crintp_parameters, ONLY: maxopn, &
          maxttb
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: svolc, &
+         sgrpn, &
+         tvolc, &
+         tgrpn
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -2325,7 +2353,7 @@ SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmf
    CHARACTER(8) :: atval
    CHARACTER(1), DIMENSION(8) :: atval1
    INTEGER :: bgrp, gtcod, i1, i2, i3, i4, idum1, idum2, itsr, l, messu, msgfl, n, retcod, rwfg, &
-         & sclu, sgrp, topfst, toplst, tsbkcd, urec, wdmfl, wknd, wkst
+         sclu, sgrp, topfst, toplst, tsbkcd, urec, wdmfl, wknd, wkst
    REAL :: mfactr
    CHARACTER(6) :: smemn, tmemn
    INTEGER, DIMENSION(2) :: smemsb, tmemsb
@@ -2381,8 +2409,8 @@ SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmf
 
       !       get an ext targets entry (first entry if first time through)
       CALL gttmrc(tsbkcd, Keynd, messu, msgfl, sclu, bgrp, itsr, ECount, SVolc, SVolno, SGrpn, &
-            & smemn, smemsb, ssyst, sgapst, mfactr, tran, TVolc, TVolno, topfst, toplst, &
-            & TGrpn, tmemn, tmemsb, tsyst, tgapst, amdst, gtcod)
+            smemn, smemsb, ssyst, sgapst, mfactr, tran, TVolc, TVolno, topfst, toplst, &
+            TGrpn, tmemn, tmemsb, tsyst, tgapst, amdst, gtcod)
 
       IF (gtcod == 3) THEN
          !         ext targets entry, process
@@ -2393,8 +2421,8 @@ SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmf
          IF (SNum > 0) THEN
             !           check and expand the supplied target reference
             CALL extts(tmemn, tmemsb, tsyst, amdst, tgapst, Sdatim, Edatim, TVolc, TVolno, Tftkst, &
-                  & Tftknd, i1, MAXTTB, Ihmfg, TNum, TDelt, TUnits, TGrpn, TNts, TAmdcd, TFrc, &
-                  & TGapcd, TTabl, TTablr)
+                  Tftknd, i1, MAXTTB, Ihmfg, TNum, TDelt, TUnits, TGrpn, TNts, TAmdcd, TFrc, &
+                  TGapcd, TTabl, TTablr)
 
             IF (TVolc(1:3) == "WDM") THEN
                !             need to update scenario/location?
@@ -2440,7 +2468,7 @@ SUBROUTINE tarblk(Opst, Opnd, Keyst, Keynd, Sdatim, Edatim, Tftkst, Tftknd, Ihmf
             !           reading timeseries
             rwfg = 2
             CALL opnts(SNum, MAXOPN, OPntab, msgfl, messu, SGrpn, rwfg, smemn, smemsb, MAXOSV, &
-                  & MAXTTB, ECount, TUnits, OSv, SNts, STabl, STablr)
+                  MAXTTB, ECount, TUnits, OSv, SNts, STabl, STablr)
 
             !           match any individual time series references situated
             !           in the source and target tables.  write matched

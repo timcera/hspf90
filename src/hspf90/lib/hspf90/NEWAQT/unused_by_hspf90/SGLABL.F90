@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE sglabl(Ndsn, Cscenm, Clocnm, Cconnm, Tu, Dtran, Which, Typind, Cntcon, Cntsen, Cntloc, &
-      & Alab, Yrlab, Yllab, Titl, Clab, Ctran, Ctunit)
+      Alab, Yrlab, Yllab, Titl, Clab, Ctran, Ctunit)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMAXD.INC'
    !
@@ -192,7 +192,7 @@ SUBROUTINE sglabl(Ndsn, Cscenm, Clocnm, Cconnm, Tu, Dtran, Which, Typind, Cntcon
             !             only 20 chars allowed, need to shorten
             IF (slen + llen + 2 + clen > 20) clen = 18 - slen - llen
             WRITE(Clab(i), 99001)(cscen1(j), j = 1, slen), blnk, (clocn1(j), j = 1, llen), blnk, &
-                  & (cconn1(j), j = 1, clen)
+                  (cconn1(j), j = 1, clen)
 
             !     + + + OUTPUT FORMATS + + +
             99001 FORMAT(20A1)

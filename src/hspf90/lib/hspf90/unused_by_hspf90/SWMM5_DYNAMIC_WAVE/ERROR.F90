@@ -4,172 +4,172 @@ MODULE error
    ! PARAMETER definitions
    !
    INTEGER, PARAMETER :: ERR_NONE = 0, ERR_MEMORY = 1, ERR_KINWAVE = 2, ERR_ODE_SOLVER = 3, &
-         & ERR_TIMESTEP = 4, ERR_SUBCATCH_OUTLET = 5, ERR_AQUIFER_PARAMS = 6, &
-         & ERR_GROUND_ELEV = 7, ERR_LENGTH = 8, ERR_ELEV_DROP = 9, &
-         & ERR_ROUGHNESS = 10, ERR_BARRELS = 11, ERR_SLOPE = 12, ERR_NO_XSECT = 13, &
-         & ERR_XSECT = 14, ERR_NO_CURVE = 15, ERR_LOOP = 16, ERR_MULTI_OUTLET = 17, &
-         & ERR_MULTI_DUMMY_LINK = 18, ERR_DIVIDER = 19, ERR_DIVIDER_LINK = 20, &
-         & ERR_WEIR_DIVIDER = 21, ERR_NODE_DEPTH = 22, ERR_REGULATOR = 23, &
-         & ERR_OUTFALL = 24, ERR_REGULATOR_SHAPE = 25, ERR_NO_OUTLETS = 26, &
-         & ERR_UNITHYD_TIMES = 27, ERR_UNITHYD_RATIOS = 28, ERR_RDII_AREA = 29, &
-         & ERR_RAIN_FILE_CONFLICT = 30, ERR_RAIN_GAGE_FORMAT = 31, &
-         & ERR_RAIN_GAGE_TSERIES = 32, ERR_RAIN_GAGE_INTERVAL = 33, &
-         & ERR_CYCLIC_TREATMENT = 34, ERR_CURVE_SEQUENCE = 35, &
-         & ERR_TIMESERIES_SEQUENCE = 36, ERR_SNOWMELT_PARAMS = 37, &
-         & ERR_SNOWPACK_PARAMS = 38, ERR_LID_TYPE = 39, ERR_LID_LAYER = 40, &
-         & ERR_LID_PARAMS = 41, ERR_SUBCATCH_LID = 42, ERR_LID_AREAS = 43, &
-         & ERR_LID_CAPTURE_AREA = 44, ERR_START_DATE = 45, ERR_REPORT_DATE = 46, &
-         & ERR_REPORT_STEP = 47, ERR_INPUT = 48, ERR_LINE_LENGTH = 49, &
-         & ERR_ITEMS = 50, ERR_KEYWORD = 51, ERR_DUP_NAME = 52, ERR_NAME = 53, &
-         & ERR_NUMBER = 54, ERR_DATETIME = 55, ERR_RULE = 56, &
-         & ERR_TRANSECT_UNKNOWN = 57, ERR_TRANSECT_SEQUENCE = 58, &
-         & ERR_TRANSECT_TOO_FEW = 59, ERR_TRANSECT_TOO_MANY = 60, &
-         & ERR_TRANSECT_MANNING = 61, ERR_TRANSECT_OVERBANK = 62, &
-         & ERR_TRANSECT_NO_DEPTH = 63, ERR_TREATMENT_EXPR = 64, ERR_FILE_NAME = 65, &
-         & ERR_INP_FILE = 66, ERR_RPT_FILE = 67, ERR_OUT_FILE = 68, &
-         & ERR_OUT_WRITE = 69, ERR_OUT_READ = 70, ERR_RAIN_FILE_SCRATCH = 71, &
-         & ERR_RAIN_FILE_OPEN = 72, ERR_RAIN_FILE_DATA = 73, &
-         & ERR_RAIN_FILE_SEQUENCE = 74, ERR_RAIN_FILE_FORMAT = 75, &
-         & ERR_RAIN_FILE_GAGE = 76, ERR_RUNOFF_FILE_OPEN = 77, &
-         & ERR_RUNOFF_FILE_FORMAT = 78, ERR_RUNOFF_FILE_END = 79
+         ERR_TIMESTEP = 4, ERR_SUBCATCH_OUTLET = 5, ERR_AQUIFER_PARAMS = 6, &
+         ERR_GROUND_ELEV = 7, ERR_LENGTH = 8, ERR_ELEV_DROP = 9, &
+         ERR_ROUGHNESS = 10, ERR_BARRELS = 11, ERR_SLOPE = 12, ERR_NO_XSECT = 13, &
+         ERR_XSECT = 14, ERR_NO_CURVE = 15, ERR_LOOP = 16, ERR_MULTI_OUTLET = 17, &
+         ERR_MULTI_DUMMY_LINK = 18, ERR_DIVIDER = 19, ERR_DIVIDER_LINK = 20, &
+         ERR_WEIR_DIVIDER = 21, ERR_NODE_DEPTH = 22, ERR_REGULATOR = 23, &
+         ERR_OUTFALL = 24, ERR_REGULATOR_SHAPE = 25, ERR_NO_OUTLETS = 26, &
+         ERR_UNITHYD_TIMES = 27, ERR_UNITHYD_RATIOS = 28, ERR_RDII_AREA = 29, &
+         ERR_RAIN_FILE_CONFLICT = 30, ERR_RAIN_GAGE_FORMAT = 31, &
+         ERR_RAIN_GAGE_TSERIES = 32, ERR_RAIN_GAGE_INTERVAL = 33, &
+         ERR_CYCLIC_TREATMENT = 34, ERR_CURVE_SEQUENCE = 35, &
+         ERR_TIMESERIES_SEQUENCE = 36, ERR_SNOWMELT_PARAMS = 37, &
+         ERR_SNOWPACK_PARAMS = 38, ERR_LID_TYPE = 39, ERR_LID_LAYER = 40, &
+         ERR_LID_PARAMS = 41, ERR_SUBCATCH_LID = 42, ERR_LID_AREAS = 43, &
+         ERR_LID_CAPTURE_AREA = 44, ERR_START_DATE = 45, ERR_REPORT_DATE = 46, &
+         ERR_REPORT_STEP = 47, ERR_INPUT = 48, ERR_LINE_LENGTH = 49, &
+         ERR_ITEMS = 50, ERR_KEYWORD = 51, ERR_DUP_NAME = 52, ERR_NAME = 53, &
+         ERR_NUMBER = 54, ERR_DATETIME = 55, ERR_RULE = 56, &
+         ERR_TRANSECT_UNKNOWN = 57, ERR_TRANSECT_SEQUENCE = 58, &
+         ERR_TRANSECT_TOO_FEW = 59, ERR_TRANSECT_TOO_MANY = 60, &
+         ERR_TRANSECT_MANNING = 61, ERR_TRANSECT_OVERBANK = 62, &
+         ERR_TRANSECT_NO_DEPTH = 63, ERR_TREATMENT_EXPR = 64, ERR_FILE_NAME = 65, &
+         ERR_INP_FILE = 66, ERR_RPT_FILE = 67, ERR_OUT_FILE = 68, &
+         ERR_OUT_WRITE = 69, ERR_OUT_READ = 70, ERR_RAIN_FILE_SCRATCH = 71, &
+         ERR_RAIN_FILE_OPEN = 72, ERR_RAIN_FILE_DATA = 73, &
+         ERR_RAIN_FILE_SEQUENCE = 74, ERR_RAIN_FILE_FORMAT = 75, &
+         ERR_RAIN_FILE_GAGE = 76, ERR_RUNOFF_FILE_OPEN = 77, &
+         ERR_RUNOFF_FILE_FORMAT = 78, ERR_RUNOFF_FILE_END = 79
    INTEGER, PARAMETER :: ERR_RUNOFF_FILE_READ = 80, ERR_HOTSTART_FILE_NAMES = 81, &
-         & ERR_HOTSTART_FILE_OPEN = 82, ERR_HOTSTART_FILE_FORMAT = 83, &
-         & ERR_HOTSTART_FILE_READ = 84, ERR_NO_CLIMATE_FILE = 85, &
-         & ERR_CLIMATE_FILE_OPEN = 86, ERR_CLIMATE_FILE_READ = 87, &
-         & ERR_CLIMATE_END_OF_FILE = 88, ERR_RDII_FILE_SCRATCH = 89, &
-         & ERR_RDII_FILE_OPEN = 90, ERR_RDII_FILE_FORMAT = 91, &
-         & ERR_ROUTING_FILE_OPEN = 92, ERR_ROUTING_FILE_FORMAT = 93, &
-         & ERR_ROUTING_FILE_NOMATCH = 94, ERR_ROUTING_FILE_NAMES = 95, &
-         & ERR_TABLE_FILE_OPEN = 96, ERR_TABLE_FILE_READ = 97, ERR_SYSTEM = 98, &
-         & ERR_NOT_CLOSED = 99, ERR_NOT_OPEN = 100, ERR_FILE_SIZE = 101, &
-         & MAXERRMSG = 102
+         ERR_HOTSTART_FILE_OPEN = 82, ERR_HOTSTART_FILE_FORMAT = 83, &
+         ERR_HOTSTART_FILE_READ = 84, ERR_NO_CLIMATE_FILE = 85, &
+         ERR_CLIMATE_FILE_OPEN = 86, ERR_CLIMATE_FILE_READ = 87, &
+         ERR_CLIMATE_END_OF_FILE = 88, ERR_RDII_FILE_SCRATCH = 89, &
+         ERR_RDII_FILE_OPEN = 90, ERR_RDII_FILE_FORMAT = 91, &
+         ERR_ROUTING_FILE_OPEN = 92, ERR_ROUTING_FILE_FORMAT = 93, &
+         ERR_ROUTING_FILE_NOMATCH = 94, ERR_ROUTING_FILE_NAMES = 95, &
+         ERR_TABLE_FILE_OPEN = 96, ERR_TABLE_FILE_READ = 97, ERR_SYSTEM = 98, &
+         ERR_NOT_CLOSED = 99, ERR_NOT_OPEN = 100, ERR_FILE_SIZE = 101, &
+         MAXERRMSG = 102
    CHARACTER(*), PARAMETER :: ERR101 = "ERROR 101: memory allocation error.", &
-         &ERR103 = "ERROR 103: cannot solve KW equations for Link %s.", &
-         & ERR105 = "ERROR 105: cannot open ODE solver.", &
-         &ERR107 = "ERROR 107: cannot compute a valid time step.", &
-         &ERR108 = "ERROR 108: ambiguous outlet ID name for Subcatchment %s.", &
-         & ERR109 = "ERROR 109: invalid parameter values for Aquifer %s.", &
-         & ERR110 = &
-         &"ERROR 110: ground elevation is below water table for Subcatchment %s." &
-         & , ERR111 = "ERROR 111: invalid length for Conduit %s.", &
-         &ERR112 = "ERROR 112: elevation drop exceeds length for Conduit %s.", &
-         & ERR113 = "ERROR 113: invalid roughness for Conduit %s.", &
-         &ERR114 = "ERROR 114: invalid number of barrels for Conduit %s.", &
-         & ERR115 = "ERROR 115: adverse slope for Conduit %s.", &
-         &ERR117 = "ERROR 117: no cross section defined for Link %s.", &
-         &ERR119 = "ERROR 119: invalid cross section for Link %s.", ERR121 = &
-         &"ERROR 121: missing or invalid pump curve assigned to Pump %s.", &
-         & ERR131 = &
-         &"ERROR 131: the following links form cyclic loops in the drainage system:" &
-         & , ERR133 = "ERROR 133: Node %s has more than one outlet link.", &
-         &ERR134 = "ERROR 134: Node %s has illegal DUMMY link connections.", &
-         & ERR135 = "ERROR 135: Divider %s does not have two outlet links.", &
-         &ERR136 = "ERROR 136: Divider %s has invalid diversion link.", &
-         &ERR137 = "ERROR 137: Weir Divider %s has invalid parameters.", ERR138 = &
-         &"ERROR 138: Node %s has initial depth greater than maximum depth.", &
-         & ERR139 = "ERROR 139: Regulator %s is the outlet of a non-storage node.", &
-         & ERR141 = &
-         &"ERROR 141: Outfall %s has more than 1 inlet link or an outlet link.", &
-         & ERR143 = "ERROR 143: Regulator %s has invalid cross-section shape.", &
-         & ERR145 = "ERROR 145: Drainage system has no acceptable outlet nodes.", &
-         & ERR151 = "ERROR 151: a Unit Hydrograph in set %s has invalid time base.", &
-         & ERR153 = &
-         &"ERROR 153: a Unit Hydrograph in set %s has invalid response ratios.", &
-         & ERR155 = "ERROR 155: invalid sewer area for RDII at node %s.", &
-         &ERR156 = "ERROR 156: inconsistent data file name for Rain Gage %s.", &
-         & ERR157 = "ERROR 157: inconsistent rainfall format for Rain Gage %s.", &
-         & ERR158 = &
-         &"ERROR 158: time series for Rain Gage %s is also used by another object.", &
-         & ERR159 = &
-         &"ERROR 159: recording interval greater than time series interval for Rain" &
-         & // " Gage %s.", &
-         &ERR161 = "ERROR 161: cyclic dependency in treatment functions at node %s." &
-         & , ERR171 = "ERROR 171: Curve %s has invalid or out of sequence data.", &
-         & ERR173 = "ERROR 173: Time Series %s has its data out of sequence.", &
-         & ERR181 = "ERROR 181: invalid Snow Melt Climatology parameters.", &
-         &ERR182 = "ERROR 182: invalid parameters for Snow Pack %s.", &
-         &ERR183 = "ERROR 183: no type specified for LID %s.", &
-         &ERR184 = "ERROR 184: missing layer for LID %s.", &
-         &ERR185 = "ERROR 185: invalid parameter value for LID %s.", ERR186 = &
-         &"ERROR 186: invalid parameter value for LID placed in Subcatchment %s.", &
-         & ERR187 = "ERROR 187: LID area exceeds total area for Subcatchment %s.", &
-         & ERR188 = "ERROR 188: LID capture area exceeds total impervious area for" // &
-         &" Subcatchment %s.", &
-         &ERR191 = "ERROR 191: simulation start date comes after ending date.", &
-         & ERR193 = "ERROR 193: report start date comes after ending date.", ERR195 = &
-         &"ERROR 195: reporting time step or duration is less than routing time step." &
-         & , ERR200 = "ERROR 200: one or more errors in input file.", &
-         &ERR201 = "ERROR 201: too many characters in input line ", &
-         &ERR203 = "ERROR 203: too few items ", &
-         &ERR205 = "ERROR 205: invalid keyword %s ", &
-         &ERR207 = "ERROR 207: duplicate ID name %s ", &
-         &ERR209 = "ERROR 209: undefined object %s ", &
-         &ERR211 = "ERROR 211: invalid number %s ", &
-         &ERR213 = "ERROR 213: invalid date/time %s ", &
-         &ERR217 = "ERROR 217: control rule clause out of sequence ", &
-         &ERR219 = "ERROR 219: data provided for unidentified transect ", &
-         &ERR221 = "ERROR 221: transect station out of sequence ", &
-         &ERR223 = "ERROR 223: Transect %s has too few stations.", &
-         &ERR225 = "ERROR 225: Transect %s has too many stations.", &
-         &ERR227 = "ERROR 227: Transect %s has no Mannings N.", &
-         &ERR229 = "ERROR 229: Transect %s has invalid overbank locations.", &
-         &ERR231 = "ERROR 231: Transect %s has no depth.", &
-         &ERR233 = "ERROR 233: invalid treatment function expression ", &
-         &ERR301 = "ERROR 301: files share same names.", &
-         &ERR303 = "ERROR 303: cannot open input file.", &
-         &ERR305 = "ERROR 305: cannot open report file.", &
-         &ERR307 = "ERROR 307: cannot open binary results file.", &
-         &ERR309 = "ERROR 309: error writing to binary results file.", &
-         &ERR311 = "ERROR 311: error reading from binary results file.", &
-         &ERR313 = "ERROR 313: cannot open scratch rainfall interface file.", &
-         &ERR315 = "ERROR 315: cannot open rainfall interface file %s.", &
-         &ERR317 = "ERROR 317: cannot open rainfall data file %s.", &
-         &ERR318 = "ERROR 318: date out of sequence in rainfall data file %s.", &
-         & ERR319 = "ERROR 319: invalid format for rainfall interface file.", &
-         &ERR321 = "ERROR 321: no data in rainfall interface file for gage %s.", &
-         & ERR323 = "ERROR 323: cannot open runoff interface file %s.", &
-         &ERR325 = "ERROR 325: incompatible data found in runoff interface file.", &
-         & ERR327 = &
-         &"ERROR 327: attempting to read beyond end of runoff interface file.", &
-         & ERR329 = "ERROR 329: error in reading from runoff interface file."
+         ERR103 = "ERROR 103: cannot solve KW equations for Link %s.", &
+         ERR105 = "ERROR 105: cannot open ODE solver.", &
+         ERR107 = "ERROR 107: cannot compute a valid time step.", &
+         ERR108 = "ERROR 108: ambiguous outlet ID name for Subcatchment %s.", &
+         ERR109 = "ERROR 109: invalid parameter values for Aquifer %s.", &
+         ERR110 = &
+         "ERROR 110: ground elevation is below water table for Subcatchment %s." &
+         , ERR111 = "ERROR 111: invalid length for Conduit %s.", &
+         ERR112 = "ERROR 112: elevation drop exceeds length for Conduit %s.", &
+         ERR113 = "ERROR 113: invalid roughness for Conduit %s.", &
+         ERR114 = "ERROR 114: invalid number of barrels for Conduit %s.", &
+         ERR115 = "ERROR 115: adverse slope for Conduit %s.", &
+         ERR117 = "ERROR 117: no cross section defined for Link %s.", &
+         ERR119 = "ERROR 119: invalid cross section for Link %s.", ERR121 = &
+         "ERROR 121: missing or invalid pump curve assigned to Pump %s.", &
+         ERR131 = &
+         "ERROR 131: the following links form cyclic loops in the drainage system:" &
+         , ERR133 = "ERROR 133: Node %s has more than one outlet link.", &
+         ERR134 = "ERROR 134: Node %s has illegal DUMMY link connections.", &
+         ERR135 = "ERROR 135: Divider %s does not have two outlet links.", &
+         ERR136 = "ERROR 136: Divider %s has invalid diversion link.", &
+         ERR137 = "ERROR 137: Weir Divider %s has invalid parameters.", ERR138 = &
+         "ERROR 138: Node %s has initial depth greater than maximum depth.", &
+         ERR139 = "ERROR 139: Regulator %s is the outlet of a non-storage node.", &
+         ERR141 = &
+         "ERROR 141: Outfall %s has more than 1 inlet link or an outlet link.", &
+         ERR143 = "ERROR 143: Regulator %s has invalid cross-section shape.", &
+         ERR145 = "ERROR 145: Drainage system has no acceptable outlet nodes.", &
+         ERR151 = "ERROR 151: a Unit Hydrograph in set %s has invalid time base.", &
+         ERR153 = &
+         "ERROR 153: a Unit Hydrograph in set %s has invalid response ratios.", &
+         ERR155 = "ERROR 155: invalid sewer area for RDII at node %s.", &
+         ERR156 = "ERROR 156: inconsistent data file name for Rain Gage %s.", &
+         ERR157 = "ERROR 157: inconsistent rainfall format for Rain Gage %s.", &
+         ERR158 = &
+         "ERROR 158: time series for Rain Gage %s is also used by another object.", &
+         ERR159 = &
+         "ERROR 159: recording interval greater than time series interval for Rain" &
+         // " Gage %s.", &
+         ERR161 = "ERROR 161: cyclic dependency in treatment functions at node %s." &
+         , ERR171 = "ERROR 171: Curve %s has invalid or out of sequence data.", &
+         ERR173 = "ERROR 173: Time Series %s has its data out of sequence.", &
+         ERR181 = "ERROR 181: invalid Snow Melt Climatology parameters.", &
+         ERR182 = "ERROR 182: invalid parameters for Snow Pack %s.", &
+         ERR183 = "ERROR 183: no type specified for LID %s.", &
+         ERR184 = "ERROR 184: missing layer for LID %s.", &
+         ERR185 = "ERROR 185: invalid parameter value for LID %s.", ERR186 = &
+         "ERROR 186: invalid parameter value for LID placed in Subcatchment %s.", &
+         ERR187 = "ERROR 187: LID area exceeds total area for Subcatchment %s.", &
+         ERR188 = "ERROR 188: LID capture area exceeds total impervious area for" // &
+         " Subcatchment %s.", &
+         ERR191 = "ERROR 191: simulation start date comes after ending date.", &
+         ERR193 = "ERROR 193: report start date comes after ending date.", ERR195 = &
+         "ERROR 195: reporting time step or duration is less than routing time step." &
+         , ERR200 = "ERROR 200: one or more errors in input file.", &
+         ERR201 = "ERROR 201: too many characters in input line ", &
+         ERR203 = "ERROR 203: too few items ", &
+         ERR205 = "ERROR 205: invalid keyword %s ", &
+         ERR207 = "ERROR 207: duplicate ID name %s ", &
+         ERR209 = "ERROR 209: undefined object %s ", &
+         ERR211 = "ERROR 211: invalid number %s ", &
+         ERR213 = "ERROR 213: invalid date/time %s ", &
+         ERR217 = "ERROR 217: control rule clause out of sequence ", &
+         ERR219 = "ERROR 219: data provided for unidentified transect ", &
+         ERR221 = "ERROR 221: transect station out of sequence ", &
+         ERR223 = "ERROR 223: Transect %s has too few stations.", &
+         ERR225 = "ERROR 225: Transect %s has too many stations.", &
+         ERR227 = "ERROR 227: Transect %s has no Mannings N.", &
+         ERR229 = "ERROR 229: Transect %s has invalid overbank locations.", &
+         ERR231 = "ERROR 231: Transect %s has no depth.", &
+         ERR233 = "ERROR 233: invalid treatment function expression ", &
+         ERR301 = "ERROR 301: files share same names.", &
+         ERR303 = "ERROR 303: cannot open input file.", &
+         ERR305 = "ERROR 305: cannot open report file.", &
+         ERR307 = "ERROR 307: cannot open binary results file.", &
+         ERR309 = "ERROR 309: error writing to binary results file.", &
+         ERR311 = "ERROR 311: error reading from binary results file.", &
+         ERR313 = "ERROR 313: cannot open scratch rainfall interface file.", &
+         ERR315 = "ERROR 315: cannot open rainfall interface file %s.", &
+         ERR317 = "ERROR 317: cannot open rainfall data file %s.", &
+         ERR318 = "ERROR 318: date out of sequence in rainfall data file %s.", &
+         ERR319 = "ERROR 319: invalid format for rainfall interface file.", &
+         ERR321 = "ERROR 321: no data in rainfall interface file for gage %s.", &
+         ERR323 = "ERROR 323: cannot open runoff interface file %s.", &
+         ERR325 = "ERROR 325: incompatible data found in runoff interface file.", &
+         ERR327 = &
+         "ERROR 327: attempting to read beyond end of runoff interface file.", &
+         ERR329 = "ERROR 329: error in reading from runoff interface file."
    CHARACTER(*), PARAMETER :: ERR330 = "ERROR 330: hotstart interface files have same names.", &
-         & ERR331 = "ERROR 331: cannot open hotstart interface file %s.", &
-         & ERR333 = &
-         &"ERROR 333: incompatible data found in hotstart interface file.", &
-         & ERR335 = "ERROR 335: error in reading from hotstart interface file." &
-         & , ERR336 = &
-         &"ERROR 336: no climate file specified for evaporation and/or wind speed." &
-         & , ERR337 = "ERROR 337: cannot open climate file %s.", &
-         &ERR338 = "ERROR 338: error in reading from climate file %s.", &
-         &ERR339 = "ERROR 339: attempt to read beyond end of climate file %s.", &
-         & ERR341 = "ERROR 341: cannot open scratch RDII interface file.", &
-         &ERR343 = "ERROR 343: cannot open RDII interface file %s.", &
-         &ERR345 = "ERROR 345: invalid format for RDII interface file.", &
-         &ERR351 = "ERROR 351: cannot open routing interface file %s.", &
-         &ERR353 = "ERROR 353: invalid format for routing interface file %s.", &
-         & ERR355 = "ERROR 355: mis-matched names in routing interface file %s.", &
-         & ERR357 = &
-         &"ERROR 357: inflows and outflows interface files have same name.", &
-         & ERR361 = &
-         &"ERROR 361: could not open external file used for Time Series %s.", &
-         & ERR363 = &
-         &"ERROR 363: invalid data in external file used for Time Series %s.", &
-         & ERR401 = "ERROR 401: general system error.", ERR402 = &
-         &"ERROR 402: cannot open new project while current project still open.", &
-         & ERR403 = "ERROR 403: project not open or last run not ended.", ERR405 = &
-         &"ERROR 405: amount of output produced will exceed maximum file size; either reduce Ending Da&
-         &te or increase Reporting Time Step."
+         ERR331 = "ERROR 331: cannot open hotstart interface file %s.", &
+         ERR333 = &
+         "ERROR 333: incompatible data found in hotstart interface file.", &
+         ERR335 = "ERROR 335: error in reading from hotstart interface file." &
+         , ERR336 = &
+         "ERROR 336: no climate file specified for evaporation and/or wind speed." &
+         , ERR337 = "ERROR 337: cannot open climate file %s.", &
+         ERR338 = "ERROR 338: error in reading from climate file %s.", &
+         ERR339 = "ERROR 339: attempt to read beyond end of climate file %s.", &
+         ERR341 = "ERROR 341: cannot open scratch RDII interface file.", &
+         ERR343 = "ERROR 343: cannot open RDII interface file %s.", &
+         ERR345 = "ERROR 345: invalid format for RDII interface file.", &
+         ERR351 = "ERROR 351: cannot open routing interface file %s.", &
+         ERR353 = "ERROR 353: invalid format for routing interface file %s.", &
+         ERR355 = "ERROR 355: mis-matched names in routing interface file %s.", &
+         ERR357 = &
+         "ERROR 357: inflows and outflows interface files have same name.", &
+         ERR361 = &
+         "ERROR 361: could not open external file used for Time Series %s.", &
+         ERR363 = &
+         "ERROR 363: invalid data in external file used for Time Series %s.", &
+         ERR401 = "ERROR 401: general system error.", ERR402 = &
+         "ERROR 402: cannot open new project while current project still open.", &
+         ERR403 = "ERROR 403: project not open or last run not ended.", ERR405 = &
+         "ERROR 405: amount of output produced will exceed maximum file size; either reduce Ending Da&
+         te or increase Reporting Time Step."
    !
    ! Local variable declarations
    !
    INTEGER, DIMENSION(102) :: errorcodes = [0, 101, 103, 105, 107, 108, 109, 110, 111, 112, 113, &
-         & 114, 115, 117, 119, 121, 131, 133, 134, 135, 136, 137, 138, 139, &
-         & 141, 143, 145, 151, 153, 155, 156, 157, 158, 159, 161, 171, 173, &
-         & 181, 182, 183, 184, 185, 186, 187, 188, 191, 193, 195, 200, 201, &
-         & 203, 205, 207, 209, 211, 213, 217, 219, 221, 223, 225, 227, 229, &
-         & 231, 233, 301, 303, 305, 307, 309, 311, 313, 315, 317, 318, 319, &
-         & 321, 323, 325, 327, 329, 330, 331, 333, 335, 336, 337, 338, 339, &
-         & 341, 343, 345, 351, 353, 355, 357, 361, 363, 401, 402, 403, 405]
+         114, 115, 117, 119, 121, 131, 133, 134, 135, 136, 137, 138, 139, &
+         141, 143, 145, 151, 153, 155, 156, 157, 158, 159, 161, 171, 173, &
+         181, 182, 183, 184, 185, 186, 187, 188, 191, 193, 195, 200, 201, &
+         203, 205, 207, 209, 211, 213, 217, 219, 221, 223, 225, 227, 229, &
+         231, 233, 301, 303, 305, 307, 309, 311, 313, 315, 317, 318, 319, &
+         321, 323, 325, 327, 329, 330, 331, 333, 335, 336, 337, 338, 339, &
+         341, 343, 345, 351, 353, 355, 357, 361, 363, 401, 402, 403, 405]
    CHARACTER(256) :: errstring
    !
    ! End of declarations

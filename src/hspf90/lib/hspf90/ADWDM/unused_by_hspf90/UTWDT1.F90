@@ -41,7 +41,7 @@ FUNCTION wstgcl(Stmin, Stsec, Tunits, Tstep, Nov)
 
    IF (Stmin < 0 .OR. Stmin > 60 .OR. Stsec < 0 .OR. Stsec > 60 .OR. Tunits < 0 .OR. Tunits > 7 &
          .OR. &
-         & Tstep < 0 .OR. Tstep > 63 .OR. Nov <= 0 .OR. Nov > 1023) THEN
+         Tstep < 0 .OR. Tstep > 63 .OR. Nov <= 0 .OR. Nov > 1023) THEN
       !     bad parameter, cant make group info control word
       gcw = 0
    ELSE

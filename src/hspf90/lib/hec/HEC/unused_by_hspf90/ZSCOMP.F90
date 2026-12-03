@@ -33,7 +33,7 @@ SUBROUTINE zscomp(Icomp, Base, Lbase, Lhigh, Npre)
 
    IF (MLevel >= 9) WRITE(MUnit, 99001) Icomp, Base, Lbase, Lhigh, Npre
    99001 FORMAT(t11, "-----DSS---DEBUG:  Enter ZSCOMP", /, t11, "COMP:", i5, ",  BASEV:", f8.2, &
-         &",  LBASEV:", l2, /t11, "LDHIGH:", l2, ",  NPREC:", i4)
+         ",  LBASEV:", l2, /t11, "LDHIGH:", l2, ",  NPREC:", i4)
 
    JComp = Icomp
    BAsev = Base

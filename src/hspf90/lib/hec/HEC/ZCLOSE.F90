@@ -3,9 +3,19 @@
 SUBROUTINE zclose(Ifltab)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_word_state, ONLY: IWord
-   USE hec_zdsskz_state
-   USE hec_zdssbz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kunit, &
+         knrecs, &
+         kfsize, &
+         kdead, &
+         kbnsiz, &
+         key3, &
+         khused, &
+         khandl
+   USE hec_zdssbz_state, ONLY: mxbuff, &
+         jbunit, &
+         lockbf
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -82,11 +92,11 @@ SUBROUTINE zclose(Ifltab)
    END IF
 
    IF (MLevel >= 1) WRITE(MUnit, 99002) iunit, cscrat(1:nname), pointu, Ifltab(KNrecs), bytesk, &
-         & deads
+         deads
    99002 FORMAT(t5, "-----DSS---ZCLOSE Unit:", i4, ",   File: ", a, /, t16, &
          "Pointer Utilization:", &
-         & f6.2, /, t16, "Number of Records:", i7, /, t16, "File Size:", f9.1, 2X, "Kbytes", /, &
-         & t16, "Percent Inactive: ", f5.1)
+         f6.2, /, t16, "Number of Records:", i7, /, t16, "File Size:", f9.1, 2X, "Kbytes", /, &
+         t16, "Percent Inactive: ", f5.1)
 
    !     Close the file
    CLOSE(UNIT = iunit)

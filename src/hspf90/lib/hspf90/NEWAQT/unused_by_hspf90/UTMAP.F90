@@ -1,8 +1,8 @@
 !
 
 SUBROUTINE mapini(Cnmaps, Cmapde, Cmapbr, Cintac, Cmpnmf, Cmpnmc, Csfcol, Cufcol, Csbcol, Cubcol, &
-      & Cbackc, Cmpnms, Crlat, Crlng, Clsize, Ccurma, Cbasna, Clegfl, Cbasey, Cbasex, &
-      & Clgsiz, Clegco, Ccmsid)
+      Cbackc, Cmpnms, Crlat, Crlng, Clsize, Ccurma, Cbasna, Clegfl, Cbasey, Cbasex, &
+      Clgsiz, Clegco, Ccmsid)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
@@ -109,8 +109,8 @@ END SUBROUTINE mapini
 
 
 SUBROUTINE mapget(Pmxmap, Cnmaps, Cmapde, Cmapbr, Cintac, Cmpnmf, Cmpnmc, Csfcol, Cufcol, Csbcol, &
-      & Cubcol, Cbackc, Cmpnms, Crlat, Crlng, Clsize, Ccurma, Cbasna, Clegfl, Cbasey, &
-      & Cbasex, Clgsiz, Clegco, Ccmsid)
+      Cubcol, Cbackc, Cmpnms, Crlat, Crlng, Clsize, Ccurma, Cbasna, Clegfl, Cbasey, &
+      Cbasex, Clgsiz, Clegco, Ccmsid)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
@@ -219,7 +219,7 @@ END SUBROUTINE mapget
 
 
 SUBROUTINE mapput(Imap, Cmpnmf, Cmpnmc, Cmpnms, Crlat1, Crlat2, Crlng1, Crlng2, Cbasna, Clegfl, &
-      & Cbasey, Cbasex, Clgsiz, Clegco, Ccmsid)
+      Cbasey, Cbasex, Clgsiz, Clegco, Ccmsid)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAP.INC'
    !
@@ -1169,7 +1169,7 @@ SUBROUTINE calll1(X, Y, Dlat, Dlon)
    ! Local variable declarations
    !
    REAL(KIND=REAL64) :: a, b, p, phi, phi0, q, q0, q1, q2, rphi, slp1, sup1, t, temp, temp0, temp1,&
-         & temp11, temp2, temp22, theta, xm1, xm2
+         temp11, temp2, temp22, theta, xm1, xm2
    REAL(KIND=REAL64), SAVE :: aa, c, clon, e2, eccen, p0, xn
    INTEGER :: i
    INTEGER, SAVE :: init

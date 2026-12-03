@@ -99,7 +99,7 @@ SUBROUTINE pduran(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " ", 132("+"), /, &
             " PROCESSING INPUT FOR DURATION ANALYSIS OPERATION NO. ", i5, &
-            &"   TIME INTERVAL= ", i5, " MINS")
+            "   TIME INTERVAL= ", i5, " MINS")
    END IF
 
    !     incorporate information from global and opn sequence blocks
@@ -283,7 +283,7 @@ SUBROUTINE duranl(Stivl, Width, Fstcal, Lstcal)
    !  + + + LOCAL VARIABLES + + +
    CHARACTER(6) :: dumnam, tsnam
    INTEGER :: finfg, flgval, idelt, idum1, idum2, idum3, idum4, idum5, idum6, idum7, lcgtlt, &
-         & mxdur, mxlc, mxlev, reqfg, stafg
+         mxdur, mxlc, mxlev, reqfg, stafg
    REAL, DIMENSION(10, 22) :: frevng, frevps
    REAL, DIMENSION(10) :: frevnw
    REAL :: value
@@ -316,12 +316,12 @@ SUBROUTINE duranl(Stivl, Width, Fstcal, Lstcal)
       IVl1 = IVl1 + 1
       !       increment time and set time-related flags
       CALL addtim(idelt, NDay, PIvl, PYrend, DAtim, PIvlno, idum1, idum2, idum3, idum4, idum5, &
-            & idum6, idum7)
+            idum6, idum7)
       !THJ        VALUE= PAD(DSFP+IVL1)
       reqfg = 1
       tsnam = "TIMSER"
       CALL hreqts(DSfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, DUrano, tsnam, tssub, dumnam, &
-            & dumnam, dumnam, flgval, value)
+            dumnam, dumnam, flgval, value)
 
       IF ((Fstcal == 1) .AND. (IVl == 1)) THEN
          !         first time of first call
@@ -340,11 +340,11 @@ SUBROUTINE duranl(Stivl, Width, Fstcal, Lstcal)
       END IF
       !       make duration calculations
       CALL durclc(mxlev, M, NLev, mxdur, NDur, mxlc, LCnum, stafg, finfg, LCout, PUnit, PRfg, &
-            & TItle, DElt, DUrano, DAtim, value, DUrat, LEvel, LClev, LCconc, lcgtlt, DAtims, &
-            & DAtime, SEsfg, SEsons, SEsone, CUrpos, CUrneg, LAspos, LAsneg, LGtnw1, LGtpos, &
-            & LGtneg, NUm, SUm, SUmsq, MAx, MInim, FRqnw, SNw, SQnw, FRqpos, SPos, SQpos, &
-            & FRqneg, SNeg, SQneg, LCtiml, LCtsct, LCtsto, MNw, MPos, MNeg, PTnw, PTpos, &
-            & PTneg, PT1nw, PT1pos, PT1neg, frevnw, frevps, frevng, MEan)
+            TItle, DElt, DUrano, DAtim, value, DUrat, LEvel, LClev, LCconc, lcgtlt, DAtims, &
+            DAtime, SEsfg, SEsons, SEsone, CUrpos, CUrneg, LAspos, LAsneg, LGtnw1, LGtpos, &
+            LGtneg, NUm, SUm, SUmsq, MAx, MInim, FRqnw, SNw, SQnw, FRqpos, SPos, SQpos, &
+            FRqneg, SNeg, SQneg, LCtiml, LCtsct, LCtsto, MNw, MPos, MNeg, PTnw, PTpos, &
+            PTneg, PT1nw, PT1pos, PT1neg, frevnw, frevps, frevng, MEan)
 
    END DO
 
@@ -352,11 +352,11 @@ END SUBROUTINE duranl
 
 
 SUBROUTINE durclc(Mxlev, M, Nlev, Mxdur, Ndur, Mxlc, Lcnum, Stafg, Finfg, Lcout, Punit, Prfg, &
-      & Title, Delt, Durano, Datim, Value, Durat, Level, Lclev, Lcconc, Lcgtlt, Datims, &
-      & Datime, Sesfg, Sesons, Sesone, Curpos, Curneg, Laspos, Lasneg, Lgtnw1, Lgtpos, &
-      & Lgtneg, Num, Sum, Sumsq, Max, Minim, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, &
-      & Frqneg, Sneg, Sqneg, Lctiml, Lctsct, Lctsto, Mnw, Mpos, Mneg, Ptnw, Ptpos, &
-      & Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Mean)
+      Title, Delt, Durano, Datim, Value, Durat, Level, Lclev, Lcconc, Lcgtlt, Datims, &
+      Datime, Sesfg, Sesons, Sesone, Curpos, Curneg, Laspos, Lasneg, Lgtnw1, Lgtpos, &
+      Lgtneg, Num, Sum, Sumsq, Max, Minim, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, &
+      Frqneg, Sneg, Sqneg, Lctiml, Lctsct, Lctsto, Mnw, Mpos, Mneg, Ptnw, Ptpos, &
+      Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Mean)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -519,9 +519,9 @@ SUBROUTINE durclc(Mxlev, M, Nlev, Mxdur, Ndur, Mxlc, Lcnum, Stafg, Finfg, Lcout,
 
    !       first time, need to initialize
    IF (Stafg == 1) CALL durini(Mxlev, Mxdur, Mxlc, M, Level, Datim, Lcnum, Sesons, Sesone, Laspos, &
-         & Lasneg, Lgtnw1, Lgtpos, Lgtneg, Frqnw, Snw, Sqnw, Frqpos, Frqneg, &
-         & Spos, Sneg, Sqpos, Sqneg, Num, Sum, Sumsq, Mean, Max, Minim, Sesfg, &
-         & Lclev, Lctiml, Lctsct, Lctsto)
+         Lasneg, Lgtnw1, Lgtpos, Lgtneg, Frqnw, Snw, Sqnw, Frqpos, Frqneg, &
+         Spos, Sneg, Sqpos, Sqneg, Num, Sum, Sumsq, Mean, Max, Minim, Sesfg, &
+         Lclev, Lctiml, Lctsct, Lctsto)
 
    IF (Sesfg < 2) THEN
       !       we are doing a seasonal analysis
@@ -603,10 +603,10 @@ SUBROUTINE durclc(Mxlev, M, Nlev, Mxdur, Ndur, Mxlc, Lcnum, Stafg, Finfg, Lcout,
 
                            jj = Curpos + 1
                            CALL durdmp(jj, Laspos, Mxlev, Lgtpos, Ndur, Durat, Frqpos, Spos, &
-                                 & Sqpos)
+                                 Sqpos)
                            jj = Curneg - 1
                            CALL durdmp(Lasneg, jj, Mxlev, Lgtneg, Ndur, Durat, Frqneg, Sneg, &
-                                 & Sqneg)
+                                 Sqneg)
                            Laspos = Curpos
                            Lasneg = Curneg
 
@@ -661,13 +661,12 @@ SUBROUTINE durclc(Mxlev, M, Nlev, Mxdur, Ndur, Mxlc, Lcnum, Stafg, Finfg, Lcout,
                                           !                     it was, summarize it
                                           CALL exdate(Datim, exdat)
                                           WRITE(Punit, 99001) exdat, lca, Lctsct(lcx, lca), &
-                                                & Lcconc(lcx, lca)
+                                                Lcconc(lcx, lca)
 
                                           !     + + + OUTPUT FORMATS + + +
                                           99001 FORMAT(5X, i4, "/", i2, "/", i2, " ", i2, ":", i2, &
-                                                5X, &
-                                                &"LC CURVE #", i2, 3X, " # INTERVALS ", i5, 3X, &
-                                                &" CONC LEVEL ", g10.4)
+                                                5X, "LC CURVE #", i2, 3X, " # INTERVALS ", i5, &
+                                                3X, " CONC LEVEL ", g10.4)
                                        END IF
                                        Lctsct(lcx, lca) = 0
                                        Lctiml(lcx, lca) = 0
@@ -699,17 +698,17 @@ SUBROUTINE durclc(Mxlev, M, Nlev, Mxdur, Ndur, Mxlc, Lcnum, Stafg, Finfg, Lcout,
       CALL durdmp(i1, M, Mxlev, Lgtneg, Ndur, Durat, Frqneg, Sneg, Sqneg)
       !       compute final results
       CALL durfin(Mxdur, Mxlc, Ndur, Mxlev, Nlev, M, Punit, Prfg, Num, Snw, Spos, Sneg, Level, &
-            & Durat, Title, Delt, Durano, Max, Minim, Lcnum, Lctsto, Datims, Datime, Sesons, &
-            & Sesone, Frqnw, Frqpos, Frqneg, Sqnw, Sqpos, Sqneg, Mean, Sum, Sumsq, Mnw, Mpos, &
-            & Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng)
+            Durat, Title, Delt, Durano, Max, Minim, Lcnum, Lctsto, Datims, Datime, Sesons, &
+            Sesone, Frqnw, Frqpos, Frqneg, Sqnw, Sqpos, Sqneg, Mean, Sum, Sumsq, Mnw, Mpos, &
+            Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng)
    END IF
 
 END SUBROUTINE durclc
 
 
 SUBROUTINE durini(Mxlev, Mxdur, Mxlc, M, Level, Datim, Lcnum, Sesons, Sesone, Laspos, Lasneg, &
-      & Lgtnw1, Lgtpos, Lgtneg, Frqnw, Snw, Sqnw, Frqpos, Frqneg, Spos, Sneg, Sqpos, &
-      & Sqneg, Num, Sum, Sumsq, Mean, Max, Minim, Sesfg, Lclev, Lctiml, Lctsct, Lctsto)
+      Lgtnw1, Lgtpos, Lgtneg, Frqnw, Snw, Sqnw, Frqpos, Frqneg, Spos, Sneg, Sqpos, &
+      Sqneg, Num, Sum, Sumsq, Mean, Max, Minim, Sesfg, Lclev, Lctiml, Lctsct, Lctsto)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -976,9 +975,9 @@ END SUBROUTINE durdmp
 !     4.2(14).2
 
 SUBROUTINE durfin(Mxdur, Mxlc, Ndur, Mxlev, Nlev, M, Punit, Prfg, Num, Snw, Spos, Sneg, Level, &
-      & Durat, Title, Delt, Durano, Max, Minim, Lcnum, Lctsto, Datims, Datime, Sesons, &
-      & Sesone, Frqnw, Frqpos, Frqneg, Sqnw, Sqpos, Sqneg, Mean, Sum, Sumsq, Mnw, Mpos, &
-      & Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng)
+      Durat, Title, Delt, Durano, Max, Minim, Lcnum, Lctsto, Datims, Datime, Sesons, &
+      Sesone, Frqnw, Frqpos, Frqneg, Sqnw, Sqpos, Sqneg, Mean, Sum, Sumsq, Mnw, Mpos, &
+      Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1189,18 +1188,18 @@ SUBROUTINE durfin(Mxdur, Mxlc, Ndur, Mxlev, Nlev, M, Punit, Prfg, Num, Snw, Spos
 
    !       output final results to file
    IF (Punit > 0) CALL durput(Mxdur, Mxlc, Ndur, Mxlev, Nlev, Durano, Title, Punit, Prfg, Level, &
-         & Durat, Delt, Num, Max, Minim, Mean, Sumsq, Lcnum, Lctsto, Ptpos, &
-         & Ptneg, Ptnw, Pt1pos, Pt1neg, Pt1nw, Spos, Sneg, Snw, Frqpos, Frqneg, &
-         & Frqnw, Mpos, Mneg, Mnw, Sqpos, Sqneg, Sqnw, Frevps, Frevng, Frevnw, &
-         & Datims, Datime, Sesons, Sesone)
+         Durat, Delt, Num, Max, Minim, Mean, Sumsq, Lcnum, Lctsto, Ptpos, &
+         Ptneg, Ptnw, Pt1pos, Pt1neg, Pt1nw, Spos, Sneg, Snw, Frqpos, Frqneg, &
+         Frqnw, Mpos, Mneg, Mnw, Sqpos, Sqneg, Sqnw, Frevps, Frevng, Frevnw, &
+         Datims, Datime, Sesons, Sesone)
 
 END SUBROUTINE durfin
 
 
 SUBROUTINE durput(Mxdur, Mxlc, Ndur, Mxlev, Nlev, Durano, Title, Punit, Prfg, Level, Durat, Delt, &
-      & Num, Max, Minim, Mean, Sumsq, Lcnum, Lctsto, Ptpos, Ptneg, Ptnw, Pt1pos, Pt1neg, &
-      & Pt1nw, Spos, Sneg, Snw, Frqpos, Frqneg, Frqnw, Mpos, Mneg, Mnw, Sqpos, Sqneg, &
-      & Sqnw, Frevps, Frevng, Frevnw, Datims, Datime, Sesons, Sesone)
+      Num, Max, Minim, Mean, Sumsq, Lcnum, Lctsto, Ptpos, Ptneg, Ptnw, Pt1pos, Pt1neg, &
+      Pt1nw, Spos, Sneg, Snw, Frqpos, Frqneg, Frqnw, Mpos, Mneg, Mnw, Sqpos, Sqneg, &
+      Sqnw, Frevps, Frevng, Frevnw, Datims, Datime, Sesons, Sesone)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1328,15 +1327,13 @@ SUBROUTINE durput(Mxdur, Mxlc, Ndur, Mxlev, Nlev, Durano, Title, Punit, Prfg, Le
    WRITE(Punit, 99002) Title
    99002 FORMAT(/, " ", 10A4)
    WRITE(Punit, 99003) Datims, Datime
-   99003 FORMAT(/, " Start date: ", i4, 2("/", i2), i3, ":", i2, "  End date: ", i4, 2("/", i2), i3&
-         , &
-         &":", i2)
+   99003 FORMAT(/, " Start date: ", i4, 2("/", i2), i3, ":", i2, "  End date: ", i4, 2("/", i2), &
+         i3, ":", i2)
    CALL exdate(Sesons, Sesons)
    CALL exdate(Sesone, Sesone)
    WRITE(Punit, 99004)(Sesons(i), i = 2, 5), (Sesone(i), i = 2, 5)
    99004 FORMAT(/, " Analysis season starts: ", i2, "/", i2, 1X, i2, ":", i2, "  Ends: ", i2, &
-         "/", &
-         & i2, 1X, i2, ":", i2)
+         "/", i2, 1X, i2, ":", i2)
 
    !     output tables (always basic)
    pid = 1
@@ -1356,11 +1353,11 @@ SUBROUTINE durput(Mxdur, Mxlc, Ndur, Mxlev, Nlev, Durano, Title, Punit, Prfg, Le
                IF (Prfg >= 6) THEN
                   pid = pid + 1
                   CALL durout(Punit, Mxlev, Nlev, Level, Mxdur, Ndur, Durat, Sqpos, Sqneg, Sqnw, &
-                        & pid)
+                        pid)
                   IF (Prfg >= 7) THEN
                      pid = pid + 1
                      CALL durout(Punit, Mxlev, Nlev, Level, Mxdur, Ndur, Durat, Frevps, Frevng, &
-                           & Frevnw, pid)
+                           Frevnw, pid)
                   END IF
                END IF
             END IF
@@ -1394,8 +1391,7 @@ SUBROUTINE durput(Mxdur, Mxlc, Ndur, Mxlev, Nlev, Durano, Title, Punit, Prfg, Le
       !       lethality output
       WRITE(Punit, 99014)
       99014 FORMAT(/, " ", ///, "     LETHAL LEVEL EXCEEDANCE SUMMARY ", //, &
-            "     CURVE NUMBER", &
-            &"   FRACTION EXCEEDED")
+            "     CURVE NUMBER", "   FRACTION EXCEEDED")
       DO i = 1, Lcnum
          dum = Lctsto(i)
          dum = dum / Num
@@ -1463,33 +1459,33 @@ SUBROUTINE durout(Punit, Mxlev, Nlev, Level, Mxdur, Ndur, Durat, Pos, Neg, Nw, P
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT("1", ///, " FRACTION OF TIME EACH LEVEL EQUALED OR EXCEEDED ", &
-            &"WITH DURATION >= THE SPECIFIED DURATIONS", /, &
-            &" FRACTION IS RELATIVE TO TOTAL TIME SPAN")
+            "WITH DURATION >= THE SPECIFIED DURATIONS", /, &
+            " FRACTION IS RELATIVE TO TOTAL TIME SPAN")
    ELSE IF (Pid == 2) THEN
       WRITE(Punit, 99002)
       99002 FORMAT("1", ///, " FRACTION OF TIME SPENT IN EVENTS AT EACH ", &
-            &"LEVEL WITH DURATION >= THE SPECIFIED DURATIONS", /, &
-            &" FRACTION IS RELATIVE TO THE TIME SPENT IN ", "EVENTS AT EACH LEVEL")
+            "LEVEL WITH DURATION >= THE SPECIFIED DURATIONS", /, &
+            " FRACTION IS RELATIVE TO THE TIME SPENT IN ", "EVENTS AT EACH LEVEL")
    ELSE IF (Pid == 3) THEN
       WRITE(Punit, 99003)
       99003 FORMAT("1", ///, " TIME SPENT IN EVENTS AT EACH LEVEL WITH ", &
-            &"DURATION >= THE SPECIFIED DURATIONS")
+            "DURATION >= THE SPECIFIED DURATIONS")
    ELSE IF (Pid == 4) THEN
       WRITE(Punit, 99004)
       99004 FORMAT("1", ///, " NUMBER OF EVENTS AT EACH LEVEL WITH DURATION ", &
-            &">= THE SPECIFIED DURATIONS")
+            ">= THE SPECIFIED DURATIONS")
    ELSE IF (Pid == 5) THEN
       WRITE(Punit, 99005)
       99005 FORMAT("1", ///, " AVERAGE DURATION OF EVENTS AT EACH LEVEL GIVEN ", &
-            &"THAT THE DURATION >= THE SPECIFIED DURATIONS")
+            "THAT THE DURATION >= THE SPECIFIED DURATIONS")
    ELSE IF (Pid == 6) THEN
       WRITE(Punit, 99006)
       99006 FORMAT("1", ///, " STANDARD DEVIATION OF DURATION OF EVENTS AT EACH ", &
-            &"LEVEL GIVEN THAT THE DURATION >= THE SPECIFIED ", "DURATIONS")
+            "LEVEL GIVEN THAT THE DURATION >= THE SPECIFIED ", "DURATIONS")
    ELSE IF (Pid == 7) THEN
       WRITE(Punit, 99007)
       99007 FORMAT("1", ///, " FRACTION OF EVENTS WITH DURATION N WITH RESPECT ", &
-            &"TO THE TOTAL NUMBER OF EXCURSIONS (DURATION 1)", "FOR EACH LEVEL")
+            "TO THE TOTAL NUMBER OF EXCURSIONS (DURATION 1)", "FOR EACH LEVEL")
    END IF
 
    WRITE(Punit, 99008)

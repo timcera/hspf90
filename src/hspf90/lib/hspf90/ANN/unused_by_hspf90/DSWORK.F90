@@ -325,7 +325,7 @@ SUBROUTINE prwmre(Messfl, Wdmsfl, Sclu, Dsnbmx, Dsncnt, Dsnbuf)
    !
    INTEGER, DIMENSION(3) :: cval
    INTEGER :: i, i0, i1, i2, inum, ndsinc, ndsn, nrec, odsend, odsinc, odsn, odsstr, orec, retc, &
-         & sgrp
+         sgrp
    INTEGER, DIMENSION(5) :: ival
    REAL :: rval
    CHARACTER(1), DIMENSION(80) :: tbuff

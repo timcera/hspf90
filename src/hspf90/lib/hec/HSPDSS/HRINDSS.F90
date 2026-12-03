@@ -1,5 +1,5 @@
 SUBROUTINE dssds(Msgfl, Messu, Volno, Gapst, Gapkw1, Syst, Syskw1, Amdkw1, Amdst, Sdatim, Edatim, &
-      & Trflag, Outlev, Maxttb, Ecount, Num, Delt, Unt, Nts, Gapcd, Amdcd, Tabl, Tablr)
+      Trflag, Outlev, Maxttb, Ecount, Num, Delt, Unt, Nts, Gapcd, Amdcd, Tabl, Tablr)
    USE hspf_pathname_state, ONLY: &
          npath, &
          dssdsn, &
@@ -74,7 +74,7 @@ SUBROUTINE dssds(Msgfl, Messu, Volno, Gapst, Gapkw1, Syst, Syskw1, Amdkw1, Amdst
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: sclu, sgrp, i80, i, id, dssfil, i64, i8, bpart(6), epart(6), lpart(6), retcod, i3, &
-         & ptypi, j, i2, i4, blanki, rets, rete, kind
+         ptypi, j, i2, i4, blanki, rets, rete, kind
    REAL :: rdum
    CHARACTER(LEN=1) :: blank1
    CHARACTER(LEN=4) :: stime, etime, obuff, blank4

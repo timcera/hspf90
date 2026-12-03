@@ -5,7 +5,7 @@ SUBROUTINE attach(Iunit, Ckywrd, Cdfalt, Contrl, Cname, Istat)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    INTEGER :: i, ien, itype, jks, jln, jstat, jsub, k, ks, kstat, ksv, nbit, ncntrl, &
-         & ndfalt, nkywrd, nlen, nline, nname
+         ndfalt, nkywrd, nlen, nline, nname
 
    EXTERNAL attcrk, attdcd, attmat, attopn, attsub, chrlnb
    !*** End of declarations
@@ -132,11 +132,11 @@ SUBROUTINE attach(Iunit, Ckywrd, Cdfalt, Contrl, Cname, Istat)
       END DO loop107
       WRITE(istdot, 99003)
       99003 FORMAT(" ** WARNING TO PROGRAMMER **"/ &
-            &" THIS VERSION OF ATTACH ALLOWS ABBREVIATION OF KEYWORDS. THERE"/ &
-            &" COULD BE A COLLISION OF KEYWORDS AND ABBREVIATION OF KEYWORDS"/ &
-            &" IN YOUR CALLS TO ATTACH.  EITHER CHANGE THE KEYWORD OR"/ &
-            &" REARRANGE THE CALLS SO THAT THE SHORTER OF THE CONFLICTING"/ &
-            &" KEYWORDS APPEAR EARLIER.")
+            " THIS VERSION OF ATTACH ALLOWS ABBREVIATION OF KEYWORDS. THERE"/ &
+            " COULD BE A COLLISION OF KEYWORDS AND ABBREVIATION OF KEYWORDS"/ &
+            " IN YOUR CALLS TO ATTACH.  EITHER CHANGE THE KEYWORD OR"/ &
+            " REARRANGE THE CALLS SO THAT THE SHORTER OF THE CONFLICTING"/ &
+            " KEYWORDS APPEAR EARLIER.")
    END IF
 
    100 ksv = ksv + 1
@@ -203,7 +203,7 @@ SUBROUTINE attach(Iunit, Ckywrd, Cdfalt, Contrl, Cname, Istat)
    ldfalt = .FALSE.
 
    300 IF (cnop/="NOP") CALL attopn(Iunit, Ckywrd, Cname, istdin, istdot, cstat, nbit, caccs, &
-         & nlen, ctype, cform, cmode, linac, ldfalt, Istat)
+         nlen, ctype, cform, cmode, linac, ldfalt, Istat)
    GOTO 400
 
    !-----------------------------------------------------------------------
@@ -216,7 +216,7 @@ SUBROUTINE attach(Iunit, Ckywrd, Cdfalt, Contrl, Cname, Istat)
    IF (lques) THEN
       WRITE(istdot, 99007)
       99007 FORMAT(/t5, "* ABREV - SHORTEST ABBREVIATION ALLOWED FOR KEYWORD"/t5, &
-            &"** MAX - MAXIMUM # OF CHARACTERS FOR FILENAME (OR STRING)")
+            "** MAX - MAXIMUM # OF CHARACTERS FOR FILENAME (OR STRING)")
       STOP
    END IF
 

@@ -1,5 +1,30 @@
 SUBROUTINE putdss(Delt, Width, Fstcal)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         deltat, &
+         ltrnfg, &
+         inpstr, &
+         mo, &
+         nrem, &
+         vopadr, &
+         offset, &
+         stkind, &
+         sttran, &
+         inmode, &
+         a, &
+         b, &
+         pvar, &
+         inpdat, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         aggrfg, &
+         ctypi, &
+         ipad, &
+         pad, &
+         scrsiz
    IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
@@ -23,7 +48,7 @@ SUBROUTINE putdss(Delt, Width, Fstcal)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: sclu, dtran, retcod, sgrp, mins, juls, i, i0, ioffst, syear, smonth, nputs, npts, &
-         & nvals, j, place, i1, i8, i80, wid
+         nvals, j, place, i1, i8, i80, wid
    CHARACTER(LEN=1) :: blank
    CHARACTER(LEN=4) :: curtim
    CHARACTER(LEN=8) :: cdtype, cunits
@@ -56,11 +81,11 @@ SUBROUTINE putdss(Delt, Width, Fstcal)
       WRITE(messu, 99004) Delt, deltat, Width, inpstr, inpdat
       99004 FORMAT(3X, "INPAD DELTA TIME=", i6, 3X, "DSS DELTAT TIME=", i6, 3X, "WIDTH=", i12, /, &
             3X, &
-            &"INPAD START TIME (MIN)=", i10, /, 3X, "INPAD START TIME (YR,MO,DY,ETC)=", 6I6)
+            "INPAD START TIME (MIN)=", i10, /, 3X, "INPAD START TIME (YR,MO,DY,ETC)=", 6I6)
       WRITE(messu, 99005) vopadr(1), offset(1), stkind(1), sttran(1), inmode(1), a(1), b(1)
       99005 FORMAT(3X, "VOPADR=", i6, 3X, "OFFSET=", i6, 3X, "STKIND=", i6, /, 3X, "STTRAN=", i6, &
             3X, &
-            &"INMODE=", i6, /, 3X, "A=", e18.6, 6X, "B=", e18.6)
+            "INMODE=", i6, /, 3X, "A=", e18.6, 6X, "B=", e18.6)
    END IF
 
    !     find transformation code
@@ -224,17 +249,17 @@ SUBROUTINE putdss(Delt, Width, Fstcal)
 
             IF (testfg >= 1) THEN
                WRITE(messu, 99007) file, cunits, cdtype, Delt, deltat, nvals, dtran, nrem, &
-                     & pvar(20), curdat, curtim, cpath
+                     pvar(20), curdat, curtim, cpath
                99007 FORMAT(" CALLING DSSPUT", /, "FILE=", i2, " CUNITS-", a8, "- CDTYPE-", a8, &
-                     &"- DELT=", i5, " DELTAT=", i8, " NVALS=", i8, " DTRAN=", i2, /, "NREM=", &
-                     & i8, " AGGVAL=", g12.6, " CURDAT-", a20, "- CURTIM-", a4, "-", /, &
+                     "- DELT=", i5, " DELTAT=", i8, " NVALS=", i8, " DTRAN=", i2, /, "NREM=", &
+                     i8, " AGGVAL=", g12.6, " CURDAT-", a20, "- CURTIM-", a4, "-", /, &
                      "CPATH-", &
-                     & a80, "-")
+                     a80, "-")
             END IF
 
             !           put values from dss file
             CALL dssput(file, cpath, cunits, cdtype, Delt, deltat, curdat, curtim, nvals, dtran, &
-                  & tbuff, nrem, pvar(20), aggrfg, retcod)
+                  tbuff, nrem, pvar(20), aggrfg, retcod)
 
             !           increment time to start of next set of values
             IF ((Delt > deltat) .AND. (stkind(1) * i * Fstcal == 1)) THEN
@@ -265,7 +290,7 @@ END SUBROUTINE putdss
 
 
 SUBROUTINE dssput(File, Cpath, Cunits, Cdtype, Delt, Deltat, Sdate, Stime, Nvals, Dtran, Rval, &
-      & Nrem, Aggval, Aggrfg, Retcod)
+      Nrem, Aggval, Aggrfg, Retcod)
    USE hspf_dss_file_state, ONLY: &
          ifltab
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -505,7 +530,7 @@ SUBROUTINE dssput(File, Cpath, Cunits, Cdtype, Delt, Deltat, Sdate, Stime, Nvals
 
             !       write values
             CALL zsrts(ifltab(1, File), Cpath, lcdate, lctime, tpos, tmpval, Cunits, Cdtype, i0, &
-                  & Retcod)
+                  Retcod)
             EXIT Loop_1_1
          END IF
       END DO Loop_1_1

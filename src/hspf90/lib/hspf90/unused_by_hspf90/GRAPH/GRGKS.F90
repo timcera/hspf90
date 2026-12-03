@@ -344,9 +344,9 @@ SUBROUTINE gstupw(Ic, Imet, Prec, Font, Chxp, Chsp, Bcr, Bcg, Bcb, Rr, Wsid, Ret
    !
    INTEGER, DIMENSION(5), SAVE :: aconid
    INTEGER :: alh, alv, cola, conid, dcunit, err, errind, ierr, iss, istate, l1, ldr, lodr, lx, &
-         & ly, ncoli, npci, vid
+         ly, ncoli, npci, vid
    REAL :: chh, rtmp, rtmz, rxdc, rxmin, rxndc, rxwin, rydc, rymin, ryndc, rywin, winx, winy, x1, &
-         & x2, xrpge, y1, y2, yrpge, zero
+         x2, xrpge, y1, y2, yrpge, zero
    CHARACTER(80), DIMENSION(10) :: datrec, odr
    INTEGER, DIMENSION(13), SAVE :: i1
    INTEGER, DIMENSION(10) :: ia
@@ -355,8 +355,8 @@ SUBROUTINE gstupw(Ic, Imet, Prec, Font, Chxp, Chsp, Bcr, Bcg, Bcb, Rr, Wsid, Ret
    REAL, DIMENSION(1) :: ra
    CHARACTER(80) :: str
    EXTERNAL gacwk, gclrwk, gesc, gopwk, gprec, gqcf, gqchh, gqchsp, gqchxp, gqdsp, gqops, gqtxfp, &
-         & gqwks, gsasf, gschsp, gschxp, gscr, gselnt, gsmksc, gstxal, gstxfp, gsvp, gswkvp, &
-         & gswkwn, gswn
+         gqwks, gsasf, gschsp, gschxp, gscr, gselnt, gsmksc, gstxal, gstxfp, gsvp, gswkvp, &
+         gswkwn, gswn
    !
    ! End of declarations
    !

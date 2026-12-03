@@ -197,11 +197,8 @@ SUBROUTINE wadgva(Messfl, Dptr, Mxlen, Clen, Satval)
 
 END SUBROUTINE wadgva
 
-
 ! SUBROUTINE wadgdf is unused by hspf90 and was moved to 'unused_by_hspf90/WDATM2.F90'
 
-
 ! SUBROUTINE wadgds is unused by hspf90 and was moved to 'unused_by_hspf90/WDATM2.F90'
-
 
 ! SUBROUTINE wadghl is unused by hspf90 and was moved to 'unused_by_hspf90/WDATM2.F90'

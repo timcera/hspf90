@@ -1,9 +1,9 @@
 !
 
 SUBROUTINE prwplt(Wdmsfl, Messfl, Concur, Connam, Nloc, Lcstat, Lcname, Nsen, Nsenon, Senact, &
-      & Sennam, Windim, Window, Pltdev, Tu, Ts, Sdate, Edate, Dtran, Qflag, Arhlog, &
-      & Which, Dtype, Clab, Yllab, Yrlab, Alab, Titl, Lntyp, Color, Pattrn, Symbol, &
-      & Wipeit)
+      Sennam, Windim, Window, Pltdev, Tu, Ts, Sdate, Edate, Dtran, Qflag, Arhlog, &
+      Which, Dtype, Clab, Yllab, Yrlab, Alab, Titl, Lntyp, Color, Pattrn, Symbol, &
+      Wipeit)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXSEN.INC'
    !
@@ -50,8 +50,8 @@ SUBROUTINE prwplt(Wdmsfl, Messfl, Concur, Connam, Nloc, Lcstat, Lcname, Nsen, Ns
    ! Local variable declarations
    !
    INTEGER :: aloc, cmptyp, cnum, devcod, devfil, dsn, i, i0, i1, i2, i4, i7, ibas, ii, ilen, &
-         & inum, iplt, iret, isen, ival, j, jtmp, k, lincnt, lplt, lsen, lts, ltu, mnltzo, &
-         & mxcrv, npts, pltcnt, pltflg, resp, retcod, saind, salen, sclu, sgrp, tnvar, winact
+         inum, iplt, iret, isen, ival, j, jtmp, k, lincnt, lplt, lsen, lts, ltu, mnltzo, &
+         mxcrv, npts, pltcnt, pltflg, resp, retcod, saind, salen, sclu, sgrp, tnvar, winact
    REAL, DIMENSION(1) :: arpcsc
    CHARACTER(7) :: ccolor, cline, cpatrn, csymbl, tmpstr
    INTEGER, DIMENSION(5, 3, MXSEN) :: cval
@@ -66,8 +66,8 @@ SUBROUTINE prwplt(Wdmsfl, Messfl, Concur, Connam, Nloc, Lcstat, Lcname, Nsen, Ns
    CHARACTER(80) :: xlab
    REAL, DIMENSION(MXBUF) :: yx
    EXTERNAL ggtglv, gpledg, layplt, pdnplt, pltxxx, pmxcnw, prntxi, prntxt, q1edit, q1init, &
-         & qdfdpl, qdtmpl, qgetco, qgeti, qgetib, qgetop, qgetr, qrescx, qresp, qsetco, qseti, &
-         & qsetib, qsetop, qsetr, timdif, tsdsm, tsespc, wdtget, zgtret, zipi, zstcma
+         qdfdpl, qdtmpl, qgetco, qgeti, qgetib, qgetop, qgetr, qrescx, qresp, qsetco, qseti, &
+         qsetib, qsetop, qsetr, timdif, tsdsm, tsespc, wdtget, zgtret, zipi, zstcma
    !
    ! End of declarations
    !
@@ -393,7 +393,7 @@ SUBROUTINE prwplt(Wdmsfl, Messfl, Concur, Connam, Nloc, Lcstat, Lcname, Nsen, Ns
                      WRITE(99, *) "       ", yx(jtmp), yx(jtmp + npts - 1)
                      WRITE(99, *) "       ", Sdate
                      CALL wdtget(Wdmsfl, dsn, lts, Sdate, npts, Dtran, Qflag, ltu, yx(jtmp), &
-                           & retcod)
+                           retcod)
                      WRITE(99, *) "aft data:", retcod
                      WRITE(99, *) "       ", yx(jtmp), yx(jtmp + npts - 1)
                   ELSE
@@ -443,14 +443,14 @@ SUBROUTINE prwplt(Wdmsfl, Messfl, Concur, Connam, Nloc, Lcstat, Lcname, Nsen, Ns
                         !                   not too many points, go ahead
                         !                     need to make sure obs is plotted last
                         IF (Nsenon > 1) CALL layplt(tnvar, npts, mxcrv, MXBUF, Which, yx, Dtype, &
-                              & Lntyp, Color, Pattrn, Symbol, Clab)
+                              Lntyp, Color, Pattrn, Symbol, Clab)
                         mnltzo = 0
                         CALL qdtmpl(winact, Arhlog, mnltzo, arpcsc, tnvar, Which, npts, mxcrv, &
-                              & MXBUF, yx, Sdate, lts, ltu, Dtype, typind, Lntyp, Color, &
-                              & Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl, cmptyp)
+                              MXBUF, yx, Sdate, lts, ltu, Dtype, typind, Lntyp, Color, &
+                              Pattrn, Symbol, Clab, Yllab, Yrlab, Alab, Titl, cmptyp)
                         !                     need to switch back obs and last scenario
                         IF (Nsenon > 1) CALL layplt(tnvar, npts, mxcrv, MXBUF, Which, yx, Dtype, &
-                              & Lntyp, Color, Pattrn, Symbol, Clab)
+                              Lntyp, Color, Pattrn, Symbol, Clab)
                      ELSE
                         !                   number of points exceeds maximum, give warning
                         sgrp = 46
@@ -463,7 +463,7 @@ SUBROUTINE prwplt(Wdmsfl, Messfl, Concur, Connam, Nloc, Lcstat, Lcname, Nsen, Ns
                         xlab = "Percent chance flow exceeded"
                         lplt = 8
                         CALL qdfdpl(lplt, i2, winact, npts, MXBUF, mxcrv, tnvar, typind, Color, &
-                              & Lntyp, Clab, xlab, Yllab, Yrlab, Titl, i1, devcod, cmptyp, yx)
+                              Lntyp, Clab, xlab, Yllab, Yrlab, Titl, i1, devcod, cmptyp, yx)
                      ELSE
                         !                   number of points exceeds maximum, give warning
                         sgrp = 46

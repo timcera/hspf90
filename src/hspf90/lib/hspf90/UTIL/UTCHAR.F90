@@ -235,7 +235,7 @@ END SUBROUTINE chrchr
 
 FUNCTION chrdec(Len, Str)
    USE hspf_numeric_format_functions, ONLY: rnop
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: r0max
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -271,7 +271,7 @@ FUNCTION chrdec(Len, Str)
    !  + + + DATA INITIALIZATIONS + + +
    !                   DOWN OKIND, ACROSS KIND
    DATA chkord/1, 2, 0, 4, 0, 6, 1, 2, 0, 4, 0, 6, 1, 2, 3, 0, 0, 6, 0, 0, 3, 4, 0, 6, 1, 2, 0, 0, &
-         & 0, 6, 0, 0, 0, 0, 0, 0/
+         0, 6, 0, 0, 0, 0, 0, 0/
 
    !  + + + EXTERNALS + + +
    EXTERNAL numini
@@ -401,7 +401,7 @@ END FUNCTION chrdec
 FUNCTION chrdpr(Len, Str)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: d0max
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -441,7 +441,7 @@ FUNCTION chrdpr(Len, Str)
    !  + + + EXTERNALS + + +
    !                   DOWN OKIND, ACROSS KIND
    DATA chkord/1, 2, 0, 4, 0, 6, 1, 2, 0, 4, 0, 6, 1, 2, 3, 0, 0, 6, 0, 0, 3, 4, 0, 6, 1, 2, 0, 0, &
-         & 0, 6, 0, 0, 0, 0, 0, 0/
+         0, 6, 0, 0, 0, 0, 0, 0/
 
    EXTERNAL numini
 
@@ -1055,9 +1055,9 @@ SUBROUTINE datlst(Date, Dstrng, Len, Errcod)
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA mochar/"J", "A", "N", "F", "E", "B", "M", "A", "R", "A", "P", "R", "M", "A", "Y", "J", &
-         & "U", "N", "J", "U", "L", "A", "U", "G", "S", "E", "P", "O", "C", "T", "N", "O", "V", "D"&
+         "U", "N", "J", "U", "L", "A", "U", "G", "S", "E", "P", "O", "C", "T", "N", "O", "V", "D"&
          , &
-         &"E", "C", "E", "R", "R"/
+         "E", "C", "E", "R", "R"/
    DATA blnk/" "/
 
    !  + + + EXTERNALS + + +
@@ -1158,7 +1158,9 @@ SUBROUTINE decchr(Reain, Length, Just, Jlen, Str)
    USE hspf_numeric_format_functions, ONLY: fpart, &
          nzfrac, &
          rnop
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: rprec, &
+         r0min, &
+         rp1min
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1599,7 +1601,9 @@ SUBROUTINE dprchr(Dprin, Length, Just, Jlen, Str)
          REAL64
    USE hspf_numeric_format_functions, ONLY: fpart, &
          nzfrac
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: dprec, &
+         d0min, &
+         dp1min
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3023,6 +3027,5 @@ SUBROUTINE rhtstr(Len, Title)
    END DO Loop_1_1
 
 END SUBROUTINE rhtstr
-
 
 ! SUBROUTINE adcoma is unused by hspf90 and was moved to 'unused_by_hspf90/UTCHAR.F90'

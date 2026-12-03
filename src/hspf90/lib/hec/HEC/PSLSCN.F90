@@ -1,11 +1,24 @@
 SUBROUTINE pslscn(Lresp)
    USE hec_lansi_state, ONLY: &
          LCrt
-   USE hec_pchar_state
-   USE hec_pint_state
-   USE hec_pnums_state
-   USE hec_plflag_state
-   USE hec_pscnch_state
+   USE hec_pchar_state, ONLY: imxmcp, &
+         clbufm, &
+         cline, &
+         ckblin
+   USE hec_pint_state, ONLY: inchr, &
+         imacp, &
+         iscrn, &
+         imxmcp
+   USE hec_pnums_state, ONLY: ikb, &
+         idsp
+   USE hec_plflag_state, ONLY: lmacro, &
+         lfun, &
+         lscn, &
+         lauto, &
+         lvscn, &
+         liscn
+   USE hec_pscnch_state, ONLY: cscn, &
+         ib
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -23,13 +36,13 @@ SUBROUTINE pslscn(Lresp)
    CHARACTER(66), SAVE :: cnm
    CHARACTER(8) :: ctmp
    INTEGER :: i, i901, i901e, i901s, ib19, ib20, ib21, ib22, ib26, ib27, ib28, ib30, icc, ii, im, &
-         & imc, imr, instat, ipc, ipr, ipstat, is, isatt, itmp, itr, j, jatt, jc, jnchr, jr, k, &
-         & katt, ml, mlx, n901, nch, nerror, nl, nlx, nmessy, nprmt
+         imc, imr, instat, ipc, ipr, ipstat, is, isatt, itmp, itr, j, jatt, jc, jnchr, jr, k, &
+         katt, ml, mlx, n901, nch, nerror, nl, nlx, nmessy, nprmt
    LOGICAL :: labbr, labort, latt, lcasey, lend, lflush, lmessy, lshow, ltmp
    LOGICAL, EXTERNAL :: lbtest
    LOGICAL, SAVE :: lfirst
    EXTERNAL anread, chrblk, chrfl, chrlnb, chrwt, pexlin, pnxtln, pscatt, psfscn, upcase, verase, &
-         & verasg, vmovcr, vset, waits
+         verasg, vmovcr, vset, waits
    !
    ! End of declarations
    !

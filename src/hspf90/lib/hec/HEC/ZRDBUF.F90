@@ -1,11 +1,28 @@
 SUBROUTINE zrdbuf(Ifltab, Cpath, Ihbuff, Khbuff, Nhbuff, Idbuff, Kdbuff, Ndbuff, Lend, Iplan, &
-      & Lfound)
+      Lfound)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssiz_state
-   USE hec_zdssnz_state
-   USE hec_zdsslz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         kinpat, &
+         kipath, &
+         kiadat, &
+         kiver, &
+         kiauhe, &
+         krbnpa, &
+         krbhbe, &
+         krbhen, &
+         krbdbe, &
+         krbden, &
+         krbpat
+   USE hec_zdssiz_state, ONLY: info, &
+         nppwrd, &
+         npmwrd
+   USE hec_zdssnz_state, ONLY: ncmw, &
+         ncpw
+   USE hec_zdsslz_state, ONLY: lread
+   USE hec_zdssmz_state, ONLY: l80col, &
+         munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -102,7 +119,7 @@ SUBROUTINE zrdbuf(Ifltab, Cpath, Ihbuff, Khbuff, Nhbuff, Idbuff, Kdbuff, Ndbuff,
          IF ((Iplan/=2) .OR. (MLevel > 4)) THEN
             IF (MLevel >= 2) WRITE(MUnit, 99002) Ifltab(KUnit), Cpath(1:npath)
             99002 FORMAT(" -----DSS--- ZREAD:  Cannot Find Record Specified;", "  Unit:", i3, /, &
-                  &" Pathname: ", a)
+                  " Pathname: ", a)
          END IF
          GOTO 100
       END IF

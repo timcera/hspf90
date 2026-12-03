@@ -63,13 +63,13 @@ SUBROUTINE inwdvx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
    initfg = 1
    !     process as many data sets as are in watstore file
    CALL inwdv1(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, pthnam, only1, initfg, &
-         & dsn)
+         dsn)
 
 END SUBROUTINE inwdvx
 
 
 SUBROUTINE inwdv1(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, pthnam, only1, &
-      & initfg, dsn)
+      initfg, dsn)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    INCLUDE 'CATRIB.INC'
@@ -99,7 +99,7 @@ SUBROUTINE inwdv1(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
    CHARACTER(80) :: record
    CHARACTER(15) :: sta
    EXTERNAL cvwtat, indsop, initax, inrdst, insvts, inwat2, inwat3, inwatz, inwhdr, inwrec, &
-         & inwsta, zipi, zipr
+         inwsta, zipi, zipr
    !
    ! End of declarations
    !
@@ -250,7 +250,7 @@ SUBROUTINE inwdv1(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
          !           get the data set number
          dsn = dsn + dsninc
          CALL indsop(messfl, wdmfl, fe, otfl, lpth, pthnam, dstype, dsstat, cfrm, dsninc, dsn, &
-               & retc)
+               retc)
          !           write (fe,3008) ktrec, new, sta, record
          !             confirm only the first time series
          IF (cfrm == 2) cfrm = 1
@@ -289,7 +289,7 @@ SUBROUTINE inwdv1(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
       !     + + + OUTPUT FORMATS + + +
       99002 FORMAT(/, " Warning:  unexpected or invalid record at", i6, ", kount is", i6, &
             " (inwdvx)", &
-            & /, "          ", a40, /, "          ", a40)
+            /, "          ", a40, /, "          ", a40)
       id = " "
    END IF
    !       write (fe,3010) ktrec, new, sta, record
@@ -327,7 +327,7 @@ SUBROUTINE inwuvx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
    CHARACTER(80) :: record
    CHARACTER(15) :: sta
    EXTERNAL cvwtat, indsop, initax, inrdst, insvts, inwat2, inwatb, inwatz, inwhdr, inwrec, &
-         & inwsta, zipi, zipr
+         inwsta, zipi, zipr
    !
    ! End of declarations
    !
@@ -449,7 +449,7 @@ SUBROUTINE inwuvx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
          !           get the data set number
          dsn = dsn + dsninc
          CALL indsop(messfl, wdmfl, fe, otfl, lpth, pthnam, dstype, dsstat, cfrm, dsninc, dsn, &
-               & retc)
+               retc)
          !             confirm only the first time series
          IF (cfrm == 2) cfrm = 1
          !           fill time-series array with missing value
@@ -483,7 +483,7 @@ SUBROUTINE inwuvx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
       !     + + + OUTPUT FORMATS + + +
       99003 FORMAT(/, " Warning:  unexpected or invalid record at", i6, ", kount is", i6, &
             " (inwuvx)", &
-            & /, "          ", a40, /, "          ", a40)
+            /, "          ", a40, /, "          ", a40)
       id = " "
    END IF
    !       continue processing if end of file not reached
@@ -493,7 +493,7 @@ END SUBROUTINE inwuvx
 
 
 SUBROUTINE inwbcx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dstype, dsninc, lpth, pthnam, &
-      & abndx, abname, dsn)
+      abndx, abname, dsn)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CATRIB.INC'
    INCLUDE 'CIOWDM.INC'
@@ -620,7 +620,7 @@ SUBROUTINE inwbcx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dstype, dsninc,
 
             !     + + + OUTPUT FORMATS + + +
             99001 FORMAT(/, " Warning:  unexpected or invalid record at", i6, ", kount is", i6, &
-                  &" (inwbcx)", /, "          ", a40, /, "          ", a40)
+                  " (inwbcx)", /, "          ", a40, /, "          ", a40)
          END IF
       END IF
 
@@ -629,7 +629,7 @@ SUBROUTINE inwbcx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dstype, dsninc,
          ! Note:  there may be a problem with an invalid record
          dsn = dsn + dsninc
          CALL indsop(messfl, wdmfl, fe, otfl, lpth, pthnam, dstype, dsstat, cfrm, dsninc, dsn, &
-               & retc)
+               retc)
          !           do interactive routine to print status message
          IF (intfg == 1) CALL inrdst(messfl, lpth, pthnam, flagst, sta, dsn)
          !         add the basin characteristics attributes
@@ -655,7 +655,7 @@ END SUBROUTINE inwbcx
 
 
 SUBROUTINE inwpkx(messfl, wdmfl, fe, infl, otfl, lpth, pthnam, dsstat, dscfrm, dstype, calnd, &
-      & dsninc, dsn)
+      dsninc, dsn)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CIOWDM.INC'
    INCLUDE 'CIOWTB.INC'
@@ -687,7 +687,7 @@ SUBROUTINE inwpkx(messfl, wdmfl, fe, infl, otfl, lpth, pthnam, dsstat, dscfrm, d
    CHARACTER(1), DIMENSION(4) :: svtype
    REAL, DIMENSION(mxcl, mxpk) :: trbuff
    EXTERNAL chrchr, indsop, initax, inrdst, insvtb, insvts, intbbf, inwatz, inwhdr, inwrec, &
-         & inwsta, inwtp1, inwtp2, wdbsai, zipi, zipr
+         inwsta, inwtp1, inwtp2, wdbsai, zipi, zipr
    !
    ! End of declarations
    !
@@ -818,7 +818,7 @@ SUBROUTINE inwpkx(messfl, wdmfl, fe, infl, otfl, lpth, pthnam, dsstat, dscfrm, d
          !         get the data set number
          dsn = dsn + dsninc
          CALL indsop(messfl, wdmfl, fe, otfl, lpth, pthnam, dstype, dsstat, cfrm, dsninc, dsn, &
-               & retc)
+               retc)
          !         save tstype
          len = 4
          CALL chrchr(len, acval(17), svtype)
@@ -878,7 +878,7 @@ SUBROUTINE inwpkx(messfl, wdmfl, fe, infl, otfl, lpth, pthnam, dsstat, dscfrm, d
 
          !     + + + OUTPUT FORMATS + + +
          99002 FORMAT(/, " Warning:  unexpected or invalid record at", i6, ", kount is", i6, &
-               &" (inwpkx)", /, "          ", a40, /, "          ", a40)
+               " (inwpkx)", /, "          ", a40, /, "          ", a40)
       END IF
       !       continue processing if end of file not reached
       IF (new == 2) EXIT loop_1_1
@@ -1102,7 +1102,7 @@ SUBROUTINE inwhlx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
          IF (flag == 1) THEN
             !           processing same station but new n-day, copy attributes
             CALL indsop(messfl, wdmfl, fe, otfl, lpth, pthnam, dstype, dscpy, cfrm, dsninc(1), &
-                  & dsn, retc)
+                  dsn, retc)
          ELSE IF (flag == 2) THEN
             !           new station or location, find attributes
             IF (dscfrm >= 3) THEN
@@ -1111,7 +1111,7 @@ SUBROUTINE inwhlx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
                flagst = 1
             END IF
             CALL indsop(messfl, wdmfl, fe, otfl, lpth, pthnam, dstype, dsnew, cfrm, dsninc(2), &
-                  & dsnt, retc)
+                  dsnt, retc)
             !             confirm no, first, or each station
             IF (dscfrm <= 3) cfrm = 1
             dsn = dsnt
@@ -1138,7 +1138,7 @@ SUBROUTINE inwhlx(messfl, wdmfl, fe, infl, otfl, dsstat, dscfrm, dsninc, lpth, p
 
          !     + + + OUTPUT FORMATS + + +
          99001 FORMAT(/, " Warning:  unexpected or invalid record at", i6, ", kount is", i6, &
-               &" (inhlvx)", /, "          ", a40, /, "          ", a40)
+               " (inhlvx)", /, "          ", a40, /, "          ", a40)
       END IF
       !       continue processing input if not done
       IF (new >= 2) EXIT loop_1_1

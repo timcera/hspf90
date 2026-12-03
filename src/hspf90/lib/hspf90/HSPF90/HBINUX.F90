@@ -390,8 +390,7 @@ CONTAINS
    !
    !
 
-! SUBROUTINE init is unused by hspf90 and was moved to 'unused_by_hspf90/HBINUX.F90'
-
+   ! SUBROUTINE init is unused by hspf90 and was moved to 'unused_by_hspf90/HBINUX.F90'
 
    !
    !
@@ -464,14 +463,14 @@ CONTAINS
    !
    !
    !
-! SUBROUTINE checkmember is unused by hspf90 and was moved to 'unused_by_hspf90/HBINUX.F90'
+   ! SUBROUTINE checkmember is unused by hspf90 and was moved to 'unused_by_hspf90/HBINUX.F90'
 
 
    !
    !
    !
    SUBROUTINE getbdata(Abinaryfileindex, Aoperationname, Aoperationnumber, Asectionname, Alevel, &
-         & Aconstituent, Astartdate, Anumvalues, Avalues, Areturncode)
+         Aconstituent, Astartdate, Anumvalues, Avalues, Areturncode)
       !
       ! Dummy argument declarations
       !
@@ -490,7 +489,7 @@ CONTAINS
       !
       TYPE(binaryfile), POINTER :: lbinaryfile
       INTEGER :: ldatabaseindex, ldataindex, lfinalrecord, li1, lindex, lindexcons, lindexrecord, &
-            & lnumvalues, lpos
+            lnumvalues, lpos
       LOGICAL :: lhavecons, lhavedata, lhaveheader
       TYPE(header), POINTER :: lheader
       EXTERNAL timdif
@@ -519,8 +518,8 @@ CONTAINS
          !       already have some data, is it the right stuff?
          lheader => lbinaryfile%bdata%header
          IF ((Aoperationname == lheader%operationname) .AND. &
-               & (Aoperationnumber == lheader%operationnumber) .AND. &
-               & (Asectionname == lheader%sectionname)) THEN
+               (Aoperationnumber == lheader%operationnumber) .AND. &
+               (Asectionname == lheader%sectionname)) THEN
             lhaveheader = .TRUE.
             IF (Alevel == lbinaryfile%bdata%level) THEN
                CALL timdif(lbinaryfile%bdata%datestart, Astartdate, Alevel + 1, li1, lindex)
@@ -551,8 +550,8 @@ CONTAINS
          Loop_1_1: DO lindex = 1, lbinaryfile%headercount
             lheader => lbinaryfile%headers(lindex)
             IF ((Aoperationname == lheader%operationname) .AND. &
-                  & (Aoperationnumber == lheader%operationnumber) .AND. &
-                  & (Asectionname == lheader%sectionname)) THEN
+                  (Aoperationnumber == lheader%operationnumber) .AND. &
+                  (Asectionname == lheader%sectionname)) THEN
                lbinaryfile%bdata%header => lheader
                lhaveheader = .TRUE.
                EXIT Loop_1_1
@@ -620,10 +619,9 @@ CONTAINS
       !
    END SUBROUTINE getbdata
 
-
    !
    !
    !
-! SUBROUTINE getbdatatest is unused by hspf90 and was moved to 'unused_by_hspf90/HBINUX.F90'
+   ! SUBROUTINE getbdatatest is unused by hspf90 and was moved to 'unused_by_hspf90/HBINUX.F90'
    !
 END MODULE hspf_binary_input

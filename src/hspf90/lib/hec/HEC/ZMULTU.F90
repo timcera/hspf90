@@ -1,8 +1,12 @@
 SUBROUTINE zmultu(Ifltab, Lock)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssnz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kunit, &
+         kmult, &
+         kperm, &
+         klock
+   USE hec_zdssnz_state, ONLY: nperm
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -56,7 +60,7 @@ SUBROUTINE zmultu(Ifltab, Lock)
    iunit = Ifltab(KUnit)
    IF (MLevel >= 10) WRITE(MUnit, 99001) iunit, Ifltab(KMult), Ifltab(KLock), Lock
    99001 FORMAT(t5, "----DSS--- DEBUG:  Enter ZMULTU;  Unit:", i4, /, t12, "KMULT:", i3, &
-         & ",  KLOCK:", i3, "  LOCK: ", l1)
+         ",  KLOCK:", i3, "  LOCK: ", l1)
 
    !     CHECK THAT THIS IS A MULTIPLE USER ACCESS FILE
    IF (Ifltab(KMult) == 1) THEN
@@ -168,6 +172,6 @@ SUBROUTINE zmultu(Ifltab, Lock)
    99002 FORMAT(t5, "----DSS--- DEBUG:  Exit ZMULTU;  Unit:", i4, /, t12, "KMULT:", i3, &
          ",  KLOCK:" &
          , &
-         & i3, "  LOCK: ", l1)
+         i3, "  LOCK: ", l1)
 
 END SUBROUTINE zmultu

@@ -1,5 +1,11 @@
 SUBROUTINE ppirrg(Msgfl, Nopns, Opntab)
-   USE hspf_irrigation_state
+   USE hspf_irrigation_state, ONLY: &
+         irvadd, &
+         irmadd, &
+         irwadd, &
+         irdadd, &
+         irsadd, &
+         irosv
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -23,7 +29,7 @@ SUBROUTINE ppirrg(Msgfl, Nopns, Opntab)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: chk, clen, cont, initfg, ipkadd, ipradd, irchno, irosvk, key, offset, omcode, &
-         & osvkst, prev, sclu, sgrp, sopno, topno
+         osvkst, prev, sclu, sgrp, sopno, topno
    CHARACTER(80) :: chstr
    CHARACTER(1), DIMENSION(80) :: chstr1
 
@@ -217,10 +223,10 @@ SUBROUTINE pirrig
    ELSE IF (IRrgfg == 2) THEN
       !       irrigation demand is based on allowable water depletion
       CALL pirawd(SZonfg, VCrdfg, VAwdfg, DAtim, MEssu, MSgfl, NDay, DAyfg, NXtmon, NDays, CRdepm, &
-            & IRawdm, NCrp, CRpdat, CRpstg, CRpawd, CRprdp, SOild, WIltp, WIltpt, FLdcap, &
-            & FDcap, AWc, HWtfg, IRopfg, SUrs, UZs, IFws, LZs, GWel, SElv, UElv, LElv, UPgw, &
-            & PGw, PCw, AGws, TGws, ULgws, LLgws, IReff, ARzi, CRdep, IRawd, RZwsc, RZws, &
-            & IRrdem, subdem)
+            IRawdm, NCrp, CRpdat, CRpstg, CRpawd, CRprdp, SOild, WIltp, WIltpt, FLdcap, &
+            FDcap, AWc, HWtfg, IRopfg, SUrs, UZs, IFws, LZs, GWel, SElv, UElv, LElv, UPgw, &
+            PGw, PCw, AGws, TGws, ULgws, LLgws, IReff, ARzi, CRdep, IRawd, RZwsc, RZws, &
+            IRrdem, subdem)
    ELSE IF (IRrgfg == 3) THEN
       !       irrigation demand is scheduled
       CALL pirskd(DAtim, DElt, NDay, NSked, IRdate, IRdura, IRrate, IRrdem)
@@ -466,7 +472,15 @@ END SUBROUTINE pirskd
 SUBROUTINE pirgtr(Irosvk, Rchavl, Rchwdl, Rchdem, Rshort)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_irrigation_state
+   USE hspf_irrigation_state, ONLY: &
+         irvadd, &
+         irmadd, &
+         irwadd, &
+         irdadd, &
+         irsadd, &
+         irosv, &
+         irosvr, &
+         irosvd
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -586,7 +600,13 @@ END SUBROUTINE pirgtr
 SUBROUTINE pirstr(Irosvk, Rchwdl, Rchdem, Rshort)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_irrigation_state
+   USE hspf_irrigation_state, ONLY: &
+         irwadd, &
+         irdadd, &
+         irsadd, &
+         irosv, &
+         irosvr, &
+         irosvd
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -674,7 +694,8 @@ END SUBROUTINE pirstr
 
 
 SUBROUTINE pirstf(Irflag)
-   USE hspf_irrigation_state
+   USE hspf_irrigation_state, ONLY: &
+         irrwfg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -710,7 +731,8 @@ END SUBROUTINE pirstf
 
 
 SUBROUTINE pirgtf(Irflag)
-   USE hspf_irrigation_state
+   USE hspf_irrigation_state, ONLY: &
+         irrwfg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -746,10 +768,10 @@ END SUBROUTINE pirgtf
 
 
 SUBROUTINE pirawd(Szonfg, Vcrdfg, Vawdfg, Datim, Messu, Msgfl, Nday, Dayfg, Nxtmon, Ndays, Crdepm, &
-      & Irawdm, Ncrp, Crpdat, Crpstg, Crpawd, Crprdp, Soild, Wiltp, Wiltpt, Fldcap, &
-      & Fdcap, Awc, Hwtfg, Iropfg, Surs, Uzs, Ifws, Lzs, Gwel, Selv, Uelv, Lelv, Upgw, &
-      & Pgw, Pcw, Agws, Tgws, Ulgws, Llgws, Ireff, Arzi, Crdep, Irawd, Rzwsc, Rzws, &
-      & Irrdem, Subdem)
+      Irawdm, Ncrp, Crpdat, Crpstg, Crpawd, Crprdp, Soild, Wiltp, Wiltpt, Fldcap, &
+      Fdcap, Awc, Hwtfg, Iropfg, Surs, Uzs, Ifws, Lzs, Gwel, Selv, Uelv, Lelv, Upgw, &
+      Pgw, Pcw, Agws, Tgws, Ulgws, Llgws, Ireff, Arzi, Crdep, Irawd, Rzwsc, Rzws, &
+      Irrdem, Subdem)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -898,7 +920,7 @@ SUBROUTINE pirawd(Szonfg, Vcrdfg, Vawdfg, Datim, Messu, Msgfl, Nday, Dayfg, Nxtm
 
          !           determine stage and fraction of current season
          IF (icrop >= 1) CALL stgsel(Ncrp, icrop, Datim, Messu, Msgfl, Nday, Crpdat, Crpstg, &
-               & seastg, stgfrc)
+               seastg, stgfrc)
       END IF
 
       IF (Vcrdfg == 1) THEN

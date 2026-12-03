@@ -345,7 +345,7 @@ CONTAINS ! critical flow
          Xsect%afull = Xsect%wmax * (Xsect%yfull - Xsect%ybot / 2.0)
          Xsect%rfull = Xsect%afull &
                / (2.0 * Xsect%ybot * Xsect%rbot + 2.0 * (Xsect%yfull - Xsect%ybot) &
-               & + Xsect%wmax)
+               + Xsect%wmax)
          Xsect%sfull = Xsect%afull * (Xsect%rfull**(2.0 / 3.0))
          mamax = RECT_TRIANG_ALFMAX * Xsect%afull
          Xsect%smax = mamax * (rect_triang_getrofa(Xsect, mamax)**(2.0 / 3.0))
@@ -867,7 +867,7 @@ CONTAINS ! critical flow
       CASE (CUSTOM) !(5.0.010 - LR)
          ! !(5.0.010 - LR)
          lval = Xsect%yfull * invlookup(alpha, SHape(CUrve(Xsect%TRansect)%refersto)%areatbl, &
-               & N_SHAPE_TBL) !(5.0.010 - LR)
+               N_SHAPE_TBL) !(5.0.010 - LR)
 
       CASE (ARCH)
          lval = Xsect%yfull * invlookup(alpha, XS_A_ARCH, N_A_ARCH)
@@ -972,7 +972,7 @@ CONTAINS ! critical flow
          val = Xsect%afull * lookup(ynorm, TRansect(Xsect%TRansect)%areatbl, N_TRANSECT_TBL)
       CASE (CUSTOM) !(5.0.010 - LR)
          val = Xsect%afull * lookup(ynorm, SHape(CUrve(Xsect%TRansect)%refersto)%areatbl, &
-               & N_SHAPE_TBL) !(5.0.010 - LR)
+               N_SHAPE_TBL) !(5.0.010 - LR)
       CASE (RECT_CLOSED)
          val = Y * Xsect%wmax
       CASE (RECT_TRIANG)
@@ -1060,7 +1060,7 @@ CONTAINS ! critical flow
       CASE (CUSTOM) !(5.0.010 - LR)
          ! !(5.0.010 - LR)
          val = Xsect%wmax * lookup(ynorm, SHape(CUrve(Xsect%TRansect)%refersto)%widthtbl, &
-               & N_SHAPE_TBL) !(5.0.010 - LR)
+               N_SHAPE_TBL) !(5.0.010 - LR)
       CASE (RECT_CLOSED)
          val = Xsect%wmax
       CASE (RECT_TRIANG)
@@ -1145,7 +1145,7 @@ CONTAINS ! critical flow
          lval = Xsect%rfull * lookup(ynorm, TRansect(Xsect%TRansect)%hradtbl, N_TRANSECT_TBL)
       CASE (CUSTOM) !(5.0.010 - LR)
          lval = Xsect%rfull * lookup(ynorm, SHape(CUrve(Xsect%TRansect)%refersto)%hradtbl, &
-               & N_SHAPE_TBL)
+               N_SHAPE_TBL)
       CASE (RECT_TRIANG)
          lval = rect_triang_getrofy(Xsect, Y)
       CASE (RECT_ROUND)
@@ -2036,7 +2036,7 @@ CONTAINS ! critical flow
       IF (A / Xsect%afull > alfmax) THEN
          rect_closed_getsofa = REAL(Xsect%smax + (Xsect%sfull - Xsect%smax) &
                * (A / Xsect%afull - alfmax) &
-               & / (1.0 - alfmax), KIND=KIND(rect_closed_getsofa))
+               / (1.0 - alfmax), KIND=KIND(rect_closed_getsofa))
       ELSE
          ! --- otherwise use regular formula
          rect_closed_getsofa = REAL(A * (xsect_getrofa(Xsect, A)**(2.0 / 3.0)), KIND=KIND(&
@@ -2084,7 +2084,7 @@ CONTAINS ! critical flow
       !     (where P = wetted perimeter & dPdA = 2/width)
       r = xsect_getrofa(Xsect, A)
       rect_closed_getdsda = REAL( &
-            & (5.0 / 3.0 - (2.0 / 3.0) * (2.0 / Xsect%wmax) * r) * (r**(2.0 / 3.0)), KIND=KIND(&
+            (5.0 / 3.0 - (2.0 / 3.0) * (2.0 / Xsect%wmax) * r) * (r**(2.0 / 3.0)), KIND=KIND(&
             rect_closed_getdsda))
    END FUNCTION rect_closed_getdsda
 
@@ -2114,7 +2114,7 @@ CONTAINS ! critical flow
       p = Xsect%wmax + 2.0 * A / Xsect%wmax ! Wetted Perim = width + 2*area/width
       IF (A / Xsect%afull > RECT_ALFMAX) p = p + (A / Xsect%afull - RECT_ALFMAX) &
             / (1.0 - RECT_ALFMAX) &
-            & * Xsect%wmax
+            * Xsect%wmax
 
       rect_closed_getrofa = REAL(A / p, KIND=KIND(rect_closed_getrofa))
    END FUNCTION rect_closed_getrofa
@@ -2282,7 +2282,7 @@ CONTAINS ! critical flow
       IF (A / Xsect%afull > alfmax) THEN
          rect_triang_getsofa = REAL(Xsect%smax + (Xsect%sfull - Xsect%smax) &
                * (A / Xsect%afull - alfmax) &
-               & / (1.0 - alfmax), KIND=KIND(rect_triang_getsofa))
+               / (1.0 - alfmax), KIND=KIND(rect_triang_getsofa))
          ! --- otherwise use regular formula
       ELSE
          rect_triang_getsofa = REAL(A * (rect_triang_getrofa(Xsect, A)**(2.0 / 3.0)), KIND=KIND(&
@@ -2359,7 +2359,7 @@ CONTAINS ! critical flow
          rect_triang_getaofy = REAL(Y * Y * Xsect%sbot, KIND=KIND(rect_triang_getaofy))! below upper section
       ELSE
          rect_triang_getaofy = REAL( &
-               & Xsect%abot + (Y - Xsect%ybot) * Xsect%wmax, KIND=KIND(rect_triang_getaofy))! above bottom section
+               Xsect%abot + (Y - Xsect%ybot) * Xsect%wmax, KIND=KIND(rect_triang_getaofy))! above bottom section
       END IF
    END FUNCTION rect_triang_getaofy
 
@@ -2539,7 +2539,7 @@ CONTAINS ! critical flow
       IF (A / Xsect%afull > alfmax) THEN
          rect_round_getsofa = REAL(Xsect%smax + (Xsect%sfull - Xsect%smax) * (A / Xsect%afull - &
                alfmax) &
-               & / (1.0 - alfmax), KIND=KIND(rect_round_getsofa))
+               / (1.0 - alfmax), KIND=KIND(rect_round_getsofa))
          ! --- if above circular invert, use generic function
       ELSE IF (A > Xsect%abot) THEN
          rect_round_getsofa = REAL(A * (xsect_getrofa(Xsect, A)**(2.0 / 3.0)), KIND=KIND(&
@@ -2927,7 +2927,7 @@ CONTAINS ! critical flow
          trapez_getyofa = REAL(A / Xsect%ybot, KIND=KIND(trapez_getyofa))!(5.0.012 - LR)
       ELSE
          trapez_getyofa = REAL((sqrt(Xsect%ybot * Xsect%ybot + 4.0 * Xsect%sbot * A) - Xsect%ybot) &
-               & / (2.0 * Xsect%sbot), KIND=KIND(trapez_getyofa))
+               / (2.0 * Xsect%sbot), KIND=KIND(trapez_getyofa))
       END IF
    END FUNCTION trapez_getyofa
 

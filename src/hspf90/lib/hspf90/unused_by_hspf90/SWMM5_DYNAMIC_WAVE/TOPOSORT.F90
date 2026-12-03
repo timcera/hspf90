@@ -558,9 +558,9 @@ CONTAINS ! number of links in a loop
          j = ARrlink(i)%node2
          IF (ARrlink(i)%direction < 0) j = ARrlink(i)%node1
          IF ((ARrlink(i)%datatype == E_CONDUIT .AND. ARrlink(i)%xsect%datatype == DUMMY) .OR. &
-               & (ARrlink(i)%datatype == E_PUMP .AND. PUmp(ARrlink(i)%subindex)%datatype == &
+               (ARrlink(i)%datatype == E_PUMP .AND. PUmp(ARrlink(i)%subindex)%datatype == &
                IDEAL_PUMP)) &
-               & THEN ! !(5.0.019 - LR)
+               THEN ! !(5.0.019 - LR)
             IF (marked(j) == 0) marked(j) = 1
          ELSE
             marked(j) = -1
@@ -570,9 +570,9 @@ CONTAINS ! number of links in a loop
       ! --- find marked nodes with outgoing dummy links or ideal pumps
       DO i = 1, NObjects(LINK)
          IF ((ARrlink(i)%datatype == E_CONDUIT .AND. ARrlink(i)%xsect%datatype == DUMMY) .OR. &
-               & (ARrlink(i)%datatype == E_PUMP .AND. PUmp(ARrlink(i)%subindex)%datatype == &
+               (ARrlink(i)%datatype == E_PUMP .AND. PUmp(ARrlink(i)%subindex)%datatype == &
                IDEAL_PUMP)) &
-               & THEN ! !(5.0.019 - LR)
+               THEN ! !(5.0.019 - LR)
             j = ARrlink(i)%node1
             IF (marked(j) > 0) CALL report_writeerrormsg(ERR_MULTI_DUMMY_LINK, NOde(j)%id)
          END IF

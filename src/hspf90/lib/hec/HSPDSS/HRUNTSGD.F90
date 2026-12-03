@@ -1,5 +1,29 @@
 SUBROUTINE getdss(Delt, Width, Fstcal)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         deltat, &
+         gapval, &
+         ltrnfg, &
+         inpstr, &
+         mo, &
+         nrem, &
+         vopadr, &
+         offset, &
+         stkind, &
+         sttran, &
+         inmode, &
+         a, &
+         b, &
+         pvar, &
+         inpdat, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         tbuff, &
+         aggrfg, &
+         pad, &
+         scrsiz
    IMPLICIT NONE(TYPE, EXTERNAL)
    !*** Start of declarations
    !*** End of declarations
@@ -22,7 +46,7 @@ SUBROUTINE getdss(Delt, Width, Fstcal)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: sclu, dtran, i80, retcod, sgrp, ngets, npts, i, nvals, i4, i20, i64, j, i1, place, &
-         & fstfg, wid, mins, juls, i0, ioffst, syear, smonth, lnrem, laggfg
+         fstfg, wid, mins, juls, i0, ioffst, syear, smonth, lnrem, laggfg
    REAL :: curval(1)
    CHARACTER(LEN=1) :: blank
    CHARACTER(LEN=4) :: curtim
@@ -57,11 +81,11 @@ SUBROUTINE getdss(Delt, Width, Fstcal)
       WRITE(messu, 99005) Delt, deltat, Width, inpstr, inpdat
       99005 FORMAT(3X, "INPAD DELTA TIME=", i6, 3X, "DSS DELTAT TIME=", i6, 3X, "WIDTH=", i12, /, &
             3X, &
-            &"INPAD START TIME (MIN)=", i10, /, 3X, "INPAD START TIME (YR,MO,DY,ETC)=", 6I6)
+            "INPAD START TIME (MIN)=", i10, /, 3X, "INPAD START TIME (YR,MO,DY,ETC)=", 6I6)
       WRITE(messu, 99006) vopadr(1), offset(1), stkind(1), sttran(1), inmode(1), a(1), b(1)
       99006 FORMAT(3X, "VOPADR=", i6, 3X, "OFFSET=", i6, 3X, "STKIND=", i6, /, 3X, "STTRAN=", i6, &
             3X, &
-            &"INMODE=", i6, /, 3X, "A=", e18.6, 6X, "B=", e18.6)
+            "INMODE=", i6, /, 3X, "A=", e18.6, 6X, "B=", e18.6)
    END IF
 
    !     find transformation code
@@ -191,7 +215,7 @@ SUBROUTINE getdss(Delt, Width, Fstcal)
             lnrem = nrem
             laggfg = aggrfg
             CALL dssget(file, cpath, Delt, deltat, curdat, curtim, gapval, nvals, dtran, lnrem, &
-                  & laggfg, tbuff, cunits, cdtype, retcod)
+                  laggfg, tbuff, cunits, cdtype, retcod)
 
             fstfg = 1
             IF (retcod > 10) THEN
@@ -291,7 +315,7 @@ END SUBROUTINE getdss
 
 
 SUBROUTINE dssget(File, Cpath, Delt, Deltat, Sdate, Stime, Gapval, Nvals, Dtran, Nrem, Aggrfg, &
-      & Rval, Cunits, Cdtype, Retcod)
+      Rval, Cunits, Cdtype, Retcod)
    USE hspf_dss_file_state, ONLY: &
          ifltab
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -351,7 +375,7 @@ SUBROUTINE dssget(File, Cpath, Delt, Deltat, Sdate, Stime, Gapval, Nvals, Dtran,
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: i4, i20, i, rpos, iratio, ret, tpos, missfg, span, nget, syear, smonth, year, month, &
-         & n, vdelt
+         n, vdelt
    REAL :: tmpval(MXARRY), ratio
    CHARACTER(LEN=4) :: lctime
    CHARACTER(LEN=20) :: lcdate

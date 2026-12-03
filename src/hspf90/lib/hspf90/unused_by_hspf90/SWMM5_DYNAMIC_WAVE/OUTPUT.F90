@@ -13,7 +13,7 @@ MODULE output
    ! Local variable declarations
    !
    INTEGER :: bytesperperiod, idstartpos, nlinkresults, nnoderesults, nsubcatchresults, numlinks, &
-         & numnodes, numsubcatch, outputcount, outputsize, outputstartpos
+         numnodes, numsubcatch, outputcount, outputsize, outputstartpos
    REAL, DIMENSION(MAX_SYS_RESULTS) :: sysresults
    REAL(KIND=REAL64), POINTER, DIMENSION(:) :: tsdatetime
    !
@@ -176,7 +176,7 @@ CONTAINS !static REAL4 values of system output vars.
       !    allocate(TSOutletVals(OutputSize))
       ALLOCATE(TSdatetime(OUtputsize))
       IF (.NOT.allocated(SUbcatchresults) .OR. .NOT.allocated(NOderesults) .OR. &
-            & .NOT.allocated(LInkresults)) THEN
+            .NOT.allocated(LInkresults)) THEN
          CALL report_writeerrormsg(ERR_MEMORY, "")
          output_open = ERrorcode
          RETURN

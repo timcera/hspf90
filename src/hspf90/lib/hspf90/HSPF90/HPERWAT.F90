@@ -159,7 +159,7 @@ SUBROUTINE ppwatr(Sdatim, Ndamon, Osvrec)
 
    !  + + + EXTERNALS + + +
    EXTERNAL cropdt, itable, omsg, omsti, omstr, pirstf, rtable, solda2, solda3, soldat, stdate, &
-         & sutabl, zipr
+         sutabl, zipr
 
    !     + + + HISTORY + + +
    !     2002  THJ added optional LZET method for IHM; selected with VLEFG = 2,3
@@ -1208,7 +1208,7 @@ SUBROUTINE pwater
    reqfg = 2
    tsnam = "PETINP"
    CALL hreqts(PEtifp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, PEtinp)
+         msecnm, opfgnm, flgval, PEtinp)
 
    IF (CSnofg == 1) THEN
       !       snow is being considered - allow for it
@@ -1226,7 +1226,7 @@ SUBROUTINE pwater
          msecnm = "ATEMP "
          opfgnm = "CSNOFG"
          CALL hreqts(AIrtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, CSnofg, AIrtmp)
+               msecnm, opfgnm, CSnofg, AIrtmp)
 
          !         air temperatures, in degrees f, are available from atemp
       END IF
@@ -1239,22 +1239,22 @@ SUBROUTINE pwater
          opfgnm = "CSNOFG"
          tsnam = "RAINF "
          CALL hreqts(RNffp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, CSnofg, RAinf)
+               msecnm, opfgnm, CSnofg, RAinf)
          !thj          SNOCOV= PAD(SNOCFP+ IVL1)
          tsnam = "SNOCOV"
          CALL hreqts(SNocfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, CSnofg, SNocov)
+               msecnm, opfgnm, CSnofg, SNocov)
          !thj        WYIELD= PAD(WYFP+ IVL1)
          tsnam = "WYIELD"
          CALL hreqts(WYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, CSnofg, WYield)
+               msecnm, opfgnm, CSnofg, WYield)
          IF (ICefg == 1) THEN
             !           effects of frozen ground are considered
             !thj            PACKI= PAD(PIFP+ IVL1)
             tsnam = "PACKI "
             opfgnm = "ICEFG "
             CALL hreqts(PIfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-                  & msecnm, opfgnm, ICefg, PAcki)
+                  msecnm, opfgnm, ICefg, PAcki)
          END IF
          !         the above time series are available from snow
       END IF
@@ -1302,7 +1302,7 @@ SUBROUTINE pwater
       tsnam = "PREC  "
       opfgnm = "CSNOFG"
       CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, CSnofg, prec)
+            msecnm, opfgnm, CSnofg, prec)
       SUpy = prec
       PEt = PEtinp
       INffac = 1.0
@@ -1320,7 +1320,7 @@ SUBROUTINE pwater
             msecnm = "PSTEMP"
             opfgnm = "IFFCFG"
             CALL hreqts(LGtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, IFfcfg, LGtmp)
+                  secnam, msecnm, opfgnm, IFfcfg, LGtmp)
             !           soil temperatures have been calculated in pstemp
          END IF
          IF (LGtmp <= 0.0) THEN
@@ -1568,7 +1568,7 @@ SUBROUTINE pwatrx
 
    !     simulate interception
    CALL icept(VCsfg, DAyfg, CEpscm, MOn, NXtmon, DAy, NDays, SUpy, IRrapp(1), NCanpy, CEpsc, CEps, &
-         & CEpo)
+         CEpo)
 
    !     surface inflow is the sum of interception outflow and surface
    !     lateral inflow (if any)
@@ -1611,9 +1611,9 @@ SUBROUTINE pwatrx
       !       simulate behavior of water on the land surface - surface
       !       detention, infiltration, interflow input, surface outflow
       CALL surfac(lzrat, INfilt, INfexp, INffac, INfild, FSmsfg, DAyfg, VNnfg, NSurm, LSur, SLsur, &
-            & VIfwfg, INtfwm, msupy, UZsn, UZs, DElt60, UZra, INtgrl, RTopfg, UZfg, MOn, &
-            & NXtmon, DAy, NDays, LSno, MEssu, MSgfl, DAtim, NSrows, NScols, SUrtab, DEc, SRc, &
-            & NSur, INtfw, SUrs, PWecnt(1), PWecnt(2), INfil, UZi, IFwi, SUro)
+            VIfwfg, INtfwm, msupy, UZsn, UZs, DElt60, UZra, INtgrl, RTopfg, UZfg, MOn, &
+            NXtmon, DAy, NDays, LSno, MEssu, MSgfl, DAtim, NSrows, NScols, SUrtab, DEc, SRc, &
+            NSur, INtfw, SUrs, PWecnt(1), PWecnt(2), INfil, UZi, IFwi, SUro)
 
    ELSE
       !       storage on the surface and outputs from it will be zero
@@ -1626,7 +1626,7 @@ SUBROUTINE pwatrx
 
    !     simulate interflow
    CALL intflw(DAyfg, VIrcfg, IRcm, MOn, NXtmon, DAy, NDays, DElt60, IFwi, IFwli, IRc, IFwk1, &
-         & IFwk2, IFws, UZs, IFwo)
+         IFwk2, IFws, UZs, IFwo)
 
    !     simulate upper zone behavior
    CALL uzone(UZsn, UZi, UZli, IRrapp(3), INfilt, INffac, lzrat, UZs, PErc)
@@ -1645,8 +1645,8 @@ SUBROUTINE pwatrx
 
    !     simulate ET
    CALL evapt(PEt, BAsetp, UZsn, AGwetp, KVary, DAyfg, VLefg, LZetpm, MOn, NXtmon, DAy, NDays, &
-         & LZsn, DElt60, RTopfg, NCanpy, AGwo, CEps, UZs, AGws, GWvs, LZetp, RParm, LZs, SUrs, &
-         & rempet, TAet, BAset, CEpe, UZet, AGwet, LZet, SUret)
+         LZsn, DElt60, RTopfg, NCanpy, AGwo, CEps, UZs, AGws, GWvs, LZetp, RParm, LZs, SUrs, &
+         rempet, TAet, BAset, CEpe, UZet, AGwet, LZet, SUret)
    TGws = AGws
 
    !     find total outflow
@@ -1886,7 +1886,7 @@ SUBROUTINE pwahwt
 
    !     simulate interception
    CALL icept(VCsfg, DAyfg, CEpscm, MOn, NXtmon, DAy, NDays, SUpy, IRrapp(1), NCanpy, CEpsc, CEps, &
-         & CEpo)
+         CEpo)
 
    !     surface inflow is the sum of interception outflow and surface
    !     lateral inflow (if any)
@@ -1929,8 +1929,8 @@ SUBROUTINE pwahwt
       !       simulate behavior of water on the land surface (except
       !       surface runoff) - detention, infiltration, interflow input
       CALL surfhw(lzrat, INfilt, INfexp, INffac, INfild, FSmsfg, DAyfg, VIfwfg, INtfwm, msupy, &
-            & UZsn, UZs, UZra, INtgrl, UZfg, MOn, NXtmon, DAy, NDays, LSno, MEssu, MSgfl, &
-            & DAtim, INtfw, PWecnt(1), INfil, UZi, IFwi, psur, uzca)
+            UZsn, UZs, UZra, INtgrl, UZfg, MOn, NXtmon, DAy, NDays, LSno, MEssu, MSgfl, &
+            DAtim, INtfw, PWecnt(1), INfil, UZi, IFwi, psur, uzca)
 
    ELSE
       !       storage on the surface and outputs from it will be zero
@@ -1945,7 +1945,7 @@ SUBROUTINE pwahwt
 
    !     simulate interflow
    CALL intfhw(DAyfg, VIrcfg, IRcm, MOn, NXtmon, DAy, NDays, DElt60, IFwli, ULgws, LLgws, IFwsc, &
-         & ifwi0, IRc, IFwk1, IFwk2, IFwi, IFws, UZs, TGws, psur, IFwo)
+         ifwi0, IRc, IFwk1, IFwk2, IFwi, IFws, UZs, TGws, psur, IFwo)
    !     recompute AGWS
    AGws = TGws - BGws
    !       no gw above base elevation
@@ -1953,8 +1953,8 @@ SUBROUTINE pwahwt
 
    !     simulate surface runoff
    CALL surohw(RTopfg, FSmsfg, DAyfg, VNnfg, MOn, NXtmon, DAy, NDays, SRrc, SRexp, NSrows, NScols, &
-         & SUrtab, NSurm, LSur, SLsur, psur, DElt60, MEssu, MSgfl, LSno, PWecnt(2), NSur, DEc, &
-         & SRc, SUrs, SUro)
+         SUrtab, NSurm, LSur, SLsur, psur, DElt60, MEssu, MSgfl, LSno, PWecnt(2), NSur, DEc, &
+         SRc, SUrs, SUro)
 
    !     simulate upper zone behavior
    CALL uzone(UZsn, UZi, UZli, IRrapp(3), INfilt, INffac, lzrat, UZs, PErc)
@@ -1977,14 +1977,14 @@ SUBROUTINE pwahwt
 
    !     simulate ET
    CALL evaphw(PEt, BAsetp, UZsn, AGwetp, KVary, DAyfg, VLefg, LZetpm, MOn, NXtmon, DAy, NDays, &
-         & LZsn, DElt60, ULgws, LLgws, SElv, UElv, LElv, UPgw, PGw, IFws, NCanpy, AGwo, CEps, &
-         & UZs, AGws, TGws, GWvs, LZetp, RParm, LZs, SUrs, GWel, rempet, TAet, BAset, CEpe, &
-         & UZet, AGwet, LZet, SUret)
+         LZsn, DElt60, ULgws, LLgws, SElv, UElv, LElv, UPgw, PGw, IFws, NCanpy, AGwo, CEps, &
+         UZs, AGws, TGws, GWvs, LZetp, RParm, LZs, SUrs, GWel, rempet, TAet, BAset, CEpe, &
+         UZet, AGwet, LZet, SUret)
 
    !     do adjustments of gw elevation, etc
    CALL adjgwe(DAtim, LSno, MEssu, MSgfl, PCw, PGw, UPgw, ULgws, LLgws, uzlim, lzlim, SElv, UElv, &
-         & LElv, IFwsc, UZsn, uzca, LZsn, tgws0, uprgn, lowrgn, UElfac, LElfac, SUrs, IFws, &
-         & UZs, LZs, AGws, TGws, GWel)
+         LElv, IFwsc, UZsn, uzca, LZsn, tgws0, uprgn, lowrgn, UElfac, LElfac, SUrs, IFws, &
+         UZs, LZs, AGws, TGws, GWel)
 
    !     find total outflow
    PEro = SUro + IFwo + AGwo
@@ -2010,7 +2010,7 @@ END SUBROUTINE pwahwt
 !   What is difference between deepgwi deepperc?
 
 SUBROUTINE dsphwt(Imin, Imax, Ratio, Msupy, Uzsn, Uzs, Uzra, Intgrl, Uzfg, Lsno, Messu, Msgfl, &
-      & Datim, Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
+      Datim, Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2137,9 +2137,9 @@ END SUBROUTINE dsphwt
 
 
 SUBROUTINE evaphw(Pet, Basetp, Uzsn, Agwetp, Kvary, Dayfg, Vlefg, Lzetpm, Mon, Nxtmon, Day, Ndays, &
-      & Lzsn, Delt60, Ulgws, Llgws, Selv, Uelv, Lelv, Upgw, Pgw, Ifws, Ncanpy, Agwo, &
-      & Ceps, Uzs, Agws, Tgws, Gwvs, Lzetp, Rparm, Lzs, Surs, Gwel, Rempet, Taet, Baset, &
-      & Cepe, Uzet, Agwet, Lzet, Suret)
+      Lzsn, Delt60, Ulgws, Llgws, Selv, Uelv, Lelv, Upgw, Pgw, Ifws, Ncanpy, Agwo, &
+      Ceps, Uzs, Agws, Tgws, Gwvs, Lzetp, Rparm, Lzs, Surs, Gwel, Rempet, Taet, Baset, &
+      Cepe, Uzet, Agwet, Lzet, Suret)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2320,7 +2320,7 @@ SUBROUTINE evaphw(Pet, Basetp, Uzsn, Agwetp, Kvary, Dayfg, Vlefg, Lzetpm, Mon, N
    !     simulate ET from the lower zone
    !@@@
    CALL etlzon(Dayfg, Vlefg, Mon, Day, Lzetpm, Nxtmon, Ndays, Lzsn, Delt60, Lzetp, Rempet, Rparm, &
-         & Lzs, Taet, Lzet)
+         Lzs, Taet, Lzet)
 
    !     first take water from agws above lelv if gwel above lelv
    !     (also, note that only one computation of agwet is done,
@@ -2429,7 +2429,7 @@ END SUBROUTINE evsur
 
 
 SUBROUTINE intfhw(Dayfg, Vircfg, Ircm, Mon, Nxtmon, Day, Ndays, Delt60, Ifwli, Ulgws, Llgws, &
-      & Ifwsc, Ifwi0, Irc, Ifwk1, Ifwk2, Ifwi, Ifws, Uzs, Tgws, Psur, Ifwo)
+      Ifwsc, Ifwi0, Irc, Ifwk1, Ifwk2, Ifwi, Ifws, Uzs, Tgws, Psur, Ifwo)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2575,8 +2575,8 @@ END SUBROUTINE intfhw
 
 
 SUBROUTINE surfhw(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vifwfg, Intfwm, Msupy, &
-      & Uzsn, Uzs, Uzra, Intgrl, Uzfg, Mon, Nxtmon, Day, Ndays, Lsno, Messu, Msgfl, &
-      & Datim, Intfw, Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
+      Uzsn, Uzs, Uzra, Intgrl, Uzfg, Mon, Nxtmon, Day, Ndays, Lsno, Messu, Msgfl, &
+      Datim, Intfw, Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2701,14 +2701,14 @@ SUBROUTINE surfhw(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vifwfg, 
 
    !     determine what happens to the moisture supply
    CALL dsphwt(imin, imax, ratio, Msupy, Uzsn, Uzs, Uzra, Intgrl, Uzfg, Lsno, Messu, Msgfl, Datim, &
-         & Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
+         Ecnt1, Infil, Uzi, Ifwi, Psur, Uzfrac)
 
 END SUBROUTINE surfhw
 
 
 SUBROUTINE surohw(Rtopfg, Fsmsfg, Dayfg, Vnnfg, Mon, Nxtmon, Day, Ndays, Srrc, Srexp, Nsrows, &
-      & Nscols, Surtab, Nsurm, Lsur, Slsur, Psur, Delt60, Messu, Msgfl, Lsno, Ecnt2, &
-      & Nsur, Dec, Src, Surs, Suro)
+      Nscols, Surtab, Nsurm, Lsur, Slsur, Psur, Delt60, Messu, Msgfl, Lsno, Ecnt2, &
+      Nsur, Dec, Src, Surs, Suro)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2907,8 +2907,8 @@ END SUBROUTINE suroft
 
 
 SUBROUTINE adjgwe(Datim, Lsno, Messu, Msgfl, Pcw, Pgw, Upgw, Ulgws, Llgws, Uzlim, Lzlim, Selv, &
-      & Uelv, Lelv, Ifwsc, Uzsn, Uzca, Lzsn, Tgws0, Uprgn, Lowrgn, Uelfac, Lelfac, Surs, &
-      & Ifws, Uzs, Lzs, Agws, Tgws, Gwel)
+      Uelv, Lelv, Ifwsc, Uzsn, Uzca, Lzsn, Tgws0, Uprgn, Lowrgn, Uelfac, Lelfac, Surs, &
+      Ifws, Uzs, Lzs, Agws, Tgws, Gwel)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2980,7 +2980,7 @@ SUBROUTINE adjgwe(Datim, Lsno, Messu, Msgfl, Pcw, Pgw, Upgw, Ulgws, Llgws, Uzlim
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: dgws, dgwsx, difws, dlzs, dsus, duzs, gwfrac, nwagws, nwgwel, nwlzs, nwtgws, slice, &
-         & upper
+         upper
    INTEGER :: donefg, ecnt, sclu, sgrp
 
    !  + + + FUNCTIONS + + +
@@ -3348,8 +3348,8 @@ END SUBROUTINE uzgwrs
 
 
 SUBROUTINE dispos(Imin, Imax, Ratio, Msupy, Uzsn, Uzs, Delt60, Dec, Src, Uzra, Intgrl, Rtopfg, &
-      & Uzfg, Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Surs, Ecnt1, Ecnt2, &
-      & Infil, Uzi, Ifwi, Suro)
+      Uzfg, Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Surs, Ecnt1, Ecnt2, &
+      Infil, Uzi, Ifwi, Suro)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3721,7 +3721,7 @@ END SUBROUTINE etbase
 
 
 SUBROUTINE etlzon(Dayfg, Vlefg, Mon, Day, Lzetpm, Nxtmon, Ndays, Lzsn, Delt60, Lzetp, Rempet, &
-      & Rparm, Lzs, Taet, Lzet)
+      Rparm, Lzs, Taet, Lzet)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -3989,8 +3989,8 @@ END SUBROUTINE etuzs
 
 
 SUBROUTINE evapt(Pet, Basetp, Uzsn, Agwetp, Kvary, Dayfg, Vlefg, Lzetpm, Mon, Nxtmon, Day, Ndays, &
-      & Lzsn, Delt60, Rtopfg, Ncanpy, Agwo, Ceps, Uzs, Agws, Gwvs, Lzetp, Rparm, Lzs, &
-      & Surs, Rempet, Taet, Baset, Cepe, Uzet, Agwet, Lzet, Suret)
+      Lzsn, Delt60, Rtopfg, Ncanpy, Agwo, Ceps, Uzs, Agws, Gwvs, Lzetp, Rparm, Lzs, &
+      Surs, Rempet, Taet, Baset, Cepe, Uzet, Agwet, Lzet, Suret)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -4143,7 +4143,7 @@ SUBROUTINE evapt(Pet, Basetp, Uzsn, Agwetp, Kvary, Dayfg, Vlefg, Lzetpm, Mon, Nx
    !     parameter LZETP and recalculation of RPARM are correctly done
    !     simulate ET from the lower zone
    CALL etlzon(Dayfg, Vlefg, Mon, Day, Lzetpm, Nxtmon, Ndays, Lzsn, Delt60, Lzetp, Rempet, Rparm, &
-         & Lzs, Taet, Lzet)
+         Lzs, Taet, Lzet)
 
 END SUBROUTINE evapt
 
@@ -4358,7 +4358,7 @@ END SUBROUTINE gwater
 
 
 SUBROUTINE icept(Vcsfg, Dayfg, Cepscm, Mon, Nxtmon, Day, Ndays, Supy, Irrcep, Ncanpy, Cepsc, Ceps, &
-      & Cepo)
+      Cepo)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -4449,7 +4449,7 @@ END SUBROUTINE icept
 
 
 SUBROUTINE intflw(Dayfg, Vircfg, Ircm, Mon, Nxtmon, Day, Ndays, Delt60, Ifwi, Ifwli, Irc, Ifwk1, &
-      & Ifwk2, Ifws, Uzs, Ifwo)
+      Ifwk2, Ifws, Uzs, Ifwo)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -4674,7 +4674,7 @@ SUBROUTINE proute(Psur, Rtopfg, Delt60, Dec, Src, Messu, Msgfl, Lsno, Surs, Ecnt
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: a1, change, dfact, dfsuro, dsuro, dterm, dummy, fact, ffact, fsuro, ratio, ssupr, &
-         & sterm, surse, sursm, sursnw, tsuro
+         sterm, surse, sursm, sursnw, tsuro
    INTEGER :: count, sclu, sgrp
 
    !  + + + FUNCTIONS + + +
@@ -4816,9 +4816,9 @@ END SUBROUTINE proute
 
 
 SUBROUTINE surfac(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vnnfg, Nsurm, Lsur, Slsur, &
-      & Vifwfg, Intfwm, Msupy, Uzsn, Uzs, Delt60, Uzra, Intgrl, Rtopfg, Uzfg, Mon, &
-      & Nxtmon, Day, Ndays, Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Dec, Src, &
-      & Nsur, Intfw, Surs, Ecnt1, Ecnt2, Infil, Uzi, Ifwi, Suro)
+      Vifwfg, Intfwm, Msupy, Uzsn, Uzs, Delt60, Uzra, Intgrl, Rtopfg, Uzfg, Mon, &
+      Nxtmon, Day, Ndays, Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Dec, Src, &
+      Nsur, Intfw, Surs, Ecnt1, Ecnt2, Infil, Uzi, Ifwi, Suro)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -4988,8 +4988,8 @@ SUBROUTINE surfac(Lzrat, Infilt, Infexp, Inffac, Infild, Fsmsfg, Dayfg, Vnnfg, N
    !     not been subdivided into blocks
    !     determine what happens to the moisture supply
    CALL dispos(imin, imax, ratio, Msupy, Uzsn, Uzs, Delt60, Dec, Src, Uzra, Intgrl, Rtopfg, Uzfg, &
-         & Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Surs, Ecnt1, Ecnt2, Infil, Uzi, &
-         & Ifwi, Suro)
+         Lsno, Messu, Msgfl, Datim, Nsrows, Nscols, Surtab, Surs, Ecnt1, Ecnt2, Infil, Uzi, &
+         Ifwi, Suro)
 
 END SUBROUTINE surfac
 
@@ -5578,28 +5578,28 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
             !           not using high water table algorithms
             WRITE(Printu, 99002)
             99002 FORMAT(/, "   STATE VARIABLES", 13X, &
-                  &"      PERS      CEPS      SURS       UZS      IFWS       LZS", &
-                  &"      AGWS      GWVS    INFFAC    PETADJ")
+                  "      PERS      CEPS      SURS       UZS      IFWS       LZS", &
+                  "      AGWS      GWVS    INFFAC    PETADJ")
          ELSE
             !           using high water table algorithms
             WRITE(Printu, 99003)
             99003 FORMAT(/, "   STATE VARIABLES", 13X, &
-                  &"    PERS    CEPS    SURS     UZS    IFWS     LZS", &
-                  &"    AGWS    GWVS    TGWS    GWEL  INFFAC  PETADJ")
+                  "    PERS    CEPS    SURS     UZS    IFWS     LZS", &
+                  "    AGWS    GWVS    TGWS    GWEL  INFFAC  PETADJ")
          END IF
          !         snow is not being considered
       ELSE IF (HWtfg == 0) THEN
          !           not using high water table algorithms
          WRITE(Printu, 99004)
          99004 FORMAT(/, "   STATE VARIABLES", 13X, &
-               &"      PERS      CEPS      SURS       UZS      IFWS       LZS", &
-               &"      AGWS      GWVS")
+               "      PERS      CEPS      SURS       UZS      IFWS       LZS", &
+               "      AGWS      GWVS")
       ELSE
          !           using high water table algorithms
          WRITE(Printu, 99005)
          99005 FORMAT(/, "   STATE VARIABLES", 13X, &
                "    PERS    CEPS    SURS     UZS    IFWS     LZS", &
-               &"    AGWS    GWVS    TGWS    GWEL")
+               "    AGWS    GWVS    TGWS    GWEL")
       END IF
 
       IF (Unitfg == 1) THEN
@@ -5636,7 +5636,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
       IF (HWtfg == 1) THEN
          !         using high water table algorithms
          IF (Printu > 0 .AND. PFlag(3) <= Lev) WRITE(Printu, 99011) ppers, pstatc, &
-               & (pstat1(i), i = 6, 13), PWst3
+               (pstat1(i), i = 6, 13), PWst3
          IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
             !           compile values for binary printout
             acnt = acnt + 1
@@ -5663,7 +5663,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
       ELSE
          !         not using high water table algorithms
          IF (Printu > 0 .AND. PFlag(3) <= Lev) WRITE(Printu, 99010) ppers, pstatc, &
-               & (pstat1(i), i = 6, 11), PWst3
+               (pstat1(i), i = 6, 11), PWst3
          IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
             !           compile values for binary printout
             acnt = acnt + 1
@@ -5692,7 +5692,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
    ELSE IF (HWtfg == 1) THEN
       !         using high water table algorithms
       IF (Printu > 0 .AND. PFlag(3) <= Lev) WRITE(Printu, 99011) ppers, pstatc, &
-            & (pstat1(i), i = 6, 13)
+            (pstat1(i), i = 6, 13)
       IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
          !           compile values for binary printout
          acnt = acnt + 1
@@ -5713,7 +5713,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
    ELSE
       !         not using high water table algorithms
       IF (Printu > 0 .AND. PFlag(3) <= Lev) WRITE(Printu, 99010) ppers, pstatc, &
-            & (pstat1(i), i = 6, 11)
+            (pstat1(i), i = 6, 11)
       IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
          !           compile values for binary printout
          acnt = acnt + 1
@@ -5786,11 +5786,11 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
          WRITE(Printu, 99019)
          99019 FORMAT("     EXTNL INFLOWS & OUTFLOWS  ", &
-               &"  MOISTURE<-----OUTFLOWS TO STREAM---------->(SUM) DEEP PERC", &
-               &"<----------------LATERAL INFLOWS----------------->")
+               "  MOISTURE<-----OUTFLOWS TO STREAM---------->(SUM) DEEP PERC", &
+               "<----------------LATERAL INFLOWS----------------->")
          WRITE(Printu, 99020)
          99020 FORMAT(31X, "      SUPY      SURO      IFWO      AGWO", &
-               &"      PERO      IGWI     SURLI      UZLI     IFWLI", "      LZLI     AGWLI")
+               "      PERO      IGWI     SURLI      UZLI     IFWLI", "      LZLI     AGWLI")
       END IF
 
       IF (Unitfg == 1) THEN
@@ -5829,7 +5829,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
          WRITE(Printu, 99024)
          99024 FORMAT("     EXTNL INFLOWS & OUTFLOWS  ", &
-               &"  MOISTURE<-----OUTFLOWS TO STREAM---------->(SUM) DEEP PERC")
+               "  MOISTURE<-----OUTFLOWS TO STREAM---------->(SUM) DEEP PERC")
          WRITE(Printu, 99025)
          99025 FORMAT(31X, "      SUPY      SURO      IFWO      AGWO", "      PERO      IGWI")
       END IF
@@ -5868,19 +5868,19 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
          WRITE(Printu, 99029)
          99029 FORMAT(/, "     EVAPOTRANSPIRATION         POTENTIAL<---------", &
-               &"-----------ET COMPONENTS-------------------->(SUM)")
+               "-----------ET COMPONENTS-------------------->(SUM)")
          WRITE(Printu, 99030)
          99030 FORMAT(31X, "       PET      CEPE      UZET      LZET", &
-               & "     AGWET     BASET      TAET")
+               "     AGWET     BASET      TAET")
       END IF
       !       using surface water evaporation
    ELSE IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
       WRITE(Printu, 99031)
       99031 FORMAT(/, "     EVAPOTRANSPIRATION         POTENTIAL<---------", &
-            &"----------------ET COMPONENTS------------------------", "->(SUM)")
+            "----------------ET COMPONENTS------------------------", "->(SUM)")
       WRITE(Printu, 99032)
       99032 FORMAT(31X, "       PET      CEPE      SURET     UZET      LZET", &
-            &"     AGWET     BASET      TAET")
+            "     AGWET     BASET      TAET")
    END IF
 
    IF (Unitfg == 1) THEN
@@ -5918,7 +5918,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
    IF (HWtfg == 0 .AND. RTopfg/=3) THEN
       !       not using surface water evaporation
       IF (Printu > 0 .AND. PFlag(3) <= Lev) WRITE(Printu, 99037) pcflx3(1), pcepe, &
-            & (pcflx3(i), i = 8, 12)
+            (pcflx3(i), i = 8, 12)
       IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
          !         compile values for binary printout
          acnt = acnt + 1
@@ -5939,7 +5939,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
    ELSE
       !       using surface water evaporation
       IF (Printu > 0 .AND. PFlag(3) <= Lev) WRITE(Printu, 99037) pcflx3(1), pcepe, &
-            & (pcflx3(i), i = 7, 12)
+            (pcflx3(i), i = 7, 12)
       IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
          !         compile values for binary printout
          acnt = acnt + 1
@@ -5984,7 +5984,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
    IF (Printu > 0 .AND. PFlag(3) <= Lev) THEN
       WRITE(Printu, 99040)
       99040 FORMAT(/, "     INTERNAL FLUXES", 11X, &
-            &"      IFWI       UZI     INFIL      PERC       LZI      AGWI")
+            "      IFWI       UZI     INFIL      PERC       LZI      AGWI")
    END IF
 
    IF (Unitfg == 1) THEN
@@ -6019,10 +6019,10 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
          WRITE(Printu, 99044)
          99044 FORMAT(/, "     IRRIGATION FLUXES", 7X, &
                "     IRRIG   IRRIG<----WITHDRAWALS------->", &
-               &"<----------------APPLICATIONS------------------>")
+               "<----------------APPLICATIONS------------------>")
          WRITE(Printu, 99045)
          99045 FORMAT(31X, "  DEMAND   SHORT  EXTERN  ACT GW  RCHRES", &
-               &"  CANOPY    SURF   UPPER   LOWER     AGW   TOTAL")
+               "  CANOPY    SURF   UPPER   LOWER     AGW   TOTAL")
       END IF
       IF (Unitfg == 1) THEN
          !         english units
@@ -6073,7 +6073,7 @@ SUBROUTINE pwaprt(Unitfg, Lev, Printu, Binu)
 
    i = 1
    CALL balchk(i, LSno, DAtim, MEssu, Printu, MSgfl, pperss, ppers, pcflx7(1), pcflx7(2), unitid, &
-         & i1, PWwcnt(1))
+         i1, PWwcnt(1))
 
    IF (Binu > 0 .AND. abs(BFlag(3)) <= Lev) THEN
       !       write binary output

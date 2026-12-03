@@ -676,7 +676,7 @@ SUBROUTINE estadd(Messfl, Tclu, Tgrp, Kgrp, Operno, Addofg, Srec, Erec)
    CHARACTER(1) :: blnk
    CHARACTER(1), DIMENSION(3), SAVE :: cblnk, cstr
    INTEGER :: cont, i, i0, i1, i12, i3, i78, idno, im1, initfg, ipos, irpt, ith, j, key, lgrp, &
-         & nflds, nmhdrw, numrec, olen, opid, retcod, sgrp
+         nflds, nmhdrw, numrec, olen, opid, retcod, sgrp
    CHARACTER(1), DIMENSION(30) :: ftyp
    CHARACTER(1), DIMENSION(2) :: hbext
    CHARACTER(1), DIMENSION(78, 5) :: hdrbuf
@@ -790,7 +790,7 @@ SUBROUTINE estadd(Messfl, Tclu, Tgrp, Kgrp, Operno, Addofg, Srec, Erec)
          !     put header lines for this table
          !     get this tables format info
          CALL wmsgtx(Messfl, Tclu, Tgrp, nflds, scol, flen, ftyp, apos, imin, imax, idef, rmin, &
-               & rmax, rdef, nmhdrw, hdrbuf, retcod)
+               rmax, rdef, nmhdrw, hdrbuf, retcod)
          DO i = 1, nmhdrw
             IF (flen(1) == 4) THEN
                !         insert 2 blanks in header lines to restore to original
@@ -1142,7 +1142,7 @@ END SUBROUTINE xtable
 
 
 SUBROUTINE xtableex(Msgfl, Omcode, Tabno, Uunits, Init, Addfg, Occur, Retkey, Cbuff, Rectyp, &
-      & Retcod)
+      Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -1278,7 +1278,7 @@ SUBROUTINE xtableex(Msgfl, Omcode, Tabno, Uunits, Init, Addfg, Occur, Retkey, Cb
                   !           read info for this type of table from message file
                   key = srec
                   CALL wmsgtx(Msgfl, Omcode, sgrp, nflds, scol, flen, ftyp, apos, imin, imax, &
-                        & idef, rmin, rmax, rdef, nmhdrw, hdrbuf, itmp)
+                        idef, rmin, rmax, rdef, nmhdrw, hdrbuf, itmp)
                   !           WRITE(*,*) 'XTABLE:',KEY,SREC,EREC,NMHDRW,HEDCNT
                END IF
             END IF

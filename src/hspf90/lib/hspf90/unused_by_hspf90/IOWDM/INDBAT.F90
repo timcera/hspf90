@@ -84,38 +84,38 @@ SUBROUTINE initat(Vers, Space, Time)
    !     + + + DATA INITIALIZATIONS + + +
    !          integer attributes, shared
    DATA inams, indxs/"TCODE ", "TGROUP", "TSFORM", "COMPFG", "VBTIME", "TSBYR ", "TSSTEP", &
-         &"space3", "space4", "space5", "space1", "space2", "ISTAID", 17, 34, 84, 83, 85, 27, 33, 0&
+         "space3", "space4", "space5", "space1", "space2", "ISTAID", 17, 34, 84, 83, 85, 27, 33, 0&
          , &
-         & 0, 0, 0, 0, 51/
+         0, 0, 0, 0, 51/
    !          real and character attributes, shared (name, index, length)
    DATA rnams, cnams, rndxs, cndxs, clens/"TSFILL", "STAID ", "TSTYPE", "STANAM", 32, 2, 1, 45, &
-         & 16, 4, 48/
+         16, 4, 48/
    !           for each version, number of integer, real, & character
    DATA amxv/6, 7, 4, 2, 0, 1, 4, 4, 0/
    !          additional integer attributes (name, index)
    DATA inam, indx/"PARMCD", "STATCD", "STFIPS", "DSCODE", "COCODE", "HUCODE", "STFIPS", "DSCODE", &
-         & 4*"      ", "PARMCD", "STATCD", "SEASBG", "SEASND", 2*"      ", 56, 57, 41, 42, 6, 4, 41&
+         4*"      ", "PARMCD", "STATCD", "SEASBG", "SEASND", 2*"      ", 56, 57, 41, 42, 6, 4, 41&
          , 42, 4*0, &
          56, 57, 256, 257, 2*0/
    !          additional real attributes (name, index)
    DATA rnam, rndx/"LATDEG", "LNGDEG", "DAREA ", "CONTDA", "DATUM ", "WELLDP", "BASEQ ", &
-         &7*"      ", "XSECLC", "DEPTH ", "LATDEG", "LNGDEG", 3*"      ", 8, 9, 11, 43, 264, 47, 49&
+         7*"      ", "XSECLC", "DEPTH ", "LATDEG", "LNGDEG", 3*"      ", 8, 9, 11, 43, 264, 47, 49&
          ,&
-         & 7*0, 258, 259, 8, 9, 3*0/
+         7*0, 258, 259, 8, 9, 3*0/
    !          additional character attributes (name, index, length)
    DATA cnam, cndx, clen/"SITECO", "AQTYPE", "GUCODE", "AGENCY", "AGENCY", 3*"      ", 4*"      ",&
-         & 44, 48, 46, 40, 40, 3*0, 4*0, 4, 4, 8, 8, 8, 3*0, 4*0/
+         44, 48, 46, 40, 40, 3*0, 4*0, 4, 4, 8, 8, 8, 3*0, 4*0/
    !          missing value indicators for attributes
    DATA imiss, rmiss, cmiss/ -999, -999.0, " "/
 
    99002 FORMAT(//, " <-- initat:  aver =  ", i5, /, "              aimx =  ", i5, /, &
-         &"              armx =  ", i5, /, "              acmx =  ", i5)
+         "              armx =  ", i5, /, "              acmx =  ", i5)
    99003 FORMAT(//, "              aindx:  ", 10I5, /, 22X, 9I5, /, "              arndx:  ", 8I5, &
-         & /, "              acndx:  ", 7I5, /, "              aclen:  ", 7I5)
+         /, "              acndx:  ", 7I5, /, "              aclen:  ", 7I5)
    99004 FORMAT(//, "              aival:  ", 5I10, /, 22X, 5I10, /, "                      ", 5I10&
          ,&
-         & /, 22X, 4I10, /, "              arval:  ", 5F10.0, /, 22X, 3F10.0, /, &
-         &"              acval:  ", 50A1, /22X, 42A1)
+         /, 22X, 4I10, /, "              arval:  ", 5F10.0, /, 22X, 3F10.0, /, &
+         "              acval:  ", 50A1, /22X, 42A1)
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -288,16 +288,16 @@ SUBROUTINE inatrb(Messfl, Fe, Wdmfl, Dsn, Ret)
    !     + + + EXTERNALS + + +
 
    99008 FORMAT(//, " --> inatrb:   dsn =  ", i5, /, "              aver =  ", i5, /, &
-         &"              aimx =  ", i5, /, "              armx =  ", i5, /, &
-         &"              acmx =  ", i5)
+         "              aimx =  ", i5, /, "              armx =  ", i5, /, &
+         "              acmx =  ", i5)
    99009 FORMAT(//, " <-- inatrb:  aver =  ", i5, /, "              aimx =  ", i5, /, &
-         &"              armx =  ", i5, /, "              acmx =  ", i5)
+         "              armx =  ", i5, /, "              acmx =  ", i5)
    99010 FORMAT(//, "              aindx:  ", 10I5, /, 22X, 9I5, /, "              arndx:  ", 8I5, &
-         & /, "              acndx:  ", 7I5, /, "              aclen:  ", 7I5)
+         /, "              acndx:  ", 7I5, /, "              aclen:  ", 7I5)
    99011 FORMAT(//, "              aival:  ", 5I10, /, 22X, 5I10, /, "                      ", 5I10&
          ,&
-         & /, 22X, 4I10, /, "              arval:  ", 5F10.0, /, 22X, 3F10.0, /, &
-         &"              acval:  ", 50A1, /22X, 42A1)
+         /, 22X, 4I10, /, "              arval:  ", 5F10.0, /, 22X, 3F10.0, /, &
+         "              acval:  ", 50A1, /22X, 42A1)
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -387,7 +387,7 @@ SUBROUTINE inatrb(Messfl, Fe, Wdmfl, Dsn, Ret)
                99004 FORMAT(2X, "              ", 6A1, 2X, 48A1)
             ELSE IF (retc == -101 .AND. ACval(i) == "n" .AND. ACval(i + 1) == "o" .AND. ACval(i + 2&
                   ) &
-                     & == "n" .AND. ACval(i + 3) == "e") THEN
+                     == "n" .AND. ACval(i + 3) == "e") THEN
                !             invalid charater type is 'none', assume not defined & ignore
                Ret = Ret + 0
             ELSE IF (retc/=-102 .AND. retc/=-104) THEN
@@ -461,15 +461,15 @@ SUBROUTINE initax
    DATA missi, missr, blank/ -999, -999.0, " "/
    DATA ipta, amxv/13, 2, 1, 7, 7, 84, 3, 0, 68, 5, 4, 68, 1, 0, 68/
    99001 FORMAT(//, " --> initax:  aver =  ", i5, /, "              aimx =  ", i5, /, &
-         &"              armx =  ", i5, /, "              acmx =  ", i5)
+         "              armx =  ", i5, /, "              acmx =  ", i5)
    99002 FORMAT(//, " <-- initax:  aver =  ", i5, /, "              aimx =  ", i5, /, &
-         &"              armx =  ", i5, /, "              acmx =  ", i5)
+         "              armx =  ", i5, /, "              acmx =  ", i5)
    99003 FORMAT(//, "              aindx:  ", 10I5, /, 22X, 9I5, /, "              arndx:  ", 8I5, &
-         & /, "              acndx:  ", 7I5, /, "              aclen:  ", 7I5)
+         /, "              acndx:  ", 7I5, /, "              aclen:  ", 7I5)
    99004 FORMAT(//, "              aival:  ", 5I10, /, 22X, 5I10, /, "                      ", 5I10&
          ,&
-         & /, 22X, 4I10, /, "              arval:  ", 5F10.0, /, 22X, 3F10.0, /, &
-         &"              acval:  ", 50A1, /22X, 42A1)
+         /, 22X, 4I10, /, "              arval:  ", 5F10.0, /, 22X, 3F10.0, /, &
+         "              acval:  ", 50A1, /22X, 42A1)
 
    !     + + + END SPECIFICATIONS + + +
 

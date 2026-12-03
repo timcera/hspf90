@@ -1,5 +1,5 @@
 SUBROUTINE gsetmp(Xphys, Yphys, Xpage, Ypage, Devcod, Window, Drawn, Xyout, Ncoli, Rxdc, Rydc, &
-      & Inpt)
+      Inpt)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -29,7 +29,7 @@ SUBROUTINE gsetmp(Xphys, Yphys, Xpage, Ypage, Devcod, Window, Drawn, Xyout, Ncol
    REAL :: rtmp, rtmz, rxmin, rxndc, rxwin, rymin, ryndc, rywin, x2, xrpge, y2, yrpge, zero
    REAL, DIMENSION(1) :: rval
    EXTERNAL drwbdr, gclrwk, ginlc, gprec, gqcf, gqdsp, gqli, gsclip, gselnt, gsvp, gswkvp, gswkwn, &
-         & gswn
+         gswn
    !
    ! End of declarations
    !
@@ -195,7 +195,7 @@ SUBROUTINE gsetmp(Xphys, Yphys, Xpage, Ypage, Devcod, Window, Drawn, Xyout, Ncol
       CALL ginlc(Window, Inpt, vid, Xphys + Xpage / 2.0, Yphys + Ypage / 2.0, ipet, zero, Rxdc, &
             zero, &
             Rydc, &
-            & ilen, datrec)
+            ilen, datrec)
    ELSE
       !       assume no input available
       Inpt = 0
@@ -402,8 +402,8 @@ END SUBROUTINE gelblr
 
 
 SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, Popcnt, Optid, &
-      & Optnam, Stafl, Mkid, Mkx, Mky, Window, Nclact, Clact, Msiz, Mkdis, Mkstat, &
-      & Txmin, Txmax, Tymin, Tymax, Ians, Zoomed, Clickd)
+      Optnam, Stafl, Mkid, Mkx, Mky, Window, Nclact, Clact, Msiz, Mkdis, Mkstat, &
+      Txmin, Txmax, Tymin, Tymax, Ians, Zoomed, Clickd)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CSTAID.INC'
    !
@@ -446,7 +446,7 @@ SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, 
    ! Local variable declarations
    !
    INTEGER :: actflg, dspfg, fe, i, i0, i1, ierr, iold, ipet, iprnfl, ista, it, itmp, ix, j, &
-         & locflg, mclr1, mclr2, mtyp, ndsn, staclo, tmploc, vid
+         locflg, mclr1, mclr2, mtyp, ndsn, staclo, tmploc, vid
    INTEGER, DIMENSION(MXDSN) :: adsn
    CHARACTER(1), DIMENSION(1) :: cval
    CHARACTER(80), DIMENSION(1) :: datrec
@@ -454,7 +454,7 @@ SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, 
    REAL :: msizf, px, py, rtmp, x1, x2, y1, y2, zero
    REAL, DIMENSION(1) :: rval
    EXTERNAL caldis, clgdsn, clgetg, gedopt, ginlc, gmark1, gprec, grqlc, gschh, gspmci, gstxci, &
-         & gtx, staprt, tsdsac, tsdslc
+         gtx, staprt, tsdsac, tsdslc
    !
    ! End of declarations
    !
@@ -545,7 +545,7 @@ SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, 
       iold = ista
       ipet = 1
       CALL ginlc(Window, Inpt, vid, Mkx(staclo), Mky(staclo), ipet, zero, Rxdc, zero, Rydc, itmp, &
-            & datrec)
+            datrec)
       ista = Mkid(staclo)
       WRITE(fe, *) "ID:     ", ista, Ians
       IF (ista > 0) THEN
@@ -585,8 +585,8 @@ SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, 
             END IF
             !             this routine supplied by the application program
             IF (dspfg >= 0) CALL staprt(iprnfl, dspfg, Stafl, ista, Brsfg, Xyout, Tymin, Txmin, &
-                  & Popcnt, Optid, Optnam, Ians, Devcod, Hancnt, Mkid, Mkx, &
-                  & Mky)
+                  Popcnt, Optid, Optnam, Ians, Devcod, Hancnt, Mkid, Mkx, &
+                  Mky)
          END IF
 
          IF (Ians == -1) THEN
@@ -671,7 +671,7 @@ SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, 
          Ians = ista
          !           display option active
          IF (Ians/=-5) CALL gedopt(i0, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, Ians, Devcod, &
-               & Hancnt, Mkid, Mkx, Mky)
+               Hancnt, Mkid, Mkx, Mky)
          !           since window is back to full there's no need to remember
          !           that zoom was used
          IF (Ians == -4) Zoomed = 0
@@ -716,7 +716,7 @@ SUBROUTINE gemagt(Inpt, Devcod, Hancnt, Brsfg, Rxdc, Rydc, Xyout, Xphys, Yphys, 
                Ians = -1
                !             display option active
                CALL gedopt(i0, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, Ians, Devcod, Hancnt, &
-                     & Mkid, Mkx, Mky)
+                     Mkid, Mkx, Mky)
             ELSE
                !             reset coords for zoom
                IF (x1 > x2) THEN
@@ -749,7 +749,7 @@ END SUBROUTINE gemagt
 
 
 SUBROUTINE gedopt(Initfg, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, Ians, Devcod, Hancnt, Mkid, &
-      & Mkx, Mky)
+      Mkx, Mky)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -909,7 +909,7 @@ SUBROUTINE msetup(Devtyp, Devcod, Window, Windim, Msizf, Retcod, Iwait, Imet)
    !
    INTEGER, DIMENSION(5), SAVE :: aconid
    INTEGER :: alh, alv, bcolor, clrfrc, conid, err, errind, fcolor, font, i, iblue, ic, ichsp, &
-         & ichxp, ierr, igreen, ired, iss, istate, jr, lbcolr, ldr, lodr, prec, prmind
+         ichxp, ierr, igreen, ired, iss, istate, jr, lbcolr, ldr, lodr, prec, prmind
    REAL :: bcb, bcg, bcr, cb, cg, chbx, chby, chh, chsp, chxp, cr, fcb, fcg, fcr
    REAL, DIMENSION(2), SAVE :: blue, green, red
    CHARACTER(8) :: clrstr
@@ -921,7 +921,7 @@ SUBROUTINE msetup(Devtyp, Devcod, Window, Windim, Msizf, Retcod, Iwait, Imet)
    REAL, DIMENSION(1) :: ra
    CHARACTER(80) :: str
    EXTERNAL anprgt, gacwk, gesc, ggmtfl, ggtgla, gopwk, gplbcl, gprec, gqchb, gqchh, gqchsp, &
-         & gqchxp, gqops, gqtxfp, gqwks, gsasf, gschsp, gschxp, gscr, gstxal, gstxfp
+         gqchxp, gqops, gqtxfp, gqwks, gsasf, gschsp, gschxp, gscr, gstxal, gstxfp
    !
    ! End of declarations
    !

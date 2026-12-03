@@ -1,9 +1,25 @@
 SUBROUTINE zselca(Cpath, Npath, Cctag, Ccprog, Ccdate, Cctime, Cdtype, Irvers, Ndata, Nhead, &
-      & Jnpath, Lselca, Lmatch, Lcdcat, Lerr)
+      Jnpath, Lselca, Lmatch, Lcdcat, Lerr)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssca_state
-   USE hec_zdsscm_state
-   USE hec_zdssmz_state
+   USE hec_zdssca_state, ONLY: &
+         lextnd, &
+         lsort, &
+         nopths, &
+         jcunit, &
+         jnunit, &
+         iorder, &
+         isunit, &
+         maxprt, &
+         ibpmax, &
+         iepmax, &
+         mtotal, &
+         int32
+   USE hec_zdsscm_state, ONLY: lmap, &
+         ltwcat, &
+         ntwpat, &
+         mapunt
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -131,7 +147,7 @@ SUBROUTINE zselca(Cpath, Npath, Cctag, Ccprog, Ccdate, Cctime, Cdtype, Irvers, N
       IF (LSort) THEN
          !     Write the catalog line to the temporary direct access file
          WRITE(cline, 99004, ERR=200) Cctag, Ccprog, Ccdate, Cctime, Cdtype, Irvers, Ndata, &
-               & Cpath(1:Npath)
+               Cpath(1:Npath)
          99004 FORMAT(a8, 2X, a6, 2X, a7, 1X, a5, 2X, a3, i4, i5, 3X, a)
          WRITE(ISunit(3), REC=NOpths, ERR=200) cline(1:128)
 
@@ -144,7 +160,7 @@ SUBROUTINE zselca(Cpath, Npath, Cctag, Ccprog, Ccdate, Cctime, Cdtype, Irvers, N
       ELSE
          !     Write info and Pathname directly to the catalog
          WRITE(JCunit, 99005, ERR=200) NOpths, Cctag, Ccprog, Ccdate, Cctime, Cdtype, Irvers, &
-               & Ndata, Cpath(1:Npath)
+               Ndata, Cpath(1:Npath)
          99005 FORMAT(i6, 2X, a8, 2X, a6, 2X, a7, 1X, a5, 2X, a3, i4, i5, 3X, a)
          IF (LMap) WRITE(MApunt, 99006, ERR=200) Cpath(1:Npath)
          99006 FORMAT(a)
@@ -209,7 +225,7 @@ SUBROUTINE zselca(Cpath, Npath, Cctag, Ccprog, Ccdate, Cctime, Cdtype, Irvers, N
    200 WRITE(MUnit, 99011)
    99011 FORMAT(/" **** ZCATLG - Error During Catalog Write ****", /, &
          " Unable to Create Catalog", &
-         & /)
+         /)
    Lerr = .TRUE.
    GOTO 100
    99002 FORMAT(i6.6)

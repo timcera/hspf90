@@ -36,7 +36,7 @@ MODULE hspf_scratch_ctslr
 
    PUBLIC :: baseyr, dscmpr, dsdelt, dsdsno, dsfrec, dslabl, dslrec, dssec, dumlab, fmt, gapcod, &
          keys, lastyr, &
-         & lblsz, locatn, memnam, mkind, msub, name, nmems, obstim, sta, tbuff, units, vofrwd, &
+         lblsz, locatn, memnam, mkind, msub, name, nmems, obstim, sta, tbuff, units, vofrwd, &
          vokey, voyear, yearor
 
 END MODULE hspf_scratch_ctslr

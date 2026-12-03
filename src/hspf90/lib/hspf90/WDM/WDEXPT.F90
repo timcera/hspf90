@@ -30,8 +30,8 @@ SUBROUTINE prwmte(Wdmsfl, Sucifl, Dsn, Lsdat, Ledat)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: addafg, badjfg, curbks, curcmp, curpos, curqua, currec, curtst, curtun, donfg, &
-         & dsfrec, egpfg, gpflg, gpind, gposen, i1, j, j1, j2, lgrpfg, ltspt, numskp, oldnov, &
-         & retcod, rind, tgroup, tstep, tunit
+         dsfrec, egpfg, gpflg, gpind, gposen, i1, j, j1, j2, lgrpfg, ltspt, numskp, oldnov, &
+         retcod, rind, tgroup, tstep, tunit
    INTEGER, DIMENSION(6) :: bledat, blsdat, curdat, gpedat, gpsdat, tdat
    INTEGER(KIND=INT32) :: curcnt, curnov, nval, tmpnov
    REAL :: curval, ltolr, ltsfil, preval
@@ -67,7 +67,7 @@ SUBROUTINE prwmte(Wdmsfl, Sucifl, Dsn, Lsdat, Ledat)
 
    !  get info about timser dsn
    CALL wtfndg(Wdmsfl, Dsn, gpflg, Lsdat, tstep, tunit, nval, dsfrec, ltsfil, tgroup, ltolr, &
-         & ltspt, gpind, gposen, gpsdat, tdat, retcod)
+         ltspt, gpind, gposen, gpsdat, tdat, retcod)
 
    CALL wdatcp(Lsdat, curdat)
    CALL wdatcp(Lsdat, tdat)
@@ -86,8 +86,8 @@ SUBROUTINE prwmte(Wdmsfl, Sucifl, Dsn, Lsdat, Ledat)
    !  skip as required within group, dont need VBTIME because
    !  ADDAFG is 0
    CALL wtskvx(Wdmsfl, gpind, gpsdat, tdat, dsfrec, ltsfil, tgroup, badjfg, addafg, addafg, &
-         & currec, curbks, curpos, curnov, curval, preval, curtst, curtun, curcmp, curqua, &
-         & curcnt, curdat, retcod, blsdat, bledat)
+         currec, curbks, curpos, curnov, curval, preval, curtst, curtun, curcmp, curqua, &
+         curcnt, curdat, retcod, blsdat, bledat)
    IF (retcod == -10) THEN
       !     missing group in span of data, write missing val
       curqua = 31
@@ -120,7 +120,7 @@ SUBROUTINE prwmte(Wdmsfl, Sucifl, Dsn, Lsdat, Ledat)
          IF (curcmp == 1) THEN
             !           compressed format
             WRITE(Sucifl, 99002) curdat, curtun, curtst, curqua, tmpnov, curcmp, &
-                  & WRbuff(curpos, rind)
+                  WRbuff(curpos, rind)
          ELSE
             !           uncompressed format
             j1 = curcnt
@@ -134,7 +134,7 @@ SUBROUTINE prwmte(Wdmsfl, Sucifl, Dsn, Lsdat, Ledat)
                IF (j1 == curcnt) THEN
                   !                 first write
                   WRITE(Sucifl, 99002) curdat, curtun, curtst, curqua, tmpnov, curcmp, &
-                        & (WRbuff(j, rind), j = curbks + j1, curbks + j2)
+                        (WRbuff(j, rind), j = curbks + j1, curbks + j2)
                ELSE
                   WRITE(Sucifl, 99003)(WRbuff(j, rind), j = curbks + j1, curbks + j2)
                   99003 FORMAT(3X, 6(1PG12.6))
@@ -181,7 +181,12 @@ END SUBROUTINE prwmte
 
 
 SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
-   USE hspf_table_label_state
+   USE hspf_table_label_state, ONLY: tabmx, &
+         tabcnt, &
+         tabid, &
+         tabdim, &
+         pdatvl, &
+         tabnam
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
    INTEGER, PARAMETER :: MXTROW = 300, MXTLEN = MXTROW * 20
@@ -209,8 +214,8 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: aclu, aflds, agrp, aspa, bcword, bflds, bspa, cont, datflg, dpos, drec, ffld, flen, &
-         & fspa, glen, i, i1, i3, i80, id, iexist, ifld, ipos, itbl, j, lclu, len, lgrp, &
-         & lmesfl, mlen, mxpos, ncol, next, nrow, olen, retcod, tabind, tclu, tflds, tgrp, tspa
+         fspa, glen, i, i1, i3, i80, id, iexist, ifld, ipos, itbl, j, lclu, len, lgrp, &
+         lmesfl, mlen, mxpos, ncol, next, nrow, olen, retcod, tabind, tclu, tflds, tgrp, tspa
    INTEGER, DIMENSION(30) :: acol, alen, tcol, tlen
    INTEGER, DIMENSION(4) :: anum, tnum, xnum
    CHARACTER(1), DIMENSION(30) :: atyp, ttyp
@@ -230,7 +235,7 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
 
    !  + + + EXTERNALS + + +
    EXTERNAL carvar, chrchr, chrins, wdnxdv, wdprps, wdtbcg, wdtbsp, wdtbsu, wmsbcs, wmsgte, &
-         & wmsidp, wmsqck, wtbcln, wtbdcd, wtbdsp, wtbget, wtbisp, wtbspa, zipc
+         wmsidp, wmsqck, wtbcln, wtbdcd, wtbdsp, wtbget, wtbisp, wtbspa, zipc
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -280,14 +285,14 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
             CALL carvar(i, TAbnam(1, itbl), i, ctbnam)
             !           get screen template info
             CALL wdtbsp(lmesfl, lclu, lgrp, mtbnam, tflds, ttyp, tlen, tcol, tspa, tnum, aclu, &
-                  & agrp, aflds, atyp, alen, acol, aspa, anum, retcod)
+                  agrp, aflds, atyp, alen, acol, aspa, anum, retcod)
             IF (ctbnam == mtbnam) THEN
                !              names match, export name, index, other info header
                WRITE(Sucifl, 99001)(TAbnam(i, itbl), i = 1, 16), tabind, mfid, lclu, lgrp, nrow
 
                !              + + + OUTPUT FORMATS + + +
                99001 FORMAT("  DATA  name: ", 16A1, "  ind ", i4, "  mid  ", 2A1, "  clu ", i4, &
-                     &"  grp ", i4, "  nrw ", i4)
+                     "  grp ", i4, "  nrw ", i4)
                IF (agrp > 0) THEN
                   !                 associated table data exists
                   datflg = 2
@@ -320,12 +325,12 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
                         CALL wtbspa(bflds, atyp(ffld), alen(ffld), bspa, xnum)
                         !                       get this buffer of data
                         CALL wtbget(Wdmsfl, Dsn, ctbnam, tabind, datflg, i1, i1, fspa, bspa, &
-                              & rbuff, retcod)
+                              rbuff, retcod)
                         !                       clear write buffer
                         CALL zipc(i80, blnk, tbuff)
                         !                       decode real buffer into text buffer
                         CALL wtbdcd(bflds, i1, bspa, alen(ffld), atyp(ffld), acol(ffld), rbuff, &
-                              & MXTLEN, tbuff, retcod)
+                              MXTLEN, tbuff, retcod)
                         !                       write out extension data to sequential file
                         len = lenstr(i80, tbuff)
                         WRITE(Sucifl, 99006)(tbuff(i, 1), i = 1, len)
@@ -413,7 +418,7 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
                            CALL wtbspa(bflds, ttyp(ffld), tlen(ffld), bspa, xnum)
                            !                          get this buffer of data
                            CALL wtbget(Wdmsfl, Dsn, ctbnam, tabind, datflg, i1, nrow, fspa, bspa, &
-                                 & rbuff, retcod)
+                                 rbuff, retcod)
                            !                          clear write buffer
                            CALL zipc(i80 * nrow, blnk, tbuff)
                            !                          decode real buffer into text buffer
@@ -427,7 +432,7 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
                               END DO
                            END IF
                            CALL wtbdcd(bflds, nrow, bspa, tlen(ffld), ttyp(ffld), tcol(ffld), &
-                                 & rbuff, MXTLEN, tbuff, retcod)
+                                 rbuff, MXTLEN, tbuff, retcod)
                            !                          write out main data to sequential file
                            DO j = 1, nrow
                               len = lenstr(i80, tbuff(1, j))
@@ -471,7 +476,7 @@ SUBROUTINE prwmxe(Messfl, Wdmsfl, Sucifl, Dsn)
    END IF
    99006 FORMAT(80A1)
    99010 FORMAT("For table index", i5, " field", i3, &
-         &"could not be completely stored (length set to 80.")
+         "could not be completely stored (length set to 80.")
 
 END SUBROUTINE prwmxe
 
@@ -540,7 +545,7 @@ SUBROUTINE prwmde(Wdmsfl, Sucifl, Dsn)
                !              get data until BRTCOD= 0
                id = 0
                CALL wdlget(Wdmsfl, Dsn, itype(i), att1(i), att2(i), ilen, id, bolen, dlgbuf, &
-                     & brtcod)
+                     brtcod)
                IF (id == 1) THEN
                   !                 output internal number, coordinates, and name
                   itmp = INT(dlgbuf(1), KIND=KIND(itmp))
@@ -557,7 +562,7 @@ SUBROUTINE prwmde(Wdmsfl, Sucifl, Dsn)
                      END DO
                      !                    output internal number, coords, and name
                      WRITE(Sucifl, 99004) id, bolen, itmp, dlgbuf(2), dlgbuf(3), &
-                           & (grname(j), j = 1, bolen - 3)
+                           (grname(j), j = 1, bolen - 3)
                   ELSE IF (bolen > 1) THEN
                      !                    output internal number and coords
                      WRITE(Sucifl, 99004) id, bolen, itmp, dlgbuf(2), dlgbuf(3)
@@ -611,7 +616,7 @@ SUBROUTINE prwmae(Wdmsfl, Sucifl, Dsn)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: atcnt, atind, atlen, attyp, atupd, atuswd, dpos, dptr, drec, dstyp, grcnt, i, i0, &
-         & i10, ilen, ipos, latind, retcod
+         i10, ilen, ipos, latind, retcod
    CHARACTER(1), DIMENSION(6) :: atnam
    INTEGER, DIMENSION(10) :: atuse
    CHARACTER(1), DIMENSION(110) :: obuf1
@@ -627,12 +632,12 @@ SUBROUTINE prwmae(Wdmsfl, Sucifl, Dsn)
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA cdstyp/"T", "I", "M", "E", "S", "E", "R", "I", "E", "S", "T", "A", "B", "L", "E", " ", &
-         & " ", " ", " ", " ", "S", "C", "H", "E", "M", "A", "T", "I", "C", " ", "P", "R", "O", "J"&
+         " ", " ", " ", " ", "S", "C", "H", "E", "M", "A", "T", "I", "C", " ", "P", "R", "O", "J"&
          , &
-         &"E", "C", "T", " ", " ", " ", "V", "E", "C", "T", "O", "R", " ", " ", " ", " ", "R", "A",&
-         &"S", "T", "E", "R", " ", " ", " ", " ", "S", "P", "A", "C", "E", "-", "T", "I", "M", "E",&
-         &"A", "T", "T", "R", "I", "B", "U", "T", "E", " ", "M", "E", "S", "S", "A", "G", "E", " ",&
-         &" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "/
+         "E", "C", "T", " ", " ", " ", "V", "E", "C", "T", "O", "R", " ", " ", " ", " ", "R", "A",&
+         "S", "T", "E", "R", " ", " ", " ", " ", "S", "P", "A", "C", "E", "-", "T", "I", "M", "E",&
+         "A", "T", "T", "R", "I", "B", "U", "T", "E", " ", "M", "E", "S", "S", "A", "G", "E", " ",&
+         " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "/
 
    !  + + + EXTERNALS + + +
    EXTERNAL chrchr, prmsae, wadgtl, wadqck, wattus, watwds, wdschk, zipi

@@ -44,13 +44,13 @@ SUBROUTINE filblk(Usrfl, Files, Retcod)
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA cnop/"NOP   "/, cmessu/"MESSU "/, ctss/"TSS   "/, cmlevl/"MLEVEL"/, cunit/"UNIT  "/, &
-         & cmunit/"MUNIT "/, cprog/"PROGRAM     "/
+         cmunit/"MUNIT "/, cprog/"PROGRAM     "/
    DATA prgnam/"HSPF12"/
    DATA i0/0/
 
    !  + + + EXTERNALS + + +
    EXTERNAL attach, attend, binit, filopn, omsini, rdflbk, wdbopn, xgtrcl, xplfrm, zipi, zopen, &
-         & zset
+         zset
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -380,17 +380,17 @@ SUBROUTINE filopn(Acc, Frm, Rcl, Stat, Unitno, Filnam, Retcod)
    IF (trim(Acc) == "SEQUENTIAL") THEN
       !       sequential
       OPEN(UNIT = Unitno, FILE=trim(Filnam), STATUS=Stat, ACCESS=trim(Acc), FORM=Frm, &
-            &ACTION="READWRITE", ERR=100, IOSTAT=ios)
+            ACTION="READWRITE", ERR=100, IOSTAT=ios)
 
       !       direct access
    ELSE IF (trim(Stat) == "SCRATCH") THEN
       !         scratch file
       OPEN(UNIT = Unitno, STATUS=trim(Stat), ACCESS=trim(Acc), FORM=Frm, RECL=Rcl, ERR=100, &
-            & IOSTAT=ios)
+            IOSTAT=ios)
    ELSE
       !         permanent file
       OPEN(UNIT = Unitno, FILE=trim(Filnam), STATUS=Stat, ACCESS=trim(Acc), FORM=Frm, RECL=Rcl, &
-            & ERR=100, IOSTAT=ios)
+            ERR=100, IOSTAT=ios)
    END IF
 
    RETURN
@@ -402,11 +402,11 @@ SUBROUTINE filopn(Acc, Frm, Rcl, Stat, Unitno, Filnam, Retcod)
    !     + + + OUTPUT FORMATS + + +
    99001 FORMAT("**************************************", &
          "**************************************", &
-         & /, "* ERROR OPENING FOLLOWING FILE:", 44X, "*", /, "*", 74X, "*", /, "* UNIT   = ", &
-         & i10, 54X, "*", /, "* FILE   = ", a65, "*", /, "* STATUS = ", a12, 52X, "*", /, &
-         &"* ACCESS = ", a12, 52X, "*", /, "* FORMAT = ", a12, 52X, "*", /, "* RECLEN = ", i5, &
-         & 59X, "*", /, "* IOS    = ", i5, 59X, "*", /, &
-         &"**************************************", "**************************************")
+         /, "* ERROR OPENING FOLLOWING FILE:", 44X, "*", /, "*", 74X, "*", /, "* UNIT   = ", &
+         i10, 54X, "*", /, "* FILE   = ", a65, "*", /, "* STATUS = ", a12, 52X, "*", /, &
+         "* ACCESS = ", a12, 52X, "*", /, "* FORMAT = ", a12, 52X, "*", /, "* RECLEN = ", i5, &
+         59X, "*", /, "* IOS    = ", i5, 59X, "*", /, &
+         "**************************************", "**************************************")
 
 END SUBROUTINE filopn
 
@@ -713,11 +713,8 @@ SUBROUTINE filclo
 
 END SUBROUTINE filclo
 
-
 ! SUBROUTINE filtsf is unused by hspf90 and was moved to 'unused_by_hspf90/HFILES.F90'
 
-
 ! SUBROUTINE repfil is unused by hspf90 and was moved to 'unused_by_hspf90/HFILES.F90'
-
 
 ! SUBROUTINE hsvrsn is unused by hspf90 and was moved to 'unused_by_hspf90/HFILES.F90'

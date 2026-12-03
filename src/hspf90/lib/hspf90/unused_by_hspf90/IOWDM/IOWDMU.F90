@@ -177,7 +177,7 @@ SUBROUTINE ioclnd(calnd, clndyr, mnth, year)
    year = 0
    IF (1 <= calnd(1) .AND. calnd(1) <= 12 .AND. 1 <= calnd(2) .AND. calnd(2) <= 12 .AND. 0 < clndyr&
          .AND. &
-         & clndyr <= 2100) THEN
+         clndyr <= 2100) THEN
       !       valid months for calendar and valid year for date
       IF (1 <= mnth .AND. mnth <= 12) THEN
          !         valid month

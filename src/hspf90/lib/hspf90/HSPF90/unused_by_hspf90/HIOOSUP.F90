@@ -1,6 +1,6 @@
 ! SUBROUTINE putosu was moved from '../HIOOSUP.F90'
 SUBROUTINE putosu(Key, Osubf1, Osubf2, Osubf3, Osubf4, Osubf5, Osubf6, Osubf7, Osubf8, Osubf9, &
-      & Osub10, Osub11)
+      Osub10, Osub11)
    USE hspf_osup_state, ONLY: &
          osupm
    IMPLICIT NONE(TYPE, EXTERNAL)

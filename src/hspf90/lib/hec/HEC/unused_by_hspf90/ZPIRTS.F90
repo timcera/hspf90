@@ -1,5 +1,5 @@
 SUBROUTINE zpirts(Ifltab, Cpath, Npath, Ibuff, Kbuff, Idum, Ndum, Dates, Values, Nvals, Bdate, &
-      & Cunits, Ctype, Inflag, Istat)
+      Cunits, Ctype, Inflag, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !

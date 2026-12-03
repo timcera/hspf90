@@ -35,7 +35,7 @@ SUBROUTINE namlst(cnames, Inames)
    99002 FORMAT(//, " DATE:  ", a7, /" TIME:  ", a8)
    WRITE(6, 99003) ntru, npsu, icurr, max
    99003 FORMAT(//, " NUMBER OF TRUE NAMES   =", i4, /, " NUMBER OF PSUEDO NAMES =", i4, /, &
-         &" CURRENT LIST LENGTH    =", i4, /, " MAXIMUM LIST LENGTH    =", i4)
+         " CURRENT LIST LENGTH    =", i4, /, " MAXIMUM LIST LENGTH    =", i4)
    WRITE(6, 99004)
    99004 FORMAT(//, t4, "TRUE NAME", t40, "PSUEDO NAMES")
 

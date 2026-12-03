@@ -52,7 +52,7 @@ SUBROUTINE prwmti(Wdmsfl, Sucifl, Dsn, Retcod)
    100 IF (tmpnov == 0) THEN
       !     read a bcw from sequential file
       READ(Sucifl, 99001, ERR=150, END=150) tmpdat, tmptun, tmptst, tmpqua, tmpnov, tmpcmp, &
-            & (tmprvl(i), i = 1, 2)
+            (tmprvl(i), i = 1, 2)
 
       !     + + + INPUT FORMATS + + +
       !1000 FORMAT (4X,I4,5I3,3X,3I3,I6,I3,7X,2(1X,G11.4))
@@ -68,7 +68,7 @@ SUBROUTINE prwmti(Wdmsfl, Sucifl, Dsn, Retcod)
    END IF
 
    200 IF (curnov > 0 .AND. (curnov + tmpnov > numwmx .OR. donfg == 1 .OR. tmptun/=curtun .OR. &
-         & tmpqua/=curqua .OR. tmptst/=curtst)) THEN
+         tmpqua/=curqua .OR. tmptst/=curtst)) THEN
       !     NOT (never will get here - write forced below, makes for shorter blocks)
       CALL wdtput(Wdmsfl, Dsn, curtst, curdat, curnov, dtovwr, curqua, curtun, yx, Retcod)
       CALL prwmtx(Dsn, curtst, curnov, curtun, curqua, curdat, Retcod)
@@ -189,8 +189,8 @@ SUBROUTINE prwmtx(Dsn, Curtst, Curnov, Curtun, Curqua, Curdat, Retcod)
 
          !        + + + OUTPUT FORMATS + + +
          99001 FORMAT(" *** WARNING on timeseries ADD, return code:", i4, /, &
-               &"     You should verify that data was correctly added.", /, "     DSN:", i6, &
-               &"  TST,TUN,NOV,QUA", 4I5, /, "     DATE:", i5, 5I3)
+               "     You should verify that data was correctly added.", /, "     DSN:", i6, &
+               "  TST,TUN,NOV,QUA", 4I5, /, "     DATE:", i5, 5I3)
       END IF
       !JK   DONFG= 1
    END IF
@@ -238,7 +238,7 @@ SUBROUTINE prwmdi(Wdmsfl, Sucifl, Dsn, Retcod)
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA ctype, cgroup, cend/"L", "I", "N", "E", " ", "A", "R", "E", "A", " ", "N", "O", "D", "E", &
-         &" ", "G", "R", "O", "U", "P", "E", "N", "D"/
+         " ", "G", "R", "O", "U", "P", "E", "N", "D"/
    DATA i3, i4, i5, i12/3, 4, 5, 12/
 
    !  + + + EXTERNALS + + +
@@ -534,11 +534,11 @@ SUBROUTINE pratim(Wdmsfl, Dsn, Sucifl, Atnam, Atind, Obuff, Cont, Retcod)
    DATA i0, i1, i5, i10, i130/0, 1, 5, 10, 130/
    DATA cend, comma/"E", "N", "D", " ", "D", ","/
    DATA dstyp/"T", "I", "M", "E", "S", "E", "R", "I", "E", "S", "T", "A", "B", "L", "E", " ", " ", &
-         &" ", " ", " ", "S", "C", "H", "E", "M", "A", "T", "I", "C", " ", "P", "R", "O", "J", "E",&
-         &"C", "T", " ", " ", " ", "V", "E", "C", "T", "O", "R", " ", " ", " ", " ", "R", "A", "S",&
-         &"T", "E", "R", " ", " ", " ", " ", "S", "P", "A", "C", "E", "-", "T", "I", "M", "E", "A",&
-         &"T", "T", "R", "I", "B", "U", "T", "E", " ", "M", "E", "S", "S", "A", "G", "E", " ", " ",&
-         &" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "/
+         " ", " ", " ", "S", "C", "H", "E", "M", "A", "T", "I", "C", " ", "P", "R", "O", "J", "E",&
+         "C", "T", " ", " ", " ", "V", "E", "C", "T", "O", "R", " ", " ", " ", " ", "R", "A", "S",&
+         "T", "E", "R", " ", " ", " ", " ", "S", "P", "A", "C", "E", "-", "T", "I", "M", "E", "A",&
+         "T", "T", "R", "I", "B", "U", "T", "E", " ", "M", "E", "S", "S", "A", "G", "E", " ", " ",&
+         " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "/
 
    !  + + + EXTERNALS + + +
    EXTERNAL pradit, wadadi, zipi, zljust
@@ -842,7 +842,7 @@ SUBROUTINE pradit(Sucifl, Wdmsfl, Dsn, Atind, Id, Ilen, Ibuf1, Nxtfg)
       99001 FORMAT(130A1)
       IF (Ibuf1(1) == "$" .OR. Ibuf1(1) == "#" .OR. Ibuf1(1) == "_" .OR. strfnd(i10, Ibuf1, i5, &
             cend)/=0) &
-            & THEN
+            THEN
          !        done with this info
          Nxtfg = 1
       ELSE
@@ -886,7 +886,7 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: aclu, aflds, agrp, aspa, bflds, bspa, datflg, endfg, ffld, fspa, i, i1, i3, i80, &
-         & ifld, ipos, j, lret, mxpos, nrow, tabind, tclu, tflds, tgrp, tgrppt, tspa, valfg
+         ifld, ipos, j, lret, mxpos, nrow, tabind, tclu, tflds, tgrp, tgrppt, tspa, valfg
    INTEGER, DIMENSION(30) :: acol, alen, tcol, tlen
    INTEGER, DIMENSION(4) :: anum, tnum, xnum
    CHARACTER(1), DIMENSION(30) :: atyp, ttyp
@@ -929,7 +929,7 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
    99001 FORMAT(14X, a16, 6X, i4, 7X, 2A1, 3(6X, i4))
    !  now get table info from message file
    CALL wdtbtm(Messfl, mfid, tclu, tgrp, Wdmsfl, Dsn, tabind, nrow, tflds, tnum, ttyp, tlen, tcol, &
-         & tspa, mtbnam, tgrppt, aflds, anum, atyp, alen, acol, aspa, aclu, agrp, Retcod)
+         tspa, mtbnam, tgrppt, aflds, anum, atyp, alen, acol, aspa, aclu, agrp, Retcod)
    IF (Retcod == 0) THEN
       !     table info retrieved ok
       IF (mtbnam/=tabnam) THEN
@@ -975,10 +975,10 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
                            CALL wtbspa(bflds, atyp(ffld), alen(ffld), bspa, xnum)
                            !                          convert extension data to internal format
                            CALL wtbcod(bflds, i1, bspa, alen(ffld), atyp(ffld), acol(ffld), tbuff, &
-                                 & MXTLEN, rbuff, Retcod)
+                                 MXTLEN, rbuff, Retcod)
                            !                          write buffer of extension data to the WDM file
                            CALL wtbput(Wdmsfl, Dsn, tabnam, tabind, datflg, i1, i1, fspa, bspa, &
-                                 & rbuff, Retcod)
+                                 rbuff, Retcod)
                            IF (ipos > mxpos) THEN
                               !                             more table to process, update positions
                               ! in table
@@ -1061,7 +1061,7 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
                               lret = -35
                               WRITE(99, 99006) tabnam, tabind
                               99006 FORMAT("For table name ", a16, " index", i5, &
-                                    &" end of data was reached prematurely.")
+                                    " end of data was reached prematurely.")
                               !                   store any data that has been successfully read
                               IF (i > 1) nrow = i - 1
                            END IF
@@ -1076,10 +1076,10 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
                            END IF
                            !                          convert table data to internal format
                            CALL wtbcod(bflds, nrow, bspa, tlen(ffld), ttyp(ffld), tcol(ffld), &
-                                 & tbuff, MXTLEN, rbuff, Retcod)
+                                 tbuff, MXTLEN, rbuff, Retcod)
                            !                          write main table to the WDM file
                            CALL wtbput(Wdmsfl, Dsn, tabnam, tabind, datflg, i1, nrow, fspa, bspa, &
-                                 & rbuff, Retcod)
+                                 rbuff, Retcod)
                            IF (Retcod/=0) THEN
                               !                             write bad RETCOD
                               WRITE(99, 99004) Retcod
@@ -1128,6 +1128,6 @@ SUBROUTINE prwmxi(Messfl, Wdmsfl, Sucifl, Dsn, Retcod)
    END DO Loop_1_4
    99002 FORMAT(80A1)
    99005 FORMAT("For table index", i5, " field", i3, &
-         &"could not be completely stored (length set to 80.")
+         "could not be completely stored (length set to 80.")
 
 END SUBROUTINE prwmxi

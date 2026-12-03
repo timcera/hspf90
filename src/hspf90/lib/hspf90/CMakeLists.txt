@@ -20,7 +20,15 @@ add_subdirectory(WDM)
 
 set(SCRATCH_STATE_SRCS
     ${CMAKE_SOURCE_DIR}/src/hspf90/lib/hspf90/HSPF90/SCRATCHSTATE.F90
-    ${CMAKE_SOURCE_DIR}/src/include/TSSSCRATCHSTATE.F90)
+    ${CMAKE_SOURCE_DIR}/src/include/TSSSCRATCHSTATE.F90
+    ${HSPF_SCRATCH_STATE_INCLUDES})
+
+set_source_files_properties(
+    ${HSPF_SCRATCH_STATE_INCLUDES}
+    PROPERTIES HEADER_FILE_ONLY TRUE)
+set_source_files_properties(
+    ${CMAKE_SOURCE_DIR}/src/hspf90/lib/hspf90/HSPF90/SCRATCHSTATE.F90
+    PROPERTIES OBJECT_DEPENDS "${HSPF_SCRATCH_STATE_INCLUDES}")
 
 # COMBINED LIBRARY with all sources from both libhec and libhspf90
 add_library(
@@ -38,6 +46,9 @@ add_library(
   ${SCRATCH_STATE_SRCS})
 
 target_link_libraries(hspf90_lib hspf_shared_state)
+target_include_directories(
+  hspf90_lib
+  PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/HSPF90/HSPF_SCRATCH_STATE")
 
 # Cross-platform install: LIBRARY type handles DLL on Windows, .so on Unix
 install(

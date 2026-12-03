@@ -37,11 +37,11 @@ SUBROUTINE log_msg(Msg)
          IF (exist_flag) THEN
             !                   ACTION='DENYNONE', &
             OPEN(UNIT = 99, FILE=error_file_name, POSITION="APPEND", ERR=100, IOSTAT=io_status, &
-                  & STATUS="OLD")
+                  STATUS="OLD")
          ELSE
             !                   ACTION='DENYNONE', &
             OPEN(UNIT = 99, FILE=error_file_name, POSITION="APPEND", ERR=100, IOSTAT=io_status, &
-                  & STATUS="NEW")
+                  STATUS="NEW")
          END IF
          WRITE(99, *) timex // "LOG_MSG:ERROR.FIL OPENED"
       ELSE
@@ -117,7 +117,7 @@ FUNCTION inquire_name(Name, Fun_def)
    END IF
 
    WRITE(msg, *) "HASS_ENT:INQUIRE_NAME:BEG:", Fun_def, fun_try, fun_opn, fun_base, &
-         & " " // trim(Name)
+         " " // trim(Name)
    CALL log_msg(msg)
 
    INQUIRE(FILE=Name, NUMBER=fun_opn, OPENED=open)
@@ -876,7 +876,7 @@ END FUNCTION f90_wdckdt
 
 !adwdm:ztwdmf
 SUBROUTINE f90_wmsgtx_xx(Messfl, Sclu, Sgrp, Lnflds, Lscol, Lflen, Ilftyp, Lapos, Limin, Limax, &
-      & Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Retcod)
+      Lidef, Lrmin, Lrmax, Lrdef, Lnmhdr, Ihdrbuf, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -914,7 +914,7 @@ SUBROUTINE f90_wmsgtx_xx(Messfl, Sclu, Sgrp, Lnflds, Lscol, Lflen, Ilftyp, Lapos
 
    !write(*,*) 'hass_ent:f90_wmsgtx_xx:',messfl,sclu,sgrp
    CALL wmsgtx(Messfl, Sclu, Sgrp, Lnflds, Lscol, Lflen, lftyp, Lapos, Limin, Limax, Lidef, Lrmin, &
-         & Lrmax, Lrdef, Lnmhdr, hdrbuf, Retcod)
+         Lrmax, Lrdef, Lnmhdr, hdrbuf, Retcod)
    !write(*,*) 'hass_ent:f90_wmsgtx_xx:',retcod
 
    DO i = 1, 30
@@ -1635,7 +1635,7 @@ END SUBROUTINE f90_tsdsm
 
 !newaqt:tsplot
 SUBROUTINE f90_cmstrm(Start, Enddt, Nstrm, Lstrm, Fstrm, Bufmax, Yx, Ts, Tu, Nvals, Indx, Cstrm, &
-      & Ststrm, Enstrm, Trstrm, Strmpk, Avstvl)
+      Ststrm, Enstrm, Trstrm, Strmpk, Avstvl)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1664,7 +1664,7 @@ SUBROUTINE f90_cmstrm(Start, Enddt, Nstrm, Lstrm, Fstrm, Bufmax, Yx, Ts, Tu, Nva
    !        dll_export F90_CMSTRM
 
    CALL cmstrm(Start, Enddt, Nstrm, Lstrm, Fstrm, Bufmax, Yx, Ts, Tu, Nvals, Indx, Cstrm, Ststrm, &
-         & Enstrm, Trstrm, Strmpk, Avstvl)
+         Enstrm, Trstrm, Strmpk, Avstvl)
 
 END SUBROUTINE f90_cmstrm
 
@@ -1694,7 +1694,7 @@ END SUBROUTINE f90_fitlin
 
 !newaqt:tsplot
 SUBROUTINE f90_sglabl_xx(Ndsn, Isennm, Ilocnm, Iconnm, Tu, Dtran, Which, Typind, Cntcon, Cntsen, &
-      & Cntloc, Ialab, Iyrlab, Iyllab, Ititl, Ilab, Itran, Itunit)
+      Cntloc, Ialab, Iyrlab, Iyllab, Ititl, Ilab, Itran, Itunit)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1750,7 +1750,7 @@ SUBROUTINE f90_sglabl_xx(Ndsn, Isennm, Ilocnm, Iconnm, Tu, Dtran, Which, Typind,
    END DO
 
    CALL sglabl(Ndsn, lsennm, llocnm, lconnm, Tu, Dtran, Which, Typind, Cntcon, Cntsen, Cntloc, &
-         & alab, yrlab, yllab, titl, clab, ctran, ctunit)
+         alab, yrlab, yllab, titl, clab, ctran, ctunit)
 
    DO l = 1, 80
       Ialab(l) = ichar(alab(l:l))
@@ -1814,10 +1814,10 @@ END SUBROUTINE f90_daanst
 
 
 SUBROUTINE f90_daanwv(Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Ncrit, Rlclev, Sdate, &
-      & Edate, Ssdate, Sedate, Tu, Ts, Nvals, Prfg, Lcout, Lcgtlt, Num, Frqnw, Snw, &
-      & Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, &
-      & Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, &
-      & Minim, Mean, Sumsq, Lctsto, Durnam, Filnam)
+      Edate, Ssdate, Sedate, Tu, Ts, Nvals, Prfg, Lcout, Lcgtlt, Num, Frqnw, Snw, &
+      Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, &
+      Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, &
+      Minim, Mean, Sumsq, Lctsto, Durnam, Filnam)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1895,10 +1895,10 @@ SUBROUTINE f90_daanwv(Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Ncrit,
    100 punit = 0
 
    200 CALL daanwv(dinfo, Dmxlev, Ncint, Rclint, Dmxdur, Ndura, Durat, Dmxlc, Ncrit, Rlclev, Sdate,&
-         & Edate, Ssdate, Sedate, Tu, Ts, Nvals, Prfg, punit, Lcout, Lcgtlt, Num, Frqnw, &
-         & Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, &
-         & Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, Minim, &
-         & Mean, Sumsq, Lctsto)
+         Edate, Ssdate, Sedate, Tu, Ts, Nvals, Prfg, punit, Lcout, Lcgtlt, Num, Frqnw, &
+         Snw, Sqnw, Frqpos, Spos, Sqpos, Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, &
+         Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, Frevnw, Frevps, Frevng, Delt, Max, Minim, &
+         Mean, Sumsq, Lctsto)
 
    IF (punit > 0) CLOSE(UNIT = punit)
 
@@ -1907,8 +1907,8 @@ END SUBROUTINE f90_daanwv
 
 !awstat:tscbat
 SUBROUTINE f90_tscbat(Npts, Yx, Nci, Class, Badval, Sdate, Edate, Tu, Ts, Dtran, Zanb, Zb, Za, &
-      & Zbna, Zab, Tnum, Tsdif, Tpdif, Tsdif2, Tpdif2, Tbias, Tpbias, Stest, Etot, &
-      & Cpcta, Cpctb, Label1, Label2, Filnam)
+      Zbna, Zab, Tnum, Tsdif, Tpdif, Tsdif2, Tpdif2, Tbias, Tpbias, Stest, Etot, &
+      Cpcta, Cpctb, Label1, Label2, Filnam)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -1971,8 +1971,8 @@ SUBROUTINE f90_tscbat(Npts, Yx, Nci, Class, Badval, Sdate, Edate, Tu, Ts, Dtran,
    END IF
 
    CALL tscbwd(Npts, Yx, ltitle, Nci, Class, punit, 0, Badval, Sdate, Edate, Tu, Ts, Dtran, Zanb, &
-         & Zb, Za, Zbna, Zab, Tnum, Tsdif, Tpdif, Tsdif2, Tpdif2, Tbias, Tpbias, Stest, Etot, &
-         & Cpcta, Cpctb)
+         Zb, Za, Zbna, Zab, Tnum, Tsdif, Tpdif, Tsdif2, Tpdif2, Tbias, Tpbias, Stest, Etot, &
+         Cpcta, Cpctb)
 
    IF (punit > 0) CLOSE(UNIT = punit)
    RETURN
@@ -1983,7 +1983,7 @@ END SUBROUTINE f90_tscbat
 
 !ann:gnmexe
 SUBROUTINE f90_gnmexe(Wdmsfl, Dsn, Fctn, Nin, Tstep1, Tunit1, Tsdate, Edate, Rval, K1, Messfl, &
-      & Retc, Filnam, Cscen, Cloc, Ccons)
+      Retc, Filnam, Cscen, Cloc, Ccons)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -2093,7 +2093,7 @@ SUBROUTINE f90_gnmexe(Wdmsfl, Dsn, Fctn, Nin, Tstep1, Tunit1, Tsdate, Edate, Rva
 
    IF (Retc == 0) THEN
       CALL gnmexe(Wdmsfl, Dsn, Fctn, Nin, tstep, tunit, Tsdate, Edate, tblsiz, c1, c2, K1, errflg, &
-            & sum, kount)
+            sum, kount)
       Retc = errflg
       IF (Retc == 0) THEN
          !if no errors add to time series buffer
@@ -2109,7 +2109,7 @@ END SUBROUTINE f90_gnmexe
 
 !ann:gmanex
 SUBROUTINE f90_gmanex(Messfl, Wdmsfl, Dsn, Tstep, Tunit, Sdate, Edate, Interp, C1, Dexist, Errcod, &
-      & Crecod, Cscen, Cloc, Ccons)
+      Crecod, Cscen, Cloc, Ccons)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -2183,7 +2183,7 @@ END SUBROUTINE f90_gmanex
 
 !ann:gnttrn
 SUBROUTINE f90_gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, Tranf, Tstep, Tunit, Crtflg, Cmpflg, &
-      & Retcod, Flag1, Cscen, Cloc, Ccons)
+      Retcod, Flag1, Cscen, Cloc, Ccons)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -2254,7 +2254,7 @@ SUBROUTINE f90_gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, Tranf, Tstep, Tunit, Cr
    Retcod = 0
    !write (*,*) dates
    IF (Flag1 == 0) CALL gnttrn(Messfl, Wdmsfl, Dsn, Naoro, Dates, dtran, Tstep, Tunit, Crtflg, &
-         & Cmpflg, Retcod)
+         Cmpflg, Retcod)
 
    IF (Crtflg == 1 .AND. Retcod == 0) THEN
       !created this data set, put attribute for scenario name
@@ -2286,7 +2286,7 @@ END SUBROUTINE f90_gnttrn
 
 !newaqt:umakpr
 SUBROUTINE f90_umakpr(Wdmsfl, Outlev, Resmfg, Runfg, Spout, Unit, Sdatim, Edatim, Expfg, Retcod, &
-      & Rchnam, Connam, Arenam, Ftbnam, Lunam, Metnam, Newname, Rninfo)
+      Rchnam, Connam, Arenam, Ftbnam, Lunam, Metnam, Newname, Rninfo)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -2397,7 +2397,7 @@ SUBROUTINE f90_umakpr(Wdmsfl, Outlev, Resmfg, Runfg, Spout, Unit, Sdatim, Edatim
 
    !write(*,*) 'into umakpr'
    CALL umakpr(cscen, Outlev, Resmfg, Runfg, Spout, Unit, Sdatim, Edatim, info80, Expfg, wdmnam, &
-         & Wdmsfl, uftab, files, rdbfg, Retcod)
+         Wdmsfl, uftab, files, rdbfg, Retcod)
    !write(*,*) 'out of umakpr'
 
    CLOSE(UNIT = files(1))
@@ -2449,7 +2449,7 @@ SUBROUTINE f90_umakdo(Messfl, Expfg, Newname)
 
 !newaqt:simnet
 SUBROUTINE f90_simnet(Irank, Rlarge, Rsmall, Retcod, Rchnam, Connam, Arenam, Lunam, Orchnam, &
-      & Oconnam, Oarenam)
+      Oconnam, Oarenam)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -2800,7 +2800,7 @@ END SUBROUTINE f90_wathed_xx
 
 !iowdm:watinp
 SUBROUTINE f90_watinp(Messfl, Inwat, Wdmsfl, Retcod, Ival, Rval, Cscen, Cloc, Ccons, Id, Name, &
-      & Site, Type)
+      Site, Type)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -2844,7 +2844,7 @@ SUBROUTINE f90_watinp(Messfl, Inwat, Wdmsfl, Retcod, Ival, Rval, Cscen, Cloc, Cc
    fe = 99
 
    CALL watinp(Messfl, Wdmsfl, fe, Inwat, Ival, Rval, cscen8, cloc8, ccons8, id8, cname, site2, &
-         & type4, Retcod)
+         type4, Retcod)
 
 END SUBROUTINE f90_watinp
 
@@ -2869,7 +2869,7 @@ END SUBROUTINE f90_watclo
 
 !iowdm:tsflat
 SUBROUTINE f90_tsflat(Wdmsfl, Dsn, Filnam, Ihead, Dafmt, Beflg, Ts, Tu, Qc, Ov, Tsfill, Bsdate, &
-      & Bedate, Iret)
+      Bedate, Iret)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -2907,7 +2907,7 @@ SUBROUTINE f90_tsflat(Wdmsfl, Dsn, Filnam, Ihead, Dafmt, Beflg, Ts, Tu, Qc, Ov, 
    OPEN(UNIT = sfile, FILE=fname, ERR=100)
 
    CALL tsflat(Wdmsfl, Dsn, sfile, Ihead, ldafmt, Beflg, Ts, Tu, Qc, Ov, Tsfill, Bsdate, Bedate, &
-         & Iret)
+         Iret)
 
    GOTO 200
    100 Iret = -2
@@ -3330,7 +3330,7 @@ END SUBROUTINE f90_getocr
 
 !wdm:wdsagy
 SUBROUTINE f90_wdsagy_xx(Wdmsfl, Id, Len, Type, Atmin, Atmax, Atdef, Hlen, Hrec, Hpos, Vlen, &
-      & Aname, Adesc, Avalid)
+      Aname, Adesc, Avalid)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

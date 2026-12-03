@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ginst(Wkid, Stdnr, Lstr, Istr, Pet, Xmin, Xmax, Ymin, Ymax, Buflen, Inipos, Ldr, &
-      & Datrec)
+      Datrec)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -51,7 +51,7 @@ END SUBROUTINE ginst
 
 
 SUBROUTINE gqsts(Wkid, Stdnr, Mldr, Errind, Mode, Esw, Lostr, Istr, Pet, Earea, Buflen, Inipos, &
-      & Ldr, Datrec)
+      Ldr, Datrec)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -103,7 +103,7 @@ END SUBROUTINE gqsts
 
 
 SUBROUTINE gqlcs(Wkid, Lcdnr, Type, Mldr, Errind, Mode, Esw, Tnr, Ipx, Ipy, Pet, Earea, Ldr, &
-      & Datrec)
+      Datrec)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

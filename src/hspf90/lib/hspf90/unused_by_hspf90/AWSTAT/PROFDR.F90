@@ -20,7 +20,7 @@ SUBROUTINE profdr(Messfl, Wdmfl, Igr, Dsncnt, Dsnbmx, Dsnbuf)
    REAL, DIMENSION(35) :: class
    INTEGER, DIMENSION(5, 3) :: cval
    INTEGER :: delfg, fout, i, inum, iplot, iret, iret2, iscn, l, n, nci, precfg, resp, resp2, &
-         & rnum, sclu, sgrp, tstufg, wout
+         rnum, sclu, sgrp, tstufg, wout
    CHARACTER(64) :: flname
    INTEGER, SAVE :: i0, i1, i2, i23, i35
    INTEGER, DIMENSION(35) :: ival
@@ -28,7 +28,7 @@ SUBROUTINE profdr(Messfl, Wdmfl, Igr, Dsncnt, Dsnbmx, Dsnbuf)
    INTEGER, DIMENSION(23) :: wnoy
    INTEGER, DIMENSION(23), SAVE :: wnoyd
    EXTERNAL copyi, fdioop, flodur, getfun, prntxt, prwmse, q1edit, q1init, qfclos, qgetco, qgetr, &
-         & qrescn, qresp, qrespi, qsetco, qsetr, zgtret, zipi, zstcma
+         qrescn, qresp, qrespi, qsetco, qsetr, zgtret, zipi, zstcma
    !
    ! End of declarations
    !
@@ -148,7 +148,7 @@ SUBROUTINE profdr(Messfl, Wdmfl, Igr, Dsncnt, Dsnbmx, Dsnbuf)
             OPEN(UNIT = fout, FILE=flname, STATUS="UNKNOWN")
          END IF
          CALL flodur(Messfl, sclu, Wdmfl, Dsncnt, Dsnbuf, iplot, iscn, nci, class, precfg, tstufg, &
-               & fout, wout, wnoy)
+               fout, wout, wnoy)
       ELSE
          !           nothing to analyze
          sgrp = 19
@@ -282,7 +282,7 @@ END SUBROUTINE profdr
 
 
 SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Precfg, Tstufg, Fout, &
-      & Wout, Wnoy)
+      Wout, Wnoy)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -310,9 +310,9 @@ SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Pre
    !
    CHARACTER(1) :: blnk
    INTEGER :: cmptyp, cnum, corm, dtran, errflg, grpflg, i, i0, i1, i24, i50, i6, i60, i80, iclos, &
-         & icol, ilen, inum, iret, iwait, ixtyp, j, ldevcd, ldevty, len, lines, n, nmis, npts, &
-         & qflg, resp, retcod, rtcmnd, saind, salen, sclux, sgrp, tnum, tstep, tunits, wndflg, &
-         & wsid, xtyp
+         icol, ilen, inum, iret, iwait, ixtyp, j, ldevcd, ldevty, len, lines, n, nmis, npts, &
+         qflg, resp, retcod, rtcmnd, saind, salen, sclux, sgrp, tnum, tstep, tunits, wndflg, &
+         wsid, xtyp
    INTEGER, DIMENSION(35) :: cnuma, numa
    REAL, DIMENSION(35) :: cpcta, pcta, suma
    CHARACTER(1), DIMENSION(24), SAVE :: ctitl
@@ -328,9 +328,9 @@ SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Pre
    REAL :: tsuma
    CHARACTER(8), DIMENSION(2), SAVE :: wndnam
    EXTERNAL anprgt, chrchr, ckdate, copyi, ctrstr, dsinfo, fdpctl, gettxt, ggatxb, gplbxb, grfdit, &
-         & grfdur, pdnplt, pltone, pmxcnw, pmxtft, pmxtxi, prntxi, prntxt, proplt, pstupw, &
-         & q2edit, q2init, q2stib, q2strb, qresp, qrespm, timadd, timdif, wdbsgi, wdtget, wtdate, &
-         & wtfndt, zgtret, zipc, zmnsst, zstcma
+         grfdur, pdnplt, pltone, pmxcnw, pmxtft, pmxtxi, prntxi, prntxt, proplt, pstupw, &
+         q2edit, q2init, q2stib, q2strb, qresp, qrespm, timadd, timdif, wdbsgi, wdtget, wtdate, &
+         wtfndt, zgtret, zipc, zmnsst, zstcma
    !
    ! End of declarations
    !
@@ -383,7 +383,7 @@ SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Pre
 
    !     + + + DATA INITIALIZATIONS   + + +
    DATA ctitl/"F", "l", "o", "w", " ", "d", "u", "r", "a", "t", "i", "o", "n", " ", "c", "u", "r", &
-         &"v", "e", " ", " ", " ", " ", " "/
+         "v", "e", " ", " ", " ", " ", " "/
    DATA wndnam/"Modify", "SDAM"/
    DATA ichk/1, 2, 1, 1, 1, 1, 1/
 
@@ -605,7 +605,7 @@ SUBROUTINE flodur(Messfl, Sclu, Wdmfl, Dsncnt, Dsn, Iplot, Iscn, Nci, Class, Pre
                   !               begin to fill plot array
                   qflg = 30
                   CALL wdtget(Wdmfl, Dsn(n), tstep, sdatim, npts, dtran, qflg, tunits, flow(1), &
-                        & retcod)
+                        retcod)
                   IF (retcod/=0) THEN
                      !                 error reading file, error code &
                      sgrp = 24
@@ -791,7 +791,7 @@ SUBROUTINE grfdur(Messfl, Sclu, Class, Cpcta, Ltitle, Ncrv, Nci, Iplot)
    CHARACTER(1), DIMENSION(80) :: ylabl, yxlabl
    REAL, DIMENSION(2) :: ymax, ymin
    EXTERNAL chrchr, gettxt, gpcurv, gpdatr, gplabl, gplbxb, gpncrv, gpscle, gpvar, gpwcxy, lftstr, &
-         & scalit, zipc
+         scalit, zipc
    !
    ! End of declarations
    !
@@ -821,9 +821,9 @@ SUBROUTINE grfdur(Messfl, Sclu, Class, Cpcta, Ltitle, Ncrv, Nci, Iplot)
 
    !     + + + DATA INITIALIZATIONS + + +
    DATA cinvl/"C", "l", "a", "s", "s", " ", "i", "n", "t", "e", "r", "v", "a", "l", " ", " ", " ", &
-         &" ", " ", " "/
+         " ", " ", " "/
    DATA cprob/"N", "o", "r", "m", "a", "l", " ", "d", "e", "v", "i", "a", "t", "e", "s", " ", " ", &
-         &" ", " ", " "/
+         " ", " ", " "/
    DATA lntyp, symbl, color, patrn/1, 0, 1, 0/
    DATA alab/80*" "/, blnk/" "/
 
@@ -1043,12 +1043,12 @@ SUBROUTINE fdpctl(Messfl, Sclu, Nci, Class, Cpct, Fout, Wout, Wdmsfl, Dsn, Iscn,
    !     + + + DATA INITIALIZATIONS + + +
    DATA npct, prev, off/23, 4, 0/
    DATA ptile/99.0, 98.0, 95.0, 90.0, 85.0, 80.0, 75.0, 70.0, 65.0, 60.0, 55.0, 50.0, 45.0, 40.0, &
-         & 35.0, 30.0, 25.0, 20.0, 15.0, 10.0, 5.0, 2.0, 1.0/
+         35.0, 30.0, 25.0, 20.0, 15.0, 10.0, 5.0, 2.0, 1.0/
    DATA indx/427, 428, 211, 212, 429, 430, 213, 214, 431, 432, 433, 215, 434, 435, 436, 437, 216, &
-         & 438, 439, 217, 440, 441, 442/
+         438, 439, 217, 440, 441, 442/
    DATA name/"QEX99P", "QEX98P", "QEX95P", "QEX90P", "QEX85P", "QEX80P", "QEX75P", "QEX70P", &
-         &"QEX65P", "QEX60P", "QEX55P", "QEX50P", "QEX45P", "QEX40P", "QEX35P", "QEX30P", "QEX25P",&
-         &"QEX20P", "QEX15P", "QEX10P", "QEX05P", "QEX02P", "QEX01P"/
+         "QEX65P", "QEX60P", "QEX55P", "QEX50P", "QEX45P", "QEX40P", "QEX35P", "QEX30P", "QEX25P",&
+         "QEX20P", "QEX15P", "QEX10P", "QEX05P", "QEX02P", "QEX01P"/
 
    !     + + + END SPECIFICATIONS + + +
 
@@ -1093,9 +1093,9 @@ SUBROUTINE fdpctl(Messfl, Sclu, Nci, Class, Cpct, Fout, Wout, Wdmsfl, Dsn, Iscn,
       END IF
    END DO
    WRITE(Fout, 99001)(flwtxt(n), ptile(n), n = 1, 17, 8), (flwtxt(n), ptile(n), n = 2, 18, 8), &
-         & (flwtxt(n), ptile(n), n = 3, 19, 8), (flwtxt(n), ptile(n), n = 4, 20, 8), &
-         & (flwtxt(n), ptile(n), n = 5, 21, 8), (flwtxt(n), ptile(n), n = 6, 22, 8), &
-         & (flwtxt(n), ptile(n), n = 7, 23, 8), (flwtxt(n), ptile(n), n = 8, 16, 8)
+         (flwtxt(n), ptile(n), n = 3, 19, 8), (flwtxt(n), ptile(n), n = 4, 20, 8), &
+         (flwtxt(n), ptile(n), n = 5, 21, 8), (flwtxt(n), ptile(n), n = 6, 22, 8), &
+         (flwtxt(n), ptile(n), n = 7, 23, 8), (flwtxt(n), ptile(n), n = 8, 16, 8)
 
    !     + + + FORMATS + + +
    !2001 FORMAT (//, 11X, 'Percent time value was exceeded',
@@ -1103,7 +1103,7 @@ SUBROUTINE fdpctl(Messfl, Sclu, Nci, Class, Cpct, Fout, Wout, Wdmsfl, Dsn, Iscn,
    !kmf $         /,  3( '   ---------- ---' ),
    !kmf $         /,( 3(        F13.2,  f4.0 ) ) )
    99001 FORMAT(//, 11X, "Percent time value was exceeded", //, 3("       Flow    % "), /, &
-         &3("   ---------- ---"), /, (3(a13, f4.0)))
+         3("   ---------- ---"), /, (3(a13, f4.0)))
    !kmf  end change Jan 30, 2002
 
    IF (Iscn >= 1) THEN

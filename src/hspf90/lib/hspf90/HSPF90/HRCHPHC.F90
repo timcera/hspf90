@@ -176,7 +176,7 @@ SUBROUTINE phcarb
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: alk, coeff1, coeff2, coeff3, coeff4, deltcd, hest, hest1, hllim, hllim1, hplus, hulim, &
-         & hulim1, inv, k1equ, k2equ, kcinv, kwequ, rval, s, twkelv
+         hulim1, inv, k1equ, k2equ, kcinv, kwequ, rval, s, twkelv
    INTEGER :: convfg, flgval, phdbfg, reqfg, sclu, sgrp
    REAL(KIND=REAL64) :: dco2, dtic
    CHARACTER(6) :: opfgnm, tsnam
@@ -228,7 +228,7 @@ SUBROUTINE phcarb
          tsnam = "CON   "
          tssub(1) = ALkcon
          CALL hreqts(CNfp(ALkcon), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, flgval, rval)
+               secnam, msecnm, opfgnm, flgval, rval)
          COn(ALkcon) = rval
          !         con(alkcon) is available from section cons
       END IF
@@ -336,7 +336,7 @@ SUBROUTINE phcarb
 
       !       calculate ph
       CALL phcalc(phdbfg, PHcnt, coeff1, coeff2, coeff3, coeff4, MEssu, hest, hllim, hulim, PH, &
-            & convfg, hplus)
+            convfg, hplus)
 
       IF (convfg == 0) THEN
          !         a satisfactory solution for ph has not been reached;
@@ -358,7 +358,7 @@ SUBROUTINE phcarb
          phdbfg = 1
 
          CALL phcalc(phdbfg, PHcnt, coeff1, coeff2, coeff3, coeff4, MEssu, hest1, hllim1, hulim1, &
-               & PH, convfg, hplus)
+               PH, convfg, hplus)
 
       END IF
 
@@ -386,7 +386,7 @@ END SUBROUTINE phcarb
 
 
 SUBROUTINE phcalc(Phdbfg, Phcnt, Coeff1, Coeff2, Coeff3, Coeff4, Messu, Hest, Hllim, Hulim, Ph, &
-      & Convfg, Hplus)
+      Convfg, Hplus)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -727,7 +727,7 @@ SUBROUTINE phprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
       99013 FORMAT(/, 60X, "PHYTO         ZOO       BENAL     BENTHIC", "         CO2")
       WRITE(Printu, 99014) Fluxid
       99014 FORMAT("   OTHER CO2 GAINS/LOSSES (", a3, ")", 5X, "TOTAL", &
-            &"   BOD DECAY      GROWTH        RESP      GROWTH", "     RELEASE    INVASION")
+            "   BOD DECAY      GROWTH        RESP      GROWTH", "     RELEASE    INVASION")
       WRITE(Printu, 99015) tcflx3, pcflx3
       99015 FORMAT(7X, "(POS. INDICATES GAIN)", 3X, 7(1PE10.3, 2X))
    END IF

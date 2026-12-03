@@ -1,11 +1,41 @@
 SUBROUTINE pmain(Iscrt, Clin1, Clin2, Ientry)
    USE hec_die_state, ONLY: DIe
-   USE hec_pint_state
-   USE hec_pchar_state
-   USE hec_pnums_state
-   USE hec_pfiles_state
-   USE hec_plflag_state
-   USE hec_perror_state
+   USE hec_pint_state, ONLY: inchr, &
+         imatch, &
+         npromt
+   USE hec_pchar_state, ONLY: cline, &
+         clinsv, &
+         cspl, &
+         cpromt
+   USE hec_pnums_state, ONLY: ikb, &
+         idsp
+   USE hec_pfiles_state, ONLY: &
+         csctfl, &
+         cfunfl, &
+         cmacfl, &
+         cmenfl, &
+         clogfl, &
+         cscnfl, &
+         lmacop, &
+         lpatt, &
+         lkeyb, &
+         isct, &
+         ifun, &
+         imac, &
+         imen, &
+         ilog, &
+         iscn
+   USE hec_plflag_state, ONLY: lmacro, &
+         lecho, &
+         lclean, &
+         llearn, &
+         lcmd, &
+         llog, &
+         lbecho, &
+         ltobig, &
+         lpauz, &
+         lteach
+   USE hec_perror_state, ONLY: ctprm
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations

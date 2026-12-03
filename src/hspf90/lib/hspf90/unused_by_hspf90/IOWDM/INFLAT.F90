@@ -18,14 +18,14 @@ SUBROUTINE inflat(messfl, wdmfl)
    CHARACTER(1) :: blnk
    INTEGER, DIMENSION(maxat) :: clen
    INTEGER :: cnum, fdsn, i, i0, i1, i4, i64, ihead, intfg, iret, retcod, rplcfg, sclu, sfile, &
-         & sgrp, sorc, tlen
+         sgrp, sorc, tlen
    INTEGER, DIMENSION(3) :: ival
    INTEGER, DIMENSION(2) :: mnsel, mxsel, opval
    CHARACTER(1), DIMENSION(6, maxat) :: sanams
    CHARACTER(1), DIMENSION(64) :: tbuff
    EXTERNAL atflat, atnuds, carvar, cvarar, distop, infree, prntxt, q1edit, q1init, qfclos, &
-         & qgetco, qgetct, qgetf, qgeti, qgetop, qgtcob, qgtctf, qsetco, qsetct, qseti, qsetop, &
-         & qstctf, qupcas, wddsck, zipc, zipi, zstcma
+         qgetco, qgetct, qgetf, qgeti, qgetop, qgtcob, qgtctf, qsetco, qsetct, qseti, qsetop, &
+         qstctf, qupcas, wddsck, zipc, zipi, zstcma
    !
    ! End of declarations
    !
@@ -194,7 +194,7 @@ SUBROUTINE inflat(messfl, wdmfl)
          END IF
          !           time to process attributes
          IF (iret == 1) CALL atflat(messfl, sclu, wdmfl, sfile, ihead, intfg, sorc, fdsn, rplcfg, &
-               & maxat, sanams, afmt, iret)
+               maxat, sanams, afmt, iret)
          !         close flat file
          CALL qfclos(sfile, i0)
       ELSE
@@ -208,7 +208,7 @@ END SUBROUTINE inflat
 
 
 SUBROUTINE atflat(messfl, sclu, wdmsfl, sfile, ihead, intfg, sorc, fdsn, rplcfg, maxat, sanams, &
-      & afmt, iret)
+      afmt, iret)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -236,7 +236,7 @@ SUBROUTINE atflat(messfl, sclu, wdmsfl, sfile, ihead, intfg, sorc, fdsn, rplcfg,
    CHARACTER(255) :: buff, lbuff
    CHARACTER(1) :: cblnk
    INTEGER :: cdsn, donfg, dsnpos, i, i0, i1, i6, i78, icnt, ilen, init, ipos, j, lhead, lintfg, &
-         & mulcnt, nrval, retcod, rpos, sacnt
+         mulcnt, nrval, retcod, rpos, sacnt
    INTEGER, EXTERNAL :: chrint, lenstr
    CHARACTER(1), DIMENSION(78) :: ebuf1
    CHARACTER(78) :: ebuff
@@ -249,7 +249,7 @@ SUBROUTINE atflat(messfl, sclu, wdmsfl, sfile, ihead, intfg, sorc, fdsn, rplcfg,
    INTEGER, DIMENSION(mxsa) :: salen, satyp
    REAL, DIMENSION(10) :: trval
    EXTERNAL atnuds, chrchr, cvarar, gfmval, qupcas, wdbsac, wdbsai, wdbsar, wdbsgc, wdbsgi, &
-         & wdbsgr, wdbsgx, zbldwr, zljust, zstcma
+         wdbsgr, wdbsgx, zbldwr, zljust, zstcma
    !
    ! End of declarations
    !
@@ -468,7 +468,7 @@ SUBROUTINE atflat(messfl, sclu, wdmsfl, sfile, ihead, intfg, sorc, fdsn, rplcfg,
                   !                   ok to store attribute on data set
                   IF (retcod == -107 .OR. rplcfg == 1) CALL wdbsar(wdmsfl, cdsn, messfl, saind(icnt&
                         ) &
-                        & , salen(icnt), rval(rpos), retcod)
+                        , salen(icnt), rval(rpos), retcod)
                   rpos = rpos + salen(icnt)
                ELSE IF (satyp(icnt) == 3) THEN
                   !                 character attribute, see if it already is on this data set

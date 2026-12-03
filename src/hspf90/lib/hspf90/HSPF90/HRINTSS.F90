@@ -1464,7 +1464,7 @@ END SUBROUTINE pinit
 !     3.5.2.2.1.2
 
 SUBROUTINE promem(Messu, Msgfl, Mnum, Vomem, Sub, Nsub, Memnam, Mkind, Svolno, Outlev, Maxttb, &
-      & Nts, Ecount, Tabl, Tablr)
+      Nts, Ecount, Tabl, Tablr)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1828,7 +1828,7 @@ END SUBROUTINE rpunc
 !     3.5.2.2.1
 
 SUBROUTINE tssds(Msgfl, Messu, Tssfl, Memn, Memsb, Amdst, Sdatim, Edatim, Volno, Trflag, Mxtstb, &
-      & Num, Delt, Unt, Nts, Amdcd, Frc, Tabl, Tablr)
+      Num, Delt, Unt, Nts, Amdcd, Frc, Tabl, Tablr)
    USE hspf_crintp_storage, ONLY: &
          baseyr => crinv3_baseyr, &
          dsdelt => crinv3_dsdelt, &
@@ -1843,7 +1843,9 @@ SUBROUTINE tssds(Msgfl, Messu, Tssfl, Memn, Memsb, Amdst, Sdatim, Edatim, Volno,
          outlev => crinv3_outlev, &
          svolno => crinv3_svolno, &
          units => crinv3_units
-   USE hspf_run_interpreter_character_state
+   USE hspf_run_interpreter_character_state, ONLY: memnam, &
+         amdkw1, &
+         memna1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -2025,7 +2027,7 @@ SUBROUTINE tssds(Msgfl, Messu, Tssfl, Memn, Memsb, Amdst, Sdatim, Edatim, Volno,
          DO i = 1, NMems
             nsub = MSub(i)
             CALL promem(Messu, Msgfl, i, vomem, Memsb, nsub, MEmnam, MKind, SVolno, OUtlev, &
-                  & Mxtstb, Nts, ECount, Tabl, Tablr)
+                  Mxtstb, Nts, ECount, Tabl, Tablr)
             vomem = vomem + nsub
          END DO
       ELSE
@@ -2045,7 +2047,7 @@ SUBROUTINE tssds(Msgfl, Messu, Tssfl, Memn, Memsb, Amdst, Sdatim, Edatim, Volno,
 
             nsub = MSub(mnum)
             CALL promem(Messu, Msgfl, mnum, vomem, Memsb, nsub, MEmnam, MKind, SVolno, OUtlev, &
-                  & Mxtstb, Nts, ECount, Tabl, Tablr)
+                  Mxtstb, Nts, ECount, Tabl, Tablr)
 
          ELSE
             !           error-given member name not found

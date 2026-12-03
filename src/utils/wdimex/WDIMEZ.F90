@@ -1,6 +1,6 @@
 !
 SUBROUTINE prwmxo(Messfl, Wdmsfl, Dsn, Ltbnam, Ltbind, Allfg, Outfl, Lsttyp, Asscfg, Amsfil, Ilin, &
-      & Retcod)
+      Retcod)
    IMPLICIT NONE
 
    !  + + + PURPOSE + + +

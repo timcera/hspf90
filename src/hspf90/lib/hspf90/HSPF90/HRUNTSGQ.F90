@@ -1,5 +1,5 @@
 SUBROUTINE chkseq(Olddat, Oldnum, Newnum, Oldoff, Datlen, Maxcrd, Begyr, File, Msgfl, Messu, Year, &
-      & Knt, Eflag, Newdat)
+      Knt, Eflag, Newdat)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -183,7 +183,22 @@ END SUBROUTINE chkseq
 !     4.1.2.1.2
 
 SUBROUTINE dacrd(Endmin, Maxcnt, Min, Tloc)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         begyr, &
+         inpstr, &
+         endf, &
+         year, &
+         tyrend, &
+         pvar, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         crdno, &
+         crdseq, &
+         oldoff, &
+         crdval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -247,12 +262,12 @@ SUBROUTINE dacrd(Endmin, Maxcnt, Min, Tloc)
 
       !       read current line
       CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, crdnum, &
-            & crdval)
+            crdval)
       IF (ENdf == 1) EXIT Loop_1_1
 
       !       check current line for validity
       CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, MEssu, YEar, &
-            & KNt, eflag, crddat)
+            KNt, eflag, crddat)
       IF (eflag/=1) THEN
 
          !     Year is year at beginning of inpad
@@ -266,12 +281,12 @@ SUBROUTINE dacrd(Endmin, Maxcnt, Min, Tloc)
 
                !         read current line
                CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, &
-                     & crdnum, crdval)
+                     crdnum, crdval)
                IF (ENdf == 1) EXIT Loop_3_2
 
                !         check current line for validity
                CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, &
-                     & MEssu, YEar, KNt, eflag, crddat)
+                     MEssu, YEar, KNt, eflag, crddat)
                IF (eflag/=1) THEN
                   crdyr = crddat(1)
                   CYCLE Loop_2_3
@@ -374,7 +389,7 @@ SUBROUTINE dacrd(Endmin, Maxcnt, Min, Tloc)
 
    100 IF (TEstfg >= 2) WRITE(MEssu, 99002) Min, Endmin, Maxcnt, (crdval(i), i = 1, 11)
    99002 FORMAT(3X, "MIN=", i12, 3X, "ENDMIN=", i12, 3X, "MAXCNT=", i6, 3X, "CARD VALUES=", &
-         & 3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
+         3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
 
 END SUBROUTINE dacrd
 
@@ -382,7 +397,20 @@ END SUBROUTINE dacrd
 !     4.1.2.1.6
 
 SUBROUTINE fifcrd(Endmin, Maxcnt, Min, Tloc)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         begyr, &
+         endf, &
+         year, &
+         pvar, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         crdno, &
+         crdseq, &
+         oldoff, &
+         crdval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -445,12 +473,12 @@ SUBROUTINE fifcrd(Endmin, Maxcnt, Min, Tloc)
 
       !       read current line
       CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, crdnum, &
-            & crdval)
+            crdval)
       IF (ENdf == 1) EXIT Loop_1_1
 
       !       check current line for validity
       CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, MEssu, YEar, &
-            & KNt, eflag, crddat)
+            KNt, eflag, crddat)
       IF (eflag/=1) THEN
 
          !     Year is year at beginning of inpad
@@ -463,12 +491,12 @@ SUBROUTINE fifcrd(Endmin, Maxcnt, Min, Tloc)
 
                !         read current line
                CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, &
-                     & crdnum, crdval)
+                     crdnum, crdval)
                IF (ENdf == 1) EXIT Loop_3_2
 
                !         check current line for validity
                CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, &
-                     & MEssu, YEar, KNt, eflag, crddat)
+                     MEssu, YEar, KNt, eflag, crddat)
                IF (eflag/=1) THEN
                   crdyr = crddat(1)
                   CYCLE Loop_2_3
@@ -502,7 +530,7 @@ SUBROUTINE fifcrd(Endmin, Maxcnt, Min, Tloc)
 
    100 IF (TEstfg >= 2) WRITE(MEssu, 99002) Min, Endmin, Maxcnt, (crdval(i), i = 1, 12)
    99002 FORMAT(3X, "MIN=", i12, 3X, "ENDMIN=", i12, 3X, "MAXCNT=", i6, 3X, "CARDVALUES=", &
-         & 3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
+         3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
 
 END SUBROUTINE fifcrd
 
@@ -510,7 +538,20 @@ END SUBROUTINE fifcrd
 !     4.1.2.1.5
 
 SUBROUTINE fivcrd(Endmin, Maxcnt, Min, Tloc)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         begyr, &
+         endf, &
+         year, &
+         pvar, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         crdno, &
+         crdseq, &
+         oldoff, &
+         crdval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -573,12 +614,12 @@ SUBROUTINE fivcrd(Endmin, Maxcnt, Min, Tloc)
 
       !       read current line
       CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, crdnum, &
-            & crdval)
+            crdval)
       IF (ENdf == 1) EXIT Loop_1_1
 
       !       check current line for validity
       CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, MEssu, YEar, &
-            & KNt, eflag, crddat)
+            KNt, eflag, crddat)
       IF (eflag/=1) THEN
 
          !     Year is year at beginning of inpad
@@ -591,12 +632,12 @@ SUBROUTINE fivcrd(Endmin, Maxcnt, Min, Tloc)
 
                !         read current line
                CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, &
-                     & crdnum, crdval)
+                     crdnum, crdval)
                IF (ENdf == 1) EXIT Loop_3_2
 
                !         check current line for validity
                CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, &
-                     & MEssu, YEar, KNt, eflag, crddat)
+                     MEssu, YEar, KNt, eflag, crddat)
                IF (eflag/=1) THEN
                   crdyr = crddat(1)
                   CYCLE Loop_2_3
@@ -630,7 +671,7 @@ SUBROUTINE fivcrd(Endmin, Maxcnt, Min, Tloc)
 
    100 IF (TEstfg >= 2) WRITE(MEssu, 99002) Min, Endmin, Maxcnt, (crdval(i), i = 1, 36)
    99002 FORMAT(3X, "MIN=", i12, 3X, "ENDMIN=", i12, 3X, "MAXCNT=", i6, 3X, "CARDVALUES=", &
-         & 3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
+         3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
 
 END SUBROUTINE fivcrd
 
@@ -638,7 +679,16 @@ END SUBROUTINE fivcrd
 !     4.1.2
 
 SUBROUTINE getseq(Delt, Width)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: file, &
+         deltat, &
+         fmtcls, &
+         inpstr, &
+         year, &
+         tyrend, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -798,7 +848,20 @@ END SUBROUTINE getseq
 !     4.1.2.1.1
 
 SUBROUTINE hrcrd(Endmin, Maxcnt, Min, Tloc)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         begyr, &
+         endf, &
+         year, &
+         pvar, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         crdno, &
+         crdseq, &
+         oldoff, &
+         crdval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -861,12 +924,12 @@ SUBROUTINE hrcrd(Endmin, Maxcnt, Min, Tloc)
 
       !       read current line
       CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, crdnum, &
-            & crdval)
+            crdval)
       IF (ENdf == 1) EXIT Loop_1_1
 
       !       check current line for validity
       CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, MEssu, YEar, &
-            & KNt, eflag, crddat)
+            KNt, eflag, crddat)
       IF (eflag/=1) THEN
 
          !     Year is year at beginning of inpad
@@ -879,12 +942,12 @@ SUBROUTINE hrcrd(Endmin, Maxcnt, Min, Tloc)
 
                !         read current line
                CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, &
-                     & crdnum, crdval)
+                     crdnum, crdval)
                IF (ENdf == 1) EXIT Loop_3_2
 
                !         check current line for validity
                CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, &
-                     & MEssu, YEar, KNt, eflag, crddat)
+                     MEssu, YEar, KNt, eflag, crddat)
                IF (eflag/=1) THEN
                   crdyr = crddat(1)
                   CYCLE Loop_2_3
@@ -922,7 +985,7 @@ SUBROUTINE hrcrd(Endmin, Maxcnt, Min, Tloc)
 
    100 IF (TEstfg >= 2) WRITE(MEssu, 99002) Min, Endmin, Maxcnt, (crdval(i), i = 1, 12)
    99002 FORMAT(3X, "MIN=", i12, 3X, "ENDMIN=", i12, 3X, "MAXCNT=", i6, 3X, "CARDVALUES=", &
-         & 3(e16.7, 3X), (/3X, 6(e16.7, 3X)))
+         3(e16.7, 3X), (/3X, 6(e16.7, 3X)))
 
 END SUBROUTINE hrcrd
 
@@ -930,7 +993,19 @@ END SUBROUTINE hrcrd
 !     4.1.2.1.4
 
 SUBROUTINE mocrd(Endmin, Maxcnt, Min, Tloc)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: file, &
+         begyr, &
+         endf, &
+         year, &
+         mo, &
+         pvar, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         crdno, &
+         crdseq, &
+         oldoff
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1003,7 +1078,7 @@ SUBROUTINE mocrd(Endmin, Maxcnt, Min, Tloc)
 
       !       check current line for validity
       CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, MEssu, YEar, &
-            & KNt, eflag, crddat)
+            KNt, eflag, crddat)
       IF (eflag/=1) THEN
 
          !     Year is year at beginning of inpad
@@ -1017,12 +1092,12 @@ SUBROUTINE mocrd(Endmin, Maxcnt, Min, Tloc)
 
                !         read current line
                CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, &
-                     & crdnum, Tloc)
+                     crdnum, Tloc)
                IF (ENdf == 1) EXIT Loop_3_2
 
                !         check current line for validity
                CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, &
-                     & MEssu, YEar, KNt, eflag, crddat)
+                     MEssu, YEar, KNt, eflag, crddat)
                IF (eflag/=1) THEN
                   crdyr = crddat(1)
                   CYCLE Loop_2_3
@@ -1077,7 +1152,7 @@ SUBROUTINE mocrd(Endmin, Maxcnt, Min, Tloc)
 
    100 IF (TEstfg >= 2) WRITE(MEssu, 99003) Min, Endmin, Maxcnt, (Tloc(i), i = 1, 12)
    99003 FORMAT(3X, "MIN=", i12, 3X, "ENDMIN=", i12, 3X, "MAXCNT=", i6, 3X, "MONTH CRD VALS", &
-         & 3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
+         3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
 
 END SUBROUTINE mocrd
 
@@ -1085,7 +1160,9 @@ END SUBROUTINE mocrd
 !     4.1.2.1.4.1
 
 SUBROUTINE moval(Lpyrf1, Tloc)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: testfg, &
+         messu, &
+         crdval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1196,7 +1273,29 @@ END SUBROUTINE moval
 !     4.1.2.1
 
 SUBROUTINE seqinp(Delt, Inpend, subnam, Inptim)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: &
+         file, &
+         deltat, &
+         fmtcls, &
+         tendr, &
+         gapval, &
+         ltrnfg, &
+         inpstr, &
+         year, &
+         lpyrfg, &
+         tyrend, &
+         stkind, &
+         a, &
+         b, &
+         xvar, &
+         suitfg, &
+         testfg, &
+         undef, &
+         msgfl, &
+         messu, &
+         knt, &
+         crdno, &
+         crdval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1370,7 +1469,7 @@ SUBROUTINE seqinp(Delt, Inpend, subnam, Inptim)
 
    IF (TEstfg >= 2) WRITE(MEssu, 99003) crdcnt, npts, Inptim, XVar(1)
    99003 FORMAT(3X, "CRDCNT=", i6, 3X, "NPTS=", i6, 3X, "INPTIM=", i12, 3X, &
-         & "VALUE PLACED ON INPAD=", e16.7)
+         "VALUE PLACED ON INPAD=", e16.7)
 
    IF (Inptim <= Inpend .AND. Inptim <= TEndr) GOTO 100
 
@@ -1390,7 +1489,19 @@ END SUBROUTINE seqinp
 !     4.1.2.1.3
 
 SUBROUTINE smocrd(Endmin, Maxcnt, Min, Tloc)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: file, &
+         begyr, &
+         endf, &
+         year, &
+         mo, &
+         pvar, &
+         testfg, &
+         msgfl, &
+         messu, &
+         knt, &
+         crdno, &
+         crdseq, &
+         oldoff
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1458,7 +1569,7 @@ SUBROUTINE smocrd(Endmin, Maxcnt, Min, Tloc)
 
       !       check current line for validity
       CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, MEssu, YEar, &
-            & KNt, eflag, crddat)
+            KNt, eflag, crddat)
       IF (eflag/=1) THEN
 
          !     Year is year at beginning of inpad
@@ -1472,12 +1583,12 @@ SUBROUTINE smocrd(Endmin, Maxcnt, Min, Tloc)
 
                !         read current line
                CALL seqrd(PVar, FIle, datlen, numval, sclu, MEssu, MSgfl, KNt, ENdf, crddat, &
-                     & crdnum, Tloc)
+                     crdnum, Tloc)
                IF (ENdf == 1) EXIT Loop_3_2
 
                !         check current line for validity
                CALL chkseq(CRdseq, CRdno, crdnum, OLdoff, datlen, maxcrd, BEgyr, FIle, MSgfl, &
-                     & MEssu, YEar, KNt, eflag, crddat)
+                     MEssu, YEar, KNt, eflag, crddat)
                IF (eflag/=1) THEN
                   crdyr = crddat(1)
                   CYCLE Loop_2_3
@@ -1553,7 +1664,7 @@ SUBROUTINE smocrd(Endmin, Maxcnt, Min, Tloc)
 
    100 IF (TEstfg >= 2) WRITE(MEssu, 99002) Min, Endmin, Maxcnt, (Tloc(i), i = 1, 12)
    99002 FORMAT(3X, "MIN=", i12, 3X, "ENDMIN=", i12, 3X, "MAXCNT=", i6, 3X, "SEM-MON CRD VALS", &
-         & 3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
+         3(e16.7, 3X), (/, 3X, 6(e16.7, 3X)))
 
 END SUBROUTINE smocrd
 
@@ -1561,7 +1672,10 @@ END SUBROUTINE smocrd
 !     4.1.2.1.3.1
 
 SUBROUTINE smoval(Lpyrf1, Tloc)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: testfg, &
+         messu, &
+         crdno, &
+         crdval
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1705,7 +1819,7 @@ END SUBROUTINE smoval
 
 
 SUBROUTINE seqrd(Pvar, File, Datlen, Numval, Sclu, Messu, Msgfl, Knt, Endf, Crddat, Crdnum, &
-      & Crdval)
+      Crdval)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

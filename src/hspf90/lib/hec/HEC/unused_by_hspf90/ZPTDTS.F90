@@ -1,5 +1,5 @@
 SUBROUTINE zptdts(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Juls, Istime, Jule, Ietime, Intl, Ihead, &
-      & Nhead, Buff, Values, Nvals, Cunits, Ctype, Istat)
+      Nhead, Buff, Values, Nvals, Cunits, Ctype, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_zdssmz_state
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -64,7 +64,7 @@ SUBROUTINE zptdts(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Juls, Istime, Jule, Ie
 
       WRITE(MUnit, 99001) Intl
       99001 FORMAT(/, " -----DSS---ZPTDTS;  ERROR:  Unrecognizable Time", " Interval", &
-            &/" Interval Specified:", i6, /)
+            /" Interval Specified:", i6, /)
       Istat = 12
    ELSE
 
@@ -82,7 +82,7 @@ SUBROUTINE zptdts(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Juls, Istime, Jule, Ie
 
          WRITE(MUnit, 99002) Nvals
          99002 FORMAT(/, " -----DSS---ZPTDTS;  ERROR:  Illegal Time Window", " Given", &
-               &/" Number of Values:", i6, /)
+               /" Number of Values:", i6, /)
          WRITE(MUnit, 99003) cdate, ctime, Juls
          99003 FORMAT(" Starting Date: ", a, ",  Time: ", a, i8)
          CALL datcln(Jule, Ietime, jul, it)
@@ -96,7 +96,7 @@ SUBROUTINE zptdts(Ifltab, Ca, Na, Cb, Nb, Cc, Nc, Cf, Nf, Juls, Istime, Jule, Ie
          basev = 0.0
          nprec = 0
          CALL zsrtsx(Ifltab, cpath(1:npath), cdate, ctime, Nvals, Values, iqual, .FALSE., Cunits, &
-               & Ctype, Ihead, 0, iplan, 0, basev, .FALSE., .FALSE., nprec, Istat)
+               Ctype, Ihead, 0, iplan, 0, basev, .FALSE., .FALSE., nprec, Istat)
       END IF
    END IF
 

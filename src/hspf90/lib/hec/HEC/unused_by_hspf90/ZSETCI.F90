@@ -22,7 +22,7 @@ SUBROUTINE zsetci(Ifltab, Cpart, Lpart, Jcomp, Dbase, Ldbase, Ldhigh, Npre, Ista
    !
    REAL :: b
    INTEGER :: i, ibase, ibpos, idiff, il, iosize, ipos, j, jlen, jnext, jpos, jsize, n, nbytes, &
-         & next, nlen, nparts
+         next, nlen, nparts
    LOGICAL :: l
    INTEGER(KIND=INT32) :: nadd
    INTEGER, DIMENSION(6) :: npart
@@ -103,7 +103,7 @@ SUBROUTINE zsetci(Ifltab, Cpart, Lpart, Jcomp, Dbase, Ldbase, Ldhigh, Npre, Ista
 
       IF (MLevel >= 1) WRITE(MUnit, 99002) Jcomp
       99002 FORMAT(/, " *** ERROR:  ZSETCI;  Illegal compression scheme ***", /, " Setting:", i6, &
-            &";  Min Allowed: 0,  Max: 5")
+            ";  Min Allowed: 0,  Max: 5")
       Istat = 1
    ELSE
       IF ((Jcomp == 2) .OR. (Jcomp == 3)) THEN
@@ -111,7 +111,7 @@ SUBROUTINE zsetci(Ifltab, Cpart, Lpart, Jcomp, Dbase, Ldbase, Ldhigh, Npre, Ista
 
             IF (MLevel >= 1) WRITE(MUnit, 99003) Npre
             99003 FORMAT(/, " *** ERROR:  ZSETCI;  Illegal Precision Value ***", /, " Value:", i6, &
-                  &";  Min Allowed: -6,  Max: 6")
+                  ";  Min Allowed: -6,  Max: 6")
             Istat = 2
             GOTO 100
          END IF

@@ -20,7 +20,7 @@ SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx,
    ! Local variable declarations
    !
    INTEGER :: act, analdn, cnum, donfg, dtran, i, i0, i1, i2, i4, idum, im1, inum, iret, iret2, j, &
-         & l, n, npts, nrow, num, opcnt, oplen, prevfg, probfg, resp, rnum, sclu, sgrp, ts, tu
+         l, n, npts, nrow, num, opcnt, oplen, prevfg, probfg, resp, rnum, sclu, sgrp, ts, tu
    REAL :: c, clog, cr, delt, max, mean, minim, r0, sumsq
    CHARACTER(8) :: cdsid
    CHARACTER(78) :: chead
@@ -31,7 +31,7 @@ SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx,
    INTEGER, DIMENSION(6) :: edate, sdate
    CHARACTER(64), DIMENSION(1), SAVE :: flname
    REAL, DIMENSION(MXDUR, MXLEV) :: frevng, frevps, frqneg, frqpos, mneg, mpos, pt1neg, pt1pos, &
-         & ptneg, ptpos, sneg, spos, sqneg, sqpos
+         ptneg, ptpos, sneg, spos, sqneg, sqpos
    REAL, DIMENSION(MXDUR) :: frevnw, frqnw, mnw, pt1nw, ptnw, snw, sqnw
    CHARACTER(1), DIMENSION(78) :: head1
    INTEGER, DIMENSION(3) :: ival
@@ -47,9 +47,9 @@ SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx,
    REAL, DIMENSION(2), SAVE :: rlohi
    INTEGER, DIMENSION(2) :: sedate, ssdate
    EXTERNAL carvar, cvarar, daanal, darslt, dtact, dtget, pmxcnw, prntxt, q1edit, q1init, q2edit, &
-         & q2geti, q2getr, q2init, q2seti, q2setr, qgetct, qgetf, qgeti, qgetop, qgetr, qgtcob, &
-         & qresp, qsetct, qsetfn, qseti, qsetop, qsetr, qstcob, sgdate, timdif, zbldwr, zipr, &
-         & zmnsst, zstcma
+         q2geti, q2getr, q2init, q2seti, q2setr, qgetct, qgetf, qgeti, qgetop, qgetr, qgtcob, &
+         qresp, qsetct, qsetfn, qseti, qsetop, qsetr, qstcob, sgdate, timdif, zbldwr, zipr, &
+         zmnsst, zstcma
    !
    ! End of declarations
    !
@@ -391,10 +391,10 @@ SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx,
       ELSE
          !             okay to do analysis
          CALL daanal(durnam, MXLEV, ncint, rclint, MXDUR, ndura, durat, MXLC, ncrit, rlclev, &
-               & sdate, edate, ssdate, sedate, tu, ts, dtran, Wdmfl, Dsnbuf(1), prfg, punit(1) &
-               & , lcout, lcgtlt, num, frqnw, snw, sqnw, frqpos, spos, sqpos, frqneg, sneg, &
-               & sqneg, mnw, mpos, mneg, ptnw, ptpos, ptneg, pt1nw, pt1pos, pt1neg, frevnw, &
-               & frevps, frevng, delt, max, minim, mean, sumsq, lctsto)
+               sdate, edate, ssdate, sedate, tu, ts, dtran, Wdmfl, Dsnbuf(1), prfg, punit(1) &
+               , lcout, lcgtlt, num, frqnw, snw, sqnw, frqpos, spos, sqpos, frqneg, sneg, &
+               sqneg, mnw, mpos, mneg, ptnw, ptpos, ptneg, pt1nw, pt1pos, pt1neg, frevnw, &
+               frevps, frevng, delt, max, minim, mean, sumsq, lctsto)
          !             set flag to indicate analysis is done
          analdn = 1
       END IF
@@ -413,10 +413,10 @@ SUBROUTINE durani(Messfl, Wdmfl, Cscenm, Clocnm, Cconnm, Initfg, Dsncnt, Dsnbmx,
          CALL dtact(i)
          CALL dtget(i, act, cdsid, sdate, edate, ssdate, sedate, tu, ts, dtran)
          CALL darslt(Messfl, sclu, ncint, ndura, ncrit, durnam, MXLEV, MXDUR, MXLC, rclint, durat, &
-               & sdate, edate, ssdate, sedate, num, frqnw, snw, sqnw, frqpos, spos, sqpos, &
-               & frqneg, sneg, sqneg, mnw, mpos, mneg, ptnw, ptpos, ptneg, pt1nw, pt1pos, &
-               & pt1neg, frevnw, frevps, frevng, delt, max, minim, mean, sumsq, lctsto, tu, &
-               & ts, dtran)
+               sdate, edate, ssdate, sedate, num, frqnw, snw, sqnw, frqpos, spos, sqpos, &
+               frqneg, sneg, sqneg, mnw, mpos, mneg, ptnw, ptpos, ptneg, pt1nw, pt1pos, &
+               pt1neg, frevnw, frevps, frevng, delt, max, minim, mean, sumsq, lctsto, tu, &
+               ts, dtran)
       END IF
 
       !         all done
@@ -453,9 +453,9 @@ END SUBROUTINE durani
 
 
 SUBROUTINE darslt(Messfl, Sclu, Ncint, Ndura, Ncrit, Durnam, Mxlev, Mxdur, Mxlc, Rclint, Durat, &
-      & Sdate, Edate, Ssdate, Sedate, Num, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, &
-      & Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, &
-      & Frevnw, Frevps, Frevng, Delt, Max, Minim, Mean, Sumsq, Lctsto, Tu, Ts, Dtran)
+      Sdate, Edate, Ssdate, Sedate, Num, Frqnw, Snw, Sqnw, Frqpos, Spos, Sqpos, &
+      Frqneg, Sneg, Sqneg, Mnw, Mpos, Mneg, Ptnw, Ptpos, Ptneg, Pt1nw, Pt1pos, Pt1neg, &
+      Frevnw, Frevps, Frevng, Delt, Max, Minim, Mean, Sumsq, Lctsto, Tu, Ts, Dtran)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -634,13 +634,13 @@ SUBROUTINE darslt(Messfl, Sclu, Ncint, Ndura, Ncrit, Durnam, Mxlev, Mxdur, Mxlc,
 
       !         fraction of time relative to total
       CALL durtab(Messfl, Sclu, resp, Mxdur, Mxlev, Ncint, tmpdur, Durat, Rclint, Ptpos, Ptneg, &
-            & Ptnw)
+            Ptnw)
       GOTO 200
    CASE (4)
 
       !         fraction of time relative to time in each level
       CALL durtab(Messfl, Sclu, resp, Mxdur, Mxlev, Ncint, tmpdur, Durat, Rclint, Pt1pos, Pt1neg, &
-            & Pt1nw)
+            Pt1nw)
       GOTO 200
    CASE (5)
 
@@ -651,7 +651,7 @@ SUBROUTINE darslt(Messfl, Sclu, Ncint, Ndura, Ncrit, Durnam, Mxlev, Mxdur, Mxlc,
 
       !         number of excursions at each level
       CALL durtab(Messfl, Sclu, resp, Mxdur, Mxlev, Ncint, tmpdur, Durat, Rclint, Frqpos, Frqneg, &
-            & Frqnw)
+            Frqnw)
       GOTO 200
    CASE (7)
 
@@ -662,13 +662,13 @@ SUBROUTINE darslt(Messfl, Sclu, Ncint, Ndura, Ncrit, Durnam, Mxlev, Mxdur, Mxlc,
 
       !         standard deviation of excursions at each level
       CALL durtab(Messfl, Sclu, resp, Mxdur, Mxlev, Ncint, tmpdur, Durat, Rclint, Sqpos, Sqneg, &
-            & Sqnw)
+            Sqnw)
       GOTO 200
    CASE (9)
 
       !         fraction of excursions with duration 'n'
       CALL durtab(Messfl, Sclu, resp, Mxdur, Mxlev, Ncint, tmpdur, Durat, Rclint, Frevps, Frevng, &
-            & Frevnw)
+            Frevnw)
 
       !         all done
       GOTO 200

@@ -43,6 +43,7 @@ SUBROUTINE scclr
 
 END SUBROUTINE scclr
 
+
 ! SUBROUTINE sccurm was moved from '../USCNVT.F90'
 SUBROUTINE sccurm(Crow, Ccol)
    IMPLICIT NONE(TYPE, EXTERNAL)

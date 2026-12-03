@@ -69,6 +69,7 @@ SUBROUTINE wadgdf(Messfl, Dptr, Attyp, Atdef)
 
 END SUBROUTINE wadgdf
 
+
 ! SUBROUTINE wadgds was moved from '../WDATM2.F90'
 SUBROUTINE wadgds(Messfl, Dptr, Sadesc)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -131,6 +132,7 @@ SUBROUTINE wadgds(Messfl, Dptr, Sadesc)
    END DO Loop_1_1
 
 END SUBROUTINE wadgds
+
 
 ! SUBROUTINE wadghl was moved from '../WDATM2.F90'
 SUBROUTINE wadghl(Messfl, Dptr, Tlen, Drec, Dpos)

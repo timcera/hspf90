@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE tsflat(wdmsfl, dsn, sfile, ihead, dafmt, beflg, ts, tu, qc, ov, tsfill, bsdate, bedate, &
-      & retcod)
+      retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -241,7 +241,7 @@ SUBROUTINE gfmval(cfmt, buff, valtyp, ival, nrval, rval)
    ! Local variable declarations
    !
    INTEGER :: apos, donfg, dp, dpos, flen, fpos, i, ilen, ipos, jlen, nrpt, nskip, nx, parflg, &
-         & parlen, parpos, parrpt, rvpos, vpos, xpos
+         parlen, parpos, parrpt, rvpos, vpos, xpos
    CHARACTER(1) :: chfsep
    REAL, EXTERNAL :: chrdec
    INTEGER, EXTERNAL :: chrint, cknblv, lenstr, zlntxt

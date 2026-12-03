@@ -209,7 +209,7 @@ FUNCTION wbcwcl(Nov, Tstep, Tcode, Compcd, Qualcd)
    !  + + + END SPECIFICATIONS + + +
 
    IF (Nov <= 0 .OR. Nov > 65535 .OR. Tstep < 0 .OR. Tstep > 63 .OR. Tcode < 0 .OR. Tcode > 7 .OR. &
-         & Compcd < 0 .OR. Compcd > 3 .OR. Qualcd < 0 .OR. Qualcd > 31) THEN
+         Compcd < 0 .OR. Compcd > 3 .OR. Qualcd < 0 .OR. Qualcd > 31) THEN
       !     bad value, cant make a BCW
       bcw = 0
    ELSE
@@ -308,7 +308,7 @@ FUNCTION wdatcl(Dat)
    hour = Dat(4)
    IF (year <= 0 .OR. year > 131071 .OR. month <= 0 .OR. month > 12.0 .OR. day <= 0 .OR. day > 31 &
          .OR. &
-         & hour < 0 .OR. hour > 24) THEN
+         hour < 0 .OR. hour > 24) THEN
       !     bad value, cant make a date word
       datwrd = 0
    ELSE
@@ -453,7 +453,7 @@ FUNCTION wtbdcl(Tabind, Nrow, Ncol, Next)
    IF (Tabind <= 0 .OR. Tabind > 128 .OR. Nrow <= 0 .OR. Nrow > 512.0 .OR. Ncol <= 0 .OR. Ncol > &
          128 &
          .OR. &
-         & Next < 0 .OR. Next > 255) THEN
+         Next < 0 .OR. Next > 255) THEN
       !     bad parameter, cant make a table dimension word
       i = 0
    ELSE
@@ -646,7 +646,7 @@ FUNCTION wmsbcv(Classl, Id, Order, Tlen)
 
    IF (Classl <= 0 .OR. Classl > 16 .OR. Id < 0 .OR. Id > 64 .OR. Order < 0 .OR. Order > 64 .OR. &
          Tlen < 0 .OR. &
-         & Tlen > 32768) THEN
+         Tlen > 32768) THEN
       !     bad parameter, cant make message block control word
       i = 0
    ELSE
@@ -758,7 +758,7 @@ FUNCTION wmsmnv(Ival)
 
    IF (Ival(1) < 0 .OR. Ival(1) > 64 .OR. Ival(2) < 0 .OR. Ival(2) > 64 .OR. Ival(3) < 0 .OR. Ival(&
          3) &
-         & > 1 .OR. Ival(4) < 0 .OR. Ival(4) > 128 .OR. Ival(5) < 0 .OR. Ival(5) > 16) THEN
+         > 1 .OR. Ival(4) < 0 .OR. Ival(4) > 128 .OR. Ival(5) < 0 .OR. Ival(5) > 16) THEN
       !     bad parameter value
       i = 0
    ELSE
@@ -964,7 +964,7 @@ FUNCTION wmsp2v(Ftyp, Flen, Forder, Fprot, Fcol)
    !  + + + END SPECIFICATIONS + + +
 
    IF (Ftyp < 0 .OR. Ftyp > 16 .OR. Flen < 0 .OR. Flen > 128 .OR. Forder < 0 .OR. Forder > 4 .OR. &
-         & Fprot < 0 .OR. Fprot > 4 .OR. Fcol < 0 .OR. Fcol > 128) THEN
+         Fprot < 0 .OR. Fprot > 4 .OR. Fcol < 0 .OR. Fcol > 128) THEN
       !     bad parameter value
       i = 0
    ELSE
@@ -1070,7 +1070,7 @@ FUNCTION wdlicv(Itype, Att1, Att2, Blcnt)
    !  + + + END SPECIFICATIONS + + +
 
    IF (Itype < 0 .OR. Itype > 3 .OR. Att1 < 0 .OR. Att1 > 1023 .OR. Att2 < 0 .OR. Att2 > 2047 .OR. &
-         & Blcnt < 0 .OR. Blcnt > 255) THEN
+         Blcnt < 0 .OR. Blcnt > 255) THEN
       !     bad paramter value
       i = 0
    ELSE
@@ -1179,7 +1179,7 @@ FUNCTION wdlbcv(Id, Dtype, Inum, Ilen)
 
    IF (Id < 0 .OR. Id > 15 .OR. Dtype < 0 .OR. Dtype > 3 .OR. Inum < 0 .OR. Inum > 4095 .OR. Ilen <&
          0 .OR. &
-         & Ilen > 8191) THEN
+         Ilen > 8191) THEN
       !     bad paramter value
       i = 0
    ELSE
@@ -1717,7 +1717,7 @@ FUNCTION wopwdc(Ival1, Ival2, Ival3, Ival4)
 
    IF (Ival1 < 0 .OR. Ival1 > 128 .OR. Ival2 < 0 .OR. Ival2 > 128 .OR. Ival3 < 0 .OR. Ival3 > 128 &
          .OR. &
-         & Ival4 < 0 .OR. Ival4 > 128) THEN
+         Ival4 < 0 .OR. Ival4 > 128) THEN
       !     bad parameter value
       i = 0
    ELSE

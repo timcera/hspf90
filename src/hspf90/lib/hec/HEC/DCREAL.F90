@@ -1,5 +1,5 @@
 SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval, Ih, Nh, Kh, &
-      & Istat)
+      Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_word_state, ONLY: &
          NCpw
@@ -140,7 +140,7 @@ SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval
    nelms = Nr
 
    CALL dhinit(Base, ibase, nbase, Ih, Nh, Iprec, Isize, Iskm, nbits, nbytes, nelms, Istat, Lbase, &
-         & ldelta, lsigdt)
+         ldelta, lsigdt)
 
    ! --- NOW START DATA COMPRESSION. IF THE REPEAT METHOD IS REQUESTED,
    ! --- COMPRESS THE DATA USING THIS METHOD.
@@ -231,7 +231,7 @@ SUBROUTINE dcreal(R, Nr, Iskm, Base, Lbase, Isize, Iprec, Icmval, Ncmval, Kcmval
 
       IF (lrpeat) THEN
          CALL dcdltr(real(Icmval), nr2, Iprec, Base, Lbase, Icmval, Ncmval, Kcmval, ibbyte, Isize, &
-               & Istat)
+               Istat)
       ELSE
          CALL dcdltr(R, Nr, Iprec, Base, Lbase, Icmval, Ncmval, Kcmval, ibbyte, Isize, Istat)
       END IF

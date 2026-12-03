@@ -161,7 +161,7 @@ SUBROUTINE atemp(Optyp)
       reqfg = 2
       tsnam = "PREC  "
       CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, Optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, PReca)
+            msecnm, opfgnm, flgval, PReca)
       prrat = PReca / DElt
 
       IF (prrat > 0.000833) THEN
@@ -177,7 +177,7 @@ SUBROUTINE atemp(Optyp)
       reqfg = 2
       tsnam = "GATMP "
       CALL hreqts(GAtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, Optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, GAtmp)
+            msecnm, opfgnm, flgval, GAtmp)
 
       !       compute corrected air temperature for end of current interval -
       !       units are deg f

@@ -21,7 +21,7 @@ SUBROUTINE sgwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf, Cscenm, Clocnm, Cconnm
    ! Local variable declarations
    !
    INTEGER :: act, dtran, endmon, fout, i, i1, i6, ilen, init, lparm, n, nm, resp, retcod, saind, &
-         & sclu, sgrp, stmon, ts, tu, yrcnt
+         sclu, sgrp, stmon, ts, tu, yrcnt
    INTEGER, DIMENSION(NPARM), SAVE :: ardcml, arsdig, parmcd
    CHARACTER(1), DIMENSION(1) :: blnk
    CHARACTER(8) :: cdsid
@@ -34,7 +34,7 @@ SUBROUTINE sgwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf, Cscenm, Clocnm, Cconnm
    CHARACTER(1), DIMENSION(48, MXDSN) :: title
    CHARACTER(8), DIMENSION(1) :: tpthnm
    EXTERNAL copyi, dtact, dtget, getdat, getfil, gettxt, prntxt, qresp, sgdate, sgspec, sgwtbl, &
-         & tbstat, wdbsgi, zipc, zwnsop
+         tbstat, wdbsgi, zipc, zwnsop
    !
    ! End of declarations
    !
@@ -66,7 +66,7 @@ SUBROUTINE sgwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf, Cscenm, Clocnm, Cconnm
    !     + + + DATA INITIALIZATIONS + + +
    DATA tdate/0, 0, 0, 24, 0, 0/
    DATA parmcd/1, 2, 3, 4, 5, 9, 10, 12, 13, 14, 20, 25, 30, 35, 36, 45, 50, 52, 54, 55, 60, 65, &
-         & 70, 76, 80, 90, 95/
+         70, 76, 80, 90, 95/
    DATA arsdig/6*4, 5*3, 4, 4, 3, 3, 4, 3, 3, 9*4/
    DATA ardcml/6*2, 5*1, 2, 2, 1, 1, 2, 1, 1, 9*2/
 
@@ -197,13 +197,13 @@ SUBROUTINE sgwmtt(Messfl, Wdmsfl, Pthnam, Dsncnt, Dsnbuf, Cscenm, Clocnm, Cconnm
             !               get the data
             CALL zwnsop(i1, Pthnam)
             CALL getdat(Messfl, sclu, Wdmsfl, Dsnbuf(n), yrcnt, start(1), enddt(1), nm, dtran, &
-                  & sdate, edate, tdate, qm, retcod)
+                  sdate, edate, tdate, qm, retcod)
             WRITE(99, *) "return code from GETDAT:", retcod
             IF (retcod == 0) THEN
                !                 table the data
                CALL sgwtbl(Wdmsfl, fout, Messfl, sclu, Dsnbuf(n), sdate(1), sdate(2), nm, qm, &
-                     & sigdig(n), deciml(n), title(1, n), flowfg(n), Cscenm(n), Clocnm(n), &
-                     & Cconnm(n), dtran)
+                     sigdig(n), deciml(n), title(1, n), flowfg(n), Cscenm(n), Clocnm(n), &
+                     Cconnm(n), dtran)
             ELSE
                !                 reset TBSTAT screen initialization variable--this
                !                 is necessary since error messages written in GETDAT
@@ -345,7 +345,7 @@ END SUBROUTINE sgspec
 
 
 SUBROUTINE sgwtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decpla, Title, Flowfg, &
-      & Cscenm, Clocnm, Cconnm, Dtran)
+      Cscenm, Clocnm, Cconnm, Dtran)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -374,7 +374,7 @@ SUBROUTINE sgwtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decp
    CHARACTER(1), SAVE :: blnk
    CHARACTER(1), DIMENSION(4), SAVE :: cday
    INTEGER :: center, dcp, i, ilen, ipos, iy, j, just, k, line, m, n, nsize, olen, retcod, saind, &
-         & salen, sgrp, ts, tu, txtlen
+         salen, sgrp, ts, tu, txtlen
    CHARACTER(1), DIMENSION(2) :: chrmon
    CHARACTER(1), DIMENSION(20) :: ctmp
    CHARACTER(8) :: ctran
@@ -393,7 +393,7 @@ SUBROUTINE sgwtbl(Wdmfl, Fout, Messfl, Sclu, Dsn, Syr, Smo, Nm, Qm, Sigdig, Decp
    CHARACTER(31) :: text1
    CHARACTER(32) :: text2
    EXTERNAL carvar, chrchr, cvarar, decchx, gettxt, intchr, lftstr, timdif, wdbsgc, wdbsgr, zipc, &
-         & zipr
+         zipr
    !
    ! End of declarations
    !

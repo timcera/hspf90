@@ -28,7 +28,7 @@ SUBROUTINE sglist(Messfl, Wdmsfl, Pthnam, Numdsn, Dsn, Cscenm, Clocnm, Cconnm)
    CHARACTER(1), DIMENSION(78) :: title
    CHARACTER(8), DIMENSION(1) :: tpthnm
    EXTERNAL dtact, dtget, qfclos, qresp, sgdate, sglhdr, tslign, tslini, tslors, tslout, tslsum, &
-         & zipi, zstcma, zwnsop
+         zipi, zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -232,7 +232,7 @@ SUBROUTINE sglhdr(Numdsn, Dsn, Mxnhdr, Dtran, Cscenm, Clocnm, Cconnm, Title, Hea
       !       only one data set, put all info in title (no headers)
       titl = " Timeseries List for " // ctran // " " // ctunit // " " // Cscenm(1) // " " &
             // Cconnm(1) &
-            & // " at " // Clocnm(1)
+            // " at " // Clocnm(1)
    ELSE
       !       count occurances of locations
       CALL struni(Numdsn, Clocnm, cntloc, uniloc)

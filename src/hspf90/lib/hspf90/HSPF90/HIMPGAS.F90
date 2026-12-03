@@ -213,7 +213,7 @@ SUBROUTINE iwtgas
       msecnm = "IWATER"
       tsnam = "SURO  "
       CALL hreqts(SOfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, SUro)
+            msecnm, opfgnm, flgval, SUro)
       IF (SLifp >= 1) THEN
          !         surface lateral inflow present
          SUrli = PAd(SLifp + IVl1)
@@ -231,7 +231,7 @@ SUBROUTINE iwtgas
       reqfg = 2
       tsnam = "AIRTMP"
       CALL hreqts(AIrtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AIrtmp)
+            msecnm, opfgnm, flgval, AIrtmp)
       !       air temperatures, in degrees f, are available from section atemp
    END IF
 
@@ -307,7 +307,7 @@ SUBROUTINE iwtgas
             tsnam = "WYIELD"
             msecnm = "SNOW  "
             CALL hreqts(WYfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-                  & msecnm, opfgnm, CSnofg, WYield)
+                  msecnm, opfgnm, CSnofg, WYield)
             !           wyield is available from snow
          END IF
          !           snowmelt is occurring - use min temp
@@ -536,7 +536,7 @@ SUBROUTINE iwgprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(5) <= Lev) THEN
          WRITE(Printu, 99002)
          99002 FORMAT(/, "   STATE VARIABLES", 13X, "WATER TEMP", 11X, &
-               &"DISSOLVED:   OXYGEN      CARBON DIOXIDE")
+               "DISSOLVED:   OXYGEN      CARBON DIOXIDE")
          WRITE(Printu, 99003)
          99003 FORMAT(36X, "SOTMP", 25X, "SODOX", 15X, "SOCO2")
 
@@ -573,7 +573,7 @@ SUBROUTINE iwgprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(5) <= Lev) THEN
          WRITE(Printu, 99007)
          99007 FORMAT(/, "   STATE VARIABLES", 13X, "WATER TEMP", 11X, &
-               &"DISSOLVED:   OXYGEN                CARBON DIOXIDE")
+               "DISSOLVED:   OXYGEN                CARBON DIOXIDE")
          WRITE(Printu, 99008)
          99008 FORMAT(31X, "    SLITMP     SOTMP", 10X, "    SLIDOX     SODOX", &
                "    SLICO2     SOCO2")
@@ -582,12 +582,12 @@ SUBROUTINE iwgprt(Unitfg, Lev, Printu, Binu)
             !           english
             WRITE(Printu, 99009)
             99009 FORMAT(31X, "     DEG F     DEG F", 10X, "      MG/L      MG/L", &
-                  &" MG OF C/L MG OF C/L")
+                  " MG OF C/L MG OF C/L")
          ELSE
             !           metric
             WRITE(Printu, 99010)
             99010 FORMAT(31X, "     DEG C     DEG C", 10X, "      MG/L      MG/L", &
-                  &" MG OF C/L MG OF C/L")
+                  " MG OF C/L MG OF C/L")
          END IF
 
          WRITE(Printu, 99011) plitmp, pstat, SLidox, SOdox, SLico2, SOco2

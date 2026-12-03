@@ -11,7 +11,7 @@ SUBROUTINE prwmla(Messfl, Wdmsfl)
    ! Local variable declarations
    !
    INTEGER :: cnum, copyfg, dsnfrc, errflg, i, i0, i1, inum, iret, ndsn, ntype, nwdmfl, odsn, &
-         & retcod, sclu, sgrp
+         retcod, sclu, sgrp
    INTEGER, DIMENSION(3) :: cval
    INTEGER, DIMENSION(2) :: ival
    REAL, DIMENSION(1) :: rval
@@ -130,7 +130,7 @@ SUBROUTINE prwlad(Messfl, Wdmsfl, Sclu, Dsn, Errflg)
    !
    INTEGER, DIMENSION(3) :: cval
    INTEGER :: dstype, i, i1, inum, iret, ndn, ndp, nsa, nsasp, nup, prmind, psa, sgrp, tcode, &
-         & tsstep, usrlev
+         tsstep, usrlev
    INTEGER, DIMENSION(5) :: ival
    REAL, DIMENSION(1) :: rval
    CHARACTER(1), DIMENSION(80) :: tbuff
@@ -156,7 +156,7 @@ SUBROUTINE prwlad(Messfl, Wdmsfl, Sclu, Dsn, Errflg)
 
    !     + + + EQUIVALENCE + + +
    EQUIVALENCE(ival(1), ndn), (ival(2), nup), (ival(3), nsa), (ival(4), nsasp), &
-         & (ival(5), ndp)
+         (ival(5), ndp)
 
    !     + + + EXTERNALS + + +
 
@@ -414,7 +414,7 @@ SUBROUTINE prwlas(Messfl, Wdmsfl, Sclu, Dsn, Dstype)
    ! Local variable declarations
    !
    INTEGER :: donfg, dptr, errflg, i, match, reqfg, retc, rind, rrec, saind, salen, sarqwd, satyp, &
-         & sgrp
+         sgrp
    CHARACTER(1), DIMENSION(6) :: sanam
    INTEGER, DIMENSION(12) :: sareq
    INTEGER, EXTERNAL :: wdrcgo, wdsasv
@@ -531,7 +531,7 @@ SUBROUTINE prwlas(Messfl, Wdmsfl, Sclu, Dsn, Dstype)
             !           add this attribute
             wndnam = "Build (DB)"
             CALL wdsaam(Messfl, saind, sanam, satyp, salen, dptr, wndnam, WIbuff(1, rind), &
-                  & WRbuff(1, rind), errflg)
+                  WRbuff(1, rind), errflg)
          ELSE IF (reqfg == 0) THEN
             !           attribute not allowed for this type
             sgrp = 31

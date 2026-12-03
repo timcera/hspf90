@@ -53,7 +53,7 @@ SUBROUTINE zstext(Ifltab, Cpath, Iunit, Iuhead, Nuhead, Nlines, Istat)
    !     If a debug level is on, print out information
    IF (MLevel >= 7) WRITE(MUnit, 99001) Iunit, Nuhead, Cpath(1:npath)
    99001 FORMAT(t5, "----- Enter ZSTEXT  -----", /, t11, "Read from Unit:", i4, &
-         &"  User Header Length:", i5, /t11, "Pathname: ", a)
+         "  User Header Length:", i5, /t11, "Pathname: ", a)
 
    !     IF (IFLTAB(1).EQ.4) THEN
    !     WRITE (MUNIT, *)'ZSTEXT:  DSS file is not version 6!'
@@ -82,8 +82,8 @@ SUBROUTINE zstext(Ifltab, Cpath, Iunit, Iuhead, Nuhead, Nlines, Istat)
 
          IF (MLevel >= 1) WRITE(MUnit, 99003) Iunit, maxbyt, Cpath(1:npath)
          99003 FORMAT(/, " *****DSS*** ZSTEXT:  ERROR - Insufficient Buffer", &
-               &" Space to Store Text Data", /, " Unit:", i5, ",  Maximum Number", "of Bytes:", &
-               & i7, /, " Pathname: ", a, /)
+               " Space to Store Text Data", /, " Unit:", i5, ",  Maximum Number", "of Bytes:", &
+               i7, /, " Pathname: ", a, /)
          Istat = -3
          GOTO 200
       ELSE
@@ -98,17 +98,17 @@ SUBROUTINE zstext(Ifltab, Cpath, Iunit, Iuhead, Nuhead, Nlines, Istat)
    jtype = 300
 
    CALL zwritx(Ifltab, Cpath, npath, nbytes, 1, ichead, 0, Iuhead, Nuhead, ilbuff, nvals, jtype, &
-         & 0, Istat, lfound)
+         0, Istat, lfound)
 
    200 IF (MLevel >= 7) WRITE(MUnit, 99004) nvals, nbytes, Nlines, Istat
    99004 FORMAT(t5, "----- Exit ZSTEXT, Number of data values ", "stored:", i7, /, t11, &
-         &"Number Bytes:", i6, ",  Number Lines:", i5, ",  Status:", i4)
+         "Number Bytes:", i6, ",  Number Lines:", i5, ",  Status:", i4)
 
    RETURN
 
    300 IF (MLevel >= 1) WRITE(MUnit, 99005) Iunit, ist, Cpath(1:npath)
    99005 FORMAT(/, " *****DSS*** ZSTEXT:  ERROR - Unable to Read from", " File.", /, &
-         &" Reading from Unit:", i5, ",  Error:", i5, /, " Pathname: ", a, /)
+         " Reading from Unit:", i5, ",  Error:", i5, /, " Pathname: ", a, /)
    Istat = -4
    GOTO 200
 

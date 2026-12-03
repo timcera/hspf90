@@ -63,7 +63,7 @@ SUBROUTINE chkdpr(Dmin, Dmax, Ddef, Dval, Dchk)
    !hnb     2  .OR.  ((DVAL.LT.0.0) .AND. (DVAL.GT.DMIN/FACT)))
    !hnb     3        MINCHK= 1
    IF ((abs(Dmin + 999.0) < (DP1min - 1.0)) .OR. ((Dval >= 0.0) .AND. (Dval >= Dmin / fact)) .OR. &
-         & ((Dval < 0.0) .AND. (Dval > Dmin * fact))) minchk = 1
+         ((Dval < 0.0) .AND. (Dval > Dmin * fact))) minchk = 1
 
    maxchk = 0
    !hnb      IF      ((ABS(DMAX+999.).LT.0.01)
@@ -71,11 +71,12 @@ SUBROUTINE chkdpr(Dmin, Dmax, Ddef, Dval, Dchk)
    !hnb     2  .OR.  ((DVAL.LT.0.0) .AND. (DVAL.LT.DMAX/FACT)))
    !hnb     3        MAXCHK= 1
    IF ((abs(Dmax + 999.0) < (DP1min - 1.0)) .OR. ((Dval >= 0.0) .AND. (Dval <= Dmax * fact)) .OR. &
-         & ((Dval < 0.0) .AND. (Dval < Dmax / fact))) maxchk = 1
+         ((Dval < 0.0) .AND. (Dval < Dmax / fact))) maxchk = 1
 
    IF (minchk == 1 .AND. maxchk == 1) Dchk = 1
 
 END SUBROUTINE chkdpr
+
 
 ! SUBROUTINE decprc was moved from '../UTNUMB.F90'
 SUBROUTINE decprc(Sigdig, Decpla, Rval)
@@ -127,6 +128,7 @@ SUBROUTINE decprc(Sigdig, Decpla, Rval)
    Rval = chrdec(i, str)
 
 END SUBROUTINE decprc
+
 
 ! SUBROUTINE shiftd was moved from '../UTNUMB.F90'
 SUBROUTINE shiftd(Len, Val, Valtol, X, Ipos)
@@ -206,6 +208,7 @@ SUBROUTINE shiftd(Len, Val, Valtol, X, Ipos)
 
 END SUBROUTINE shiftd
 
+
 ! SUBROUTINE shifti was moved from '../UTNUMB.F90'
 SUBROUTINE shifti(Len, Val, Valtol, X, Ipos)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -281,6 +284,7 @@ SUBROUTINE shifti(Len, Val, Valtol, X, Ipos)
    END IF
 
 END SUBROUTINE shifti
+
 
 ! SUBROUTINE shiftr was moved from '../UTNUMB.F90'
 SUBROUTINE shiftr(Len, Val, Valtol, X, Ipos)
@@ -358,6 +362,7 @@ SUBROUTINE shiftr(Len, Val, Valtol, X, Ipos)
    END IF
 
 END SUBROUTINE shiftr
+
 
 ! SUBROUTINE utvrsn was moved from '../UTNUMB.F90'
 SUBROUTINE utvrsn

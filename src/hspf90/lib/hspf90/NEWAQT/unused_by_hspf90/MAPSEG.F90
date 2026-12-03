@@ -18,7 +18,7 @@ SUBROUTINE mapseg(Messfl, Sclu, Wdmpfl, Dpldsn)
    ! Local variable declarations
    !
    INTEGER :: act, actset, clr, donfg, dtag, dtts, dttu, errcod, i, i0, i1, i4, i6, iclr, ifil, &
-         & init, isty, j, len, lincnt, movie, nvals, qflag, retcod, sgrp
+         init, isty, j, len, lincnt, movie, nvals, qflag, retcod, sgrp
    CHARACTER(1), DIMENSION(1) :: blnk
    CHARACTER(8) :: cdsid
    INTEGER, DIMENSION(6) :: curdat, ledate, lsdate, newdat
@@ -30,7 +30,7 @@ SUBROUTINE mapseg(Messfl, Sclu, Wdmpfl, Dpldsn)
    REAL, DIMENSION(1) :: rval
    CHARACTER(1), DIMENSION(78) :: strin1
    EXTERNAL c1int, chrchr, copyi, datlst, decchr, dtact, dtget, gemadr, gslwsc, paumen, pmxcnw, &
-         & prntxt, timadd, timdif, tsbget, tsbtim, tsbwds, zbldwr, zipc, zipr
+         prntxt, timadd, timdif, tsbget, tsbtim, tsbwds, zbldwr, zipc, zipr
    !
    ! End of declarations
    !
@@ -161,14 +161,14 @@ SUBROUTINE mapseg(Messfl, Sclu, Wdmpfl, Dpldsn)
                         !                   previous width was greater than this, blank it
                         CALL gslwsc(prewid(i))
                         CALL gemadr(Wdmpfl, Dpldsn, ATmaj(CUrani, i), ATmin(CUrani, i), i0, iclr, &
-                              & ifil, isty)
+                              ifil, isty)
                      END IF
                      !                 set line width scale factor
                      CALL gslwsc(wid)
                      prewid(i) = wid
                      !                 draw each segment at this time
                      CALL gemadr(Wdmpfl, Dpldsn, ATmaj(CUrani, i), ATmin(CUrani, i), clr, iclr, &
-                           & ifil, isty)
+                           ifil, isty)
                   END IF
                END DO
                !               didnt just single step, check for pause key

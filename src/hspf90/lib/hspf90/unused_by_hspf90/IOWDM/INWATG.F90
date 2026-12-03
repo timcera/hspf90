@@ -954,21 +954,21 @@ SUBROUTINE inwtp1(infl, fe, calnd, id, record, sta, new)
             !               this date is before start date, warning
             WRITE(fe, 99003) ktrec, dates(1, 1), record(1:40), record(41:80)
             99003 FORMAT(/, " Warning: unexpected or invalid record at", i6, /, &
-                  &"         expected a date after", i5, " found", /, "          ", a40, /, &
-                  &"          ", a40)
+                  "         expected a date after", i5, " found", /, "          ", a40, /, &
+                  "          ", a40)
          ELSE
             !               big problem, too many years, probably input file error
             WRITE(fe, 99005) ktrec, dates(1, 1), record(1:40), record(41:80)
             99005 FORMAT(/, " Warning:  unexpected or invalid record at", i6, /, &
-                  &"           too many years after start date", i5, /, "          ", a40, /, &
-                  &"          ", a40)
+                  "           too many years after start date", i5, /, "          ", a40, /, &
+                  "          ", a40)
          END IF
       ELSE
          !             date is invalid, skip
          WRITE(fe, 99004) ktrec, record(1:40), record(41:80)
          99004 FORMAT(/, " Warning:  unexpected or invalid record at", i6, /, &
-               &"           record contains an invalid date", /, "          ", a40, /, &
-               &"          ", a40)
+               "           record contains an invalid date", /, "          ", a40, /, &
+               "          ", a40)
       END IF
       GOTO 200
       !           error reading record, print warning message
@@ -976,7 +976,7 @@ SUBROUTINE inwtp1(infl, fe, calnd, id, record, sta, new)
 
       !     + + + OUTPUT FORMATS + + +
       99002 FORMAT(/, " Warning: unexpected or invalid record at", i6, /, "          ", a40, /, &
-            &"          ", a40)
+            "          ", a40)
    END IF
    200 IF (new == 0) THEN
       !         get next record
@@ -1050,15 +1050,15 @@ SUBROUTINE inwtp2(infl, fe, ktrec, id, record, sta, new)
          new = 2
          WRITE(fe, 99003) ktrec, mxpk, record(1:40), record(41:80)
          99003 FORMAT(/, " Warning:  unexpected or invalid record at", i6, /, &
-               &"           too many peaks, maximum expected is", i4, /, "          ", a40, /, &
-               &"          ", a40)
+               "           too many peaks, maximum expected is", i4, /, "          ", a40, /, &
+               "          ", a40)
       ELSE
          !         expected station - get year, peak, and qualification codes
          npt = npt + 1
          READ(record(17:80), 99001, err=20) pkyr(npt), pkmo(npt), pkdy(npt), pk(npt), &
-               & (pkq(i, npt), i = 1, 12), pkg(npt), (pkgq(i, npt), i = 1, 4), pkhi(npt), ggmo(npt)&
+               (pkq(i, npt), i = 1, 12), pkg(npt), (pkgq(i, npt), i = 1, 4), pkhi(npt), ggmo(npt)&
                , &
-               & ggdy(npt), gg(npt), (ggq(i, npt), i = 1, 4)
+               ggdy(npt), gg(npt), (ggq(i, npt), i = 1, 4)
 
          !     + + + INPUT FORMATS + + +
          99001 FORMAT(i4, i2, i2, f7.0, 12A1, f8.0, 4A1, i4, i2, i2, f8.0, 4A1)
@@ -1076,7 +1076,7 @@ SUBROUTINE inwtp2(infl, fe, ktrec, id, record, sta, new)
 
          !     + + + OUTPUT FORMATS + + +
          99002 FORMAT(/, " Warning: unexpected or invalid record at", i6, /, "          ", a40, /, &
-               &"          ", a40)
+               "          ", a40)
 
          !         get next record
          40 CALL inwrec(infl, ktrec, id, record, new)

@@ -45,7 +45,7 @@ SUBROUTINE subdat(Cline)
    !     ss  - Second  28
 
    DATA ct/"ddd ", "dd  ", "www ", "ww  ", "mmm ", "mm  ", "yyyy", "yy  ", "hh  ", "nn  ", "ss  ", &
-         &"d", "w", "y"/
+         "d", "w", "y"/
 
    DATA cd/"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"/
    DATA cday/"S", "M", "T", "W", "H", "F", "A"/

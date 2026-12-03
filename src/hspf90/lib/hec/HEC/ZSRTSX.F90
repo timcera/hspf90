@@ -1,14 +1,52 @@
 SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cunits, Ctype, Iuhead, &
-      & Nuhead, Iplan, Jcomp, Basev, Lbasev, Ldhigh, Nprec, Istat)
+      Nuhead, Iplan, Jcomp, Basev, Lbasev, Ldhigh, Nprec, Istat)
 
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssts_state
-   USE hec_zdsskz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
-   USE hec_zdsslz_state
-   USE hec_zdssdc_state
+   USE hec_zdssts_state, ONLY: ilbuff, &
+         intbuf, &
+         buff, &
+         int32
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         kfsize, &
+         kreado, &
+         kiqual, &
+         kbainf, &
+         kicomp, &
+         kbsadd, &
+         kinpat, &
+         kipath, &
+         kiadat, &
+         kindat, &
+         kiver, &
+         kiaihe, &
+         kiache, &
+         kinche, &
+         kiauhe, &
+         kcompn
+   USE hec_zdssnz_state, ONLY: ninfo, &
+         nldata, &
+         icomp, &
+         iqual
+   USE hec_zdssiz_state, ONLY: ipnbin, &
+         info, &
+         info_real, &
+         jpnbin, &
+         nppwrd, &
+         npmwrd, &
+         itype
+   USE hec_zdssmz_state, ONLY: l80col, &
+         munit, &
+         mlevel
+   USE hec_zdsslz_state, ONLY: lwrite, &
+         lprotc, &
+         ltol, &
+         tol
+   USE hec_zdssdc_state, ONLY: kdch, &
+         ndch, &
+         idch, &
+         idch_real, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -43,17 +81,17 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
    CHARACTER(88) :: ctpath
    CHARACTER(80) :: ctspat
    INTEGER :: i, iacomp, iblock, iday, ierr, ietime, ifcomp, iflag, imon, ipos, ircomp, ist, &
-         & istime, iyr, jdata, jday, jhead, jmon, jstat, jyr, n, nbytes, ncda, nchead, nda, &
-         & ndata, ndate1, ndate2, nday, nihead, np, npath, npre, nrb, nstart, ntdata, ntspat, &
-         & nuh, numdat
+         istime, iyr, jdata, jday, jhead, jmon, jstat, jyr, n, nbytes, ncda, nchead, nda, &
+         ndata, ndate1, ndate2, nday, nihead, np, npath, npre, nrb, nstart, ntdata, ntspat, &
+         nuh, numdat
    INTEGER(KIND=INT32) :: iadd, ifunit, intl, iofset, jul, julast, jule, juls, julsd, nelms
    INTEGER, EXTERNAL :: idaywk, ihm2m, inctim, m2ihm, nopers
    INTEGER(KIND=INT32), EXTERNAL :: iymdjl
    LOGICAL :: lbase, lerr, lfound, lhigh, lprot2, lqread, lreadd, luprts
    INTEGER, DIMENSION(6) :: npart
    EXTERNAL chrhol, chrlnb, datjul, dcreal, dureal, hol2ch, juldat, ymddat, zbdump, zbegdt, &
-         & zcheck, zerror, zgetci, zgintl, zgtrec, zincbk, zinqir, zmovbk, zmultu, znwrit, &
-         & zofset, zowrit, zpath, zptrec, zufpn, zuprts
+         zcheck, zerror, zgetci, zgintl, zgtrec, zincbk, zinqir, zmovbk, zmultu, znwrit, &
+         zofset, zowrit, zpath, zptrec, zufpn, zuprts
 
    !
    ! End of declarations
@@ -159,7 +197,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
       CALL chrlnb(Cpath, npath)
       IF ((npath > 80) .OR. (npath <= 1)) GOTO 400
       CALL zufpn(cpart(1), npart(1), cpart(2), npart(2), cpart(3), npart(3), cpart(4), npart(4), &
-            & cpart(5), npart(5), cpart(6), npart(6), Cpath, npath, ierr)
+            cpart(5), npart(5), cpart(6), npart(6), Cpath, npath, ierr)
       IF (ierr/=0) GOTO 400
 
       IF (MLevel >= 7) THEN
@@ -169,11 +207,11 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
             cscrat = "ABCDEF"
             WRITE(MUnit, 99004)(cscrat(i:i), npart(i), cpart(i), i = 1, 6)
             99004 FORMAT(t10, "Lengths and contents of the pathname parts:", &
-                  &6(/, t14, "Part ", a, " Length: ", i2, "   Contents: ", a))
+                  6(/, t14, "Part ", a, " Length: ", i2, "   Contents: ", a))
             WRITE(MUnit, 99005) Jcomp, Ldhigh, Nprec, Lbasev, Basev
             99005 FORMAT(t5, "Compression:", i3, ", Size:", l2, ", Precision:", i3, ", Base:", l2, &
                   2X, &
-                  & f8.2)
+                  f8.2)
          END IF
       END IF
 
@@ -190,7 +228,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
                WRITE(MUnit, 99006) ifcomp, lhigh, npre, lbase, base
                99006 FORMAT(t5, "File Compression:", i3, ", Size:", l2, ", Precision:", i3, "," // &
                      " Base:", &
-                     & l2, 2X, f8.2)
+                     l2, 2X, f8.2)
             END IF
          ELSE
             ifcomp = 0
@@ -204,7 +242,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
 
          IF (MLevel >= 1) WRITE(MUnit, 99007) cpart(5), intl, Cpath
          99007 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - NON-STANDARD TIME", " INTERVAL", /, &
-               &" Interval: ", a, 2X, i8, /, " Pathname: ", a, /)
+               " Interval: ", a, 2X, i8, /, " Pathname: ", a, /)
          Istat = 12
          GOTO 800
 
@@ -213,7 +251,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
 
          IF (MLevel >= 1) WRITE(MUnit, 99008) Nvals, Cpath
          99008 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - NUMBER OF VALUES", &
-               &" TO STORE IS LESS THAN 1", /, " NVALS: ", i8, /, " Pathname: ", a, /)
+               " TO STORE IS LESS THAN 1", /, " NVALS: ", i8, /, " Pathname: ", a, /)
          Istat = 11
          GOTO 800
       ELSE
@@ -225,7 +263,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
             IF (MLevel >= 1) WRITE(MUnit, 99009) Cdate, juls, Cpath
             99009 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - ILLEGAL STARTING", " DATE" // &
                   " SPECIFIED", &
-                  & /, " Date: ", a, 3X, i8, /, " Pathname: ", a, /)
+                  /, " Date: ", a, 3X, i8, /, " Pathname: ", a, /)
             Istat = 15
             GOTO 800
          ELSE
@@ -240,7 +278,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
 
                IF (MLevel >= 1) WRITE(MUnit, 99010) Ctime, istime, Cpath
                99010 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - ILLEGAL STARTING", &
-                     &" TIME SPECIFIED", /, " Time: ", a, 3X, i8, /, " Pathname: ", a, /)
+                     " TIME SPECIFIED", /, " Time: ", a, 3X, i8, /, " Pathname: ", a, /)
                Istat = 15
                GOTO 800
             ELSE
@@ -254,17 +292,17 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
                   WRITE(MUnit, 99011) intl, Nvals
                   99011 FORMAT(t10, "Time Window set.  Interval:", i6, "  Number of", " data" // &
                         " values:", &
-                        & i7)
+                        i7)
                   CALL juldat(juls, 1, cdate1, ndate1)
                   CALL juldat(jule, 1, cdate2, ndate2)
                   i = m2ihm(istime, ctime1)
                   i = m2ihm(ietime, ctime2)
                   WRITE(MUnit, 99012) cdate1(1:ndate1), ctime1, juls, istime, cdate2(1:ndate2), &
-                        & ctime2, jule, ietime, iofset
+                        ctime2, jule, ietime, iofset
                   99012 FORMAT(t10, "Starting date and time:  ", a, 2X, a, "  (", i7, i5, ")", /, &
                         t10, &
-                        &"Ending   date and time:  ", a, 2X, a, "  (", i7, i5, ")", /, t10, &
-                        &"Input time offset:", i7)
+                        "Ending   date and time:  ", a, 2X, a, "  (", i7, i5, ")", /, t10, &
+                        "Input time offset:", i7)
                   WRITE(MUnit, 99013) LTol, TOl
                   99013 FORMAT(t10, "Tolerance Set: ", l1, ",   Tolerance:", f12.9)
                END IF
@@ -302,7 +340,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
 
       IF (MLevel >= 1) WRITE(MUnit, 99014) cdate1, iyr, imon, iday, Cpath
       99014 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - UNABLE TO GENERATE", " BLOCK DATE", /, &
-            &" Date: ", a, 3X, 3I8, /, " Pathname: ", a, /)
+            " Date: ", a, 3X, 3I8, /, " Pathname: ", a, /)
       Istat = 15
       GOTO 800
    ELSE
@@ -310,7 +348,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
 
       ctspat = " "
       CALL zpath(cpart(1), cpart(2), cpart(3), cdate1(1:ndate1), cpart(5), cpart(6), ctspat, &
-            & ntspat)
+            ntspat)
 
       !     Get the time of the next data block
       CALL zincbk(iblock, jul, iyr, imon, iday)
@@ -349,7 +387,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
          IF (lprot2) THEN
             IF (MLevel >= 2) WRITE(MUnit, 99018) ctspat(1:ntspat)
             99018 FORMAT(" -----DSS---ZSRTSX:  Write Protection for Existing", &
-                  &" Record (no data written)", /, " Pathname: ", a)
+                  " Record (no data written)", /, " Pathname: ", a)
             GOTO 200
          END IF
 
@@ -400,7 +438,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
          99019 FORMAT(" -----DSS---ZSRTSX:  Unable to compress data with", &
                " this time interval;", &
                /, &
-               &" Pathname: ", a)
+               " Pathname: ", a)
          iacomp = 0
       END IF
 
@@ -476,7 +514,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
       !     Move data values from VALUES into BUFF
       IF (.NOT.luprts) THEN
          CALL zmovbk(Values, Jqual, Lqual, lqread, nstart, Nvals, juls, istime, intl, BUff, &
-               & ilbuff, ndata, julsd, jstat, iflag)
+               ilbuff, ndata, julsd, jstat, iflag)
          IF (jstat/=0) THEN
             Istat = jstat
             IF (Istat >= 10) GOTO 600
@@ -494,7 +532,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
                99020 FORMAT(/, " *** ERROR:  ZSRTSX;  Illegal Data Compression", &
                      " Precision Value" &
                      /, &
-                     &" Value:", i6, ";  Min Allowed: -6,  Max: 6")
+                     " Value:", i6, ";  Min Allowed: -6,  Max: 6")
                Istat = 52
                GOTO 800
             ELSE IF (lhigh) THEN
@@ -506,10 +544,10 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
 
          IF (MLevel >= 9) WRITE(MUnit, 99021) iacomp, lhigh, npre, lbase, base
          99021 FORMAT(t5, "Compression Set, Scheme:", i3, ", Size:", l2, ",  Precision:", i3, &
-               & ", Base:", l2, 2X, f8.2)
+               ", Base:", l2, 2X, f8.2)
          nelms = ntdata
          CALL dcreal(BUff, nelms, iacomp, base, lbase, nbytes, npre, BUff(745), nrb, 745, IDch, &
-               & nchead, KDCH, ist)
+               nchead, KDCH, ist)
          IF (MLevel >= 9) WRITE(MUnit, 99022) nrb, nchead, ist
 
          !     If a combination compression scheme was unsuccessful,
@@ -519,7 +557,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
                iacomp = 1
                nelms = ntdata
                CALL dcreal(BUff, nelms, iacomp, base, lbase, nbytes, npre, BUff(745), nrb, 745, &
-                     & IDch, nchead, KDCH, ist)
+                     IDch, nchead, KDCH, ist)
                IF (MLevel >= 9) WRITE(MUnit, 99022) nrb, nchead, ist
             END IF
          END IF
@@ -532,7 +570,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
             IF (MLevel >= 2) WRITE(MUnit, 99023) ist, ctspat(1:ntspat)
             99023 FORMAT(" -----DSS---ZSRTSX;  WARNING:  Unable to Compress", " Data.  Status:", i6&
                   , /, &
-                  &" Pathname: ", a)
+                  " Pathname: ", a)
          ELSE
             ntdata = nrb
          END IF
@@ -586,7 +624,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
          !     We are only updating a portion of the record (already in the file)
          !     Only store the data passed to us
          CALL zuprts(Ifltab, juls, istime, intl, julsd, nstart, ndata, Nvals, Values, Jqual, &
-               & Lqual, Iplan, lerr)
+               Lqual, Iplan, lerr)
          IF (lerr) GOTO 800
       ELSE
          IF (iacomp <= 0) THEN
@@ -635,7 +673,7 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
 
    400 IF (MLevel >= 1) WRITE(MUnit, 99027) npath, Cpath
    99027 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - ILLEGAL PATHNAME", " OR PATHAME LENGTH", /,&
-         &" Length: ", i5, /, " Pathname: ", a, /)
+         " Length: ", i5, /, " Pathname: ", a, /)
    Istat = 24
    GOTO 800
 
@@ -648,12 +686,12 @@ SUBROUTINE zsrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Cuni
    600 IF (MLevel >= 1) WRITE(MUnit, 99028) Istat, Cpath
    99028 FORMAT(/, " *****DSS*** ZSRTS:  FATAL ERROR  - UNABLE TO ", " STORE DATA", /, &
          " Status: ", &
-         & i8, /, " Pathname: ", a, /)
+         i8, /, " Pathname: ", a, /)
    GOTO 800
 
    700 IF (MLevel >= 1) WRITE(MUnit, 99029) iacomp
    99029 FORMAT(/, " *** ERROR:  ZSRTSX;  Illegal Data compression scheme", /, " Setting:", i6, &
-         &";  Min Allowed: 0,  Max: 5")
+         ";  Min Allowed: 0,  Max: 5")
    Istat = 51
 
    800 IF (MLevel >= 7) WRITE(MUnit, 99030) Istat

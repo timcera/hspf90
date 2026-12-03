@@ -63,7 +63,7 @@ SUBROUTINE qspuia(Messfl, Sclu, Sgrp, Imin, Imax, Idef, Nsiz, Ichk, Nval, Ivals)
 
    !  set min/max/def to user defined values
    CALL qscset(i1, i1, i1, i1, i1, Imin, Imax, Idef, rdum, rdum, rdum, ddum, ddum, ddum, idum, &
-         & idum, idum, idum1, blnk)
+         idum, idum, idum1, blnk)
 
    CALL qrspia(Messfl, Sclu, Sgrp, Nsiz, Ichk, Nval, Ivals)
 
@@ -86,7 +86,7 @@ SUBROUTINE qrspia(Messfl, Sclu, Sgrp, Nsiz, Ichk, Nval, Ivals)
    ! Local variable declarations
    !
    INTEGER :: cnt, donfg, i, i0, i1, intflg, inum, iret, irow, j, lsclu, lsgrp, nchk, nrow, &
-         & prvflg, resp
+         prvflg, resp
    INTEGER, DIMENSION(3, 10) :: cval
    INTEGER, DIMENSION(2, 10) :: ival
    REAL, DIMENSION(10) :: rval
@@ -343,7 +343,7 @@ SUBROUTINE qspura(Messfl, Sclu, Sgrp, Rmin, Rmax, Rdef, Nsiz, Ichk, Nval, Rvals)
 
    !  set min/max/def to user defined values
    CALL qscset(i1, i1, i1, i1, i1, idum, idum, idum, Rmin, Rmax, Rdef, ddum, ddum, ddum, idum, &
-         & idum, idum, idum1, blnk)
+         idum, idum, idum1, blnk)
 
    CALL qrspra(Messfl, Sclu, Sgrp, Nsiz, Ichk, Nval, Rvals)
 
@@ -623,7 +623,7 @@ SUBROUTINE qspuda(Messfl, Sclu, Sgrp, Dmin, Dmax, Ddef, Nsiz, Ichk, Nval, Dvals)
 
    !  set min/max/def to user defined values
    CALL qscset(i1, i1, i1, i1, i1, idum, idum, idum, rdum, rdum, rdum, Dmin, Dmax, Ddef, idum, &
-         & idum, idum, idum1, blnk)
+         idum, idum, idum1, blnk)
 
    CALL qrspda(Messfl, Sclu, Sgrp, Nsiz, Ichk, Nval, Dvals)
 

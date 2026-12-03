@@ -179,7 +179,7 @@ SUBROUTINE ppest
          i2b = 90
          i4a = 2
          CALL firstp(OUtlev, UUnits, DElt60, i2a, l, i4a, i2b, subbas, i4a, i1, i1, LSno, MEssu, &
-               & MSgfl, PSwcnt(6), GPspm(6, l), SPspm(1, l), UPspm(1, l), LPspm(1, l), APspm(1, l))
+               MSgfl, PSwcnt(6), GPspm(6, l), SPspm(1, l), UPspm(1, l), LPspm(1, l), APspm(1, l))
 
       ELSE IF (adopf4 == 2) THEN
          !         freundlich isotherm - single valued
@@ -187,14 +187,14 @@ SUBROUTINE ppest
          i2b = 92
          CALL svalp(OUtlev, MEssu, UUnits, i2a, l, i2b, subbas, GPspm(8, l), SPspm(3, l), UPspm(3, &
                l) &
-               & , LPspm(3, l), APspm(3, l))
+               , LPspm(3, l), APspm(3, l))
 
       ELSE IF (adopf4 == 3) THEN
          !         freundlich isotherm - non single valued
          i2a = 91
          i2b = 93
          CALL nonsvp(OUtlev, MEssu, UUnits, i2a, l, i2b, subbas, GPspm(8, l), SPspm(3, l), &
-               & UPspm(3, l), LPspm(3, l), APspm(3, l))
+               UPspm(3, l), LPspm(3, l), APspm(3, l))
       END IF
 
       !       table-type pst-degrad - degradation parameters
@@ -219,15 +219,15 @@ SUBROUTINE ppest
       i4b = 1
       CALL storge(MEssu, OUtlev, UUnits, i2a, i4a, headg, i2b, i4b, sub, subi, SPs(1, l), UPs(1, l)&
             , &
-            & IPs(l), LPs(1, l), APs(1, l), TPs(1, l), TOtpst(l))
+            IPs(l), LPs(1, l), APs(1, l), TPs(1, l), TOtpst(l))
 
       IF (ADopfg(l) == 1) THEN
          IF (OUtlev > 1) THEN
             !           move chry message
             WRITE(MEssu, 99003)
             99003 FORMAT(/, " ANY INITIAL STORAGES OF CRYSTALLINE PESTICIDE ", &
-                  &"WILL BE MOVED TO ADSORBED", /, " STATE BECAUSE FIRST-ORDER ", &
-                  &"ADSORPTION/DESORPTION TECHNIQUE DOES NOT", /, &
+                  "WILL BE MOVED TO ADSORBED", /, " STATE BECAUSE FIRST-ORDER ", &
+                  "ADSORPTION/DESORPTION TECHNIQUE DOES NOT", /, &
                   " HANDLE CRYSTALLINE MATERIAL")
          END IF
 
@@ -398,12 +398,12 @@ SUBROUTINE pest
    END DO
 
    CALL agrget(MEssu, MSgfl, DAtim, LSno, SEdfg, MStlfg, PStfg, tmpfg, IVl1, SOsdfp, MStfp, &
-         & FRacfp, SLtfp, ULtfp, LGtfp, secnam, SOsed, MSt, FRac, SLtmp, ULtmp, LGtmp)
+         FRacfp, SLtfp, ULtfp, LGtfp, secnam, SOsed, MSt, FRac, SLtmp, ULtmp, LGtmp)
    !THJ      PREC= PAD(PRECFP+IVL1)
    reqfg = 2
    tsnam = "PREC  "
    CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, PRec)
+         msecnm, opfgnm, flgval, PRec)
 
    !     get lateral inflow
    DO j = 1, 3
@@ -440,7 +440,7 @@ SUBROUTINE pest
             tssub(1) = j
             tssub(2) = i
             CALL hreqts(PEaffp(j, i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, PEadfg(n), peadfx)
+                  secnam, msecnm, opfgnm, PEadfg(n), peadfx)
             PEaddr(j, i) = peadfx
          ELSE IF (PEadfg(n) >= 1) THEN
             PEaddr(j, i) = dayval(PEafxm(MOn, j, i), PEafxm(NXtmon, j, i), DAy, NDays)
@@ -456,7 +456,7 @@ SUBROUTINE pest
             tssub(1) = j
             tssub(2) = i
             CALL hreqts(PEacfp(j, i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, PEadfg(n + 1), peadcn)
+                  secnam, msecnm, opfgnm, PEadfg(n + 1), peadcn)
             PEadwt(j, i) = PRec * peadcn
          ELSE IF (PEadfg(n + 1) >= 1) THEN
             PEadwt(j, i) = PRec * dayval(PEacnm(MOn, j, i), PEacnm(NXtmon, j, i), DAy, NDays)
@@ -488,14 +488,14 @@ SUBROUTINE pest
 
       !       perform reactions on pesticides in the surface layer storage
       CALL pstrxn(LSno, DAyfg, MEssu, MSgfl, DAtim, SLtmp, MSt(1), SLsm, layid(1), ADopfg(l), &
-            & ITmxps(l), GPspm(1, l), SPspm(1, l), PSwcnt, PSecnt, SCvfg(l), SXjct(l), SXst(l), &
-            & spst, sdeg)
+            ITmxps(l), GPspm(1, l), SPspm(1, l), PSwcnt, PSecnt, SCvfg(l), SXjct(l), SXst(l), &
+            spst, sdeg)
 
       !       perform reactions on pesticides in the upper layer
       !       principal storage
       CALL pstrxn(LSno, DAyfg, MEssu, MSgfl, DAtim, ULtmp, MSt(2), ULsm, layid(2), ADopfg(l), &
-            & ITmxps(l), GPspm(1, l), UPspm(1, l), PSwcnt, PSecnt, UCvfg(l), UXjct(l), UXst(l), &
-            & upst, udeg)
+            ITmxps(l), GPspm(1, l), UPspm(1, l), PSwcnt, PSecnt, UCvfg(l), UXjct(l), UXst(l), &
+            upst, udeg)
 
       IF (SOsed > 0.0) THEN
          !         there is sediment/soil being eroded from the land surface
@@ -534,14 +534,14 @@ SUBROUTINE pest
 
       !       perform reactions on pesticides in the lower layer storage
       CALL pstrxn(LSno, DAyfg, MEssu, MSgfl, DAtim, LGtmp, MSt(4), LLsm, layid(3), ADopfg(l), &
-            & ITmxps(l), GPspm(1, l), LPspm(1, l), PSwcnt, PSecnt, LCvfg(l), LXjct(l), LXst(l), &
-            & lpst, ldeg)
+            ITmxps(l), GPspm(1, l), LPspm(1, l), PSwcnt, PSecnt, LCvfg(l), LXjct(l), LXst(l), &
+            lpst, ldeg)
 
       !       perform reactions on pesticides in the active
       !       groundwater storage
       CALL pstrxn(LSno, DAyfg, MEssu, MSgfl, DAtim, LGtmp, MSt(5), ALsm, layid(4), ADopfg(l), &
-            & ITmxps(l), GPspm(1, l), APspm(1, l), PSwcnt, PSecnt, ACvfg(l), AXjct(l), AXst(l), &
-            & apst, adeg)
+            ITmxps(l), GPspm(1, l), APspm(1, l), PSwcnt, PSecnt, ACvfg(l), AXjct(l), AXst(l), &
+            apst, adeg)
 
       !       transport solution pesticide in the subsurface layers
       CALL submov(tspst(3), FRac(6), FRac(7), FRac(8), lpst(3), apst(3), sspst)
@@ -606,7 +606,7 @@ END SUBROUTINE pest
 
 
 SUBROUTINE nonsvp(Outlev, Messu, Uunits, Gnum, Gsub, Num, Subbas, Gparm, Sparm, Uparm, Lparm, &
-      & Aparm)
+      Aparm)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -670,7 +670,7 @@ SUBROUTINE nonsvp(Outlev, Messu, Uunits, Gnum, Gsub, Num, Subbas, Gparm, Sparm, 
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(/, " PARAMETERS TO BE USED FOR NON-SINGLE-VALUED ", &
-            &"FREUNDLICH ADSORPTION/DESORPTION CALCULATIONS")
+            "FREUNDLICH ADSORPTION/DESORPTION CALCULATIONS")
    END IF
 
    !     get cmax - maximum solubility
@@ -860,7 +860,7 @@ END SUBROUTINE degras
 !     4.2(1).9.5.3
 
 SUBROUTINE nonsv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Msgfl, Datim, N2i, &
-      & Itmax, Cmid, Xst, Layid, Cmsu, Crv1fg, Ecnt, Xjct, Cmcy, Cmad)
+      Itmax, Cmid, Xst, Layid, Cmsu, Crv1fg, Ecnt, Xjct, Cmcy, Cmad)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -992,7 +992,7 @@ SUBROUTINE nonsv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Ms
                !             equilibrium solution concentration (c) and adsorbed
                !             concentration (x) values on this curve
                CALL iter(Tcm, Moistm, Soilm, Kf1, N1i, Xfix, Itmax, Cmid, Layid, Lsno, Messu, &
-                     & Msgfl, Datim, fixcap, c, Ecnt, x)
+                     Msgfl, Datim, fixcap, c, Ecnt, x)
 
                IF (x < Xst) THEN
                   !               new estimate of the adsorbed concentration is less
@@ -1012,7 +1012,7 @@ SUBROUTINE nonsv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Ms
                   !               solution concentration (c) and adsorbed concentration
                   !               (x) values on this curve
                   CALL iter(Tcm, Moistm, Soilm, kf2, N2i, Xfix, Itmax, Cmid, Layid, Lsno, Messu, &
-                        & Msgfl, Datim, fixcap, c, Ecnt, x)
+                        Msgfl, Datim, fixcap, c, Ecnt, x)
                   !               values are ok
 
                END IF
@@ -1029,7 +1029,7 @@ SUBROUTINE nonsv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Ms
                !             solution concentration (c) and adsorbed concentration
                !             (x) values on this curve
                CALL iter(Tcm, Moistm, Soilm, kf2, N2i, Xfix, Itmax, Cmid, Layid, Lsno, Messu, &
-                     & Msgfl, Datim, fixcap, c, Ecnt, x)
+                     Msgfl, Datim, fixcap, c, Ecnt, x)
 
                IF (x > Xjct) THEN
                   !               new estimate of the adsorbed concentration is more
@@ -1041,7 +1041,7 @@ SUBROUTINE nonsv(Moistm, Soilm, Tcm, Xfix, Cmax, Xmax, Kf1, N1i, Lsno, Messu, Ms
                   !               solution concentration (c) and adsorbed concentration
                   !               (x) values on curve #1
                   CALL iter(Tcm, Moistm, Soilm, Kf1, N1i, Xfix, Itmax, Cmid, Layid, Lsno, Messu, &
-                        & Msgfl, Datim, fixcap, c, Ecnt, x)
+                        Msgfl, Datim, fixcap, c, Ecnt, x)
 
                   Crv1fg = 1
                   Xjct = -1.0E30
@@ -1151,7 +1151,7 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    INTEGER, DIMENSION(59) :: clen
    INTEGER, DIMENSION(5) :: exdat
    REAL :: matdif, matin, padall, plipsd, plipss, plipst, ppopst, psopst, psosd, pssto, psstos, &
-         & total
+         total
    REAL, DIMENSION(3) :: padtot, pcflx3, pcflx5, pcflx6, pstat
    REAL, DIMENSION(2) :: pcflx1, plifx2
    REAL, DIMENSION(5) :: pcflx2, pcflx4, plifx1
@@ -1239,7 +1239,7 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
          99004 FORMAT(" ", "STATE VARIABLES   ", a8)
          WRITE(Printu, 99005)
          99005 FORMAT(/, "     STORAGES BY LAYER", 18X, "CRYSTALLINE", 12X, "ADSORBED", 12X, &
-               & "SOLUTION", 14X, "TOTALS")
+               "SOLUTION", 14X, "TOTALS")
       END IF
 
       CALL trnvec(i3, SPs(1, l), Mfacta, Mfactb, pstat)
@@ -1400,12 +1400,12 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
          IF (Printu > 0 .AND. PFlag(9) <= Lev) THEN
             WRITE(Printu, 99013)
             99013 FORMAT("     ATMOSPHERIC DEPOSITION    <--------CRYSTALLINE", &
-                  &"---------><----------ADSORBED----------><----------", "SOLUTION---------->")
+                  "---------><----------ADSORBED----------><----------", "SOLUTION---------->")
             WRITE(Printu, 99014)
             99014 FORMAT(31X, "       DRY       WET     TOTAL       DRY", &
-                  &"       WET     TOTAL       DRY       WET     TOTAL")
+                  "       WET     TOTAL       DRY       WET     TOTAL")
             WRITE(Printu, 99015) pcflx5(1), pcflx6(1), padtot(1), pcflx5(2), pcflx6(2), padtot(2) &
-                  & , pcflx5(3), pcflx6(3), padtot(3)
+                  , pcflx5(3), pcflx6(3), padtot(3)
             99015 FORMAT(31X, 9(1PE10.3))
          END IF
          IF (Binu > 0 .AND. abs(BFlag(9)) <= Lev) THEN
@@ -1449,14 +1449,14 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
          IF (Printu > 0 .AND. PFlag(9) <= Lev) THEN
             WRITE(Printu, 99016)
             99016 FORMAT("     LATERAL INFLOWS           <------------", &
-                  &"-------------SOLUTION------------------------->", &
-                  &"<---------ON SEDIMENT-------->     TOTAL")
+                  "-------------SOLUTION------------------------->", &
+                  "<---------ON SEDIMENT-------->     TOTAL")
             WRITE(Printu, 99017)
             99017 FORMAT(31X, "   SURFACE     UPPER INTERFLOW     LOWER", &
-                  &" ACTIVE GW     TOTAL     CRYST  ADSORBED     TOTAL")
+                  " ACTIVE GW     TOTAL     CRYST  ADSORBED     TOTAL")
             WRITE(Printu, 99018)
             99018 FORMAT(31X, "    SLIPSS    ULIPSS    ILIPSS    LLIPSS", &
-                  &"    ALIPSS    TLIPSS    SDLPSY    SDLPSA    SDLPST", "    TLIPST")
+                  "    ALIPSS    TLIPSS    SDLPSY    SDLPSA    SDLPST", "    TLIPST")
             WRITE(Printu, 99019) plifx1, plipss, plifx2, plipsd, plipst
             99019 FORMAT(31X, 1P10E10.3, /)
          END IF
@@ -1491,14 +1491,14 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(9) <= Lev) THEN
          WRITE(Printu, 99020)
          99020 FORMAT(5X, "OUTFLOWS IN SOLUTION", 6X, &
-               &"<--SURFACE LAYER---><-UPPER LAYER PRIN-> INTERFLOW", 10X, &
-               & "<---LOWER LAYER---->", 9X, "GROUNDWATER")
+               "<--SURFACE LAYER---><-UPPER LAYER PRIN-> INTERFLOW", 10X, &
+               "<---LOWER LAYER---->", 9X, "GROUNDWATER")
          WRITE(Printu, 99021)
          99021 FORMAT(" ", 30X, "   OUTFLOW      PERC      PERC  TO TRANS", "   OUTFLOW", 16X, &
-               &"PERC DEEP PERC", 13X, "OUTFLOW")
+               "PERC DEEP PERC", 13X, "OUTFLOW")
          WRITE(Printu, 99022)
          99022 FORMAT(" ", 35X, "SOPSS     SPPSS     UPPSS     IIPSS", "     IOPSS", 15X, &
-               &"LPPSS    LDPPSS", 15X, "AOPSS")
+               "LPPSS    LDPPSS", 15X, "AOPSS")
       END IF
 
       CALL trnvec(i5, PScfx2(1, l, Lev), Mfacta, Mfactb, pcflx2)
@@ -1527,7 +1527,7 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(9) <= Lev) THEN
          WRITE(Printu, 99024)
          99024 FORMAT(/, "     OTHER OUTFLOWS", 12X, "-SEDIMENT ASSOCIATED OUTFLOW--", 10X, &
-               &"<--TOTAL OUTFLOW--->")
+               "<--TOTAL OUTFLOW--->")
          WRITE(Printu, 99025)
          99025 FORMAT(" ", 32X, "CRYSTALL  ADSORBED     TOTAL", 11X, "FROM SURF  FROM PLS")
          WRITE(Printu, 99026)
@@ -1547,7 +1547,7 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
          WRITE(Printu, 99028)
          99028 FORMAT(" ", 4X, "DEGRADATION BY LAYER", 19X, "SURFACE", 10X, "UPPER PRIN", 15X, &
                "LOWER", &
-               & 11X, "ACTIVE GW", 15X, "TOTAL")
+               11X, "ACTIVE GW", 15X, "TOTAL")
          WRITE(Printu, 99029)
          99029 FORMAT(" ", 44X, "SDEGPS", 14X, "UDEGPS", 14X, "LDEGPS", 14X, "ADEGPS", 14X, &
                "TDEGPS")
@@ -1600,7 +1600,7 @@ SUBROUTINE pesprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
 
       j = 1
       CALL balchk(j, LSno, DAtim, MEssu, Printu, MSgfl, psstos, pssto, matin, matdif, unitid, i1, &
-            & PSwcnt(5))
+            PSwcnt(5))
 
       IF (Binu > 0 .AND. abs(BFlag(9)) <= Lev) THEN
          !         write binary output
@@ -1811,7 +1811,7 @@ END SUBROUTINE pestpt
 !     4.2(1).9.5
 
 SUBROUTINE pstrxn(Lsno, Dayfg, Messu, Msgfl, Datim, Tmp, Moistm, Soilm, Layid, Adopfg, Itmxps, &
-      & Gpspm, Pspm, Pswcnt, Psecnt, Crv1fg, Xjct, Xst, Pst, Degps)
+      Gpspm, Pspm, Pswcnt, Psecnt, Crv1fg, Xjct, Xst, Pst, Degps)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1867,7 +1867,7 @@ SUBROUTINE pstrxn(Lsno, Dayfg, Messu, Msgfl, Datim, Tmp, Moistm, Soilm, Layid, A
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: adsps, cmax, degcon, desps, frac, kadps, kdsps, kf1, n1i, n2i, psad, pscy, pssu, tfrac, &
-         & thadps, thdsps, tps, tpsad, tpssu, xfix, xmax
+         thadps, thdsps, tps, tpsad, tpssu, xfix, xmax
    CHARACTER(4) :: chstr, ctmp
    CHARACTER(1), DIMENSION(4) :: chstr1
    CHARACTER(1), DIMENSION(20) :: chstr2
@@ -1941,7 +1941,7 @@ SUBROUTINE pstrxn(Lsno, Dayfg, Messu, Msgfl, Datim, Tmp, Moistm, Soilm, Layid, A
          !           with this method the adsorption/desorption is
          !           instantaneous and is done every interval for pesticide.
          CALL sv(Moistm, Soilm, tps, xfix, cmax, xmax, kf1, n1i, Lsno, Messu, Msgfl, Datim, &
-               & Itmxps, pestid, Layid, pssu, Psecnt(1), pscy, psad)
+               Itmxps, pestid, Layid, pssu, Psecnt(1), pscy, psad)
          GOTO 100
       CASE (3)
 
@@ -1951,7 +1951,7 @@ SUBROUTINE pstrxn(Lsno, Dayfg, Messu, Msgfl, Datim, Tmp, Moistm, Soilm, Layid, A
          !           with this method the adsorption/desorption is also
          !           instantaneous and is done every interval for pesticide
          CALL nonsv(Moistm, Soilm, tps, xfix, cmax, xmax, kf1, n1i, Lsno, Messu, Msgfl, Datim, &
-               & n2i, Itmxps, pestid, Xst, Layid, pssu, Crv1fg, Psecnt(1), Xjct, pscy, psad)
+               n2i, Itmxps, pestid, Xst, Layid, pssu, Crv1fg, Psecnt(1), Xjct, pscy, psad)
          Xst = psad
          GOTO 100
       END SELECT

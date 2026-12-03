@@ -161,7 +161,7 @@ CONTAINS ! for steady state               !(5.0.012 - LR)
          !(5.0.014 - LR)
          !(5.0.014 - LR)
          IF (NOde(j)%datatype == E_OUTFALL .AND. NOde(j)%oldnetinflow < 0.0) q = q - NOde(j) &
-               & %oldnetinflow
+               %oldnetinflow
          !(5.0.014 - LR)
 
          ! --- get pollutant mass inflows
@@ -333,7 +333,7 @@ CONTAINS ! for steady state               !(5.0.012 - LR)
       INTEGER, DIMENSION(6) :: newdat, sdat
       CHARACTER(30) :: t30
       EXTERNAL node_initinflow, node_setoldhydstate, node_setoldqualstate, qualrout_execute, &
-            & timadd
+            timadd
       !
       ! End of declarations
       !
@@ -397,7 +397,7 @@ CONTAINS ! for steady state               !(5.0.012 - LR)
       ! --- check if can skip steady state periods
       IF (SKipsteadystate) THEN
          IF (abs(OLdroutingtime - 0.0) < tiny(1.0) .OR. actioncount > 0 .OR. abs(stepflowerror) &
-               & > FLOW_ERR_TOL .OR. systemhaschanged(Routingmodel)) THEN
+               > FLOW_ERR_TOL .OR. systemhaschanged(Routingmodel)) THEN
             ! !(5.0.012 - LR)
             INsteadystate = .FALSE.
          ELSE
@@ -419,7 +419,7 @@ CONTAINS ! for steady state               !(5.0.012 - LR)
 
          ! --- route flow through the drainage network
          IF (NObjects(LINK) > 0) mstepcount = flowrout_execute(NObjects(LINK), SOrtedlinks, &
-               & Routingmodel, Routingstep)
+               Routingmodel, Routingstep)
       END IF
 
       ! --- route quality through the drainage network
@@ -441,21 +441,21 @@ CONTAINS ! for steady state               !(5.0.012 - LR)
             IF (nsec <= REportstep) THEN
                toutfl = -1 * Outfl
                WRITE(t30, "(6I5)") newdat(1), newdat(2), newdat(3), newdat(4), newdat(5), &
-                     & newdat(6)
+                     newdat(6)
                WRITE(toutfl, "(A30,400(F10.3))") t30, (NOde(j)%inflow, j = 1, NObjects(E_NODE)), &
-                     & (NOde(j)%newdepth, j = 1, NObjects(E_NODE)), &
-                     & (NOde(j)%newvolume, j = 1, NObjects(E_NODE)), &
-                     & (NOde(j)%newqual(1), j = 1, NObjects(E_NODE))
+                     (NOde(j)%newdepth, j = 1, NObjects(E_NODE)), &
+                     (NOde(j)%newvolume, j = 1, NObjects(E_NODE)), &
+                     (NOde(j)%newqual(1), j = 1, NObjects(E_NODE))
             END IF
          ELSE IF (Outfl > 0) THEN
             lastwrite = (REportstep * 2) + 1
             IF (nsec > REportstep .AND. nsec <= lastwrite) THEN
                WRITE(t30, "(6I5)") newdat(1), newdat(2), newdat(3), newdat(4), newdat(5), &
-                     & newdat(6)
+                     newdat(6)
                WRITE(Outfl, "(A30,400(F10.3))") t30, (NOde(j)%inflow, j = 1, NObjects(E_NODE)), &
-                     & (NOde(j)%newdepth, j = 1, NObjects(E_NODE)), &
-                     & (NOde(j)%newvolume, j = 1, NObjects(E_NODE)), &
-                     & (NOde(j)%newqual(1), j = 1, NObjects(E_NODE))
+                     (NOde(j)%newdepth, j = 1, NObjects(E_NODE)), &
+                     (NOde(j)%newvolume, j = 1, NObjects(E_NODE)), &
+                     (NOde(j)%newqual(1), j = 1, NObjects(E_NODE))
             END IF
          END IF
       ELSE IF (Outfl < 0) THEN
@@ -463,16 +463,16 @@ CONTAINS ! for steady state               !(5.0.012 - LR)
             toutfl = -1 * Outfl
             WRITE(t30, "(6I5)") newdat(1), newdat(2), newdat(3), newdat(4), newdat(5), newdat(6)
             WRITE(toutfl, "(A30,300(F10.3))") t30, (NOde(j)%inflow, j = 1, NObjects(E_NODE)), &
-                  & (NOde(j)%newdepth, j = 1, NObjects(E_NODE)), &
-                  & (NOde(j)%newvolume, j = 1, NObjects(E_NODE))
+                  (NOde(j)%newdepth, j = 1, NObjects(E_NODE)), &
+                  (NOde(j)%newvolume, j = 1, NObjects(E_NODE))
          END IF
       ELSE IF (Outfl > 0) THEN
          lastwrite = (REportstep * 2) + 1
          IF (nsec > REportstep .AND. nsec <= lastwrite) THEN
             WRITE(t30, "(6I5)") newdat(1), newdat(2), newdat(3), newdat(4), newdat(5), newdat(6)
             WRITE(Outfl, "(A30,300(F10.3))") t30, (NOde(j)%inflow, j = 1, NObjects(E_NODE)), &
-                  & (NOde(j)%newdepth, j = 1, NObjects(E_NODE)), &
-                  & (NOde(j)%newvolume, j = 1, NObjects(E_NODE))
+                  (NOde(j)%newdepth, j = 1, NObjects(E_NODE)), &
+                  (NOde(j)%newvolume, j = 1, NObjects(E_NODE))
          END IF
       END IF
 
@@ -487,7 +487,7 @@ CONTAINS ! for steady state               !(5.0.012 - LR)
 
       ! --- update summary statistics
       IF (RPtflags%flowstats .AND. NObjects(LINK) > 0) CALL stats_updateflowstats(Routingstep, &
-            & currentdate, mstepcount, INsteadystate)
+            currentdate, mstepcount, INsteadystate)
    END SUBROUTINE routing_execute
 
 

@@ -1,8 +1,20 @@
 SUBROUTINE zbdump(Ifltab, Ibgbuf)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssbz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: nbsize, &
+         kunit, &
+         kmxrec, &
+         khandl
+   USE hec_zdssbz_state, ONLY: mxbuff, &
+         ibuff, &
+         jcrec, &
+         jbunit, &
+         jwrite, &
+         jmxrec, &
+         lsbuff, &
+         lockbf, &
+         nbsize
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -37,7 +49,7 @@ SUBROUTINE zbdump(Ifltab, Ibgbuf)
 
    IF (MLevel >= 10) WRITE(MUnit, 99001) Ifltab(KUnit), Ifltab(KHandl), Ibgbuf, Ifltab(KMxrec)
    99001 FORMAT(t5, "-----DSS---ZBDUMP:  Dump Buffers for unit:", i4, ",  Handle:", i4, /, t10, &
-         &"Min Buffer:", i4, ",  Max Record:", i6)
+         "Min Buffer:", i4, ",  Max Record:", i6)
    IF (MLevel >= 12) THEN
       WRITE(MUnit, 99002) JCrec
       99002 FORMAT(t16, "Current Record:", 9I7)
@@ -165,8 +177,8 @@ SUBROUTINE zbdump(Ifltab, Ibgbuf)
    !     No - some other error
    100 WRITE(MUnit, 99009) Ifltab(KUnit), JCrec(i), istat, jstat, JCrec
    99009 FORMAT(///, " ********* DSS ********* ERROR ON WRITE REQUEST", /, &
-         &" ROUTINE ZBDUMP, UNIT, RECORD =", 2I8, "  STATUS =", 2I8, /, "  Current Records: ", &
-         & 8I8)
+         " ROUTINE ZBDUMP, UNIT, RECORD =", 2I8, "  STATUS =", 2I8, /, "  Current Records: ", &
+         8I8)
 
    Ifltab(1) = JCrec(i)
    CALL zabort(Ifltab, 40, "ZBDUMP", jstat, Ifltab(1), " ")

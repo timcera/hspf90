@@ -1,13 +1,86 @@
 SUBROUTINE zopen(Ifltab, Cfname, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_zdss_state, ONLY: LFirst
-   USE hec_zdsskz_state
-   USE hec_zdsslz_state
-   USE hec_zdsscz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdssbz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         knv, &
+         kunit, &
+         kmult, &
+         kperm, &
+         kdss, &
+         knrecs, &
+         kfsize, &
+         klock, &
+         kdead, &
+         kvers, &
+         kcreat, &
+         klwdat, &
+         klwtim, &
+         kreado, &
+         khash, &
+         ktable, &
+         kbnblk, &
+         kbnrem, &
+         kbnsiz, &
+         kafbin, &
+         kseqno, &
+         kanbin, &
+         kfilew, &
+         kmxrec, &
+         kbsadd, &
+         key1, &
+         key2, &
+         key3, &
+         kbins, &
+         khused, &
+         kbover, &
+         kmaxph, &
+         kcompi, &
+         kcompn, &
+         kcomp, &
+         khandl, &
+         kfiles, &
+         kitsin, &
+         kitsda, &
+         kitsmo, &
+         kitsye, &
+         kitsde, &
+         kitsce, &
+         kwlock, &
+         kexcl
+   USE hec_zdsslz_state, ONLY: ldunit, &
+         lexcl, &
+         lwlock, &
+         lfdate, &
+         lszset, &
+         lstabl, &
+         lreado
+   USE hec_zdsscz_state, ONLY: cdss, &
+         ctime, &
+         cdate, &
+         cvers, &
+         csize, &
+         cfdate
+   USE hec_zdssnz_state, ONLY: nrecl, &
+         ndssc, &
+         nversc, &
+         ndatec, &
+         ntimec, &
+         nkey, &
+         nperm, &
+         nfiles, &
+         nunit, &
+         idunit, &
+         nsize
+   USE hec_zdssiz_state, ONLY: info, &
+         izero, &
+         ihsize
+   USE hec_zdssbz_state, ONLY: mxbuff, &
+         jcrec, &
+         jbuff, &
+         lsbuff, &
+         lockbf
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -28,7 +101,7 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
    INTEGER, SAVE :: ihandl
    LOGICAL :: lexist, lnew, lop
    EXTERNAL chrhol, chrlnb, getnam, holchr, when, zabort, zbdump, zfname, zfsize, zgetad, zgetrw, &
-         & zgtrec, zinit, zlahey, zptrec
+         zgtrec, zinit, zlahey, zptrec
    !
    ! End of declarations
    !
@@ -186,10 +259,10 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
    !     CNAME(ILEN+1:ILEN+1) = ' '
 
    IF (MLevel >= 11) WRITE(MUnit, 99005) Istat, iunit, lnew, NRecl, Ifltab(KMult), Ifltab(KExcl), &
-         & cname(1:ilen)
+         cname(1:ilen)
    99005 FORMAT(t7, "Open status:", i5, ",  Unit:", i4, ",  New:", l2, ",  Record Length:", i5, &
-         &" Bytes", /, t7, "Multiple User Access:", i4, ",  Exclusive Access:", i4, /, t7, &
-         &"Name: ", a)
+         " Bytes", /, t7, "Multiple User Access:", i4, ",  Exclusive Access:", i4, /, t7, &
+         "Name: ", a)
 
    IF (MLevel >= 11) WRITE(MUnit, *) " Handle: ", ihandl
 
@@ -204,7 +277,7 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
          WRITE(MUnit, 99006) cname, Istat
          99006 FORMAT(/, " -----DSS*** ZOPEN:  Error - Unable to Open File: ", a, /"    Open" // &
                " Status:", &
-               & i8, /)
+               i8, /)
          GOTO 100
       END IF
    END IF
@@ -251,8 +324,8 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
       IF (Ifltab(KFsize) == -1357) THEN
          IF (MLevel >= 1) WRITE(MUnit, 99007) cname(1:ilen)
          99007 FORMAT(/, " *****DSS***ZOPEN:  File was not closed during a", " Locked Access", /, &
-               &" The file size is unknown;  Name: ", a, /, " --- FILE ACCESS IS READ ONLY ---", &
-               & /, " Squeeze the file with DSSUTL to correct this condition.")
+               " The file size is unknown;  Name: ", a, /, " --- FILE ACCESS IS READ ONLY ---", &
+               /, " Squeeze the file with DSSUTL to correct this condition.")
          !     Set in a read only state (so we can at least squeeze the file)
          Ifltab(KReado) = 1
          !     Get the best estimate of the file size.
@@ -292,7 +365,7 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
          99010 FORMAT(t5, "-----DSS---ZOPEN:  Existing File Opened,  File: ", a, /, t24, &
                "Unit:", &
                i4, &
-               &";  DSS Version: ", a)
+               ";  DSS Version: ", a)
          IF ((Ifltab(KReado) == 1) .AND. (MLevel >= 2)) WRITE(MUnit, 99011)
          99011 FORMAT(t24, "(Read Access Only)")
          IF ((MLevel >= 2) .AND. ((LStabl) .OR. (LSzset))) WRITE(MUnit, 99012)
@@ -330,7 +403,7 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
       IF (LReado) THEN
          WRITE(MUnit, 99014) cname(1:ilen)
          99014 FORMAT(/, " ----DSS---ZOPEN;  ERROR:  Read Access Only Given", " for New File", /, &
-               &" Unable to open file, Name: ", a)
+               " Unable to open file, Name: ", a)
          Istat = -2
          CLOSE(UNIT = iunit)
          IF (MLevel >= 10) WRITE(MUnit, 99016) Istat
@@ -480,7 +553,7 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
 
       IF (MLevel >= 1) WRITE(MUnit, 99015) cname(1:ilen), iunit, CVers(1:NVersc)
       99015 FORMAT(t5, "-----DSS---ZOPEN:  New File Opened,  File: ", a, /, t24, "Unit:", i4, &
-            &";  DSS Version: ", a)
+            ";  DSS Version: ", a)
 
    END IF
 
@@ -559,8 +632,8 @@ SUBROUTINE zopen(Ifltab, Cfname, Istat)
 
    RETURN
    99013 FORMAT(//, " ***** DSS: Incompatiable DSS Software Versions *****", /, &
-         &" The File Specified is Version ", a, /" This Software is Version ", a, &
-         &/" These Versions are Incompatiable - Please Update", &
-         &" Your DSS File, or this Program", //)
+         " The File Specified is Version ", a, /" This Software is Version ", a, &
+         /" These Versions are Incompatiable - Please Update", &
+         " Your DSS File, or this Program", //)
    99016 FORMAT(t3, "-----DSS---Debug; Exit ZOPEN;  Status:", i4)
 END SUBROUTINE zopen

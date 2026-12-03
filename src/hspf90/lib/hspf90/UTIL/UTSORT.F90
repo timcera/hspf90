@@ -2,7 +2,6 @@
 
 ! SUBROUTINE asrtc is unused by hspf90 and was moved to 'unused_by_hspf90/UTSORT.F90'
 
-
 SUBROUTINE asrti(Opt, Cnt, Ival, Pos)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -172,11 +171,8 @@ SUBROUTINE asrtr(Opt, Cnt, Rval, Pos)
 
 END SUBROUTINE asrtr
 
-
 ! SUBROUTINE asrtrp is unused by hspf90 and was moved to 'unused_by_hspf90/UTSORT.F90'
 
-
 ! SUBROUTINE asrtd is unused by hspf90 and was moved to 'unused_by_hspf90/UTSORT.F90'
-
 
 ! SUBROUTINE asrtdp is unused by hspf90 and was moved to 'unused_by_hspf90/UTSORT.F90'

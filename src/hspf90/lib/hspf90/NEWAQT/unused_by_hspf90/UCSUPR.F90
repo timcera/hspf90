@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE umakpr(Cscen, Outlev, Resmfg, Runfg, Spout, Unit, Sdatim, Edatim, Rninfo, Expfg, &
-      & Wdmnam, Wdmsfl, Uftab, Files, Rdbfg, Retcod)
+      Wdmnam, Wdmsfl, Uftab, Files, Rdbfg, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -209,8 +209,8 @@ SUBROUTINE gissim(Xord, Xperc, Xsmall, Funrch, Funare, Funcon, Retcod)
    !     calculate cumulative areas and reduce stream network
    dbglev = 5
    CALL simnet(MXRCH, MXLAND, NLandu, dbglev, Xord, Xperc, Xsmall, ARealr, NReach, NRconn, R2rcon, &
-         & CRch, LArea, UParea, nr, xncon1, xrconn, xname, xlarea, xtarea, xlaa, xtaa, otaa, &
-         & newid, xdown, xup, rank, Retcod)
+         CRch, LArea, UParea, nr, xncon1, xrconn, xname, xlarea, xtarea, xlaa, xtaa, otaa, &
+         newid, xdown, xup, rank, Retcod)
    OPEN(UNIT = 90, FILE="revrch.txt")
 
    !     find downstream segment associated with each segment
@@ -249,7 +249,7 @@ SUBROUTINE gissim(Xord, Xperc, Xsmall, Funrch, Funare, Funcon, Retcod)
    END DO
    !       output new version of tables
    IF (Retcod == 0) CALL giswrt(MXRCH, MXLAND, newid, nr, NLandu, xlaa, xname, xdown, xup, xncon1, &
-         & xrconn, Funrch, Funare, Funcon)
+         xrconn, Funrch, Funare, Funcon)
    CLOSE(UNIT = 90)
 
 END SUBROUTINE gissim

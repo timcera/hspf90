@@ -180,7 +180,7 @@ SUBROUTINE dmreal(R, Ibgelm, Nelms, Icmval, Ncmval, Kcmval, Ih, Nh, Istat, Iskm)
       END IF
 
       CALL dcdltr(R(Ibgelm), Nelms, iprec, base, lbase, Icmval, Ncmval, Kcmval, ibbyte, isize, &
-            & Istat)
+            Istat)
       RETURN
 
    END IF

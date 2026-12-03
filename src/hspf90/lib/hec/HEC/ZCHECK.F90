@@ -2,12 +2,51 @@
 
 SUBROUTINE zcheck(Ifltab, Cpath, Npath, Nhead, Ndata, Lfound)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdsslz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdsscz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         khash, &
+         ktable, &
+         kbnsiz, &
+         kafbin, &
+         kpnhea, &
+         kpndat, &
+         klpfou, &
+         kintab, &
+         kainfo, &
+         kdtype, &
+         klpatl, &
+         klpath, &
+         kbnpat, &
+         kbpath, &
+         kbainf, &
+         kbnhea, &
+         kbndat, &
+         kbtype, &
+         kiflag, &
+         kistat, &
+         kpadd, &
+         kpjbin
+   USE hec_zdsslz_state, ONLY: lintab, &
+         lwrite, &
+         lundel, &
+         lbwrit
+   USE hec_zdssnz_state, ONLY: npflag, &
+         nperm, &
+         nlbin, &
+         nsize, &
+         ncmw, &
+         ncpw
+   USE hec_zdssiz_state, ONLY: ipbadd, &
+         ipnbin, &
+         info, &
+         ihash, &
+         jpnbin, &
+         nppwrd, &
+         npmwrd, &
+         iploop
+   USE hec_zdsscz_state, ONLY: ckpath
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -53,7 +92,7 @@ SUBROUTINE zcheck(Ifltab, Cpath, Npath, Nhead, Ndata, Lfound)
 
    IF (MLevel >= 12) WRITE(MUnit, 99001) Ifltab(KUnit), Npath, Cpath
    99001 FORMAT(t8, "-----DSS---Debug:  Enter ZCHECK;  Unit:", i4, ",  NPATH:", i4, /, t4, &
-         &"Pathname: ", a)
+         "Pathname: ", a)
 
    !     Check that IFLTAB is valid (e.g., the DSS file is open)
    IF (Ifltab(1)/=6) CALL zerror(Ifltab, 5, "ZCHECK", 0, Ifltab, " ", 0, " ", 0)
@@ -62,7 +101,7 @@ SUBROUTINE zcheck(Ifltab, Cpath, Npath, Nhead, Ndata, Lfound)
 
       WRITE(MUnit, 99002)
       99002 FORMAT(/, " -----DSS---ZCHECK:  **** ERROR;  Uncompleted", " Buffered Write ****", /, &
-            &" (All Buffered Writes MUST be", " Completed prior to any other DSS call.)", /)
+            " (All Buffered Writes MUST be", " Completed prior to any other DSS call.)", /)
       CALL zabort(Ifltab, 60, "ZCHECK", 0, Ifltab(KUnit), " ")
       RETURN
    ELSE
@@ -247,7 +286,7 @@ SUBROUTINE zcheck(Ifltab, Cpath, Npath, Nhead, Ndata, Lfound)
 
    300 IF (MLevel >= 12) WRITE(MUnit, 99005) Ifltab(KUnit), Lfound, LIntab
    99005 FORMAT(t8, "-----DSS---Debug:  Exit ZCHECK", /, t10, "Unit:", i4, "  Found: ", l1, &
-         &"  In table: ", l1)
+         "  In table: ", l1)
 
    RETURN
    99003 FORMAT(t10, "-*- Record Previously Checked: ", a, "  -*-")

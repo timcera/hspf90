@@ -1,12 +1,163 @@
 SUBROUTINE zinit
    USE hec_word_state, ONLY: IWord
-   USE hec_zdsskz_state
-   USE hec_zdssbz_state
-   USE hec_zdsslz_state
-   USE hec_zdsscz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         nbsize, &
+         knv, &
+         kunit, &
+         kmult, &
+         kperm, &
+         kdss, &
+         knrecs, &
+         kfsize, &
+         khsize, &
+         klock, &
+         kdead, &
+         kvers, &
+         kcreat, &
+         klwdat, &
+         klwtim, &
+         ktags, &
+         kreado, &
+         khash, &
+         ktable, &
+         kbnblk, &
+         kbnrem, &
+         kbnsiz, &
+         kafbin, &
+         kseqno, &
+         kanbin, &
+         kfilew, &
+         kpnhea, &
+         kpndat, &
+         klpfou, &
+         kintab, &
+         kiqual, &
+         kainfo, &
+         kdtype, &
+         klpatl, &
+         klpath, &
+         kbstat, &
+         kbnpat, &
+         kbpath, &
+         kbainf, &
+         kbnhea, &
+         kbndat, &
+         kbtype, &
+         kblnda, &
+         kbtag, &
+         kbres1, &
+         kiflag, &
+         kicomp, &
+         kmxrec, &
+         kbsadd, &
+         kistat, &
+         kinpat, &
+         kipath, &
+         kipass, &
+         kmxprt, &
+         kires, &
+         kiadat, &
+         kilnda, &
+         kindat, &
+         kitype, &
+         kiver, &
+         kiprog, &
+         kidate, &
+         kitime, &
+         kitag, &
+         kiaihe, &
+         kinihe, &
+         kiache, &
+         kinche, &
+         kiauhe, &
+         kinuhe, &
+         kiprec, &
+         kpadd, &
+         kpjbin, &
+         key1, &
+         key2, &
+         key3, &
+         kbhash, &
+         ktagbk, &
+         kbins, &
+         khused, &
+         kbover, &
+         kmaxph, &
+         kmaxhc, &
+         krbnpa, &
+         krbhbe, &
+         krbhen, &
+         krbdbe, &
+         krbden, &
+         krbpat, &
+         kwbnpa, &
+         kwbsiz, &
+         kwbhad, &
+         kwbdad, &
+         kwbpat, &
+         kcompi, &
+         kcompn, &
+         kcomp, &
+         khandl, &
+         kfiles, &
+         kitsin, &
+         kitsda, &
+         kitsmo, &
+         kitsye, &
+         kitsde, &
+         kitsce, &
+         kwlock, &
+         kexcl, &
+         ksuser, &
+         kfpass
+   USE hec_zdssbz_state, ONLY: mxbuff, &
+         jcrec, &
+         jwrite, &
+         jbuff, &
+         jmxrec, &
+         lockbf, &
+         nbsize
+   USE hec_zdsslz_state, ONLY: ldelet, &
+         lbwrit
+   USE hec_zdsscz_state, ONLY: cdss, &
+         ctime, &
+         cdate
+   USE hec_zdssnz_state, ONLY: &
+         nwpw, &
+         nrecl, &
+         nsecrc, &
+         nprogc, &
+         nprog, &
+         ndssc, &
+         ndss, &
+         nversc, &
+         nvers, &
+         ntagc, &
+         ntag, &
+         npflag, &
+         ndatec, &
+         ndate, &
+         ntimec, &
+         ntime, &
+         nkey, &
+         nperm, &
+         nlbin, &
+         ninfo, &
+         ncomp, &
+         ntagbk, &
+         icomp, &
+         iqual, &
+         npassc, &
+         npass, &
+         jeoffl, &
+         ncmw, &
+         ncpw
+   USE hec_zdssiz_state, ONLY: irenam, &
+         ibver, &
+         jtagfl, &
+         itype
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -245,8 +396,8 @@ SUBROUTINE zinit
       IF (MUnit == 0) MUnit = 6
       WRITE(MUnit, 99001) NCpw
       99001 FORMAT(/" **** DSS **** Apparent installiation error in ZINIT", /, &
-            &" Illegal Value for the number of characters per integer ", "word:", i8, /, &
-            &" Check that block data ZBKDAT was loaded", /)
+            " Illegal Value for the number of characters per integer ", "word:", i8, /, &
+            " Check that block data ZBKDAT was loaded", /)
       CALL hec_abort
    END IF
 

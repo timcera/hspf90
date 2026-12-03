@@ -589,7 +589,7 @@ END SUBROUTINE pmxtxa
 
 
 SUBROUTINE pmxtxm(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Onum, Otyp, Iwrt, Ival, Rval, Dval, Clen, &
-      & Cval)
+      Cval)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -638,7 +638,7 @@ SUBROUTINE pmxtxm(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Onum, Otyp, Iwrt, Ival, Rv
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: ccnt, cont, dcnt, donfg, i, i1, i78, icnt, initfg, linit, lwrt, ocnt, olen, opos, &
-         & rcnt
+         rcnt
    CHARACTER(1), DIMENSION(1) :: delim
    CHARACTER(1), DIMENSION(78) :: txt
 
@@ -685,7 +685,7 @@ SUBROUTINE pmxtxm(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Onum, Otyp, Iwrt, Ival, Rv
 
       !     look for delimeter within string to be printed
       CALL txmult(Onum, Otyp, Ival, Rval, Dval, Clen, Cval, delim, i78, ocnt, icnt, rcnt, dcnt, &
-            & ccnt, opos, txt, cont, donfg)
+            ccnt, opos, txt, cont, donfg)
 
       !     print this part of the line
       i = lenstr(i78, txt)
@@ -706,6 +706,5 @@ SUBROUTINE pmxtxm(Umesfl, Sclu, Sgrp, Maxlin, Scnini, Onum, Otyp, Iwrt, Ival, Rv
    END DO Loop_1_1
 
 END SUBROUTINE pmxtxm
-
 
 ! SUBROUTINE pmxupd is unused by hspf90 and was moved to 'unused_by_hspf90/PRTAID.F90'

@@ -36,7 +36,7 @@ FUNCTION iymdjl(Iyr, Imon, Iday)
    IF (Imon >= 3) THEN
       IF (mod(nyr, 4) == 0 .AND. (mod(nyr, 100)/=0 .OR. (mod(nyr, 100) == 0 .AND. mod(nyr, 400) == &
             0))) &
-            & mleap = 1
+            mleap = 1
    END IF
    IF ((Imon <= 0) .OR. (Imon >= 13)) THEN
       iymdjl = -777777

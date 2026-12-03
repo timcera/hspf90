@@ -4,7 +4,7 @@
 !    * KBUFF, NBUFF, VALUES, KVALS, NVALS, ISTAT)
 
 SUBROUTINE zgtpfd(Ifltab, Cpath, Npath, Nord, Ncurve, Ihoriz, C1unit, C2unit, C1type, C2type, &
-      & Clabel, Klabel, Nlabel, Ibuff, Kbuff, Nbuff, Values, Kvals, Nvals, Istat)
+      Clabel, Klabel, Nlabel, Ibuff, Kbuff, Nbuff, Values, Kvals, Nvals, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
@@ -47,7 +47,7 @@ SUBROUTINE zgtpfd(Ifltab, Cpath, Npath, Nord, Ncurve, Ihoriz, C1unit, C2unit, C1
    !     INTEGER IFLTAB(*)
 
    CALL zrpd(Ifltab, Cpath(1:Npath), Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2type, Values, &
-         & Kvals, Nvals, Clabel, Klabel, label, iuhead, 0, nuhead, Istat)
+         Kvals, Nvals, Clabel, Klabel, label, iuhead, 0, nuhead, Istat)
 
    IF (Istat == 0) THEN
       IF (label) THEN

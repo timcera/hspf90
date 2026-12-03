@@ -28,7 +28,7 @@ MODULE win32
    PUBLIC peeknamedpipe
    INTERFACE
       FUNCTION peeknamedpipe(hnamedpipe, lpbuffer, nbuffersize, lpbytesread, lptotalbytesavail, &
-            & lpbytesleftthismessage) BIND(c, name="PeekNamedPipe")
+            lpbytesleftthismessage) BIND(c, name="PeekNamedPipe")
          USE iso_c_binding
          IMPLICIT NONE(TYPE, EXTERNAL)
          !DEC$ ATTRIBUTES STDCALL :: PeekNamedPipe
@@ -45,7 +45,7 @@ MODULE win32
    PUBLIC writefile
    INTERFACE
       INTEGER(KIND=c_long) FUNCTION writefile(hfile, lpbuffer, nnumberofbytestowrite, &
-            & lpnumberofbyteswritten, lpoverlapped)BIND(c, name="WriteFile")
+            lpnumberofbyteswritten, lpoverlapped)BIND(c, name="WriteFile")
 
          USE iso_c_binding
          IMPORT overlapped_t
@@ -62,7 +62,7 @@ MODULE win32
    PUBLIC readfile
    INTERFACE
       INTEGER(KIND=c_long) FUNCTION readfile(hfile, lpbuffer, nnumberofbytestoread, &
-            & lpnumberofbytesread, lpoverlapped)BIND(c, name="ReadFile")
+            lpnumberofbytesread, lpoverlapped)BIND(c, name="ReadFile")
 
          USE iso_c_binding
          IMPORT overlapped_t

@@ -1,10 +1,22 @@
 SUBROUTINE znwbin(Ifltab)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssiz_state
-   USE hec_zdsslz_state
-   USE hec_zdssbz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: kfsize, &
+         kbnblk, &
+         kbnrem, &
+         kbnsiz, &
+         kanbin, &
+         kbsadd, &
+         kbins, &
+         kbover
+   USE hec_zdssiz_state, ONLY: ipbadd, &
+         ipnbin, &
+         izero, &
+         jpnbin
+   USE hec_zdsslz_state, ONLY: lintab
+   USE hec_zdssbz_state, ONLY: jbuff, &
+         lsbuff
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

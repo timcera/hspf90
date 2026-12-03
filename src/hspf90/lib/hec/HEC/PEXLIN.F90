@@ -1,7 +1,16 @@
 SUBROUTINE pexlin
-   USE hec_pint_state
-   USE hec_pchar_state
-   USE hec_plflag_state
+   USE hec_pint_state, ONLY: inchr, &
+         nkey, &
+         ikey, &
+         maxchr
+   USE hec_pchar_state, ONLY: maxchr, &
+         cline, &
+         cfunct, &
+         ckey, &
+         cspl
+   USE hec_plflag_state, ONLY: lfun, &
+         lclean, &
+         ltobig
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Local variable declarations

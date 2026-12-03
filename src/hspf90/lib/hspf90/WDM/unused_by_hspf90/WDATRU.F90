@@ -59,7 +59,7 @@ SUBROUTINE indsfn(Wdmfl, Dstype, Tstype, Staid, Istaid, Tsstep, Tcode, Dsnmax, D
 
    !  + + + DATA INITIALZATIONS + + +
    DATA sacond, saor, dsnrmn, dsnrmx, zero, zero4, sarmn, sarmx/5*1, 5*0, 1, 32000, 0, 0, 5*0.0, &
-         & 5*0.0/
+         5*0.0/
 
    !  + + + END SPECIFICATIONS + + +
 
@@ -151,7 +151,7 @@ SUBROUTINE indsfn(Wdmfl, Dstype, Tstype, Staid, Istaid, Tsstep, Tcode, Dsnmax, D
 
    !  find data sets
    CALL wdfnds(Wdmfl, Dstype, sacnt, saind, satyp, sabeg, saval, salen, saimn, saimx, sarmn, &
-         & sarmx, sacond, saor, Dsnmax, dsnrmn, dsnrmx, Dsnfnd, Dsnknt, dsnful)
+         sarmx, sacond, saor, Dsnmax, dsnrmn, dsnrmx, Dsnfnd, Dsnknt, dsnful)
 
    !  + + + INPUT FORMATS + + +
    99001 FORMAT(20A4)

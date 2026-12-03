@@ -102,7 +102,7 @@ SUBROUTINE addbat(Messfl, Sclu, Tgrp, Idno, Iprmpt, Tname, Srec, Erec)
    !     put header lines for this table
    !     get this tables format info
    CALL wmsgtx(Messfl, Sclu, Tgrp, nflds, scol, flen, ftyp, apos, imin, imax, idef, rmin, rmax, &
-         & rdef, nmhdrw, hdrbuf, retcod)
+         rdef, nmhdrw, hdrbuf, retcod)
    DO i = 1, nmhdrw
       !       need to move header over cuz 0th field not to go on uci file
       j = 75
@@ -293,7 +293,7 @@ SUBROUTINE chkadj(Messfl, Sclu, Sgrp, Srtflg)
    !     + + + END SPECIFICATIONS + + +
 
    CALL wmsgtx(Messfl, Sclu, Sgrp, nflds, scol, flen, ftyp, apos, imin, imax, idef, rmin, rmax, &
-         & rdef, nmhdrw, hdrbuf, retcod)
+         rdef, nmhdrw, hdrbuf, retcod)
    IF (flen(1) == 4 .OR. flen(1) == 8) THEN
       !       need to remove two characters from this string
       Srtflg = 1
@@ -785,7 +785,7 @@ SUBROUTINE getml(Idtype, Mlno)
    !
    CHARACTER(1), DIMENSION(9), SAVE :: cmass
    INTEGER :: comkey, confil, erec, i, i0, i1, i12, i2, i80, i9, id, ikeep, im1, iprob, itmp, j, &
-         & key, mcnt, ncons, preend, retcod, srec, tmpid, tmpkey
+         key, mcnt, ncons, preend, retcod, srec, tmpid, tmpkey
    CHARACTER(1), DIMENSION(80) :: ibuf1
    INTEGER, DIMENSION(50) :: mltbid
    REAL :: rarea
@@ -1028,10 +1028,10 @@ SUBROUTINE getml(Idtype, Mlno)
       !       get next record number
       CALL getuci(i0, key, ucibf)
       ucibf = "<Name>            <Name> x x<-factor->strg " // &
-            &"<Name>                <Name> x x  ***"
+            "<Name>                <Name> x x  ***"
       CALL putuci(ucibf, im1, key)
       ucibf = "<-Volume-> <-Grp> <-Member-><--Mult-->Tran " // &
-            &"<-Target vols> <-Grp> <-Member->  ***"
+            "<-Target vols> <-Grp> <-Member->  ***"
       CALL putuci(ucibf, im1, key)
 
       !         will want to add default mass link for bmprac
@@ -1059,7 +1059,7 @@ SUBROUTINE defml(Idtype, Mlno)
    !
    CHARACTER(1), DIMENSION(9), SAVE :: cmass
    INTEGER :: copye, copyid, copyk, copyno, erec, i0, i1, i80, i9, id, im1, itmp, key, newk, &
-         & preend, srec, tmpkey
+         preend, srec, tmpkey
    CHARACTER(1), DIMENSION(80) :: ibuf1
    INTEGER, EXTERNAL :: strfnd
    CHARACTER(80) :: tmpbf, ucibf
@@ -1378,7 +1378,7 @@ SUBROUTINE gtins(Init, Idno, Rorb, Ctxt, Rarea)
          !         look for this reach or bmprac
          IF ((ucibf(44:49) == "RCHRES" .AND. Rorb == 1) .OR. (ucibf(44:49) == "BMPRAC" .AND. Rorb &
                == 2)) &
-               & THEN
+               THEN
             !           check to see if this is the right r or b
             READ(ucibf, 99001) itmp
 
@@ -1425,7 +1425,7 @@ SUBROUTINE pbmpar(Cinop, Inid, Rarea, Coutop, Outid, Retcod)
    ! Local variable declarations
    !
    INTEGER :: blkid, erec, found, i0, i1, idc, iexist, isd, itmp1, itmp2, key, len, mlno, mltype, &
-         & opid, optyp, srec
+         opid, optyp, srec
    CHARACTER(1), DIMENSION(10) :: str
    CHARACTER(80) :: ucibf
    EXTERNAL decchx, defml, deluci, getml, getnxt, getse, getuci, haopsq, preuci, putuci, repuci
@@ -1621,7 +1621,7 @@ SUBROUTINE addbmp(Messfl, Bmpid)
    !
    CHARACTER(70) :: cstr
    INTEGER :: erec, i, i0, i1, idno, ifound, init, itype, key, kgrp, optyp, retcod, sno, srec, &
-         & tclu, tgrp
+         tclu, tgrp
    CHARACTER(12) :: tname
    CHARACTER(80) :: ucibf
    EXTERNAL addopb, estadd, getse, getuci, preuci, putuci, repuci, xtable

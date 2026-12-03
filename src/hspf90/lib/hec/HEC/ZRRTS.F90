@@ -39,6 +39,6 @@ SUBROUTINE zrrts(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Cunits, Ctype, Iofs
    nuhead = 0
 
    CALL zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, iqual, .FALSE., lqual, Cunits, Ctype, &
-         & iuhead, kuhead, nuhead, Iofset, icomp, Istat)
+         iuhead, kuhead, nuhead, Iofset, icomp, Istat)
 
 END SUBROUTINE zrrts

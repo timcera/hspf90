@@ -1,11 +1,69 @@
 SUBROUTINE zowrit(Ifltab, Cpath, Npath, Nihead, Nchead, Nuhead, Ndata)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssbz_state
-   USE hec_zdsscz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: &
+         kunit, &
+         kperm, &
+         kfsize, &
+         kdead, &
+         klwdat, &
+         klwtim, &
+         kbnsiz, &
+         kfilew, &
+         kiqual, &
+         klpatl, &
+         kbainf, &
+         kbnhea, &
+         kbndat, &
+         kblnda, &
+         kbres1, &
+         kicomp, &
+         kbsadd, &
+         kistat, &
+         kinpat, &
+         kipath, &
+         kiadat, &
+         kilnda, &
+         kindat, &
+         kitype, &
+         kiver, &
+         kiprog, &
+         kidate, &
+         kitime, &
+         kiaihe, &
+         kinihe, &
+         kiache, &
+         kinche, &
+         kiauhe, &
+         kinuhe, &
+         kiprec
+   USE hec_zdssbz_state, ONLY: jbuff, &
+         lsbuff
+   USE hec_zdsscz_state, ONLY: ctime, &
+         cdate, &
+         cprog, &
+         ctag
+   USE hec_zdssnz_state, ONLY: nprogc, &
+         ndatec, &
+         ntimec, &
+         nperm, &
+         ninfo, &
+         nldata, &
+         icomp, &
+         iqual, &
+         nsize
+   USE hec_zdssiz_state, ONLY: ipbadd, &
+         ipnbin, &
+         info, &
+         izero, &
+         ihash, &
+         jpnbin, &
+         nppwrd, &
+         npmwrd, &
+         irenam, &
+         itype, &
+         iprec
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -52,10 +110,10 @@ SUBROUTINE zowrit(Ifltab, Cpath, Npath, Nihead, Nchead, Nuhead, Ndata)
    !     INTEGER IFLTAB(*)
 
    IF (MLevel >= 12) WRITE(MUnit, 99001) Ifltab(KUnit), Cpath(1:Npath), Nihead, Nchead, Nuhead, &
-         & Ndata
+         Ndata
    99001 FORMAT(/, t10, "-----DSS---Debug: Enter ZOWRIT,  Unit:", i4, /, /, t12, "Pathname: ", a, /&
          , &
-         & t12, "NIHEAD:", i5, ", NCHEAD:", i5, ", NUHEAD:", i5, ", NDATA:", i5)
+         t12, "NIHEAD:", i5, ", NCHEAD:", i5, ", NUHEAD:", i5, ", NDATA:", i5)
 
    Ifltab(KBsadd) = Ifltab(KFsize)
    ctpath = Cpath
@@ -221,7 +279,7 @@ SUBROUTINE zowrit(Ifltab, Cpath, Npath, Nihead, Nchead, Nuhead, Ndata)
    !     Temporary debug statements
    WRITE(MUnit, 99003) JPnbin, IHash, IPbadd
    99003 FORMAT(/" DSS Debug Information:", /"  JPNBIN:", i5, "  Hash:", i6, "  Bin Address:", i9, &
-         &/" INFO Block:")
+         /" INFO Block:")
    IZero = 1
    CALL zdebug(MUnit, INfo, IZero, NInfo + NPpwrd)
    WRITE(MUnit, 99004)

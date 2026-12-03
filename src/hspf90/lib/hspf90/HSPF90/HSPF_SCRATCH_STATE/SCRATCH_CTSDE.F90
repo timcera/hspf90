@@ -23,6 +23,6 @@ MODULE hspf_scratch_ctsde
 
    PUBLIC :: asvec, dummy, dumx, fds, filesz, freesp, reclg, tdds, tdfrec, tdlrec, tdsize, tlblsz, &
          totds, tssdes, &
-         & tsstyp
+         tsstyp
 
 END MODULE hspf_scratch_ctsde

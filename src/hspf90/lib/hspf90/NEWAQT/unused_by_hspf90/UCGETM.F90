@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE ucggen(Ooutle, Oresmf, Orunfg, Ospout, Ounit, Osdati, Oedati, Orninf, Owdmfl, Oscen, &
-      & Owname)
+      Owname)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !
@@ -282,7 +282,7 @@ END SUBROUTINE ucgnrc
 
 
 SUBROUTINE ucgrch(Inr, Ocrch, Orchme, Olen, Odelth, Oupele, Odnele, Ouplat, Ouplon, Odnlat, &
-      & Odnlon)
+      Odnlon)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CGISIN.INC'
    !

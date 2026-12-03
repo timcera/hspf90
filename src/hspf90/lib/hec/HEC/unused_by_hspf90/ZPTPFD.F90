@@ -1,5 +1,5 @@
 SUBROUTINE zptpfd(Ifltab, Cpath, Npath, Nord, Ncurve, Ihoriz, C1unit, C2unit, C1type, C2type, &
-      & Clabel, Klabel, Nlabel, Ibuff, Kbuff, Nbuff, Values, Kvals, Nvals, Iplan, Istat)
+      Clabel, Klabel, Nlabel, Ibuff, Kbuff, Nbuff, Values, Kvals, Nvals, Iplan, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
@@ -53,6 +53,6 @@ SUBROUTINE zptpfd(Ifltab, Cpath, Npath, Nord, Ncurve, Ihoriz, C1unit, C2unit, C1
    END IF
 
    CALL zspd(Ifltab, Cpath(1:Npath), Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2type, Values, &
-         & Clabel, label, iuhead, 0, Iplan, Istat)
+         Clabel, label, iuhead, 0, Iplan, Istat)
 
 END SUBROUTINE zptpfd

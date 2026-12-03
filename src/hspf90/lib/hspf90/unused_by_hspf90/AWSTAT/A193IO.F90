@@ -1,7 +1,7 @@
 !
 
 SUBROUTINE lpwdo1(Wdmfl, Messfl, Sclu, Ot, Dsn, Logarh, Xbar, Std, Skew, Nzi, Nparm, Atrsav, Tcnt, &
-      & Retcod)
+      Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -85,7 +85,7 @@ SUBROUTINE lpwdo1(Wdmfl, Messfl, Sclu, Ot, Dsn, Logarh, Xbar, Std, Skew, Nzi, Np
    sgrp = 51
    IF (Logarh == 2) sgrp = 52
    CALL svatr3(Messfl, Sclu, sgrp, Wdmfl, Ot, cntdsn, Dsn, indxr(1, Logarh), atnamr(1, Logarh), &
-         & Xbar, Std, Skew, retc)
+         Xbar, Std, Skew, retc)
    IF (retc == 0) THEN
       !       attributes successfully saved
       Atrsav(1) = atnamr(1, Logarh)
@@ -110,7 +110,7 @@ SUBROUTINE lpwdo1(Wdmfl, Messfl, Sclu, Ot, Dsn, Logarh, Xbar, Std, Skew, Nzi, Np
    !     write distribution type to data set
    sgrp = 54
    CALL svatc1(Messfl, Sclu, sgrp, Wdmfl, Ot, cntdsn, Dsn, index(3), atname(3), distr(1, Logarh), &
-         & len4, retc)
+         len4, retc)
    IF (retc == 0) THEN
       Atrsav(Tcnt + 1) = atname(3)
       Tcnt = Tcnt + 1
@@ -123,7 +123,7 @@ END SUBROUTINE lpwdo1
 
 
 SUBROUTINE lpwdo2(Wdmfl, Messfl, Sclu, Ot, Dsn, Ilh, Nmdays, Nzi, Ri, Qnew, Q, Scnout, Tcnt, &
-      & Atrsav)
+      Atrsav)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -384,7 +384,7 @@ END SUBROUTINE lpwdo3
 
 
 SUBROUTINE praopt(Messfl, Sclu, Wdmfl, Dsncnt, Dsnbuf, Igr, Flname, Fprt, Iplot, Wout, Scnout, &
-      & Chgdat, Nbyr, Neyr, Logarh)
+      Chgdat, Nbyr, Neyr, Logarh)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -418,7 +418,7 @@ SUBROUTINE praopt(Messfl, Sclu, Wdmfl, Dsncnt, Dsnbuf, Igr, Flname, Fprt, Iplot,
    INTEGER, DIMENSION(2) :: idef, imax, imin, ival
    REAL :: rval
    EXTERNAL prntxt, q1edit, q1init, qgtcob, qgtctf, qrespm, qscset, qstcob, qstctf, stflop, &
-         & wtdate, zgtret, zipc, zstcma
+         wtdate, zgtret, zipc, zstcma
    !
    ! End of declarations
    !
@@ -532,7 +532,7 @@ SUBROUTINE praopt(Messfl, Sclu, Wdmfl, Dsncnt, Dsnbuf, Igr, Flname, Fprt, Iplot,
                   ival(1) = 0
                   ival(2) = 0
                   CALL qscset(inum, i1, i1, i1, inum, imin, imax, idef, rval, rval, rval, ddum, &
-                        & ddum, ddum, ival, i1, i1, i1, blnk)
+                        ddum, ddum, ival, i1, i1, i1, blnk)
                   !                 get starting and ending year
                   ival(1) = Nbyr
                   ival(2) = Neyr
@@ -581,7 +581,7 @@ END SUBROUTINE praopt
 
 
 SUBROUTINE lpinpt(Messfl, Sclu, Wdmfl, Ot, Dsn, Scnout, Chgdat, Mxyrs, Nbyr, Neyr, Statn, Nmo, &
-      & Nsm, Nsd, Nem, Ned, Npos, Nneg, Nmdays, Numons, Nzi, Ilh, Y, Retcod)
+      Nsm, Nsd, Nem, Ned, Npos, Nneg, Nmdays, Numons, Nzi, Ilh, Y, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -625,7 +625,7 @@ SUBROUTINE lpinpt(Messfl, Sclu, Wdmfl, Ot, Dsn, Scnout, Chgdat, Mxyrs, Nbyr, Ney
    REAL :: tsfill
    CHARACTER(1), DIMENSION(4) :: tstype
    EXTERNAL cmptim, dsinfo, lpdate, prntxt, q1edit, q1init, qgetco, qgeti, qsetco, qseti, svati4, &
-         & wdbsgc, wdbsgi, wdgttm, wdtget, zipc
+         wdbsgc, wdbsgi, wdgttm, wdtget, zipc
    !
    ! End of declarations
    !
@@ -781,7 +781,7 @@ SUBROUTINE lpinpt(Messfl, Sclu, Wdmfl, Ot, Dsn, Scnout, Chgdat, Mxyrs, Nbyr, Ney
          Nmdays = chrint(l3, tstype(2))
       ELSE IF (tstype(1) == "P" .AND. tstype(2) == "E" .AND. tstype(3) == "A" .AND. tstype(4) == &
                "K") &
-               & THEN
+               THEN
          !         annual peak, assume 1-day high (added 11/15 - kmf)
          Ilh = 1
          Nmdays = 1
@@ -860,7 +860,7 @@ SUBROUTINE lpinpt(Messfl, Sclu, Wdmfl, Ot, Dsn, Scnout, Chgdat, Mxyrs, Nbyr, Ney
                      END IF
                      sgrp = 55
                      CALL svati4(Messfl, scluio, sgrp, Wdmfl, Ot, l1, Dsn, index, atname, Nsm, &
-                           & Nem, Nsd, Ned, retc)
+                           Nem, Nsd, Ned, retc)
                   END IF
                   EXIT Loop_1_2
                END IF

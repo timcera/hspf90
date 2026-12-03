@@ -15,8 +15,46 @@ SUBROUTINE zedt0m(Sglchr, Iret)
          cbchid, &
          cbflid, &
          cbexid
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: &
+         nflds, &
+         cfld, &
+         qflag, &
+         fprot, &
+         scol, &
+         flen, &
+         imin, &
+         imax, &
+         apos, &
+         flin, &
+         fdval, &
+         fdinv, &
+         rmin, &
+         rmax, &
+         dmin, &
+         dmax, &
+         fti, &
+         ftr, &
+         ftd, &
+         fto, &
+         ftf, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: &
+         zerr, &
+         zret, &
+         zmnlen, &
+         zwn2id, &
+         zwn3id, &
+         zgp3, &
+         zmnsav, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         zmntxt, &
+         zmntx1, &
+         zb1f, &
+         zb1n
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -51,7 +89,7 @@ SUBROUTINE zedt0m(Sglchr, Iret)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: cflhid, code, group, i, ilen, ind, iopen, itmp, iwrt, j, k, l, lfld, lgrp, mcol, &
-         & mrow, nfld, wndid
+         mrow, nfld, wndid
    CHARACTER(1) :: key
    REAL :: lmax, lmin
    CHARACTER(78) :: oldstr, string
@@ -66,7 +104,7 @@ SUBROUTINE zedt0m(Sglchr, Iret)
 
    !  + + + EXTERNALS + + +
    EXTERNAL sccumv, zarcmp, zbeep, zcbchr, zcbext, zcbfld, zcurmv, zdrwsc, zfilvf, zgtkyd, zipi, &
-         & zlimit, zljust, zlocfd, zmvmse, zopfld, zverif, zwrscr, zwrtb3, zwrtmn, zwrvdr
+         zlimit, zljust, zlocfd, zmvmse, zopfld, zverif, zwrscr, zwrtb3, zwrtmn, zwrvdr
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -92,7 +130,7 @@ SUBROUTINE zedt0m(Sglchr, Iret)
       !         position cursor at end of current field (unless option field)
       IF (FTyp(CFld)/=FTo .AND. iswi == 0) ZCrcol = i + zlntxt(ZMntxt(ZHllin)(i:i + FLen(CFld) &
             - 1)) &
-            & + 1 + blnkfg
+            + 1 + blnkfg
       blnkfg = 0
    ELSE
       !     always re-init changed value flag for regular edit mode
@@ -171,7 +209,7 @@ SUBROUTINE zedt0m(Sglchr, Iret)
          ELSE IF (group == 2 .OR. group == 3) THEN
             !           special character or cursor movement keys
             CALL zcurmv(group, code, ZHlcol, ZHllen, ZCrlin, ZCrcol, iswi, icha, ZMntxt(ZHllin), &
-                  & ZMnlen(ZHllin))
+                  ZMnlen(ZHllin))
             IF ((ZCrcol - 1)/=ZHlcol) at1 = .FALSE.
          ELSE IF (group == 7) THEN
             !           mouse movement - what is new field
@@ -225,7 +263,7 @@ SUBROUTINE zedt0m(Sglchr, Iret)
                ELSE
                   !                 numeric or character field, verify validity
                   CALL zverif(FTyp(CFld), lmin, lmax, FDval(CFld), FDinv(CFld), FLen(CFld), iwrt, &
-                        & string, ZErr)
+                        string, ZErr)
                END IF
                !              ok to rewrite menu text with new value
                i = SCol(CFld) + FLen(CFld) - 1
@@ -286,7 +324,7 @@ SUBROUTINE zedt0m(Sglchr, Iret)
                         !                     moved out of this field,
                         !                     but box next to it needs highlighting
                         IF (OPbox(lfld) > 0) CALL zwrvdr(ZMntx1(SCol(lfld), FLin(lfld)), FLin(lfld)&
-                              & + 1, SCol(lfld) + 1)
+                              + 1, SCol(lfld) + 1)
                         !                       dont exit yet
                         i = NFlds + 1
                      END IF
@@ -336,7 +374,7 @@ SUBROUTINE zedt0m(Sglchr, Iret)
                      ELSE
                         !                       numeric or character field, verify validity
                         CALL zverif(FTyp(i), lmin, lmax, FDval(i), FDinv(i), FLen(i), iwrt, &
-                              & string, ZErr)
+                              string, ZErr)
                      END IF
                      IF (ZErr/=0 .AND. (FProt(i) == 1 .OR. FTyp(i) == "F")) THEN
                         !                       field must be correct and it isn't
@@ -419,7 +457,9 @@ END SUBROUTINE zedt0m
 SUBROUTINE zarcmp(Ftyp, Flen, Oldstr, String)
    USE, INTRINSIC :: iso_fortran_env, ONLY: &
          REAL64
-   USE hspf_numeric_constant_state
+   USE hspf_numeric_constant_state, ONLY: d0min, &
+         dp1min, &
+         d0max
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -638,8 +678,24 @@ END SUBROUTINE zarcmp
 SUBROUTINE zlocfd(Code)
    USE hspf_option_field_state, ONLY: &
          opbox
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         cfld, &
+         qflag, &
+         fprot, &
+         scol, &
+         flen, &
+         flin
+   USE hspf_zcntrl_state, ONLY: zret, &
+         zmesfl, &
+         zwn2id, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         gptr, &
+         hptr, &
+         zmntxt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -931,8 +987,14 @@ SUBROUTINE zopfld(Group, Code, Iret)
    USE hspf_callback_state, ONLY: &
          cbchid, &
          cbflid
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         cfld, &
+         scol, &
+         flin
+   USE hspf_zcntrl_state, ONLY: mxscbf, &
+         zerr, &
+         zmntxt, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -957,7 +1019,7 @@ SUBROUTINE zopfld(Group, Code, Iret)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: boxfg, i, ierr, iswi, itog, j, lfld, lgrp, lmxfld, lmxscb, lmxsel, lpos, lset, mcol,&
-         & mrow, nfld, offcnt, offptr, oncnt, onptr, wndid
+         mrow, nfld, offcnt, offptr, oncnt, onptr, wndid
    INTEGER, DIMENSION(4) :: loftfl, loftvl
 
    !  + + + FUNCTIONS + + +
@@ -1016,8 +1078,8 @@ SUBROUTINE zopfld(Group, Code, Iret)
                   IF (lset > 0) THEN
                      !                    valid set, toggle off and make adjustments for set
                      CALL zopoff(lset, OPstno(lfld), OPmxsl, lmxfld, FLin(lfld) + 1, &
-                           & SCol(lfld) + 1, boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), &
-                           & FLin(lfld)))
+                           SCol(lfld) + 1, boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), &
+                           FLin(lfld)))
                   ELSE
                      !                    All field, just toggle it off
                      ZMntx1(SCol(lfld), FLin(lfld)) = " "
@@ -1036,7 +1098,7 @@ SUBROUTINE zopfld(Group, Code, Iret)
                         !                       valid set, toggle on and make adjustments for set
                         CALL zopon(lset, OPstno(lfld), OPmxsl, lmxfld, FLin(lfld) + 1, SCol(lfld) +&
                               1,&
-                              & boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), FLin(lfld)))
+                              boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), FLin(lfld)))
                      ELSE
                         !                       All field, just toggle it on
                         ZMntx1(SCol(lfld), FLin(lfld)) = "X"
@@ -1058,7 +1120,7 @@ SUBROUTINE zopfld(Group, Code, Iret)
                END IF
                !               field toggled, check hidden field information
                IF (NUmhid > 0 .AND. itog >= 0) CALL zhidfd(NUmhid, HIdtfl, HIdval, HIdfld, HIdbox, &
-                     & lmxscb, lmxfld, ZMntxt, OPbox, itog, lfld, HIdflg)
+                     lmxscb, lmxfld, ZMntxt, OPbox, itog, lfld, HIdflg)
             END DO
          END IF
          IF (OPset(CFld) > 0) THEN
@@ -1081,26 +1143,26 @@ SUBROUTINE zopfld(Group, Code, Iret)
                      boxfg = 0
                   END IF
                   CALL zopoff(OPset(i), OPstno(i), OPmxsl, lmxfld, FLin(i) + 1, SCol(i) + 1, boxfg, &
-                        & CUrsel(OPset(i)), OPsval, ZMntx1(SCol(i), FLin(i)))
+                        CUrsel(OPset(i)), OPsval, ZMntx1(SCol(i), FLin(i)))
                   IF (NUmhid > 0) THEN
                      !                    check hidden field information
                      itog = 0
                      CALL zhidfd(NUmhid, HIdtfl, HIdval, HIdfld, HIdbox, lmxscb, lmxfld, ZMntxt, &
-                           & OPbox, itog, i, HIdflg)
+                           OPbox, itog, i, HIdflg)
                   END IF
                END IF
             END DO
             !           now turn on the field the user selected
             lset = OPset(CFld)
             CALL zopon(lset, OPstno(CFld), OPmxsl, lmxfld, FLin(CFld) + 1, SCol(CFld) + 1, boxfg, &
-                  & CUrsel(lset), OPsval, ZMntx1(SCol(CFld), FLin(CFld)))
+                  CUrsel(lset), OPsval, ZMntx1(SCol(CFld), FLin(CFld)))
             !           current number selected will always be 1
             CUrsel(lset) = 1
             IF (NUmhid > 0) THEN
                !              check hidden field information
                itog = 1
                CALL zhidfd(NUmhid, HIdtfl, HIdval, HIdfld, HIdbox, lmxscb, lmxfld, ZMntxt, OPbox, &
-                     & itog, CFld, HIdflg)
+                     itog, CFld, HIdflg)
             END IF
             !           need to highlight current field
             CALL zwrvdr(ZMntx1(SCol(CFld), FLin(CFld)), FLin(CFld) + 1, SCol(CFld) + 1)
@@ -1114,13 +1176,13 @@ SUBROUTINE zopfld(Group, Code, Iret)
             ELSE IF (CUrsel(OPset(CFld)) < OPmxsl(OPset(CFld))) THEN
                !              ok to toggle on
                CALL zopon(OPset(CFld), OPstno(CFld), OPmxsl, lmxfld, FLin(CFld) + 1, &
-                     & SCol(CFld) + 1, boxfg, CUrsel(OPset(CFld)), OPsval, &
-                     & ZMntx1(SCol(CFld), FLin(CFld)))
+                     SCol(CFld) + 1, boxfg, CUrsel(OPset(CFld)), OPsval, &
+                     ZMntx1(SCol(CFld), FLin(CFld)))
                IF (NUmhid > 0) THEN
                   !                 field toggled, check hidden field information
                   itog = 1
                   CALL zhidfd(NUmhid, HIdtfl, HIdval, HIdfld, HIdbox, lmxscb, lmxfld, ZMntxt, &
-                        & OPbox, itog, CFld, HIdflg)
+                        OPbox, itog, CFld, HIdflg)
                END IF
             ELSE
                !              no more room to toggle on, show in instruction window
@@ -1136,7 +1198,7 @@ SUBROUTINE zopfld(Group, Code, Iret)
          IF (OPset(CFld) > 0) THEN
             !           start by toggling off current field
             CALL zopoff(OPset(CFld), OPstno(CFld), OPmxsl, lmxfld, FLin(CFld) + 1, SCol(CFld) + 1, &
-                  & boxfg, CUrsel(OPset(CFld)), OPsval, ZMntx1(SCol(CFld), FLin(CFld)))
+                  boxfg, CUrsel(OPset(CFld)), OPsval, ZMntx1(SCol(CFld), FLin(CFld)))
          ELSE
             !           All field, just turn off on screen
             ZMntx1(SCol(CFld), FLin(CFld)) = " "
@@ -1147,7 +1209,7 @@ SUBROUTINE zopfld(Group, Code, Iret)
             !           field toggled, check hidden field information
             itog = 0
             CALL zhidfd(NUmhid, HIdtfl, HIdval, HIdfld, HIdbox, lmxscb, lmxfld, ZMntxt, OPbox, &
-                  & itog, CFld, HIdflg)
+                  itog, CFld, HIdflg)
          END IF
          !        any conditionals for this field being off
          CALL wopwds(OPonof(CFld), onptr, oncnt, offptr, offcnt)
@@ -1179,8 +1241,8 @@ SUBROUTINE zopfld(Group, Code, Iret)
                   IF (lset > 0) THEN
                      !                    valid set, toggle off and make adjustments for set
                      CALL zopoff(lset, OPstno(lfld), OPmxsl, lmxfld, FLin(lfld) + 1, &
-                           & SCol(lfld) + 1, boxfg, CUrsel(lset), OPsval, &
-                           & ZMntx1(SCol(lfld), FLin(lfld)))
+                           SCol(lfld) + 1, boxfg, CUrsel(lset), OPsval, &
+                           ZMntx1(SCol(lfld), FLin(lfld)))
                   ELSE
                      !                    All field, just toggle it off
                      ZMntx1(SCol(lfld), FLin(lfld)) = " "
@@ -1199,7 +1261,7 @@ SUBROUTINE zopfld(Group, Code, Iret)
                         !                       valid set, toggle on and make adjustments for set
                         CALL zopon(lset, OPstno(lfld), OPmxsl, lmxfld, FLin(lfld) + 1, SCol(lfld) +&
                               1,&
-                              & boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), FLin(lfld)))
+                              boxfg, CUrsel(lset), OPsval, ZMntx1(SCol(lfld), FLin(lfld)))
                      ELSE
                         !                       All field, just toggle it on
                         ZMntx1(SCol(lfld), FLin(lfld)) = "X"
@@ -1221,14 +1283,14 @@ SUBROUTINE zopfld(Group, Code, Iret)
                END IF
                !               field toggled, check hidden field information
                IF (NUmhid > 0 .AND. itog >= 0) CALL zhidfd(NUmhid, HIdtfl, HIdval, HIdfld, HIdbox, &
-                     & lmxscb, lmxfld, ZMntxt, OPbox, itog, lfld, HIdflg)
+                     lmxscb, lmxfld, ZMntxt, OPbox, itog, lfld, HIdflg)
             END DO
          END IF
       END IF
       !     make character event callback
       CALL zcbchr(CBchid, CFld, ZErr)
    ELSE IF ((Group == 2 .AND. (Code == 9 .OR. Code == 13)) .OR. &
-            & (Group == 3 .AND. (Code >= 1 .AND. Code <= 4)) .OR. (Group == 7)) THEN
+            (Group == 3 .AND. (Code >= 1 .AND. Code <= 4)) .OR. (Group == 7)) THEN
       !     carriage return or arrow keys or mouse, change fields
       IF (Group == 7) THEN
          !        mouse movement - what is new field
@@ -1251,7 +1313,7 @@ SUBROUTINE zopfld(Group, Code, Iret)
          !           moved out of this field, but box next to it needs highlighting
          IF (OPbox(lfld) > 0) CALL zwrvdr(ZMntx1(SCol(lfld), FLin(lfld)), FLin(lfld) + 1, SCol(lfld&
                ) &
-               & + 1)
+               + 1)
          !        make field exit event callback
          CALL zcbfld(CBflid, lfld, ZErr)
       END IF
@@ -1460,7 +1522,7 @@ END SUBROUTINE zopon
 
 
 SUBROUTINE zhidfd(Numhid, Hidtfl, Hidval, Hidfld, Hidbox, Lmxscb, Lmxfld, Zmntxt, Opbox, Itog, &
-      & Lfld, Hidflg)
+      Lfld, Hidflg)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1699,8 +1761,19 @@ END SUBROUTINE q1edit
 
 
 SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         apos, &
+         flin, &
+         fdval, &
+         zfilun, &
+         ftyp, &
+         fdfmt
+   USE hspf_zcntrl_state, ONLY: mxrsln, &
+         zmntxt, &
+         rspstr, &
+         zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1735,7 +1808,7 @@ SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
    CHARACTER(64) :: fname, wrkdir
    CHARACTER(120) :: fsptxt
    INTEGER :: i, ifl, ilen, imatch, ios, ipos, irecl, j, lopen, namlen, nfiles, nfld, olen, &
-         & retcod, sgrp, wdmflg, wndid
+         retcod, sgrp, wdmflg, wndid
    INTEGER, DIMENSION(3) :: ioerr
    LOGICAL :: lexist
    CHARACTER(80) :: names
@@ -1754,7 +1827,7 @@ SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
 
    !  + + + EXTERNALS + + +
    EXTERNAL carvar, ckfspc, fspars, getfun, ioeset, qfclos, qfdprs, qupcas, wdbopn, wdflcl, &
-         & wmspis, zwrtb3
+         wmspis, zwrtb3
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -1868,7 +1941,7 @@ SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
                END IF
             ELSE
                OPEN(UNIT = ifl, FILE=fname, ACCESS=cacces, STATUS=cstat, RECL=irecl, FORM=cform, &
-                     & IOSTAT=ios)
+                     IOSTAT=ios)
             END IF
             !           open for sequential files
          ELSE IF (cstat == "SCRATCH") THEN
@@ -1906,12 +1979,12 @@ SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
                ELSE IF (FTyp(nfld) == "C") THEN
                   !                 character type field, check response value
                   IF (index(ZMntxt(FLin(nfld))(SCol(nfld):SCol(nfld) + &
-                        & FLen(nfld) - 1), chovwr) > 0) THEN
+                        FLen(nfld) - 1), chovwr) > 0) THEN
                      !                    user wants to overwrite file, ok to open
                      Ierr = 0
                      cstat = "OLD"
                   ELSE IF (index(ZMntxt(FLin(nfld))(SCol(nfld):SCol(nfld) + &
-                           & FLen(nfld) - 1), chapnd) > 0) THEN
+                           FLen(nfld) - 1), chapnd) > 0) THEN
                      !                    user wants to append to file, ok to open
                      Ierr = 0
                      cstat = "OLD"
@@ -1931,10 +2004,10 @@ SUBROUTINE zfilvf(Ffld, Iopen, String, Ierr)
                      !                    try opening file with overwrite or append specs
                   ELSE IF (cacces == "DIRECT    ") THEN
                      OPEN(UNIT = ifl, FILE=fname, ACCESS=cacces, STATUS=cstat, RECL=irecl, &
-                           & FORM=cform, IOSTAT=ios)
+                           FORM=cform, IOSTAT=ios)
                   ELSE
                      OPEN(UNIT = ifl, FILE=fname, ACCESS=cacces, STATUS=cstat, FORM=cform, &
-                           & IOSTAT=ios)
+                           IOSTAT=ios)
                   END IF
                   IF (ios/=0) THEN
                      !                    some other problem

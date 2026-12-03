@@ -1,6 +1,10 @@
 SUBROUTINE zcatit(Ifltab, Iunit, Lselca, Lcdcat, Cinstr, Lerr)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssca_state
+   USE hec_zdssca_state, ONLY: lextnd, &
+         lsort, &
+         iorder, &
+         maxprt, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -120,8 +124,8 @@ SUBROUTINE zcatit(Ifltab, Iunit, Lselca, Lcdcat, Cinstr, Lerr)
       WRITE(Iunit, 99009, ERR=200)
       99009 FORMAT(/, t3, "Ref.", t28, "Last Written", /, t2, "Number", t11, "Tag", t19, &
             "Program", &
-            & t29, "Date", t35, "Time", t41, "Type", t46, "Vers", t51, "Data", t63, &
-            &"Record Pathname", /)
+            t29, "Date", t35, "Time", t41, "Type", t46, "Vers", t51, "Data", t63, &
+            "Record Pathname", /)
    ELSE
       WRITE(Iunit, 99010, ERR=200)
       99010 FORMAT(/, t3, "Ref.", /, t2, "Number", t11, "Tag", t25, "Record Pathname", /)

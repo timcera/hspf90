@@ -113,14 +113,10 @@ SUBROUTINE putosv(Keyst, Keynd, Maxosv, Osv)
 
 END SUBROUTINE putosv
 
-
 ! SUBROUTINE gtosvi is unused by hspf90 and was moved to 'unused_by_hspf90/HIOOSV.F90'
-
 
 ! SUBROUTINE ptosvi is unused by hspf90 and was moved to 'unused_by_hspf90/HIOOSV.F90'
 
-
 ! SUBROUTINE gtosvr is unused by hspf90 and was moved to 'unused_by_hspf90/HIOOSV.F90'
-
 
 ! SUBROUTINE ptosvr is unused by hspf90 and was moved to 'unused_by_hspf90/HIOOSV.F90'

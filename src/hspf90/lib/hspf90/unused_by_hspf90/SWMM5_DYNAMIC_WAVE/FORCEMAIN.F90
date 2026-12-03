@@ -167,7 +167,7 @@ CONTAINS ! Kinematic viscosity of water
       SELECT CASE (FOrcemaineqn)
       CASE (H_W)
          forcemain_getfricslope = REAL( &
-               & ARrlink(J)%xsect%sbot * (V**0.852) / (Hrad**1.1667), KIND=KIND(&
+               ARrlink(J)%xsect%sbot * (V**0.852) / (Hrad**1.1667), KIND=KIND(&
                forcemain_getfricslope))!(5.0.012 - LR)
          RETURN
       CASE (D_W)

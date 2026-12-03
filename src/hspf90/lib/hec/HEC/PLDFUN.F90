@@ -1,8 +1,15 @@
 SUBROUTINE pldfun(Istat)
-   USE hec_pnums_state
-   USE hec_pfiles_state
-   USE hec_pint_state
-   USE hec_pchar_state
+   USE hec_pnums_state, ONLY: idsp
+   USE hec_pfiles_state, ONLY: cfunfl, &
+         ifun
+   USE hec_pint_state, ONLY: nkey, &
+         ikey
+   USE hec_pchar_state, ONLY: ifunln, &
+         maxfun, &
+         cline, &
+         cfunct, &
+         ckey, &
+         cspl
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -141,7 +148,7 @@ SUBROUTINE pldfun(Istat)
          IF (IKey(iloop) > IFUNLN) THEN
             WRITE(IDsp, 99007) CKey(iloop), IFUNLN
             99007 FORMAT(" FUNCTION DEFINITION FOR ", a, " MUST NOT BE GREATER THAN", i3, &
-                  & " CHARACTERS")
+                  " CHARACTERS")
             iloop = iloop - 1
          END IF
          IF (iloop >= MAXFUN) THEN

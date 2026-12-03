@@ -1,10 +1,17 @@
 SUBROUTINE pedit
    USE hec_macro_state, ONLY: NEwind
-   USE hec_pint_state
-   USE hec_pchar_state
-   USE hec_pfiles_state
-   USE hec_pnames_state
-   USE hec_pnums_state
+   USE hec_pint_state, ONLY: npromt, &
+         imxmcp
+   USE hec_pchar_state, ONLY: imxmcp, &
+         c133, &
+         clbufm, &
+         cline, &
+         cpromt
+   USE hec_pfiles_state, ONLY: isct, &
+         imac
+   USE hec_pnames_state, ONLY: cnamac
+   USE hec_pnums_state, ONLY: iin, &
+         idsp
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations

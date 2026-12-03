@@ -208,7 +208,7 @@ SUBROUTINE qrescx(Umesfl, Sclu, Sgrp, Inum, Rnum, Cnum, Nrow, Scnfg, Ival, Rval,
    dnum = 1
 
    CALL qrescr(Umesfl, Sclu, Sgrp, Inum, Rnum, dnum, Cnum, Nrow, Scnfg, Ival, Rval, dval, Cval, &
-         & Tbuff)
+         Tbuff)
 
 END SUBROUTINE qrescx
 
@@ -217,7 +217,7 @@ END SUBROUTINE qrescx
 
 
 SUBROUTINE qrescr(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival, Rval, Dval, Cval, &
-      & Tbuff)
+      Tbuff)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -291,16 +291,29 @@ SUBROUTINE qrescr(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Ival,
 
    tlen = 80
    CALL qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, tlen, Ival, Rval, Dval, &
-         & Cval, Tbuff)
+         Cval, Tbuff)
 
 END SUBROUTINE qrescr
 
 
 SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen, Ival, Rval, Dval, &
-      & Cval, Tbuff)
+      Cval, Tbuff)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         crow, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         ccnt, &
+         apos, &
+         flin, &
+         fdval, &
+         ftc, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: mxrsln, &
+         rspstr, &
+         zmntx1, &
+         zmnnli
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -366,7 +379,7 @@ SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen,
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: class, errflg, i, i1, i78, ilin, ind, ipos, iret, j, k, l, lmxrsl, lrow, lsclu, &
-         & lsgrp, nlin, sglchr
+         lsgrp, nlin, sglchr
    INTEGER, DIMENSION(MXFLD) :: lcol, llin
 
    !  + + + FUNCTIONS + + +
@@ -411,12 +424,12 @@ SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen,
 
          !           put TBUFF values in data arrays
          IF (lenstr(Tlen, Tbuff(1, 1)) > 0) CALL zfilvl(class, Nrow, Tlen, Tbuff, Nrow, Inum, Rnum,&
-               & Dnum, Cnum, NFlds, lcol, FLen, llin, FTyp, FDval, CCnt, lmxrsl, RSpstr, APos, Ival&
+               Dnum, Cnum, NFlds, lcol, FLen, llin, FTyp, FDval, CCnt, lmxrsl, RSpstr, APos, Ival&
                , &
-               & Rval, Dval, Cval)
+               Rval, Dval, Cval)
          !        put data arrays in screen text
          CALL zflout(class, Inum, Rnum, Dnum, Cnum, Nrow, Tlen, NFlds, Tbuff, lcol, Ival, Rval, &
-               & Dval, Cval)
+               Dval, Cval)
          IF (class == 1) THEN
             !           PRM1 type screen
             CALL zedt0m(sglchr, iret)
@@ -430,8 +443,8 @@ SUBROUTINE qrescz(Umesfl, Sclu, Sgrp, Inum, Rnum, Dnum, Cnum, Nrow, Scnfg, Tlen,
          END IF
          IF (iret/=-1) THEN
             CALL zfilvl(class, nlin, i78, ZMntx1(1, ilin), Nrow, Inum, Rnum, Dnum, Cnum, NFlds, &
-                  & SCol, FLen, FLin, FTyp, FDval, CCnt, lmxrsl, RSpstr, APos, Ival, Rval, &
-                  & Dval, Cval)
+                  SCol, FLen, FLin, FTyp, FDval, CCnt, lmxrsl, RSpstr, APos, Ival, Rval, &
+                  Dval, Cval)
             DO i = 1, NFlds
                !              put values back in TBUFF
                j = SCol(i)
@@ -516,7 +529,9 @@ END SUBROUTINE colini
 
 
 SUBROUTINE qscsti(Inum, Ipos, Uimin, Uimax, Uidef)
-   USE hspf_screen_field_state
+   USE hspf_screen_field_state, ONLY: imin, &
+         imax, &
+         idef
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -571,7 +586,9 @@ END SUBROUTINE qscsti
 
 
 SUBROUTINE qscstr(Rnum, Rpos, Urmin, Urmax, Urdef)
-   USE hspf_screen_field_state
+   USE hspf_screen_field_state, ONLY: rmin, &
+         rmax, &
+         rdef
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -627,7 +644,9 @@ END SUBROUTINE qscstr
 
 SUBROUTINE qscstd(Dnum, Dpos, Udmin, Udmax, Uddef)
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
-   USE hspf_screen_field_state
+   USE hspf_screen_field_state, ONLY: dmin, &
+         dmax, &
+         ddef
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -682,7 +701,7 @@ END SUBROUTINE qscstd
 
 
 SUBROUTINE qscstc(Cnum, Cpos, Ucdef)
-   USE hspf_screen_field_state
+   USE hspf_screen_field_state, ONLY: cdef
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -733,8 +752,11 @@ END SUBROUTINE qscstc
 
 
 SUBROUTINE qscstv(Nmflds, Fpos, Vlinfg, Uccnt, Ustrln, Urspln, Urspst)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: nflds, &
+         ccnt, &
+         fdval, &
+         fdinv
+   USE hspf_zcntrl_state, ONLY: rspstr
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

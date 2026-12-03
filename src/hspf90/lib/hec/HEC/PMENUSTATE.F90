@@ -1,5 +1,6 @@
 MODULE hec_pmenu_state
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    ! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
    !     PARAMETER (KMENU=300)
@@ -14,4 +15,6 @@ MODULE hec_pmenu_state
    !     CHARACTER*8 CLNAME
 
    ! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+   PUBLIC :: &
+         ldpmen, lrgmen
 END MODULE hec_pmenu_state

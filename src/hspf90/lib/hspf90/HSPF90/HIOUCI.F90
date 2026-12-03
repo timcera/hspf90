@@ -1,8 +1,9 @@
 ! SUBROUTINE deluci is unused by hspf90 and was moved to 'unused_by_hspf90/HIOUCI.F90'
 
-
 SUBROUTINE dmpkey
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: nukwd, &
+         ukwdfp, &
+         ukwptn
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -52,7 +53,7 @@ END SUBROUTINE dmpkey
 
 
 SUBROUTINE dumper(Keyst, Keynd, Messu)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: umsgfl
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -123,7 +124,7 @@ END SUBROUTINE dumper
 
 
 SUBROUTINE getend(Cend)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: uend
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -159,7 +160,9 @@ END SUBROUTINE getend
 
 
 SUBROUTINE getknm(Ktyp, Krpt, Kname)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: ukwd, &
+         nukwd, &
+         ukwdty
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -218,7 +221,13 @@ END SUBROUTINE getknm
 
 
 SUBROUTINE getse(Itype, Irpt, Srec, Erec)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: nukwd, &
+         ukwdty, &
+         ukwdfp, &
+         ukwdct, &
+         ukwsrc, &
+         ukwerc, &
+         ukwptn
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -355,7 +364,9 @@ END SUBROUTINE getuci
 
 
 SUBROUTINE getuciex(Ltyprc, Nrec, Ucibuf, Retcod)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: ucim, &
+         typrec, &
+         nxtrec
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -431,7 +442,7 @@ END SUBROUTINE getuciex
 
 
 SUBROUTINE getind(Nrec, Indent)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: ucindt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -475,7 +486,17 @@ END SUBROUTINE getind
 
 
 SUBROUTINE iniuci(Msgfl, Messu, Cend)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: mxuci, &
+         ucim, &
+         uend, &
+         umsgfl, &
+         umessu, &
+         uoutlv, &
+         frerec, &
+         typrec, &
+         nxtrec, &
+         prerec, &
+         ucindt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -552,7 +573,8 @@ END SUBROUTINE iniuci
 
 
 SUBROUTINE inikey
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: nukwd, &
+         nukwlc
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -588,7 +610,9 @@ END SUBROUTINE inikey
 
 
 SUBROUTINE keyuci(Nkwd, Lkwd, Pkwd, Ikwd, Irpt, Kwdlib, Kwddim, Kwdtyp, Ecnt, Kcnt)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: umsgfl, &
+         umessu, &
+         uoutlv
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -618,7 +642,7 @@ SUBROUTINE keyuci(Nkwd, Lkwd, Pkwd, Ikwd, Irpt, Kwdlib, Kwddim, Kwdtyp, Ecnt, Kc
    CHARACTER(1), DIMENSION(4) :: cend1
    CHARACTER(1), DIMENSION(12) :: ckey, cout
    INTEGER :: endflg, erec, i, i0, i1, i4, kwdno, lmov, lout, lpos, nrec, opnkwd, opnrec, retcod, &
-         & rpos, sclu, sgrp
+         rpos, sclu, sgrp
    CHARACTER(1), DIMENSION(20) :: txt1
    CHARACTER(80) :: ucibuf
 
@@ -786,7 +810,16 @@ END SUBROUTINE keyuci
 
 
 SUBROUTINE putkwd(Kwddim, Kwdtyp, Knam1, Srec, Erec, Retcod)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: ukwd, &
+         typrec, &
+         nukwd, &
+         nukwlc, &
+         ukwdty, &
+         ukwdfp, &
+         ukwdct, &
+         ukwsrc, &
+         ukwerc, &
+         ukwptn
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -894,7 +927,7 @@ END SUBROUTINE putkwd
 
 
 SUBROUTINE putolv(Outlev)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: uoutlv
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -933,7 +966,12 @@ END SUBROUTINE putolv
 
 
 SUBROUTINE putucx(Ucibuf, Ltyprc, Lprerc, Indent)
-   USE hspf_uci_state
+   USE hspf_uci_state, ONLY: ucim, &
+         frerec, &
+         typrec, &
+         nxtrec, &
+         prerec, &
+         ucindt
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1033,7 +1071,7 @@ SUBROUTINE uciinp(Usrfl, Msgfl, Messu)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: blnkfg, cmtfg, donefg, globfg, i, i132, i3, indent, len, nummov, prerec, spacfg, &
-         & start, str, typrec
+         start, str, typrec
    CHARACTER(4) :: cend
    CHARACTER(256) :: fname
    CHARACTER(1), DIMENSION(3) :: stars

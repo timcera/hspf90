@@ -1,6 +1,6 @@
 SUBROUTINE zgetrw(Iadd, Irec, Iwrd)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
+   USE hec_zdsskz_state, ONLY: nbsize
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

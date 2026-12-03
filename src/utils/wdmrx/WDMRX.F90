@@ -26,9 +26,9 @@ PROGRAM wdmrx
 
       !     + + + OUTPUT FORMATS + + +
       99001 FORMAT(" Select a processing option:", /, "   0 - done", /, &
-            &"   1 - general: check of pointers", /, &
+            "   1 - general: check of pointers", /, &
             "   2 - patch 1: required if n-day option ", &
-            &"in swstat version 3.2 was used.")
+            "in swstat version 3.2 was used.")
       READ(*, *) option
       IF (option == 1) THEN
          !         basic check of pointers and version of wdm file
@@ -83,8 +83,8 @@ SUBROUTINE basic
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: addfre, cdsn, chflg, clen, cnow, crec, dnow, dof, donfre, dpos, dpt, drc, ecnt, &
-         & frerec, i, j, k, l, lstfre, m, maxrec, miscnt, outlev, pdat, pdatv, pdp, poff, prec, &
-         & psa, psastr, pup, recid, recrdl, revfg, sacnt, updflg, wdmfl, wdmsfl, wrtflg
+         frerec, i, j, k, l, lstfre, m, maxrec, miscnt, outlev, pdat, pdatv, pdp, poff, prec, &
+         psa, psastr, pup, recid, recrdl, revfg, sacnt, updflg, wdmfl, wdmsfl, wrtflg
    CHARACTER(1) :: ans
    CHARACTER(6) :: atname
    INTEGER, ALLOCATABLE, DIMENSION(:) :: cbuf
@@ -105,7 +105,7 @@ SUBROUTINE basic
 
    !  + + + DATA INITIALIZATIONS + + +
    DATA dtype/"TIMESERIES", "TABLE", "SCHEMATIC", "PROJECT", "VECTOR", "RASTER", "SPACE-TIME", &
-         &"ATTRIBUTE", "MESSAGE"/
+         "ATTRIBUTE", "MESSAGE"/
    DATA clev/"FILE", "DATASET", "GROUP", "BLOCK"/
    DATA copt/"NO", "YES"/
 
@@ -146,8 +146,7 @@ SUBROUTINE basic
    300 CLOSE(wdmsfl, STATUS="DELETE")
 
    OPEN(UNIT = wdmfl, FILE=fname, ACCESS="DIRECT", STATUS="OLD", RECL=recrdl, FORM= &
-         "UNFORMATTED", &
-         & ERR=500)
+         "UNFORMATTED", ERR=500)
 
    OPEN(UNIT = 10, FILE="DUMP.OUT")
 
@@ -296,7 +295,7 @@ SUBROUTINE basic
                Loop_3_1: DO
                   revfg = 0
                   CALL chain(wdmfl, dbuf(j), chflg, maxrec, cdsn, updflg, PCHNLN, userec, cbuf, &
-                        & clen)
+                        clen)
                   IF (outlev >= 1) THEN
                      IF (wrtflg == 0) THEN
                         !                   header for dataset
@@ -366,7 +365,7 @@ SUBROUTINE basic
                               m = ibuf(l + 1)
                               WRITE(10, 99028) atname, rbuf(m)
                               99028 FORMAT("                   NAME: ", 4X, a6, /, &
-                                    &"                  VALUE: ", f10.2)
+                                    "                  VALUE: ", f10.2)
                            ELSE IF (ibuf(l) == 33) THEN
                               atname = "TSSTEP"
                               m = ibuf(l + 1)
@@ -434,7 +433,7 @@ SUBROUTINE basic
                         99031 FORMAT("         CHECKING TIMSERIES GROUPS")
                      END IF
                      CALL chktim(wdmfl, clen, cbuf, pdat, pdatv, cdsn, outlev, prec, poff, ibuf, &
-                           & revfg)
+                           revfg)
                   ELSE IF (ibuf(6) == 2) THEN
                      !                 table dataset
                      dcnt(2) = dcnt(2) + 1
@@ -457,7 +456,7 @@ SUBROUTINE basic
                         99033 FORMAT("         CHECKING VECTOR GROUPS")
                      END IF
                      CALL chkvec(wdmfl, clen, cbuf, pdat, pdatv, cdsn, outlev, prec, poff, ibuf, &
-                           & revfg)
+                           revfg)
                   ELSE IF (ibuf(6) == 6) THEN
                      !                 rastor dataset
                      dcnt(6) = dcnt(6) + 1
@@ -478,7 +477,7 @@ SUBROUTINE basic
                         99035 FORMAT("         CHECKING ATTRIBUTE GROUPS")
                      END IF
                      CALL chkatr(wdmfl, clen, cbuf, pdat, pdatv, cdsn, outlev, prec, poff, ibuf, &
-                           & revfg)
+                           revfg)
                   ELSE IF (ibuf(6) == 9) THEN
                      dcnt(9) = dcnt(9) + 1
                      !                 message dataset, check cluster
@@ -487,7 +486,7 @@ SUBROUTINE basic
                         99036 FORMAT("         CHECKING MESSAGE GROUPS")
                      END IF
                      CALL chkmes(wdmfl, clen, cbuf, pdat, pdatv, cdsn, outlev, prec, poff, ibuf, &
-                           & revfg)
+                           revfg)
                   END IF
 
                   IF (revfg/=0) THEN
@@ -614,9 +613,9 @@ SUBROUTINE basic
    STOP
    99003 FORMAT(" WDM FILE: ", a64, /, "   MAXREC      :", i8, /, "   FREREC      :", i8, /)
    99005 FORMAT(" COUNT OF DATASETS BY TYPE", /, "   1-TIMESERIES:", i8, /, "   2-TABLE     :", i8,&
-         & /, "   3-SCHEMATIC :", i8, /, "   4-PROJECT   :", i8, /, "   5-VECTOR    :", i8, /, &
-         &"   6-RASTOR    :", i8, /, "   7-SPACE-TIME:", i8, /, "   8-ATTRIBUTE :", i8, /, &
-         &"   9-MESSAGE   :", i8, /)
+         /, "   3-SCHEMATIC :", i8, /, "   4-PROJECT   :", i8, /, "   5-VECTOR    :", i8, /, &
+         "   6-RASTOR    :", i8, /, "   7-SPACE-TIME:", i8, /, "   8-ATTRIBUTE :", i8, /, &
+         "   9-MESSAGE   :", i8, /)
    99007 FORMAT(" ATTRIBUTE 443/444 FIXED FLAG IS ", i8, /)
    99008 FORMAT(/, " LOOKING FOR DIRECTORY RECORDS")
    99009 FORMAT(/, " CHAIN OF ", a10, " DATASETS:", 8I8)
@@ -629,10 +628,9 @@ SUBROUTINE basic
    99016 FORMAT(/, " DSN: ", i8, "    TYPE: ", i1, "-", a10, "     LENGTH:", i8)
    99017 FORMAT(/, " **** PROBLEM ****  EXPECTING DSN:", i8, " FOUND:", i8)
    99018 FORMAT(/, " ***** BIG PROBLEM *****  READ ERROR FROM WDM ON REC:", i8, &
-         &" FOR LABEL OF DSN: ", i8)
+         " FOR LABEL OF DSN: ", i8)
    99019 FORMAT(/, " ***** BIG PROBLEM *****  READ ERROR FROM WDM ON REC:", i8, &
-         " FOR DIRECTORY:", &
-         & i8)
+         " FOR DIRECTORY:", i8)
    99026 FORMAT("                   NAME: ", 4X, a6, /, "                  VALUE: ", 20A4)
    99027 FORMAT("                   NAME: ", 4X, a6, /, "                  VALUE: ", i10)
    99029 FORMAT(" **** PROBLEM **** REC OUT OF CHAIN:", i8, " PB,PF,SB,SF: ", 4I8)
@@ -799,7 +797,7 @@ SUBROUTINE chktim(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: ccmp, cnov, cqua, ctst, ctun, donfg, grpcnt, i, j, k, l, matrec, nskp, poff, pos, &
-         & prec, psa, saind, tgroup, tstep
+         prec, psa, saind, tgroup, tstep
    INTEGER, DIMENSION(6) :: cdat, gdat, ndat, sdat, tdat
    INTEGER, DIMENSION(512) :: tbuf
 
@@ -937,8 +935,7 @@ SUBROUTINE chktim(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
                IF (Outlev >= 3) THEN
                   WRITE(10, 99009) prec, poff, cnov, ctst, ctun, ccmp, cqua, nskp, sdat
                   99009 FORMAT(12X, " BLOCK REC :", i8, " OFF:", i4, " NOV:", i6, " TST:", i4, &
-                        " TUN:", &
-                        & i4, " CMP:", i2, " QUA:", i3, " NSKP:", i6, " DAT:", i5, 5I3)
+                        " TUN:", i4, " CMP:", i2, " QUA:", i3, " NSKP:", i6, " DAT:", i5, 5I3)
                END IF
                !               update current date
                CALL copyi(6, cdat, sdat)
@@ -991,7 +988,7 @@ SUBROUTINE chktim(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
    !     + + + OUTPUT FORMATS + + +
    99001 FORMAT(" **** PROBLEM **** GRP STR REC NOT IN CHN :", 6I8)
    99004 FORMAT(" **** PROBLEM **** NO DATE MATCH, DIR DATE:", i8, 5I3, /, "         GRP:", i6, &
-         &"               DAT DATE:", i8, 5I3)
+         "               DAT DATE:", i8, 5I3)
    99005 FORMAT(" **** PROBLEM **** REC,OFFSET,SKIP:", 3I10)
    99006 FORMAT(" #### ATTEMPT TO INCLUDE GRP STR IN CHN ####", i8)
    99012 FORMAT(" *    NOTICE     * DATA ENDS AT:", 2I8, " EXPECTED:", 2I8)
@@ -1089,10 +1086,9 @@ SUBROUTINE chktab(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Outlev, Ibuf, Revfg)
             END IF
          ELSE IF (Outlev >= 2) THEN
             WRITE(10, 99003) i, prec, poff, mtbnam, mfid, tgrp, tqnu, tind, trow, tspa, aspa
-            99003 FORMAT(8X, " GROUP #:", i8, " IS AT", 2I6, " NAME: ", a16, /, 12X, "MFID:  ", 2A1&
-                  , &
-                  &" TGRP:", i4, " TQNU:", i4, /, 12X, "TIND:", i4, " TROW:", i4, " TSPA:", i4, &
-                  &" ASPA:", i4)
+            99003 FORMAT(8X, " GROUP #:", i8, " IS AT", 2I6, " NAME: ", a16, /, 12X, "MFID:  ", &
+                  2A1, " TGRP:", i4, " TQNU:", i4, /, 12X, "TIND:", i4, " TROW:", i4, " TSPA:", &
+                  i4, " ASPA:", i4)
          END IF
       END IF
       IF (Revfg/=0 .OR. k >= Pdatv - 2) EXIT Loop_1_1
@@ -1233,8 +1229,7 @@ SUBROUTINE chkmes(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
             IF (Outlev >= 3) THEN
                WRITE(10, 99007) prec, poff, class, id, order, ilen, l
                99007 FORMAT(12X, " BLOCK REC:", i8, " OFF:", i4, " CLASS:", i3, " ID:", i3, &
-                     " ORDER:", &
-                     & i3, " BLEN:", i5, " WLEN:", i5)
+                     " ORDER:", i3, " BLEN:", i5, " WLEN:", i5)
             END IF
             ilen = l
          ELSE
@@ -1379,8 +1374,7 @@ SUBROUTINE chkvec(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
             IF (Outlev >= 3) THEN
                WRITE(10, 99005) prec, poff, lid, idum, ival, ilen
                99005 FORMAT(12X, " BLOCK REC :", i8, " OFF:", i4, " LID:", i8, " IDUM:", i8, &
-                     " IVAL:", &
-                     & i6, " ILEN:", i6)
+                     " IVAL:", i6, " ILEN:", i6)
             END IF
          ELSE
             !               all done
@@ -1508,7 +1502,7 @@ SUBROUTINE chkspt(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Outlev, Ibuf, Revfg)
    99001 FORMAT(" **** PROBLEM **** GRP STR REC NOT IN CHN :", 3I8, 1X, 9I8)
    99002 FORMAT(" #### ATTEMPT TO INCLUDE GRP STR IN CHN ####", i8)
    99003 FORMAT(8X, " GROUP #:", i8, " IS AT", 2I8, " START:", i5, 5I3, " GTUN:", i5, " GTST:", i5,&
-         &" GNOV:", i5)
+         " GNOV:", i5)
 
 END SUBROUTINE chkspt
 
@@ -1616,8 +1610,7 @@ SUBROUTINE chkatr(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
          IF (Outlev >= 2) THEN
             WRITE(10, 99003) i, prec, poff, atnam, aind, attyp, atlen, atuse, atupd
             99003 FORMAT(8X, " GROUP #:", i8, " IS AT", 2I8, " NAME: ", a6, " INDEX:", i5, &
-                  " TYPE:", &
-                  & i2, " LEN:", i3, " USWD:", 10I1, " UPDATE:", i3)
+                  " TYPE:", i2, " LEN:", i3, " USWD:", 10I1, " UPDATE:", i3)
          END IF
          !           check blocks
          ilen = -1
@@ -1642,8 +1635,7 @@ SUBROUTINE chkatr(Wdmfl, Clen, Cbuf, Pdat, Pdatv, Cdsn, Outlev, Frec, Foff, Ibuf
             IF (Outlev >= 3) THEN
                WRITE(10, 99005) prec, poff, id, ilen, l
                99005 FORMAT(12X, " BLOCK REC:", i8, " OFF:", i4, " ID:", i3, " BLEN:", i5, &
-                     " WLEN:", &
-                     & i5)
+                     " WLEN:", i5)
             END IF
             ilen = l
          ELSE

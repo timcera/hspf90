@@ -57,7 +57,7 @@ SUBROUTINE zread(Ifltab, Cpath, Npath, Ihead, Nhead, Idata, Ndata, Iplan, Lfound
 
    CALL chrlnb(Cpath(1:Npath), np)
    CALL zreadx(Ifltab, Cpath(1:np), iihead, 2, nihead, Ihead, 0, i, Ihead, 0, jh, Idata, 0, jd, 0, &
-         & Lfound)
+         Lfound)
 
    IF (Lfound) THEN
 

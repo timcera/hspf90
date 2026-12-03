@@ -59,7 +59,7 @@ SUBROUTINE zopnca(Cdssfi, Icunit, Lgenca, Lopnca, Lcatca, Icdunt, Lgencd, Lopncd
       99001 FORMAT(t6, "-----DSS---Debug:  Enter ZOPNCA;  DSS File: ", a, /, t17, &
             "Catalog Unit:", &
             i4, &
-            &" Condensed Unit:", i4, /, t17, "Gen Catalog :", l4, " Gen Condensed: ", l4)
+            " Condensed Unit:", i4, /, t17, "Gen Catalog :", l4, " Gen Condensed: ", l4)
    END IF
 
    IF (Lopnca) THEN
@@ -132,7 +132,7 @@ SUBROUTINE zopnca(Cdssfi, Icunit, Lgenca, Lopnca, Lcatca, Icdunt, Lgencd, Lopncd
                   IF (MLevel >= 1) WRITE(MUnit, 99003) catfil(1:ilast), ccond(1:ncond), ierr
                   99003 FORMAT(/, " **** ZOPNCA - ERROR:  Unable to Access the Catalog", &
                         " File ****", &
-                        & /, " Catalog File: ", a, ",  Condensed Catalog: ", a, /, " Error: ", i6)
+                        /, " Catalog File: ", a, ",  Condensed Catalog: ", a, /, " Error: ", i6)
                   IF (.NOT.lcreat) THEN
                   END IF
                   GOTO 50
@@ -258,8 +258,8 @@ SUBROUTINE zopnca(Cdssfi, Icunit, Lgenca, Lopnca, Lcatca, Icdunt, Lgencd, Lopncd
 
    IF (MLevel >= 11) WRITE(MUnit, 99009) Nrecs, Lopnca, Lcatca, Lopncd, Lcatcd
    99009 FORMAT(t6, "-----DSS---Debug:  Exit ZOPNCA;  NRECS:", i7, /, t11, &
-         &"Catalog File Opened, Cataloged:      ", 2L4, /t11, &
-         &"Condensed File Opened, Condensed Cat:", 2L4)
+         "Catalog File Opened, Cataloged:      ", 2L4, /t11, &
+         "Condensed File Opened, Condensed Cat:", 2L4)
    99004 FORMAT(a)
    99007 FORMAT(" --Unable to Create", a, "Catalog File: ", a, i8)
 

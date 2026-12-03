@@ -178,7 +178,15 @@ END SUBROUTINE rbuff
 !     4.1.01
 
 SUBROUTINE tfune
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: ncomps, &
+         stkind, &
+         xold, &
+         xnew, &
+         xvar, &
+         testfg, &
+         uflag, &
+         zflag, &
+         messu
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -244,9 +252,8 @@ SUBROUTINE tfune
    END DO
 
    IF (TEstfg >= 2) WRITE(MEssu, 99002) ZFlag, UFlag, (XVar(i), i = 1, NComps)
-   99002 FORMAT(3X, "ZERO FLAG=", i6, 3X, "UNDEFINED FLAG=", i6, 3X, 4(e16.7, 2X), (/, 3X, 7(e16.7,&
-         2X)) &
-         & )
+   99002 FORMAT(3X, "ZERO FLAG=", i6, 3X, "UNDEFINED FLAG=", i6, 3X, 4(e16.7, 2X), &
+         (/, 3X, 7(e16.7, 2X)))
 
 END SUBROUTINE tfune
 
@@ -254,7 +261,16 @@ END SUBROUTINE tfune
 !     4.1.02
 
 SUBROUTINE tfung(Ttime, Sdt)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: ncomps, &
+         stkind, &
+         sttran, &
+         xold, &
+         xnew, &
+         xvar, &
+         txold, &
+         rratio, &
+         uflag, &
+         zflag
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -333,7 +349,14 @@ END SUBROUTINE tfung
 !     4.1.03
 
 SUBROUTINE tfunl(Ttime)
-   USE hspf_tss_scratch_state
+   USE hspf_tss_scratch_state, ONLY: ncomps, &
+         stkind, &
+         sttran, &
+         xold, &
+         xnew, &
+         xvar, &
+         txnew, &
+         rratio
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

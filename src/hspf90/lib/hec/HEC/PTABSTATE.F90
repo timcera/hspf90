@@ -1,5 +1,6 @@
 MODULE hec_ptab_state
    IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
    ! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
    LOGICAL :: lcrgrn, ltktab, lfdupx, lcrt, lbatch
@@ -13,4 +14,6 @@ MODULE hec_ptab_state
    ! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
    DATA CTrmty/"???"/
 
+   PUBLIC :: &
+         ltktab, itblty
 END MODULE hec_ptab_state

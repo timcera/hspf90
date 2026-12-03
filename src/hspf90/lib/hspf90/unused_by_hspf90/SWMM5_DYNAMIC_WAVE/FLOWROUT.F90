@@ -72,7 +72,7 @@ SUBROUTINE flowrout_init(Routingmodel)
    !
    INTEGER, INTENT(IN) :: Routingmodel
    EXTERNAL initlinkdepths, initlinks, initnodedepths, initnodes, validategenerallayout, &
-         & validatetreelayout
+         validatetreelayout
    !
    ! End of declarations
    !
@@ -202,7 +202,7 @@ FUNCTION flowrout_execute(Nl, Links, Routingmodel, Tstep)
       NOde(j)%updated = .FALSE.
       NOde(j)%overflow = 0.0
       IF (NOde(j)%datatype/=E_STORAGE .AND. NOde(j)%newvolume > NOde(j)%fullvolume) NOde(j) &
-            & %overflow = (NOde(j)%newvolume - NOde(j)%fullvolume) / Tstep
+            %overflow = (NOde(j)%newvolume - NOde(j)%fullvolume) / Tstep
    END DO
    !!  End of modified code.  !!                                              !(5.0.012 - LR)
 
@@ -317,7 +317,7 @@ SUBROUTINE validatetreelayout()
       CASE (E_WEIR)
       CASE (E_OUTLET)
          IF (NOde(node1)%datatype/=E_STORAGE) CALL report_writeerrormsg(ERR_REGULATOR, &
-               & ARrlink(j)%id)
+               ARrlink(j)%id)
       END SELECT
    END DO
 END SUBROUTINE validatetreelayout
@@ -360,9 +360,9 @@ SUBROUTINE validategenerallayout()
       ! !(5.0.010 - LR)
       ! !(5.0.010 - LR)
       IF ((ARrlink(j)%datatype == E_CONDUIT .AND. ARrlink(j)%xsect%datatype == DUMMY) .OR. &
-            & (ARrlink(j)%datatype == E_PUMP .AND. PUmp(ARrlink(j)%subindex)%datatype == IDEAL_PUMP&
+            (ARrlink(j)%datatype == E_PUMP .AND. PUmp(ARrlink(j)%subindex)%datatype == IDEAL_PUMP&
             )) &
-            & THEN !(5.0.010 - LR)
+            THEN !(5.0.010 - LR)
          i = ARrlink(j)%node1
          IF (ARrlink(j)%direction < 0) i = ARrlink(j)%node2 !(5.0.014 - LR)
          IF (NOde(i)%degree > 1) CALL report_writeerrormsg(ERR_MULTI_DUMMY_LINK, NOde(i)%id)
@@ -548,9 +548,9 @@ SUBROUTINE initnodes()
       ! --- initialize node volume !(5.0.010 - LR)
       NOde(i)%newvolume = 0.0
       IF (ALlowponding .AND. NOde(i)%pondedarea > 0.0 .AND. NOde(i)%newdepth > NOde(i)%fulldepth) &
-            & THEN
+            THEN
          NOde(i)%newvolume = NOde(i)%fullvolume + (NOde(i)%newdepth - NOde(i)%fulldepth) * NOde(i) &
-               & %pondedarea
+               %pondedarea
       ELSE
          NOde(i)%newvolume = node_getvolume(i, NOde(i)%newdepth)
       END IF
@@ -670,7 +670,7 @@ FUNCTION getlinkinflow(J, Dt)
    n1 = ARrlink(J)%node1
 
    IF (ARrlink(J)%datatype == E_CONDUIT .OR. ARrlink(J)%datatype == E_PUMP .OR. NOde(n1) &
-         & %datatype == E_STORAGE) THEN
+         %datatype == E_STORAGE) THEN
       q = link_getinflow(J)
    ELSE
       q = 0.0

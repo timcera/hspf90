@@ -1,11 +1,17 @@
 SUBROUTINE zfsize(Ifltab)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssmz_state
-   USE hec_zdsslz_state
-   USE hec_zdssnz_state
-   USE hec_zdssiz_state
-   USE hec_zdsscz_state
+   USE hec_zdsskz_state, ONLY: khsize, &
+         khash, &
+         ktable, &
+         kbnblk, &
+         kbnsiz
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdsslz_state, ONLY: lszset, &
+         lstabl
+   USE hec_zdssnz_state, ONLY: nsize
+   USE hec_zdssiz_state, ONLY: ihsize
+   USE hec_zdsscz_state, ONLY: csize
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -120,7 +126,7 @@ SUBROUTINE zfsize(Ifltab)
    IF (MLevel >= 12) WRITE(MUnit, 99001) LSzset, NSize, IHsize, CSize
    99001 FORMAT(t8, "-----DSS---Debug:  Enter ZFSIZE", /, t12, "LSZSET, NSIZE, IHSIZE, CSIZE: ", l2&
          , &
-         & 2I5, 2X, a)
+         2I5, 2X, a)
 
    !     If a ZSET 'SIZE' call has been made, determine proper parameter
    IF ((IHsize <= 0) .OR. (IHsize >= 9)) THEN
@@ -184,8 +190,8 @@ SUBROUTINE zfsize(Ifltab)
          20 IF (IHsize == 0) THEN
             IF (MLevel >= 1) WRITE(MUnit, 99002) NSize, CSize
             99002 FORMAT(/, " -----DSS***  ZOPEN - Error:  Illegal File Size Set", &
-                  &/" Number of Records Set:", i7, "  Size Name Set: ", a, /, &
-                  &" --- The Default File Size Will Be Used ---", /)
+                  /" Number of Records Set:", i7, "  Size Name Set: ", a, /, &
+                  " --- The Default File Size Will Be Used ---", /)
             IHsize = 4
          END IF
 

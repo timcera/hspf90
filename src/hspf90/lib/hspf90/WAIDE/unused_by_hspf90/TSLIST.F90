@@ -24,7 +24,7 @@ SUBROUTINE tslist(Messfl, Wdmsfl, Pthnam, Numdsn, Dsn, Editfg)
    CHARACTER(1), DIMENSION(250, MXNHDR) :: headr
    CHARACTER(1), DIMENSION(78) :: title
    EXTERNAL dsntmp, qfclos, qresp, timprm, tsdscp, tsldat, tslegn, tslhdr, tslign, tslini, tslors, &
-         & tslout, tslsum, zstcma, zwnsop
+         tslout, tslsum, zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -252,7 +252,7 @@ SUBROUTINE tsldat(Messfl, Sclu, Pthnam, Cnmdsn, Dsn)
    INTEGER :: i, i1, i6, inum, iret, sgrp
    INTEGER, DIMENSION(13) :: ival
    EXTERNAL ckdate, copyi, datchk, prntxt, q1edit, q1init, q2edit, q2gtco, q2init, q2seti, q2stco, &
-         & qgetco, qgeti, qsetco, qseti, zwnsop
+         qgetco, qgeti, qsetco, qseti, zwnsop
    !
    ! End of declarations
    !
@@ -739,7 +739,7 @@ SUBROUTINE timprm(Wdmsfl, Numdsn, Dsn, Dsname)
    CHARACTER(8) :: ctmp
    INTEGER, DIMENSION(MAXD) :: dsdelt, grpsiz, tcode
    INTEGER :: dsfrec, flg, i, i1, ind, ista, j, mincod, mindel, retcod, saind, salen, tcdcmp, &
-         & tstepf
+         tstepf
    INTEGER, DIMENSION(6, MAXD) :: edatim, sdatim
    CHARACTER(1), DIMENSION(4) :: tstype
    EXTERNAL ckdate, cmptim, dlimit, wdbsgc, wdbsgi, wtfndt

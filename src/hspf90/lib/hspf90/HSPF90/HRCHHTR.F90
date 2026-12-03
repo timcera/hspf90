@@ -305,7 +305,7 @@ SUBROUTINE htrch
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: avdepe, cldfac, cvqt, delttw, evap, mprec, otw, rtw, spd, srad, takelv, tmp, twkelv, &
-         & tws, vpresa, vpresw
+         tws, vpresa, vpresw
    REAL(KIND=REAL64) :: dtw
    INTEGER :: flgval, i, reqfg, sclu, sgrp
    CHARACTER(6) :: opfgnm, tsnam
@@ -344,7 +344,7 @@ SUBROUTINE htrch
       msecnm = "HYDR  "
       tsnam = "AVDEP "
       CALL hreqts(AVdfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-            & msecnm, opfgnm, flgval, AVdep)
+            msecnm, opfgnm, flgval, AVdep)
    END IF
 
    !     convert average depth to english units and surface area to
@@ -392,7 +392,7 @@ SUBROUTINE htrch
    reqfg = 2
    tsnam = "SOLRAD"
    CALL hreqts(SOlfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, SOlrad)
+         msecnm, opfgnm, flgval, SOlrad)
 
    IF (SHadfg == 1) THEN
       !       perform shading calculations
@@ -405,7 +405,7 @@ SUBROUTINE htrch
          opfgnm = "SHADFG"
          flgval = 1
          CALL hreqts(DSolfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, flgval, DSolar)
+               msecnm, opfgnm, flgval, DSolar)
       END IF
 
       !       use shade module to compute solar radiation absorbed by stream
@@ -456,7 +456,7 @@ SUBROUTINE htrch
    reqfg = 2
    tsnam = "CLOUD "
    CALL hreqts(CCfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, msecnm, &
-         & opfgnm, flgval, CLoud)
+         opfgnm, flgval, CLoud)
    cldfac = 1.0 + (0.0017 * (CLoud**2))
 
    !     get gage air temperature
@@ -464,21 +464,21 @@ SUBROUTINE htrch
    reqfg = 2
    tsnam = "GATMP "
    CALL hreqts(GAtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, GAtmp)
+         msecnm, opfgnm, flgval, GAtmp)
 
    !     get gage dewpoint temperature
    !THJ      DEWTMP= PAD(DEWFP+IVL1)
    reqfg = 2
    tsnam = "DEWTMP"
    CALL hreqts(DEwfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, DEwtmp)
+         msecnm, opfgnm, flgval, DEwtmp)
 
    !     get wind movement expressed in m/ivl
    !BRB  WIND  = PAD(WDFP+IVL1)
    reqfg = 2
    tsnam = "WIND  "
    CALL hreqts(WDfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, msecnm, &
-         & opfgnm, flgval, WInd)
+         opfgnm, flgval, WInd)
 
    !     correct air temperature for elevation differences
    CALL ratemp(mprec, DElt, LApse, GAtmp, ELdat, HR, AIrtmp)
@@ -536,7 +536,7 @@ SUBROUTINE htrch
             tsnam = "TGRND "
             opfgnm = "BEDFLG"
             CALL hreqts(TGrndx, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, BEdflg, TGrnd)
+                  secnam, msecnm, opfgnm, BEdflg, TGrnd)
          ELSE IF (TGflg == 2) THEN
             !           single used-defined value
          ELSE IF (TGflg == 3) THEN
@@ -578,7 +578,7 @@ SUBROUTINE htrch
 
          spd = 18.92E-8 * (twkelv**3) * DElt60 + CFpres * KCond * 1.0E-4 * WInd
          spd = spd + KEvap * 1.0E-9 * WInd * 588750.0 * &
-               & (0.4436 + TW * (28.63195E-3 + TW * (0.8E-3 + TW * (0.01124E-3 + TW * 0.00013E-3))))
+               (0.4436 + TW * (28.63195E-3 + TW * (0.8E-3 + TW * (0.01124E-3 + TW * 0.00013E-3))))
          spd = 0.5 * spd
 
          !         calculate conversion factor to convert total heat exchange
@@ -962,7 +962,7 @@ SUBROUTINE htprt(Unitfg, Lev, Printu, Binu)
       IF (Printu > 0 .AND. PFlag(4) <= Lev) THEN
          WRITE(Printu, 99006)
          99006 FORMAT(/, 3X, "FLUXES", 25X, "TOTAL       ATMOS       TOTAL", &
-               &"    INDIVIDUAL GATE OUTFLOWS (OHEAT)")
+               "    INDIVIDUAL GATE OUTFLOWS (OHEAT)")
          IF (Unitfg == 1) THEN
             WRITE(Printu, 99007)(j, j = 1, NExits)
          ELSE
@@ -1029,19 +1029,19 @@ SUBROUTINE htprt(Unitfg, Lev, Printu, Binu)
       IF (Unitfg == 1) THEN
          WRITE(Printu, 99013)
          99013 FORMAT(/, 3X, "ATMOS/BED HEAT BALANCE COMPONENTS (BTU/FT2)", /, &
-               &"     (POSITIVE INDICATES GAIN)")
+               "     (POSITIVE INDICATES GAIN)")
       ELSE
          WRITE(Printu, 99014)
          99014 FORMAT(/, 3X, "ATMOS/BED HEAT BALANCE COMPONENTS (KCAL/M2)", /, &
-               &"     (POSITIVE INDICATES GAIN)")
+               "     (POSITIVE INDICATES GAIN)")
       END IF
       WRITE(Printu, 99015)
       99015 FORMAT(34X, "TOTAL       SOLAR    LONGWAVE            ", &
-            &"    CONVECT/                     BED", /, 34X, &
-            &" HEAT   RADIATION   RADIATION      EVAPOR", &
+            "    CONVECT/                     BED", /, 34X, &
+            " HEAT   RADIATION   RADIATION      EVAPOR", &
             "     CONDUCT      PRECIP     CONDUCT", &
-            & /, 33X, "QTOTAL      QSOLAR      QLONGW       QEVAP", &
-            &"        QCON       QPREC        QBED")
+            /, 33X, "QTOTAL      QSOLAR      QLONGW       QEVAP", &
+            "        QCON       QPREC        QBED")
       WRITE(Printu, 99010)(pcflx4(j), j = 1, 7)
    END IF
    IF (Binu > 0 .AND. abs(BFlag(4)) <= Lev) THEN
@@ -1066,7 +1066,7 @@ SUBROUTINE htprt(Unitfg, Lev, Printu, Binu)
    htdif = piflx + pcflx2(1) - pcflx2(2)
    j = 3
    CALL balchk(j, RChno, DAtim, MEssu, Printu, MSgfl, prhts, prht, piflx, htdif, unitid, i1, &
-         & HTwcnt)
+         HTwcnt)
 
    IF (Binu > 0 .AND. abs(BFlag(4)) <= Lev) THEN
       !       write binary output

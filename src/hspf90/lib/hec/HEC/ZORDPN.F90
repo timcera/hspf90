@@ -2,8 +2,12 @@ SUBROUTINE zordpn(Lselca, Lerr)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
    USE hec_zdss_catalog_state, ONLY: CPdate, &
          CPprog
-   USE hec_zdssca_state
-   USE hec_zdsscm_state
+   USE hec_zdssca_state, ONLY: lsort, &
+         nopths, &
+         jnunit, &
+         int32
+   USE hec_zdsscm_state, ONLY: ltwcat, &
+         ntwpat
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations
@@ -58,7 +62,7 @@ SUBROUTINE zordpn(Lselca, Lerr)
       CALL zrdpat(JNunit, ipos, inumb, ctag, cpath, npath, lend)
       IF (lend) EXIT Loop_1_1
       CALL zselca(cpath, npath, ctag, CPprog, CPdate, cdum, cdum, idum, idum, idum, inumb, Lselca, &
-            & lmatch, .FALSE., Lerr)
+            lmatch, .FALSE., Lerr)
       IF (Lerr) EXIT Loop_1_1
       IF (lmatch) NOpths = ipos
    END DO Loop_1_1

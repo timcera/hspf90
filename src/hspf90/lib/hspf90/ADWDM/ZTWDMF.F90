@@ -24,8 +24,64 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
          cbexid
    USE hspf_shared_buffer_state, ONLY: &
          wibuff
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+   USE hspf_screen_field_state, ONLY: &
+         nflds, &
+         crow, &
+         cfld, &
+         qflag, &
+         fprot, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         imin, &
+         imax, &
+         idef, &
+         ccnt, &
+         cdef, &
+         apos, &
+         spinit, &
+         flin, &
+         frec, &
+         fslot, &
+         fdval, &
+         fdinv, &
+         zfilun, &
+         rmin, &
+         rmax, &
+         rdef, &
+         dmin, &
+         dmax, &
+         ddef, &
+         ftc, &
+         fti, &
+         ftr, &
+         ftd, &
+         fto, &
+         ftf, &
+         blnk, &
+         help, &
+         ftyp, &
+         asdsfg, &
+         fdfmt
+   USE hspf_zcntrl_state, ONLY: &
+         mxrsln, &
+         zdtyp, &
+         zmnlen, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         zcrlin, &
+         zcrcol, &
+         gptr, &
+         hptr, &
+         hpinit, &
+         zmntxt, &
+         zscnam, &
+         rspstr, &
+         zscnop, &
+         zmntx1, &
+         zmnnli, &
+         zwnflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -58,8 +114,8 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
    !  + + + LOCAL VARIABLES + + +
    CHARACTER(1), DIMENSION(1) :: cblnk
    INTEGER :: cind, confg, cont, dind, donfg, dpos, drec, find, glen, i, icol, id, iind, ilen, &
-         & ipos, itmp, itmp2, j, k, lind, lmxfld, lmxrsl, mlen, oind, olen, ophide, opwid, &
-         & order, qword, rind, tlen, tpos, txtfg
+         ipos, itmp, itmp2, j, k, lind, lmxfld, lmxrsl, mlen, oind, olen, ophide, opwid, &
+         order, qword, rind, tlen, tpos, txtfg
    CHARACTER(8), DIMENSION(mxfld) :: fdname, hidfnm
    INTEGER, DIMENSION(4) :: ival
    REAL :: ldef
@@ -73,7 +129,7 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
    REAL, EXTERNAL :: chrdec
    REAL(kind=real64), EXTERNAL :: chrdpr
    INTEGER, EXTERNAL :: chrint, cknblv, lenstr, strfnd, wdptcl, wdrcgo, wmspiv, wopwdc, zchkst, &
-         & zlntxt
+         zlntxt
 
    !  + + + INTRINSICS + + +
 
@@ -83,7 +139,7 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
 
    !  + + + EXTERNALS + + +
    EXTERNAL carvar, chrchr, wdnxdv, wdnxps, wmsbcs, wmscon, wmsdlm, wmsfbc, wmsgte, wmsp2s, &
-         & wmspis, wmspos, wmsskb, wmssps, zipc, zipi, zljust, zscini, zstcma
+         wmspis, wmspos, wmsskb, wmssps, zipc, zipi, zljust, zscini, zstcma
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -299,7 +355,7 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
                   IF (cont/=1) THEN
                      IF ((id == 1 .AND. (class == 1 .OR. class == 5)) .OR. (id == 16 .AND. class ==&
                            2)) &
-                           & THEN
+                           THEN
                         !                       save number of lines in menu
                         zmnnli = i
                         !                   save number of header rows
@@ -369,7 +425,7 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
                   hptr(nflds) = 0
                   !                   PRM1 (or FILE) type, look for field id in screen text
                   IF (class == 1 .OR. class == 5) CALL wmssps(zmnnli, olen, tbuff, zmntxt, &
-                        & flin(nflds), scol(nflds), flen(nflds), retcod)
+                        flin(nflds), scol(nflds), flen(nflds), retcod)
                ELSE IF (id == 4 .AND. spinit == 0) THEN
                   !                 default value
                   IF (ftyp(order) == fti) THEN
@@ -416,7 +472,7 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
                   ELSE IF (class == 1) THEN
                      !                    no room for default in screen text
                      WRITE(99, *) "Not enough room for default of length", olen, " in field", &
-                           & order
+                           order
                   END IF
                ELSE IF (id == 19 .AND. zwnflg == 0) THEN
                   !                 window name for data screen,
@@ -569,7 +625,7 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
                ELSE IF (id == 21) THEN
                   !                 integer parameters for option type field
                   CALL wmspos(ival(1), opset(order), opstno(order), opdef(order), opwid, ophide, &
-                        & opbox(order))
+                        opbox(order))
                   IF (opwid > 0) THEN
                      !                    use this as field length to highlight
                      IF (opwid > 1) THEN
@@ -691,7 +747,7 @@ SUBROUTINE wmsgtp(wdmsfl, dsn, gnum, class, retcod)
                      !                    conditionals for option fields?
                      !           yes, need to run through them again now that we know about fields
                      IF (confg == 1) CALL wmscon(wdmsfl, dsn, gnum, nflds, fdname, mxcon, oponof, &
-                           & onftfl, onftvl)
+                           onftfl, onftvl)
                      IF (numhid > 0) THEN
                         !                       hidden fields exist, determine which fields they are
                         DO i = 1, numhid
@@ -735,7 +791,11 @@ END SUBROUTINE wmsgtp
 SUBROUTINE wmsgtt(wdmsfl, dsn, gnum, initfg, olen, obuff, cont)
    USE hspf_shared_buffer_state, ONLY: &
          wibuff
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: gptr, &
+         hpinit, &
+         zscnam, &
+         zscnop, &
+         zwnflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -889,7 +949,24 @@ SUBROUTINE wmsgtm(wdmsfl, dsn, qnum, numb, width, clen, retcod)
          tans
    USE hspf_shared_buffer_state, ONLY: &
          wibuff
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: &
+         zclen, &
+         zcwid, &
+         zmnlen, &
+         zhllin, &
+         zhlcol, &
+         zhllen, &
+         gptr, &
+         hptr, &
+         hpinit, &
+         zmntxt, &
+         zscnam, &
+         zscnop, &
+         zmntx1, &
+         zb1n, &
+         zmnnli, &
+         zmnlni, &
+         zwnflg
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -921,7 +998,7 @@ SUBROUTINE wmsgtm(wdmsfl, dsn, qnum, numb, width, clen, retcod)
    CHARACTER(1) :: blnk
    CHARACTER(1), DIMENSION(1) :: cexc
    INTEGER :: class, cont, dind, donfg, dpos, drec, glen, i, i0, i1, i48, i64, i80, id, imenvl, &
-         & ipos, j, lclen, llans, mlen, ncol, olen, order, qword, rdwrfg, scrfg, tlen
+         ipos, j, lclen, llans, mlen, ncol, olen, order, qword, rdwrfg, scrfg, tlen
    CHARACTER(1), DIMENSION(80) :: tbuff
 
    !  + + + FUNCTIONS + + +
@@ -933,7 +1010,7 @@ SUBROUTINE wmsgtm(wdmsfl, dsn, qnum, numb, width, clen, retcod)
 
    !  + + + EXTERNALS + + +
    EXTERNAL carvar, chrchr, chrdel, qupcas, wdnxdv, wdnxps, wmsbcs, wmsdlm, wmsfbc, wmsgte, &
-         & wmsmns, wmsskb, wmssps, zcnter, zipc, zipi, zscini, zstcma
+         wmsmns, wmsskb, wmssps, zcnter, zipc, zipi, zscini, zstcma
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -1036,7 +1113,7 @@ SUBROUTINE wmsgtm(wdmsfl, dsn, qnum, numb, width, clen, retcod)
                      !                    'screen' method in use, look for option in screen text
                      !PRH                 write (99,*)'OLEN,TBUFF',OLEN,(TBUFF(I),I=1,OLEN)
                      CALL wmssps(zmnnli, olen, tbuff, zmntxt, zoplin(order), zopcol(order), &
-                           & zoplen(order), retcod)
+                           zoplen(order), retcod)
                      IF (tbuff(1) == "@") THEN
                         !                       remove preceeding @ from option name
                         CALL chrdel(olen, i1, tbuff)
@@ -1109,7 +1186,7 @@ SUBROUTINE wmsgtm(wdmsfl, dsn, qnum, numb, width, clen, retcod)
                      !PRH                 write (99,*) ZMNTXT(ZOPLIN(ORDER))
                      !                   room to write some text
                      IF (olen > 0) WRITE(zmntxt(zoplin(order))(j:tlen), 99001) &
-                           & (tbuff(i), i = 1, olen)
+                           (tbuff(i), i = 1, olen)
                      zmnlen(zoplin(order)) = zlntxt(zmntxt(zoplin(order)))
                      !PRH                 write (99,*) 'ORDER,TLEN,LINE,COL',
                      !PRH                 1               ORDER,TLEN,ZOPLIN(ORDER),ZOPCOL(ORDER)
@@ -1220,7 +1297,7 @@ SUBROUTINE wmsgtm(wdmsfl, dsn, qnum, numb, width, clen, retcod)
                   IF (zoplin(i) > zmnnli) zmnnli = zoplin(i)
                   ipos = (i - 1) * lans + 1
                   WRITE(zmntxt(zoplin(i))(zopcol(i):zopcol(i) + lans - 1), 99001) &
-                        & (tans(j), j = ipos, ipos + lans - 1)
+                        (tans(j), j = ipos, ipos + lans - 1)
                   zmnlen(zoplin(i)) = zopcol(i) + olen - 1
                   tlen = zopcol(i) + width - 1
                   IF (tlen > 78) tlen = 78
@@ -1255,7 +1332,8 @@ END SUBROUTINE wmsgtm
 SUBROUTINE wmsgtf(wdmsfl, dsn, qnum, qflg, flname, statf, accd, fmtd, trecl)
    USE hspf_shared_buffer_state, ONLY: &
          wibuff
-   USE hspf_zcntrl_state
+   USE hspf_zcntrl_state, ONLY: gptr, &
+         hpinit
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1290,7 +1368,7 @@ SUBROUTINE wmsgtf(wdmsfl, dsn, qnum, qflg, flname, statf, accd, fmtd, trecl)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: class, dind, donfg, dpos, drec, glen, i, i80, id, mlen, olen, order, qword, rdwrfg, &
-         & retcod, tlen
+         retcod, tlen
    CHARACTER(1), DIMENSION(80) :: tbuff
 
    !  + + + FUNCTIONS + + +
@@ -1396,9 +1474,20 @@ END SUBROUTINE wmsgtf
 
 
 SUBROUTINE wmsgtx(messfl, sclu, sgrp, lnflds, lscol, lflen, lftyp, lapos, limin, limax, lidef, &
-      & lrmin, lrmax, lrdef, lnmhdr, hdrbuf, retcod)
-   USE hspf_screen_field_state
-   USE hspf_zcntrl_state
+      lrmin, lrmax, lrdef, lnmhdr, hdrbuf, retcod)
+   USE hspf_screen_field_state, ONLY: nflds, &
+         scol, &
+         flen, &
+         nmhdrw, &
+         imin, &
+         imax, &
+         idef, &
+         apos, &
+         rmin, &
+         rmax, &
+         rdef, &
+         ftyp
+   USE hspf_zcntrl_state, ONLY: zmntx1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1681,8 +1770,8 @@ SUBROUTINE wmscon(wdmsfl, dsn, gnum, nflds, fdname, mxcon, oponof, onftfl, onftv
    CHARACTER(1), DIMENSION(1) :: blnk, ccomma
    CHARACTER(8) :: cfdnam
    INTEGER :: cfld, class, cont, donfg, dpos, drec, glen, i, i0, i1, i8, id, ilen, ipos, j, l, &
-         & lind, lmxfld, lorder, mlen, offcnt, offptr, olen, oncnt, onptr, order, pointr, &
-         & qword, rdwrfg, tlen
+         lind, lmxfld, lorder, mlen, offcnt, offptr, olen, oncnt, onptr, order, pointr, &
+         qword, rdwrfg, tlen
    INTEGER, DIMENSION(mxfld) :: loftfl, loftvl, lontfl, lontvl
    CHARACTER(1), DIMENSION(80) :: tbuff
 
@@ -1969,14 +2058,10 @@ SUBROUTINE wmsdlm(scnopt, ilen, tbuff)
 
 END SUBROUTINE wmsdlm
 
-
 ! SUBROUTINE wmsgfd is unused by hspf90 and was moved to 'unused_by_hspf90/ZTWDMF.F90'
-
 
 ! SUBROUTINE wmsgpn is unused by hspf90 and was moved to 'unused_by_hspf90/ZTWDMF.F90'
 
-
 ! SUBROUTINE wmsgtv is unused by hspf90 and was moved to 'unused_by_hspf90/ZTWDMF.F90'
-
 
 ! SUBROUTINE wmsgth is unused by hspf90 and was moved to 'unused_by_hspf90/ZTWDMF.F90'

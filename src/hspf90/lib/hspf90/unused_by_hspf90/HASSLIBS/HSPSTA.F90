@@ -467,7 +467,7 @@ SUBROUTINE ext_update(Wdmsfl, Fopkey, Lopkey, Osupm)
    ! Local variable declarations
    !
    INTEGER :: addr, arcfil, binadd, binu, c, errflg, i, iday, ihr, ilen, imin, imon, imxrc, infil, &
-         & iyear, offset, omcode, optno, record, retcod, varsub
+         iyear, offset, omcode, optno, record, retcod, varsub
    CHARACTER(256) :: arcnam, binnam, dmsg, filnam, msg
    CHARACTER(4) :: ctyp
    CHARACTER(1) :: func
@@ -714,7 +714,7 @@ SUBROUTINE ext_update(Wdmsfl, Fopkey, Lopkey, Osupm)
                      CALL ptosvr(record, offset, newval)
                      !                  WRITE (99,*) 'Reset ',VARNAM,OLDVAL,NEWVAL
                      WRITE(arcfil, 99005) iyear, imon, iday, ihr, imin, opname, optno, varnam, &
-                           & varsub, oldval, newval
+                           varsub, oldval, newval
 
                      !     + + + OUTPUT FORMATS + + +
                      99005 FORMAT(i5, 4I3, 1X, a6, i4, 1X, a6, i5, 2E12.4)
@@ -734,7 +734,7 @@ SUBROUTINE ext_update(Wdmsfl, Fopkey, Lopkey, Osupm)
    !       reopen binu
    !     1        FORM='UNFORMATTED',POSITION='APPEND',ACTION='DENYNONE')
    IF (binu > 0) OPEN(UNIT = binu, FILE=binnam, ACCESS="SEQUENTIAL", FORM="UNFORMATTED", &
-         &POSITION="APPEND", ACTION="READWRITE")
+         POSITION="APPEND", ACTION="READWRITE")
 
    !     reopen all previusly opened WDM files
    CALL wdbfin
@@ -756,11 +756,11 @@ SUBROUTINE ext_update(Wdmsfl, Fopkey, Lopkey, Osupm)
                   IF (mxmsg .EQV. .FALSE.) THEN
                      mxmsg = .TRUE.
                      WRITE(99, 99008) "HSPSTA:EXT_UPD:MXREC PROBLEM ", i, Wdmsfl(i), wdmxrc(i), &
-                           & imxrc, trim(wdname(i))
+                           imxrc, trim(wdname(i))
                      99008 FORMAT(1X, a, 4I5, 1X, a)
                      CALL wdflcl(Wdmsfl(i), retcod)
                      OPEN(UNIT = Wdmsfl(i), FILE=wdname(i), ACCESS="DIRECT", RECL=2048, &
-                           &STATUS="OLD")
+                           STATUS="OLD")
                      READ(UNIT=Wdmsfl(i), REC=1) ibuff
                      WRITE(99, *) " HSPSTA:EXT_UPD:BUFFER STATE:", ibuff(1), ibuff(29), ibuff(31)
                      CLOSE(UNIT = Wdmsfl(i))
@@ -857,7 +857,7 @@ SUBROUTINE mult_update(Arcfil, Urec, Fopkey, Lopkey, Osupm, Iyear, Imon, Iday, I
    i0 = 0
 
    READ(Urec, 99001, ERR=100, END=100) svol, snum, sgrpn, smemn, smemsb, mult, func, tvol, tnum, &
-         & tgrpn, tmemn, tmemsb
+         tgrpn, tmemn, tmemsb
 
    !     + + + INPUT FORMATS + + +
    99001 FORMAT(5X, a6, i4, 2A6, 2I2, f10.0, a1, 1X, a6, i4, 2A6, 2I2)
@@ -879,7 +879,7 @@ SUBROUTINE mult_update(Arcfil, Urec, Fopkey, Lopkey, Osupm, Iyear, Imon, Iday, I
 
    !     use updmft from specact to update the mfact in the tsins
    CALL updmft(i0, Arcfil, Fopkey, Lopkey, Osupm, svol, snum, sgrpn, smemn, smemsb, tvol, tnum, &
-         & tgrpn, tmemn, tmemsb, mult, func, datim, i0)
+         tgrpn, tmemn, tmemsb, mult, func, datim, i0)
 
    RETURN
    100 WRITE(99, *) "*** HSPSTA:MULT_UPDATE:error reading urec ***"

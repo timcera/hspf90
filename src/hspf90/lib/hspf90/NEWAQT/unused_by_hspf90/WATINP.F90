@@ -50,7 +50,7 @@ END SUBROUTINE watini
 
 
 SUBROUTINE watinp(Messfl, Wdmsfl, Fe, Inwat, Ival, Rval, Csen, Cloc, Ccon, Id, Name, Csit, Ctype, &
-      & Retcod)
+      Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

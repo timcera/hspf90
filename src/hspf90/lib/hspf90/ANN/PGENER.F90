@@ -2,7 +2,6 @@
 
 ! SUBROUTINE agener is unused by hspf90 and was moved to 'unused_by_hspf90/PGENER.F90'
 
-
 SUBROUTINE gnmath(Messfl, Sclu, Wdmsfl, Tardsn, Tsdate, Edate, Newdsn)
    IMPLICIT NONE(TYPE, EXTERNAL)
    ! PARAMETER definitions
@@ -44,8 +43,8 @@ SUBROUTINE gnmath(Messfl, Sclu, Wdmsfl, Tardsn, Tsdate, Edate, Newdsn)
    REAL, DIMENSION(KSIZ) :: c1, c2
    INTEGER, DIMENSION(5) :: clen
    INTEGER :: cnum, drec, dsn2, errflg, fctn, flag, fltabl, i, i0, i1, i10, i2, i4, i5, i64, i80, &
-         & in, init, inum, iwrt, j, jlen, k1, kount, ldsn, len, lwdmfl, nin, opcnt, oplen, &
-         & resp, retc, rnum, sgrp, sigfig, srcds1, srcds2, tblsiz, tlen, wdmfl2
+         in, init, inum, iwrt, j, jlen, k1, kount, ldsn, len, lwdmfl, nin, opcnt, oplen, &
+         resp, retc, rnum, sgrp, sigfig, srcds1, srcds2, tblsiz, tlen, wdmfl2
    REAL :: const1, const2, sum
    CHARACTER(1), DIMENSION(80) :: cstr1
    CHARACTER(1), DIMENSION(126) :: ctxt
@@ -70,8 +69,8 @@ SUBROUTINE gnmath(Messfl, Sclu, Wdmsfl, Tardsn, Tsdate, Edate, Newdsn)
 
    !  + + + EXTERNALS + + +
    EXTERNAL carvar, getfun, gettxt, gnmexe, intchr, pmxcnw, pmxtxi, pmxtxr, prntxt, prterr, &
-         & q1edit, q1init, qfclos, qgetct, qgeti, qgetop, qgetr, qsetcb, qsetct, qseti, qsetop, &
-         & qsetr, wdbsgi, wddsck, wddscl, wid2ud, wtfndt, wua2id, zcbsst, zipc, zstcma
+         q1edit, q1init, qfclos, qgetct, qgeti, qgetop, qgetr, qsetcb, qsetct, qseti, qsetop, &
+         qsetr, wdbsgi, wddsck, wddscl, wid2ud, wtfndt, wua2id, zcbsst, zipc, zstcma
 
    !     + + + KEYWORDS + + +
    !     WDM file, message file
@@ -300,7 +299,7 @@ SUBROUTINE gnmath(Messfl, Sclu, Wdmsfl, Tardsn, Tsdate, Edate, Newdsn)
             IF (flag == 0) THEN
                !             everything okay, perform computation
                CALL gnmexe(Wdmsfl, dsn, fctn, nin, tstep, tunit, Tsdate, Edate, tblsiz, c1, c2, &
-                     & k1, errflg, sum, kount)
+                     k1, errflg, sum, kount)
 
                IF (errflg/=0) THEN
                   !               problem with generate
@@ -339,7 +338,7 @@ END SUBROUTINE gnmath
 
 
 SUBROUTINE gntime(Messfl, Sclu, Wdmsfl, Tardsn, Srcdsn, Naoro, Tsdate, Edate, Ssdate, Trnidx, &
-      & Tstep, Tunit, Newdsn)
+      Tstep, Tunit, Newdsn)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -389,7 +388,7 @@ SUBROUTINE gntime(Messfl, Sclu, Wdmsfl, Tardsn, Srcdsn, Naoro, Tsdate, Edate, Ss
    INTEGER, DIMENSION(2) :: atribi, dsn, indxi
    REAL, DIMENSION(1) :: atribr
    INTEGER :: cmpflg, crtflg, dtran, flag1, flag2, flgts, flgtu, i, i6, init, iwrt, l, lret, maxl,&
-         & numi, numr, prtflg, retcod, sgrp
+         numi, numr, prtflg, retcod, sgrp
    INTEGER, DIMENSION(6, 3) :: dates
    INTEGER, DIMENSION(6, 2) :: dumdat
    INTEGER, DIMENSION(1) :: indxr
@@ -522,7 +521,7 @@ SUBROUTINE gntime(Messfl, Sclu, Wdmsfl, Tardsn, Srcdsn, Naoro, Tsdate, Edate, Ss
       ELSE IF (flag1 == 0) THEN
          !         input and output defined, ok to transform
          CALL gnttrn(Messfl, Wdmsfl, dsn, Naoro, dates, dtran, Tstep, Tunit, crtflg, cmpflg, &
-               & retcod)
+               retcod)
          !         display messages upon return from execution
          iwrt = 1
          IF (crtflg == 1) THEN
@@ -570,7 +569,7 @@ END SUBROUTINE gntime
 
 
 SUBROUTINE gnmanu(Messfl, Sclu, Wdmsfl, Tardsn, Tstep, Tunit, Tsdate, Edate, Useint, Value, &
-      & Newdsn)
+      Newdsn)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -679,7 +678,7 @@ SUBROUTINE zcbfl1(Cfld, Retcod)
    INTEGER, DIMENSION(2) :: atribi, indxi, opval
    REAL, DIMENSION(1) :: atribr
    INTEGER :: cnum, dsn, i0, i1, i2, i3, i4, i6, i80, ilen, inum, lret, lwdmfl, numi, numr, oplen,&
-         & srcdsn, status, transf, tstep, tunit, wdmsfl
+         srcdsn, status, transf, tstep, tunit, wdmsfl
    CHARACTER(1), DIMENSION(80) :: cstr1
    CHARACTER(1), DIMENSION(4) :: ctxt
    INTEGER, DIMENSION(5) :: cval
@@ -698,7 +697,7 @@ SUBROUTINE zcbfl1(Cfld, Retcod)
 
    !  + + + EXTERNALS + + +
    EXTERNAL carvar, copyi, cvarar, qgetco, qgeti, qgetop, qgtctf, qsetco, qseti, qstctf, timadd, &
-         & wch2ud, wdainf, zcbgst, zipi, zrfrsh
+         wch2ud, wdainf, zcbgst, zipi, zrfrsh
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -921,7 +920,7 @@ SUBROUTINE gnattr(Messfl, Sclu, Wdmsfl, Dsn)
    CHARACTER(1) :: blnk
    INTEGER, DIMENSION(7) :: clen
    INTEGER :: cnum, i0, inum, istaid, j, ldsn, resp, retcod, saind, salen, sgrp, tcode, tlen, &
-         & tsstep
+         tsstep
    CHARACTER(1), DIMENSION(120) :: ctxt
    CHARACTER(1), DIMENSION(8) :: idcons, idlocn, idscen
    INTEGER, DIMENSION(4) :: ival
@@ -938,7 +937,7 @@ SUBROUTINE gnattr(Messfl, Sclu, Wdmsfl, Dsn)
 
    !  + + + EXTERNALS + + +
    EXTERNAL chrchr, cvarar, q1edit, q1init, qgetct, qgeti, qsetct, qseti, wdbsac, wdbsai, wdbsgc, &
-         & wdbsgi, wid2ua, zipc
+         wdbsgi, wid2ua, zipc
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -1124,7 +1123,7 @@ SUBROUTINE gnmato(Messfl, Sclu, Wdmsfl)
    !  + + + LOCAL VARIABLES + + +
    REAL, DIMENSION(KSIZ) :: c1, c2
    INTEGER :: cfct, datafg, errflg, fctn, fctnfg, i, init, iret, iwrt, j, k1, kount, nin, nval, &
-         & perfg, resp, retcod, sgrp, tblsiz
+         perfg, resp, retcod, sgrp, tblsiz
    INTEGER, DIMENSION(3) :: dsn, tstep, tunit
    INTEGER, DIMENSION(6) :: edate, sdate
    INTEGER, DIMENSION(1) :: ival
@@ -1190,7 +1189,7 @@ SUBROUTINE gnmato(Messfl, Sclu, Wdmsfl)
          IF (fctnfg == 1) THEN
             !           function defined, ok to specify data sets
             CALL gnmdsc(Messfl, Sclu, Wdmsfl, fctn, KSIZ, dsn, nin, tstep, tunit, sdate, edate, &
-                  & tblsiz, c1, c2, k1, retcod)
+                  tblsiz, c1, c2, k1, retcod)
             IF (retcod == 0) THEN
                !             data sets defined
                datafg = 1
@@ -1226,7 +1225,7 @@ SUBROUTINE gnmato(Messfl, Sclu, Wdmsfl)
          IF (fctnfg == 1 .AND. datafg == 1 .AND. perfg == 1) THEN
             !           everything defined properly, perform computation
             CALL gnmexe(Wdmsfl, dsn, fctn, nin, tstep, tunit, sdate, edate, tblsiz, c1, c2, k1, &
-                  & errflg, sum, kount)
+                  errflg, sum, kount)
             IF (errflg/=0) THEN
                !             problem with generate
                wndnam = "Execute (DTGCE) Problem"
@@ -1275,7 +1274,7 @@ END SUBROUTINE gnmato
 
 
 SUBROUTINE gnmdsc(Messfl, Sclu, Wdmsfl, Opt, Ksiz, Dsn, Nin, Tsstep, Tunit, Strt, Stpp, Tblsiz, &
-      & C1, C2, K1, Retc)
+      C1, C2, K1, Retc)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1363,7 +1362,7 @@ SUBROUTINE gnmdsc(Messfl, Sclu, Wdmsfl, Opt, Ksiz, Dsn, Nin, Tsstep, Tunit, Strt
 
    !  + + + EXTERNALS + + +
    EXTERNAL dlimit, pmxcnw, pmxtxi, prntxt, qfclos, qfopen, qrespm, wdbsgi, wddsck, wddscl, &
-         & wtfndt, zgtret, zmnsst
+         wtfndt, zgtret, zmnsst
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -1552,7 +1551,7 @@ SUBROUTINE gntimo(Messfl, Sclu, Wdmsfl)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: cmpflg, crtflg, dtran, flgd, flgs, init, iwrt, l, maxl, naoro, optn, retc, retcod, &
-         & sgrp, tform, tstep, tunit
+         sgrp, tform, tstep, tunit
    INTEGER, DIMENSION(6, 3) :: dates
    INTEGER, DIMENSION(2) :: dsn
    INTEGER, DIMENSION(3) :: ival
@@ -1626,7 +1625,7 @@ SUBROUTINE gntimo(Messfl, Sclu, Wdmsfl)
          IF (flgs == 1 .AND. flgd == 1) THEN
             !           input and output defined, ok to transform
             CALL gnttrn(Messfl, Wdmsfl, dsn, naoro, dates, dtran, tstep, tunit, crtflg, cmpflg, &
-                  & retcod)
+                  retcod)
             !           display messages upon return from execution
             iwrt = 1
             init = 1
@@ -1769,7 +1768,7 @@ SUBROUTINE gntsel(Messfl, Sclu, Wdmsfl, Dsn, Dates, Tstep, Tunit, Tform, Miss, N
 
    !  + + + EXTERNALS + + +
    EXTERNAL cmptim, copyi, pmxcnw, q1edit, q1init, qgetco, qgeti, qresp, qsetco, qseti, wdainf, &
-         & zmnsst, zstcma
+         zmnsst, zstcma
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -2004,7 +2003,7 @@ SUBROUTINE gntdef(Messfl, Sclu, Dsn, Naoro, Dates, Tstep, Tunit, Dtran, Retc)
 
    !  + + + EXTERNALS + + +
    EXTERNAL ckbdry, cmptim, copyi, pmxcnw, q1edit, q1init, qgetco, qgeti, qresp, qsetco, qseti, &
-         & zmnsst, zstcma
+         zmnsst, zstcma
 
    !  + + + STATEMENT INCLUDES + + +
 

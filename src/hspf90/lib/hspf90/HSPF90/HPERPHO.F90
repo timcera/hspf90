@@ -97,7 +97,7 @@ SUBROUTINE pphos
 
    !  + + + EXTERNALS + + +
    EXTERNAL cyldpm, firstp, itable, mdatbl, omsg, omsti, omstr, plntpm, rtable, soldat, storge, &
-         & svalp, zipr
+         svalp, zipr
 
    !  + + + STATEMENT INCLUDES + + +
 
@@ -220,7 +220,7 @@ SUBROUTINE pphos
       i2a = 133
       i2b = 134
       CALL plntpm(MEssu, VPutfg, i2a, UUnits, DElt60, OUtlev, i2b, KPlp, SKplpm, UKplpm, LKplpm, &
-            & AKplpm)
+            AKplpm)
    ELSE IF (PUptfg == 1) THEN
       !       get yield-based plant uptake parameters
 
@@ -231,7 +231,7 @@ SUBROUTINE pphos
 
       !         get crop and soil parameters
       IF ((NItrfg == 0) .OR. (NUptfg/=1)) CALL cyldpm(MEssu, MSgfl, UUnits, OUtlev, NDay, SOild, &
-            & ECount, WIltpt, NCrp, CRpdat, CRpday, CRpfrc)
+            ECount, WIltpt, NCrp, CRpdat, CRpday, CRpfrc)
 
       !       get monthly total uptake fractions - table-type mon-pupt-fr1
       i2a = 140
@@ -280,7 +280,7 @@ SUBROUTINE pphos
    i4a = 5
    i4b = 4
    CALL firstp(OUtlev, UUnits, DElt60, i2a, i1, i4a, i2b, i0, i4b, CNump, BNump, LSno, MEssu, &
-         & MSgfl, PWcnt(6), GPpm(1), SPpm(1), UPpm(1), LPpm(1), APpm(1))
+         MSgfl, PWcnt(6), GPpm(1), SPpm(1), UPpm(1), LPpm(1), APpm(1))
 
    IF (FOrpfg/=0) THEN
       !       get parameters to simulate phosphate ads/des using
@@ -288,7 +288,7 @@ SUBROUTINE pphos
       i2a = 137
       i2b = 138
       CALL svalp(OUtlev, MEssu, UUnits, i2a, i1, i2b, i0, GPpm(6), SPpm(5), UPpm(5), LPpm(5), &
-            & APpm(5))
+            APpm(5))
    END IF
 
    !     state variables
@@ -302,7 +302,7 @@ SUBROUTINE pphos
    i4a = 4
    i4b = 1
    CALL storge(MEssu, OUtlev, UUnits, i2a, i4a, headg, i2b, i4b, i0, i00, SP, UP, ipx, LP, AP, TP, &
-         & TOtpho)
+         TOtpho)
    IP = ipx(1)
    TPho(1) = SP(1) + SP(2) + SP(3) + SP(4)
    TPho(2) = UP(1) + UP(2) + UP(3) + UP(4)
@@ -492,13 +492,13 @@ SUBROUTINE phos
    !       the time series for the agri-chemical sections
    !       are already available
    IF ((PEstfg == 0 .AND. NItrfg == 0) .OR. tmpfg/=0) CALL agrget(MEssu, MSgfl, DAtim, LSno, SEdfg,&
-         & MStlfg, PStfg, tmpfg, IVl1, SOsdfp, MStfp, FRacfp, SLtfp, ULtfp, LGtfp, secnam, SOsed, &
-         & MSt, FRac, SLtmp, ULtmp, LGtmp)
+         MStlfg, PStfg, tmpfg, IVl1, SOsdfp, MStfp, FRacfp, SLtfp, ULtfp, LGtfp, secnam, SOsed, &
+         MSt, FRac, SLtmp, ULtmp, LGtmp)
    !THJ      PREC= PAD(PRECFP+IVL1)
    reqfg = 2
    tsnam = "PREC  "
    CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, PRec)
+         msecnm, opfgnm, flgval, PRec)
 
    !     get lateral inflows
    DO i = 1, 5
@@ -533,7 +533,7 @@ SUBROUTINE phos
             tssub(1) = j
             tssub(2) = i
             CALL hreqts(PHaffp(j, i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, PHadfg(n), phadfx)
+                  secnam, msecnm, opfgnm, PHadfg(n), phadfx)
             PHaddr(j, i) = phadfx
          ELSE IF (PHadfg(n) >= 1) THEN
             PHaddr(j, i) = dayval(PHafxm(MOn, j, i), PHafxm(NXtmon, j, i), DAy, NDays)
@@ -549,7 +549,7 @@ SUBROUTINE phos
             tssub(1) = j
             tssub(2) = i
             CALL hreqts(PHacfp(j, i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-                  & secnam, msecnm, opfgnm, PHadfg(n + 1), phadcn)
+                  secnam, msecnm, opfgnm, PHadfg(n + 1), phadcn)
             PHadwt(j, i) = PRec * phadcn
          ELSE IF (PHadfg(n + 1) >= 1) THEN
             PHadwt(j, i) = PRec * dayval(PHacnm(MOn, j, i), PHacnm(NXtmon, j, i), DAy, NDays)
@@ -630,11 +630,11 @@ SUBROUTINE phos
 
          !           get initial values of previous month's final daily uptake target
          IF (STfg == 1) CALL yupini(DElt60, YR, MOn, DAy, NDay, NCrp, CRpdat, CRpday, CRpfrc, &
-               & PUptgt, PUptfm, SPuptm, UPuptm, LPuptm, APuptm, SPputg, &
-               & UPputg, LPputg, APputg)
+               PUptgt, PUptfm, SPuptm, UPuptm, LPuptm, APuptm, SPputg, &
+               UPputg, LPputg, APputg)
          CALL yuptgt(DElt60, YR, MOn, DAy, NDays, NCrp, CRpdat, CRpday, CRpfrc, PUptgt, PUptfm, &
-               & SPuptm, UPuptm, LPuptm, APuptm, SPputg, UPputg, LPputg, APputg, SPdfc, UPdfc, &
-               & LPdfc, APdfc, TPdfc, SPuptg, UPuptg, LPuptg, APuptg)
+               SPuptm, UPuptm, LPuptm, APuptm, SPputg, UPputg, LPputg, APputg, SPdfc, UPdfc, &
+               LPdfc, APdfc, TPdfc, SPuptg, UPuptg, LPuptg, APuptg)
 
       END IF
    END IF
@@ -671,14 +671,14 @@ SUBROUTINE phos
 
    !     perform reactions on phosphorus in the surface layer storage
    CALL phorxn(LSno, MSgfl, DAtim, MEssu, ITmaxp, GPpm, brxpfg, crxpfg, FOrpfg, SLtmp, MSt(1), &
-         & SLsm, SPpm, layid(1), SKplp, PUptfg, SPuptg, PMxrat, WIltpt(1), SUrs, SPdfc, PWcnt, &
-         & PEcnt, SP, SPrxf)
+         SLsm, SPpm, layid(1), SKplp, PUptfg, SPuptg, PMxrat, WIltpt(1), SUrs, SPdfc, PWcnt, &
+         PEcnt, SP, SPrxf)
 
    !     perform reactions on phosphorus in the upper layer
    !     principal storage
    CALL phorxn(LSno, MSgfl, DAtim, MEssu, ITmaxp, GPpm, brxpfg, crxpfg, FOrpfg, ULtmp, MSt(2), &
-         & ULsm, UPpm, layid(2), UKplp, PUptfg, UPuptg, PMxrat, WIltpt(2), UZs, UPdfc, PWcnt, &
-         & PEcnt, UP, UPrxf)
+         ULsm, UPpm, layid(2), UKplp, PUptfg, UPuptg, PMxrat, WIltpt(2), UZs, UPdfc, PWcnt, &
+         PEcnt, UP, UPrxf)
 
    !     add lateral inflows
    LP(3) = LP(3) + LIp4s(4)
@@ -689,8 +689,8 @@ SUBROUTINE phos
 
    !     perform reactions on phosphorus in the lower layer storage
    CALL phorxn(LSno, MSgfl, DAtim, MEssu, ITmaxp, GPpm, brxpfg, crxpfg, FOrpfg, LGtmp, MSt(4), &
-         & LLsm, LPpm, layid(3), LKplp, PUptfg, LPuptg, PMxrat, WIltpt(3), LZs, LPdfc, PWcnt, &
-         & PEcnt, LP, LPrxf)
+         LLsm, LPpm, layid(3), LKplp, PUptfg, LPuptg, PMxrat, WIltpt(3), LZs, LPdfc, PWcnt, &
+         PEcnt, LP, LPrxf)
 
    !     perform reactions on phosphorus in the active
    !     groundwater storage
@@ -703,8 +703,8 @@ SUBROUTINE phos
    IF (FRac(8) >= 1.0) moistm = 0.0
 
    CALL phorxn(LSno, MSgfl, DAtim, MEssu, ITmaxp, GPpm, brxpfg, crxpfg, FOrpfg, LGtmp, moistm, &
-         & ALsm, APpm, layid(4), AKplp, PUptfg, APuptg, PMxrat, WIltpt(4), AGws, APdfc, PWcnt, &
-         & PEcnt, AP, APrxf)
+         ALsm, APpm, layid(4), AKplp, PUptfg, APuptg, PMxrat, WIltpt(4), AGws, APdfc, PWcnt, &
+         PEcnt, AP, APrxf)
 
    !     find total phosphorus outflows due to overland flow erosion
    SOsedp = SEdp(1) + SEdp(2)
@@ -901,7 +901,7 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    CHARACTER(48), DIMENSION(4) :: cstat
    INTEGER, DIMENSION(5) :: exdat
    REAL :: matdif, matin, padall, plip4s, plipho, plipsd, ppopho, ppopo4, psosd, pstati, pstor, &
-         & pstors, total
+         pstors, total
    REAL, DIMENSION(2, 2) :: padtot, pcflx6, pcflx7
    REAL, DIMENSION(2) :: pcflx1, plifx2
    REAL, DIMENSION(5) :: pcflx2, pcflx4, pcflx5, pdefct, plifx1
@@ -999,7 +999,7 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       99002 FORMAT(/, "   STATE VARIABLES   ", a8, 69X, "LAYER DERIVED")
       WRITE(Printu, 99003)
       99003 FORMAT(/, "     STORAGES BY LAYERS", 9X, "ORGANIC P", 11X, "PO4-P ADS PO4-P SOL", 33X, &
-            &"PLANT P", 14X, "TOTALS")
+            "PLANT P", 14X, "TOTALS")
    END IF
 
    CALL trnvec(i4, SP, Mfacta, Mfactb, pstat)
@@ -1124,7 +1124,7 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(11) <= Lev) THEN
          WRITE(Printu, 99010)
          99010 FORMAT(/, 5X, "  UPTAKE DEFICITS BY LAYER", 13X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-               &"LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
+               "LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
          WRITE(Printu, 99011)
          99011 FORMAT(45X, " SPDFC", 14X, " UPDFC", 14X, " LPDFC", 14X, " APDFC", 14X, " TPDFC")
       END IF
@@ -1190,14 +1190,14 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(11) <= Lev) THEN
          WRITE(Printu, 99014)
          99014 FORMAT(/, "     ATMOSPHERIC DEPOSITION    <-------SURFACE", &
-               &" LAYER--------><------UPPER LAYER PRIN------>")
+               " LAYER--------><------UPPER LAYER PRIN------>")
          WRITE(Printu, 99015)
          99015 FORMAT(31X, "       DRY       WET     TOTAL       DRY", "       WET     TOTAL")
          WRITE(Printu, 99016) pcflx6(1, 1), pcflx7(1, 1), padtot(1, 1), pcflx6(1, 2), &
-               & pcflx7(1, 2), padtot(1, 2)
+               pcflx7(1, 2), padtot(1, 2)
          99016 FORMAT(7X, "PO4-P", 19X, 6(1PE10.3))
          WRITE(Printu, 99017) pcflx6(2, 1), pcflx7(2, 1), padtot(2, 1), pcflx6(2, 2), &
-               & pcflx7(2, 2), padtot(2, 2)
+               pcflx7(2, 2), padtot(2, 2)
          99017 FORMAT(7X, "ORG-P", 19X, 6(1PE10.3))
       END IF
       IF (Binu > 0 .AND. abs(BFlag(11)) <= Lev) THEN
@@ -1263,14 +1263,14 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(11) <= Lev) THEN
          WRITE(Printu, 99021)
          99021 FORMAT("     LATERAL INFLOWS           <------------", &
-               &"-------------SOLUTION------------------------->", &
-               &"<---------ON SEDIMENT-------->     TOTAL")
+               "-------------SOLUTION------------------------->", &
+               "<---------ON SEDIMENT-------->     TOTAL")
          WRITE(Printu, 99022)
          99022 FORMAT(31X, "   SURFACE     UPPER INTERFLOW     LOWER", &
-               &" ACTIVE GW     TOTAL      ORGP     PO4-P     TOTAL")
+               " ACTIVE GW     TOTAL      ORGP     PO4-P     TOTAL")
          WRITE(Printu, 99023)
          99023 FORMAT(31X, "    SLIP4S    ULIP4S    ILIP4S    LLIP4S", &
-               &"    ALIP4S    TLIP4S    SDIORP    SDIP4A    SDIPHO", "    TLIPHO")
+               "    ALIP4S    TLIP4S    SDIORP    SDIP4A    SDIPHO", "    TLIPHO")
          WRITE(Printu, 99024) plifx1, plip4s, plifx2, plipsd, plipho
          99024 FORMAT(31X, 1PE10.3, 9E10.3)
       END IF
@@ -1305,10 +1305,10 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(11) <= Lev) THEN
       WRITE(Printu, 99025)
       99025 FORMAT(/, "     FLOWS OF P IN SOLUTION    <--SURFACE LAYER--->", &
-            &"<-UPPER LAYER PRIN-> INTERFLOW", 10X, "<---LOWER LAYER---->", 9X, "GROUNDWATER")
+            "<-UPPER LAYER PRIN-> INTERFLOW", 10X, "<---LOWER LAYER---->", 9X, "GROUNDWATER")
       WRITE(Printu, 99026)
       99026 FORMAT(" ", 30X, "   OUTFLOW      PERC      PERC  TO TRANS   ", "OUTFLOW", 16X, &
-            &"PERC DEEP PERC", 13X, "OUTFLOW")
+            "PERC DEEP PERC", 13X, "OUTFLOW")
    END IF
    CALL trnvec(i5, PCfx2(1, Lev), Mfacta, Mfactb, pcflx2)
 
@@ -1336,7 +1336,7 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(11) <= Lev) THEN
       WRITE(Printu, 99028)
       99028 FORMAT(/, "     OTHER OUTFLOWS", 14X, "SEDIMENT ASSOCIATED OUTFLOWS", 10X, &
-            &"<--TOTAL OUTFLOW--->")
+            "<--TOTAL OUTFLOW--->")
       WRITE(Printu, 99029)
       99029 FORMAT(" ", 30X, " ORGANIC P PO4-P ADS     TOTAL", 15X, "PO4-P  PHOSPHOR")
       WRITE(Printu, 99030)
@@ -1355,7 +1355,7 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99032)
       99032 FORMAT(/, "  PO4 IMMOBILIZATION BY LAYER", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
             "LOWER", &
-            & 11X, "ACTIVE GW", 15X, "TOTAL")
+            11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99033)
       99033 FORMAT(" ", 44X, "SP4IMB", 14X, "UP4IMB", 14X, "LP4IMB", 14X, "AP4IMB", 14X, &
             "TP4IMB")
@@ -1387,7 +1387,7 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       WRITE(Printu, 99034) pcflx4
       WRITE(Printu, 99035)
       99035 FORMAT(/, " ", "ORGP MINERALIZATION BY LAYER", 15X, "SURFACE", 10X, "UPPER PRIN", 15X, &
-            &"LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
+            "LOWER", 11X, "ACTIVE GW", 15X, "TOTAL")
       WRITE(Printu, 99036)
       99036 FORMAT(" ", 44X, "SORPMN", 14X, "UORPMN", 14X, "LORPMN", 14X, "AORPMN", 14X, &
             "TORPMN")
@@ -1432,7 +1432,7 @@ SUBROUTINE phoprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    matdif = matin - (ppopho + pcflx3(2))
 
    CALL balchk(i1, LSno, DAtim, MEssu, Printu, MSgfl, pstors, pstor, matin, matdif, unitid, i1, &
-         & PWcnt(1))
+         PWcnt(1))
 
    IF (Binu > 0 .AND. abs(BFlag(11)) <= Lev) THEN
       !       write binary output
@@ -1537,8 +1537,8 @@ END SUBROUTINE phorst
 
 
 SUBROUTINE phorxn(Lsno, Msgfl, Datim, Messu, Itmaxp, Gppm, Brxpfg, Crxpfg, Forpfg, Tmp, Moistm, &
-      & Soilm, Ppm, Layid, Kplp, Puptfg, Puptg, Pmxrat, Wiltpt, Smst, Pdefc, Pwcnt, &
-      & Pecnt, Pho, Phorxf)
+      Soilm, Ppm, Layid, Kplp, Puptfg, Puptg, Pmxrat, Wiltpt, Smst, Pdefc, Pwcnt, &
+      Pecnt, Pho, Phorxf)
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -1611,8 +1611,8 @@ SUBROUTINE phorxn(Lsno, Msgfl, Datim, Messu, Itmaxp, Gppm, Brxpfg, Crxpfg, Forpf
 
    !  + + + LOCAL VARIABLES + + +
    REAL :: adsp4, cmaxp4, desp4, dif35, frac, immp4, kadp, kdsp, kf1p, kimp, kimpk, kmp, kmpk, &
-         & kplpk, maxupt, minzop, n1ip, orgp, p4ad, p4cy, p4su, pltp, tfrac, thkadp, thkdsp, &
-         & thkimp, thkmp, thplp, torgp, tp4ad, tp4su, tpo4, utp4, utp4tg, xfixp4, xmaxp4
+         kplpk, maxupt, minzop, n1ip, orgp, p4ad, p4cy, p4su, pltp, tfrac, thkadp, thkdsp, &
+         thkimp, thkmp, thplp, torgp, tp4ad, tp4su, tpo4, utp4, utp4tg, xfixp4, xmaxp4
    CHARACTER(4) :: chstr
    CHARACTER(1), DIMENSION(4) :: chstr1
    INTEGER :: i4, sclu, sgrp
@@ -1691,7 +1691,7 @@ SUBROUTINE phorxn(Lsno, Msgfl, Datim, Messu, Itmaxp, Gppm, Brxpfg, Crxpfg, Forpf
          tpo4 = p4ad + p4su
 
          CALL sv(Moistm, Soilm, tpo4, xfixp4, cmaxp4, xmaxp4, kf1p, n1ip, Lsno, Messu, Msgfl, &
-               & Datim, Itmaxp, po4id, Layid, p4su, Pecnt(1), p4cy, p4ad)
+               Datim, Itmaxp, po4id, Layid, p4su, Pecnt(1), p4cy, p4ad)
 
          !         zero fluxes since this method is based on
          !         instantaneous equilibrium

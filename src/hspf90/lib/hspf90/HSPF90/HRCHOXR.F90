@@ -381,7 +381,7 @@ SUBROUTINE oxrx
          reqfg = 2
          tsnam = "GATMP "
          CALL hreqts(GAtfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, GAtfp, GAtmp)
+               msecnm, opfgnm, GAtfp, GAtmp)
 
          !         calculate oxygen saturation level for current air
          !         temperature; satdo is expressed as mg oxygen per liter
@@ -450,7 +450,7 @@ SUBROUTINE oxrx
          !         and compute associated fluxes
 
          CALL oxben(BRbod(1), BEnod, TW, DEpcor, SCrfac, TCben, EXpod, EXprel, DOx, BOd, doben, &
-               & bodbnr)
+               bodbnr)
 
          BEndox = -doben * volsp
          BNrbod = bodbnr * volsp
@@ -467,7 +467,7 @@ SUBROUTINE oxrx
          tsnam = "WIND  "
          opfgnm = "LKFG  "
          CALL hreqts(WDfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, RChno, tsnam, tssub, secnam, &
-               & msecnm, opfgnm, LKfg, WInd)
+               msecnm, opfgnm, LKfg, WInd)
       ELSE
          WInd = 0.0
       END IF
@@ -477,7 +477,7 @@ SUBROUTINE oxrx
       !         korea has already been calculated in section gqual
 
       IF (GQfg <= 0 .OR. GQalfg(4)/=1) CALL oxrea(LKfg, WInd, CForea, AVvele, AVdepe, TCginv, &
-            & REamfg, REak, REakt, EXpred, EXprev, LEn, DElth, TW, DElts, DElt60, UUnits, KOrea)
+            REamfg, REak, REakt, EXpred, EXprev, LEn, DElth, TW, DElts, DElt60, UUnits, KOrea)
 
       !       calculate oxygen saturation level for current water
       !       temperature; satdo is expressed as mg oxygen per liter
@@ -925,7 +925,7 @@ SUBROUTINE oxprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
       WRITE(Printu, 99011)
       99011 FORMAT(5X, "OTHER GAINS/LOSSES", 11X, "TOTAL  REAERATION", "   BOD DECAY", 6X, &
             "DEMAND", &
-            & 6X, "CATION", 6X, "GROWTH", 7X, "RESP.", 6X, "GROWTH")
+            6X, "CATION", 6X, "GROWTH", 7X, "RESP.", 6X, "GROWTH")
       WRITE(Printu, 99012) pcflx3(8), (pcflx3(j), j = 1, 7)
 
       IF (NExits > 1) THEN
@@ -985,10 +985,10 @@ SUBROUTINE oxprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    !     material balance
    doxin = piflx(1) + pcflx3(1)
    doxdif = doxin + pcflx3(2) + pcflx3(3) + pcflx3(4) + pcflx3(5) + pcflx3(6) + pcflx3(7) &
-         & - pcflx1(1)
+         - pcflx1(1)
    i = 3
    CALL balchk(i, RChno, DAtim, MEssu, Printu, MSgfl, prdoxs, prdox, doxin, doxdif, unitid, i1, &
-         & OXwcnt)
+         OXwcnt)
 
    !     bod printout
 
@@ -1004,7 +1004,7 @@ SUBROUTINE oxprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
       99018 FORMAT(56X, "BENTHAL", 15X, "DENITRIF-", 6X, "PHYTO.", 8X, "ZOO.", "  BENTH.ALG.")
       WRITE(Printu, 99019)
       99019 FORMAT(5X, "OTHER GAINS/LOSSES", 11X, "TOTAL       DECAY", 5X, "RELEASE", 8X, &
-            &"SINK     ICATION", 3(7X, "DEATH"))
+            "SINK     ICATION", 3(7X, "DEATH"))
       WRITE(Printu, 99012) pcflx4(8), (pcflx4(j), j = 1, 7)
 
       IF (NExits > 1) THEN
@@ -1060,7 +1060,7 @@ SUBROUTINE oxprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    boddif = bodin + pcflx4(1) + pcflx4(3) + pcflx4(4) - pcflx1(2)
    i = 3
    CALL balchk(i, RChno, DAtim, MEssu, Printu, MSgfl, prbods, prbod, bodin, boddif, unitid, i1, &
-         & OXwcnt)
+         OXwcnt)
 
    IF (Binu > 0 .AND. abs(BFlag(7)) <= Lev) THEN
       !       write binary output
@@ -1085,7 +1085,7 @@ SUBROUTINE oxprt(Lev, Printu, Facta, Factb, Fluxid, Unitfg, Binu)
    99012 FORMAT(7X, "(POS. INDICATES GAIN)", 1X, 8(1PE10.3, 2X))
    99013 FORMAT(/, 5X, "OUTFLOW", 17X, 1PE10.3)
    99014 FORMAT(/, 5X, "OUTFLOWS", 21X, "TOTAL", 6X, "INDIVIDUAL GATE OUTFLOWS", /, " ", 31X, &
-         &"OUTFLOW", 5(2X, i10))
+         "OUTFLOW", 5(2X, i10))
    99015 FORMAT(29X, 6(1PE10.3, 2X))
 
 END SUBROUTINE oxprt

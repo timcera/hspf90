@@ -1,9 +1,30 @@
 SUBROUTINE zptrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
-   USE hec_zdssbz_state
-   USE hec_zdssnz_state
-   USE hec_zdssmz_state
+   USE hec_zdsskz_state, ONLY: nbsize, &
+         kunit, &
+         kfsize, &
+         klock, &
+         kreado, &
+         kmxrec, &
+         kbsadd, &
+         key1, &
+         key2, &
+         key3, &
+         khandl
+   USE hec_zdssbz_state, ONLY: mxbuff, &
+         ibuff, &
+         jcrec, &
+         jbunit, &
+         jwrite, &
+         jbuff, &
+         jmxrec, &
+         lsbuff, &
+         lockbf, &
+         nbsize
+   USE hec_zdssnz_state, ONLY: nkey, &
+         jeoffl
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -63,10 +84,10 @@ SUBROUTINE zptrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
 
    IF (MLevel >= 14) THEN
       WRITE(MUnit, 99001) ihandl, Jadd, nrec, nword, Narray, Ifltab(KLock), JBuff, Ifltab(KMxrec) &
-            & , Lsaveb
+            , Lsaveb
       99001 FORMAT(t12, "----DSS---Debug:  Enter ZPTREC;  Unit:", i3, /, t16, "Write Address:", i9,&
-            &",  Rec:", i7, ", Word:", i4, ", Size:", i6, /, t16, "Lock:", i2, ",  JBUFF:", i3, &
-            &",  MXREC:", i8, ",  Save Buff:", l2)
+            ",  Rec:", i7, ", Word:", i4, ", Size:", i6, /, t16, "Lock:", i2, ",  JBUFF:", i3, &
+            ",  MXREC:", i8, ",  Save Buff:", l2)
       WRITE(MUnit, 99002) JCrec
       WRITE(MUnit, 99003) JBunit
       WRITE(MUnit, 99004) LSbuff
@@ -91,7 +112,7 @@ SUBROUTINE zptrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    IF (Ifltab(KReado) == 1) THEN
       WRITE(MUnit, 99009) iunit
       99009 FORMAT(t3, "-----DSS---ZPTREC;  Unit", i4, ":  File has been", &
-            &" Placed in a Read Access Only Mode")
+            " Placed in a Read Access Only Mode")
       nreado = nreado + 1
       IF (nreado >= 40) THEN
          WRITE(MUnit, *) " *** Excess Write with Read Only Errors ***"
@@ -107,7 +128,7 @@ SUBROUTINE zptrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
       WRITE(MUnit, 99010) Jadd, Ifltab(KFsize)
       99010 FORMAT(///, " ********** DSS ******** ERROR DURING READ", / &
             " ZPTREC, Invalid address:", &
-            & i14, ",  File Size:", i14, /)
+            i14, ",  File Size:", i14, /)
       WRITE(MUnit, 99015) iunit, irec, nword, Narray
 
       jstat = Ifltab(KFsize)
@@ -305,7 +326,7 @@ SUBROUTINE zptrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
       CALL zgetrw(Ifltab(KFsize), irec, iword)
       WRITE(MUnit, 99013) Ifltab(KFsize), irec, iword
       99013 FORMAT(t12, "-----DSS---Debug:  Exit ZPTREC", /, t16, "File Size:", i9, " Words (", i7,&
-            &" Records,", i5, " Words)")
+            " Records,", i5, " Words)")
       WRITE(MUnit, 99002) JCrec
       WRITE(MUnit, 99003) JBunit
       WRITE(MUnit, 99005) JWrite
@@ -317,7 +338,7 @@ SUBROUTINE zptrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    400 WRITE(MUnit, 99014) Jadd, irec, istat, jstat
    99014 FORMAT(///, " ********* DSS ******** ERROR ON WRITE/READ REQUEST", /, &
          " ZPTREC, ADDRESS:", &
-         & i9, "  RECORD:", i8, "  STATUS:", 8I8)
+         i9, "  RECORD:", i8, "  STATUS:", 8I8)
 
    WRITE(MUnit, 99015) iunit, irec, nword, Narray
 
@@ -335,15 +356,15 @@ SUBROUTINE zptrec(Ifltab, Iarray, Narray, Jadd, Lsaveb)
    !     No - some other error
    500 WRITE(MUnit, 99016) iunit, irec, istat, jstat, JCrec
    99016 FORMAT(///, " ********* DSS ********* ERROR ON WRITE REQUEST", /, &
-         &" ROUTINE ZPTREC, Unit and Record:", 2I10, "  Status:", i8, /, "  Record Buffer: ", &
-         & 8I9)
+         " ROUTINE ZPTREC, Unit and Record:", 2I10, "  Status:", i8, /, "  Record Buffer: ", &
+         8I9)
 
    CALL zabort(Ifltab, 40, "ZPTREC", jstat, Jadd, "Write Error")
 
    600 WRITE(MUnit, 99017) Ifltab(KUnit), NKey, Ifltab(KEy1), Ifltab(KEy2), Ifltab(KEy3)
    99017 FORMAT(///, " ******** DSS: ERROR; IFLTAB HAS BECOME CORRUPT", /, &
-         &"  This is due to a program error (array overwritten)", /, " UNIT =", i4, &
-         & "  NKEY =", i8, "  KEYS 1, 2, 3 =", 3I8, /, " Note: All keys must equal NKEY", //)
+         "  This is due to a program error (array overwritten)", /, " UNIT =", i4, &
+         "  NKEY =", i8, "  KEYS 1, 2, 3 =", 3I8, /, " Note: All keys must equal NKEY", //)
 
    i = Ifltab(KEy1)
    CALL zabort(Ifltab, 50, "ZPTREC", i, Ifltab(KEy1), "Corrupt Key")

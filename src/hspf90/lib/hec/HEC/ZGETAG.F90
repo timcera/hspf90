@@ -1,6 +1,7 @@
 SUBROUTINE zgetag(Ifltab, Cpath, Ctag)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdsskz_state
+   USE hec_zdsskz_state, ONLY: ktags, &
+         kseqno
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

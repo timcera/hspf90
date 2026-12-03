@@ -239,14 +239,14 @@ SUBROUTINE tracer
       DO j = 1, 5
          !THJ          MST(J)= PAD(MSTFP(J)+IVL1)
          CALL hreqts(MStfp(j), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, flgval, MSt(j))
+               secnam, msecnm, opfgnm, flgval, MSt(j))
       END DO
 
       tsnam = "FRAC  "
       DO j = 1, 8
          !THJ          FRAC(J)= PAD(FRACFP(J)+IVL1)
          CALL hreqts(FRacfp(j), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, flgval, FRac(j))
+               secnam, msecnm, opfgnm, flgval, FRac(j))
       END DO
       !       the above time series are available from mstlay or
       !       other agri-chemical sections
@@ -256,7 +256,7 @@ SUBROUTINE tracer
    reqfg = 2
    tsnam = "PREC  "
    CALL hreqts(PRecfp, IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, secnam, &
-         & msecnm, opfgnm, flgval, PRec)
+         msecnm, opfgnm, flgval, PRec)
 
    !     get lateral inflows
    DO i = 1, 5
@@ -279,7 +279,7 @@ SUBROUTINE tracer
          tsnam = "TRADFX"
          tssub(1) = i
          CALL hreqts(TRaffp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, TRadfg(n), tradfx)
+               secnam, msecnm, opfgnm, TRadfg(n), tradfx)
          TRaddr(i) = tradfx
       ELSE IF (TRadfg(n) >= 1) THEN
          TRaddr(i) = dayval(TRafxm(MOn, i), TRafxm(NXtmon, i), DAy, NDays)
@@ -294,7 +294,7 @@ SUBROUTINE tracer
          tsnam = "TRADWT"
          tssub(1) = i
          CALL hreqts(TRacfp(i), IVl1, reqfg, MEssu, MSgfl, DAtim, optyp, LSno, tsnam, tssub, &
-               & secnam, msecnm, opfgnm, TRadfg(n + 1), tradcn)
+               secnam, msecnm, opfgnm, TRadfg(n + 1), tradcn)
          TRadwt(i) = PRec * tradcn
       ELSE IF (TRadfg(n + 1) >= 1) THEN
          TRadwt(i) = PRec * dayval(TRacnm(MOn, i), TRacnm(NXtmon, i), DAy, NDays)
@@ -594,7 +594,7 @@ SUBROUTINE traprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
 
    !  + + + EXTERNALS + + +
    99010 FORMAT("     LATERAL INFLOWS              SURFACE     UPPER", &
-         &" INTERFLOW     LOWER ACTIVE GW     TOTAL")
+         " INTERFLOW     LOWER ACTIVE GW     TOTAL")
    99011 FORMAT(31X, "    SLITRS    ULITRS    ILITRS    LLITRS", "    ALITRS    TLITRS")
    99012 FORMAT(31X, 1P6E10.3, /)
 
@@ -646,8 +646,8 @@ SUBROUTINE traprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       99002 FORMAT(/, " ", "  STATE VARIABLES   ", a8)
       WRITE(Printu, 99003)
       99003 FORMAT(" ", "    STORAGES BY LAYERS", 11X, "SURFACE", 5X, &
-            &"UPPER PRINCIPAL  UPPER TRANS(INTER)     LOWER", "  ACTIVE GROUNDWATER", 15X, &
-            &"TOTAL")
+            "UPPER PRINCIPAL  UPPER TRANS(INTER)     LOWER", "  ACTIVE GROUNDWATER", 15X, &
+            "TOTAL")
    END IF
 
    CALL trnvec(i5, TRst1, Mfacta, Mfactb, pstat)
@@ -706,7 +706,7 @@ SUBROUTINE traprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
       IF (Printu > 0 .AND. PFlag(12) <= Lev) THEN
          WRITE(Printu, 99007)
          99007 FORMAT("     ATMOSPHERIC DEPOSITION    <-------SURFACE", &
-               &" LAYER--------><------UPPER LAYER PRIN------>")
+               " LAYER--------><------UPPER LAYER PRIN------>")
          WRITE(Printu, 99008)
          99008 FORMAT(31X, "       DRY       WET     TOTAL       DRY", "       WET     TOTAL")
          WRITE(Printu, 99009) pcflx3(1), pcflx4(1), padtot(1), pcflx3(2), pcflx4(2), padtot(2)
@@ -743,13 +743,13 @@ SUBROUTINE traprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    IF (Printu > 0 .AND. PFlag(12) <= Lev) THEN
       WRITE(Printu, 99013)
       99013 FORMAT("     FLOWS (ALL IN SOLUTION)   <--SURFACE LAYER--->", &
-            &"<-UPPER LAYER PRIN-> INTERFLOW<---LOWER LAYER----> GRNDWATER", 15X, "TOTAL")
+            "<-UPPER LAYER PRIN-> INTERFLOW<---LOWER LAYER----> GRNDWATER", 15X, "TOTAL")
       WRITE(Printu, 99014)
       99014 FORMAT(" ", 30X, "   OUTFLOW      PERC      PERC  TO TRANS   ", &
-            &"OUTFLOW      PERC DEEP PERC   OUTFLOW", 13X, "OUTFLOW")
+            "OUTFLOW      PERC DEEP PERC   OUTFLOW", 13X, "OUTFLOW")
       WRITE(Printu, 99015) TRacid
       99015 FORMAT(" ", 6X, 5A4, 9X, "SOTRS     SPTRS     UPTRS     IITRS", 5X, &
-            &"IOTRS     LPTRS    LDPTRS     AOTRS", 15X, "POTRS")
+            "IOTRS     LPTRS    LDPTRS     AOTRS", 15X, "POTRS")
    END IF
    CALL trnvec(i5, TRcfx1(1, Lev), Mfacta, Mfactb, pcflx1)
 
@@ -798,7 +798,7 @@ SUBROUTINE traprt(Lev, Printu, Agmaid, Mfacta, Mfactb, Unitfg, Binu)
    matdif = matin - ppotrs - pcflx2(2)
 
    CALL balchk(i1, LSno, DAtim, MEssu, Printu, MSgfl, pstors, pstor, matin, matdif, unitid, i1, &
-         & TRwcnt(1))
+         TRwcnt(1))
 
    IF (Binu > 0 .AND. abs(BFlag(12)) <= Lev) THEN
       !       write binary output

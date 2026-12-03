@@ -133,7 +133,7 @@ END SUBROUTINE stattr
 
 
 SUBROUTINE staprt(Expfl, Dspfg, Stafl, Irec, Brsfg, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, &
-      & Ians, Ldevcd, Hancnt, Mkid, Mkx, Mky)
+      Ians, Ldevcd, Hancnt, Mkid, Mkx, Mky)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'CMAPDT.INC'
    INCLUDE 'CSTAID.INC'
@@ -361,7 +361,7 @@ SUBROUTINE staprt(Expfl, Dspfg, Stafl, Irec, Brsfg, Xyout, Tymin, Txmin, Popcnt,
             !           do aide screen
             !           remove option identifiers
             CALL gedopt(i1, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, i0, Ldevcd, Hancnt, Mkid, &
-                  & Mkx, Mky)
+                  Mkx, Mky)
             !           set scenario, loc, cons for temp class
             CALL clget(i1, scen, loc, cons, act)
             tscen = scen
@@ -386,7 +386,7 @@ SUBROUTINE staprt(Expfl, Dspfg, Stafl, Irec, Brsfg, Xyout, Tymin, Txmin, Popcnt,
             CALL zquiet
             !           display option identifiers
             CALL gedopt(i1, Xyout, Tymin, Txmin, Popcnt, Optid, Optnam, Ians, Ldevcd, Hancnt, &
-                  & Mkid, Mkx, Mky)
+                  Mkid, Mkx, Mky)
          END IF
       END IF
    END IF

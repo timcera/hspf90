@@ -31,7 +31,7 @@ SUBROUTINE omsg(Messu, Messfl, Sclu, Sgrp, Count)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: cont, cpos, decp, i0, i6, ilen, initfg, ipos, jlen, maxact, maxclu, maxcnt, maxgrp, &
-         & olen, rlen, rpos, sdig, tpos
+         olen, rlen, rpos, sdig, tpos
    CHARACTER(64) :: fname
    CHARACTER(1), DIMENSION(80) :: tbuf1
    CHARACTER(80) :: tbuff
@@ -185,7 +185,7 @@ SUBROUTINE omsg(Messu, Messfl, Sclu, Sgrp, Count)
 
    !     + + + OUTPUT FORMATS + + +
    99002 FORMAT(" **************************************************", &
-         &"**********************************")
+         "**********************************")
    99003 FORMAT(" ")
    99004 FORMAT(" * ", a80, " *")
    99007 FORMAT(" *", 82X, "*")

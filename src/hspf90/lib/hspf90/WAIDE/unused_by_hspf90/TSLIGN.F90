@@ -23,7 +23,7 @@ SUBROUTINE tslign(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Title, Numhdr, Head
    !
    CHARACTER(1), DIMENSION(1) :: blnk, dash
    INTEGER :: count, first, flag, getnum, i, i0, i1, i6, id, ilen, init, inum, ipos, iret, iwrt, &
-         & j, k, lenbuf, lret, npos, numb, nval, olen, pause, retcod, saind, sgrp, sumflg
+         j, k, lenbuf, lret, npos, numb, nval, olen, pause, retcod, saind, sgrp, sumflg
    REAL, DIMENSION(MAXD) :: data, odata
    INTEGER, DIMENSION(6) :: date, tdate
    INTEGER, DIMENSION(MAXD) :: dtfg
@@ -33,8 +33,8 @@ SUBROUTINE tslign(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Title, Numhdr, Head
    REAL, DIMENSION(LSUM) :: scnt, sum
    CHARACTER(1), DIMENSION(250) :: tbuff
    EXTERNAL copyi, copyr, gettxt, pmxtxi, prntxt, prtlin, prtlno, prtstr, prtsum, timadd, timcnv, &
-         & timdif, tsbget, tsbtim, tsbwds, wdbsgr, wtegrp, zbldwr, zgtret, zipc, zipi, zipr, &
-         & zstcma, zwnsop
+         timdif, tsbget, tsbtim, tsbwds, wdbsgr, wtegrp, zbldwr, zgtret, zipc, zipi, zipr, &
+         zstcma, zwnsop
    !
    ! End of declarations
    !
@@ -408,7 +408,7 @@ SUBROUTINE tslign(Messfl, Sclu, Pthnam, Wdmsfl, Numdsn, Dsn, Title, Numhdr, Head
                   !             print sums if requested
                   !               some summary requested
                   IF (sumflg == 1) CALL prtsum(FUnit, Numdsn, ENdmo, WIdth, date, TOtave, SGfd, &
-                        & DPla, THrsh, LSUM, sum, scnt, TOrf, LInes, pause, iret)
+                        DPla, THrsh, LSUM, sum, scnt, TOrf, LInes, pause, iret)
 
                   !PRH            ELSE IF (IRET.EQ.2) THEN
                   !PRHC             back up one screen of values
@@ -530,7 +530,7 @@ END SUBROUTINE tslign
 
 
 SUBROUTINE prtsum(Funit, Numdsn, Endmo, Wdth, Date, Totave, Sgfd, Dpla, Thrsh, Lsum, Sum, Scnt, &
-      & Torf, Lines, Pause, Iret)
+      Torf, Lines, Pause, Iret)
    IMPLICIT NONE (TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

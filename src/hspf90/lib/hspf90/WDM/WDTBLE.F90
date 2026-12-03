@@ -1,8 +1,8 @@
 !
 
 SUBROUTINE wdtbtm(Messfl, Mfid, Tclu, Tgrp, Wdmsfl, Dsn, Tabind, Nrow, Tflds, Tnum, Ttyp, Tlen, &
-      & Tcol, Tspa, Mtbnam, Tgrppt, Aflds, Anum, Atyp, Alen, Acol, Aspa, Aclu, Agrp, &
-      & Retcod)
+      Tcol, Tspa, Mtbnam, Tgrppt, Aflds, Anum, Atyp, Alen, Acol, Aspa, Aclu, Agrp, &
+      Retcod)
    USE hspf_shared_buffer_state, ONLY: &
          recno, &
          wibuff
@@ -74,7 +74,7 @@ SUBROUTINE wdtbtm(Messfl, Mfid, Tclu, Tgrp, Wdmsfl, Dsn, Tabind, Nrow, Tflds, Tn
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: dpos, drec, epos, erec, i, lclu, lgrp, lmesfl, lpos, lrec, mxtab, newpos, pdat, &
-         & pdatv, pdatvl, rind, tabdim, tabid, tbcnt, totspa
+         pdatv, pdatvl, rind, tabdim, tabid, tbcnt, totspa
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: wdptcl, wdrcgo, wdrcgx, wtbdcl, wtbicl
@@ -94,7 +94,7 @@ SUBROUTINE wdtbtm(Messfl, Mfid, Tclu, Tgrp, Wdmsfl, Dsn, Tabind, Nrow, Tflds, Tn
    CALL wdtbcg(Messfl, Wdmsfl, Tclu, Tgrp, lmesfl, lclu, lgrp, Retcod)
    !       get table information from message file
    IF (Retcod == 0) CALL wdtbsp(lmesfl, lclu, lgrp, Mtbnam, Tflds, Ttyp, Tlen, Tcol, Tspa, Tnum, &
-         & Aclu, Agrp, Aflds, Atyp, Alen, Acol, Aspa, Anum, Retcod)
+         Aclu, Agrp, Aflds, Atyp, Alen, Acol, Aspa, Anum, Retcod)
 
    IF (Retcod == 0) THEN
       !     does template already exist?
@@ -164,7 +164,7 @@ SUBROUTINE wdtbtm(Messfl, Mfid, Tclu, Tgrp, Wdmsfl, Dsn, Tabind, Nrow, Tflds, Tn
       lpos = pdat + 2 + (Tgrppt - 1) * 7
 
       READ(Mtbnam, 99001) WIbuff(lpos, rind), WIbuff(lpos + 1, rind), WIbuff(lpos + 2, rind), &
-            & WIbuff(lpos + 3, rind)
+            WIbuff(lpos + 3, rind)
 
       !     + + + INPUT FORMATS + + +
       99001 FORMAT(4A4)
@@ -183,7 +183,7 @@ END SUBROUTINE wdtbtm
 
 
 SUBROUTINE wdtbfx(Wdmsfl, Dsn, Tabind, Tabnam, Tbcnt, Lrec, Tgrppt, Mfid, Tclu, Tgrp, Nrow, &
-      & Retcod)
+      Retcod)
    USE hspf_shared_buffer_state, ONLY: &
          wibuff
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -338,7 +338,7 @@ SUBROUTINE wdtbfn(Wdmsfl, Dsn, Tabind, Mtbnam, Tbcnt, Lrec, Tgrppt, Nrow, Retcod
             lpos = lpos + 7
             WRITE(wtbnam, 99001) WIbuff(lpos, rind), WIbuff(lpos + 1, rind), WIbuff(lpos + 2, rind)&
                   , &
-                  & WIbuff(lpos + 3, rind)
+                  WIbuff(lpos + 3, rind)
 
             !           + + + OUTPUT FORMATS + + +
             99001 FORMAT(4A4)
@@ -363,7 +363,7 @@ END SUBROUTINE wdtbfn
 
 
 SUBROUTINE wdtbsp(Messfl, Tclu, Tgrp, Mtbnam, Tflds, Ttyp, Tlen, Tcol, Tspa, Tnum, Aclu, Agrp, &
-      & Aflds, Atyp, Alen, Acol, Aspa, Anum, Retcod)
+      Aflds, Atyp, Alen, Acol, Aspa, Anum, Retcod)
    USE hspf_shared_buffer_state, ONLY: &
          wibuff
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -420,7 +420,7 @@ SUBROUTINE wdtbsp(Messfl, Tclu, Tgrp, Mtbnam, Tflds, Ttyp, Tlen, Tcol, Tspa, Tnu
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: agrflg, class, dind, donfg, dpos, drec, glen, i, i16, id, ityp, ival, lclu, lgrp, &
-         & mlen, newpos, olen, order, qword, rdwrfg, txtlen
+         mlen, newpos, olen, order, qword, rdwrfg, txtlen
    CHARACTER(1), DIMENSION(16) :: ltbnam
 
    !  + + + FUNCTIONS + + +
@@ -710,7 +710,7 @@ SUBROUTINE wdtbsu(Wdmsfl, Dsn, Tabmax, Tabbas, Tabcnt, Tabnam, Tabid, Tabdim, Pd
       lpos = pdat + 2 + (Tabbas - 1) * 7
       DO i = 1, Tabcnt
          WRITE(cbuf16, 99001) WIbuff(lpos, lind), WIbuff(lpos + 1, lind), WIbuff(lpos + 2, lind), &
-               & WIbuff(lpos + 3, lind)
+               WIbuff(lpos + 3, lind)
 
          !        + + + OUTPUT FORMATS + + +
          99001 FORMAT(4A4)
@@ -994,7 +994,7 @@ SUBROUTINE wtbput(Wdmsfl, Dsn, Tabnam, Tabind, Datflg, Frow, Nrow, Fspa, Nspa, T
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: aspa, cpos, crow, dind, dpos, drec, gpos, grow, idum, lind, lpos, lrec, lrow, lspa, &
-         & pdat, tabdim, tabid, tabptr, tbcnt, tgrppt, trow, tspa, xspa
+         pdat, tabdim, tabid, tabptr, tbcnt, tgrppt, trow, tspa, xspa
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: wdrcgo
@@ -1161,7 +1161,7 @@ SUBROUTINE wtbget(Wdmsfl, Dsn, Tabnam, Tabind, Datflg, Frow, Nrow, Fspa, Nspa, T
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: aspa, cpos, crow, dind, dpos, drec, gpos, grow, idum, lind, lpos, lrec, lrow, lspa, &
-         & pdat, tabdim, tabid, tabptr, tbcnt, tgrppt, trow, tspa, xspa
+         pdat, tabdim, tabid, tabptr, tbcnt, tgrppt, trow, tspa, xspa
 
    !  + + + FUNCTIONS + + +
    INTEGER, EXTERNAL :: wdrcgo

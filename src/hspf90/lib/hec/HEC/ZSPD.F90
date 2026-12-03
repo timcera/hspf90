@@ -1,8 +1,10 @@
 SUBROUTINE zspd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2type, Values, &
-      & Clabel, Label, Iuhead, Nuhead, Iplan, Istat)
+      Clabel, Label, Iuhead, Nuhead, Iplan, Istat)
    USE, INTRINSIC :: iso_fortran_env, ONLY: INT32
-   USE hec_zdssmz_state
-   USE hec_zdssbf_state
+   USE hec_zdssmz_state, ONLY: munit, &
+         mlevel
+   USE hec_zdssbf_state, ONLY: igbuff, &
+         int32
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations
@@ -56,9 +58,9 @@ SUBROUTINE zspd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
       WRITE(MUnit, 99001) Nord, Ncurve, Ihoriz, Label, Iplan, Nuhead, Cpath(1:npath)
       99001 FORMAT(t5, "----- Enter ZSPD  -----", /, t11, "NORD:", i6, ",  NCURVE:", i4, ", " // &
             " IHORIZ:", &
-            & i4, /, t11, "LABEL: ", l1, ",  IPLAN:", i3, ",  NUHEAD:", i5, /, t11, &
+            i4, /, t11, "LABEL: ", l1, ",  IPLAN:", i3, ",  NUHEAD:", i5, /, t11, &
             "Pathname: ", &
-            & a)
+            a)
    END IF
 
    !     IF (IFLTAB(1).EQ.4) THEN
@@ -84,20 +86,20 @@ SUBROUTINE zspd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
 
       IF (MLevel >= 1) WRITE(MUnit, 99002) Nord, Cpath(1:npath)
       99002 FORMAT(/, " *** ERROR:  ZSPD;  The Number of Ordinates is Less", " than One ***", /, &
-            &" Number Supplied:", i6, /, " Pathname: ", a, /)
+            " Number Supplied:", i6, /, " Pathname: ", a, /)
       Istat = -4
    ELSE IF (Ncurve < 1) THEN
 
       IF (MLevel >= 1) WRITE(MUnit, 99003) Ncurve, Cpath(1:npath)
       99003 FORMAT(/, " *** ERROR:  ZSPD;  The Number of Curves is Less", " than One ***", /, &
-            &" Number Supplied:", i6, /, " Pathname: ", a, /)
+            " Number Supplied:", i6, /, " Pathname: ", a, /)
       Istat = -5
    ELSE IF (Ncurve > 50) THEN
 
       IF (MLevel >= 1) WRITE(MUnit, 99004) Ncurve, Cpath(1:npath)
       99004 FORMAT(/, " *** ERROR:  ZSPD;  The Number of Curves is Greater", " than 50 ***", /, &
-            &" Number Supplied:", i6, "  (Up to 50 curves may", " be stored in one record)", /, &
-            &" Pathname: ", a)
+            " Number Supplied:", i6, "  (Up to 50 curves may", " be stored in one record)", /, &
+            " Pathname: ", a)
       Istat = -5
    ELSE
 
@@ -126,7 +128,7 @@ SUBROUTINE zspd(Ifltab, Cpath, Nord, Ncurve, Ihoriz, C1unit, C1type, C2unit, C2t
       jtype = 200
 
       CALL zwritx(Ifltab, Cpath, npath, IGbuff, nihead, ichead, 0, Iuhead, Nuhead, Values, nvals, &
-            & jtype, Iplan, Istat, lfound)
+            jtype, Iplan, Istat, lfound)
    END IF
 
    IF (MLevel >= 7) WRITE(MUnit, 99005) nvals, Istat

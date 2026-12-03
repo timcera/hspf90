@@ -111,13 +111,13 @@ SUBROUTINE prwmlm(Messfl, Wdmsfl, Sclu, Dsncnt, Dsn, Wndnam)
    ! Local variable declarations
    !
    INTEGER :: dind, donfg, dptr, drec, dstype, errflg, i, iret, j, l, retc, saind, salen, sarqwd, &
-         & satyp, saupfg, sgrp
+         satyp, saupfg, sgrp
    CHARACTER(1), DIMENSION(6) :: sanam
    INTEGER, DIMENSION(12) :: sareq
    CHARACTER(20) :: tmpnam
    INTEGER, EXTERNAL :: wddtfg, wdrcgo
    EXTERNAL pmxtxi, prntxi, wattus, wddsck, wdrcup, wdsaam, wdsagn, wdsagy, zgtret, zmnsst, &
-         & zstcma, zwnset
+         zstcma, zwnset
    !
    ! End of declarations
    !
@@ -193,7 +193,7 @@ SUBROUTINE prwmlm(Messfl, Wdmsfl, Sclu, Dsncnt, Dsn, Wndnam)
             !             save message
             CALL zmnsst
             CALL wdsaam(Messfl, saind, sanam, satyp, salen, dptr, Wndnam, WIbuff(1, dind), &
-                  & WRbuff(1, dind), errflg)
+                  WRbuff(1, dind), errflg)
             !             write modified attributes
             CALL wdrcup(Wdmsfl, dind)
          END IF
@@ -242,7 +242,7 @@ SUBROUTINE prwmad(Messfl, Wdmsfl, Sclu, Dsncnt, Dsn)
    !
    CHARACTER(1) :: blnk
    INTEGER :: clen, donfg, i, i0, i1, init, onum, retcod, saind, salen, sarqwd, satyp, saupfg, &
-         & sgrp
+         sgrp
    REAL(KIND=REAL64) :: dval
    INTEGER, DIMENSION(2) :: otyp
    REAL :: rval
@@ -306,7 +306,7 @@ SUBROUTINE prwmad(Messfl, Wdmsfl, Sclu, Dsncnt, Dsn)
                sgrp = 18
             END IF
             CALL pmxtxm(Messfl, Sclu, sgrp, i1, init, onum, otyp, i1, Dsn(i), rval, dval, clen, &
-                  & sanam)
+                  sanam)
             init = -1
          END DO
          !         hold screen
@@ -355,7 +355,7 @@ SUBROUTINE wdsaam(Messfl, Saind, Sanam, Satyp, Salen, Dptr, Wndnam, Tibuff, Trbu
    REAL(KIND=REAL64) :: dval
    INTEGER, SAVE :: i0, i1, i10, i6, i78
    EXTERNAL chrchr, chrdel, decchr, dprchr, intchr, wadgdf, wadgds, wadghl, wadgra, wadgva, &
-         & wdsasp, zedt0m, zipc, zscini, zstcma
+         wdsasp, zedt0m, zipc, zscini, zstcma
    !
    ! End of declarations
    !

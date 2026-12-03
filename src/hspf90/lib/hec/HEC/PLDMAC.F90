@@ -1,9 +1,18 @@
 SUBROUTINE pldmac(Cname, Istat)
-   USE hec_pnums_state
-   USE hec_pfiles_state
-   USE hec_plflag_state
-   USE hec_pint_state
-   USE hec_pchar_state
+   USE hec_pnums_state, ONLY: idsp
+   USE hec_pfiles_state, ONLY: imac
+   USE hec_plflag_state, ONLY: lmacro
+   USE hec_pint_state, ONLY: nf, &
+         ibf, &
+         ilf, &
+         idt, &
+         ipt, &
+         imacp, &
+         itbl, &
+         imxmcp
+   USE hec_pchar_state, ONLY: imxmcp, &
+         clbufm, &
+         cline
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! PARAMETER definitions
@@ -188,7 +197,7 @@ SUBROUTINE pldmac(Cname, Istat)
             !       * substitute any macro parameters
             !AC       WRITE (23,*) CLINE
             IF (subpar > 2) CALL pmcsub(CLine, subtxt, subpar, sub_bf, sub_lf, runtxt, NF, IBf, &
-                  & ILf)
+                  ILf)
 
             CLbufm(j) = CLine
          END DO Loop_2_2

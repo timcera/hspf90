@@ -57,6 +57,6 @@ SUBROUTINE zwrite(Ifltab, Cpath, Npath, Iuhead, Nuhead, Idata, Ndata, Iplan, Lfo
    jtype = IType
 
    CALL zwritx(Ifltab, Cpath, Npath, iihead, 2, ichead, 0, Iuhead, nh, Idata, nd, jtype, Iplan, &
-         & istat, Lfound)
+         istat, Lfound)
 
 END SUBROUTINE zwrite

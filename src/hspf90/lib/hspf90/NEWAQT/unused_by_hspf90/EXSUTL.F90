@@ -16,7 +16,7 @@ SUBROUTINE hsxini(Mxsite, Isubjc, Rertrm, Statdn, Rhsdt1)
    ! Local variable declarations
    !
    INTEGER :: act, csl, cun, curmap, dtran, dtts, dttu, i0, i1, id, intact, inum, ival, mapbrd, &
-         & mapdev, nmaps, sbcolr, sfcolr, sym, ubcolr, ufcolr
+         mapdev, nmaps, sbcolr, sfcolr, sym, ubcolr, ufcolr
    CHARACTER(20) :: aname
    INTEGER, DIMENSION(MXSEG) :: atmaj, atmin, clr1, clr2, clr3
    INTEGER, DIMENSION(2) :: backcl, sedate, ssdate
@@ -31,7 +31,7 @@ SUBROUTINE hsxini(Mxsite, Isubjc, Rertrm, Statdn, Rhsdt1)
    REAL, DIMENSION(2, MXMAP) :: rlat2, rlng2
    REAL, DIMENSION(MXSEG) :: rmax, rmin, wid1, wid2, wid3
    EXTERNAL cladd, clput, clputg, dtadd, dtinit, dtput, iniseg, mapini, modani, stcura, stnani, &
-         & zipi, zipr
+         zipi, zipr
    !
    ! End of declarations
    !
@@ -109,8 +109,8 @@ SUBROUTINE hsxini(Mxsite, Isubjc, Rertrm, Statdn, Rhsdt1)
    basnam(1) = " "
    cmsid(1) = " "
    CALL mapini(nmaps, mapdev, mapbrd, intact, mapdum, mapdum, sfcolr, ufcolr, sbcolr, ubcolr, &
-         & backcl, lsize, rlat2, rlng2, lsize(1), curmap, basnam, mapdum, basey, basex, &
-         & lsize(1), mapdum, cmsid)
+         backcl, lsize, rlat2, rlng2, lsize(1), curmap, basnam, mapdum, basey, basex, &
+         lsize(1), mapdum, cmsid)
    !     init subsets of wdm file
    CALL cladd(i0, id)
    cblnk = "        "
@@ -167,10 +167,10 @@ END SUBROUTINE hsxini
 
 
 SUBROUTINE hsxget(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Emfg, Plclr, Plntyp, &
-      & Psymbl, Ppatrn, Arhlog, Mapcov, Rlat, Rlng, Ucipth, Ivar, Rparm1, Rparm2, Rderr, &
-      & Varcnt, Uncald, Rchnge, Rerror, Ipctfg, Isubjc, Rertrm, Nstats, Stat1, Sitenm, &
-      & Calinm, Barea, Nsite, Cursit, Datcnt, Nwdm, Dcnvfg, Ststrm, Enstrm, Statdn, &
-      & Sitnam, Pltpre, Lwdid, Lwdnam, Ccal, Dsn, Tcnv, Rhsdt1, Nanal, Adsn, Retcod)
+      Psymbl, Ppatrn, Arhlog, Mapcov, Rlat, Rlng, Ucipth, Ivar, Rparm1, Rparm2, Rderr, &
+      Varcnt, Uncald, Rchnge, Rerror, Ipctfg, Isubjc, Rertrm, Nstats, Stat1, Sitenm, &
+      Calinm, Barea, Nsite, Cursit, Datcnt, Nwdm, Dcnvfg, Ststrm, Enstrm, Statdn, &
+      Sitnam, Pltpre, Lwdid, Lwdnam, Ccal, Dsn, Tcnv, Rhsdt1, Nanal, Adsn, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXSEG.INC'
@@ -235,8 +235,8 @@ SUBROUTINE hsxget(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Emfg,
    ! Local variable declarations
    !
    INTEGER :: act, csl, cun, curani, curdat, curmap, dtran, dtts, dttu, found, i, i0, i1, i8, id, &
-         & intact, ipos, isite, j, mapbrd, mapdev, mapwin, nanim, ndates, nline, nmaps, nseg, &
-         & nwin, olen, pltwin, sbcolr, sfcolr, sym, tu, ubcolr, ufcolr
+         intact, ipos, isite, j, mapbrd, mapdev, mapwin, nanim, ndates, nline, nmaps, nseg, &
+         nwin, olen, pltwin, sbcolr, sfcolr, sym, tu, ubcolr, ufcolr
    CHARACTER(20) :: aname
    INTEGER, DIMENSION(MXSEG) :: atmaj, atmin, clr1, clr2, clr3, idsn
    INTEGER, DIMENSION(2) :: backcl, sedate, ssdate
@@ -255,7 +255,7 @@ SUBROUTINE hsxget(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Emfg,
    REAL, DIMENSION(4, MXWIN) :: windim
    INTEGER, DIMENSION(MXWIN) :: wipeit, wtype
    EXTERNAL carvar, chrchr, cladd, clinit, clput, clputg, dtadd, dtinit, dtput, iniseg, intchr, &
-         & mapini, modani, putwin, stcura, stnani, zipc, zipi
+         mapini, modani, putwin, stcura, stnani, zipc, zipi
    !
    ! End of declarations
    !
@@ -577,7 +577,7 @@ SUBROUTINE hsxget(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Emfg,
       DO i = 1, nseg
          !         read map segment details
          READ(Ifl, 99021, ERR=100) atmaj(i), atmin(i), clr1(i), clr2(i), clr3(i), idsn(i), &
-               & rmin(i), rmax(i), wid1(i), wid2(i), wid3(i)
+               rmin(i), rmax(i), wid1(i), wid2(i), wid3(i)
          99021 FORMAT(6I5, 5F10.3)
       END DO
       CALL iniseg(j, nseg, atmaj, atmin, clr1, clr2, clr3, idsn, rmin, rmax, wid1, wid2, wid3)
@@ -585,8 +585,8 @@ SUBROUTINE hsxget(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Emfg,
    END DO
    !     put map info into common
    CALL mapini(nmaps, mapdev, mapbrd, intact, mpnmfg, mpnmcl, sfcolr, ufcolr, sbcolr, ubcolr, &
-         & backcl, mpnmsz, r2lat, r2lng, lsize, curmap, lbasnm, legflg, basey, basex, lgsize, &
-         & legcol, cmsid)
+         backcl, mpnmsz, r2lat, r2lng, lsize, curmap, lbasnm, legflg, basey, basex, lgsize, &
+         legcol, cmsid)
    !     read number of selected data sets
    READ(Ifl, 99012, ERR=100, END=100) Nanal
    !       too many selected, can only have mxline selected data sets
@@ -623,10 +623,10 @@ END SUBROUTINE hsxget
 
 
 SUBROUTINE hsxput(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Plclr, Plntyp, Psymbl, &
-      & Ppatrn, Arhlog, Mapcov, Rlat, Rlng, Ucipth, Ivar, Rparm1, Rparm2, Rderr, Varcnt, &
-      & Uncald, Rchnge, Rerror, Ipctfg, Isubjc, Rertrm, Nstats, Stat1, Sitenm, Calinm, &
-      & Barea, Nsite, Cursit, Datcnt, Nwdm, Dcnvfg, Ststrm, Enstrm, Statdn, Sitnam, &
-      & Pltpre, Lwdid, Lwdnam, Ccal, Nanal, Adsn, Retcod)
+      Ppatrn, Arhlog, Mapcov, Rlat, Rlng, Ucipth, Ivar, Rparm1, Rparm2, Rderr, Varcnt, &
+      Uncald, Rchnge, Rerror, Ipctfg, Isubjc, Rertrm, Nstats, Stat1, Sitenm, Calinm, &
+      Barea, Nsite, Cursit, Datcnt, Nwdm, Dcnvfg, Ststrm, Enstrm, Statdn, Sitnam, &
+      Pltpre, Lwdid, Lwdnam, Ccal, Nanal, Adsn, Retcod)
    IMPLICIT NONE(TYPE, EXTERNAL)
    INCLUDE 'PMXMAP.INC'
    INCLUDE 'PMXWIN.INC'
@@ -686,8 +686,8 @@ SUBROUTINE hsxput(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Plclr
    ! Local variable declarations
    !
    INTEGER :: act, atmaj, atmin, clr1, clr2, clr3, csl, cun, curani, curdat, curmap, dtran, dtts, &
-         & dttu, i, idsn, intact, j, mapbrd, mapdev, mapwin, nanim, ndates, nmaps, nseg, nwin, &
-         & pltwin, sbcolr, sfcolr, sym, tu, ubcolr, ufcolr
+         dttu, i, idsn, intact, j, mapbrd, mapdev, mapwin, nanim, ndates, nmaps, nseg, nwin, &
+         pltwin, sbcolr, sfcolr, sym, tu, ubcolr, ufcolr
    CHARACTER(20) :: aname
    INTEGER, DIMENSION(2) :: backcl, sedate, ssdate
    REAL, DIMENSION(MXMAP) :: basex, basey, lgsize, mpnmsz
@@ -701,7 +701,7 @@ SUBROUTINE hsxput(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Plclr
    REAL, DIMENSION(4, MXWIN) :: windim
    INTEGER, DIMENSION(MXWIN) :: wipeit, wtype
    EXTERNAL clcnt, clget, clgetg, dtcnt, dtget, getan1, getseg, getwin, gtcura, gtnani, gtnseg, &
-         & mapget
+         mapget
    !
    ! End of declarations
    !
@@ -857,8 +857,8 @@ SUBROUTINE hsxput(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Plclr
    !     write rest like genscn .sta file
    !     get map info from common
    CALL mapget(MXMAP, nmaps, mapdev, mapbrd, intact, mpnmfg, mpnmcl, sfcolr, ufcolr, sbcolr, &
-         & ubcolr, backcl, mpnmsz, r2lat, r2lng, lsize, curmap, lbasnm, legflg, basey, basex, &
-         & lgsize, legcol, cmsid)
+         ubcolr, backcl, mpnmsz, r2lat, r2lng, lsize, curmap, lbasnm, legflg, basey, basex, &
+         lgsize, legcol, cmsid)
    WRITE(Ifl, 99012, ERR=100) Mxline
    DO i = 1, Mxline
       WRITE(Ifl, 99012, ERR=100) Plclr(i), Plntyp(i), Psymbl(i), Ppatrn(i)
@@ -937,7 +937,7 @@ SUBROUTINE hsxput(Ifl, Mxsen, Mxcov, Mxline, Mxcal, Mxsite, Mxstrm, Mxwdm, Plclr
          !         write map segment details
          CALL getseg(j, i, atmaj, atmin, clr1, clr2, clr3, rmin, rmax, idsn, wid1, wid2, wid3)
          WRITE(Ifl, 99021, ERR=100) atmaj, atmin, clr1, clr2, clr3, idsn, rmin, rmax, wid1, wid2, &
-               & wid3
+               wid3
          99021 FORMAT(6I5, 5F10.3)
       END DO
    END DO
@@ -1013,7 +1013,7 @@ END SUBROUTINE exsnew
 
 
 SUBROUTINE cmstrm(Start, Enddt, Nstrm, Lstrm, Fstrm, Bufmax, Yx, Ts, Tu, Nvals, Indx, Cstrm, &
-      & Ststrm, Enstrm, Trstrm, Strmpk, Avstvl)
+      Ststrm, Enstrm, Trstrm, Strmpk, Avstvl)
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! Dummy argument declarations

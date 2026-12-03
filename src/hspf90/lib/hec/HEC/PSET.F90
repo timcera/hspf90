@@ -1,10 +1,16 @@
 SUBROUTINE pset(Cinstr, Cpram, Npram)
    USE hec_plot_state, ONLY: LPsetp
-   USE hec_pchar_state
-   USE hec_pint_state
-   USE hec_plflag_state
-   USE hec_pnums_state
-   USE hec_pfiles_state
+   USE hec_pchar_state, ONLY: cspl, &
+         cpromt
+   USE hec_pint_state, ONLY: npromt
+   USE hec_plflag_state, ONLY: lecho, &
+         llog, &
+         lbecho
+   USE hec_pnums_state, ONLY: ikb, &
+         idsp
+   USE hec_pfiles_state, ONLY: clogfl, &
+         lkeyb, &
+         ilog
    IMPLICIT NONE(TYPE, EXTERNAL)
    !
    ! COMMON variable declarations

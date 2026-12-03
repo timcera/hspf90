@@ -46,9 +46,9 @@ SUBROUTINE patch1
          !         problem finding message file, ask user for a file
          WRITE(*, 99003)
          99003 FORMAT(" Problem finding a wdm file that defines ", "attributes.", /, &
-               &" Look for hspfmsg.wdm or message.wdm ", &
-               "and enter the full path and file name", &
-               & /, " (carriage return to exit this option):")
+               " Look for hspfmsg.wdm or message.wdm ", &
+               "and enter the full path and file name", /, &
+               " (carriage return to exit this option):")
          READ(*, 99001) wdname
          IF (lenstr(64, wdname) > 0) THEN
             !           try user supplied message wdm
@@ -70,11 +70,11 @@ SUBROUTINE patch1
 
             !     + + + OUTPUT FORMATS + + +
             99002 FORMAT(" ***** ", /, " ***** Problem with the supplied message wdm ", /, &
-                  &" ***** file ", a, /, " ***** ", /, &
-                  &" ***** file must be at least indicated version:", /, &
-                  &" *****      message.wdm - libanne4.0", /, &
-                  &" *****      hspfmsg.wdm - hsplib11.1", /, &
-                  &" *****      swstms.wdm - swstat3.3", /, " ***** ")
+                  " ***** file ", a, /, " ***** ", /, &
+                  " ***** file must be at least indicated version:", /, &
+                  " *****      message.wdm - libanne4.0", /, &
+                  " *****      hspfmsg.wdm - hsplib11.1", /, &
+                  " *****      swstms.wdm - swstat3.3", /, " ***** ")
             STOP
          END IF
       END IF

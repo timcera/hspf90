@@ -195,7 +195,7 @@ SUBROUTINE zopcat(Cdssfi, Catfil, Icunit, Lopen, Lcatlg, Lcreat, Nrec)
    IF (MLevel >= 3) WRITE(MUnit, 99006) Catfil(1:ilast)
    99006 FORMAT(" Catalog File: ", a)
    99001 FORMAT(/, " **** ZOPCAT - ERROR:  Unable to Access the Catalog", " File ****", /, &
-         &" Catalog File: ", a)
+         " Catalog File: ", a)
    99002 FORMAT(a)
 
    99999 END SUBROUTINE zopcat

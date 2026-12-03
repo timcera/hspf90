@@ -56,6 +56,7 @@ SUBROUTINE chdece(Len, Str, Rval, Errflg)
 
 END SUBROUTINE chdece
 
+
 ! SUBROUTINE chinte was moved from '../UTCHAR.F90'
 SUBROUTINE chinte(Len, Str, Ival, Errflg)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -128,6 +129,7 @@ SUBROUTINE chinte(Len, Str, Ival, Errflg)
 
 END SUBROUTINE chinte
 
+
 ! FUNCTION cknblk was moved from '../UTCHAR.F90'
 FUNCTION cknblk(Len, Cbuf)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -174,6 +176,7 @@ FUNCTION cknblk(Len, Cbuf)
    cknblk = j
 
 END FUNCTION cknblk
+
 
 ! SUBROUTINE ctrstr was moved from '../UTCHAR.F90'
 SUBROUTINE ctrstr(Len, Title)
@@ -250,6 +253,7 @@ SUBROUTINE ctrstr(Len, Title)
 
 END SUBROUTINE ctrstr
 
+
 ! SUBROUTINE datchr was moved from '../UTCHAR.F90'
 SUBROUTINE datchr(Yr, Mo, Dy, Olen, Dbuff)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -317,6 +321,7 @@ SUBROUTINE datchr(Yr, Mo, Dy, Olen, Dbuff)
    Olen = loc - 1
 
 END SUBROUTINE datchr
+
 
 ! SUBROUTINE prtlin was moved from '../UTCHAR.F90'
 SUBROUTINE prtlin(Date, Numdsn, Data, Wdth, Sgfd, Dpla, Thrsh, Olen, Tbuff)
@@ -409,6 +414,7 @@ SUBROUTINE prtlin(Date, Numdsn, Data, Wdth, Sgfd, Dpla, Thrsh, Olen, Tbuff)
 
 END SUBROUTINE prtlin
 
+
 ! SUBROUTINE prtlno was moved from '../UTCHAR.F90'
 SUBROUTINE prtlno(Date, Numdsn, Data, Wdth, Sgfd, Dpla, Dtfg, Olen, Tbuff)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -495,6 +501,7 @@ SUBROUTINE prtlno(Date, Numdsn, Data, Wdth, Sgfd, Dpla, Dtfg, Olen, Tbuff)
 
 END SUBROUTINE prtlno
 
+
 ! FUNCTION strlnx was moved from '../UTCHAR.F90'
 FUNCTION strlnx(Npts, Buff)
    IMPLICIT NONE(TYPE, EXTERNAL)
@@ -549,6 +556,7 @@ FUNCTION strlnx(Npts, Buff)
    strlnx = k
 
 END FUNCTION strlnx
+
 
 ! SUBROUTINE adcoma was moved from '../UTCHAR.F90'
 SUBROUTINE adcoma(Len, Str)

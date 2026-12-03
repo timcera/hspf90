@@ -6,10 +6,37 @@ SUBROUTINE gstvfl(Messu, Msgfl, Stfil, Sdatim)
          nopns => crinspec_nopns, &
          opntab => crinspec_opntab
    USE hspf_crintp_parameters, ONLY: maxopn
-   USE hspf_vname_state
-   USE hspf_status_state
-   USE hspf_special_quantity_state
-   USE hspf_special_user_variable_state
+   USE hspf_vname_state, ONLY: optyl1
+   USE hspf_status_state, ONLY: &
+         maxsta, &
+         maxstc, &
+         maxosv, &
+         colcnt, &
+         repcod, &
+         repstp, &
+         repdat, &
+         rstdat, &
+         coldat, &
+         stacnt, &
+         opnum, &
+         typ, &
+         addr, &
+         osvrst, &
+         osvren, &
+         osv, &
+         crcod, &
+         opnam, &
+         varnam, &
+         sub, &
+         stnam, &
+         osvr, &
+         osvd
+   USE hspf_special_quantity_state, ONLY: nvqd, &
+         uvqadd
+   USE hspf_special_user_variable_state, ONLY: spucnt, &
+         spupos, &
+         spuadd, &
+         spuvn1
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -36,7 +63,7 @@ SUBROUTINE gstvfl(Messu, Msgfl, Stfil, Sdatim)
 
    !  + + + LOCAL VARIABLES + + +
    INTEGER :: bgrp, dadd, endfg, errflg, hdrfg, i, ival, j, laddr, len, line, loind, lopnum, &
-         & loptyp, ltype, sclu, sgrp, uadd, ukwd, upos, uvq
+         loptyp, ltype, sclu, sgrp, uadd, ukwd, upos, uvq
    CHARACTER(15) :: caddr
    CHARACTER(1), DIMENSION(15) :: caddr1
    CHARACTER(1), DIMENSION(1000) :: cbuf1
@@ -240,7 +267,7 @@ SUBROUTINE gstvfl(Messu, Msgfl, Stfil, Sdatim)
                      !                   active operation - check variable name
                      bgrp = 9
                      CALL mkaddr(i1, caddr, Messu, Msgfl, sclu, bgrp, loptyp, errflg, opvar, nsub, &
-                           & laddr)
+                           laddr)
                   END IF
                END IF
 
@@ -359,7 +386,31 @@ END SUBROUTINE gstvfl
 
 
 SUBROUTINE pstvfl(Stfil, Curivl, Delt, Nopns, Lstcal, Messu, Msgfl, Ecount)
-   USE hspf_status_state
+   USE hspf_status_state, ONLY: &
+         maxstc, &
+         maxosv, &
+         colcnt, &
+         repcod, &
+         repstp, &
+         repdat, &
+         rstdat, &
+         coldat, &
+         stacnt, &
+         opnum, &
+         typ, &
+         addr, &
+         osvrst, &
+         osvren, &
+         osv, &
+         stval, &
+         stvalr, &
+         crcod, &
+         opnam, &
+         varnam, &
+         sub, &
+         stnam, &
+         osvr, &
+         osvd
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
