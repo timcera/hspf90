@@ -19,7 +19,7 @@ SUBROUTINE get_hspf_msg_file(Hmsnam)
    CALL get_environment_variable("HSPF_PATH_PREFIX", Hmsnam)
 
    IF (len_trim(Hmsnam) > 0) THEN
-      Hmsnam = trim(Hmsnam) // "/share/hspf/hspfmsg.wdm"
+      Hmsnam = trim(Hmsnam) // "/share/hspf90/hspfmsg.wdm"
       INQUIRE(FILE=Hmsnam, EXIST=exists)
       IF (exists) THEN
          WRITE(*, *) "HSPF message file found: ", Hmsnam
@@ -30,7 +30,7 @@ SUBROUTINE get_hspf_msg_file(Hmsnam)
    CALL get_environment_variable("CONDA_PREFIX", condaprefix)
 
    IF (len_trim(condaprefix) > 0) THEN
-      Hmsnam = trim(condaprefix) // "/share/hspf/hspfmsg.wdm"
+      Hmsnam = trim(condaprefix) // "/share/hspf90/hspfmsg.wdm"
       INQUIRE(FILE=Hmsnam, EXIST=exists)
       IF (exists) THEN
          WRITE(*, *) "HSPF message file found: ", Hmsnam
@@ -56,7 +56,7 @@ SUBROUTINE get_hspf_msg_file(Hmsnam)
    IF (cwd(1:1) == "/" .AND. lbasdir > 0) THEN
       ! BASEDIR is a relative path from CWD on Linux or Mac,
       ! if "hspf" is not in the PATH.
-      Hmsnam = trim(cwd) // trim(basedir) // "/share/hspf/hspfmsg.wdm"
+      Hmsnam = trim(cwd) // trim(basedir) // "/share/hspf90/hspfmsg.wdm"
       INQUIRE(FILE=Hmsnam, EXIST=exists)
       IF (exists) THEN
          WRITE(*, *) "HSPF message file found: ", Hmsnam
@@ -67,10 +67,10 @@ SUBROUTINE get_hspf_msg_file(Hmsnam)
    WRITE(*, *) "WARNING: HSPF message file not found"
    WRITE(*, *) "The hspfmsg.wdm file is searched for in this order:"
    WRITE(*, *) "   * HSPF_PATH_PREFIX environment variable"
-   WRITE(*, *) "     ${HSPF_PATH_PREFIX}/share/hspf/hspfmsg.wdm"
+   WRITE(*, *) "     ${HSPF_PATH_PREFIX}/share/hspf90/hspfmsg.wdm"
    WRITE(*, *) "   * CONDA_PREFIX environment variable"
-   WRITE(*, *) "     ${CONDA_PREFIX}/share/hspf/hspfmsg.wdm"
+   WRITE(*, *) "     ${CONDA_PREFIX}/share/hspf90/hspfmsg.wdm"
    WRITE(*, *) "   * in the same directory as hspf executable"
-   WRITE(*, *) "   * or ../share/hspf/hspfmsg.wdm relative to the directory"
+   WRITE(*, *) "   * or ../share/hspf90/hspfmsg.wdm relative to the directory"
    WRITE(*, *) "     containing the hspf executable"
 END SUBROUTINE get_hspf_msg_file

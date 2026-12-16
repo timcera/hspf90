@@ -45,7 +45,7 @@ SUBROUTINE filblk(Usrfl, Files, Retcod)
    !  + + + DATA INITIALIZATIONS + + +
    DATA cnop/"NOP   "/, cmessu/"MESSU "/, ctss/"TSS   "/, cmlevl/"MLEVEL"/, cunit/"UNIT  "/, &
          cmunit/"MUNIT "/, cprog/"PROGRAM     "/
-   DATA prgnam/"HSPF12"/
+   DATA prgnam/"HSPF90_1"/
    DATA i0/0/
 
    !  + + + EXTERNALS + + +

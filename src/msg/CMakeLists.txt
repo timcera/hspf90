@@ -33,5 +33,5 @@ foreach(infile IN ITEMS message hspfmsg)
     ${infile} ALL
     DEPENDS "${WDM_FILE}"
     COMMENT "Creating the ${infile} file with ${WDIMEXLOCATION}.")
-  install(FILES "${WDM_FILE}" DESTINATION share/hspf)
+  install(FILES "${WDM_FILE}" DESTINATION share/hspf90)
 endforeach()
