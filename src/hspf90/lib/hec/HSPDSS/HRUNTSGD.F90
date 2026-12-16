@@ -25,8 +25,6 @@ SUBROUTINE getdss(Delt, Width, Fstcal)
          pad, &
          scrsiz
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
-   !*** End of declarations
 
    !  + + + PURPOSE + + +
    !     get values from dss file, transform them and fill a row on
@@ -319,8 +317,6 @@ SUBROUTINE dssget(File, Cpath, Delt, Deltat, Sdate, Stime, Gapval, Nvals, Dtran,
    USE hspf_dss_file_state, ONLY: &
          ifltab
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
-   !*** End of declarations
 
    !  + + + PURPOSE + + +
    !     get timeseries data from a DSS data record

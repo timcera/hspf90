@@ -26,8 +26,6 @@ SUBROUTINE putdss(Delt, Width, Fstcal)
          pad, &
          scrsiz
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
-   !*** End of declarations
 
    !  + + + PURPOSE + + +
    !     Put values to dss file from the inpad after transforming them as
@@ -294,8 +292,6 @@ SUBROUTINE dssput(File, Cpath, Cunits, Cdtype, Delt, Deltat, Sdate, Stime, Nvals
    USE hspf_dss_file_state, ONLY: &
          ifltab
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
-   !*** End of declarations
 
    !  + + + PURPOSE + + +
    !     get timeseries data from a DSS data record

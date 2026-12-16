@@ -41,8 +41,7 @@ of a 'cmake' build system, and development of an automated 'ctest' framework.
 Library sources not needed by the `hspf90`, `wdimex`, and `wdmrx` executables
 are archived in `unused_by_hspf90` subdirectories and excluded from the build.
 The selection is conservative at the source-file level: a file may still contain
-unused routines when other routines in it are needed. This source pruning does
-not affect the separate HEC library.
+unused routines when other routines in it are needed.
 
 Explicit numeric kinds use named constants from `iso_fortran_env`. The
 `selected_int_kind(2)`, `(4)`, and `(8)` declarations correspond to `INT8`,

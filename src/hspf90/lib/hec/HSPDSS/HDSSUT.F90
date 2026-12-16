@@ -5,8 +5,6 @@ SUBROUTINE chkdss(Messu, Msgfl, Ecount)
          dssopn, &
          ifltab
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
-   !*** End of declarations
 
    !  + + + PURPOSE + + +
    !     Checks each open dss file for correct version
@@ -244,8 +242,6 @@ SUBROUTINE dssclo
          dssopn, &
          ifltab
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
-   !*** End of declarations
 
    !  + + + PURPOSE + + +
    !     Closes all open DSS files.

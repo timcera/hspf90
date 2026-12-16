@@ -1,10 +1,8 @@
 SUBROUTINE chrio1
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
    REAL :: Cstr, Cstr4, Cstr5
    INTEGER :: Iact, ibnum, Ibuff, Ilfn, Istat, Istat1, Jlfnx, Klfn, Kstat, Kstat1, mstr1, mstr2, &
          Nbuff, Nstr, Nstr1, Nstr2, Nstr3, Nstr4, Nstr5, nstrm
-   !*** End of declarations
 
    !     PERFORM CHARACTER IO.
    !     THIS ROUTINE USES HARRIS SPECIFIC CABILITIES AT THIS TIME

@@ -5,10 +5,8 @@ SUBROUTINE vansi(Idsp)
          LFirst
    USE hec_speakalpha_state, ONLY: LSpkap
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
    REAL :: Cmode, Cspec
    INTEGER :: iansi, ierasg, itek, Jdsp
-   !*** End of declarations
 
    !      ************************************************************
    !      *                                                          *

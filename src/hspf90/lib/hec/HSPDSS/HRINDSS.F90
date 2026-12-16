@@ -12,8 +12,6 @@ SUBROUTINE dssds(Msgfl, Messu, Volno, Gapst, Gapkw1, Syst, Syskw1, Amdkw1, Amdst
          dssopn, &
          ifltab
    IMPLICIT NONE(TYPE, EXTERNAL)
-   !*** Start of declarations
-   !*** End of declarations
 
    !  + + + PURPOSE + + +
    !     process a reference to a time series dataset in a dss file
