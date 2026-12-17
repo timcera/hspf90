@@ -8,6 +8,8 @@ cmake_minimum_required(VERSION 3.23)
 
 file(STRINGS "VERSION" HSPF90_VERSION)
 
+set(CMAKE_Fortran_COMPILER gfortran)
+
 project(
   hspf90
   VERSION ${HSPF90_VERSION}
@@ -65,6 +67,8 @@ include(${CMAKE_MODULE_PATH}/abspath.cmake)
 # ##############################################################################
 
 include(GNUInstallDirs)
+
+set(CMAKE_INSTALL_LIBDIR lib)
 
 # Cross-platform install directories On Windows: DLLs go to bin/ so executables
 # can find them On Unix: Libraries go to lib/, executables to bin/
