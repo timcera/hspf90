@@ -31,18 +31,6 @@ jobs:
               with:
                   submodules: recursive
 
-            - name: >
-                  Setup ${{ matrix.toolchain.compiler }} fortran compiler
-                  version ${{ matrix.toolchain.version }}
-              uses: fortran-lang/setup-fortran@v1
-              id: setup-fortran
-              with:
-                  compiler: ${{ matrix.toolchain.compiler }}
-                  version: ${{ matrix.toolchain.version }}
-              env:
-                  FC: ${{ steps.setup-fortran.outputs.fc }}
-                  CC: ${{ steps.setup-fortran.outputs.cc }}
-
             - name: Cmake and Ninja install
               uses: lukka/get-cmake@latest
 
@@ -64,6 +52,18 @@ jobs:
                   source venv/bin/activate
                   python3 -m pip install ford
                   echo "venv/bin" >> $GITHUB_PATH
+
+            - name: >
+                  Setup ${{ matrix.toolchain.compiler }} fortran compiler
+                  version ${{ matrix.toolchain.version }}
+              uses: fortran-lang/setup-fortran@v1
+              id: setup-fortran
+              with:
+                  compiler: ${{ matrix.toolchain.compiler }}
+                  version: ${{ matrix.toolchain.version }}
+              env:
+                  FC: ${{ steps.setup-fortran.outputs.fc }}
+                  CC: ${{ steps.setup-fortran.outputs.cc }}
 
             - name: cmake configure
               run: >
