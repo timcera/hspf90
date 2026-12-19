@@ -50,6 +50,15 @@ jobs:
               if: ${{ matrix.os == 'windows-latest' }}
               run: echo "CMAKE_GENERATOR=Ninja" >> $GITHUB_ENV
 
+            - name: Install make (macOS)
+              if: ${{ matrix.os == 'macos-latest' }}
+              shell: bash
+              run: |
+                  # Check if make is already installed
+                  if ! command -v make &> /dev/null; then
+                    brew install make
+                  fi
+
             - name: cmake configure
               run: >
                   cmake
