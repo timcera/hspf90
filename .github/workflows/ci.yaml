@@ -42,22 +42,9 @@ jobs:
             - name: Cmake and Ninja install
               uses: lukka/get-cmake@latest
 
-            - name: Set CMAKE_GENERATOR environment variable for Linux/macOS
-              if: ${{ matrix.os != 'windows-latest' }}
-              run: echo "CMAKE_GENERATOR='Unix Makefiles'" >> $GITHUB_ENV
-
             - name: Set CMAKE_GENERATOR environment variable for Windows
               if: ${{ matrix.os == 'windows-latest' }}
-              run: echo "CMAKE_GENERATOR=Ninja" >> $GITHUB_ENV
-
-            - name: Install make (macOS)
-              if: ${{ matrix.os == 'macos-latest' }}
-              shell: bash
-              run: |
-                  # Check if make is already installed
-                  if ! command -v make &> /dev/null; then
-                    brew install make
-                  fi
+              run: echo "CMAKE_GENERATOR='Ninja'" >> $GITHUB_ENV
 
             - name: cmake configure
               run: >
