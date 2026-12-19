@@ -55,7 +55,7 @@ jobs:
                   python3 -m venv venv
                   source venv/Scripts/activate
                   python3 -m pip install ford
-                  echo PATH=$PATH >> $GITHUB_ENV
+                  echo "venv/Scripts/" >> $GITHUB_PATH
 
             - name: Install FORD (not Windows)
               if: ${{ matrix.os != 'windows-latest' }}
@@ -63,7 +63,7 @@ jobs:
                   python3 -m venv venv
                   source venv/bin/activate
                   python3 -m pip install ford
-                  echo PATH=$PATH >> $GITHUB_ENV
+                  echo "venv/bin" >> $GITHUB_PATH
 
             - name: cmake configure
               run: >
