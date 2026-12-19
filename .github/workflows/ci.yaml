@@ -49,7 +49,16 @@ jobs:
             - name: Install Graphviz dependency for FORD
               uses: tlylt/install-graphviz@v1
 
-            - name: Install FORD
+            - name: Install FORD (Windows)
+              if: ${{ matrix.os == 'windows-latest' }}
+              run: |
+                  python3 -m venv venv
+                  source venv/Scripts/activate
+                  python3 -m pip install ford
+                  echo PATH=$PATH >> $GITHUB_ENV
+
+            - name: Install FORD (not Windows)
+              if: ${{ matrix.os != 'windows-latest' }}
               run: |
                   python3 -m venv venv
                   source venv/bin/activate
