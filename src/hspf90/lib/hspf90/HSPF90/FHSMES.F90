@@ -43,6 +43,15 @@ SUBROUTINE get_hspf_msg_file(Hmsnam)
    lbasdir = index(argpath, "/", back=.TRUE.)
    basedir = trim(argpath(1:lbasdir))
 
+   ! Check for the message file in the share directory.
+   ! This will probably only work on Windows.
+   Hmsnam = trim(basedir) // "/share/hspf90/hspfmsg.wdm"
+   INQUIRE(FILE=Hmsnam, EXIST=exists)
+   IF (exists) THEN
+      WRITE(*, *) "HSPF message file found: ", Hmsnam
+      RETURN
+   END IF
+
    ! Check for the message file in the executable directory.
    ! This will probably only work on Windows.
    Hmsnam = trim(basedir) // "/hspfmsg.wdm"
