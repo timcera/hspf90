@@ -42,6 +42,10 @@ jobs:
             - name: Cmake and Ninja install
               uses: lukka/get-cmake@latest
 
+            - name: Install FORD
+              run: |
+                  python3 -m pip install ford
+
             - name: Set CMAKE_GENERATOR environment variable for Windows
               if: ${{ matrix.os == 'windows-latest' || matrix.os == 'macos-latest' }}
               run: echo "CMAKE_GENERATOR=Ninja" >> $GITHUB_ENV
