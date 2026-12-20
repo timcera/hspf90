@@ -37,18 +37,21 @@ jobs:
             - name: Install Graphviz dependency for FORD
               uses: tlylt/install-graphviz@v1
 
-            - name: Install FORD
+            - name: Install FORD (Windows)
+              if: ${{ matrix.os == 'windows-latest' }}
               run: |
                   python3 -m venv local_venv
-                  if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
-                      source local_venv/Scripts/activate
-                      python3 -m pip install ford
-                      echo "venv/Scripts" >> "$GITHUB_PATH"
-                  else
-                      source local_venv/bin/activate
-                      python3 -m pip install ford
-                      echo "venv/bin" >> "$GITHUB_PATH"
-                  fi
+                  source local_venv/Scripts/activate
+                  python3 -m pip install ford
+                  echo "venv/Scripts" >> "$GITHUB_PATH"
+
+            - name: Install FORD (Linux and macOS)
+              if: ${{ matrix.os != 'windows-latest' }}
+              run: |
+                  python3 -m venv local_venv
+                  source local_venv/bin/activate
+                  python3 -m pip install ford
+                  echo "venv/bin" >> "$GITHUB_PATH"
 
             - name: >
                   Setup ${{ matrix.toolchain.compiler }} fortran compiler
@@ -61,7 +64,12 @@ jobs:
 
             - name: Add compiler to PATH
               if: ${{ matrix.os == 'windows-latest' }}
-              run: echo "/c/ProgramData/Chocolatey/bin" >> "$GITHUB_PATH"
+              run: >
+                  echo "/c/ProgramData/Chocolatey/bin" >> "$GITHUB_PATH"
+
+            - name: Print environment variables
+              run: >
+                  env
 
             - name: cmake configure
               run: >
