@@ -1,0 +1,75 @@
+---
+name: Tests
+
+on:  # yamllint disable-line rule:truthy
+    push:
+        branches: [develop]
+    pull_request:
+        branches: [develop]
+    workflow_dispatch:
+    workflow_call:
+
+jobs:
+    test:
+        runs-on: ${{ matrix.os }}
+
+        strategy:
+            fail-fast: true
+            matrix:
+                os: [ubuntu-latest, macos-latest, windows-latest]
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+              with:
+                  submodules: recursive
+
+            - name: >
+                  Setup ${{ matrix.toolchain.compiler }} fortran compiler
+                  version ${{ matrix.toolchain.version }}
+              uses: fortran-lang/setup-fortran@v1
+              id: setup-fortran
+              with:
+                  compiler: gcc
+                  version: 15
+
+            - name: Cmake and Ninja install
+              # latest as of 2026-12-21
+              uses: lukka/get-cmake@bfa51c43844b33e09e8759b33b95d6b66f879944
+
+            - name: cmake configure (not windows)
+              if: matrix.os != 'windows-latest'
+              run: >
+                  cmake
+                  -S "${{ github.workspace }}"
+                  -B build
+                  -DCMAKE_BUILD_TYPE=Release
+                  -DCMAKE_FIND_FRAMEWORK=NEVER
+                  -DCMAKE_FIND_APPBUNDLE=NEVER
+                  -DBUILD_TESTING=ON
+
+            - name: cmake configure (windows)
+              if: matrix.os == 'windows-latest'
+              run: >
+                  cmake
+                  -S "${{ github.workspace }}"
+                  -B build
+                  -DCMAKE_BUILD_TYPE=Release
+                  -G "Ninja"
+                  -DBUILD_TESTING=ON
+
+            - name: cmake build
+              run: >
+                  cmake --build build --config Release --parallel
+
+            - name: Run tests
+              id: run-tests
+              run: >
+                  ctest --test-dir build --build-config Release --output-on-failure
+
+            - name: Upload test output on failure
+              if: failure() && steps.run-tests.outcome == 'failure'
+              uses: actions/upload-artifact@v4
+              with:
+                  name: test-data-${{ matrix.os }}
+                  path: build/tests/test_data/*.ech

@@ -35,3 +35,16 @@ foreach(infile IN ITEMS message hspfmsg)
     COMMENT "Creating the ${infile} file with ${WDIMEXLOCATION}.")
   install(FILES "${WDM_FILE}" DESTINATION share/hspf90)
 endforeach()
+
+add_custom_command(
+  TARGET message POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+          "${CMAKE_CURRENT_BINARY_DIR}/message.wdm"
+          "${CMAKE_BINARY_DIR}/bin/message.wdm"
+)
+add_custom_command(
+  TARGET hspfmsg POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+          "${CMAKE_CURRENT_BINARY_DIR}/hspfmsg.wdm"
+          "${CMAKE_BINARY_DIR}/bin/hspfmsg.wdm"
+)
