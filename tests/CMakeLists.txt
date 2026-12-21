@@ -175,7 +175,7 @@ if(WIN32)
   set(CTEST_CUSTOM_TESTS_IGNORE
       ${CTEST_CUSTOM_TESTS_IGNORE}
       TEST07
-      test07_compare)
+      test07.ech_compare)
 endif()
 
 # Need to fix - these fail because of rounding differences in the output files
@@ -185,10 +185,10 @@ endif()
 if(APPLE)
   set(CTEST_CUSTOM_TESTS_IGNORE
       ${CTEST_CUSTOM_TESTS_IGNORE}
-      test08_compare
-      test10_compare
-      test12_compare
-      test13_compare)
+      test08.ech_compare
+      test10.ech_compare
+      test12.ech_compare
+      test13.ech_compare)
 endif()
 
 # Create a summary test that runs all UCI tests
