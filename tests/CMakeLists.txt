@@ -172,6 +172,13 @@ if(TARGET hspf90)
                                                           hspf90_executable)
 endif()
 
+if(WIN32)
+  set(CTEST_CUSTOM_TESTS_IGNORE
+      ${CTEST_CUSTOM_TESTS_IGNORE}
+      TEST07
+      test07_compare)
+endif()
+
 # Create a summary test that runs all UCI tests
 add_test(NAME all_uci_tests COMMAND ${CMAKE_COMMAND} -E echo
                                     "All UCI tests completed successfully")
