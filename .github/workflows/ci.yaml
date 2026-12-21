@@ -34,7 +34,8 @@ jobs:
                   version: 15
 
             - name: Cmake and Ninja install
-              uses: lukka/get-cmake@latest
+              # latest as of 2026-12-21
+              uses: lukka/get-cmake@bfa51c43844b33e09e8759b33b95d6b66f879944
 
             - name: cmake configure (not windows)
               if: matrix.os != 'windows-latest'
@@ -46,7 +47,6 @@ jobs:
                   -DCMAKE_FIND_FRAMEWORK=NEVER
                   -DCMAKE_FIND_APPBUNDLE=NEVER
                   -DBUILD_TESTING=ON
-                  .
 
             - name: cmake configure (windows)
               if: matrix.os == 'windows-latest'
@@ -57,7 +57,6 @@ jobs:
                   -DCMAKE_BUILD_TYPE=Release
                   -G "Ninja"
                   -DBUILD_TESTING=ON
-                  .
 
             - name: cmake build
               run: >

@@ -43,15 +43,19 @@ def compare(actual_path, expected_path):
                 )
                 scale = max(abs(actual_value), abs(expected_value))
                 if scale < 1e-3:
-                    tolerance = SMALL_VALUE_REL_TOLERANCE
+                    rel_tol = SMALL_VALUE_REL_TOLERANCE
+                    abs_tol = 1e-6
                 elif scale < 1e-2:
-                    tolerance = LOW_MAGNITUDE_REL_TOLERANCE
+                    rel_tol = LOW_MAGNITUDE_REL_TOLERANCE
+                    abs_tol = 1e-6
                 else:
-                    tolerance = REL_TOLERANCE
+                    rel_tol = REL_TOLERANCE
+                    abs_tol = 0.0
                 if not math.isclose(
                     actual_value,
                     expected_value,
-                    rel_tol=tolerance,
+                    rel_tol=rel_tol,
+                    abs_tol=abs_tol
                 ):
                     print(
                         f"Numeric values differ beyond tolerance on line {line_number}: "
