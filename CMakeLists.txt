@@ -60,6 +60,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Optional documentation generation
 option(BUILD_DOCS "Build documentation" OFF)
 
+# Optional testing
+option(BUILD_TESTING "Build tests" OFF)
+
 include(${CMAKE_MODULE_PATH}/abspath.cmake)
 
 # ##############################################################################
@@ -84,9 +87,11 @@ endif()
 set(LIBDIR ${CMAKE_INSTALL_FULL_LIBDIR}/${PROJECT_NAME})
 set(INCDIR ${CMAKE_INSTALL_FULL_INCLUDEDIR}/${PROJECT_NAME})
 
-# Add the source for the unit tests
-enable_testing()
-add_subdirectory(${CMAKE_SOURCE_DIR}/tests)
+if(BUILD_TESTING)
+  # Add the source for the unit tests
+  enable_testing()
+  add_subdirectory(${CMAKE_SOURCE_DIR}/tests)
+endif()
 
 # Build the documentation
 add_subdirectory(docs)

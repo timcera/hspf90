@@ -3,7 +3,9 @@ import re
 import sys
 from pathlib import Path
 
-NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][+-]?\d+)?")
+FLOAT_NUMBER = re.compile(
+    r"[+-]?(?:(?:\d+\.\d*|\.\d+)(?:[EeDd][+-]?\d+)?|\d+[EeDd][+-]?\d+)"
+)
 SMALL_VALUE_REL_TOLERANCE = 6e-3
 LOW_MAGNITUDE_REL_TOLERANCE = 3.2e-2
 REL_TOLERANCE = 1e-3
@@ -31,10 +33,10 @@ def compare(actual_path, expected_path):
             return False
 
         for actual_token, expected_token in zip(actual_tokens, expected_tokens):
-            actual_is_number = NUMBER.fullmatch(actual_token) is not None
-            expected_is_number = NUMBER.fullmatch(expected_token) is not None
+            actual_is_float = FLOAT_NUMBER.fullmatch(actual_token) is not None
+            expected_is_float = FLOAT_NUMBER.fullmatch(expected_token) is not None
 
-            if actual_is_number and expected_is_number:
+            if actual_is_float and expected_is_float:
                 actual_value = float(actual_token.replace("D", "E").replace("d", "e"))
                 expected_value = float(
                     expected_token.replace("D", "E").replace("d", "e")
