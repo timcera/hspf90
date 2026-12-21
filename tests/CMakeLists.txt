@@ -3,6 +3,8 @@
 # in the tests directory
 #
 
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
 add_executable(test_kind_compatibility test_kind_compatibility.F90)
 add_test(NAME kind_compatibility COMMAND test_kind_compatibility)
 
