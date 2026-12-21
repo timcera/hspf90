@@ -154,6 +154,7 @@ foreach(reference_file ${REFERENCE_DATA_FILES})
     NAME ${REFERENCE_NAME}_compare
     COMMAND
       ${CMAKE_COMMAND}
+      -DPython3_EXECUTABLE=${Python3_EXECUTABLE}
       -DACTUAL=${CMAKE_CURRENT_BINARY_DIR}/test_data/${reference_file}
       -DEXPECTED=${CMAKE_CURRENT_SOURCE_DIR}/reference/${reference_file}${PLATFORM_ID}
       -P ${CMAKE_CURRENT_SOURCE_DIR}/compare_ech.cmake)

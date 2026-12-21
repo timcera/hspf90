@@ -4,8 +4,9 @@ import sys
 from pathlib import Path
 
 NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][+-]?\d+)?")
+SMALL_VALUE_REL_TOLERANCE = 6e-3
+LOW_MAGNITUDE_REL_TOLERANCE = 3.2e-2
 REL_TOLERANCE = 1e-3
-ABS_TOLERANCE = 5e-4
 
 
 def compare(actual_path, expected_path):
@@ -38,11 +39,17 @@ def compare(actual_path, expected_path):
                 expected_value = float(
                     expected_token.replace("D", "E").replace("d", "e")
                 )
+                scale = max(abs(actual_value), abs(expected_value))
+                if scale < 1e-3:
+                    tolerance = SMALL_VALUE_REL_TOLERANCE
+                elif scale < 1e-2:
+                    tolerance = LOW_MAGNITUDE_REL_TOLERANCE
+                else:
+                    tolerance = REL_TOLERANCE
                 if not math.isclose(
                     actual_value,
                     expected_value,
-                    rel_tol=REL_TOLERANCE,
-                    abs_tol=ABS_TOLERANCE,
+                    rel_tol=tolerance,
                 ):
                     print(
                         f"Numeric values differ beyond tolerance on line {line_number}: "
