@@ -27,9 +27,6 @@ jobs:
               with:
                   submodules: recursive
 
-            - name: Cmake and Ninja install
-              uses: lukka/get-cmake@latest
-
             - name: >
                   Setup ${{ matrix.toolchain.compiler }} fortran compiler
                   version ${{ matrix.toolchain.version }}
@@ -38,6 +35,9 @@ jobs:
               with:
                   compiler: ${{ matrix.toolchain.compiler }}
                   version: ${{ matrix.toolchain.version }}
+
+            - name: Cmake and Ninja install
+              uses: lukka/get-cmake@latest
 
             - name: cmake configure
               run: >
