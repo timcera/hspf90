@@ -27,6 +27,7 @@ jobs:
             - name: >
                   Setup ${{ matrix.toolchain.compiler }} fortran compiler
                   version ${{ matrix.toolchain.version }}
+              if: matrix.os == 'ubuntu-latest' || matrix.os == 'macos-latest'
               uses: fortran-lang/setup-fortran@v1
               id: setup-fortran
               with:
