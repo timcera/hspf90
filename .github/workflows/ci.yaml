@@ -18,9 +18,6 @@ jobs:
             matrix:
                 os: [ubuntu-latest, macos-latest, windows-latest]
 
-                toolchain:
-                    - {compiler: gcc, version: 15}
-
         steps:
             - name: Checkout repository
               uses: actions/checkout@v7
@@ -30,17 +27,17 @@ jobs:
             - name: >
                   Setup ${{ matrix.toolchain.compiler }} fortran compiler
                   version ${{ matrix.toolchain.version }}
-              if: matrix.os == 'ubuntu-latest' || matrix.os == 'macos-latest'
               uses: fortran-lang/setup-fortran@v1
               id: setup-fortran
               with:
-                  compiler: ${{ matrix.toolchain.compiler }}
-                  version: ${{ matrix.toolchain.version }}
+                  compiler: gcc
+                  version: 15
 
             - name: Cmake and Ninja install
               uses: lukka/get-cmake@latest
 
-            - name: cmake configure
+            - name: cmake configure (not windows)
+              if: matrix.os != 'windows-latest'
               run: >
                   cmake
                   -S "${{ github.workspace }}"
@@ -48,6 +45,16 @@ jobs:
                   -DCMAKE_BUILD_TYPE=Release
                   -DCMAKE_FIND_FRAMEWORK=NEVER
                   -DCMAKE_FIND_APPBUNDLE=NEVER
+                  .
+
+            - name: cmake configure (windows)
+              if: matrix.os == 'windows-latest'
+              run: >
+                  cmake
+                  -S "${{ github.workspace }}"
+                  -B build
+                  -DCMAKE_BUILD_TYPE=Release
+                  -G "Ninja"
                   .
 
             - name: cmake build
