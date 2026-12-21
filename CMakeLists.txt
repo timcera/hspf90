@@ -57,8 +57,8 @@ set_property(DIRECTORY PROPERTY ADDITIONAL_MAKE_CLEAN_FILES
 # syntax checking)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# This INCLUDE statement provides a functions to set up automatic documentation
-include(${CMAKE_MODULE_PATH}/MakeFordDocs.cmake)
+# Optional documentation generation
+option(BUILD_DOCS "Build documentation" OFF)
 
 include(${CMAKE_MODULE_PATH}/abspath.cmake)
 
