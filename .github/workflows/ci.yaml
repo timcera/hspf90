@@ -62,5 +62,13 @@ jobs:
                   cmake --build build --config Release --parallel
 
             - name: Run tests
+              id: run-tests
               run: >
                   ctest --test-dir build --build-config Release --output-on-failure
+
+            - name: Upload test output on failure
+              if: failure() && steps.run-tests.outcome == 'failure'
+              uses: actions/upload-artifact@v4
+              with:
+                  name: test-data-${{ matrix.os }}
+                  path: build/tests/test_data/*.ech
