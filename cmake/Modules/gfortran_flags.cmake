@@ -80,7 +80,13 @@ Make sure that gcc is the GNU compiler and not OSX's clang compiler by typing 'g
   endif()
 endif()
 
-set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS_RELEASE} -O3 -funroll-all-loops -finline-functions")
+if(WIN32)
+  set(CMAKE_Fortran_FLAGS_RELEASE
+      "${CMAKE_Fortran_FLAGS_RELEASE} -O2 -funroll-all-loops -finline-functions")
+else()
+  set(CMAKE_Fortran_FLAGS_RELEASE
+      "${CMAKE_Fortran_FLAGS_RELEASE} -O3 -funroll-all-loops -finline-functions")
+endif()
 set(CMAKE_Fortran_FLAGS_DEBUG "${CMAKE_Fortran_FLAGS_DEBUG} -O0 -fbacktrace -fbounds-check -Waliasing -Wampersand -Wconversion -Wsurprising -Wc-binding-type -Wintrinsics-std -Wtabs -Wintrinsic-shadow -Wline-truncation -Wtarget-lifetime -Wreal-q-constant")
 
 if(APPLE)
