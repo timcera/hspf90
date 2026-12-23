@@ -172,6 +172,12 @@ if(HSPF_RELEASE_PACKAGING)
   elseif(APPLE)
     install(CODE [[
       include(BundleUtilities)
+      # Keep embedded libraries inside the standalone executables' bin bundle.
+      function(gp_item_default_embedded_path_override item path_var)
+        if(item MATCHES "[^/]+\\.framework/" OR item MATCHES "\\.dylib$")
+          set(${path_var} "@executable_path/Frameworks" PARENT_SCOPE)
+        endif()
+      endfunction()
       foreach(program hspf90 wdimex wdmrx)
         fixup_bundle("$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/${program}"
                      "" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib")
