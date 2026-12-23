@@ -1,0 +1,58 @@
+---
+name: Release
+
+on:  # yamllint disable-line rule:truthy
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release-${{ github.sha }}
+    cancel-in-progress: false
+
+jobs:
+    preflight:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout release commit
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: Check release tag
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bash .github/scripts/publish-release.sh --check-only
+
+    build:
+        needs: preflight
+        uses: ./.github/workflows/ci.yaml
+        with:
+            package: true
+
+    publish:
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - name: Checkout release commit
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: Download packages
+              uses: actions/download-artifact@v4
+              with:
+                  pattern: release-*
+                  path: dist
+                  merge-multiple: true
+
+            - name: Publish missing assets
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: bash .github/scripts/publish-release.sh

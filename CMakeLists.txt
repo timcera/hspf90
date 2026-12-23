@@ -8,6 +8,7 @@ cmake_minimum_required(VERSION 3.23)
 
 file(STRINGS "VERSION" HSPF90_VERSION)
 
+# For now, the only supported compile is gfortran
 set(CMAKE_Fortran_COMPILER gfortran)
 
 project(
@@ -62,6 +63,16 @@ option(BUILD_DOCS "Build documentation" OFF)
 
 # Optional testing
 option(BUILD_TESTING "Build tests" OFF)
+
+option(HSPF_RELEASE_PACKAGING "Prepare binaries for release packaging" OFF)
+if(HSPF_RELEASE_PACKAGING AND UNIX)
+  if(APPLE)
+    set(CMAKE_INSTALL_RPATH "@loader_path/../lib")
+  else()
+    set(CMAKE_INSTALL_RPATH "$ORIGIN/../lib")
+  endif()
+  set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
+endif()
 
 include(${CMAKE_MODULE_PATH}/abspath.cmake)
 
@@ -146,3 +157,60 @@ add_subdirectory(src/utils)
 # Include message code and create message files                  #
 # ---------------------------------------------------------------#
 add_subdirectory(src/msg)
+
+if(HSPF_RELEASE_PACKAGING)
+  install(FILES LICENSE.md DESTINATION ${CMAKE_INSTALL_DOCDIR})
+
+  if(WIN32)
+    get_filename_component(_compiler_dir "${CMAKE_Fortran_COMPILER}" DIRECTORY)
+    install(
+      RUNTIME_DEPENDENCY_SET hspf_runtime
+      DIRECTORIES "${_compiler_dir}"
+      PRE_EXCLUDE_REGEXES "api-ms-.*" "ext-ms-.*"
+      POST_EXCLUDE_REGEXES ".*[Ww]indows[/\\\\].*"
+      RUNTIME DESTINATION ${INSTALL_BINDIR})
+  elseif(APPLE)
+    install(CODE [[
+      include(BundleUtilities)
+      foreach(program hspf90 wdimex wdmrx)
+        fixup_bundle("$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/${program}"
+                     "" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib")
+      endforeach()
+      file(GLOB binaries "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/*"
+                         "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/*.dylib")
+      foreach(binary IN LISTS binaries)
+        if(NOT IS_DIRECTORY "${binary}" AND NOT IS_SYMLINK "${binary}")
+          execute_process(COMMAND codesign --force --sign - "${binary}"
+                          RESULT_VARIABLE sign_result)
+          if(NOT sign_result EQUAL 0)
+            message(FATAL_ERROR "Could not ad-hoc sign ${binary}")
+          endif()
+        endif()
+      endforeach()
+    ]])
+  endif()
+endif()
+
+# ---------------------------------------------------------------#
+# Include CPack for packaging the project                        #
+# ---------------------------------------------------------------#
+set(CPACK_PACKAGE_NAME "hspf90")
+set(CPACK_PACKAGE_VENDOR "HSPF90 contributors")
+set(CPACK_PACKAGE_CONTACT "HSPF90 contributors")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "${CMAKE_PROJECT_DESCRIPTION}")
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/LICENSE.md")
+if(HSPF_PACKAGE_PLATFORM)
+  set(CPACK_PACKAGE_FILE_NAME
+      "${CPACK_PACKAGE_NAME}-${CMAKE_PROJECT_VERSION}-${HSPF_PACKAGE_PLATFORM}")
+endif()
+if(WIN32)
+  set(CPACK_GENERATOR "ZIP;NSIS")
+elseif(APPLE)
+  set(CPACK_GENERATOR "ZIP")
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  set(CPACK_GENERATOR "DEB;RPM")
+  set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
+  set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+  set(CPACK_RPM_PACKAGE_LICENSE "AGPL-3.0")
+endif()
+include(CPack)

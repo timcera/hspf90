@@ -8,6 +8,10 @@ on:  # yamllint disable-line rule:truthy
         branches: [develop]
     workflow_dispatch:
     workflow_call:
+        inputs:
+            package:
+                type: boolean
+                default: false
 
 jobs:
     test:
@@ -25,8 +29,7 @@ jobs:
                   submodules: recursive
 
             - name: >
-                  Setup ${{ matrix.toolchain.compiler }} fortran compiler
-                  version ${{ matrix.toolchain.version }}
+                  Setup GCC 15 Fortran compiler
               uses: fortran-lang/setup-fortran@v1
               id: setup-fortran
               with:
@@ -47,6 +50,9 @@ jobs:
                   -DCMAKE_FIND_FRAMEWORK=NEVER
                   -DCMAKE_FIND_APPBUNDLE=NEVER
                   -DBUILD_TESTING=ON
+                  -DHSPF_RELEASE_PACKAGING=${{ inputs.package && 'ON' || 'OFF' }}
+                  -DHSPF_PACKAGE_PLATFORM=${{ matrix.platform }}
+                  -DCMAKE_INSTALL_PREFIX=/usr/local
 
             - name: cmake configure (windows)
               if: matrix.os == 'windows-latest'
@@ -57,16 +63,8 @@ jobs:
                   -DCMAKE_BUILD_TYPE=Release
                   -G "Ninja"
                   -DBUILD_TESTING=ON
-
-            - name: cmake configure (windows)
-              if: matrix.os == 'windows-latest'
-              run: >
-                  cmake
-                  -S "${{ github.workspace }}"
-                  -B build
-                  -DCMAKE_BUILD_TYPE=Release
-                  -G "Ninja"
-                  -DBUILD_TESTING=ON
+                  -DHSPF_RELEASE_PACKAGING=${{ inputs.package && 'ON' || 'OFF' }}
+                  -DHSPF_PACKAGE_PLATFORM=${{ matrix.platform }}
 
             - name: cmake build
               run: >
@@ -77,9 +75,95 @@ jobs:
               run: >
                   ctest --test-dir build --build-config Release --output-on-failure
 
+            - name: Test release safeguards
+              if: matrix.os == 'ubuntu-latest'
+              run: bash tests/test_release.sh
+
             - name: Upload test output on failure
               if: failure() && steps.run-tests.outcome == 'failure'
               uses: actions/upload-artifact@v4
               with:
                   name: test-data-${{ matrix.os }}
                   path: build/tests/test_data/*.ech
+
+            - name: Install RPM tools
+              if: inputs.package && matrix.os == 'ubuntu-latest'
+              run: sudo apt-get update && sudo apt-get install -y rpm cpio file dpkg-dev
+
+            - name: Install NSIS
+              if: inputs.package && matrix.os == 'windows-latest'
+              uses: negrutiu/nsis-install@9c575d44c2938a43e38a305caeb403de90303c60 # v3
+              with:
+                  distro: official
+
+            - name: Create binary packages
+              if: inputs.package
+              shell: bash
+              run: |
+                  cd build
+                  cpack -C Release -B ../dist
+
+            - name: Test packages
+              if: inputs.package
+              shell: bash
+              run: bash .github/scripts/test-packages.sh "${{ runner.os }}"
+
+            - name: Test DEB installation in Ubuntu
+              if: inputs.package && matrix.os == 'ubuntu-latest'
+              shell: bash
+              run: |
+                  docker run --rm --mount "type=bind,src=$PWD,dst=/src,readonly" \
+                    --workdir /src ubuntu:24.04 bash -c '
+                      set -e
+                      export DEBIAN_FRONTEND=noninteractive
+                      apt-get update -qq
+                      apt-get install -y -qq /src/dist/*.deb python3
+                      RUNNER_OS=Linux bash .github/scripts/test-installed.sh /usr
+                    '
+
+            - name: Test RPM installation in AlmaLinux
+              if: inputs.package && matrix.os == 'ubuntu-latest'
+              shell: bash
+              run: |
+                  docker run --rm --mount "type=bind,src=$PWD,dst=/src,readonly" \
+                    --workdir /src almalinux:10 bash -c '
+                      set -e
+                      dnf install -y /src/dist/*.rpm python3
+                      RUNNER_OS=Linux bash .github/scripts/test-installed.sh /usr
+                    '
+
+            - name: Install NSIS package
+              if: inputs.package && matrix.os == 'windows-latest'
+              shell: pwsh
+              run: |
+                  $installer = @(Get-ChildItem dist/*.exe)
+                  if ($installer.Count -ne 1) { throw "Expected one NSIS installer" }
+                  $prefix = Join-Path $env:RUNNER_TEMP "hspf90-nsis"
+                  $process = Start-Process -FilePath $installer[0].FullName -ArgumentList "/S /D=$prefix" -Wait -PassThru
+                  if ($process.ExitCode -ne 0) { throw "NSIS installation failed" }
+
+            - name: Test NSIS installation
+              if: inputs.package && matrix.os == 'windows-latest'
+              shell: bash
+              run: bash .github/scripts/test-installed.sh "$(cygpath -u "$RUNNER_TEMP")/hspf90-nsis"
+
+            - name: Test NSIS uninstallation
+              if: inputs.package && matrix.os == 'windows-latest'
+              shell: pwsh
+              run: |
+                  $prefix = Join-Path $env:RUNNER_TEMP "hspf90-nsis"
+                  $process = Start-Process -FilePath "$prefix/Uninstall.exe" -ArgumentList "/S" -Wait -PassThru
+                  if ($process.ExitCode -ne 0) { throw "NSIS uninstall failed" }
+                  if (Test-Path "$prefix/bin/hspf90.exe") { throw "NSIS uninstall left the executable" }
+
+            - name: Upload binary packages
+              if: inputs.package
+              uses: actions/upload-artifact@v4
+              with:
+                  name: release-${{ matrix.platform }}
+                  path: |
+                      dist/*.deb
+                      dist/*.rpm
+                      dist/*.zip
+                      dist/*.exe
+                  if-no-files-found: error

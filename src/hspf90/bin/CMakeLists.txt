@@ -10,4 +10,5 @@ if(WIN32)
   target_link_options(hspf90 PRIVATE "LINKER:--stack=8388608")
 endif()
 
-install(TARGETS hspf90 RUNTIME DESTINATION ${INSTALL_BINDIR})
+install(TARGETS hspf90 RUNTIME_DEPENDENCY_SET hspf_runtime
+        RUNTIME DESTINATION ${INSTALL_BINDIR})
