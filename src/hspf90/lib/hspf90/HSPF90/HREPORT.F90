@@ -39,7 +39,7 @@ SUBROUTINE preprt(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
          trncod, &
          trnkwd, &
          uunits
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -359,7 +359,7 @@ SUBROUTINE report(Stivl, Width, Lstcal)
          title, &
          trncod, &
          trnkwd
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

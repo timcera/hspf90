@@ -8,6 +8,10 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_executable(test_kind_compatibility test_kind_compatibility.F90)
 add_test(NAME kind_compatibility COMMAND test_kind_compatibility)
 
+add_executable(test_scratch_aliases test_scratch_aliases.F90)
+target_link_libraries(test_scratch_aliases PRIVATE hspf90_lib)
+add_test(NAME scratch_aliases COMMAND test_scratch_aliases)
+
 # List of all UCI test files
 set(UCI_TEST_FILES
     TEST01.UCI

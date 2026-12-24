@@ -834,7 +834,7 @@ END SUBROUTINE topmov
 
 SUBROUTINE agrget(Messu, Msgfl, Datim, Lsno, Sedfg, Mstlfg, Pstfg, Tmpfg, Ivl1, Sosdfp, Mstfp, &
       Fracfp, Sltfp, Ultfp, Lgtfp, Secnam, Sosed, Mst, Frac, Sltmp, Ultmp, Lgtmp)
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

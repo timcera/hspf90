@@ -563,7 +563,7 @@ SUBROUTINE nutrx
          vols, &
          wdfp, &
          wind
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -3412,7 +3412,7 @@ SUBROUTINE nutrb
          tnucf2, &
          tnuif, &
          tnuifx
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -3520,7 +3520,7 @@ SUBROUTINE nutrp
          snh4x, &
          spo4, &
          spo4x
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

@@ -1,6 +1,16 @@
+MODULE hspf_scratch_cilat_storage
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_scratch_constants, ONLY: maxosv, mxcat, mxcusr, mxexit
+   IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
+   PUBLIC :: maxosv, mxcat, mxcusr, mxexit
+   INCLUDE 'SCRATCH_STORAGE.INC'
+   INCLUDE 'SCRATCH_CILAT_STORAGE.INC'
+END MODULE hspf_scratch_cilat_storage
+
 MODULE hspf_scratch_cilat
 
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_cilat_storage, ONLY: &
          airtfg => s_cilat_airtfg, &
          airtfp => s_cilat_airtfp, &
          airtmp => s_cilat_airtmp, &

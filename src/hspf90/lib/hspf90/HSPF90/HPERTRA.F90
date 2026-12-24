@@ -193,7 +193,7 @@ SUBROUTINE tracer
          trsu, &
          tstrs, &
          utrsu
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -406,7 +406,7 @@ SUBROUTINE tracpb
          tradwx, &
          tstrfp, &
          tstrs
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -474,7 +474,7 @@ SUBROUTINE tracpt
          trsufp, &
          utrsfp, &
          utrsu
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

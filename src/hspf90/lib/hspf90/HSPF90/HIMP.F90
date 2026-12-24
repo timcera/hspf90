@@ -10,7 +10,7 @@ SUBROUTINE pimpln(Outlev, Messug, Messfl, Resmfg, Ndelt, Sdatim, Ndamon, Opno, E
          sldfg, &
          snowfg, &
          uunits
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

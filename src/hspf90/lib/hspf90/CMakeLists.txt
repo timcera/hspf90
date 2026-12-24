@@ -19,6 +19,7 @@ add_subdirectory(WAIDE)
 add_subdirectory(WDM)
 
 set(SCRATCH_STATE_SRCS
+    ${CMAKE_SOURCE_DIR}/src/hspf90/lib/hspf90/HSPF90/SCRATCHBASE.F90
     ${CMAKE_SOURCE_DIR}/src/hspf90/lib/hspf90/HSPF90/SCRATCHSTATE.F90
     ${CMAKE_SOURCE_DIR}/src/include/TSSSCRATCHSTATE.F90
     ${HSPF_SCRATCH_STATE_INCLUDES})

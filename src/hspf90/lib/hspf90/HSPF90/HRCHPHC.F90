@@ -155,7 +155,7 @@ SUBROUTINE phcarb
          vols, &
          zoco2, &
          zooco2
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -824,7 +824,7 @@ SUBROUTINE phrb
          phcf3x, &
          phif, &
          rcphfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -882,7 +882,7 @@ SUBROUTINE phrp
          phstx, &
          satcfp, &
          satco2
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

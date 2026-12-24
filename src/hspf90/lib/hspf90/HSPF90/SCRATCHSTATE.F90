@@ -1,14 +1,10 @@
+! Compatibility module for consumers that import the original storage names.
 MODULE hspf_scratch_state
    USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_scratch_constants, ONLY: scrsiz, scrsz2, maxosv, mxcat, mxcusr, mxexit
    IMPLICIT NONE(TYPE, EXTERNAL)
    PRIVATE
-   INCLUDE 'PHCAT.INC'
-   INCLUDE 'PMXEXI.INC'
-   INCLUDE 'PMXOSV.INC'
-   INTEGER, PARAMETER :: scratch_storage_words = 10500000
-   INTEGER :: hspf_scratch_storage(scratch_storage_words)
-   ! Preserve the legacy block identity so TSS and module scratch views alias.
-   INTEGER, PARAMETER :: scrsiz = 518000, scrsz2 = 259000
+   INCLUDE 'SCRATCH_STORAGE.INC'
    INTEGER :: ipad(scrsiz)
    REAL :: pad(scrsiz)
    REAL(KIND=REAL64) :: dppad(scrsz2)
@@ -19,7 +15,6 @@ MODULE hspf_scratch_state
          (ipad(1), hspf_scratch_storage(1)), (pad(1), hspf_scratch_storage(1)), (dppad(1), &
          hspf_scratch_storage(1))
 
-   ! Included fragments define views in this module and share its backing storage.
    INCLUDE 'SCRATCH_CBMPR_STORAGE.INC'
    INCLUDE 'SCRATCH_CCOPY_STORAGE.INC'
    INCLUDE 'SCRATCH_CDISP_STORAGE.INC'

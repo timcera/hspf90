@@ -1,6 +1,16 @@
+MODULE hspf_scratch_cilsn_storage
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_scratch_constants, ONLY: maxosv, mxcat, mxcusr, mxexit
+   IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
+   PUBLIC :: maxosv, mxcat, mxcusr, mxexit
+   INCLUDE 'SCRATCH_STORAGE.INC'
+   INCLUDE 'SCRATCH_CILSN_STORAGE.INC'
+END MODULE hspf_scratch_cilsn_storage
+
 MODULE hspf_scratch_cilsn
 
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_cilsn_storage, ONLY: &
          airtfg => s_cilsn_airtfg, airtfp => s_cilsn_airtfp, airtmp => s_cilsn_airtmp, albedo => &
          s_cilsn_albedo, &
          albfp => s_cilsn_albfp, asvec => s_cilsn_asvec, bflag => s_cilsn_bflag, bivl => &

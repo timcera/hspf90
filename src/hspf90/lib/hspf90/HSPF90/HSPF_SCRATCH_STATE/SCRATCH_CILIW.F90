@@ -1,5 +1,15 @@
+MODULE hspf_scratch_ciliw_storage
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_scratch_constants, ONLY: maxosv, mxcat, mxcusr, mxexit
+   IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
+   PUBLIC :: maxosv, mxcat, mxcusr, mxexit
+   INCLUDE 'SCRATCH_STORAGE.INC'
+   INCLUDE 'SCRATCH_CILIW_STORAGE.INC'
+END MODULE hspf_scratch_ciliw_storage
+
 MODULE hspf_scratch_ciliw
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_ciliw_storage, ONLY: &
          airtfg => s_ciliw_airtfg, &
          airtfp => s_ciliw_airtfp, &
          airtmp => s_ciliw_airtmp, &

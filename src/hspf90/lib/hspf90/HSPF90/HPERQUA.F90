@@ -518,7 +518,7 @@ SUBROUTINE pqual
          wsdfp, &
          wsfac, &
          wssd
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -913,7 +913,7 @@ SUBROUTINE pqalpb
          soqual, &
          washqs, &
          wsqsfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1015,7 +1015,7 @@ SUBROUTINE pqalpt
          soqspx, &
          sqo, &
          sqofp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

@@ -18,7 +18,7 @@ SUBROUTINE prchre(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
          oxfg, &
          sedfg, &
          uunits
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

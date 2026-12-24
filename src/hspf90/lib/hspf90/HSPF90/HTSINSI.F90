@@ -10,7 +10,7 @@ SUBROUTINE alloc(Pgpkey, Grpst, Grpnd, Runwid)
          relfg => crinv3_relfg
    USE hspf_crintp_parameters, ONLY: mxrow
    USE hspf_run_interpreter_character_state, ONLY: extkw1
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          scrsiz
    IMPLICIT NONE(TYPE, EXTERNAL)
 

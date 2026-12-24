@@ -312,7 +312,7 @@ SUBROUTINE sedtrn
          vol, &
          vols, &
          wsande
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1808,7 +1808,7 @@ SUBROUTINE sedrb
          rcsdfp, &
          rosdfp, &
          rosed
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1868,7 +1868,7 @@ SUBROUTINE sedrp
          ssedfp, &
          tsed, &
          tsedfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

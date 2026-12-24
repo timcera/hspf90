@@ -2683,7 +2683,7 @@ SUBROUTINE hydr
          woff, &
          wshape, &
          wtype
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -6020,7 +6020,7 @@ SUBROUTINE hydrrb
          rirshx, &
          rodwwq, &
          rowqfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -6139,7 +6139,7 @@ SUBROUTINE hydrrp
          ustfp, &
          vol, &
          volfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

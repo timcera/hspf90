@@ -345,7 +345,7 @@ SUBROUTINE pest
          upspm, &
          uxjct, &
          uxst
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1655,7 +1655,7 @@ SUBROUTINE pestpb
          tspss, &
          tspssx, &
          udegfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1750,7 +1750,7 @@ SUBROUTINE pestpt
          tpstfp, &
          ups, &
          upsfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

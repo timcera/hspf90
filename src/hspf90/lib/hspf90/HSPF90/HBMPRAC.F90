@@ -81,7 +81,7 @@ SUBROUTINE pbmprc(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
          volfrc, &
          volfrm, &
          yr
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -614,7 +614,7 @@ SUBROUTINE bmprac(Stivl, Width)
          volffg, &
          volfrc, &
          volfrm
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1230,7 +1230,7 @@ SUBROUTINE bbarot
          rosqfp, &
          rovfp, &
          rovol
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

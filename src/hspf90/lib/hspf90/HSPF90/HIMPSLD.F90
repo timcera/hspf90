@@ -146,7 +146,7 @@ SUBROUTINE solids
          surs, &
          vasdfg, &
          vrsdfg
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -384,7 +384,7 @@ SUBROUTINE sldib
          ivl1, &
          sosdfp, &
          sosld
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -424,7 +424,7 @@ SUBROUTINE sldip
          ivl1, &
          slds, &
          sldsfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

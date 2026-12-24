@@ -268,7 +268,7 @@ SUBROUTINE acidph(Fstcal)
          uunits, &
          vol, &
          vols
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1836,7 +1836,7 @@ SUBROUTINE acidrb
          numcon, &
          numgql, &
          rcacix
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1907,7 +1907,7 @@ SUBROUTINE acidrp
          acstor, &
          ivl1, &
          numchm
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

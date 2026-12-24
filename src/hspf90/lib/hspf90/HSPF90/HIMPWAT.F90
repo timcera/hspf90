@@ -179,7 +179,7 @@ SUBROUTINE iwater
          watin, &
          wyfp, &
          wyield
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1037,7 +1037,7 @@ SUBROUTINE iwatib
          suri, &
          surifp, &
          suro
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1091,7 +1091,7 @@ SUBROUTINE iwatip
          retsfp, &
          ssfp, &
          surs
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

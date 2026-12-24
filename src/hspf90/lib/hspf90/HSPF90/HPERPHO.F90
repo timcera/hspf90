@@ -444,7 +444,7 @@ SUBROUTINE phos
          vputfg, &
          wiltpt, &
          yr
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1959,7 +1959,7 @@ SUBROUTINE phospb
          ssp4sx, &
          tsp4s, &
          tsp4sx
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -2047,7 +2047,7 @@ SUBROUTINE phospt
          tphofp, &
          up, &
          upfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

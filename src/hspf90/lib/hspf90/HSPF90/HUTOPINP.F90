@@ -20,7 +20,7 @@ SUBROUTINE pcopy(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
          spopno, &
          uunits, &
          yr
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -174,7 +174,7 @@ SUBROUTINE pdispl(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
          tran, &
          trncod, &
          uunits
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -530,7 +530,7 @@ SUBROUTINE pgener(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
          sum, &
          uunits, &
          yr
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -688,7 +688,7 @@ SUBROUTINE pmutsn(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
          stfg, &
          uunits, &
          yr
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -846,7 +846,7 @@ SUBROUTINE ppltgn(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
          typefg, &
          uunits, &
          yr
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

@@ -30,7 +30,7 @@ SUBROUTINE pduran(Ndelt, Sdatim, Edatim, Ndamon, Emfg, Maxosv, Osvkey)
          sesone, &
          sesons, &
          uunits
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
