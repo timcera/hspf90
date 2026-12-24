@@ -14,7 +14,7 @@ set(CMAKE_Fortran_COMPILER gfortran)
 project(
   hspf90
   VERSION ${HSPF90_VERSION}
-  DESCRIPTION "Hydrologic Simulation Program - Fortran"
+  DESCRIPTION "Hydrological Simulation Program - Fortran90"
   LANGUAGES Fortran)
 
 # ---------------------------------------------------------------------#
@@ -182,18 +182,8 @@ if(HSPF_RELEASE_PACKAGING)
         fixup_bundle("$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/${program}"
                      "" "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib")
       endforeach()
-      file(GLOB binaries "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/*"
-                         "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib/*.dylib")
-      foreach(binary IN LISTS binaries)
-        if(NOT IS_DIRECTORY "${binary}" AND NOT IS_SYMLINK "${binary}")
-          execute_process(COMMAND codesign --force --sign - "${binary}"
-                          RESULT_VARIABLE sign_result)
-          if(NOT sign_result EQUAL 0)
-            message(FATAL_ERROR "Could not ad-hoc sign ${binary}")
-          endif()
-        endif()
-      endforeach()
     ]])
+    install(SCRIPT "${CMAKE_SOURCE_DIR}/cmake/Modules/SignMacOSBundle.cmake")
   endif()
 endif()
 
@@ -201,8 +191,8 @@ endif()
 # Include CPack for packaging the project                        #
 # ---------------------------------------------------------------#
 set(CPACK_PACKAGE_NAME "hspf90")
-set(CPACK_PACKAGE_VENDOR "HSPF90 contributors")
-set(CPACK_PACKAGE_CONTACT "HSPF90 contributors")
+set(CPACK_PACKAGE_VENDOR "https://github.com/timcera/hspf90")
+set(CPACK_PACKAGE_CONTACT "https://github.com/timcera/hspf90")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "${CMAKE_PROJECT_DESCRIPTION}")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/LICENSE.md")
 if(HSPF_PACKAGE_PLATFORM)

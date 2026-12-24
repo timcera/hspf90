@@ -23,6 +23,18 @@ for program in hspf90 wdimex wdmrx; do
 done
 
 if [[ ${RUNNER_OS:-} == macOS ]]; then
+    if [[ -d $prefix/bin/Frameworks ]]; then
+        find "$prefix/bin/Frameworks" \
+            \( -type f -name '*.dylib' -o -type d -name '*.framework' \) -print0 |
+            while IFS= read -r -d '' embedded; do
+                codesign --verify --strict "$embedded"
+            done
+    fi
+    for library in "$prefix"/lib/*.dylib; do
+        if [[ -f $library && ! -L $library ]]; then
+            codesign --verify --strict "$library"
+        fi
+    done
     for binary in "$prefix"/bin/*; do
         if [[ -f $binary && ! -L $binary ]]; then
             codesign --verify --strict "$binary"
