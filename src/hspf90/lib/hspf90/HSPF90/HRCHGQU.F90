@@ -914,7 +914,7 @@ SUBROUTINE gqual
          vols, &
          wdfp, &
          wind
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -3000,7 +3000,7 @@ SUBROUTINE gqrb
          tosqal, &
          troqal, &
          troqfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -3098,7 +3098,7 @@ SUBROUTINE gqrp
          rsqal, &
          sqal, &
          sqfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

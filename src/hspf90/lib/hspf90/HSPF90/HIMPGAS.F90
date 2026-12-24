@@ -161,7 +161,7 @@ SUBROUTINE iwtgas
          wtfvfg, &
          wyfp, &
          wyield
-   USE hspf_scratch_state, ONLY: pad
+   USE hspf_scratch_base, ONLY: pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -727,7 +727,7 @@ SUBROUTINE iwgsib
          sodoxm, &
          soht, &
          sohtfp
-   USE hspf_scratch_state, ONLY: pad
+   USE hspf_scratch_base, ONLY: pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +
@@ -774,7 +774,7 @@ SUBROUTINE iwgsip
          sodox, &
          sotfp, &
          sotmp
-   USE hspf_scratch_state, ONLY: pad
+   USE hspf_scratch_base, ONLY: pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
    !  + + + PURPOSE + + +

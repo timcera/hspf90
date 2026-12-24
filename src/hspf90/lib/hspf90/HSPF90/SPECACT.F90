@@ -830,7 +830,7 @@ SUBROUTINE pspips(Messu, Msgfl, Sclu, Spout, Runwid)
          uvqnam
    USE hspf_scratch_cmosv, ONLY: maxosv, &
          osv
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          dppad, &
          ipad, &
          pad
@@ -4556,7 +4556,7 @@ SUBROUTINE spact(Messu, Msgfl, Sclu, Spivl, Spopno, Spout, Lspptr, Spafp, Sortfg
          spinsr, &
          sphdr, &
          spftr
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          dppad, &
          ipad, &
          pad
@@ -5565,7 +5565,7 @@ SUBROUTINE upquan(Spivl, Spopno)
          uvqlen, &
          ivqpip, &
          uvqpip
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          dppad, &
          ipad, &
          pad

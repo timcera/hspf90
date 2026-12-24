@@ -1,5 +1,15 @@
+MODULE hspf_scratch_cgene_storage
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_scratch_constants, ONLY: maxosv, mxcat, mxcusr, mxexit
+   IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
+   PUBLIC :: maxosv, mxcat, mxcusr, mxexit
+   INCLUDE 'SCRATCH_STORAGE.INC'
+   INCLUDE 'SCRATCH_CGENE_STORAGE.INC'
+END MODULE hspf_scratch_cgene_storage
+
 MODULE hspf_scratch_cgene
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_cgene_storage, ONLY: &
          datim => s_cgene_datim, &
          delt => s_cgene_delt, &
          dsfp1 => s_cgene_dsfp1, &

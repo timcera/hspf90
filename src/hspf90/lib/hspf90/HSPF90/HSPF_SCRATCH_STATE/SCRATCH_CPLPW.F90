@@ -1,5 +1,15 @@
+MODULE hspf_scratch_cplpw_storage
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_scratch_constants, ONLY: maxosv, mxcat, mxcusr, mxexit
+   IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
+   PUBLIC :: maxosv, mxcat, mxcusr, mxexit
+   INCLUDE 'SCRATCH_STORAGE.INC'
+   INCLUDE 'SCRATCH_CPLPW_STORAGE.INC'
+END MODULE hspf_scratch_cplpw_storage
+
 MODULE hspf_scratch_cplpw
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_cplpw_storage, ONLY: &
          aefp => s_cplpw_aefp, agwet => s_cplpw_agwet, agwetp => s_cplpw_agwetp, agwi => s_cplpw_agwi, &
          agwli => s_cplpw_agwli, agwo => s_cplpw_agwo, agws => s_cplpw_agws, agwsfp => s_cplpw_agwsfp, &
          aifp => s_cplpw_aifp, airtfg => s_cplpw_airtfg, airtfp => s_cplpw_airtfp, airtmp => s_cplpw_airtmp, &

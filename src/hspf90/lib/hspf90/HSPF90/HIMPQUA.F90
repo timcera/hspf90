@@ -350,7 +350,7 @@ SUBROUTINE iqual
          vpfwfg, &
          vqofg, &
          wsfac
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -641,7 +641,7 @@ SUBROUTINE iqalib
          soqs, &
          soqsfp, &
          soqual
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -718,7 +718,7 @@ SUBROUTINE iqalip
          soqspx, &
          sqo, &
          sqofp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

@@ -333,7 +333,7 @@ END SUBROUTINE setvec
 
 SUBROUTINE hreqts(Flagpt, Ivl1, Reqfg, Messu, Msgfl, Datim, Optyp, Optno, Tsnam, Tssub, Secnam, &
       Msecnm, Opfgnm, Flgval, Value)
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

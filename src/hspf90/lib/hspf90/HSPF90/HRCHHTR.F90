@@ -285,7 +285,7 @@ SUBROUTINE htrch
          vols, &
          wdfp, &
          wind
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1104,7 +1104,7 @@ SUBROUTINE htrb
          rchtfp, &
          roheat, &
          rohtfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1165,7 +1165,7 @@ SUBROUTINE htrp
          shdfp, &
          tw, &
          twfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

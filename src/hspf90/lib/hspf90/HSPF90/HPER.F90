@@ -23,7 +23,7 @@ SUBROUTINE pperln(Ndelt, Sdatim, Ndamon, Emfg, Maxosv, Osvkey)
          snowfg, &
          tracfg, &
          uunits
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          ipad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

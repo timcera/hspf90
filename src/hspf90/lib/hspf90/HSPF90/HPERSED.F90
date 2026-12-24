@@ -213,7 +213,7 @@ SUBROUTINE sedmnt
          surs, &
          vsivfg, &
          wssd
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1119,7 +1119,7 @@ SUBROUTINE sedtpb
          sosed, &
          wsdfp, &
          wssd
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1175,7 +1175,7 @@ SUBROUTINE sedtpt
          ncanpy, &
          stcap, &
          stcfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

@@ -1,5 +1,15 @@
+MODULE hspf_scratch_crhht_storage
+   USE, INTRINSIC :: iso_fortran_env, ONLY: REAL64
+   USE hspf_scratch_constants, ONLY: maxosv, mxcat, mxcusr, mxexit
+   IMPLICIT NONE(TYPE, EXTERNAL)
+   PRIVATE
+   PUBLIC :: maxosv, mxcat, mxcusr, mxexit
+   INCLUDE 'SCRATCH_STORAGE.INC'
+   INCLUDE 'SCRATCH_CRHHT_STORAGE.INC'
+END MODULE hspf_scratch_crhht_storage
+
 MODULE hspf_scratch_crhht
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_crhht_storage, ONLY: &
          adfg => s_crhht_adfg, &
          airtfp => s_crhht_airtfp, &
          airtmp => s_crhht_airtmp, &

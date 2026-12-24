@@ -1004,7 +1004,7 @@ SUBROUTINE nitr
          vnutfg, &
          wiltpt, &
          yr
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -3158,7 +3158,7 @@ SUBROUTINE nitrpb
          tsslnx, &
          tssrn, &
          tssrnx
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -3300,7 +3300,7 @@ SUBROUTINE nitrpt
          totnit, &
          un, &
          unfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

@@ -179,7 +179,7 @@ SUBROUTINE cons
          srovol, &
          vol, &
          vols
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -756,7 +756,7 @@ SUBROUTINE consrb
          rccnfp, &
          rocnfp, &
          rocon
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -812,7 +812,7 @@ SUBROUTINE consrp
          con, &
          ivl1, &
          ncons
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

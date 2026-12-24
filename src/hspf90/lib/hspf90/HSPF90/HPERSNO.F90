@@ -353,7 +353,7 @@ SUBROUTINE snow(Optyp)
          winmov, &
          wyield, &
          xlnmlt
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1337,7 +1337,7 @@ END SUBROUTINE melter
 
 SUBROUTINE meteor(Snopfg, Prec, Hrfg, Airtmp, Tsnow, Dtmpg, Snowcf, Rdcsn, Delt, Ccfp, Ivl1, &
       Snotmp, Dryfg, Skyclr, Dewtmp, Snoffg, Snowf, Rainfg, Rainf, Rdnsn)
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -2382,7 +2382,7 @@ SUBROUTINE snowpb
          snowf, &
          wyfp, &
          wyield
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -2462,7 +2462,7 @@ SUBROUTINE snowpt
          snotmp, &
          xlnmfp, &
          xlnmlt
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

@@ -329,7 +329,7 @@ SUBROUTINE airtpt
          airtfp, &
          airtmp, &
          ivl1
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

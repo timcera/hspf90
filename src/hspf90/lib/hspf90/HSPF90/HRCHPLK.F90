@@ -849,7 +849,7 @@ SUBROUTINE plank
          zoopo4, &
          zootam, &
          zres20
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -4118,7 +4118,7 @@ SUBROUTINE plkrb
          tpkcf2, &
          tpkcf7, &
          tpkif
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -4211,7 +4211,7 @@ SUBROUTINE plkrp
          tbenal, &
          zfp, &
          zoo
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

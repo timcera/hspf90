@@ -1164,7 +1164,7 @@ SUBROUTINE pwater
          vuzfg, &
          wyfp, &
          wyield
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -6232,7 +6232,7 @@ SUBROUTINE pwatpb
          uzet, &
          uzi, &
          uzifp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -6366,7 +6366,7 @@ SUBROUTINE pwatpt
          tgwsfp, &
          uzs, &
          uzsfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

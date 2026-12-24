@@ -242,7 +242,7 @@ SUBROUTINE pwtgas
          ultmp, &
          wyfp, &
          wyield
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1122,7 +1122,7 @@ SUBROUTINE pwgspb
          sodoxm, &
          soht, &
          sohtfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1203,7 +1203,7 @@ SUBROUTINE pwgspt
          sodox, &
          sotfp, &
          sotmp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

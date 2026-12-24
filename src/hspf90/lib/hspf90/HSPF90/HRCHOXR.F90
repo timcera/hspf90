@@ -286,7 +286,7 @@ SUBROUTINE oxrx
          vols, &
          wdfp, &
          wind
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1105,7 +1105,7 @@ SUBROUTINE oxrb
          oxcf4x, &
          oxif, &
          rcoxfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1166,7 +1166,7 @@ SUBROUTINE oxrp
          oxstx, &
          satdo, &
          satfp
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 

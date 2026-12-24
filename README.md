@@ -48,6 +48,15 @@ Explicit numeric kinds use named constants from `iso_fortran_env`. The
 `INT16`, and `INT32`, respectively, on the supported build. Declarations that
 use the default integer or real kind are unchanged.
 
+Scratch-state modules share one private named COMMON block so their views retain
+the original overlapping storage without requiring every consumer to load all
+view definitions. The `*_STORAGE.INC` files define the shared offsets; changes
+must preserve those offsets and aliases across all views. Prefer the individual
+view modules and `hspf_scratch_base` to the larger `hspf_scratch_state`
+compatibility module in new code. When combining these modules, import each
+local variable name from only one module: corresponding variables may be
+distinct Fortran entities even though they share storage.
+
 ## Releases
 
 GitHub provides source ZIP and tarball downloads for each release. Binary

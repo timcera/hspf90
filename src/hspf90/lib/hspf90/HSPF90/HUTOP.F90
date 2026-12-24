@@ -19,7 +19,7 @@ SUBROUTINE copy(Stivl, Width)
          spnund, &
          spopno, &
          spout
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -155,7 +155,7 @@ SUBROUTINE mutsin(Stivl, Width)
          ptfp, &
          stfg, &
          val
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -410,7 +410,7 @@ SUBROUTINE hdispl(Stivl, Width, Lstcal)
          title, &
          tran, &
          trncod
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1012,7 +1012,7 @@ SUBROUTINE gener(Stivl, Width)
          spopno, &
          spout, &
          sum
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
@@ -1400,7 +1400,7 @@ SUBROUTINE pltgen(Stivl, Width, Lstcal)
          ylabl, &
          ymax, &
          ymin
-   USE hspf_scratch_state, ONLY: &
+   USE hspf_scratch_base, ONLY: &
          pad
    IMPLICIT NONE(TYPE, EXTERNAL)
 
