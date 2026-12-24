@@ -20,7 +20,13 @@ jobs:
         strategy:
             fail-fast: true
             matrix:
-                os: [ubuntu-24.04, macos-latest, windows-latest]
+                include:
+                    - os: ubuntu-24.04
+                      platform: Linux-x86_64
+                    - os: macos-latest
+                      platform: macOS-arm64
+                    - os: windows-latest
+                      platform: Windows-x86_64
 
         steps:
             - name: Checkout repository
@@ -106,7 +112,7 @@ jobs:
             - name: Test packages
               if: inputs.package
               shell: bash
-              run: bash .github/scripts/test-packages.sh "${{ runner.os }}"
+              run: bash .github/scripts/test-packages.sh "${{ runner.os }}" "${{ matrix.platform }}"
 
             - name: Test DEB installation in Ubuntu
               if: inputs.package && matrix.os == 'ubuntu-24.04'

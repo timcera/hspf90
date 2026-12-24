@@ -2,10 +2,29 @@
 set -euo pipefail
 
 platform=$1
+package_platform=$2
 root=$PWD
+version=$(tr -d '\r\n' < VERSION)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 shopt -s nullglob
+
+case "$platform" in
+    Linux) extensions=(deb rpm) ;;
+    macOS) extensions=(zip) ;;
+    Windows) extensions=(zip exe) ;;
+    *)
+        echo "Unsupported platform: $platform" >&2
+        exit 1
+        ;;
+esac
+for extension in "${extensions[@]}"; do
+    package="dist/hspf90-${version}-${package_platform}.${extension}"
+    if [[ ! -s $package ]]; then
+        echo "Missing or empty release package: $package" >&2
+        exit 1
+    fi
+done
 
 case "$platform" in
     Linux)
@@ -25,9 +44,5 @@ case "$platform" in
         prefixes=("$work"/*)
         [[ ${#prefixes[@]} == 1 ]]
         bash .github/scripts/test-installed.sh "${prefixes[0]}"
-        ;;
-    *)
-        echo "Unsupported platform: $platform" >&2
-        exit 1
         ;;
 esac
