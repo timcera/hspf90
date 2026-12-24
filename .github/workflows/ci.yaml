@@ -112,7 +112,9 @@ jobs:
             - name: Test packages
               if: inputs.package
               shell: bash
-              run: bash .github/scripts/test-packages.sh "${{ runner.os }}" "${{ matrix.platform }}"
+              run: >
+                  bash .github/scripts/test-packages.sh
+                  "${{ runner.os }}" "${{ matrix.platform }}"
 
             - name: Test DEB installation in Ubuntu
               if: inputs.package && matrix.os == 'ubuntu-24.04'
