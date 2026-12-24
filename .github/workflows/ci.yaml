@@ -20,7 +20,7 @@ jobs:
         strategy:
             fail-fast: true
             matrix:
-                os: [ubuntu-latest, macos-latest, windows-latest]
+                os: [ubuntu-24.04, macos-latest, windows-latest]
 
         steps:
             - name: Checkout repository
@@ -76,7 +76,7 @@ jobs:
                   ctest --test-dir build --build-config Release --output-on-failure
 
             - name: Test release safeguards
-              if: matrix.os == 'ubuntu-latest'
+              if: matrix.os == 'ubuntu-24.04'
               run: bash tests/test_release.sh
 
             - name: Upload test output on failure
@@ -87,7 +87,7 @@ jobs:
                   path: build/tests/test_data/*.ech
 
             - name: Install RPM tools
-              if: inputs.package && matrix.os == 'ubuntu-latest'
+              if: inputs.package && matrix.os == 'ubuntu-24.04'
               run: sudo apt-get update && sudo apt-get install -y rpm cpio file dpkg-dev
 
             - name: Install NSIS
@@ -109,7 +109,7 @@ jobs:
               run: bash .github/scripts/test-packages.sh "${{ runner.os }}"
 
             - name: Test DEB installation in Ubuntu
-              if: inputs.package && matrix.os == 'ubuntu-latest'
+              if: inputs.package && matrix.os == 'ubuntu-24.04'
               shell: bash
               run: |
                   docker run --rm --mount "type=bind,src=$PWD,dst=/src,readonly" \
@@ -122,7 +122,7 @@ jobs:
                     '
 
             - name: Test RPM installation in AlmaLinux
-              if: inputs.package && matrix.os == 'ubuntu-latest'
+              if: inputs.package && matrix.os == 'ubuntu-24.04'
               shell: bash
               run: |
                   docker run --rm --mount "type=bind,src=$PWD,dst=/src,readonly" \
