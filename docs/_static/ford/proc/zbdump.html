@@ -1,0 +1,747 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>zbdump &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>zbdump
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">104 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ZBDUMP.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/zbdump.f90.html'>ZBDUMP.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">zbdump</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/zbdump.html#src">zbdump</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine zbdump(Ifltab, Ibgbuf)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdsskz_state.html'>hec_zdsskz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssmz_state.html'>hec_zdssmz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssbz_state.html'>hec_zdssbz_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zbdump~~UsesGraph Pages: 1 -->
+<svg id="proczbdumpUsesGraph" width="330pt" height="142pt"
+ viewBox="0.00 0.00 330.00 142.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zbdump~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 137.52)">
+<title>proc~~zbdump~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-137.52 326.29,-137.52 326.29,4 -4,4"/>
+<!-- proc~zbdump -->
+<g id="proc~~zbdump~~UsesGraph_node1" class="node">
+<title>proc~zbdump</title>
+<polygon fill="none" stroke="black" points="322.29,-83.52 268.29,-83.52 268.29,-60 322.29,-60 322.29,-83.52"/>
+<text xml:space="preserve" text-anchor="middle" x="295.29" y="-67.79" font-family="Helvetica,sans-Serif" font-size="10.50">zbdump</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~zbdump~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~zbdump~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="91.02,-133.52 5.25,-133.52 5.25,-110 91.02,-110 91.02,-133.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-117.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- proc~zbdump&#45;&gt;iso_fortran_env -->
+<g id="proc~~zbdump~~UsesGraph_edge1" class="edge">
+<title>proc~zbdump&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M280.66,-83.93C268.81,-93.69 250.68,-106.73 232.29,-112.76 190.21,-126.55 139.78,-128.01 102.5,-126.47"/>
+<polygon fill="#000000" stroke="#000000" points="103.05,-122.99 92.89,-125.98 102.7,-129.99 103.05,-122.99"/>
+</g>
+<!-- module~hec_zdssbz_state -->
+<g id="proc~~zbdump~~UsesGraph_node3" class="node">
+<title>module~hec_zdssbz_state</title>
+<g id="a_proc~~zbdump~~UsesGraph_node3"><a xlink:href="../module/hec_zdssbz_state.html" xlink:title="hec_zdssbz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="230.79,-103.52 133.77,-103.52 133.77,-80 230.79,-80 230.79,-103.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-87.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssbz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zbdump&#45;&gt;module~hec_zdssbz_state -->
+<g id="proc~~zbdump~~UsesGraph_edge2" class="edge">
+<title>proc~zbdump&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.98,-76.5C260.23,-77.9 251.41,-79.49 242.47,-81.1"/>
+<polygon fill="#000000" stroke="#000000" points="241.85,-77.65 232.63,-82.87 243.09,-84.54 241.85,-77.65"/>
+</g>
+<!-- module~hec_zdsskz_state -->
+<g id="proc~~zbdump~~UsesGraph_node4" class="node">
+<title>module~hec_zdsskz_state</title>
+<g id="a_proc~~zbdump~~UsesGraph_node4"><a xlink:href="../module/hec_zdsskz_state.html" xlink:title="hec_zdsskz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="96.27,-82.52 0,-82.52 0,-59 96.27,-59 96.27,-82.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-66.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdsskz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zbdump&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zbdump~~UsesGraph_edge3" class="edge">
+<title>proc~zbdump&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M268.05,-71.24C257.01,-71.05 244.02,-70.85 232.29,-70.76 190.69,-70.42 143.77,-70.43 107.83,-70.52"/>
+<polygon fill="#000000" stroke="#000000" points="108.08,-67.02 98.09,-70.55 108.1,-74.02 108.08,-67.02"/>
+</g>
+<!-- module~hec_zdssmz_state -->
+<g id="proc~~zbdump~~UsesGraph_node5" class="node">
+<title>module~hec_zdssmz_state</title>
+<g id="a_proc~~zbdump~~UsesGraph_node5"><a xlink:href="../module/hec_zdssmz_state.html" xlink:title="hec_zdssmz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="232.29,-23.52 132.27,-23.52 132.27,0 232.29,0 232.29,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssmz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zbdump&#45;&gt;module~hec_zdssmz_state -->
+<g id="proc~~zbdump~~UsesGraph_edge4" class="edge">
+<title>proc~zbdump&#45;&gt;module~hec_zdssmz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.24,-59.57C260.41,-53.06 245.58,-44.93 232.29,-37.76 227.12,-34.97 221.64,-32.04 216.28,-29.19"/>
+<polygon fill="#000000" stroke="#000000" points="218.06,-26.17 207.59,-24.57 214.78,-32.35 218.06,-26.17"/>
+</g>
+<!-- module~hec_zdssbz_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~zbdump~~UsesGraph_edge5" class="edge">
+<title>module~hec_zdssbz_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M133.57,-102.59C123.47,-104.88 112.75,-107.32 102.46,-109.65"/>
+<polygon fill="#000000" stroke="#000000" points="101.97,-106.18 92.99,-111.8 103.52,-113 101.97,-106.18"/>
+</g>
+<!-- module~hec_zdssbz_state&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zbdump~~UsesGraph_edge6" class="edge">
+<title>module~hec_zdssbz_state&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M133.57,-84.18C125.14,-82.84 116.28,-81.43 107.59,-80.05"/>
+<polygon fill="#000000" stroke="#000000" points="108.25,-76.61 97.82,-78.5 107.15,-83.52 108.25,-76.61"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ifltab~20"></span>
+              integer(kind=INT32),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(*)
+            </td>
+            <td>::</td>
+            <td><strong>Ifltab</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibgbuf"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ibgbuf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zbdump~~CallsGraph Pages: 1 -->
+<svg id="proczbdumpCallsGraph" width="152pt" height="74pt"
+ viewBox="0.00 0.00 152.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zbdump~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~zbdump~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 148,-69.52 148,4 -4,4"/>
+<!-- proc~zbdump -->
+<g id="proc~~zbdump~~CallsGraph_node1" class="node">
+<title>proc~zbdump</title>
+<polygon fill="none" stroke="black" points="54,-44.52 0,-44.52 0,-21 54,-21 54,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">zbdump</text>
+</g>
+<!-- zabort -->
+<g id="proc~~zbdump~~CallsGraph_node2" class="node">
+<title>zabort</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zabort</text>
+</g>
+<!-- proc~zbdump&#45;&gt;zabort -->
+<g id="proc~~zbdump~~CallsGraph_edge1" class="edge">
+<title>proc~zbdump&#45;&gt;zabort</title>
+<path fill="none" stroke="#000000" d="M54.4,-39.06C61.97,-40.87 70.38,-42.87 78.48,-44.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-48.2 88.14,-47.11 79.23,-41.39 77.6,-48.2"/>
+</g>
+<!-- zwrec -->
+<g id="proc~~zbdump~~CallsGraph_node3" class="node">
+<title>zwrec</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zwrec</text>
+</g>
+<!-- proc~zbdump&#45;&gt;zwrec -->
+<g id="proc~~zbdump~~CallsGraph_edge2" class="edge">
+<title>proc~zbdump&#45;&gt;zwrec</title>
+<path fill="none" stroke="#000000" d="M54.4,-26.46C61.97,-24.65 70.38,-22.65 78.48,-20.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-24.13 88.14,-18.41 77.6,-17.32 79.23,-24.13"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">zbdump</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="n">Ibgbuf</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">INT32</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsskz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">nbsize</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kunit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmxrec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">khandl</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssbz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">mxbuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ibuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jcrec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jbunit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jwrite</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jmxrec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lsbuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lockbf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nbsize</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssmz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">munit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mlevel</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Dummy argument declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ifltab</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ibgbuf</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Local variable declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">istat</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">,</span><span class="w"> </span><span class="n">minbuf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">k</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">zabort</span><span class="p">,</span><span class="w"> </span><span class="n">zwrec</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! End of declarations</span>
+<span class="w">   </span><span class="c">!</span>
+
+<span class="w">   </span><span class="c">!     Dump all data in the buffers to disk,</span>
+<span class="w">   </span><span class="c">!     then set the buffers as clear</span>
+
+<span class="w">   </span><span class="c">!     Written by Bill Charley at HEC, 1989</span>
+
+<span class="w">   </span><span class="c">!     INTEGER*6 IFLTAB(*)</span>
+
+<span class="w">   </span><span class="c">!     INTEGER IFLTAB(*)</span>
+<span class="w">   </span><span class="c">!     CHARACTER CNAME*30</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSKZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSBZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSMZ</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KUnit</span><span class="p">),</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KHandl</span><span class="p">),</span><span class="w"> </span><span class="n">Ibgbuf</span><span class="p">,</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KMxrec</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t5</span><span class="p">,</span><span class="w"> </span><span class="s2">"-----DSS---ZBDUMP:  Dump Buffers for unit:"</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="s2">",  Handle:"</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">"Min Buffer:"</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="s2">",  Max Record:"</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">JCrec</span>
+<span class="w">      </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t16</span><span class="p">,</span><span class="w"> </span><span class="s2">"Current Record:"</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="n">I7</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">JBunit</span>
+<span class="w">      </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t16</span><span class="p">,</span><span class="w"> </span><span class="s2">"Unit:          "</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="n">I7</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="n">LSbuff</span>
+<span class="w">      </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t16</span><span class="p">,</span><span class="w"> </span><span class="s2">"Save Record:   "</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="n">L7</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99005</span><span class="p">)</span><span class="w"> </span><span class="n">JWrite</span>
+<span class="w">      </span><span class="mi">99005</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t16</span><span class="p">,</span><span class="w"> </span><span class="s2">"Write Flags:   "</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="n">I7</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span><span class="w"> </span><span class="n">LOckbf</span>
+<span class="w">      </span><span class="mi">99006</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t16</span><span class="p">,</span><span class="w"> </span><span class="s2">"Lock Flags:    "</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="n">L7</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99007</span><span class="p">)</span><span class="w"> </span><span class="n">JMxrec</span>
+<span class="w">      </span><span class="mi">99007</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t16</span><span class="p">,</span><span class="w"> </span><span class="s2">"Max File Rec:  "</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="n">I7</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">((</span><span class="n">Ibgbuf</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Ibgbuf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">MXBUFF</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"ZBDUMP:  Illegal Arguments"</span><span class="p">,</span><span class="w"> </span><span class="n">Ibgbuf</span>
+<span class="w">      </span><span class="n">minbuf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="k">      </span><span class="n">minbuf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ibgbuf</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">minbuf</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">minbuf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     Write those buffers that are at the end of the file, in</span>
+<span class="w">   </span><span class="c">!     forward order (e.g., need to write rec 9 before rec 10).</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MXBUFF</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">JMxrec</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!     Is there a write lock set for this buffer?</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LOckbf</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">CYCLE</span>
+<span class="k">            CALL </span><span class="n">zwrec</span><span class="p">(</span><span class="n">JBunit</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IBuff</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">NBSIZE</span><span class="p">,</span><span class="w"> </span><span class="n">istat</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!     Check for a write error</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">istat</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">            </span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">minbuf</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">LSbuff</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KHandl</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JBunit</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KMxrec</span><span class="p">))</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KMxrec</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END DO</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"After Statement 120"</span>
+
+<span class="w">   </span><span class="c">!     Now that the end of the file has been written, store the</span>
+<span class="w">   </span><span class="c">!     root (permanent) record (containing the file size)</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MXBUFF</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!     Is there a write lock set for this buffer?</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LOckbf</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">CYCLE</span>
+<span class="k">         CALL </span><span class="n">zwrec</span><span class="p">(</span><span class="n">JBunit</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IBuff</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">NBSIZE</span><span class="p">,</span><span class="w"> </span><span class="n">istat</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!     Check for a write error</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">istat</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">         </span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">minbuf</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            </span><span class="n">LSbuff</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">            </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END DO</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"After Statement 140"</span>
+
+<span class="w">   </span><span class="c">!     Also, if one record directly follows another (9 and 10),</span>
+<span class="w">   </span><span class="c">!     write them in order for speed, since we probably don't need</span>
+<span class="w">   </span><span class="c">!     to worry about addresses.</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MXBUFF</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">((</span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">JBunit</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">JBunit</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  CALL </span><span class="n">zwrec</span><span class="p">(</span><span class="n">JBunit</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IBuff</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">NBSIZE</span><span class="p">,</span><span class="w"> </span><span class="n">istat</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">)</span>
+<span class="w">                  </span><span class="c">!     Check for a write error</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">istat</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">                  </span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">minbuf</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     </span><span class="n">LSbuff</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">                     </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END IF</span>
+<span class="k">            END IF</span>
+<span class="k">         END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END DO</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"After Statement 160"</span>
+
+<span class="w">   </span><span class="c">!     Now write all other buffers to disk, in reverse order</span>
+<span class="w">   </span><span class="c">!     so that if a crash occurs during the write, no pointers</span>
+<span class="w">   </span><span class="c">!     will be written pointing to a spot beyond the physical end</span>
+<span class="w">   </span><span class="c">!     of the file</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MXBUFF</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LOckbf</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">CYCLE</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">((</span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!     Is there a write lock set for this buffer?</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">zwrec</span><span class="p">(</span><span class="n">JBunit</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IBuff</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">NBSIZE</span><span class="p">,</span><span class="w"> </span><span class="n">istat</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!     Check for a write error</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">istat</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">         </span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">minbuf</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">LSbuff</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">         </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END DO</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99008</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99008</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t5</span><span class="p">,</span><span class="w"> </span><span class="s2">"-----DSS---ZBDUMP:  Exit"</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">RETURN</span>
+
+<span class="w">   </span><span class="c">!     ERROR ON WRITE REQUEST</span>
+<span class="w">   </span><span class="c">!  NEED TO DO SIMILAR THING ON PC (SEE DSSUTL) !!!!!!!!!!!!!!!</span>
+<span class="w">   </span><span class="c">!     Test to see if the file execeeded disk space limits</span>
+<span class="w">   </span><span class="c">!     IF ((ISTAT.EQ.7340032).AND.(JSTAT.EQ.8126464)) THEN</span>
+<span class="w">   </span><span class="c">!     CALL ZINQIR (IFLTAB, 'NAME', CNAME, I)</span>
+<span class="w">   </span><span class="c">!     CALL ZERROR (IFLTAB, 41, 'ZBDUMP', JSTAT, IFLTAB(KFSIZE), CNAME,</span>
+<span class="w">   </span><span class="c">!    * I, ' ', 1)</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     No - some other error</span>
+<span class="w">   </span><span class="mi">100</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99009</span><span class="p">)</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KUnit</span><span class="p">),</span><span class="w"> </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">istat</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">,</span><span class="w"> </span><span class="n">JCrec</span>
+<span class="w">   </span><span class="mi">99009</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">///</span><span class="p">,</span><span class="w"> </span><span class="s2">" ********* DSS ********* ERROR ON WRITE REQUEST"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">" ROUTINE ZBDUMP, UNIT, RECORD ="</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">I8</span><span class="p">,</span><span class="w"> </span><span class="s2">"  STATUS ="</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">I8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"  Current Records: "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="mi">8</span><span class="n">I8</span><span class="p">)</span>
+
+<span class="w">   </span><span class="n">Ifltab</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zabort</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="s2">"ZBDUMP"</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">,</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s2">" "</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">zbdump</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

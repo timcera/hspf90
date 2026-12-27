@@ -1,0 +1,939 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hec_pint_state &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hec_pint_state
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.3% of total for modules and submodules.">12 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/PINTSTATE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/pintstate.f90.html'>PINTSTATE.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hec_pint_state</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-inwds">inwds</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-inchr">inchr</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-ilinep">ilinep</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-nf~2">nf</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-ibf~3">ibf</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-ilf~3">ilf</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-idt~2">idt</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-ipt">ipt</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-imacp">imacp</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-nkey~2">nkey</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-imatch">imatch</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-jump">jump</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-ikey">ikey</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-npromt">npromt</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-imxnch">imxnch</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-itbl~2">itbl</a>
+            <a class="list-group-item" href="../module/hec_pint_state.html#variable-iscrn">iscrn</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='hec_pchar_state.html'>hec_pchar_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hec_pint_state~~UsesGraph Pages: 1 -->
+<svg id="modulehec_pint_stateUsesGraph" width="216pt" height="32pt"
+ viewBox="0.00 0.00 216.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hec_pint_state~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>module~~hec_pint_state~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 212.29,-27.52 212.29,4 -4,4"/>
+<!-- module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsesGraph_node1" class="node">
+<title>module~hec_pint_state</title>
+<polygon fill="none" stroke="black" points="208.29,-23.52 127.02,-23.52 127.02,0 208.29,0 208.29,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="167.66" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">hec_pint_state</text>
+</g>
+<!-- module~hec_pchar_state -->
+<g id="module~~hec_pint_state~~UsesGraph_node2" class="node">
+<title>module~hec_pchar_state</title>
+<g id="a_module~~hec_pint_state~~UsesGraph_node2"><a xlink:href="../module/hec_pchar_state.html" xlink:title="hec_pchar_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="91.02,-23.52 0,-23.52 0,0 91.02,0 91.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="45.51" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_pchar_state</text>
+</a>
+</g>
+</g>
+<!-- module~hec_pint_state&#45;&gt;module~hec_pchar_state -->
+<g id="module~~hec_pint_state~~UsesGraph_edge1" class="edge">
+<title>module~hec_pint_state&#45;&gt;module~hec_pchar_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M126.65,-11.76C118.95,-11.76 110.75,-11.76 102.64,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="102.83,-8.26 92.83,-11.76 102.83,-15.26 102.83,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hec_pint_state~~UsedByGraph Pages: 1 -->
+<svg id="modulehec_pint_stateUsedByGraph" width="179pt" height="536pt"
+ viewBox="0.00 0.00 179.00 536.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hec_pint_state~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 531.52)">
+<title>module~~hec_pint_state~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-531.52 175.27,-531.52 175.27,4 -4,4"/>
+<!-- module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_node1" class="node">
+<title>module~hec_pint_state</title>
+<polygon fill="none" stroke="black" points="81.27,-275.52 0,-275.52 0,-252 81.27,-252 81.27,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="40.63" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50">hec_pint_state</text>
+</g>
+<!-- proc~pcdlin -->
+<g id="module~~hec_pint_state~~UsedByGraph_node2" class="node">
+<title>proc~pcdlin</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node2"><a xlink:href="../proc/pcdlin.html" xlink:title="pcdlin">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-527.52 117.27,-527.52 117.27,-504 171.27,-504 171.27,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pcdlin</text>
+</a>
+</g>
+</g>
+<!-- proc~pcdlin&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge1" class="edge">
+<title>proc~pcdlin&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M125.42,-503.67C122.4,-501.01 119.51,-498.01 117.27,-494.76 71.15,-427.91 51.63,-331.02 44.78,-287.04"/>
+<polygon fill="#000000" stroke="#000000" points="48.27,-286.75 43.36,-277.37 41.35,-287.77 48.27,-286.75"/>
+</g>
+<!-- proc~pdisp -->
+<g id="module~~hec_pint_state~~UsedByGraph_node3" class="node">
+<title>proc~pdisp</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node3"><a xlink:href="../proc/pdisp.html" xlink:title="pdisp">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-485.52 117.27,-485.52 117.27,-462 171.27,-462 171.27,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pdisp</text>
+</a>
+</g>
+</g>
+<!-- proc~pdisp&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge2" class="edge">
+<title>proc~pdisp&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M125.59,-461.55C122.55,-458.9 119.61,-455.93 117.27,-452.76 78.25,-399.91 56.02,-324.16 46.77,-286.63"/>
+<polygon fill="#000000" stroke="#000000" points="50.28,-286.27 44.56,-277.34 43.47,-287.88 50.28,-286.27"/>
+</g>
+<!-- proc~pedit -->
+<g id="module~~hec_pint_state~~UsedByGraph_node4" class="node">
+<title>proc~pedit</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node4"><a xlink:href="../proc/pedit.html" xlink:title="pedit">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-443.52 117.27,-443.52 117.27,-420 171.27,-420 171.27,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pedit</text>
+</a>
+</g>
+</g>
+<!-- proc~pedit&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge3" class="edge">
+<title>proc~pedit&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M126.1,-419.6C122.94,-416.91 119.83,-413.91 117.27,-410.76 85.44,-371.66 61.68,-317 49.9,-286.54"/>
+<polygon fill="#000000" stroke="#000000" points="53.18,-285.33 46.38,-277.21 46.63,-287.8 53.18,-285.33"/>
+</g>
+<!-- proc~pexlin -->
+<g id="module~~hec_pint_state~~UsedByGraph_node5" class="node">
+<title>proc~pexlin</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node5"><a xlink:href="../proc/pexlin.html" xlink:title="pexlin">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-401.52 117.27,-401.52 117.27,-378 171.27,-378 171.27,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pexlin</text>
+</a>
+</g>
+</g>
+<!-- proc~pexlin&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge4" class="edge">
+<title>proc~pexlin&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M126.73,-377.51C123.45,-374.78 120.14,-371.79 117.27,-368.76 92.34,-342.42 68.78,-307.54 54.77,-285.37"/>
+<polygon fill="#000000" stroke="#000000" points="57.92,-283.81 49.66,-277.17 51.97,-287.51 57.92,-283.81"/>
+</g>
+<!-- proc~pgtlin -->
+<g id="module~~hec_pint_state~~UsedByGraph_node6" class="node">
+<title>proc~pgtlin</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node6"><a xlink:href="../proc/pgtlin.html" xlink:title="pgtlin">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-359.52 117.27,-359.52 117.27,-336 171.27,-336 171.27,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pgtlin</text>
+</a>
+</g>
+</g>
+<!-- proc~pgtlin&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge5" class="edge">
+<title>proc~pgtlin&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M128.12,-335.58C124.55,-332.7 120.77,-329.63 117.27,-326.76 99.54,-312.22 79.62,-295.62 64.68,-283.11"/>
+<polygon fill="#000000" stroke="#000000" points="67.15,-280.61 57.24,-276.87 62.66,-285.98 67.15,-280.61"/>
+</g>
+<!-- proc~pldfun -->
+<g id="module~~hec_pint_state~~UsedByGraph_node7" class="node">
+<title>proc~pldfun</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node7"><a xlink:href="../proc/pldfun.html" xlink:title="pldfun">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-317.52 117.27,-317.52 117.27,-294 171.27,-294 171.27,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pldfun</text>
+</a>
+</g>
+</g>
+<!-- proc~pldfun&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge6" class="edge">
+<title>proc~pldfun&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M116.83,-294.83C106.11,-290.41 93.5,-285.19 81.7,-280.32"/>
+<polygon fill="#000000" stroke="#000000" points="83.14,-277.13 72.56,-276.54 80.47,-283.6 83.14,-277.13"/>
+</g>
+<!-- proc~pldmac -->
+<g id="module~~hec_pint_state~~UsedByGraph_node8" class="node">
+<title>proc~pldmac</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node8"><a xlink:href="../proc/pldmac.html" xlink:title="pldmac">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-275.52 117.27,-275.52 117.27,-252 171.27,-252 171.27,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pldmac</text>
+</a>
+</g>
+</g>
+<!-- proc~pldmac&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge7" class="edge">
+<title>proc~pldmac&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M116.83,-263.76C109.56,-263.76 101.41,-263.76 93.23,-263.76"/>
+<polygon fill="#000000" stroke="#000000" points="93.25,-260.26 83.25,-263.76 93.25,-267.26 93.25,-260.26"/>
+</g>
+<!-- proc~pldscn -->
+<g id="module~~hec_pint_state~~UsedByGraph_node9" class="node">
+<title>proc~pldscn</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node9"><a xlink:href="../proc/pldscn.html" xlink:title="pldscn">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-233.52 117.27,-233.52 117.27,-210 171.27,-210 171.27,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pldscn</text>
+</a>
+</g>
+</g>
+<!-- proc~pldscn&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge8" class="edge">
+<title>proc~pldscn&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M116.83,-232.69C106.11,-237.11 93.5,-242.33 81.7,-247.2"/>
+<polygon fill="#000000" stroke="#000000" points="80.47,-243.92 72.56,-250.98 83.14,-250.39 80.47,-243.92"/>
+</g>
+<!-- proc~pmain -->
+<g id="module~~hec_pint_state~~UsedByGraph_node10" class="node">
+<title>proc~pmain</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node10"><a xlink:href="../proc/pmain.html" xlink:title="pmain">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-191.52 117.27,-191.52 117.27,-168 171.27,-168 171.27,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pmain</text>
+</a>
+</g>
+</g>
+<!-- proc~pmain&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge9" class="edge">
+<title>proc~pmain&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M128.12,-191.94C124.55,-194.82 120.77,-197.89 117.27,-200.76 99.54,-215.3 79.62,-231.9 64.68,-244.41"/>
+<polygon fill="#000000" stroke="#000000" points="62.66,-241.54 57.24,-250.65 67.15,-246.91 62.66,-241.54"/>
+</g>
+<!-- proc~pset -->
+<g id="module~~hec_pint_state~~UsedByGraph_node11" class="node">
+<title>proc~pset</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node11"><a xlink:href="../proc/pset.html" xlink:title="pset">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-149.52 117.27,-149.52 117.27,-126 171.27,-126 171.27,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pset</text>
+</a>
+</g>
+</g>
+<!-- proc~pset&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge10" class="edge">
+<title>proc~pset&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M126.73,-150.01C123.45,-152.74 120.14,-155.73 117.27,-158.76 92.34,-185.1 68.78,-219.98 54.77,-242.15"/>
+<polygon fill="#000000" stroke="#000000" points="51.97,-240.01 49.66,-250.35 57.92,-243.71 51.97,-240.01"/>
+</g>
+<!-- proc~psetfn -->
+<g id="module~~hec_pint_state~~UsedByGraph_node12" class="node">
+<title>proc~psetfn</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node12"><a xlink:href="../proc/psetfn.html" xlink:title="psetfn">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-107.52 117.27,-107.52 117.27,-84 171.27,-84 171.27,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">psetfn</text>
+</a>
+</g>
+</g>
+<!-- proc~psetfn&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge11" class="edge">
+<title>proc~psetfn&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M126.1,-107.92C122.94,-110.61 119.83,-113.61 117.27,-116.76 85.44,-155.86 61.68,-210.52 49.9,-240.98"/>
+<polygon fill="#000000" stroke="#000000" points="46.63,-239.72 46.38,-250.31 53.18,-242.19 46.63,-239.72"/>
+</g>
+<!-- proc~psfscn -->
+<g id="module~~hec_pint_state~~UsedByGraph_node13" class="node">
+<title>proc~psfscn</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node13"><a xlink:href="../proc/psfscn.html" xlink:title="psfscn">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-65.52 117.27,-65.52 117.27,-42 171.27,-42 171.27,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">psfscn</text>
+</a>
+</g>
+</g>
+<!-- proc~psfscn&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge12" class="edge">
+<title>proc~psfscn&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M125.59,-65.97C122.55,-68.62 119.61,-71.59 117.27,-74.76 78.25,-127.61 56.02,-203.36 46.77,-240.89"/>
+<polygon fill="#000000" stroke="#000000" points="43.47,-239.64 44.56,-250.18 50.28,-241.25 43.47,-239.64"/>
+</g>
+<!-- proc~pslscn -->
+<g id="module~~hec_pint_state~~UsedByGraph_node14" class="node">
+<title>proc~pslscn</title>
+<g id="a_module~~hec_pint_state~~UsedByGraph_node14"><a xlink:href="../proc/pslscn.html" xlink:title="pslscn">
+<polygon fill="#d9534f" stroke="#d9534f" points="171.27,-23.52 117.27,-23.52 117.27,0 171.27,0 171.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="144.27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pslscn</text>
+</a>
+</g>
+</g>
+<!-- proc~pslscn&#45;&gt;module~hec_pint_state -->
+<g id="module~~hec_pint_state~~UsedByGraph_edge13" class="edge">
+<title>proc~pslscn&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M125.42,-23.85C122.4,-26.51 119.51,-29.51 117.27,-32.76 71.15,-99.61 51.63,-196.5 44.78,-240.48"/>
+<polygon fill="#000000" stroke="#000000" points="41.35,-239.75 43.36,-250.15 48.27,-240.77 41.35,-239.75"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-inwds"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>inwds</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-inchr"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>inchr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ilinep"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ilinep</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nf~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>nf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibf~3"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ibf</strong>(20)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ilf~3"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ilf</strong>(20)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-idt~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>idt</strong>(20)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ipt"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ipt</strong>(20)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-imacp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>imacp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nkey~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>nkey</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-imatch"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>imatch</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jump"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>jump</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ikey"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ikey</strong>(50)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-npromt"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>npromt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-imxnch"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>imxnch</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-itbl~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>itbl</strong>(128)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iscrn"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>iscrn</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

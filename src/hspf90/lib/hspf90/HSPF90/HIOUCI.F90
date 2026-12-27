@@ -1196,7 +1196,8 @@ SUBROUTINE uciinp(Usrfl, Msgfl, Messu)
 
    ! end of file
 
-   99999 END SUBROUTINE uciinp
+   99999 CONTINUE
+END SUBROUTINE uciinp
 
 
 ! SUBROUTINE delkwo is unused by hspf90 and was moved to 'unused_by_hspf90/HIOUCI.F90'

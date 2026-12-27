@@ -1,0 +1,644 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>TSSSCRATCHSTATE.F90 &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>TSSSCRATCHSTATE.F90
+      <small>Source File</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.0% of total for source files.">6 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/TSSSCRATCHSTATE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+            <li class="breadcrumb-item active" aria-current="page">TSSSCRATCHSTATE.F90</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#mods-0"
+         aria-expanded="false" aria-controls="mods-0">
+         <h4 class="card-header bg-primary text-white">Modules</h4>
+      </a>
+      <div id="mods-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_tss_scratch_state.html">hspf_tss_scratch_state</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../sourcefile/tssscratchstate.f90.html#src">TSSSCRATCHSTATE.F90</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    <div class="col-md-9" id='text'>
+
+      <br>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">This file depends on</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: sourcefile~~tssscratchstate.f90~~EfferentGraph Pages: 1 -->
+<svg id="sourcefiletssscratchstatef90EfferentGraph" width="439pt" height="32pt"
+ viewBox="0.00 0.00 439.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~tssscratchstate.f90~~EfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>sourcefile~~tssscratchstate.f90~~EfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 434.56,-27.52 434.56,4 -4,4"/>
+<!-- sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~EfferentGraph_node1" class="node">
+<title>sourcefile~tssscratchstate.f90</title>
+<polygon fill="none" stroke="black" points="430.56,-23.52 296.04,-23.52 296.04,0 430.56,0 430.56,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="363.3" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">TSSSCRATCHSTATE.F90</text>
+</g>
+<!-- sourcefile~scratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~EfferentGraph_node2" class="node">
+<title>sourcefile~scratchstate.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~EfferentGraph_node2"><a xlink:href="../sourcefile/scratchstate.f90.html" xlink:title="SCRATCHSTATE.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="260.04,-23.52 145.77,-23.52 145.77,0 260.04,0 260.04,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="202.9" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">SCRATCHSTATE.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~tssscratchstate.f90&#45;&gt;sourcefile~scratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~EfferentGraph_edge1" class="edge">
+<title>sourcefile~tssscratchstate.f90&#45;&gt;sourcefile~scratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M295.59,-11.76C287.75,-11.76 279.74,-11.76 271.88,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="272.03,-8.26 262.03,-11.76 272.03,-15.26 272.03,-8.26"/>
+</g>
+<!-- sourcefile~scratchbase.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~EfferentGraph_node3" class="node">
+<title>sourcefile~scratchbase.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~EfferentGraph_node3"><a xlink:href="../sourcefile/scratchbase.f90.html" xlink:title="SCRATCHBASE.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="109.77,-23.52 0,-23.52 0,0 109.77,0 109.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="54.88" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">SCRATCHBASE.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~scratchstate.f90&#45;&gt;sourcefile~scratchbase.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~EfferentGraph_edge2" class="edge">
+<title>sourcefile~scratchstate.f90&#45;&gt;sourcefile~scratchbase.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M145.45,-11.76C137.49,-11.76 129.24,-11.76 121.13,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="121.31,-8.26 111.31,-11.76 121.31,-15.26 121.31,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#EfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="EfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="188pt" height="32pt"
+ viewBox="0.00 0.00 188.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 183.89,-27.52 183.89,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="65.52,-23.52 0,-23.52 0,0 65.52,0 65.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="32.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="179.89,-23.52 83.62,-23.52 83.62,0 179.89,0 179.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="131.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Files dependent on this one</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: sourcefile~~tssscratchstate.f90~~AfferentGraph Pages: 1 -->
+<svg id="sourcefiletssscratchstatef90AfferentGraph" width="273pt" height="410pt"
+ viewBox="0.00 0.00 273.00 410.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 405.52)">
+<title>sourcefile~~tssscratchstate.f90~~AfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-405.52 269.29,-405.52 269.29,4 -4,4"/>
+<!-- sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node1" class="node">
+<title>sourcefile~tssscratchstate.f90</title>
+<polygon fill="none" stroke="black" points="134.52,-212.52 0,-212.52 0,-189 134.52,-189 134.52,-212.52"/>
+<text xml:space="preserve" text-anchor="middle" x="67.26" y="-196.78" font-family="Helvetica,sans-Serif" font-size="10.50">TSSSCRATCHSTATE.F90</text>
+</g>
+<!-- sourcefile~hruntsgd.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node2" class="node">
+<title>sourcefile~hruntsgd.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node2"><a xlink:href="../sourcefile/hruntsgd.f90.html" xlink:title="HRUNTSGD.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="264.17,-401.52 171.65,-401.52 171.65,-378 264.17,-378 264.17,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSGD.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntsgd.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge1" class="edge">
+<title>sourcefile~hruntsgd.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M183.47,-377.6C178.84,-375.09 174.36,-372.16 170.52,-368.76 123.43,-327.08 91.17,-258.41 76.77,-223.17"/>
+<polygon fill="#000000" stroke="#000000" points="80.07,-222 73.14,-213.99 73.56,-224.58 80.07,-222"/>
+</g>
+<!-- sourcefile~hruntsgp.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node3" class="node">
+<title>sourcefile~hruntsgp.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node3"><a xlink:href="../sourcefile/hruntsgp.f90.html" xlink:title="HRUNTSGP.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="263.04,-359.52 172.77,-359.52 172.77,-336 263.04,-336 263.04,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSGP.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntsgp.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge2" class="edge">
+<title>sourcefile~hruntsgp.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M184.84,-335.63C179.82,-333.07 174.86,-330.11 170.52,-326.76 131.75,-296.85 98.49,-249.48 81.13,-222.14"/>
+<polygon fill="#000000" stroke="#000000" points="84.32,-220.65 76.07,-214.01 78.38,-224.35 84.32,-220.65"/>
+</g>
+<!-- sourcefile~hruntsgq.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node4" class="node">
+<title>sourcefile~hruntsgq.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node4"><a xlink:href="../sourcefile/hruntsgq.f90.html" xlink:title="HRUNTSGQ.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="264.54,-317.52 171.27,-317.52 171.27,-294 264.54,-294 264.54,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSGQ.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntsgq.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge3" class="edge">
+<title>sourcefile~hruntsgq.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M186.86,-293.55C181.29,-290.9 175.62,-287.93 170.52,-284.76 140.07,-265.82 108.73,-238.75 88.91,-220.5"/>
+<polygon fill="#000000" stroke="#000000" points="91.47,-218.1 81.77,-213.83 86.69,-223.21 91.47,-218.1"/>
+</g>
+<!-- sourcefile~hruntsgt.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node5" class="node">
+<title>sourcefile~hruntsgt.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node5"><a xlink:href="../sourcefile/hruntsgt.f90.html" xlink:title="HRUNTSGT.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="263.04,-275.52 172.77,-275.52 172.77,-252 263.04,-252 263.04,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSGT.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntsgt.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge4" class="edge">
+<title>sourcefile~hruntsgt.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M188.24,-251.61C165.29,-241.88 132.84,-228.13 107.47,-217.38"/>
+<polygon fill="#000000" stroke="#000000" points="109.05,-214.25 98.48,-213.57 106.32,-220.69 109.05,-214.25"/>
+</g>
+<!-- sourcefile~hruntsgw.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node6" class="node">
+<title>sourcefile~hruntsgw.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node6"><a xlink:href="../sourcefile/hruntsgw.f90.html" xlink:title="HRUNTSGW.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="265.29,-233.52 170.52,-233.52 170.52,-210 265.29,-210 265.29,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSGW.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntsgw.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge5" class="edge">
+<title>sourcefile~hruntsgw.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M170.28,-215.17C162.55,-214.08 154.36,-212.92 146.11,-211.76"/>
+<polygon fill="#000000" stroke="#000000" points="146.75,-208.31 136.36,-210.38 145.77,-215.25 146.75,-208.31"/>
+</g>
+<!-- sourcefile~hruntspd.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node7" class="node">
+<title>sourcefile~hruntspd.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node7"><a xlink:href="../sourcefile/hruntspd.f90.html" xlink:title="HRUNTSPD.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="263.42,-191.52 172.4,-191.52 172.4,-168 263.42,-168 263.42,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSPD.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntspd.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge6" class="edge">
+<title>sourcefile~hruntspd.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M171.9,-186.12C163.67,-187.28 154.87,-188.52 146,-189.78"/>
+<polygon fill="#000000" stroke="#000000" points="145.68,-186.29 136.27,-191.15 146.66,-193.22 145.68,-186.29"/>
+</g>
+<!-- sourcefile~hruntspt.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node8" class="node">
+<title>sourcefile~hruntspt.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node8"><a xlink:href="../sourcefile/hruntspt.f90.html" xlink:title="HRUNTSPT.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="262.29,-149.52 173.52,-149.52 173.52,-126 262.29,-126 262.29,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSPT.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntspt.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge7" class="edge">
+<title>sourcefile~hruntspt.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M188.24,-149.91C165.29,-159.64 132.84,-173.39 107.47,-184.14"/>
+<polygon fill="#000000" stroke="#000000" points="106.32,-180.83 98.48,-187.95 109.05,-187.27 106.32,-180.83"/>
+</g>
+<!-- sourcefile~hruntspw.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node9" class="node">
+<title>sourcefile~hruntspw.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node9"><a xlink:href="../sourcefile/hruntspw.f90.html" xlink:title="HRUNTSPW.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="264.54,-107.52 171.27,-107.52 171.27,-84 264.54,-84 264.54,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSPW.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntspw.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge8" class="edge">
+<title>sourcefile~hruntspw.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M186.86,-107.97C181.29,-110.62 175.62,-113.59 170.52,-116.76 140.07,-135.7 108.73,-162.77 88.91,-181.02"/>
+<polygon fill="#000000" stroke="#000000" points="86.69,-178.31 81.77,-187.69 91.47,-183.42 86.69,-178.31"/>
+</g>
+<!-- sourcefile~hruntsut.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node10" class="node">
+<title>sourcefile~hruntsut.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node10"><a xlink:href="../sourcefile/hruntsut.f90.html" xlink:title="HRUNTSUT.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="262.67,-65.52 173.15,-65.52 173.15,-42 262.67,-42 262.67,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HRUNTSUT.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hruntsut.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge9" class="edge">
+<title>sourcefile~hruntsut.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M184.84,-65.89C179.82,-68.45 174.86,-71.41 170.52,-74.76 131.75,-104.67 98.49,-152.04 81.13,-179.38"/>
+<polygon fill="#000000" stroke="#000000" points="78.38,-177.17 76.07,-187.51 84.32,-180.87 78.38,-177.17"/>
+</g>
+<!-- sourcefile~htssut.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_node11" class="node">
+<title>sourcefile~htssut.f90</title>
+<g id="a_sourcefile~~tssscratchstate.f90~~AfferentGraph_node11"><a xlink:href="../sourcefile/htssut.f90.html" xlink:title="HTSSUT.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="254.79,-23.52 181.02,-23.52 181.02,0 254.79,0 254.79,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="217.91" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HTSSUT.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~htssut.f90&#45;&gt;sourcefile~tssscratchstate.f90 -->
+<g id="sourcefile~~tssscratchstate.f90~~AfferentGraph_edge10" class="edge">
+<title>sourcefile~htssut.f90&#45;&gt;sourcefile~tssscratchstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M183.47,-23.92C178.84,-26.43 174.36,-29.36 170.52,-32.76 123.43,-74.44 91.17,-143.11 76.77,-178.35"/>
+<polygon fill="#000000" stroke="#000000" points="73.56,-176.94 73.14,-187.53 80.07,-179.52 73.56,-176.94"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#AfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="AfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="188pt" height="32pt"
+ viewBox="0.00 0.00 188.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 183.89,-27.52 183.89,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="65.52,-23.52 0,-23.52 0,0 65.52,0 65.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="32.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="179.89,-23.52 83.62,-23.52 83.62,0 179.89,0 179.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="131.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+<br>
+      <section>
+        <h2><span class="anchor" id="src"></span>Source Code</h2>
+        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="k">MODULE </span><span class="n">hspf_tss_scratch_state</span>
+<a id="ln-2" name="ln-2" href="#ln-2"></a><span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-3" name="ln-3" href="#ln-3"></a><span class="w">         </span><span class="n">amode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_amode</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-4" name="ln-4" href="#ln-4"></a><span class="w">         </span><span class="n">ncomps</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_ncomps</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-5" name="ln-5" href="#ln-5"></a><span class="w">         </span><span class="n">volcod</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_volcod</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-6" name="ln-6" href="#ln-6"></a><span class="w">         </span><span class="k">file</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_file</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-7" name="ln-7" href="#ln-7"></a><span class="w">         </span><span class="n">deltat</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_deltat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-8" name="ln-8" href="#ln-8"></a><span class="w">         </span><span class="n">frec</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_frec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-9" name="ln-9" href="#ln-9"></a><span class="w">         </span><span class="n">lrec</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_lrec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-10" name="ln-10" href="#ln-10"></a><span class="w">         </span><span class="n">compr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_compr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-11" name="ln-11" href="#ln-11"></a><span class="w">         </span><span class="n">totcom</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_totcom</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-12" name="ln-12" href="#ln-12"></a><span class="w">         </span><span class="n">fmtcls</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_fmtcls</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-13" name="ln-13" href="#ln-13"></a><span class="w">         </span><span class="n">begyr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_begyr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-14" name="ln-14" href="#ln-14"></a><span class="w">         </span><span class="n">tendr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tendr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-15" name="ln-15" href="#ln-15"></a><span class="w">         </span><span class="n">lgap</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_lgap</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-16" name="ln-16" href="#ln-16"></a><span class="w">         </span><span class="n">tgap</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tgap</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-17" name="ln-17" href="#ln-17"></a><span class="w">         </span><span class="n">gapval</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_gapval</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-18" name="ln-18" href="#ln-18"></a><span class="w">         </span><span class="n">ltrnfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_ltrnfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-19" name="ln-19" href="#ln-19"></a><span class="w">         </span><span class="n">votsb</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_votsb</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-20" name="ln-20" href="#ln-20"></a><span class="w">         </span><span class="n">volfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_volfrm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-21" name="ln-21" href="#ln-21"></a><span class="w">         </span><span class="n">votfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_votfrm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-22" name="ln-22" href="#ln-22"></a><span class="w">         </span><span class="n">bcwbti</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_bcwbti</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-23" name="ln-23" href="#ln-23"></a><span class="w">         </span><span class="n">bcwnov</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_bcwnov</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-24" name="ln-24" href="#ln-24"></a><span class="w">         </span><span class="n">inpstr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_inpstr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-25" name="ln-25" href="#ln-25"></a><span class="w">         </span><span class="n">endf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_endf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-26" name="ln-26" href="#ln-26"></a><span class="w">         </span><span class="n">year</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_year</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-27" name="ln-27" href="#ln-27"></a><span class="w">         </span><span class="n">mo</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_mo</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-28" name="ln-28" href="#ln-28"></a><span class="w">         </span><span class="n">day</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_day</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-29" name="ln-29" href="#ln-29"></a><span class="w">         </span><span class="n">lpyrfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_lpyrfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-30" name="ln-30" href="#ln-30"></a><span class="w">         </span><span class="n">nrem</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_nrem</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-31" name="ln-31" href="#ln-31"></a><span class="w">         </span><span class="n">tyrend</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tyrend</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-32" name="ln-32" href="#ln-32"></a><span class="w">         </span><span class="n">frmtim</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_frmtim</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-33" name="ln-33" href="#ln-33"></a><span class="w">         </span><span class="n">tzero</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tzero</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-34" name="ln-34" href="#ln-34"></a><span class="w">         </span><span class="n">tlast</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tlast</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-35" name="ln-35" href="#ln-35"></a><span class="w">         </span><span class="n">ucnt</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_ucnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-36" name="ln-36" href="#ln-36"></a><span class="w">         </span><span class="n">zcnt</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_zcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-37" name="ln-37" href="#ln-37"></a><span class="w">         </span><span class="n">vopadr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_vopadr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-38" name="ln-38" href="#ln-38"></a><span class="w">         </span><span class="n">offset</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_offset</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-39" name="ln-39" href="#ln-39"></a><span class="w">         </span><span class="n">stkind</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_stkind</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-40" name="ln-40" href="#ln-40"></a><span class="w">         </span><span class="n">sttran</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_sttran</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-41" name="ln-41" href="#ln-41"></a><span class="w">         </span><span class="n">inmode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_inmode</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-42" name="ln-42" href="#ln-42"></a><span class="w">         </span><span class="n">a</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_a</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-43" name="ln-43" href="#ln-43"></a><span class="w">         </span><span class="n">b</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_b</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-44" name="ln-44" href="#ln-44"></a><span class="w">         </span><span class="n">pvar</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_pvar</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-45" name="ln-45" href="#ln-45"></a><span class="w">         </span><span class="n">inpdat</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_inpdat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-46" name="ln-46" href="#ln-46"></a><span class="w">         </span><span class="n">svol</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_svol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-47" name="ln-47" href="#ln-47"></a><span class="w">         </span><span class="n">snum</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_snum</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-48" name="ln-48" href="#ln-48"></a><span class="w">         </span><span class="n">sgrpn</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_sgrpn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-49" name="ln-49" href="#ln-49"></a><span class="w">         </span><span class="n">smemn</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_smemn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-50" name="ln-50" href="#ln-50"></a><span class="w">         </span><span class="n">smemsb</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_smemsb</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-51" name="ln-51" href="#ln-51"></a><span class="w">         </span><span class="n">aratio</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_aratio</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-52" name="ln-52" href="#ln-52"></a><span class="w">         </span><span class="n">tvol</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tvol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-53" name="ln-53" href="#ln-53"></a><span class="w">         </span><span class="n">tnum</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tnum</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-54" name="ln-54" href="#ln-54"></a><span class="w">         </span><span class="n">tgrpn</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tgrpn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-55" name="ln-55" href="#ln-55"></a><span class="w">         </span><span class="n">tmemn</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tmemn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-56" name="ln-56" href="#ln-56"></a><span class="w">         </span><span class="n">tmemsb</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tmemsb</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-57" name="ln-57" href="#ln-57"></a><span class="w">         </span><span class="n">dummf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_dummf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-58" name="ln-58" href="#ln-58"></a><span class="w">         </span><span class="n">dumfil</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_dumfil</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-59" name="ln-59" href="#ln-59"></a><span class="w">         </span><span class="n">seqfl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_seqfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-60" name="ln-60" href="#ln-60"></a><span class="w">         </span><span class="n">xold</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_xold</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-61" name="ln-61" href="#ln-61"></a><span class="w">         </span><span class="n">xnew</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_xnew</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-62" name="ln-62" href="#ln-62"></a><span class="w">         </span><span class="n">xvar</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_xvar</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-63" name="ln-63" href="#ln-63"></a><span class="w">         </span><span class="n">xzero</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_xzero</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-64" name="ln-64" href="#ln-64"></a><span class="w">         </span><span class="n">xlast</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_xlast</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-65" name="ln-65" href="#ln-65"></a><span class="w">         </span><span class="n">txold</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_txold</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-66" name="ln-66" href="#ln-66"></a><span class="w">         </span><span class="n">txnew</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_txnew</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-67" name="ln-67" href="#ln-67"></a><span class="w">         </span><span class="n">txvar</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_txvar</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-68" name="ln-68" href="#ln-68"></a><span class="w">         </span><span class="n">rratio</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_rratio</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-69" name="ln-69" href="#ln-69"></a><span class="w">         </span><span class="n">ratio</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_ratio</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-70" name="ln-70" href="#ln-70"></a><span class="w">         </span><span class="n">suitfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_suitfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-71" name="ln-71" href="#ln-71"></a><span class="w">         </span><span class="n">testfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_testfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-72" name="ln-72" href="#ln-72"></a><span class="w">         </span><span class="n">uflag</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_uflag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-73" name="ln-73" href="#ln-73"></a><span class="w">         </span><span class="n">zflag</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_zflag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-74" name="ln-74" href="#ln-74"></a><span class="w">         </span><span class="n">undef</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_undef</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-75" name="ln-75" href="#ln-75"></a><span class="w">         </span><span class="n">dumext</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_dumext</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-76" name="ln-76" href="#ln-76"></a><span class="w">         </span><span class="n">msgfl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-77" name="ln-77" href="#ln-77"></a><span class="w">         </span><span class="n">messu</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_messu</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-78" name="ln-78" href="#ln-78"></a><span class="w">         </span><span class="n">knt</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_knt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-79" name="ln-79" href="#ln-79"></a><span class="w">         </span><span class="n">dumerr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_dumerr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-80" name="ln-80" href="#ln-80"></a><span class="w">         </span><span class="n">tbuff</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tbuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-81" name="ln-81" href="#ln-81"></a><span class="w">         </span><span class="n">tssfl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_tssfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-82" name="ln-82" href="#ln-82"></a><span class="w">         </span><span class="n">badr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_badr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-83" name="ln-83" href="#ln-83"></a><span class="w">         </span><span class="n">blen</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_blen</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-84" name="ln-84" href="#ln-84"></a><span class="w">         </span><span class="n">cwf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_cwf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-85" name="ln-85" href="#ln-85"></a><span class="w">         </span><span class="n">forflg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_forflg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-86" name="ln-86" href="#ln-86"></a><span class="w">         </span><span class="n">bmtflg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_bmtflg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-87" name="ln-87" href="#ln-87"></a><span class="w">         </span><span class="n">extf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_extf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-88" name="ln-88" href="#ln-88"></a><span class="w">         </span><span class="n">reclt</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_reclt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-89" name="ln-89" href="#ln-89"></a><span class="w">         </span><span class="n">trcno</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_trcno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-90" name="ln-90" href="#ln-90"></a><span class="w">         </span><span class="n">vobuff</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_vobuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-91" name="ln-91" href="#ln-91"></a><span class="w">         </span><span class="n">endbuf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_endbuf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-92" name="ln-92" href="#ln-92"></a><span class="w">         </span><span class="n">bcw</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_bcw</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-93" name="ln-93" href="#ln-93"></a><span class="w">         </span><span class="n">crdno</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_crdno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-94" name="ln-94" href="#ln-94"></a><span class="w">         </span><span class="n">crdseq</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_crdseq</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-95" name="ln-95" href="#ln-95"></a><span class="w">         </span><span class="n">instr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_instr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-96" name="ln-96" href="#ln-96"></a><span class="w">         </span><span class="n">oldoff</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_oldoff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-97" name="ln-97" href="#ln-97"></a><span class="w">         </span><span class="n">asvec</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_asvec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-98" name="ln-98" href="#ln-98"></a><span class="w">         </span><span class="n">qlfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_qlfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-99" name="ln-99" href="#ln-99"></a><span class="w">         </span><span class="n">aggrfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_aggrfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-100" name="ln-100" href="#ln-100"></a><span class="w">         </span><span class="n">ctypi</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_ctypi</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-101" name="ln-101" href="#ln-101"></a><span class="w">         </span><span class="n">crdval</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tss_crdval</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-102" name="ln-102" href="#ln-102"></a><span class="w">         </span><span class="n">ipad</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-103" name="ln-103" href="#ln-103"></a><span class="w">         </span><span class="n">pad</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-104" name="ln-104" href="#ln-104"></a><span class="w">         </span><span class="n">dppad</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-105" name="ln-105" href="#ln-105"></a><span class="w">         </span><span class="n">scrsiz</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-106" name="ln-106" href="#ln-106"></a><span class="w">         </span><span class="n">scrsz2</span>
+<a id="ln-107" name="ln-107" href="#ln-107"></a><span class="w">   </span><span class="k">IMPLICIT NONE</span>
+<a id="ln-108" name="ln-108" href="#ln-108"></a><span class="k">   PRIVATE</span>
+<a id="ln-109" name="ln-109" href="#ln-109"></a><span class="k">   PUBLIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-110" name="ln-110" href="#ln-110"></a><span class="w">         </span><span class="n">amode</span><span class="p">,</span><span class="w"> </span><span class="n">ncomps</span><span class="p">,</span><span class="w"> </span><span class="n">volcod</span><span class="p">,</span><span class="w"> </span><span class="k">file</span><span class="p">,</span><span class="w"> </span><span class="n">deltat</span><span class="p">,</span><span class="w"> </span><span class="n">frec</span><span class="p">,</span><span class="w"> </span><span class="n">lrec</span><span class="p">,</span><span class="w"> </span><span class="n">compr</span><span class="p">,</span><span class="w"> </span><span class="n">totcom</span><span class="p">,</span><span class="w"> </span><span class="n">fmtcls</span><span class="p">,</span><span class="w"> </span><span class="n">begyr</span><span class="p">,</span><span class="w"> </span><span class="n">tendr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-111" name="ln-111" href="#ln-111"></a><span class="w">         </span><span class="n">lgap</span><span class="p">,</span><span class="w"> </span><span class="n">tgap</span><span class="p">,</span><span class="w"> </span><span class="n">gapval</span><span class="p">,</span><span class="w"> </span><span class="n">ltrnfg</span><span class="p">,</span><span class="w"> </span><span class="n">votsb</span><span class="p">,</span><span class="w"> </span><span class="n">volfrm</span><span class="p">,</span><span class="w"> </span><span class="n">votfrm</span><span class="p">,</span><span class="w"> </span><span class="n">bcwbti</span><span class="p">,</span><span class="w"> </span><span class="n">bcwnov</span><span class="p">,</span><span class="w"> </span><span class="n">inpstr</span><span class="p">,</span><span class="w"> </span><span class="n">endf</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-112" name="ln-112" href="#ln-112"></a><span class="w">         </span><span class="n">mo</span><span class="p">,</span><span class="w"> </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">lpyrfg</span><span class="p">,</span><span class="w"> </span><span class="n">nrem</span><span class="p">,</span><span class="w"> </span><span class="n">tyrend</span><span class="p">,</span><span class="w"> </span><span class="n">frmtim</span><span class="p">,</span><span class="w"> </span><span class="n">tzero</span><span class="p">,</span><span class="w"> </span><span class="n">tlast</span><span class="p">,</span><span class="w"> </span><span class="n">ucnt</span><span class="p">,</span><span class="w"> </span><span class="n">zcnt</span><span class="p">,</span><span class="w"> </span><span class="n">vopadr</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-113" name="ln-113" href="#ln-113"></a><span class="w">         </span><span class="n">stkind</span><span class="p">,</span><span class="w"> </span><span class="n">sttran</span><span class="p">,</span><span class="w"> </span><span class="n">inmode</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">pvar</span><span class="p">,</span><span class="w"> </span><span class="n">inpdat</span><span class="p">,</span><span class="w"> </span><span class="n">svol</span><span class="p">,</span><span class="w"> </span><span class="n">snum</span><span class="p">,</span><span class="w"> </span><span class="n">sgrpn</span><span class="p">,</span><span class="w"> </span><span class="n">smemn</span><span class="p">,</span><span class="w"> </span><span class="n">smemsb</span><span class="p">,</span><span class="w"> </span><span class="n">aratio</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-114" name="ln-114" href="#ln-114"></a><span class="w">         </span><span class="n">tvol</span><span class="p">,</span><span class="w"> </span><span class="n">tnum</span><span class="p">,</span><span class="w"> </span><span class="n">tgrpn</span><span class="p">,</span><span class="w"> </span><span class="n">tmemn</span><span class="p">,</span><span class="w"> </span><span class="n">tmemsb</span><span class="p">,</span><span class="w"> </span><span class="n">xold</span><span class="p">,</span><span class="w"> </span><span class="n">xnew</span><span class="p">,</span><span class="w"> </span><span class="n">xvar</span><span class="p">,</span><span class="w"> </span><span class="n">xzero</span><span class="p">,</span><span class="w"> </span><span class="n">xlast</span><span class="p">,</span><span class="w"> </span><span class="n">txold</span><span class="p">,</span><span class="w"> </span><span class="n">txnew</span><span class="p">,</span><span class="w"> </span><span class="n">txvar</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-115" name="ln-115" href="#ln-115"></a><span class="w">         </span><span class="n">rratio</span><span class="p">,</span><span class="w"> </span><span class="n">ratio</span><span class="p">,</span><span class="w"> </span><span class="n">suitfg</span><span class="p">,</span><span class="w"> </span><span class="n">testfg</span><span class="p">,</span><span class="w"> </span><span class="n">uflag</span><span class="p">,</span><span class="w"> </span><span class="n">zflag</span><span class="p">,</span><span class="w"> </span><span class="n">undef</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">knt</span><span class="p">,</span><span class="w"> </span><span class="n">tbuff</span><span class="p">,</span><span class="w"> </span><span class="n">tssfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-116" name="ln-116" href="#ln-116"></a><span class="w">         </span><span class="n">badr</span><span class="p">,</span><span class="w"> </span><span class="n">blen</span><span class="p">,</span><span class="w"> </span><span class="n">cwf</span><span class="p">,</span><span class="w"> </span><span class="n">forflg</span><span class="p">,</span><span class="w"> </span><span class="n">bmtflg</span><span class="p">,</span><span class="w"> </span><span class="n">extf</span><span class="p">,</span><span class="w"> </span><span class="n">reclt</span><span class="p">,</span><span class="w"> </span><span class="n">trcno</span><span class="p">,</span><span class="w"> </span><span class="n">vobuff</span><span class="p">,</span><span class="w"> </span><span class="n">endbuf</span><span class="p">,</span><span class="w"> </span><span class="n">bcw</span><span class="p">,</span><span class="w"> </span><span class="n">crdno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-117" name="ln-117" href="#ln-117"></a><span class="w">         </span><span class="n">crdseq</span><span class="p">,</span><span class="w"> </span><span class="n">instr</span><span class="p">,</span><span class="w"> </span><span class="n">oldoff</span><span class="p">,</span><span class="w"> </span><span class="n">qlfg</span><span class="p">,</span><span class="w"> </span><span class="n">aggrfg</span><span class="p">,</span><span class="w"> </span><span class="n">ctypi</span><span class="p">,</span><span class="w"> </span><span class="n">crdval</span><span class="p">,</span><span class="w"> </span><span class="n">ipad</span><span class="p">,</span><span class="w"> </span><span class="n">pad</span><span class="p">,</span><span class="w"> </span><span class="n">scrsiz</span>
+<a id="ln-118" name="ln-118" href="#ln-118"></a><span class="k">END MODULE </span><span class="n">hspf_tss_scratch_state</span>
+</pre></div>
+
+      </section>
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

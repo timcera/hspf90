@@ -1,0 +1,1174 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>sparse &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>sparse
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.3% of total for procedures.">289 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/SPECACT.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/specact.f90.html'>SPECACT.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">sparse</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/sparse.html#src">sparse</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine sparse(Spout, Stline, Outlev, Messu, Msgfl, Sclu, Ecount, Ucibuf, Key, Newchn, Numlin)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_special_condition_state.html'>hspf_special_condition_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_special_quantity_state.html'>hspf_special_quantity_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~sparse~~UsesGraph Pages: 1 -->
+<svg id="procsparseUsesGraph" width="247pt" height="74pt"
+ viewBox="0.00 0.00 247.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~sparse~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~sparse~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 242.77,-69.52 242.77,4 -4,4"/>
+<!-- proc~sparse -->
+<g id="proc~~sparse~~UsesGraph_node1" class="node">
+<title>proc~sparse</title>
+<polygon fill="none" stroke="black" points="238.77,-44.52 184.77,-44.52 184.77,-21 238.77,-21 238.77,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="211.77" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">sparse</text>
+</g>
+<!-- module~hspf_special_condition_state -->
+<g id="proc~~sparse~~UsesGraph_node2" class="node">
+<title>module~hspf_special_condition_state</title>
+<g id="a_proc~~sparse~~UsesGraph_node2"><a xlink:href="../module/hspf_special_condition_state.html" xlink:title="hspf_special_condition_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="148.77,-65.52 0,-65.52 0,-42 148.77,-42 148.77,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="74.39" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_special_condition_state</text>
+</a>
+</g>
+</g>
+<!-- proc~sparse&#45;&gt;module~hspf_special_condition_state -->
+<g id="proc~~sparse~~UsesGraph_edge1" class="edge">
+<title>proc~sparse&#45;&gt;module~hspf_special_condition_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M184.35,-36.86C177.09,-37.98 168.82,-39.27 160.15,-40.61"/>
+<polygon fill="#000000" stroke="#000000" points="159.84,-37.12 150.5,-42.11 160.91,-44.04 159.84,-37.12"/>
+</g>
+<!-- module~hspf_special_quantity_state -->
+<g id="proc~~sparse~~UsesGraph_node3" class="node">
+<title>module~hspf_special_quantity_state</title>
+<g id="a_proc~~sparse~~UsesGraph_node3"><a xlink:href="../module/hspf_special_quantity_state.html" xlink:title="hspf_special_quantity_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="146.15,-23.52 2.62,-23.52 2.62,0 146.15,0 146.15,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="74.39" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_special_quantity_state</text>
+</a>
+</g>
+</g>
+<!-- proc~sparse&#45;&gt;module~hspf_special_quantity_state -->
+<g id="proc~~sparse~~UsesGraph_edge2" class="edge">
+<title>proc~sparse&#45;&gt;module~hspf_special_quantity_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M184.35,-28.66C176.44,-27.43 167.31,-26.02 157.78,-24.54"/>
+<polygon fill="#000000" stroke="#000000" points="158.36,-21.09 147.94,-23.01 157.29,-28.01 158.36,-21.09"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-spout~20"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Spout</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-stline"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Stline</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-outlev~31"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Outlev</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messu~85"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Messu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-msgfl~72"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Msgfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sclu~67"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sclu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ecount~33"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ecount</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ucibuf~8"></span>
+              character(len=80),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ucibuf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-key~7"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Key</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-newchn"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Newchn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-numlin"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Numlin</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~sparse~~CallsGraph Pages: 1 -->
+<svg id="procsparseCallsGraph" width="152pt" height="368pt"
+ viewBox="0.00 0.00 152.00 368.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~sparse~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 363.52)">
+<title>proc~~sparse~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-363.52 148,-363.52 148,4 -4,4"/>
+<!-- proc~sparse -->
+<g id="proc~~sparse~~CallsGraph_node1" class="node">
+<title>proc~sparse</title>
+<polygon fill="none" stroke="black" points="54,-191.52 0,-191.52 0,-168 54,-168 54,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50">sparse</text>
+</g>
+<!-- decchx -->
+<g id="proc~~sparse~~CallsGraph_node2" class="node">
+<title>decchx</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">decchx</text>
+</g>
+<!-- proc~sparse&#45;&gt;decchx -->
+<g id="proc~~sparse~~CallsGraph_edge1" class="edge">
+<title>proc~sparse&#45;&gt;decchx</title>
+<path fill="none" stroke="#000000" d="M30.92,-191.83C37.77,-218.32 56.85,-282.72 90,-326.76 90.15,-326.96 90.3,-327.15 90.45,-327.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-329.69 97.31,-334.43 92.87,-324.81 87.84,-329.69"/>
+</g>
+<!-- getuci -->
+<g id="proc~~sparse~~CallsGraph_node3" class="node">
+<title>getuci</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">getuci</text>
+</g>
+<!-- proc~sparse&#45;&gt;getuci -->
+<g id="proc~~sparse~~CallsGraph_edge2" class="edge">
+<title>proc~sparse&#45;&gt;getuci</title>
+<path fill="none" stroke="#000000" d="M33.44,-192C42.97,-212.58 64.12,-254.8 90,-284.76 90.34,-285.16 90.69,-285.55 91.05,-285.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-288.33 98.15,-292.67 93.3,-283.25 88.48,-288.33"/>
+</g>
+<!-- mkquan -->
+<g id="proc~~sparse~~CallsGraph_node4" class="node">
+<title>mkquan</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">mkquan</text>
+</g>
+<!-- proc~sparse&#45;&gt;mkquan -->
+<g id="proc~~sparse~~CallsGraph_edge3" class="edge">
+<title>proc~sparse&#45;&gt;mkquan</title>
+<path fill="none" stroke="#000000" d="M39.04,-191.77C51.15,-204.76 71.35,-225.86 90,-242.76 90.61,-243.32 91.24,-243.87 91.87,-244.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-246.85 99.2,-250.63 93.82,-241.5 89.31,-246.85"/>
+</g>
+<!-- omsg -->
+<g id="proc~~sparse~~CallsGraph_node5" class="node">
+<title>omsg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsg</text>
+</g>
+<!-- proc~sparse&#45;&gt;omsg -->
+<g id="proc~~sparse~~CallsGraph_edge4" class="edge">
+<title>proc~sparse&#45;&gt;omsg</title>
+<path fill="none" stroke="#000000" d="M53.45,-191.91C61.84,-195.91 71.34,-200.44 80.35,-204.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-207.84 89.24,-208.99 81.72,-201.52 78.71,-207.84"/>
+</g>
+<!-- omstc -->
+<g id="proc~~sparse~~CallsGraph_node6" class="node">
+<title>omstc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstc</text>
+</g>
+<!-- proc~sparse&#45;&gt;omstc -->
+<g id="proc~~sparse~~CallsGraph_edge5" class="edge">
+<title>proc~sparse&#45;&gt;omstc</title>
+<path fill="none" stroke="#000000" d="M54.4,-179.76C61.89,-179.76 70.18,-179.76 78.2,-179.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-183.26 88.1,-179.76 78.1,-176.26 78.1,-183.26"/>
+</g>
+<!-- omsti -->
+<g id="proc~~sparse~~CallsGraph_node7" class="node">
+<title>omsti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsti</text>
+</g>
+<!-- proc~sparse&#45;&gt;omsti -->
+<g id="proc~~sparse~~CallsGraph_edge6" class="edge">
+<title>proc~sparse&#45;&gt;omsti</title>
+<path fill="none" stroke="#000000" d="M53.45,-167.61C61.84,-163.61 71.34,-159.08 80.35,-154.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-158 89.24,-150.53 78.71,-151.68 81.72,-158"/>
+</g>
+<!-- spitem -->
+<g id="proc~~sparse~~CallsGraph_node8" class="node">
+<title>spitem</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">spitem</text>
+</g>
+<!-- proc~sparse&#45;&gt;spitem -->
+<g id="proc~~sparse~~CallsGraph_edge7" class="edge">
+<title>proc~sparse&#45;&gt;spitem</title>
+<path fill="none" stroke="#000000" d="M39.04,-167.75C51.15,-154.76 71.35,-133.66 90,-116.76 90.61,-116.2 91.24,-115.65 91.87,-115.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-118.02 99.2,-108.89 89.31,-112.67 93.82,-118.02"/>
+</g>
+<!-- zipc -->
+<g id="proc~~sparse~~CallsGraph_node9" class="node">
+<title>zipc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zipc</text>
+</g>
+<!-- proc~sparse&#45;&gt;zipc -->
+<g id="proc~~sparse~~CallsGraph_edge8" class="edge">
+<title>proc~sparse&#45;&gt;zipc</title>
+<path fill="none" stroke="#000000" d="M33.44,-167.52C42.97,-146.94 64.12,-104.72 90,-74.76 90.34,-74.36 90.69,-73.97 91.05,-73.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-76.27 98.15,-66.85 88.48,-71.19 93.3,-76.27"/>
+</g>
+<!-- zipi -->
+<g id="proc~~sparse~~CallsGraph_node10" class="node">
+<title>zipi</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zipi</text>
+</g>
+<!-- proc~sparse&#45;&gt;zipi -->
+<g id="proc~~sparse~~CallsGraph_edge9" class="edge">
+<title>proc~sparse&#45;&gt;zipi</title>
+<path fill="none" stroke="#000000" d="M30.92,-167.69C37.77,-141.2 56.85,-76.8 90,-32.76 90.15,-32.56 90.3,-32.37 90.45,-32.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-34.71 97.31,-25.09 87.84,-29.83 92.87,-34.71"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">sparse</span><span class="p">(</span><span class="n">Spout</span><span class="p">,</span><span class="w"> </span><span class="n">Stline</span><span class="p">,</span><span class="w"> </span><span class="n">Outlev</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Ucibuf</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Newchn</span><span class="p">,</span><span class="w"> </span><span class="n">Numlin</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_special_condition_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">ncond</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cndcod</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cnduvq</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cndlnk</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cndlog</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cndpop</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cndval</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_special_quantity_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">mxspvq</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nvqd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqnm1</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="c">! PARAMETER definitions</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">PARAMETER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">MXITEM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Parse free-form special action line(s) into a logic chain.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Spout</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Stline</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Outlev</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Messu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Msgfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sclu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ecount</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ucibuf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Key</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Newchn</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Numlin</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     SPOUT  - runtime Special Action output level</span>
+<span class="w">   </span><span class="c">!     STLINE - position of beginning of line after any keywords</span>
+<span class="w">   </span><span class="c">!     OUTLEV - run interpreter output level</span>
+<span class="w">   </span><span class="c">!     MESSU  - unit number to write messages on</span>
+<span class="w">   </span><span class="c">!     MSGFL  - unit number for file containing error messages</span>
+<span class="w">   </span><span class="c">!     SCLU   - cluster in file containing error text</span>
+<span class="w">   </span><span class="c">!     ECOUNT - error count</span>
+<span class="w">   </span><span class="c">!     UCIBUF - buffer containing current record from uci file</span>
+<span class="w">   </span><span class="c">!     KEY    - current record number in uci file</span>
+<span class="w">   </span><span class="c">!     NEWCHN - pointer to beginning of new condition chain</span>
+<span class="w">   </span><span class="c">!     NUMLIN - number of UCI lines in chain specification</span>
+
+<span class="w">   </span><span class="c">!  + + + PARAMETERS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     special action conditions</span>
+<span class="w">   </span><span class="c">!     user defined variable quantity definitions</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">clogop</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">decp</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="n">rlen</span><span class="p">,</span><span class="w"> </span><span class="n">sdig</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">space</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buflen</span><span class="p">,</span><span class="w"> </span><span class="n">curlev</span><span class="p">,</span><span class="w"> </span><span class="n">donefg</span><span class="p">,</span><span class="w"> </span><span class="n">echpos</span><span class="p">,</span><span class="w"> </span><span class="n">errflg</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">lpars</span><span class="p">,</span><span class="w"> </span><span class="nb">max</span><span class="p">,</span><span class="w"> </span><span class="n">nitem</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">precon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">prepos</span><span class="p">,</span><span class="w"> </span><span class="n">rpars</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">citem</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">echbuf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">MXITEM</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">itmtyp</span><span class="p">,</span><span class="w"> </span><span class="n">parlev</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cknblv</span><span class="p">,</span><span class="w"> </span><span class="n">lenstr</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="o">/</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">rlen</span><span class="p">,</span><span class="w"> </span><span class="n">sdig</span><span class="p">,</span><span class="w"> </span><span class="n">decp</span><span class="o">/</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">5</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">space</span><span class="o">/</span><span class="s2">" "</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">clogop</span><span class="o">/</span><span class="s2">"AND "</span><span class="p">,</span><span class="w"> </span><span class="s2">"OR  "</span><span class="p">,</span><span class="w"> </span><span class="s2">"THEN"</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">decchx</span><span class="p">,</span><span class="w"> </span><span class="n">getuci</span><span class="p">,</span><span class="w"> </span><span class="n">mkquan</span><span class="p">,</span><span class="w"> </span><span class="n">omsg</span><span class="p">,</span><span class="w"> </span><span class="n">omstc</span><span class="p">,</span><span class="w"> </span><span class="n">omsti</span><span class="p">,</span><span class="w"> </span><span class="n">spitem</span><span class="p">,</span><span class="w"> </span><span class="n">zipc</span><span class="p">,</span><span class="w"> </span><span class="n">zipi</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     initialize variables</span>
+<span class="w">   </span><span class="n">Numlin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">precon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NCond</span>
+<span class="w">   </span><span class="n">nitem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zipi</span><span class="p">(</span><span class="n">MXITEM</span><span class="p">,</span><span class="w"> </span><span class="n">nitem</span><span class="p">,</span><span class="w"> </span><span class="n">parlev</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zipi</span><span class="p">(</span><span class="n">MXITEM</span><span class="p">,</span><span class="w"> </span><span class="n">nitem</span><span class="p">,</span><span class="w"> </span><span class="n">itmtyp</span><span class="p">)</span>
+<span class="w">   </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stline</span>
+<span class="w">   </span><span class="n">curlev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span>
+<span class="w">   </span><span class="n">buflen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lenstr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">Ucibuf</span><span class="p">)</span>
+<span class="w">   </span><span class="n">rpars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">lpars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zipc</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">space</span><span class="p">,</span><span class="w"> </span><span class="n">echbuf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     begin do-until loop on items</span>
+
+<span class="w">   </span><span class="mi">100</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">buflen</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!         more to do on this line</span>
+
+<span class="w">      </span><span class="c">!         get next item</span>
+<span class="w">      </span><span class="n">nitem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nitem</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">prepos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pos</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">spitem</span><span class="p">(</span><span class="n">Ucibuf</span><span class="p">,</span><span class="w"> </span><span class="n">buflen</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">citem</span><span class="p">,</span><span class="w"> </span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="p">))</span>
+<span class="w">      </span><span class="c">!         process item by code</span>
+<span class="w">      </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">150</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">150</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">150</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         quantity</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             left operand at beginning of line</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">NCond</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NCond</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">CNdpop</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             left operand after left parenthesis</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">NCond</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NCond</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">CNdpop</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             left operand after logical operator</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">NCond</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NCond</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">CNdpop</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             right operand after comparison operator</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!             error - quantity not in proper position</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span><span class="p">))</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">84</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">            </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             get quantity</span>
+<span class="w">            </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="nb">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MXSPVQ</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">            </span><span class="c">!             write (MESSU,*) 'Before MKQUAN for CNDUVQ:SPOUT',SPOUT</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">mkquan</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="nb">max</span><span class="p">,</span><span class="w"> </span><span class="n">UVqnm1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="n">Spout</span><span class="p">,</span><span class="w"> </span><span class="n">citem</span><span class="p">,</span><span class="w"> </span><span class="n">errflg</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">CNdval</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">NCond</span><span class="p">),</span><span class="w"> </span><span class="n">CNduvq</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">NCond</span><span class="p">))</span>
+<span class="w">            </span><span class="c">!               error occurred reading a quantity</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">donefg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Outlev</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               prepare echo buffer</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 first quantity</span>
+<span class="w">                  </span><span class="n">echpos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!                 second quantity</span>
+<span class="w">                  </span><span class="n">echpos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">CNduvq</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 variable quantity</span>
+<span class="w">                  </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="n">echpos</span><span class="p">:</span><span class="n">echpos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="p">),</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span>
+
+<span class="w">                  </span><span class="c">!     + + + OUTPUT FORMATS + + +</span>
+<span class="w">                  </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a6</span><span class="p">)</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!                 constant quantity</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">decchx</span><span class="p">(</span><span class="n">CNdval</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">NCond</span><span class="p">),</span><span class="w"> </span><span class="n">rlen</span><span class="p">,</span><span class="w"> </span><span class="n">sdig</span><span class="p">,</span><span class="w"> </span><span class="n">decp</span><span class="p">,</span><span class="w"> </span><span class="n">echbuf</span><span class="p">(</span><span class="n">echpos</span><span class="p">:</span><span class="n">echpos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="p">))</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            END IF</span>
+<span class="k">         END IF</span>
+<span class="k">         GOTO</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         comparison operator</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             too early</span>
+<span class="w">            </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             previous item is not a quantity</span>
+<span class="w">            </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             check before previous item - must be a logical operator or</span>
+<span class="w">            </span><span class="c">!             a left parenthesis</span>
+<span class="w">            </span><span class="c">!               previous quantity is not a left operand</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">/=</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">/=</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">4</span><span class="p">)&amp;</span>
+<span class="w">                  </span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             error - comparison operator not in proper position</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">85</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!             process comparison operator</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"!= "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               not equal</span>
+<span class="w">               </span><span class="n">CNdcod</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"&gt;= "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               greater or equal</span>
+<span class="w">               </span><span class="n">CNdcod</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"&lt;= "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               less or equal</span>
+<span class="w">               </span><span class="n">CNdcod</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"= "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               equal</span>
+<span class="w">               </span><span class="n">CNdcod</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"&gt; "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               greater</span>
+<span class="w">               </span><span class="n">CNdcod</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"&lt; "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               less</span>
+<span class="w">               </span><span class="n">CNdcod</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!               error - unrecognized comparison code</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span><span class="p">))</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">86</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">               </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">            IF</span><span class="w"> </span><span class="p">((</span><span class="n">donefg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Outlev</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               prepare echo buffer</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">22</span><span class="p">:</span><span class="mi">23</span><span class="p">),</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">               </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">         GOTO</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">250</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">250</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         delimiter found</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             too early</span>
+<span class="w">            </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">/=</span><span class="mi">8</span><span class="p">))</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">6</span><span class="p">)))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             does not follow either a right parenthesis or a</span>
+<span class="w">            </span><span class="c">!             compop-quantity sequence</span>
+<span class="w">            </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             error - THEN not in proper position</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">88</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">curlev</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             error - not enough right parentheses</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">89</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">            </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             done - last link pointer is null</span>
+<span class="w">            </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">CNdlnk</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Outlev</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               write output buffer</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">41</span><span class="p">:</span><span class="mi">44</span><span class="p">),</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">clogop</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">6</span><span class="p">:</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="n">lpars</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">9</span><span class="p">:</span><span class="mi">9</span><span class="p">),</span><span class="w"> </span><span class="mi">99005</span><span class="p">)</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">37</span><span class="p">:</span><span class="mi">39</span><span class="p">),</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="n">rpars</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">36</span><span class="p">:</span><span class="mi">36</span><span class="p">),</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99007</span><span class="p">)</span><span class="w"> </span><span class="n">echbuf</span>
+<span class="w">               </span><span class="n">lpars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="n">rpars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="n">echbuf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">         GOTO</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">      </span><span class="k">END SELECT</span>
+
+<span class="w">      </span><span class="c">!           error - program bug</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"ERROR PARSING LINE"</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="s2">" AT POS"</span><span class="p">,</span><span class="w"> </span><span class="n">prepos</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">300</span>
+
+<span class="w">      </span><span class="c">!         left parenthesis</span>
+<span class="w">      </span><span class="mi">150</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             make sure previous item was a logic operator or a</span>
+<span class="w">         </span><span class="c">!             left parenthesis</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="mi">10</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!               previous item was not a logic operator</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!                 error - left parenthesis in improper position</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">               </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">      END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             proper position</span>
+<span class="w">         </span><span class="n">curlev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curlev</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">parlev</span><span class="p">(</span><span class="n">nitem</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curlev</span>
+<span class="w">         </span><span class="n">lpars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lpars</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      GOTO</span><span class="w"> </span><span class="mi">300</span>
+
+<span class="w">      </span><span class="c">!         right parenthesis</span>
+<span class="w">      </span><span class="mi">200</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             too early</span>
+<span class="w">         </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">/=</span><span class="mi">8</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             right paren doesn't follow a compop-quantity sequence</span>
+<span class="w">         </span><span class="c">!               right paren doesn't follow another right paren</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">6</span><span class="p">))</span><span class="w"> </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             error - right parenthesis in improper position</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">81</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!             proper position</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">curlev</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!               error - too many right parentheses</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">82</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">         </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!               calculate number of logic stack pops</span>
+<span class="w">         </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">Loop_1_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">            IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!                   intervening logical operator</span>
+<span class="w">               </span><span class="c">!                     this operator to be popped from this parenthesis</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">parlev</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">curlev</span><span class="p">)</span><span class="w"> </span><span class="n">CNdpop</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CNdpop</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!                   found a left parenthesis</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">parlev</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">curlev</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                     found matching left parenthesis</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                       type of parenthesis matches</span>
+<span class="w">                     </span><span class="n">parlev</span><span class="p">(</span><span class="n">nitem</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curlev</span>
+<span class="w">                     </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!                       error - right parenthesis doesn't match left</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">83</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END IF</span>
+<span class="k">            END IF</span>
+<span class="k">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="o">/=</span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 proper right parenthesis</span>
+<span class="w">                  </span><span class="n">rpars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rpars</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">curlev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curlev</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               EXIT </span><span class="n">Loop_1_1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END DO </span><span class="n">Loop_1_1</span>
+
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      GOTO</span><span class="w"> </span><span class="mi">300</span>
+
+<span class="w">      </span><span class="c">!         logical operator</span>
+<span class="w">      </span><span class="mi">250</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             too early</span>
+<span class="w">         </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">/=</span><span class="mi">8</span><span class="p">))</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="p">((</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">6</span><span class="p">)))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             does not follow either a right parenthesis or a</span>
+<span class="w">         </span><span class="c">!             compop-quantity sequence</span>
+<span class="w">         </span><span class="n">donefg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             error - logical operator not in proper position</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">prepos</span><span class="p">)</span>
+<span class="w">         </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">citem</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">))</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">87</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!             process logic operator</span>
+<span class="w">         </span><span class="n">CNdlog</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">itmtyp</span><span class="p">(</span><span class="n">nitem</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">         </span><span class="n">CNdlnk</span><span class="p">(</span><span class="n">NCond</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NCond</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">parlev</span><span class="p">(</span><span class="n">nitem</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curlev</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Outlev</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!               write output buffer</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">41</span><span class="p">:</span><span class="mi">44</span><span class="p">),</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">clogop</span><span class="p">(</span><span class="n">CNdlog</span><span class="p">(</span><span class="n">NCond</span><span class="p">))</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">6</span><span class="p">:</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="n">lpars</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">9</span><span class="p">:</span><span class="mi">9</span><span class="p">),</span><span class="w"> </span><span class="mi">99005</span><span class="p">)</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">37</span><span class="p">:</span><span class="mi">39</span><span class="p">),</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="n">rpars</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="n">echbuf</span><span class="p">(</span><span class="mi">36</span><span class="p">:</span><span class="mi">36</span><span class="p">),</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99007</span><span class="p">)</span><span class="w"> </span><span class="n">echbuf</span>
+<span class="w">            </span><span class="n">lpars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">rpars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">echbuf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+
+<span class="w">      </span><span class="c">!         end computed goto</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!         end of line - need to read new line</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">getuci</span><span class="p">(</span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Ucibuf</span><span class="p">)</span>
+<span class="w">      </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span>
+<span class="w">      </span><span class="n">buflen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lenstr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">Ucibuf</span><span class="p">)</span>
+<span class="w">      </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cknblv</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">Ucibuf</span><span class="p">)</span>
+<span class="w">      </span><span class="n">Numlin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Numlin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="w">   </span><span class="c">!     end of do-until loop on items</span>
+<span class="w">   </span><span class="mi">300</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">donefg</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       an error ocurred - omit new chain</span>
+<span class="w">      </span><span class="n">NCond</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precon</span>
+<span class="w">      </span><span class="n">Newchn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       chain is valid</span>
+<span class="w">      </span><span class="n">Newchn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">precon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="k">   </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a4</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">i3</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99005</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"("</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99006</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">")"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99007</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a80</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">sparse</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

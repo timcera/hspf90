@@ -1,0 +1,1012 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>basic &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>basic
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.5% of total for procedures.">449 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/WDMRX.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/wdmrx.f90.html'>WDMRX.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">basic</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/basic.html#src">basic</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine basic()
+</h2>
+
+
+
+
+    <h3>Arguments</h3>
+    <em>None</em>
+    <br>
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~basic~~CallsGraph Pages: 1 -->
+<svg id="procbasicCallsGraph" width="152pt" height="368pt"
+ viewBox="0.00 0.00 152.00 368.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~basic~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 363.52)">
+<title>proc~~basic~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-363.52 148,-363.52 148,4 -4,4"/>
+<!-- proc~basic -->
+<g id="proc~~basic~~CallsGraph_node1" class="node">
+<title>proc~basic</title>
+<polygon fill="none" stroke="black" points="54,-191.52 0,-191.52 0,-168 54,-168 54,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50">basic</text>
+</g>
+<!-- chain -->
+<g id="proc~~basic~~CallsGraph_node2" class="node">
+<title>chain</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chain</text>
+</g>
+<!-- proc~basic&#45;&gt;chain -->
+<g id="proc~~basic~~CallsGraph_edge1" class="edge">
+<title>proc~basic&#45;&gt;chain</title>
+<path fill="none" stroke="#000000" d="M30.92,-191.83C37.77,-218.32 56.85,-282.72 90,-326.76 90.15,-326.96 90.3,-327.15 90.45,-327.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-329.69 97.31,-334.43 92.87,-324.81 87.84,-329.69"/>
+</g>
+<!-- chkatr -->
+<g id="proc~~basic~~CallsGraph_node3" class="node">
+<title>chkatr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chkatr</text>
+</g>
+<!-- proc~basic&#45;&gt;chkatr -->
+<g id="proc~~basic~~CallsGraph_edge2" class="edge">
+<title>proc~basic&#45;&gt;chkatr</title>
+<path fill="none" stroke="#000000" d="M33.44,-192C42.97,-212.58 64.12,-254.8 90,-284.76 90.34,-285.16 90.69,-285.55 91.05,-285.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-288.33 98.15,-292.67 93.3,-283.25 88.48,-288.33"/>
+</g>
+<!-- chkdir -->
+<g id="proc~~basic~~CallsGraph_node4" class="node">
+<title>chkdir</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chkdir</text>
+</g>
+<!-- proc~basic&#45;&gt;chkdir -->
+<g id="proc~~basic~~CallsGraph_edge3" class="edge">
+<title>proc~basic&#45;&gt;chkdir</title>
+<path fill="none" stroke="#000000" d="M39.04,-191.77C51.15,-204.76 71.35,-225.86 90,-242.76 90.61,-243.32 91.24,-243.87 91.87,-244.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-246.85 99.2,-250.63 93.82,-241.5 89.31,-246.85"/>
+</g>
+<!-- chkmes -->
+<g id="proc~~basic~~CallsGraph_node5" class="node">
+<title>chkmes</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chkmes</text>
+</g>
+<!-- proc~basic&#45;&gt;chkmes -->
+<g id="proc~~basic~~CallsGraph_edge4" class="edge">
+<title>proc~basic&#45;&gt;chkmes</title>
+<path fill="none" stroke="#000000" d="M53.45,-191.91C61.84,-195.91 71.34,-200.44 80.35,-204.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-207.84 89.24,-208.99 81.72,-201.52 78.71,-207.84"/>
+</g>
+<!-- chkspt -->
+<g id="proc~~basic~~CallsGraph_node6" class="node">
+<title>chkspt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chkspt</text>
+</g>
+<!-- proc~basic&#45;&gt;chkspt -->
+<g id="proc~~basic~~CallsGraph_edge5" class="edge">
+<title>proc~basic&#45;&gt;chkspt</title>
+<path fill="none" stroke="#000000" d="M54.4,-179.76C61.89,-179.76 70.18,-179.76 78.2,-179.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-183.26 88.1,-179.76 78.1,-176.26 78.1,-183.26"/>
+</g>
+<!-- chktab -->
+<g id="proc~~basic~~CallsGraph_node7" class="node">
+<title>chktab</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chktab</text>
+</g>
+<!-- proc~basic&#45;&gt;chktab -->
+<g id="proc~~basic~~CallsGraph_edge6" class="edge">
+<title>proc~basic&#45;&gt;chktab</title>
+<path fill="none" stroke="#000000" d="M53.45,-167.61C61.84,-163.61 71.34,-159.08 80.35,-154.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-158 89.24,-150.53 78.71,-151.68 81.72,-158"/>
+</g>
+<!-- chktim -->
+<g id="proc~~basic~~CallsGraph_node8" class="node">
+<title>chktim</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chktim</text>
+</g>
+<!-- proc~basic&#45;&gt;chktim -->
+<g id="proc~~basic~~CallsGraph_edge7" class="edge">
+<title>proc~basic&#45;&gt;chktim</title>
+<path fill="none" stroke="#000000" d="M39.04,-167.75C51.15,-154.76 71.35,-133.66 90,-116.76 90.61,-116.2 91.24,-115.65 91.87,-115.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-118.02 99.2,-108.89 89.31,-112.67 93.82,-118.02"/>
+</g>
+<!-- chkvec -->
+<g id="proc~~basic~~CallsGraph_node9" class="node">
+<title>chkvec</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chkvec</text>
+</g>
+<!-- proc~basic&#45;&gt;chkvec -->
+<g id="proc~~basic~~CallsGraph_edge8" class="edge">
+<title>proc~basic&#45;&gt;chkvec</title>
+<path fill="none" stroke="#000000" d="M33.44,-167.52C42.97,-146.94 64.12,-104.72 90,-74.76 90.34,-74.36 90.69,-73.97 91.05,-73.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-76.27 98.15,-66.85 88.48,-71.19 93.3,-76.27"/>
+</g>
+<!-- wdptsp -->
+<g id="proc~~basic~~CallsGraph_node10" class="node">
+<title>wdptsp</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdptsp</text>
+</g>
+<!-- proc~basic&#45;&gt;wdptsp -->
+<g id="proc~~basic~~CallsGraph_edge9" class="edge">
+<title>proc~basic&#45;&gt;wdptsp</title>
+<path fill="none" stroke="#000000" d="M30.92,-167.69C37.77,-141.2 56.85,-76.8 90,-32.76 90.15,-32.56 90.3,-32.37 90.45,-32.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-34.71 97.31,-25.09 87.84,-29.83 92.87,-34.71"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">basic</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span>
+<span class="w">   </span><span class="c">! PARAMETER definitions</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">PARAMETER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">PCHNLN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24000</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Basic check of pointers and version of a wdm file.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + PARAMETERS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">clev</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">copt</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dtype</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">addfre</span><span class="p">,</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">chflg</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">cnow</span><span class="p">,</span><span class="w"> </span><span class="n">crec</span><span class="p">,</span><span class="w"> </span><span class="n">dnow</span><span class="p">,</span><span class="w"> </span><span class="n">dof</span><span class="p">,</span><span class="w"> </span><span class="n">donfre</span><span class="p">,</span><span class="w"> </span><span class="n">dpos</span><span class="p">,</span><span class="w"> </span><span class="n">dpt</span><span class="p">,</span><span class="w"> </span><span class="n">drc</span><span class="p">,</span><span class="w"> </span><span class="n">ecnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">frerec</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">lstfre</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span><span class="p">,</span><span class="w"> </span><span class="n">miscnt</span><span class="p">,</span><span class="w"> </span><span class="n">outlev</span><span class="p">,</span><span class="w"> </span><span class="n">pdat</span><span class="p">,</span><span class="w"> </span><span class="n">pdatv</span><span class="p">,</span><span class="w"> </span><span class="n">pdp</span><span class="p">,</span><span class="w"> </span><span class="n">poff</span><span class="p">,</span><span class="w"> </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">psa</span><span class="p">,</span><span class="w"> </span><span class="n">psastr</span><span class="p">,</span><span class="w"> </span><span class="n">pup</span><span class="p">,</span><span class="w"> </span><span class="n">recid</span><span class="p">,</span><span class="w"> </span><span class="n">recrdl</span><span class="p">,</span><span class="w"> </span><span class="n">revfg</span><span class="p">,</span><span class="w"> </span><span class="n">sacnt</span><span class="p">,</span><span class="w"> </span><span class="n">updflg</span><span class="p">,</span><span class="w"> </span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">wrtflg</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ans</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">atname</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">ALLOCATABLE</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(:)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cbuf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dbuf</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">,</span><span class="w"> </span><span class="n">ubuf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dchn</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dcnt</span><span class="p">,</span><span class="w"> </span><span class="n">ldcnt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">doff</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">versn</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rbuf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">ALLOCATABLE</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(:)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">userec</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">ibuf</span><span class="p">,</span><span class="w"> </span><span class="n">rbuf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">dtype</span><span class="o">/</span><span class="s2">"TIMESERIES"</span><span class="p">,</span><span class="w"> </span><span class="s2">"TABLE"</span><span class="p">,</span><span class="w"> </span><span class="s2">"SCHEMATIC"</span><span class="p">,</span><span class="w"> </span><span class="s2">"PROJECT"</span><span class="p">,</span><span class="w"> </span><span class="s2">"VECTOR"</span><span class="p">,</span><span class="w"> </span><span class="s2">"RASTER"</span><span class="p">,</span><span class="w"> </span><span class="s2">"SPACE-TIME"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">"ATTRIBUTE"</span><span class="p">,</span><span class="w"> </span><span class="s2">"MESSAGE"</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">clev</span><span class="o">/</span><span class="s2">"FILE"</span><span class="p">,</span><span class="w"> </span><span class="s2">"DATASET"</span><span class="p">,</span><span class="w"> </span><span class="s2">"GROUP"</span><span class="p">,</span><span class="w"> </span><span class="s2">"BLOCK"</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">copt</span><span class="o">/</span><span class="s2">"NO"</span><span class="p">,</span><span class="w"> </span><span class="s2">"YES"</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">chain</span><span class="p">,</span><span class="w"> </span><span class="n">chkatr</span><span class="p">,</span><span class="w"> </span><span class="n">chkdir</span><span class="p">,</span><span class="w"> </span><span class="n">chkmes</span><span class="p">,</span><span class="w"> </span><span class="n">chkspt</span><span class="p">,</span><span class="w"> </span><span class="n">chktab</span><span class="p">,</span><span class="w"> </span><span class="n">chktim</span><span class="p">,</span><span class="w"> </span><span class="n">chkvec</span><span class="p">,</span><span class="w"> </span><span class="n">wdptsp</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+<span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'FVERSN.INC'</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     version info for what on unix</span>
+
+<span class="w">   </span><span class="k">ALLOCATE</span><span class="p">(</span><span class="n">cbuf</span><span class="p">(</span><span class="n">PCHNLN</span><span class="p">),</span><span class="w"> </span><span class="n">userec</span><span class="p">(</span><span class="mi">384000</span><span class="p">))</span>
+
+<span class="w">   </span><span class="n">wdmfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"NAME OF YOUR WDM FILE? "</span>
+<span class="w">   </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">fname</span>
+
+<span class="w">   </span><span class="c">!     + + + FORMATS + + +</span>
+<span class="w">   </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a64</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     record length: 2048-unix, 512-vax, 1024-prime, 2048-pc</span>
+<span class="w">   </span><span class="c">!     Let us find out what it is for this system/compiler...</span>
+<span class="w">   </span><span class="c">!       first time called, determine compiler flag specific</span>
+<span class="w">   </span><span class="c">!       definition of RECL units in OPEN</span>
+
+<span class="w">   </span><span class="c">!       create a small file and try to write different size strings</span>
+<span class="w">   </span><span class="n">wdmsfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span>
+<span class="w">   </span><span class="k">OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="s2">"SCRATCH"</span><span class="p">,</span><span class="w"> </span><span class="nb">ACCESS</span><span class="o">=</span><span class="s2">"DIRECT"</span><span class="p">,</span><span class="w"> </span><span class="n">FORM</span><span class="o">=</span><span class="s2">"UNFORMATTED"</span><span class="p">,</span><span class="w"> </span><span class="n">RECL</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="s2">"1234567890123456"</span>
+<span class="w">   </span><span class="n">recrdl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">512</span>
+<span class="w">   </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">   </span><span class="mi">100</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="s2">"12345678"</span>
+<span class="w">   </span><span class="n">recrdl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span>
+<span class="w">   </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">   </span><span class="mi">200</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span><span class="w"> </span><span class="s2">"1234"</span>
+<span class="w">   </span><span class="n">recrdl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span>
+<span class="w">   </span><span class="mi">300</span><span class="w"> </span><span class="k">CLOSE</span><span class="p">(</span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="s2">"DELETE"</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="nb">ACCESS</span><span class="o">=</span><span class="s2">"DIRECT"</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="s2">"OLD"</span><span class="p">,</span><span class="w"> </span><span class="n">RECL</span><span class="o">=</span><span class="n">recrdl</span><span class="p">,</span><span class="w"> </span><span class="n">FORM</span><span class="o">=</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">"UNFORMATTED"</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="s2">"DUMP.OUT"</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"OUTPUT LEVEL(0-WDM,1-DSN,2-GRP,3-BLK)? "</span>
+<span class="w">   </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">outlev</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="n">clev</span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" OUTPUT LEVEL IS "</span><span class="p">,</span><span class="w"> </span><span class="n">a10</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"UPDATE FLAG(0-NO,1-YES)? "</span>
+<span class="w">   </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">updflg</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span><span class="w"> </span><span class="n">copt</span><span class="p">(</span><span class="n">updflg</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99006</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" UPDATE OPTION IS "</span><span class="p">,</span><span class="w"> </span><span class="n">a3</span><span class="o">/</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">ibuf</span>
+<span class="w">   </span><span class="n">maxrec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">29</span><span class="p">)</span>
+<span class="w">   </span><span class="n">frerec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">31</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span><span class="p">,</span><span class="w"> </span><span class="n">frerec</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span><span class="p">,</span><span class="w"> </span><span class="n">frerec</span>
+<span class="w">   </span><span class="c">!     attribute fixed flag</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99007</span><span class="p">)</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">112</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99007</span><span class="p">)</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">112</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     dsn counts</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">      </span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">30</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">      </span><span class="n">dcnt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">END DO</span>
+<span class="k">   WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99005</span><span class="p">)(</span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99005</span><span class="p">)(</span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     chains of like datasets</span>
+<span class="w">   </span><span class="n">ecnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">      </span><span class="c">!       each dataset type</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         some exist</span>
+<span class="w">         </span><span class="n">dnow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">cnow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">cdsn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">31</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="n">dchn</span><span class="p">(</span><span class="n">cnow</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cdsn</span>
+<span class="w">         </span><span class="c">!           decide where the next dsn in chain starts</span>
+<span class="w">         </span><span class="mi">320</span><span class="w"> </span><span class="n">dpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">113</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">cdsn</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">500</span>
+<span class="w">         </span><span class="n">drc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">dpt</span><span class="p">)</span>
+<span class="w">         </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">drc</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">340</span><span class="p">)</span><span class="w"> </span><span class="n">dbuf</span>
+<span class="w">         </span><span class="n">dof</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">cdsn</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">         </span><span class="n">crec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbuf</span><span class="p">(</span><span class="n">dof</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">crec</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             dataset in chain not found</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99011</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99011</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span>
+<span class="w">            </span><span class="n">dnow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             find next dataset</span>
+<span class="w">            </span><span class="n">dnow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dnow</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">cnow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cnow</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">crec</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">340</span><span class="p">)</span><span class="w"> </span><span class="n">dbuf</span>
+<span class="w">            </span><span class="n">dchn</span><span class="p">(</span><span class="n">cnow</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dbuf</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">            </span><span class="n">cdsn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dchn</span><span class="p">(</span><span class="n">cnow</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         GOTO</span><span class="w"> </span><span class="mi">360</span>
+<span class="w">         </span><span class="c">!             read error on wdmfl</span>
+<span class="w">         </span><span class="mi">340</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99011</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99011</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span>
+<span class="w">         </span><span class="n">ecnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ecnt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="c">!               some kind of big problem</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ecnt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">STOP</span>
+<span class="k">         </span><span class="mi">360</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cnow</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">dnow</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             time to write part of chain</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dnow</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               include dataset type header</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99009</span><span class="p">)</span><span class="w"> </span><span class="n">dtype</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">dchn</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cnow</span><span class="p">)</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99009</span><span class="p">)</span><span class="w"> </span><span class="n">dtype</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">dchn</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cnow</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!               just part of chain</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99010</span><span class="p">)(</span><span class="n">dchn</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cnow</span><span class="p">)</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99010</span><span class="p">)(</span><span class="n">dchn</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cnow</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">            </span><span class="n">cnow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="w">         </span><span class="c">!           more in this chain?</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dnow</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">320</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END DO</span>
+<span class="w">   </span><span class="c">!     assume records not used</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span>
+<span class="w">      </span><span class="n">userec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">END DO</span>
+<span class="w">   </span><span class="c">!     first record is master directory</span>
+<span class="w">   </span><span class="n">userec</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span>
+<span class="w">   </span><span class="c">!     look for more directories</span>
+<span class="w">   </span><span class="n">dpos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99008</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99008</span><span class="p">)</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">113</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         directory record</span>
+<span class="w">         </span><span class="n">dpos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dpos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">drec</span><span class="p">(</span><span class="n">dpos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">doff</span><span class="p">(</span><span class="n">dpos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">113</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">500</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99012</span><span class="p">)</span><span class="w"> </span><span class="n">dpos</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">(</span><span class="n">dpos</span><span class="p">),</span><span class="w"> </span><span class="n">doff</span><span class="p">(</span><span class="n">dpos</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">doff</span><span class="p">(</span><span class="n">dpos</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">500</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99012</span><span class="p">)</span><span class="w"> </span><span class="n">dpos</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">(</span><span class="n">dpos</span><span class="p">),</span><span class="w"> </span><span class="n">doff</span><span class="p">(</span><span class="n">dpos</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">doff</span><span class="p">(</span><span class="n">dpos</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">500</span>
+<span class="w">         </span><span class="c">!         check directory details</span>
+<span class="w">         </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">drec</span><span class="p">(</span><span class="n">dpos</span><span class="p">),</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">380</span><span class="p">)</span><span class="w"> </span><span class="n">dbuf</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">         </span><span class="c">!           very bad news, read error on directory record</span>
+<span class="w">         </span><span class="mi">380</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99019</span><span class="p">)</span><span class="w"> </span><span class="n">drec</span><span class="p">(</span><span class="n">dpos</span><span class="p">),</span><span class="w"> </span><span class="n">dpos</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99019</span><span class="p">)</span><span class="w"> </span><span class="n">drec</span><span class="p">(</span><span class="n">dpos</span><span class="p">),</span><span class="w"> </span><span class="n">dpos</span>
+<span class="w">         </span><span class="mi">400</span><span class="w"> </span><span class="k">CALL </span><span class="n">chkdir</span><span class="p">(</span><span class="n">maxrec</span><span class="p">,</span><span class="w"> </span><span class="n">doff</span><span class="p">(</span><span class="n">dpos</span><span class="p">),</span><span class="w"> </span><span class="n">dbuf</span><span class="p">)</span>
+<span class="w">         </span><span class="n">userec</span><span class="p">(</span><span class="n">drec</span><span class="p">(</span><span class="n">dpos</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END DO</span>
+<span class="k">   WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99013</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99013</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     free records</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">frerec</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">chflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">recid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">chain</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">frerec</span><span class="p">,</span><span class="w"> </span><span class="n">chflg</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span><span class="p">,</span><span class="w"> </span><span class="n">recid</span><span class="p">,</span><span class="w"> </span><span class="n">updflg</span><span class="p">,</span><span class="w"> </span><span class="n">PCHNLN</span><span class="p">,</span><span class="w"> </span><span class="n">userec</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99014</span><span class="p">)(</span><span class="n">cbuf</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99014</span><span class="p">)(</span><span class="n">cbuf</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!       save record number of last free record</span>
+<span class="w">      </span><span class="n">lstfre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cbuf</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       no free records</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99015</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99015</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     datasets</span>
+<span class="w">   </span><span class="n">chflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">dpos</span>
+<span class="w">      </span><span class="c">!       loop for each directory</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">drec</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">450</span><span class="p">)</span><span class="w"> </span><span class="n">dbuf</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">504</span>
+<span class="w">         </span><span class="c">!         loop for each possible dataset</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dbuf</span><span class="p">(</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           process a dataset</span>
+<span class="w">            </span><span class="n">cdsn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">doff</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">dbuf</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">420</span><span class="p">)</span><span class="w"> </span><span class="n">ibuf</span>
+<span class="w">            </span><span class="n">revfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cdsn</span><span class="o">/=</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             problem, may not be label</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99017</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">               </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99017</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             do details of dsn</span>
+<span class="w">               </span><span class="n">wrtflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="n">Loop_3_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">                  </span><span class="n">revfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">chain</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">dbuf</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">chflg</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span><span class="p">,</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">updflg</span><span class="p">,</span><span class="w"> </span><span class="n">PCHNLN</span><span class="p">,</span><span class="w"> </span><span class="n">userec</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                        </span><span class="n">clen</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     IF</span><span class="w"> </span><span class="p">(</span><span class="n">wrtflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                   header for dataset</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99016</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">dtype</span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)),</span><span class="w"> </span><span class="n">clen</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99016</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">dtype</span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)),</span><span class="w"> </span><span class="n">clen</span>
+<span class="w">                        </span><span class="n">wrtflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="w">                     </span><span class="c">!                 chain for dataset</span>
+<span class="w">                     </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99020</span><span class="p">)(</span><span class="n">cbuf</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">)</span>
+<span class="w">                     </span><span class="mi">99020</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"             CHAIN: "</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="n">I8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="mi">16</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="n">I8</span><span class="p">))</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="w">                  </span><span class="c">!               check the datasets pointers</span>
+<span class="w">                  </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99021</span><span class="p">)(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span>
+<span class="w">                  </span><span class="mi">99021</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"      GEN POINTERS: "</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="n">I8</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">pdp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">pup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">psa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">psa</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 search attributes available</span>
+<span class="w">                     </span><span class="n">sacnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">psa</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">psastr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">psa</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!                 no search attributes available</span>
+<span class="w">                     </span><span class="n">sacnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                     </span><span class="n">psastr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  </span><span class="n">pdat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">pdatv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">pdp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 to pointers</span>
+<span class="w">                     </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99022</span><span class="p">)(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">pdp</span><span class="p">))</span>
+<span class="w">                     </span><span class="mi">99022</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"       TO POINTERS: "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">pup</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 from pointers</span>
+<span class="w">                     </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99023</span><span class="p">)(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">pup</span><span class="p">))</span>
+<span class="w">                     </span><span class="mi">99023</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"     FROM POINTERS: "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99024</span><span class="p">)</span><span class="w"> </span><span class="n">sacnt</span><span class="p">,</span><span class="w"> </span><span class="n">psastr</span>
+<span class="w">                  </span><span class="mi">99024</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"     SATTR CNT,PTR: "</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">I8</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">psa</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 search attributes</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">sacnt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                        DO </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">sacnt</span>
+<span class="w">                           </span><span class="c">!                     details of each attribute</span>
+<span class="w">                           </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">psa</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99025</span><span class="p">)</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">),</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                           </span><span class="mi">99025</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"     ATTRIB NUM,IND,LOC: "</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">I8</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TSTYPE"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99026</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" STAID"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99026</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">),</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">17</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" TCODE"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99027</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">27</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" TSBYR"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99027</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TSFILL"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99028</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">rbuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                              </span><span class="mi">99028</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"                   NAME: "</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"                  VALUE: "</span><span class="p">,</span><span class="w"> </span><span class="n">f10</span><span class="p">.</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">33</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TSSTEP"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99027</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">34</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TGROUP"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99027</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AGENCY"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99026</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">),</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">45</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"STANAM"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99026</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">),</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">11</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">51</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ISTAID"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99027</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">83</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"COMPFG"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99027</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">84</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TSFORM"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99027</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">85</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">atname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"VBTIME"</span>
+<span class="w">                              </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99027</span><span class="p">)</span><span class="w"> </span><span class="n">atname</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                        END DO</span>
+<span class="k">                     END IF</span>
+<span class="k">                  END IF</span>
+<span class="w">                  </span><span class="c">!               check free space pointer</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">wdptsp</span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">pdat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="n">poff</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99041</span><span class="p">)</span><span class="w"> </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="n">poff</span>
+<span class="w">                     </span><span class="mi">99041</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"     FREE POS OF DATA:"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">I8</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">prec</span><span class="o">/=</span><span class="n">cbuf</span><span class="p">(</span><span class="n">clen</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 bad free space pointer</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                   need to know what dsn</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99016</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">dtype</span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99016</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">dtype</span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99030</span><span class="p">)</span><span class="w"> </span><span class="n">prec</span>
+<span class="w">                     </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99030</span><span class="p">)</span><span class="w"> </span><span class="n">prec</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">updflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                   update the forward pointer in the right last record</span>
+<span class="w">                        </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">prec</span><span class="p">)</span><span class="w"> </span><span class="n">ubuf</span>
+<span class="w">                        </span><span class="n">ubuf</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">prec</span><span class="p">)</span><span class="w"> </span><span class="n">ubuf</span>
+<span class="w">                        </span><span class="n">revfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                  END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 timeseries dataset, check timeseries groups</span>
+<span class="w">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                        WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99031</span><span class="p">)</span>
+<span class="w">                        </span><span class="mi">99031</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"         CHECKING TIMSERIES GROUPS"</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     CALL </span><span class="n">chktim</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="n">pdat</span><span class="p">,</span><span class="w"> </span><span class="n">pdatv</span><span class="p">,</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">outlev</span><span class="p">,</span><span class="w"> </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="n">poff</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">revfg</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 table dataset</span>
+<span class="w">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                        WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99032</span><span class="p">)</span>
+<span class="w">                        </span><span class="mi">99032</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"         CHECKING TABLE GROUPS"</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     CALL </span><span class="n">chktab</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="n">pdat</span><span class="p">,</span><span class="w"> </span><span class="n">pdatv</span><span class="p">,</span><span class="w"> </span><span class="n">outlev</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">,</span><span class="w"> </span><span class="n">revfg</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 schematic dataset</span>
+<span class="w">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 project dataset</span>
+<span class="w">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 vector dataset, check cluster</span>
+<span class="w">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                        WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99033</span><span class="p">)</span>
+<span class="w">                        </span><span class="mi">99033</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"         CHECKING VECTOR GROUPS"</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     CALL </span><span class="n">chkvec</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="n">pdat</span><span class="p">,</span><span class="w"> </span><span class="n">pdatv</span><span class="p">,</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">outlev</span><span class="p">,</span><span class="w"> </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="n">poff</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">revfg</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 rastor dataset</span>
+<span class="w">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 space-time dataset</span>
+<span class="w">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                        WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99034</span><span class="p">)</span>
+<span class="w">                        </span><span class="mi">99034</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"         CHECKING SPACE TIME GROUPS"</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     CALL </span><span class="n">chkspt</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="n">pdat</span><span class="p">,</span><span class="w"> </span><span class="n">pdatv</span><span class="p">,</span><span class="w"> </span><span class="n">outlev</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">,</span><span class="w"> </span><span class="n">revfg</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 attribute dataset</span>
+<span class="w">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="c">!                 check cluster</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                        WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99035</span><span class="p">)</span>
+<span class="w">                        </span><span class="mi">99035</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"         CHECKING ATTRIBUTE GROUPS"</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     CALL </span><span class="n">chkatr</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="n">pdat</span><span class="p">,</span><span class="w"> </span><span class="n">pdatv</span><span class="p">,</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">outlev</span><span class="p">,</span><span class="w"> </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="n">poff</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">revfg</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="c">!                 message dataset, check cluster</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">outlev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                        WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99036</span><span class="p">)</span>
+<span class="w">                        </span><span class="mi">99036</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"         CHECKING MESSAGE GROUPS"</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     CALL </span><span class="n">chkmes</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="n">pdat</span><span class="p">,</span><span class="w"> </span><span class="n">pdatv</span><span class="p">,</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">outlev</span><span class="p">,</span><span class="w"> </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="n">poff</span><span class="p">,</span><span class="w"> </span><span class="n">ibuf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">revfg</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">revfg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99037</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99037</span><span class="p">)</span>
+<span class="w">                     </span><span class="c">!                 clear out used rec buffer</span>
+<span class="w">                     </span><span class="k">DO </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span>
+<span class="w">                        </span><span class="n">userec</span><span class="p">(</span><span class="n">cbuf</span><span class="p">(</span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                     </span><span class="k">END DO</span>
+<span class="k">                  END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">revfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">EXIT </span><span class="n">Loop_3_1</span>
+<span class="w">               </span><span class="k">END DO </span><span class="n">Loop_3_1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">         CYCLE</span>
+<span class="w">         </span><span class="c">!           very bad news, read error on dsn label record</span>
+<span class="w">         </span><span class="mi">420</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99018</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">doff</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99018</span><span class="p">)</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">doff</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END DO</span>
+<span class="k">      CYCLE</span>
+<span class="w">      </span><span class="c">!         very bad news, read error on directory record</span>
+<span class="w">      </span><span class="mi">450</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99019</span><span class="p">)</span><span class="w"> </span><span class="n">drec</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99019</span><span class="p">)</span><span class="w"> </span><span class="n">drec</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span>
+<span class="w">   </span><span class="k">END DO</span>
+
+<span class="k">   DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span>
+<span class="w">      </span><span class="n">ubuf</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">END DO</span>
+
+<span class="w">   </span><span class="c">!     look for missing recs in chains</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99040</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99040</span><span class="p">)</span>
+<span class="w">   </span><span class="n">donfre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">miscnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">userec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         missing record</span>
+<span class="w">         </span><span class="n">miscnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">miscnt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">i</span><span class="p">)(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">ibuf</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           put this in the free rec chain</span>
+<span class="w">            </span><span class="n">addfre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="k">            WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99029</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99029</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">ibuf</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">updflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"ADD THIS REC TO FREE RECORD CHAIN?"</span>
+<span class="w">               </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">ans</span>
+<span class="w">               </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ans</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"Y"</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"y"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  </span><span class="n">addfre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="k">                  </span><span class="n">addfre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            ELSE</span>
+<span class="w">               </span><span class="c">!             dont add it</span>
+<span class="w">               </span><span class="n">addfre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">addfre</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            WRITE</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">ubuf</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">lstfre</span><span class="p">)</span><span class="w"> </span><span class="n">ubuf</span>
+<span class="w">            </span><span class="n">ubuf</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">REC</span><span class="o">=</span><span class="n">lstfre</span><span class="p">)</span><span class="w"> </span><span class="n">ubuf</span>
+<span class="w">            </span><span class="n">ubuf</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">lstfre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99038</span><span class="p">)</span><span class="w"> </span><span class="n">i</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99038</span><span class="p">)</span><span class="w"> </span><span class="n">i</span>
+<span class="w">            </span><span class="n">donfre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END DO</span>
+<span class="w">   </span><span class="c">!     map of record usage</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99045</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99045</span><span class="p">)</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">      </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">maxrec</span><span class="p">)</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">maxrec</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99046</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">userec</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99046</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">userec</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END DO</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">donfre</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       revised free record chain</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span>
+<span class="w">         </span><span class="n">userec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">END DO</span>
+<span class="k">      </span><span class="n">chflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">recid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">chain</span><span class="p">(</span><span class="n">wdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">frerec</span><span class="p">,</span><span class="w"> </span><span class="n">chflg</span><span class="p">,</span><span class="w"> </span><span class="n">maxrec</span><span class="p">,</span><span class="w"> </span><span class="n">recid</span><span class="p">,</span><span class="w"> </span><span class="n">updflg</span><span class="p">,</span><span class="w"> </span><span class="n">PCHNLN</span><span class="p">,</span><span class="w"> </span><span class="n">userec</span><span class="p">,</span><span class="w"> </span><span class="n">cbuf</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99014</span><span class="p">)(</span><span class="n">cbuf</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99014</span><span class="p">)(</span><span class="n">cbuf</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">miscnt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       no records missing from chains</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99039</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99039</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     check dsn counts</span>
+<span class="w">   </span><span class="n">miscnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99042</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99042</span><span class="p">)</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dcnt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">/=</span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         problem, counts dont match</span>
+<span class="w">         </span><span class="n">miscnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">miscnt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99043</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99043</span><span class="p">)</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">dcnt</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ldcnt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END DO</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">miscnt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       good news</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99044</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">99044</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99047</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99047</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">//</span><span class="p">,</span><span class="w"> </span><span class="s1">' ** NOTE - SEE FILE "DUMP.OUT" FOR MORE INFORMATION'</span><span class="p">)</span>
+<span class="w">   </span><span class="k">RETURN</span>
+<span class="k">   </span><span class="mi">500</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">" ERROR OPENING WDM FILE"</span>
+<span class="w">   </span><span class="k">STOP</span>
+<span class="k">   </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" WDM FILE: "</span><span class="p">,</span><span class="w"> </span><span class="n">a64</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   MAXREC      :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   FREREC      :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99005</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" COUNT OF DATASETS BY TYPE"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   1-TIMESERIES:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   2-TABLE     :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,&amp;</span>
+<span class="w">         </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   3-SCHEMATIC :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   4-PROJECT   :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   5-VECTOR    :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">"   6-RASTOR    :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   7-SPACE-TIME:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"   8-ATTRIBUTE :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">"   9-MESSAGE   :"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99007</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" ATTRIBUTE 443/444 FIXED FLAG IS "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99008</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" LOOKING FOR DIRECTORY RECORDS"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99009</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" CHAIN OF "</span><span class="p">,</span><span class="w"> </span><span class="n">a10</span><span class="p">,</span><span class="w"> </span><span class="s2">" DATASETS:"</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">I8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99010</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">30</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">I8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99011</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="s2">" **** PROBLEM **** DATASET IN CHAIN NOT FOUND:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99012</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"   FOUND DIR REC: "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">" ON PHYS REC"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">" FOR DSN:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">" - "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99013</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" END SEARCH FOR DIRECTORY RECORDS"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99014</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" FREE REC CHN : "</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="n">I8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="mi">16</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="n">I8</span><span class="p">))</span>
+<span class="w">   </span><span class="mi">99015</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" NO FREE RECORDS ARE CURRENTLY AVAILABLE"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99016</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" DSN: "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">"    TYPE: "</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="s2">"-"</span><span class="p">,</span><span class="w"> </span><span class="n">a10</span><span class="p">,</span><span class="w"> </span><span class="s2">"     LENGTH:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99017</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" **** PROBLEM ****  EXPECTING DSN:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">" FOUND:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99018</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" ***** BIG PROBLEM *****  READ ERROR FROM WDM ON REC:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">" FOR LABEL OF DSN: "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99019</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" ***** BIG PROBLEM *****  READ ERROR FROM WDM ON REC:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">" FOR DIRECTORY:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99026</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"                   NAME: "</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"                  VALUE: "</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="n">A4</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99027</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"                   NAME: "</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"                  VALUE: "</span><span class="p">,</span><span class="w"> </span><span class="n">i10</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99029</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" **** PROBLEM **** REC OUT OF CHAIN:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">" PB,PF,SB,SF: "</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="n">I8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99030</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" **** PROBLEM **** FRE REC PT NOT LAST REC:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99037</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" #### ATTEMPT TO REVISE CHAIN ####"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99038</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" #### RECORD ADDED TO FREE CH ####"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99039</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"    FOUND NO RECORDS MISSING FROM CHAINS"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99040</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">//</span><span class="p">,</span><span class="w"> </span><span class="s2">" LOOKING FOR MISSING RECORDS IN CHAINS"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99042</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">//</span><span class="p">,</span><span class="w"> </span><span class="s2">" CHECKING DATASET COUNTS"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99043</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" **** PROBLEM ***  TYPE:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">" COUNTS DO NOT MATCH:"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">I8</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99044</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"    ALL DATASET COUNTS MATCH"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99045</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" MAP OF RECORD USAGE"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99046</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">" - "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">":"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="n">I8</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">basic</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

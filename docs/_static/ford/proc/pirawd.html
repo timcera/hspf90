@@ -1,0 +1,1478 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>pirawd &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>pirawd
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">218 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HIRRIG.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hirrig.f90.html'>HIRRIG.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">pirawd</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/pirawd.html#src">pirawd</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine pirawd(Szonfg, Vcrdfg, Vawdfg, Datim, Messu, Msgfl, Nday, Dayfg, Nxtmon, Ndays, Crdepm, Irawdm, Ncrp, Crpdat, Crpstg, Crpawd, Crprdp, Soild, Wiltp, Wiltpt, Fldcap, Fdcap, Awc, Hwtfg, Iropfg, Surs, Uzs, Ifws, Lzs, Gwel, Selv, Uelv, Lelv, Upgw, Pgw, Pcw, Agws, Tgws, Ulgws, Llgws, Ireff, Arzi, Crdep, Irawd, Rzwsc, Rzws, Irrdem, Subdem)
+</h2>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-szonfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Szonfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vcrdfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Vcrdfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vawdfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Vawdfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-datim~9"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(5)
+            </td>
+            <td>::</td>
+            <td><strong>Datim</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messu~13"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Messu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-msgfl~12"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Msgfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nday~4"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(12)
+            </td>
+            <td>::</td>
+            <td><strong>Nday</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dayfg~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Dayfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nxtmon~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nxtmon</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndays~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ndays</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-crdepm"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(12)
+            </td>
+            <td>::</td>
+            <td><strong>Crdepm</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irawdm"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(12)
+            </td>
+            <td>::</td>
+            <td><strong>Irawdm</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ncrp"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ncrp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-crpdat"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4, Ncrp)
+            </td>
+            <td>::</td>
+            <td><strong>Crpdat</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-crpstg"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4, Ncrp)
+            </td>
+            <td>::</td>
+            <td><strong>Crpstg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-crpawd"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4, Ncrp)
+            </td>
+            <td>::</td>
+            <td><strong>Crpawd</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-crprdp"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(2, Ncrp)
+            </td>
+            <td>::</td>
+            <td><strong>Crprdp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-soild"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4)
+            </td>
+            <td>::</td>
+            <td><strong>Soild</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wiltp"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Wiltp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wiltpt"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4)
+            </td>
+            <td>::</td>
+            <td><strong>Wiltpt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fldcap"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Fldcap</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fdcap"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4)
+            </td>
+            <td>::</td>
+            <td><strong>Fdcap</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-awc"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4)
+            </td>
+            <td>::</td>
+            <td><strong>Awc</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-hwtfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Hwtfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iropfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Iropfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-surs"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Surs</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-uzs"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Uzs</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ifws"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ifws</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lzs"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Lzs</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-gwel"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Gwel</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-selv"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Selv</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-uelv"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Uelv</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lelv"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Lelv</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-upgw"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Upgw</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-pgw"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Pgw</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-pcw"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Pcw</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-agws"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Agws</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tgws"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tgws</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ulgws"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ulgws</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-llgws"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Llgws</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ireff"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ireff</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-arzi"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Arzi</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-crdep"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Crdep</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irawd"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Irawd</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rzwsc"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Rzwsc</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rzws"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Rzws</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irrdem~2"></span>
+              real,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Irrdem</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-subdem"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Subdem</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~pirawd~~CallsGraph Pages: 1 -->
+<svg id="procpirawdCallsGraph" width="152pt" height="74pt"
+ viewBox="0.00 0.00 152.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~pirawd~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~pirawd~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 148,-69.52 148,4 -4,4"/>
+<!-- proc~pirawd -->
+<g id="proc~~pirawd~~CallsGraph_node1" class="node">
+<title>proc~pirawd</title>
+<polygon fill="none" stroke="black" points="54,-44.52 0,-44.52 0,-21 54,-21 54,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">pirawd</text>
+</g>
+<!-- crpsel -->
+<g id="proc~~pirawd~~CallsGraph_node2" class="node">
+<title>crpsel</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">crpsel</text>
+</g>
+<!-- proc~pirawd&#45;&gt;crpsel -->
+<g id="proc~~pirawd~~CallsGraph_edge1" class="edge">
+<title>proc~pirawd&#45;&gt;crpsel</title>
+<path fill="none" stroke="#000000" d="M54.4,-39.06C61.97,-40.87 70.38,-42.87 78.48,-44.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-48.2 88.14,-47.11 79.23,-41.39 77.6,-48.2"/>
+</g>
+<!-- stgsel -->
+<g id="proc~~pirawd~~CallsGraph_node3" class="node">
+<title>stgsel</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">stgsel</text>
+</g>
+<!-- proc~pirawd&#45;&gt;stgsel -->
+<g id="proc~~pirawd~~CallsGraph_edge2" class="edge">
+<title>proc~pirawd&#45;&gt;stgsel</title>
+<path fill="none" stroke="#000000" d="M54.4,-26.46C61.97,-24.65 70.38,-22.65 78.48,-20.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-24.13 88.14,-18.41 77.6,-17.32 79.23,-24.13"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">pirawd</span><span class="p">(</span><span class="n">Szonfg</span><span class="p">,</span><span class="w"> </span><span class="n">Vcrdfg</span><span class="p">,</span><span class="w"> </span><span class="n">Vawdfg</span><span class="p">,</span><span class="w"> </span><span class="n">Datim</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Nday</span><span class="p">,</span><span class="w"> </span><span class="n">Dayfg</span><span class="p">,</span><span class="w"> </span><span class="n">Nxtmon</span><span class="p">,</span><span class="w"> </span><span class="n">Ndays</span><span class="p">,</span><span class="w"> </span><span class="n">Crdepm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Irawdm</span><span class="p">,</span><span class="w"> </span><span class="n">Ncrp</span><span class="p">,</span><span class="w"> </span><span class="n">Crpdat</span><span class="p">,</span><span class="w"> </span><span class="n">Crpstg</span><span class="p">,</span><span class="w"> </span><span class="n">Crpawd</span><span class="p">,</span><span class="w"> </span><span class="n">Crprdp</span><span class="p">,</span><span class="w"> </span><span class="n">Soild</span><span class="p">,</span><span class="w"> </span><span class="n">Wiltp</span><span class="p">,</span><span class="w"> </span><span class="n">Wiltpt</span><span class="p">,</span><span class="w"> </span><span class="n">Fldcap</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Fdcap</span><span class="p">,</span><span class="w"> </span><span class="n">Awc</span><span class="p">,</span><span class="w"> </span><span class="n">Hwtfg</span><span class="p">,</span><span class="w"> </span><span class="n">Iropfg</span><span class="p">,</span><span class="w"> </span><span class="n">Surs</span><span class="p">,</span><span class="w"> </span><span class="n">Uzs</span><span class="p">,</span><span class="w"> </span><span class="n">Ifws</span><span class="p">,</span><span class="w"> </span><span class="n">Lzs</span><span class="p">,</span><span class="w"> </span><span class="n">Gwel</span><span class="p">,</span><span class="w"> </span><span class="n">Selv</span><span class="p">,</span><span class="w"> </span><span class="n">Uelv</span><span class="p">,</span><span class="w"> </span><span class="n">Lelv</span><span class="p">,</span><span class="w"> </span><span class="n">Upgw</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Pgw</span><span class="p">,</span><span class="w"> </span><span class="n">Pcw</span><span class="p">,</span><span class="w"> </span><span class="n">Agws</span><span class="p">,</span><span class="w"> </span><span class="n">Tgws</span><span class="p">,</span><span class="w"> </span><span class="n">Ulgws</span><span class="p">,</span><span class="w"> </span><span class="n">Llgws</span><span class="p">,</span><span class="w"> </span><span class="n">Ireff</span><span class="p">,</span><span class="w"> </span><span class="n">Arzi</span><span class="p">,</span><span class="w"> </span><span class="n">Crdep</span><span class="p">,</span><span class="w"> </span><span class="n">Irawd</span><span class="p">,</span><span class="w"> </span><span class="n">Rzwsc</span><span class="p">,</span><span class="w"> </span><span class="n">Rzws</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Irrdem</span><span class="p">,</span><span class="w"> </span><span class="n">Subdem</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Determine irrigation demand based on a crop demand algorithm based</span>
+<span class="w">   </span><span class="c">!     on the AFSIRS model.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Szonfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Vcrdfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Vawdfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Datim</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Messu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Msgfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nday</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Dayfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nxtmon</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ndays</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Crdepm</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Irawdm</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ncrp</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Ncrp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Crpdat</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Ncrp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Crpstg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Ncrp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Crpawd</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Ncrp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Crprdp</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Soild</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Wiltp</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Wiltpt</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Fldcap</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Fdcap</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Awc</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Hwtfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Iropfg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Surs</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Uzs</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ifws</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Lzs</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Gwel</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Selv</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Uelv</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Lelv</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Upgw</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Pgw</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Pcw</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Agws</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tgws</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ulgws</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Llgws</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ireff</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Arzi</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Crdep</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Irawd</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rzwsc</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rzws</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Irrdem</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Subdem</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     SZONFG - flag indicating whether soil parameters vary by soil zone</span>
+<span class="w">   </span><span class="c">!     VCRDFG - flag indicating if crop root depth varies monthly or seasonally</span>
+<span class="w">   </span><span class="c">!     VAWDFG - flag indicating if allowable water depletion varies monthly</span>
+<span class="w">   </span><span class="c">!              or seasonally</span>
+<span class="w">   </span><span class="c">!     DATIM  - date and time of day</span>
+<span class="w">   </span><span class="c">!     MESSU  - ftn unit no. to be used for printout of messages</span>
+<span class="w">   </span><span class="c">!     MSGFL  - unit number of message wdm file</span>
+<span class="w">   </span><span class="c">!     NDAY   - number of days in each month</span>
+<span class="w">   </span><span class="c">!     DAYFG  - flag for first day or day change</span>
+<span class="w">   </span><span class="c">!     NXTMON - next calendar month</span>
+<span class="w">   </span><span class="c">!     NDAYS  - no. of days in this month</span>
+<span class="w">   </span><span class="c">!     CRDEPM - monthly crop root depth</span>
+<span class="w">   </span><span class="c">!     IRAWDM - monthly allowable water depletion</span>
+<span class="w">   </span><span class="c">!     NCRP   - number of crops per year</span>
+<span class="w">   </span><span class="c">!     CRPDAT - month/day of planting and harvesting for each crop</span>
+<span class="w">   </span><span class="c">!     CRPSTG - fractions of season comprising each stage</span>
+<span class="w">   </span><span class="c">!     CRPAWD - allowable water depletion for each crop stage</span>
+<span class="w">   </span><span class="c">!     CRPRDP - crop root depth for beginning and end of each season</span>
+<span class="w">   </span><span class="c">!     SOILD  - depth of soil layers</span>
+<span class="w">   </span><span class="c">!     WILTP  - wilting point for all soil layers (depth/depth)</span>
+<span class="w">   </span><span class="c">!     WILTPT - wilting point for each soil layer (depth)</span>
+<span class="w">   </span><span class="c">!     FLDCAP - field capacity for all soil layers</span>
+<span class="w">   </span><span class="c">!     FDCAP  - field capacity for each soil layer</span>
+<span class="w">   </span><span class="c">!     AWC    - available water capacity for each soil layer</span>
+<span class="w">   </span><span class="c">!     HWTFG  - flag indicating whether high water table algorithms used</span>
+<span class="w">   </span><span class="c">!     IROPFG - flag indication irrigation type: 1=subsurface, 0=normal</span>
+<span class="w">   </span><span class="c">!     SURS   - surface storage</span>
+<span class="w">   </span><span class="c">!     UZS    - upper zone storage</span>
+<span class="w">   </span><span class="c">!     IFWS   - interflow storage</span>
+<span class="w">   </span><span class="c">!     LZS    - lower zone storage</span>
+<span class="w">   </span><span class="c">!     GWEL   - groundwater elevation</span>
+<span class="w">   </span><span class="c">!     SELV   - surface elevation</span>
+<span class="w">   </span><span class="c">!     UELV   - upper influence elevation</span>
+<span class="w">   </span><span class="c">!     LELV   - lower influence elevation</span>
+<span class="w">   </span><span class="c">!     UPGW   - upper layer porosity for gravity water</span>
+<span class="w">   </span><span class="c">!     PGW    - lower layer porosity for gravity water</span>
+<span class="w">   </span><span class="c">!     PCW    - porosity for cohesion water</span>
+<span class="w">   </span><span class="c">!     AGWS   - active gw storage</span>
+<span class="w">   </span><span class="c">!     TGWS   - total gw storage above datum</span>
+<span class="w">   </span><span class="c">!     ULGWS  - active gw storage when water is at uelv</span>
+<span class="w">   </span><span class="c">!     LLGWS  - active gw storage when water is at lelv</span>
+<span class="w">   </span><span class="c">!     IREFF  - irrigation efficiency</span>
+<span class="w">   </span><span class="c">!     ARZI   - irrigation areal fraction</span>
+<span class="w">   </span><span class="c">!     CRDEP  - crop root depth</span>
+<span class="w">   </span><span class="c">!     IRAWD  - allowable water depletion</span>
+<span class="w">   </span><span class="c">!     RZWSC  - root zone water storage capacity</span>
+<span class="w">   </span><span class="c">!     RZWS   - root zone water storage</span>
+<span class="w">   </span><span class="c">!     IRRDEM - irrigation demand</span>
+<span class="w">   </span><span class="c">!     SUBDEM - for subirrigation, application needed to reach critical</span>
+<span class="w">   </span><span class="c">!              elevation</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">afdcap</span><span class="p">,</span><span class="w"> </span><span class="n">awiltp</span><span class="p">,</span><span class="w"> </span><span class="n">botfrc</span><span class="p">,</span><span class="w"> </span><span class="n">crdelv</span><span class="p">,</span><span class="w"> </span><span class="n">crgws</span><span class="p">,</span><span class="w"> </span><span class="n">cumdep</span><span class="p">,</span><span class="w"> </span><span class="n">frac</span><span class="p">,</span><span class="w"> </span><span class="n">minws</span><span class="p">,</span><span class="w"> </span><span class="n">nir</span><span class="p">,</span><span class="w"> </span><span class="n">stgfrc</span><span class="p">,</span><span class="w"> </span><span class="n">subelv</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">botlay</span><span class="p">,</span><span class="w"> </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">,</span><span class="w"> </span><span class="n">lay</span><span class="p">,</span><span class="w"> </span><span class="n">mon</span><span class="p">,</span><span class="w"> </span><span class="n">seastg</span><span class="p">,</span><span class="w"> </span><span class="n">sgflag</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dayval</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">crpsel</span><span class="p">,</span><span class="w"> </span><span class="n">stgsel</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">mon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Datim</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Datim</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">   </span><span class="n">Subdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="n">sgflag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">!     determine if currently within an irrigation season</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">crpsel</span><span class="p">(</span><span class="n">mon</span><span class="p">,</span><span class="w"> </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">Crpdat</span><span class="p">,</span><span class="w"> </span><span class="n">Ncrp</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     update monthly and seasonal values</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Dayfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       it is the first interval of the day</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Vcrdfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Vawdfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         get current values of crop root depth and allowable water depletion</span>
+
+<span class="w">         </span><span class="c">!           determine stage and fraction of current season</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">icrop</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">stgsel</span><span class="p">(</span><span class="n">Ncrp</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">,</span><span class="w"> </span><span class="n">Datim</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Nday</span><span class="p">,</span><span class="w"> </span><span class="n">Crpdat</span><span class="p">,</span><span class="w"> </span><span class="n">Crpstg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">seastg</span><span class="p">,</span><span class="w"> </span><span class="n">stgfrc</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">Vcrdfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         monthly crop root depth</span>
+<span class="w">         </span><span class="n">Crdep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">Crdepm</span><span class="p">(</span><span class="n">mon</span><span class="p">),</span><span class="w"> </span><span class="n">Crdepm</span><span class="p">(</span><span class="n">Nxtmon</span><span class="p">),</span><span class="w"> </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">Ndays</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Vcrdfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         seasonal crop root depth</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">icrop</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           not in crop season</span>
+<span class="w">            </span><span class="n">Crdep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="c">!           get crop stage value</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">seastg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             first stage</span>
+<span class="w">            </span><span class="n">Crdep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crprdp</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">seastg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             second stage</span>
+<span class="w">            </span><span class="n">Crdep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crprdp</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">stgfrc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">Crprdp</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Crprdp</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">))</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!             third or fourth stage</span>
+<span class="w">            </span><span class="n">Crdep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crprdp</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">Vawdfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         monthly allowable water depletion</span>
+<span class="w">         </span><span class="n">Irawd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">Irawdm</span><span class="p">(</span><span class="n">mon</span><span class="p">),</span><span class="w"> </span><span class="n">Irawdm</span><span class="p">(</span><span class="n">Nxtmon</span><span class="p">),</span><span class="w"> </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">Ndays</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Vawdfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         seasonal allowable water depletion</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">icrop</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           not in crop season</span>
+<span class="w">            </span><span class="n">Irawd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           get crop stage value</span>
+<span class="w">            </span><span class="n">Irawd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crpawd</span><span class="p">(</span><span class="n">seastg</span><span class="p">,</span><span class="w"> </span><span class="n">icrop</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">icrop</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       no active crop</span>
+<span class="w">      </span><span class="n">Irrdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       must compute crop demand</span>
+
+<span class="w">      </span><span class="c">!       determine deepest soil layer reached by root zone</span>
+<span class="w">      </span><span class="n">cumdep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">lay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">botlay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">Loop_1_2</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">         </span><span class="n">lay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lay</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">cumdep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumdep</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Soild</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Crdep</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">cumdep</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           found bottom layer</span>
+<span class="w">            </span><span class="n">botlay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lay</span>
+<span class="w">            </span><span class="n">botfrc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Crdep</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cumdep</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Soild</span><span class="p">(</span><span class="n">lay</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Soild</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">((</span><span class="n">botlay</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">lay</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">4</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">            IF</span><span class="w"> </span><span class="p">(</span><span class="n">botlay</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!         root zone extends beyond bottom of groundwater zone</span>
+<span class="w">               </span><span class="n">botlay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">               </span><span class="n">botfrc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!       compute root zone water storage capacity and aggregate field capacity</span>
+
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Szonfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!         soil parameters same for all soil layers</span>
+<span class="w">               </span><span class="n">afdcap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Fldcap</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Crdep</span>
+<span class="w">               </span><span class="n">awiltp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Wiltp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Crdep</span>
+<span class="w">               </span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Awc</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Crdep</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">awiltp</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!         soil parameters vary by soil layer</span>
+<span class="w">               </span><span class="n">afdcap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">awiltp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">lay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="n">Loop_2_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">                  </span><span class="n">lay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lay</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">lay</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">botlay</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!             count full layer depth</span>
+<span class="w">                     </span><span class="n">afdcap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">afdcap</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Fdcap</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Soild</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">awiltp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">awiltp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Wiltpt</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Awc</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Soild</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Wiltpt</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!             only count part of layer in root zone</span>
+<span class="w">                     </span><span class="n">afdcap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">afdcap</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">botfrc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Fdcap</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Soild</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">awiltp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">awiltp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">botfrc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Wiltpt</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">botfrc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Awc</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Soild</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">botfrc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Wiltpt</span><span class="p">(</span><span class="n">lay</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">lay</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">botlay</span><span class="p">)</span><span class="w"> </span><span class="k">EXIT </span><span class="n">Loop_2_1</span>
+<span class="w">               </span><span class="k">END DO </span><span class="n">Loop_2_1</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!       compute current root zone water storage</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Hwtfg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!         high water table on - look at elevations</span>
+<span class="w">               </span><span class="n">crdelv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Selv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Crdep</span>
+<span class="w">               </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Surs</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">crdelv</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!           only part of upper and interflow storage available</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!             upper zone (and assume interflow) storage all above gw</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Selv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!               dummy fraction</span>
+<span class="w">                        </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">                     </span><span class="k">ELSE</span>
+<span class="w">                        </span><span class="c">!               compute fraction</span>
+<span class="w">                        </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crdep</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Selv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Gwel</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="w">                     </span><span class="c">!               gw reaches root zone - all available</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">frac</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!             upper zone (and assume interflow) storage fully distributed</span>
+<span class="w">                     </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crdep</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Selv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Uzs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ifws</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!           all of upper and interflow storage available</span>
+<span class="w">                  </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Uzs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ifws</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">crdelv</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!           only part of lower storage available</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!             lower zone storage all above gw</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Selv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!               dummy fraction</span>
+<span class="w">                        </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">                     </span><span class="k">ELSE</span>
+<span class="w">                        </span><span class="c">!               compute fraction</span>
+<span class="w">                        </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crdep</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Selv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Gwel</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="w">                     </span><span class="c">!               gw reaches root zone - all available</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">frac</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!             lower zone storage fully distributed</span>
+<span class="w">                     </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crdep</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Selv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Lzs</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!           all of lower storage available</span>
+<span class="w">                  </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Lzs</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">crdelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!           groundwater reaches root zone</span>
+
+<span class="w">                  </span><span class="c">!           no basic irrigation if groundwater reaches root zone</span>
+<span class="w">                  </span><span class="c">!@@@            SGFLAG= 1</span>
+
+<span class="w">                  </span><span class="c">!           compute water required to reach root zone</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">crdelv</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     </span><span class="n">crgws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ulgws</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Ifws</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Uzs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">crdelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Upgw</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">crdelv</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     </span><span class="n">crgws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Llgws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">crdelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Pcw</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="k">                     </span><span class="n">crgws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">crdelv</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">Pcw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Pgw</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+
+<span class="w">                  </span><span class="c">!           add water to root zone storage</span>
+<span class="w">                  </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Tgws</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">crgws</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="w">               </span><span class="c">!         normal hydrology - use layer depths</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">botlay</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!           surface layer only - assume all surface storage in root zone</span>
+<span class="w">               </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Surs</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">botlay</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!           root zone extends into upper zone</span>
+<span class="w">               </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Surs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">botfrc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">Uzs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ifws</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">botlay</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!           root zone extends into lower zone</span>
+<span class="w">               </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Surs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Uzs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ifws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">botfrc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Lzs</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!           root zone extends into groundwater zone</span>
+<span class="w">               </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Surs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Uzs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ifws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Lzs</span>
+<span class="w">               </span><span class="c">!             entire active groundwater zone within root zone</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">botfrc</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzws</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Agws</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!       adjust for areal fraction</span>
+<span class="w">            </span><span class="n">Rzws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzws</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Arzi</span>
+<span class="w">            </span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Arzi</span>
+<span class="w">            </span><span class="n">awiltp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">awiltp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Arzi</span>
+<span class="w">            </span><span class="n">afdcap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">afdcap</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Arzi</span>
+
+<span class="w">            </span><span class="c">!       compute the minimum water storage above which no irrigation</span>
+<span class="w">            </span><span class="c">!       is needed</span>
+<span class="w">            </span><span class="n">minws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Rzwsc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">awiltp</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Irawd</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">awiltp</span>
+<span class="w">            </span><span class="c">!      write (99,*) 'RZWSC AWILTP AFDCAP ARZI MINWS',</span>
+<span class="w">            </span><span class="c">!     $              RZWSC,AWILTP,AFDCAP,ARZI,MINWS</span>
+
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Surs</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!         no basic irrigation if water standing on surface</span>
+<span class="w">               </span><span class="c">!@@@          SGFLAG= 1</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!       determine basic net irrigation demand</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">sgflag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Rzws</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">minws</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!         no basic irrigation occurs</span>
+<span class="w">               </span><span class="n">nir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!         compute basic net demand</span>
+<span class="w">               </span><span class="n">nir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">afdcap</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Rzws</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="k">            IF</span><span class="w"> </span><span class="p">((</span><span class="n">Hwtfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Iropfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!         check elevation for subsurface irrigation</span>
+<span class="w">               </span><span class="n">subelv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Selv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Crdep</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">subelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!           gw below root zone - add water to make gw rise</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">subelv</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!             entire rise takes place in groundwater region</span>
+<span class="w">                     </span><span class="n">Subdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">subelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Gwel</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">Pcw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Pgw</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">subelv</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!             rise extends into lower region</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!               rise begins in groundwater region</span>
+<span class="w">                        </span><span class="n">Subdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Lelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Gwel</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">Pcw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Pgw</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">subelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Pgw</span>
+<span class="w">                     </span><span class="k">ELSE</span>
+<span class="w">                        </span><span class="c">!               entire rise takes place in lower region</span>
+<span class="w">                        </span><span class="n">Subdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">subelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Gwel</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Pgw</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="w">                     </span><span class="c">!             rise extends into upper region</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!               rise begins in groundwater region</span>
+<span class="w">                     </span><span class="n">Subdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Lelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Gwel</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">Pcw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Pgw</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Uelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Lelv</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Pgw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">subelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="o">*</span><span class="w"> </span><span class="n">Upgw</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Gwel</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!               rise begins in lower region</span>
+<span class="w">                     </span><span class="n">Subdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Uelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Gwel</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Pgw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">subelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Uelv</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Upgw</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!               entire rise takes place in upper region</span>
+<span class="w">                     </span><span class="n">Subdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">subelv</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Gwel</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Upgw</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END IF</span>
+<span class="k">            END IF</span>
+
+<span class="w">            </span><span class="c">!       finally compute gross demand</span>
+<span class="w">            </span><span class="n">Irrdem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nir</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Ireff</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Subdem</span>
+<span class="w">            </span><span class="k">EXIT </span><span class="n">Loop_1_2</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END DO </span><span class="n">Loop_1_2</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!ccc      I0= 0</span>
+<span class="w">   </span><span class="c">!ccc      R1= 4.0*UZSN+ 2.5*LZSN</span>
+<span class="w">   </span><span class="c">!ccc      R2= R1- RZWSC</span>
+<span class="w">   </span><span class="c">!ccc      R3= UZS+ LZS- RZWS</span>
+<span class="w">   </span><span class="c">!ccc      write (99,3000) (DATIM(I),I=1,4),I0,RZWS,RZWSC,MINWS</span>
+<span class="w">   </span><span class="c">!ccc 3000 FORMAT (6X,I4,4I3,3(2X,G12.5))</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">pirawd</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

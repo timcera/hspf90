@@ -1,0 +1,1458 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>gqual &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>gqual
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.4% of total for procedures.">377 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HRCHGQU.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hrchgqu.f90.html'>HRCHGQU.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">gqual</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/gqual.html#src">gqual</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine gqual()
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_crhgq.html'>hspf_scratch_crhgq</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_base.html'>hspf_scratch_base</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~gqual~~UsesGraph Pages: 1 -->
+<svg id="procgqualUsesGraph" width="547pt" height="96pt"
+ viewBox="0.00 0.00 547.00 96.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~gqual~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 92.14)">
+<title>proc~~gqual~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-92.14 542.56,-92.14 542.56,4 -4,4"/>
+<!-- proc~gqual -->
+<g id="proc~~gqual~~UsesGraph_node1" class="node">
+<title>proc~gqual</title>
+<polygon fill="none" stroke="black" points="538.56,-65.52 484.56,-65.52 484.56,-42 538.56,-42 538.56,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="511.56" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50">gqual</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~gqual~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~gqual~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- proc~gqual&#45;&gt;iso_fortran_env -->
+<g id="proc~~gqual~~UsesGraph_edge1" class="edge">
+<title>proc~gqual&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M484.19,-64.81C473.36,-68.79 460.56,-72.78 448.56,-74.76 322.03,-95.61 287.53,-88.4 160.02,-74.76 145.69,-73.23 130.37,-70.45 116.23,-67.41"/>
+<polygon fill="#000000" stroke="#000000" points="117.19,-64.04 106.67,-65.27 115.66,-70.87 117.19,-64.04"/>
+</g>
+<!-- module~hspf_scratch_base -->
+<g id="proc~~gqual~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_base</title>
+<g id="a_proc~~gqual~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_base.html" xlink:title="hspf_scratch_base">
+<polygon fill="#337ab7" stroke="#337ab7" points="284.42,-23.52 182.89,-23.52 182.89,0 284.42,0 284.42,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="233.66" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_base</text>
+</a>
+</g>
+</g>
+<!-- proc~gqual&#45;&gt;module~hspf_scratch_base -->
+<g id="proc~~gqual~~UsesGraph_edge2" class="edge">
+<title>proc~gqual&#45;&gt;module~hspf_scratch_base</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M484.08,-43.3C473.23,-39.41 460.45,-35.32 448.56,-32.76 397.94,-21.85 339.34,-16.6 296.29,-14.08"/>
+<polygon fill="#000000" stroke="#000000" points="296.55,-10.59 286.37,-13.53 296.16,-17.57 296.55,-10.59"/>
+</g>
+<!-- module~hspf_scratch_crhgq -->
+<g id="proc~~gqual~~UsesGraph_node4" class="node">
+<title>module~hspf_scratch_crhgq</title>
+<g id="a_proc~~gqual~~UsesGraph_node4"><a xlink:href="../module/hspf_scratch_crhgq.html" xlink:title="hspf_scratch_crhgq">
+<polygon fill="#337ab7" stroke="#337ab7" points="448.56,-65.52 343.29,-65.52 343.29,-42 448.56,-42 448.56,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="395.92" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_crhgq</text>
+</a>
+</g>
+</g>
+<!-- proc~gqual&#45;&gt;module~hspf_scratch_crhgq -->
+<g id="proc~~gqual~~UsesGraph_edge3" class="edge">
+<title>proc~gqual&#45;&gt;module~hspf_scratch_crhgq</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M484.2,-53.76C476.82,-53.76 468.46,-53.76 459.91,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="460.14,-50.26 450.14,-53.76 460.14,-57.26 460.14,-50.26"/>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;iso_fortran_env -->
+<g id="proc~~gqual~~UsesGraph_edge4" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M183.59,-23.91C162.5,-29.13 137.81,-35.24 116.29,-40.57"/>
+<polygon fill="#000000" stroke="#000000" points="115.69,-37.11 106.82,-42.91 117.37,-43.91 115.69,-37.11"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="proc~~gqual~~UsesGraph_node5" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_proc~~gqual~~UsesGraph_node5"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~gqual~~UsesGraph_edge5" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M182.67,-11.76C167.97,-11.76 151.57,-11.76 135.74,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="135.87,-8.26 125.87,-11.76 135.87,-15.26 135.87,-8.26"/>
+</g>
+<!-- module~hspf_scratch_crhgq_storage -->
+<g id="proc~~gqual~~UsesGraph_node6" class="node">
+<title>module~hspf_scratch_crhgq_storage</title>
+<g id="a_proc~~gqual~~UsesGraph_node6"><a xlink:href="../module/hspf_scratch_crhgq_storage.html" xlink:title="hspf_scratch_crhgq_storage">
+<polygon fill="#337ab7" stroke="#337ab7" points="307.29,-65.52 160.02,-65.52 160.02,-42 307.29,-42 307.29,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="233.66" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_crhgq_storage</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_crhgq&#45;&gt;module~hspf_scratch_crhgq_storage -->
+<g id="proc~~gqual~~UsesGraph_edge6" class="edge">
+<title>module~hspf_scratch_crhgq&#45;&gt;module~hspf_scratch_crhgq_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M342.89,-53.76C335.25,-53.76 327.22,-53.76 319.13,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="319.2,-50.26 309.2,-53.76 319.2,-57.26 319.2,-50.26"/>
+</g>
+<!-- module~hspf_scratch_crhgq_storage&#45;&gt;iso_fortran_env -->
+<g id="proc~~gqual~~UsesGraph_edge7" class="edge">
+<title>module~hspf_scratch_crhgq_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.73,-53.76C145.13,-53.76 130.06,-53.76 116.28,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="116.57,-50.26 106.57,-53.76 116.57,-57.26 116.57,-50.26"/>
+</g>
+<!-- module~hspf_scratch_crhgq_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~gqual~~UsesGraph_edge8" class="edge">
+<title>module~hspf_scratch_crhgq_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M183.59,-41.61C164.77,-36.95 143.07,-31.58 123.32,-26.69"/>
+<polygon fill="#000000" stroke="#000000" points="124.28,-23.32 113.73,-24.32 122.6,-30.12 124.28,-23.32"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+    <em>None</em>
+    <br>
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~gqual~~CallsGraph Pages: 1 -->
+<svg id="procgqualCallsGraph" width="152pt" height="284pt"
+ viewBox="0.00 0.00 152.00 284.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~gqual~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 279.52)">
+<title>proc~~gqual~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-279.52 148,-279.52 148,4 -4,4"/>
+<!-- proc~gqual -->
+<g id="proc~~gqual~~CallsGraph_node1" class="node">
+<title>proc~gqual</title>
+<polygon fill="none" stroke="black" points="54,-149.52 0,-149.52 0,-126 54,-126 54,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50">gqual</text>
+</g>
+<!-- adecay -->
+<g id="proc~~gqual~~CallsGraph_node2" class="node">
+<title>adecay</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">adecay</text>
+</g>
+<!-- proc~gqual&#45;&gt;adecay -->
+<g id="proc~~gqual~~CallsGraph_edge1" class="edge">
+<title>proc~gqual&#45;&gt;adecay</title>
+<path fill="none" stroke="#000000" d="M33.44,-150C42.97,-170.58 64.12,-212.8 90,-242.76 90.34,-243.16 90.69,-243.55 91.05,-243.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-246.33 98.15,-250.67 93.3,-241.25 88.48,-246.33"/>
+</g>
+<!-- adsdes -->
+<g id="proc~~gqual~~CallsGraph_node3" class="node">
+<title>adsdes</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">adsdes</text>
+</g>
+<!-- proc~gqual&#45;&gt;adsdes -->
+<g id="proc~~gqual~~CallsGraph_edge2" class="edge">
+<title>proc~gqual&#45;&gt;adsdes</title>
+<path fill="none" stroke="#000000" d="M39.04,-149.77C51.15,-162.76 71.35,-183.86 90,-200.76 90.61,-201.32 91.24,-201.87 91.87,-202.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-204.85 99.2,-208.63 93.82,-199.5 89.31,-204.85"/>
+</g>
+<!-- advect -->
+<g id="proc~~gqual~~CallsGraph_node4" class="node">
+<title>advect</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">advect</text>
+</g>
+<!-- proc~gqual&#45;&gt;advect -->
+<g id="proc~~gqual~~CallsGraph_edge3" class="edge">
+<title>proc~gqual&#45;&gt;advect</title>
+<path fill="none" stroke="#000000" d="M53.45,-149.91C61.84,-153.91 71.34,-158.44 80.35,-162.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-165.84 89.24,-166.99 81.72,-159.52 78.71,-165.84"/>
+</g>
+<!-- advqal -->
+<g id="proc~~gqual~~CallsGraph_node5" class="node">
+<title>advqal</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">advqal</text>
+</g>
+<!-- proc~gqual&#45;&gt;advqal -->
+<g id="proc~~gqual~~CallsGraph_edge4" class="edge">
+<title>proc~gqual&#45;&gt;advqal</title>
+<path fill="none" stroke="#000000" d="M54.4,-137.76C61.89,-137.76 70.18,-137.76 78.2,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-141.26 88.1,-137.76 78.1,-134.26 78.1,-141.26"/>
+</g>
+<!-- ddecay -->
+<g id="proc~~gqual~~CallsGraph_node6" class="node">
+<title>ddecay</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ddecay</text>
+</g>
+<!-- proc~gqual&#45;&gt;ddecay -->
+<g id="proc~~gqual~~CallsGraph_edge5" class="edge">
+<title>proc~gqual&#45;&gt;ddecay</title>
+<path fill="none" stroke="#000000" d="M53.45,-125.61C61.84,-121.61 71.34,-117.08 80.35,-112.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-116 89.24,-108.53 78.71,-109.68 81.72,-116"/>
+</g>
+<!-- hreqts -->
+<g id="proc~~gqual~~CallsGraph_node7" class="node">
+<title>hreqts</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hreqts</text>
+</g>
+<!-- proc~gqual&#45;&gt;hreqts -->
+<g id="proc~~gqual~~CallsGraph_edge6" class="edge">
+<title>proc~gqual&#45;&gt;hreqts</title>
+<path fill="none" stroke="#000000" d="M39.04,-125.75C51.15,-112.76 71.35,-91.66 90,-74.76 90.61,-74.2 91.24,-73.65 91.87,-73.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-76.02 99.2,-66.89 89.31,-70.67 93.82,-76.02"/>
+</g>
+<!-- oxrea -->
+<g id="proc~~gqual~~CallsGraph_node8" class="node">
+<title>oxrea</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">oxrea</text>
+</g>
+<!-- proc~gqual&#45;&gt;oxrea -->
+<g id="proc~~gqual~~CallsGraph_edge7" class="edge">
+<title>proc~gqual&#45;&gt;oxrea</title>
+<path fill="none" stroke="#000000" d="M33.44,-125.52C42.97,-104.94 64.12,-62.72 90,-32.76 90.34,-32.36 90.69,-31.97 91.05,-31.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-34.27 98.15,-24.85 88.48,-29.19 93.3,-34.27"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">gqual</span>
+<span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">REAL64</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_crhgq</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">addcpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">adpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">adqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">alph</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">avdep</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">avdfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">avvel</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">avvfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">bio</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">biofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">biom</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">biopm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ccfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cfgas</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cforea</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cld</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cldfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cldm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cloud</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">conv</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">datim</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dayfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ddqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">del</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delt60</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delth</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delts</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">depscr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dsqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">emonfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">eovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">erovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">expred</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">exprev</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fact1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gamm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">genpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqacfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqacnm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqaddr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqadep</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqadfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqadwt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqaffp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqafxm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqalfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqecnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqid</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqif1x</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqif2x</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqpm2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gqst</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">htfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hydpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hydrfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">idqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">isqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ivl1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kcld</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">korea</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">litfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lkfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lset</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mxgqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndays</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nexits</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ngqual</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nxtmon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">odqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">osed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">osqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pdqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ph</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phflag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">photpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phval</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phvalm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phvfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phy</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phyfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phym</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phytfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phyto</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">plkfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">precfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pyfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qalfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rchno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rdqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">reak</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">reakt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">reamfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">roc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rocfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rocm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rodqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rosed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rosqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">roxfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">roxpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rrqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rsed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rsqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">safp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sarea</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sdcnc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sdcncm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sdfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sedfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sqdec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">srovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ssed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ssedfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">stcor</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tcginv</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tempfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tempm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tiqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">toqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tosqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">troqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tw</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">twat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">twfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uunits</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">vol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">vols</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wdfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wind</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_base</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pad</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Simulate the behavior of a generalized quality constituent</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     + + + COMMON BLOCKS- SCRTCH, VERSION GQUAL2 + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tssub</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">avdepe</span><span class="p">,</span><span class="w"> </span><span class="n">avdepm</span><span class="p">,</span><span class="w"> </span><span class="n">avvele</span><span class="p">,</span><span class="w"> </span><span class="n">cldl</span><span class="p">,</span><span class="w"> </span><span class="n">expnt</span><span class="p">,</span><span class="w"> </span><span class="n">gqadcn</span><span class="p">,</span><span class="w"> </span><span class="n">gqadfx</span><span class="p">,</span><span class="w"> </span><span class="n">indqal</span><span class="p">,</span><span class="w"> </span><span class="n">kl</span><span class="p">,</span><span class="w"> </span><span class="n">tmpdqal</span><span class="p">,</span><span class="w"> </span><span class="n">tmpsqal1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tmpsqal2</span><span class="p">,</span><span class="w"> </span><span class="n">tmpsqal3</span><span class="p">,</span><span class="w"> </span><span class="n">tmpsqal4</span><span class="p">,</span><span class="w"> </span><span class="n">tmpsqal5</span><span class="p">,</span><span class="w"> </span><span class="n">tmpsqal6</span><span class="p">,</span><span class="w"> </span><span class="n">tw20</span><span class="p">,</span><span class="w"> </span><span class="n">volsp</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">REAL64</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">MXGQAL</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dpdqal</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">18</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fact2</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">fpt</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">idmk</span><span class="p">,</span><span class="w"> </span><span class="n">itobe</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dayval</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">tssub</span><span class="o">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="o">/</span><span class="s2">"RCHRES"</span><span class="p">,</span><span class="w"> </span><span class="s2">"GQUAL "</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">adecay</span><span class="p">,</span><span class="w"> </span><span class="n">adsdes</span><span class="p">,</span><span class="w"> </span><span class="n">advect</span><span class="p">,</span><span class="w"> </span><span class="n">advqal</span><span class="p">,</span><span class="w"> </span><span class="n">copyr</span><span class="p">,</span><span class="w"> </span><span class="n">ddecay</span><span class="p">,</span><span class="w"> </span><span class="n">hreqts</span><span class="p">,</span><span class="w"> </span><span class="n">oxrea</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     single precision version of vol</span>
+<span class="w">   </span><span class="n">volsp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="n">VOl</span><span class="p">,</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">volsp</span><span class="p">))</span>
+
+<span class="w">   </span><span class="c">!     get any time series normally supplied by other active module</span>
+<span class="w">   </span><span class="c">!     sections</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">HYdrfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       read in "hydraulics" time series</span>
+<span class="w">      </span><span class="c">!THJ        AVDEP= PAD(AVDFP + IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AVDEP "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">AVdfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">AVdep</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!       it is obtained directly from section hydr</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">UUnits</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       english to metric</span>
+<span class="w">      </span><span class="n">avdepm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVdep</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.3048</span>
+<span class="w">      </span><span class="n">avdepe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVdep</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       metric to english</span>
+<span class="w">      </span><span class="n">avdepm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVdep</span>
+<span class="w">      </span><span class="n">avdepe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVdep</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.28</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQalfg</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       doing hydrolysis- we need ph data</span>
+
+<span class="w">      </span><span class="c">!       casentry phflag</span>
+<span class="w">      </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">PHflag</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!       case 3</span>
+<span class="w">         </span><span class="c">!         12 user-supplied monthly values</span>
+
+<span class="w">         </span><span class="c">!           interpolate a new value</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">PHval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">PHvalm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">PHvalm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">      </span><span class="k">END SELECT</span>
+
+<span class="w">      </span><span class="c">!       case 1</span>
+<span class="w">      </span><span class="c">!         time series</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PHfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!           use value computed in last time step</span>
+<span class="w">         </span><span class="n">PHval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PH</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!           need an input time series</span>
+<span class="w">         </span><span class="c">!THJ            PHVAL= PAD(PHVFP + IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHVAL "</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHCARB"</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHFLAG"</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">PHvfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">PHflag</span><span class="p">,</span><span class="w"> </span><span class="n">PHval</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!       case 2</span>
+<span class="w">         </span><span class="c">!         user-supplied value, read in by run interpreter</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       endcase</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     get water temp data</span>
+
+<span class="w">   </span><span class="c">!     casentry tempfg</span>
+<span class="w">   </span><span class="mi">100</span><span class="w"> </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">TEmpfg</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!     case 3</span>
+<span class="w">      </span><span class="c">!       12 user-supplied monthly values</span>
+
+<span class="w">      </span><span class="c">!         interpolate a new value</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">TWat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">TEmpm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">TEmpm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">   </span><span class="k">END SELECT</span>
+
+<span class="w">   </span><span class="c">!     case 1</span>
+<span class="w">   </span><span class="c">!       time series</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">HTfg</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!         use value computed by section htrch</span>
+<span class="w">      </span><span class="c">!         input time series required</span>
+<span class="w">      </span><span class="c">!THJ          TW= PAD(TWFP + IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TW    "</span>
+<span class="w">      </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"HTRCH "</span>
+<span class="w">      </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TEMPFG"</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">TWfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">TEmpfg</span><span class="p">,</span><span class="w"> </span><span class="n">TW</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     case 2</span>
+<span class="w">   </span><span class="c">!       user-supplied value, read in by run interpreter</span>
+<span class="w">   </span><span class="n">TWat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span>
+
+<span class="w">   </span><span class="c">!     endcase</span>
+
+<span class="w">   </span><span class="c">!     this number is used to adjust reaction rates for temperature</span>
+<span class="w">   </span><span class="mi">200</span><span class="w"> </span><span class="n">tw20</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TWat</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="mf">0.0</span>
+
+<span class="w">   </span><span class="c">!     tw20 may be required for bed decay of qual even if tw is</span>
+<span class="w">   </span><span class="c">!     undefined (due to vol=0.0)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">TWat</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">tw20</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">   </span><span class="c">!     correct unrealistically high values of tw calculated in htrch</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">TWat</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">5</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">tw20</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">0.0</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQalfg</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       one or more constituents undergo oxidation by free radical</span>
+<span class="w">      </span><span class="c">!       processes</span>
+
+<span class="w">      </span><span class="c">!       casentry roxfg</span>
+<span class="w">      </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">ROxfg</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!       case 3</span>
+<span class="w">         </span><span class="c">!         12 user-supplied values</span>
+
+<span class="w">         </span><span class="c">!           interpolate a new value</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">ROc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">ROcm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">ROcm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">      </span><span class="k">END SELECT</span>
+
+<span class="w">      </span><span class="c">!       case 1</span>
+<span class="w">      </span><span class="c">!         time series</span>
+<span class="w">      </span><span class="c">!THJ          ROC= PAD(ROCFP + IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ROC   "</span>
+<span class="w">      </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ROXFG "</span>
+
+<span class="w">      </span><span class="c">!       case 2</span>
+<span class="w">      </span><span class="c">!         user-supplied value, read in by the run interpreter</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">ROcfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">ROxfg</span><span class="p">,</span><span class="w"> </span><span class="n">ROc</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       endcase</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   </span><span class="mi">300</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQalfg</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       one or more constituents undergoes photolysis decay</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LItfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         we need the next set of light data</span>
+<span class="w">         </span><span class="n">LSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LSet</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LSet</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="n">LSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">EMonfg</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">LItfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="c">!         this is the last time step in the present month- check if</span>
+<span class="w">         </span><span class="c">!         we will start a new season on next time step</span>
+
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">NXtmon</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="o">/=</span><span class="n">MOn</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">LItfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">LItfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       casentry sdfg</span>
+<span class="w">      </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">SDfg</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">350</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!       case 3</span>
+<span class="w">         </span><span class="c">!         12 user-supplied values</span>
+
+<span class="w">         </span><span class="c">!           interpolate a new value</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">SDcnc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">SDcncm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">SDcncm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">350</span>
+<span class="w">      </span><span class="k">END SELECT</span>
+
+<span class="w">      </span><span class="c">!       case 1</span>
+<span class="w">      </span><span class="c">!         use time series for sediment conc</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SEdfg</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!           use value computed in section sedtrn</span>
+<span class="w">         </span><span class="n">SDcnc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SSed</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!           read from the scratch pad</span>
+<span class="w">         </span><span class="c">!THJ            SSED(4)= PAD(SSEDFP(4) + IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SSED  "</span>
+<span class="w">         </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SEDTRN"</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SDFG  "</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">SSedfp</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">SDfg</span><span class="p">,</span><span class="w"> </span><span class="n">SSed</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="w">         </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">SDcnc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SSed</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!       case 2</span>
+<span class="w">         </span><span class="c">!         user-supplied value, read by run interpreter</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       endcase</span>
+
+<span class="w">      </span><span class="c">!       casentry phytfg</span>
+<span class="w">      </span><span class="mi">350</span><span class="w"> </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">PHytfg</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!       case 3</span>
+<span class="w">         </span><span class="c">!         12 user-supplied values</span>
+
+<span class="w">         </span><span class="c">!           interpolate a new value</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">PHy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">PHym</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">PHym</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">      </span><span class="k">END SELECT</span>
+
+<span class="w">      </span><span class="c">!       case 1</span>
+<span class="w">      </span><span class="c">!         use time series for phyto</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PLkfg</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!THJ            PHYTO= PAD(PYFP + IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHYTO "</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PLANK "</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHYTFG"</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">PYfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">PHytfg</span><span class="p">,</span><span class="w"> </span><span class="n">PHyto</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">PHyfg</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             use last simulated value</span>
+<span class="w">         </span><span class="c">!             read from scratch pad</span>
+<span class="w">         </span><span class="c">!THJ              PHYTO= PAD(PYFP + IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHYTO "</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHYTFG"</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">PYfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">PHytfg</span><span class="p">,</span><span class="w"> </span><span class="n">PHyto</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      </span><span class="n">PHy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PHyto</span>
+
+<span class="w">      </span><span class="c">!       case 2</span>
+<span class="w">      </span><span class="c">!         single user-supplied value, read by run interpreter</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PHy</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">PHy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">      </span><span class="c">!       endcase</span>
+
+<span class="w">      </span><span class="c">!       casentry cldfg</span>
+<span class="w">      </span><span class="mi">400</span><span class="w"> </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">CLdfg</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">450</span>
+<span class="w">      </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!       case 3</span>
+<span class="w">         </span><span class="c">!         12 user-supplied values</span>
+
+<span class="w">         </span><span class="c">!           interpolate a new value</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">CLd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">CLdm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">CLdm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">450</span>
+<span class="w">      </span><span class="k">END SELECT</span>
+
+<span class="w">      </span><span class="c">!       case 1</span>
+<span class="w">      </span><span class="c">!         use time series</span>
+<span class="w">      </span><span class="c">!THJ          CLOUD= PAD(CCFP + IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CLOUD "</span>
+<span class="w">      </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CLDFG "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">CCfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">CLdfg</span><span class="p">,</span><span class="w"> </span><span class="n">CLoud</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       case 2</span>
+<span class="w">      </span><span class="c">!         single user-supplied value, read by run interpreter</span>
+<span class="w">      </span><span class="n">CLd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLoud</span>
+
+<span class="w">      </span><span class="c">!       endcase</span>
+
+<span class="w">      </span><span class="mi">450</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">avdepe</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.17</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         depth of water in rchres is greater than two inches -</span>
+<span class="w">         </span><span class="c">!         consider photolysis; this criteria will also be applied</span>
+<span class="w">         </span><span class="c">!         to other decay processes</span>
+
+<span class="w">         </span><span class="k">DO </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span>
+
+<span class="w">            </span><span class="c">!           evaluate the light extinction exponent- 2.76*klamda*d</span>
+<span class="w">            </span><span class="n">kl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALph</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">GAmm</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SDcnc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">DEl</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PHy</span>
+<span class="w">            </span><span class="n">expnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.76</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">avdepm</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="mf">0.0</span>
+
+<span class="w">            </span><span class="c">!           evaluate the cloud factor</span>
+<span class="w">            </span><span class="n">cldl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="mf">0.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">CLd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">KCld</span><span class="p">(</span><span class="n">l</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0</span>
+
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">expnt</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">expnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">expnt</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">expnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="mf">0.0</span>
+<span class="w">            </span><span class="c">!           evaluate the precalculated factors fact2</span>
+<span class="w">            </span><span class="n">fact2</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cldl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIt</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">LSet</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="o">-</span><span class="n">expnt</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">expnt</span>
+
+<span class="w">         </span><span class="k">END DO</span>
+
+<span class="w">         </span><span class="c">!         depth of water in rchres is less than two inches -</span>
+<span class="w">         </span><span class="c">!         photolysis is not considered</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQalfg</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       prepare to simulate volatilization by finding the oxygen</span>
+<span class="w">      </span><span class="c">!       reaeration coefficient</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LKfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         get wind movement</span>
+<span class="w">         </span><span class="c">!BRB      WIND= PAD(WDFP + IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"WIND  "</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"LKFG  "</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">WDfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">LKfg</span><span class="p">,</span><span class="w"> </span><span class="n">WInd</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">HYdrfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!THJ            AVDEP= PAD(AVDFP + IVL1)</span>
+<span class="w">            </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">            </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AVDEP "</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"HYDR  "</span>
+<span class="w">            </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"LKFG  "</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">AVdfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">LKfg</span><span class="p">,</span><span class="w"> </span><span class="n">AVdep</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="w">         </span><span class="c">!         water body is not a lake</span>
+
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">HYdrfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">REamfg</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!THJ              AVDEP= PAD(AVDFP + IVL1)</span>
+<span class="w">            </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">            </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AVDEP "</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"HYDR  "</span>
+<span class="w">            </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"REAMFG"</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">AVdfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">REamfg</span><span class="p">,</span><span class="w"> </span><span class="n">AVdep</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="w">         </span><span class="c">!THJ            AVVEL= PAD(AVVFP + IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AVVEL "</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"HYDR  "</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"LKFG  "</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">AVvfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">LKfg</span><span class="p">,</span><span class="w"> </span><span class="n">AVvel</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">UUnits</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">avdepe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVdep</span>
+<span class="w">         </span><span class="n">avvele</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVvel</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">avdepe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVdep</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.28</span>
+<span class="w">         </span><span class="n">avvele</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVvel</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.28</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!         rchres depth is sufficient to consider volatilization</span>
+
+<span class="w">      </span><span class="c">!         compute oxygen reaeration rate-korea</span>
+
+<span class="w">      </span><span class="c">!         rchres depth is not sufficient to consider volatilization</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">avdepe</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.17</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">oxrea</span><span class="p">(</span><span class="n">LKfg</span><span class="p">,</span><span class="w"> </span><span class="n">WInd</span><span class="p">,</span><span class="w"> </span><span class="n">CForea</span><span class="p">,</span><span class="w"> </span><span class="n">avvele</span><span class="p">,</span><span class="w"> </span><span class="n">avdepe</span><span class="p">,</span><span class="w"> </span><span class="n">TCginv</span><span class="p">,</span><span class="w"> </span><span class="n">REamfg</span><span class="p">,</span><span class="w"> </span><span class="n">REak</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">REakt</span><span class="p">,</span><span class="w"> </span><span class="n">EXpred</span><span class="p">,</span><span class="w"> </span><span class="n">EXprev</span><span class="p">,</span><span class="w"> </span><span class="nb">LEn</span><span class="p">,</span><span class="w"> </span><span class="n">DElth</span><span class="p">,</span><span class="w"> </span><span class="n">TWat</span><span class="p">,</span><span class="w"> </span><span class="n">DElts</span><span class="p">,</span><span class="w"> </span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">UUnits</span><span class="p">,</span><span class="w"> </span><span class="n">KOrea</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">PRecfp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       precipitation is input</span>
+<span class="w">      </span><span class="n">PRec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">PRecfp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       no precipitation</span>
+<span class="w">      </span><span class="n">PRec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">HYdrfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       section hydr is inactive, so sarea must be on the pad</span>
+<span class="w">      </span><span class="c">!THJ        SAREA= PAD(SAFP+IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SAREA "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">SAfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">SArea</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     main loop-simulate each quality constituent</span>
+
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NGqual</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">avdepe</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">STcor</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         water level is low and using option, save conc for later</span>
+<span class="w">         </span><span class="n">tmpdqal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">tmpsqal1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">tmpsqal2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">tmpsqal3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">tmpsqal4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">tmpsqal5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">tmpsqal6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       get data on inflow of dissolved material</span>
+<span class="w">      </span><span class="n">fpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GQif1x</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">fpt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">fpt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!         convert to internal "concentration" units</span>
+<span class="w">         </span><span class="n">IDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">COnv</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">IDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       compute atmospheric deposition influx</span>
+<span class="w">      </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="c">!       dry deposition</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQadfg</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!THJ          GQADDR(I)= SAREA*CONV(I)*PAD(GQAFFP(I)+IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"GQADFX"</span>
+<span class="w">         </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"GQADFG"</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">GQaffp</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">GQadfg</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">gqadfx</span><span class="p">)</span>
+<span class="w">         </span><span class="n">GQaddr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SArea</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">COnv</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">gqadfx</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQadfg</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">GQaddr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SArea</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">COnv</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">GQafxm</span><span class="p">(</span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">GQafxm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">GQaddr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="w">      </span><span class="c">!       wet deposition</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQadfg</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!THJ          GQADWT(I)= PREC*SAREA*PAD(GQACFP(I)+IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"GQADCN"</span>
+<span class="w">         </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"GQADFG"</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">GQacfp</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">GQadfg</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">gqadcn</span><span class="p">)</span>
+<span class="w">         </span><span class="n">GQadwt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SArea</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">gqadcn</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQadfg</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">GQadwt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SArea</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">GQacnm</span><span class="p">(</span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">GQacnm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">GQadwt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      </span><span class="n">GQadep</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GQaddr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">GQadwt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+<span class="w">      </span><span class="n">indqal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">GQadep</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       simulate advection of dissolved material</span>
+
+<span class="w">      </span><span class="n">dpdqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">advect</span><span class="p">(</span><span class="n">indqal</span><span class="p">,</span><span class="w"> </span><span class="n">VOls</span><span class="p">,</span><span class="w"> </span><span class="n">SRovol</span><span class="p">,</span><span class="w"> </span><span class="n">VOl</span><span class="p">,</span><span class="w"> </span><span class="n">ERovol</span><span class="p">,</span><span class="w"> </span><span class="n">SOvol</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">EOvol</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">NExits</span><span class="p">,</span><span class="w"> </span><span class="n">dpdqal</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">ROdqal</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ODqal</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">))</span>
+
+<span class="w">      </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="n">dpdqal</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span>
+
+<span class="w">      </span><span class="c">!       get biomass input, if required (for degradation)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">QAlfg</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="w">         </span><span class="c">!         casentry gqpm2(7,i)</span>
+<span class="w">         </span><span class="n">idmk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GQpm2</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">idmk</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">            </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">500</span>
+<span class="w">         </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">            </span><span class="c">!         case 3</span>
+<span class="w">            </span><span class="c">!           12 user-supplied values</span>
+
+<span class="w">            </span><span class="c">!             interpolate a new value</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">BIo</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">BIom</span><span class="p">(</span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">BIom</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">            </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">500</span>
+<span class="w">         </span><span class="k">END SELECT</span>
+<span class="w">         </span><span class="c">!         specifies source of biomass data</span>
+
+<span class="w">         </span><span class="c">!         case 1</span>
+<span class="w">         </span><span class="c">!           input time series-read from scratch pad</span>
+<span class="w">         </span><span class="c">!THJ            BIO(I)= PAD(BIOFP(I) + IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"BIO   "</span>
+<span class="w">         </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"GQPM27"</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">BIofp</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">idmk</span><span class="p">,</span><span class="w"> </span><span class="n">BIo</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+
+<span class="w">         </span><span class="c">!         case 2</span>
+<span class="w">         </span><span class="c">!           single user-supplied value-read by run interpreter</span>
+<span class="w">         </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="c">!         endcase</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      </span><span class="mi">500</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">avdepe</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.17</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         simulate decay of dissolved material</span>
+
+<span class="w">         </span><span class="k">CALL </span><span class="n">ddecay</span><span class="p">(</span><span class="n">QAlfg</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">tw20</span><span class="p">,</span><span class="w"> </span><span class="n">HYdpm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">PHval</span><span class="p">,</span><span class="w"> </span><span class="n">ROxpm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ROc</span><span class="p">,</span><span class="w"> </span><span class="n">fact2</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">FAct1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">PHotpm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">KOrea</span><span class="p">,</span><span class="w"> </span><span class="n">CFgas</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">BIopm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">BIo</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">GEnpm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">volsp</span><span class="p">,</span><span class="w"> </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">HR</span><span class="p">,</span><span class="w"> </span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="n">DDqal</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">))</span>
+
+<span class="w">         </span><span class="n">PDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">         </span><span class="k">DO </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span>
+
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQpm2</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             this compound is a "daughter"-compute the contribution</span>
+<span class="w">               </span><span class="c">!             to it from its "parent(s)"</span>
+
+<span class="w">               </span><span class="n">itobe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">DO </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">itobe</span>
+<span class="w">                  </span><span class="n">PDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">DDqal</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END DO</span>
+<span class="k">            END IF</span>
+
+<span class="k">         END DO</span>
+
+<span class="w">         </span><span class="c">!         update the concentration to account for decay and for input</span>
+<span class="w">         </span><span class="c">!         from decay of "parents"- units are conc/l</span>
+<span class="w">         </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">PDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">DDqal</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">volsp</span>
+
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         rchres depth is less than two inches - dissolved decay</span>
+<span class="w">         </span><span class="c">!         is not considered</span>
+<span class="w">         </span><span class="k">DO </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">            </span><span class="n">DDqal</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">END DO</span>
+<span class="k">         </span><span class="n">PDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">QAlfg</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         this constituent is associated with sediment</span>
+
+<span class="w">         </span><span class="c">!         zero the accumulators</span>
+<span class="w">         </span><span class="n">ISqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">DSqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">ROsqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">NExits</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            DO </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NExits</span>
+<span class="w">               </span><span class="n">TOsqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">         END IF</span>
+
+<span class="w">         </span><span class="c">!         repeat for each sediment size fraction</span>
+<span class="w">         </span><span class="k">DO </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">            </span><span class="c">!           get data on inflow of sediment-associated material</span>
+<span class="w">            </span><span class="n">fpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GQif2x</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">fpt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">ISqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">fpt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">COnv</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="k">               </span><span class="n">ISqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!           advect this material, including calculation of deposition</span>
+<span class="w">            </span><span class="c">!           and scour</span>
+
+<span class="w">            </span><span class="k">CALL </span><span class="n">advqal</span><span class="p">(</span><span class="n">ISqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">RSed</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">RSed</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">DEpscr</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">ROsed</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">OSed</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">NExits</span><span class="p">,&amp;</span>
+<span class="w">                  </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">GQid</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">GQecnt</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">DSqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ROsqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">OSqal</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="p">))</span>
+
+<span class="w">            </span><span class="n">ISqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ISqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ISqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="n">DSqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DSqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">DSqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="n">ROsqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ROsqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ROsqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">NExits</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               DO </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NExits</span>
+<span class="w">                  </span><span class="n">TOsqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TOsqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">OSqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END DO</span>
+<span class="k">            END IF</span>
+
+<span class="k">         END DO</span>
+
+<span class="k">         </span><span class="n">TIqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ISqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">TRoqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ROdqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ROsqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">NExits</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            DO </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NExits</span>
+<span class="w">               </span><span class="n">TOqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ODqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TOsqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">         END IF</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">avdepe</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.17</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           simulate decay on suspended sediment</span>
+
+<span class="w">            </span><span class="k">CALL </span><span class="n">adecay</span><span class="p">(</span><span class="n">ADdcpm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">tw20</span><span class="p">,</span><span class="w"> </span><span class="n">RSed</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">SQal</span><span class="p">((</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">SQdec</span><span class="p">((</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">))</span>
+
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           rchres depth is less than two inches - decay of qual</span>
+<span class="w">            </span><span class="c">!           associated with suspended sediment is not considered</span>
+<span class="w">            </span><span class="k">DO </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">               </span><span class="n">SQdec</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">         END IF</span>
+
+<span class="w">         </span><span class="c">!         simulate decay on bed sediment</span>
+
+<span class="w">         </span><span class="k">CALL </span><span class="n">adecay</span><span class="p">(</span><span class="n">ADdcpm</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">tw20</span><span class="p">,</span><span class="w"> </span><span class="n">RSed</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">SQal</span><span class="p">((</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">SQdec</span><span class="p">((</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">))</span>
+
+<span class="w">         </span><span class="c">!         get total decay</span>
+<span class="w">         </span><span class="n">SQdec</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">DO </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">            </span><span class="n">SQdec</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQdec</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SQdec</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END DO</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">avdepe</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.17</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           simulate exchange due to adsorption and desorption</span>
+
+<span class="w">            </span><span class="k">CALL </span><span class="n">adsdes</span><span class="p">(</span><span class="n">volsp</span><span class="p">,</span><span class="w"> </span><span class="n">RSed</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">ADpm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">tw20</span><span class="p">,</span><span class="w"> </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ADqal</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">))</span>
+
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           rchres depth is less than two inches - adsorption and</span>
+<span class="w">            </span><span class="c">!           desorption of qual is not considered</span>
+<span class="w">            </span><span class="k">DO </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">               </span><span class="n">ADqal</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">         END IF</span>
+
+<span class="w">         </span><span class="c">!         find total quantity of material on various forms of sediment</span>
+<span class="w">         </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">         </span><span class="k">DO </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">            </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">RSed</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+<span class="w">            </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SQal</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">RSed</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="w">            </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END DO</span>
+
+<span class="k">      ELSE</span>
+<span class="w">         </span><span class="c">!         qual constituent not associated with sediment-total just</span>
+<span class="w">         </span><span class="c">!         above should have been set to zero by run interpreter</span>
+<span class="w">         </span><span class="n">TIqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="n">TRoqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ROdqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">NExits</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            DO </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NExits</span>
+<span class="w">               </span><span class="n">TOqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ODqal</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">         END IF</span>
+<span class="k">      END IF</span>
+
+<span class="w">      </span><span class="c">!       find total quantity of qual in rchres</span>
+<span class="w">      </span><span class="n">RDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">volsp</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">QAlfg</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">RRqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">RSqal</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">RRqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RDqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      </span><span class="n">GQst</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RRqal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GQfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">avdepe</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">STcor</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         water level is low and using option</span>
+<span class="w">         </span><span class="c">!         use previous concentration</span>
+<span class="w">         </span><span class="n">DQal</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpdqal</span>
+<span class="w">         </span><span class="n">SQal</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpsqal1</span>
+<span class="w">         </span><span class="n">SQal</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpsqal2</span>
+<span class="w">         </span><span class="n">SQal</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpsqal3</span>
+<span class="w">         </span><span class="n">SQal</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpsqal4</span>
+<span class="w">         </span><span class="n">SQal</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpsqal5</span>
+<span class="w">         </span><span class="n">SQal</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpsqal6</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">   END DO</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">gqual</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,3432 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hspf_scratch_crhht_storage &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hspf_scratch_crhht_storage
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.6% of total for modules and submodules.">21 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/SCRATCH_CRHHT.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/scratch_crhht.f90.html'>SCRATCH_CRHHT.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hspf_scratch_crhht_storage</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#common-0"
+         aria-expanded="false" aria-controls="common-0">
+         <h4 class="card-header bg-primary text-white">Common Blocks</h4>
+      </a>
+      <div id="common-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#common-hspf_scratch_internal~40">hspf_scratch_internal</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-scratch_storage_words~40">scratch_storage_words</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_hydrfg">s_crhht_hydrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_adfg">s_crhht_adfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_consfg">s_crhht_consfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htfg">s_crhht_htfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_sedfg">s_crhht_sedfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_gqfg">s_crhht_gqfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_oxfg">s_crhht_oxfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_nutfg">s_crhht_nutfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_plkfg">s_crhht_plkfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_phfg">s_crhht_phfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_acidfg">s_crhht_acidfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dumz">s_crhht_dumz</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_pflag">s_crhht_pflag</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_bflag">s_crhht_bflag</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dumy">s_crhht_dumy</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_pivl">s_crhht_pivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_bivl">s_crhht_bivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_pyrend">s_crhht_pyrend</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_byrend">s_crhht_byrend</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_rchpfg">s_crhht_rchpfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_rchbfg">s_crhht_rchbfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_uunits">s_crhht_uunits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_iunits">s_crhht_iunits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_ounits">s_crhht_ounits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_punit">s_crhht_punit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_bunit">s_crhht_bunit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_messu">s_crhht_messu</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_msgfl">s_crhht_msgfl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_rchno">s_crhht_rchno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_rchid">s_crhht_rchid</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_nday">s_crhht_nday</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_ndays">s_crhht_ndays</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_lkfg">s_crhht_lkfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_nexits">s_crhht_nexits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_hrfg">s_crhht_hrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dayfg">s_crhht_dayfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_stfg">s_crhht_stfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_edayfg">s_crhht_edayfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_emonfg">s_crhht_emonfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_epyrfg">s_crhht_epyrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_ebyrfg">s_crhht_ebyrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_yr">s_crhht_yr</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_mon">s_crhht_mon</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_day">s_crhht_day</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_hr">s_crhht_hr</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_min">s_crhht_min</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_ivl">s_crhht_ivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_ivl1">s_crhht_ivl1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_pivlno">s_crhht_pivlno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_bivlno">s_crhht_bivlno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_nxtmon">s_crhht_nxtmon</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_spafp">s_crhht_spafp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_spaknd">s_crhht_spaknd</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_spivl">s_crhht_spivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_spopno">s_crhht_spopno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_spout">s_crhht_spout</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_spnund">s_crhht_spnund</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dumgen">s_crhht_dumgen</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_precfp">s_crhht_precfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_volfp">s_crhht_volfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_avdfp">s_crhht_avdfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_ihtfp">s_crhht_ihtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_rchtfp">s_crhht_rchtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_solfp">s_crhht_solfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_ccfp">s_crhht_ccfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dewfp">s_crhht_dewfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_gatfp">s_crhht_gatfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_wdfp">s_crhht_wdfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dsolfp">s_crhht_dsolfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_bedflg">s_crhht_bedflg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_tgflg">s_crhht_tgflg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_tstop">s_crhht_tstop</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_shadfg">s_crhht_shadfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_tgrndx">s_crhht_tgrndx</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htwcnt">s_crhht_htwcnt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_twfp">s_crhht_twfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_airtfp">s_crhht_airtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_shdfp">s_crhht_shdfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_athtfp">s_crhht_athtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_rohtfp">s_crhht_rohtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_ohtfp">s_crhht_ohtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htcf4x">s_crhht_htcf4x</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_delt">s_crhht_delt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_delt60">s_crhht_delt60</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_delts">s_crhht_delts</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_prec">s_crhht_prec</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_avdep">s_crhht_avdep</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_srovol">s_crhht_srovol</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_erovol">s_crhht_erovol</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_sovol">s_crhht_sovol</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_eovol">s_crhht_eovol</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htif">s_crhht_htif</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_solrad">s_crhht_solrad</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_cloud">s_crhht_cloud</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dewtmp">s_crhht_dewtmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_gatmp">s_crhht_gatmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_wind">s_crhht_wind</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dsolar">s_crhht_dsolar</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_elev">s_crhht_elev</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_eldat">s_crhht_eldat</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_cfsaex">s_crhht_cfsaex</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_katrad">s_crhht_katrad</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_kcond">s_crhht_kcond</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_kevap">s_crhht_kevap</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_lapse">s_crhht_lapse</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_cfpres">s_crhht_cfpres</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_muddep">s_crhht_muddep</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_kmud">s_crhht_kmud</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_kgrnd">s_crhht_kgrnd</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_tgrndm">s_crhht_tgrndm</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_delh">s_crhht_delh</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_tgrnd">s_crhht_tgrnd</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_deltt">s_crhht_deltt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_tmud">s_crhht_tmud</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_tmuddt">s_crhht_tmuddt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_tw">s_crhht_tw</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_airtmp">s_crhht_airtmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_shdfac">s_crhht_shdfac</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htcf2">s_crhht_htcf2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htcf3">s_crhht_htcf3</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htcf4">s_crhht_htcf4</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_vol">s_crhht_vol</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_vols">s_crhht_vols</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htst">s_crhht_htst</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dum1">s_crhht_dum1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dum2">s_crhht_dum2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dum3">s_crhht_dum3</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dum4">s_crhht_dum4</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dum5">s_crhht_dum5</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dum6">s_crhht_dum6</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dum7">s_crhht_dum7</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dum8">s_crhht_dum8</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_dumrch">s_crhht_dumrch</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_asvec">s_crhht_asvec</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_unit">s_crhht_unit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_timfg">s_crhht_timfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_datim">s_crhht_datim</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_iheat">s_crhht_iheat</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htpm">s_crhht_htpm</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htst2">s_crhht_htst2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_htexch">s_crhht_htexch</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_roheat">s_crhht_roheat</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_oheat">s_crhht_oheat</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_qtotal">s_crhht_qtotal</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_qsolar">s_crhht_qsolar</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_qlongw">s_crhht_qlongw</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_qevap">s_crhht_qevap</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_qcon">s_crhht_qcon</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_qprec">s_crhht_qprec</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_qbed">s_crhht_qbed</a>
+            <a class="list-group-item" href="../module/hspf_scratch_crhht_storage.html#variable-s_crhht_rheat">s_crhht_rheat</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='hspf_scratch_constants.html'>hspf_scratch_constants</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_scratch_crhht_storage~~UsesGraph Pages: 1 -->
+<svg id="modulehspf_scratch_crhht_storageUsesGraph" width="312pt" height="74pt"
+ viewBox="0.00 0.00 312.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_scratch_crhht_storage~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>module~~hspf_scratch_crhht_storage~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 308.29,-69.52 308.29,4 -4,4"/>
+<!-- module~hspf_scratch_crhht_storage -->
+<g id="module~~hspf_scratch_crhht_storage~~UsesGraph_node1" class="node">
+<title>module~hspf_scratch_crhht_storage</title>
+<polygon fill="none" stroke="black" points="304.29,-44.52 160.02,-44.52 160.02,-21 304.29,-21 304.29,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.16" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_scratch_crhht_storage</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~hspf_scratch_crhht_storage~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_crhht_storage&#45;&gt;iso_fortran_env -->
+<g id="module~~hspf_scratch_crhht_storage~~UsesGraph_edge1" class="edge">
+<title>module~hspf_scratch_crhht_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.85,-41.67C145.3,-43.48 130.23,-45.36 116.44,-47.09"/>
+<polygon fill="#000000" stroke="#000000" points="116.19,-43.59 106.7,-48.3 117.05,-50.54 116.19,-43.59"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="module~~hspf_scratch_crhht_storage~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_crhht_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="module~~hspf_scratch_crhht_storage~~UsesGraph_edge2" class="edge">
+<title>module~hspf_scratch_crhht_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.85,-23.85C151.82,-22.85 143.63,-21.83 135.58,-20.82"/>
+<polygon fill="#000000" stroke="#000000" points="136.19,-17.37 125.83,-19.61 135.32,-24.32 136.19,-17.37"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_scratch_crhht_storage~~UsedByGraph Pages: 1 -->
+<svg id="modulehspf_scratch_crhht_storageUsedByGraph" width="381pt" height="284pt"
+ viewBox="0.00 0.00 381.00 284.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 279.52)">
+<title>module~~hspf_scratch_crhht_storage~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-279.52 376.54,-279.52 376.54,4 -4,4"/>
+<!-- module~hspf_scratch_crhht_storage -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node1" class="node">
+<title>module~hspf_scratch_crhht_storage</title>
+<polygon fill="none" stroke="black" points="144.27,-149.52 0,-149.52 0,-126 144.27,-126 144.27,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="72.14" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_scratch_crhht_storage</text>
+</g>
+<!-- module~hspf_scratch_crhht -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node2" class="node">
+<title>module~hspf_scratch_crhht</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsedByGraph_node2"><a xlink:href="../module/hspf_scratch_crhht.html" xlink:title="hspf_scratch_crhht">
+<polygon fill="#337ab7" stroke="#337ab7" points="282.54,-149.52 180.27,-149.52 180.27,-126 282.54,-126 282.54,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="231.41" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_crhht</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_crhht&#45;&gt;module~hspf_scratch_crhht_storage -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_edge1" class="edge">
+<title>module~hspf_scratch_crhht&#45;&gt;module~hspf_scratch_crhht_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.78,-137.76C172.15,-137.76 164.12,-137.76 156.02,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="156.09,-134.26 146.09,-137.76 156.09,-141.26 156.09,-134.26"/>
+</g>
+<!-- proc~htacc -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node3" class="node">
+<title>proc~htacc</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsedByGraph_node3"><a xlink:href="../proc/htacc.html" xlink:title="htacc">
+<polygon fill="#d9534f" stroke="#d9534f" points="372.54,-275.52 318.54,-275.52 318.54,-252 372.54,-252 372.54,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="345.54" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">htacc</text>
+</a>
+</g>
+</g>
+<!-- proc~htacc&#45;&gt;module~hspf_scratch_crhht -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_edge2" class="edge">
+<title>proc~htacc&#45;&gt;module~hspf_scratch_crhht</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M328.42,-251.6C325.05,-248.82 321.59,-245.78 318.54,-242.76 291.4,-215.83 264.08,-180.88 247.7,-158.88"/>
+<polygon fill="#000000" stroke="#000000" points="250.63,-156.96 241.88,-150.98 244.99,-161.11 250.63,-156.96"/>
+</g>
+<!-- proc~htprt -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node4" class="node">
+<title>proc~htprt</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsedByGraph_node4"><a xlink:href="../proc/htprt.html" xlink:title="htprt">
+<polygon fill="#d9534f" stroke="#d9534f" points="372.54,-233.52 318.54,-233.52 318.54,-210 372.54,-210 372.54,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="345.54" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">htprt</text>
+</a>
+</g>
+</g>
+<!-- proc~htprt&#45;&gt;module~hspf_scratch_crhht -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_edge3" class="edge">
+<title>proc~htprt&#45;&gt;module~hspf_scratch_crhht</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M328.47,-209.72C309.9,-195.81 279.12,-172.76 257.41,-156.49"/>
+<polygon fill="#000000" stroke="#000000" points="259.75,-153.87 249.65,-150.68 255.56,-159.48 259.75,-153.87"/>
+</g>
+<!-- proc~htrb -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node5" class="node">
+<title>proc~htrb</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsedByGraph_node5"><a xlink:href="../proc/htrb.html" xlink:title="htrb">
+<polygon fill="#d9534f" stroke="#d9534f" points="372.54,-191.52 318.54,-191.52 318.54,-168 372.54,-168 372.54,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="345.54" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">htrb</text>
+</a>
+</g>
+</g>
+<!-- proc~htrb&#45;&gt;module~hspf_scratch_crhht -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_edge4" class="edge">
+<title>proc~htrb&#45;&gt;module~hspf_scratch_crhht</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M318.25,-169.91C305.56,-165.16 290,-159.33 275.63,-153.95"/>
+<polygon fill="#000000" stroke="#000000" points="276.96,-150.71 266.36,-150.48 274.5,-157.26 276.96,-150.71"/>
+</g>
+<!-- proc~htrch -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node6" class="node">
+<title>proc~htrch</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsedByGraph_node6"><a xlink:href="../proc/htrch.html" xlink:title="htrch">
+<polygon fill="#d9534f" stroke="#d9534f" points="372.54,-149.52 318.54,-149.52 318.54,-126 372.54,-126 372.54,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="345.54" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">htrch</text>
+</a>
+</g>
+</g>
+<!-- proc~htrch&#45;&gt;module~hspf_scratch_crhht -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_edge5" class="edge">
+<title>proc~htrch&#45;&gt;module~hspf_scratch_crhht</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M318.25,-137.76C310.87,-137.76 302.52,-137.76 293.99,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="294.27,-134.26 284.27,-137.76 294.27,-141.26 294.27,-134.26"/>
+</g>
+<!-- proc~htrp -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node7" class="node">
+<title>proc~htrp</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsedByGraph_node7"><a xlink:href="../proc/htrp.html" xlink:title="htrp">
+<polygon fill="#d9534f" stroke="#d9534f" points="372.54,-107.52 318.54,-107.52 318.54,-84 372.54,-84 372.54,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="345.54" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">htrp</text>
+</a>
+</g>
+</g>
+<!-- proc~htrp&#45;&gt;module~hspf_scratch_crhht -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_edge6" class="edge">
+<title>proc~htrp&#45;&gt;module~hspf_scratch_crhht</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M318.25,-105.61C305.56,-110.36 290,-116.19 275.63,-121.57"/>
+<polygon fill="#000000" stroke="#000000" points="274.5,-118.26 266.36,-125.04 276.96,-124.81 274.5,-118.26"/>
+</g>
+<!-- proc~htrst -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node8" class="node">
+<title>proc~htrst</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsedByGraph_node8"><a xlink:href="../proc/htrst.html" xlink:title="htrst">
+<polygon fill="#d9534f" stroke="#d9534f" points="372.54,-65.52 318.54,-65.52 318.54,-42 372.54,-42 372.54,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="345.54" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">htrst</text>
+</a>
+</g>
+</g>
+<!-- proc~htrst&#45;&gt;module~hspf_scratch_crhht -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_edge7" class="edge">
+<title>proc~htrst&#45;&gt;module~hspf_scratch_crhht</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M328.47,-65.8C309.9,-79.71 279.12,-102.76 257.41,-119.03"/>
+<polygon fill="#000000" stroke="#000000" points="255.56,-116.04 249.65,-124.84 259.75,-121.65 255.56,-116.04"/>
+</g>
+<!-- proc~phtrch -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_node9" class="node">
+<title>proc~phtrch</title>
+<g id="a_module~~hspf_scratch_crhht_storage~~UsedByGraph_node9"><a xlink:href="../proc/phtrch.html" xlink:title="phtrch">
+<polygon fill="#d9534f" stroke="#d9534f" points="372.54,-23.52 318.54,-23.52 318.54,0 372.54,0 372.54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="345.54" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">phtrch</text>
+</a>
+</g>
+</g>
+<!-- proc~phtrch&#45;&gt;module~hspf_scratch_crhht -->
+<g id="module~~hspf_scratch_crhht_storage~~UsedByGraph_edge8" class="edge">
+<title>proc~phtrch&#45;&gt;module~hspf_scratch_crhht</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M328.42,-23.92C325.05,-26.7 321.59,-29.74 318.54,-32.76 291.4,-59.69 264.08,-94.64 247.7,-116.64"/>
+<polygon fill="#000000" stroke="#000000" points="244.99,-114.41 241.88,-124.54 250.63,-118.56 244.99,-114.41"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+        <section>
+          <h2>Common Blocks</h2>
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="common-hspf_scratch_internal~40"></span>
+      <h3>
+        <a href="#"
+           data-bs-toggle="popover"
+           data-bs-html="true"
+           data-bs-trigger="focus"
+           data-bs-title="Used elsewhere:"
+           data-bs-content="<a href="../module/hspf_scratch_base.html#common-hspf_scratch_internal~25">hspf_scratch_base</a>
+      (module)<br><a href="../module/hspf_scratch_cbmpr_storage.html#common-hspf_scratch_internal~49">hspf_scratch_cbmpr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ccopy_storage.html#common-hspf_scratch_internal~18">hspf_scratch_ccopy_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cdisp_storage.html#common-hspf_scratch_internal~29">hspf_scratch_cdisp_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cdura_storage.html#common-hspf_scratch_internal~41">hspf_scratch_cdura_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cgene_storage.html#common-hspf_scratch_internal">hspf_scratch_cgene_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilat_storage.html#common-hspf_scratch_internal~17">hspf_scratch_cilat_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilge_storage.html#common-hspf_scratch_internal~35">hspf_scratch_cilge_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilig_storage.html#common-hspf_scratch_internal~42">hspf_scratch_cilig_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ciliq_storage.html#common-hspf_scratch_internal~13">hspf_scratch_ciliq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ciliw_storage.html#common-hspf_scratch_internal~22">hspf_scratch_ciliw_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilsl_storage.html#common-hspf_scratch_internal~21">hspf_scratch_cilsl_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilsn_storage.html#common-hspf_scratch_internal~34">hspf_scratch_cilsn_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmdum_storage.html#common-hspf_scratch_internal~10">hspf_scratch_cmdum_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmosv_storage.html#common-hspf_scratch_internal~7">hspf_scratch_cmosv_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmuts_storage.html#common-hspf_scratch_internal~32">hspf_scratch_cmuts_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplat_storage.html#common-hspf_scratch_internal~8">hspf_scratch_cplat_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplms_storage.html#common-hspf_scratch_internal~37">hspf_scratch_cplms_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplni_storage.html#common-hspf_scratch_internal~36">hspf_scratch_cplni_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpe_storage.html#common-hspf_scratch_internal~43">hspf_scratch_cplpe_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpg_storage.html#common-hspf_scratch_internal~33">hspf_scratch_cplpg_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplph_storage.html#common-hspf_scratch_internal~2">hspf_scratch_cplph_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpq_storage.html#common-hspf_scratch_internal~24">hspf_scratch_cplpq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplps_storage.html#common-hspf_scratch_internal~4">hspf_scratch_cplps_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpw_storage.html#common-hspf_scratch_internal~46">hspf_scratch_cplpw_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplse_storage.html#common-hspf_scratch_internal~5">hspf_scratch_cplse_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplsn_storage.html#common-hspf_scratch_internal~16">hspf_scratch_cplsn_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplst_storage.html#common-hspf_scratch_internal~52">hspf_scratch_cplst_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cpltg_storage.html#common-hspf_scratch_internal~15">hspf_scratch_cpltg_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cpltr_storage.html#common-hspf_scratch_internal~51">hspf_scratch_cpltr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crept_storage.html#common-hspf_scratch_internal~39">hspf_scratch_crept_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhac_storage.html#common-hspf_scratch_internal~44">hspf_scratch_crhac_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhad_storage.html#common-hspf_scratch_internal~28">hspf_scratch_crhad_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhco_storage.html#common-hspf_scratch_internal~53">hspf_scratch_crhco_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhge_storage.html#common-hspf_scratch_internal~27">hspf_scratch_crhge_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhgq_storage.html#common-hspf_scratch_internal~20">hspf_scratch_crhgq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhhd_storage.html#common-hspf_scratch_internal~30">hspf_scratch_crhhd_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhnu_storage.html#common-hspf_scratch_internal~23">hspf_scratch_crhnu_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhox_storage.html#common-hspf_scratch_internal~48">hspf_scratch_crhox_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhph_storage.html#common-hspf_scratch_internal~31">hspf_scratch_crhph_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhpl_storage.html#common-hspf_scratch_internal~14">hspf_scratch_crhpl_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhrq_storage.html#common-hspf_scratch_internal~9">hspf_scratch_crhrq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhse_storage.html#common-hspf_scratch_internal~3">hspf_scratch_crhse_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhsh_storage.html#common-hspf_scratch_internal~6">hspf_scratch_crhsh_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdd_storage.html#common-hspf_scratch_internal~50">hspf_scratch_ctsdd_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsde_storage.html#common-hspf_scratch_internal~12">hspf_scratch_ctsde_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdi_storage.html#common-hspf_scratch_internal~26">hspf_scratch_ctsdi_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdr_storage.html#common-hspf_scratch_internal~55">hspf_scratch_ctsdr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsla_storage.html#common-hspf_scratch_internal~47">hspf_scratch_ctsla_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslb_storage.html#common-hspf_scratch_internal~11">hspf_scratch_ctslb_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslr_storage.html#common-hspf_scratch_internal~19">hspf_scratch_ctslr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslx_storage.html#common-hspf_scratch_internal~38">hspf_scratch_ctslx_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cwork_storage.html#common-hspf_scratch_internal~45">hspf_scratch_cwork_storage</a>
+      (module)<br><a href="../module/hspf_scratch_state.html#common-hspf_scratch_internal~54">hspf_scratch_state</a>
+      (module)<br>">
+           common /hspf_scratch_internal/        </a>
+
+      </h3>
+    </div>
+    <div class="card-body">
+
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-hspf_scratch_storage~40"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>hspf_scratch_storage</strong>(scratch_storage_words)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+        <script>
+          $(function () {
+          $('[data-bs-toggle="popover"]').popover()
+          })
+        </script>
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-scratch_storage_words~40"></span>
+              integer,
+            </td>
+              <td>private,</td>
+            <td>
+parameter
+            </td>
+            <td>::</td>
+            <td><strong>scratch_storage_words</strong></td>
+<td> =</td>
+                <td>10500000</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_hydrfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_hydrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_adfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_adfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_consfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_consfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_sedfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_sedfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_gqfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_gqfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_oxfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_oxfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_nutfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_nutfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_plkfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_plkfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_phfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_phfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_acidfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_acidfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dumz"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dumz</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_pflag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_pflag</strong>(11)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_bflag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_bflag</strong>(11)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dumy"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dumy</strong>(1)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_pivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_pivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_bivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_bivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_pyrend"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_pyrend</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_byrend"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_byrend</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_rchpfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_rchpfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_rchbfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_rchbfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_uunits"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_uunits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_iunits"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_iunits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_ounits"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_ounits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_punit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_punit</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_bunit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_bunit</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_messu"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_messu</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_msgfl"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_msgfl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_rchno"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_rchno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_rchid"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_rchid</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_nday"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_nday</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_ndays"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_ndays</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_lkfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_lkfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_nexits"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_nexits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_hrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_hrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dayfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dayfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_stfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_stfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_edayfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_edayfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_emonfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_emonfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_epyrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_epyrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_ebyrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_ebyrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_yr"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_yr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_mon"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_mon</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_day"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_day</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_hr"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_hr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_min"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_min</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_ivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_ivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_ivl1"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_ivl1</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_pivlno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_pivlno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_bivlno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_bivlno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_nxtmon"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_nxtmon</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_spafp"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_spafp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_spaknd"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_spaknd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_spivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_spivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_spopno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_spopno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_spout"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_spout</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_spnund"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_spnund</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dumgen"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dumgen</strong>(13)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_precfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_precfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_volfp"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_volfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_avdfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_avdfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_ihtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_ihtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_rchtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_rchtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_solfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_solfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_ccfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_ccfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dewfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dewfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_gatfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_gatfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_wdfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_wdfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dsolfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dsolfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_bedflg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_bedflg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_tgflg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_tgflg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_tstop"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_tstop</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_shadfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_shadfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_tgrndx"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_tgrndx</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htwcnt"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htwcnt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_twfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_twfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_airtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_airtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_shdfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_shdfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_athtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_athtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_rohtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_rohtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_ohtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_ohtfp</strong>(mxexit)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htcf4x"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htcf4x</strong>(7)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_delt"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_delt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_delt60"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_delt60</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_delts"></span>
+              real,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_delts</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_prec"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_prec</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_avdep"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_avdep</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_srovol"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_srovol</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_erovol"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_erovol</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_sovol"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_sovol</strong>(mxexit)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_eovol"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_eovol</strong>(mxexit)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htif"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htif</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_solrad"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_solrad</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_cloud"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_cloud</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dewtmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dewtmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_gatmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_gatmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_wind"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_wind</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dsolar"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dsolar</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_elev"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_elev</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_eldat"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_eldat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_cfsaex"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_cfsaex</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_katrad"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_katrad</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_kcond"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_kcond</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_kevap"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_kevap</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_lapse"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_lapse</strong>(24)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_cfpres"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_cfpres</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_muddep"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_muddep</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_kmud"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_kmud</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_kgrnd"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_kgrnd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_tgrndm"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_tgrndm</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_delh"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_delh</strong>(100)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_tgrnd"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_tgrnd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_deltt"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_deltt</strong>(100)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_tmud"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_tmud</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_tmuddt"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_tmuddt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_tw"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_tw</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_airtmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_airtmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_shdfac"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_shdfac</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htcf2"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htcf2</strong>(2,5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htcf3"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htcf3</strong>(mxexit,5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htcf4"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htcf4</strong>(7,5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_vol"></span>
+              real(kind=REAL64),
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_vol</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_vols"></span>
+              real(kind=REAL64),
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_vols</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htst"></span>
+              real(kind=REAL64),
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htst</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dum1"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dum1</strong>(505)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dum2"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dum2</strong>(207)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dum3"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dum3</strong>(3051)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dum4"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dum4</strong>(712)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dum5"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dum5</strong>(110)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dum6"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dum6</strong>(602)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dum7"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dum7</strong>(8088)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dum8"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dum8</strong>(1091)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_dumrch"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_dumrch</strong>(39128)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_asvec"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_asvec</strong>(11)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_unit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_unit</strong>(7)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_timfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_timfg</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_datim"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_datim</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_iheat"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_iheat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htpm"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htpm</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htst2"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htst2</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_htexch"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_htexch</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_roheat"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_roheat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_oheat"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_oheat</strong>(mxexit)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_qtotal"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_qtotal</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_qsolar"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_qsolar</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_qlongw"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_qlongw</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_qevap"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_qevap</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_qcon"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_qcon</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_qprec"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_qprec</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_qbed"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_qbed</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_crhht_rheat"></span>
+              real(kind=REAL64),
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_crhht_rheat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

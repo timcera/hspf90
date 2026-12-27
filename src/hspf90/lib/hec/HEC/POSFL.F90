@@ -25,4 +25,5 @@ SUBROUTINE posfl(Ilfn, Iline, Istat)
    END DO
    Istat = 0
 
-   99999 END SUBROUTINE posfl
+   99999 CONTINUE
+END SUBROUTINE posfl

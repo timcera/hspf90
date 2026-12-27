@@ -1,0 +1,852 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>wdtget &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>wdtget
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">53 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/WDTMS1.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/wdtms1.f90.html'>WDTMS1.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">wdtget</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/wdtget.html#src">wdtget</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine wdtget(Wdmsfl, Dsn, Delt, Dates, Nval, Dtran, Qualfg, Tunits, Rval, Retcod)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_shared_buffer_state.html'>hspf_shared_buffer_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~wdtget~~UsesGraph Pages: 1 -->
+<svg id="procwdtgetUsesGraph" width="354pt" height="52pt"
+ viewBox="0.00 0.00 354.00 52.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~wdtget~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 47.52)">
+<title>proc~~wdtget~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-47.52 349.54,-47.52 349.54,4 -4,4"/>
+<!-- proc~wdtget -->
+<g id="proc~~wdtget~~UsesGraph_node1" class="node">
+<title>proc~wdtget</title>
+<polygon fill="none" stroke="black" points="345.54,-43.52 291.54,-43.52 291.54,-20 345.54,-20 345.54,-43.52"/>
+<text xml:space="preserve" text-anchor="middle" x="318.54" y="-27.78" font-family="Helvetica,sans-Serif" font-size="10.50">wdtget</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~wdtget~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~wdtget~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="85.77,-43.52 0,-43.52 0,-20 85.77,-20 85.77,-43.52"/>
+<text xml:space="preserve" text-anchor="middle" x="42.88" y="-27.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtget&#45;&gt;iso_fortran_env -->
+<g id="proc~~wdtget~~UsesGraph_edge1" class="edge">
+<title>proc~wdtget&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M291.3,-32.28C280.26,-32.47 267.27,-32.67 255.54,-32.76 196.09,-33.24 181.22,-33.14 121.77,-32.76 113.87,-32.71 105.51,-32.63 97.32,-32.54"/>
+<polygon fill="#000000" stroke="#000000" points="97.48,-29.04 87.44,-32.42 97.39,-36.04 97.48,-29.04"/>
+</g>
+<!-- module~hspf_shared_buffer_state -->
+<g id="proc~~wdtget~~UsesGraph_node3" class="node">
+<title>module~hspf_shared_buffer_state</title>
+<g id="a_proc~~wdtget~~UsesGraph_node3"><a xlink:href="../module/hspf_shared_buffer_state.html" xlink:title="hspf_shared_buffer_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="255.54,-23.52 121.77,-23.52 121.77,0 255.54,0 255.54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="188.66" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_shared_buffer_state</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtget&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="proc~~wdtget~~UsesGraph_edge2" class="edge">
+<title>proc~wdtget&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M291.04,-27.62C283.87,-26.49 275.73,-25.22 267.25,-23.89"/>
+<polygon fill="#000000" stroke="#000000" points="267.88,-20.45 257.46,-22.36 266.8,-27.37 267.88,-20.45"/>
+</g>
+<!-- module~hspf_shared_buffer_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~wdtget~~UsesGraph_edge3" class="edge">
+<title>module~hspf_shared_buffer_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M121.66,-20.94C113.53,-22.07 105.29,-23.22 97.38,-24.32"/>
+<polygon fill="#000000" stroke="#000000" points="96.98,-20.84 87.55,-25.69 97.94,-27.77 96.98,-20.84"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wdmsfl~22"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Wdmsfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dsn~15"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Dsn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delt~13"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Delt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dates~3"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(6)
+            </td>
+            <td>::</td>
+            <td><strong>Dates</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nval~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nval</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dtran~3"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Dtran</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-qualfg~3"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Qualfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tunits"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tunits</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rval~14"></span>
+              real,
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              DIMENSION(Nval)
+            </td>
+            <td>::</td>
+            <td><strong>Rval</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-retcod~15"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Retcod</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~wdtget~~CallsGraph Pages: 1 -->
+<svg id="procwdtgetCallsGraph" width="152pt" height="368pt"
+ viewBox="0.00 0.00 152.00 368.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~wdtget~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 363.52)">
+<title>proc~~wdtget~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-363.52 148,-363.52 148,4 -4,4"/>
+<!-- proc~wdtget -->
+<g id="proc~~wdtget~~CallsGraph_node1" class="node">
+<title>proc~wdtget</title>
+<polygon fill="none" stroke="black" points="54,-191.52 0,-191.52 0,-168 54,-168 54,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50">wdtget</text>
+</g>
+<!-- float -->
+<g id="proc~~wdtget~~CallsGraph_node2" class="node">
+<title>float</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">float</text>
+</g>
+<!-- proc~wdtget&#45;&gt;float -->
+<g id="proc~~wdtget~~CallsGraph_edge1" class="edge">
+<title>proc~wdtget&#45;&gt;float</title>
+<path fill="none" stroke="#000000" d="M30.92,-191.83C37.77,-218.32 56.85,-282.72 90,-326.76 90.15,-326.96 90.3,-327.15 90.45,-327.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-329.69 97.31,-334.43 92.87,-324.81 87.84,-329.69"/>
+</g>
+<!-- wdatcp -->
+<g id="proc~~wdtget~~CallsGraph_node3" class="node">
+<title>wdatcp</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdatcp</text>
+</g>
+<!-- proc~wdtget&#45;&gt;wdatcp -->
+<g id="proc~~wdtget~~CallsGraph_edge2" class="edge">
+<title>proc~wdtget&#45;&gt;wdatcp</title>
+<path fill="none" stroke="#000000" d="M33.44,-192C42.97,-212.58 64.12,-254.8 90,-284.76 90.34,-285.16 90.69,-285.55 91.05,-285.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-288.33 98.15,-292.67 93.3,-283.25 88.48,-288.33"/>
+</g>
+<!-- wid2ud -->
+<g id="proc~~wdtget~~CallsGraph_node4" class="node">
+<title>wid2ud</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wid2ud</text>
+</g>
+<!-- proc~wdtget&#45;&gt;wid2ud -->
+<g id="proc~~wdtget~~CallsGraph_edge3" class="edge">
+<title>proc~wdtget&#45;&gt;wid2ud</title>
+<path fill="none" stroke="#000000" d="M39.04,-191.77C51.15,-204.76 71.35,-225.86 90,-242.76 90.61,-243.32 91.24,-243.87 91.87,-244.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-246.85 99.2,-250.63 93.82,-241.5 89.31,-246.85"/>
+</g>
+<!-- wtdspx -->
+<g id="proc~~wdtget~~CallsGraph_node5" class="node">
+<title>wtdspx</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtdspx</text>
+</g>
+<!-- proc~wdtget&#45;&gt;wtdspx -->
+<g id="proc~~wdtget~~CallsGraph_edge4" class="edge">
+<title>proc~wdtget&#45;&gt;wtdspx</title>
+<path fill="none" stroke="#000000" d="M53.45,-191.91C61.84,-195.91 71.34,-200.44 80.35,-204.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-207.84 89.24,-208.99 81.72,-201.52 78.71,-207.84"/>
+</g>
+<!-- wtfndg -->
+<g id="proc~~wdtget~~CallsGraph_node6" class="node">
+<title>wtfndg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtfndg</text>
+</g>
+<!-- proc~wdtget&#45;&gt;wtfndg -->
+<g id="proc~~wdtget~~CallsGraph_edge5" class="edge">
+<title>proc~wdtget&#45;&gt;wtfndg</title>
+<path fill="none" stroke="#000000" d="M54.4,-179.76C61.89,-179.76 70.18,-179.76 78.2,-179.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-183.26 88.1,-179.76 78.1,-176.26 78.1,-183.26"/>
+</g>
+<!-- wtgtvl -->
+<g id="proc~~wdtget~~CallsGraph_node7" class="node">
+<title>wtgtvl</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtgtvl</text>
+</g>
+<!-- proc~wdtget&#45;&gt;wtgtvl -->
+<g id="proc~~wdtget~~CallsGraph_edge6" class="edge">
+<title>proc~wdtget&#45;&gt;wtgtvl</title>
+<path fill="none" stroke="#000000" d="M53.45,-167.61C61.84,-163.61 71.34,-159.08 80.35,-154.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-158 89.24,-150.53 78.71,-151.68 81.72,-158"/>
+</g>
+<!-- wtpmck -->
+<g id="proc~~wdtget~~CallsGraph_node8" class="node">
+<title>wtpmck</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtpmck</text>
+</g>
+<!-- proc~wdtget&#45;&gt;wtpmck -->
+<g id="proc~~wdtget~~CallsGraph_edge7" class="edge">
+<title>proc~wdtget&#45;&gt;wtpmck</title>
+<path fill="none" stroke="#000000" d="M39.04,-167.75C51.15,-154.76 71.35,-133.66 90,-116.76 90.61,-116.2 91.24,-115.65 91.87,-115.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-118.02 99.2,-108.89 89.31,-112.67 93.82,-118.02"/>
+</g>
+<!-- wtscsc -->
+<g id="proc~~wdtget~~CallsGraph_node9" class="node">
+<title>wtscsc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtscsc</text>
+</g>
+<!-- proc~wdtget&#45;&gt;wtscsc -->
+<g id="proc~~wdtget~~CallsGraph_edge8" class="edge">
+<title>proc~wdtget&#45;&gt;wtscsc</title>
+<path fill="none" stroke="#000000" d="M33.44,-167.52C42.97,-146.94 64.12,-104.72 90,-74.76 90.34,-74.36 90.69,-73.97 91.05,-73.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-76.27 98.15,-66.85 88.48,-71.19 93.3,-76.27"/>
+</g>
+<!-- zipr -->
+<g id="proc~~wdtget~~CallsGraph_node10" class="node">
+<title>zipr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zipr</text>
+</g>
+<!-- proc~wdtget&#45;&gt;zipr -->
+<g id="proc~~wdtget~~CallsGraph_edge9" class="edge">
+<title>proc~wdtget&#45;&gt;zipr</title>
+<path fill="none" stroke="#000000" d="M30.92,-167.69C37.77,-141.2 56.85,-76.8 90,-32.76 90.15,-32.56 90.3,-32.37 90.45,-32.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-34.71 97.31,-25.09 87.84,-29.83 92.87,-34.71"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">wdtget</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Dsn</span><span class="p">,</span><span class="w"> </span><span class="n">Delt</span><span class="p">,</span><span class="w"> </span><span class="n">Dates</span><span class="p">,</span><span class="w"> </span><span class="n">Nval</span><span class="p">,</span><span class="w"> </span><span class="n">Dtran</span><span class="p">,</span><span class="w"> </span><span class="n">Qualfg</span><span class="p">,</span><span class="w"> </span><span class="n">Tunits</span><span class="p">,</span><span class="w"> </span><span class="n">Rval</span><span class="p">,</span><span class="w"> </span><span class="n">Retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">INT32</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_shared_buffer_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wibuff</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!  gets timeseries information from the WDMSFL</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Wdmsfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Dsn</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Delt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Dates</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nval</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Dtran</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Qualfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tunits</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Nval</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rval</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Retcod</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!  WDMSFL - watershed data management file unit number</span>
+<span class="w">   </span><span class="c">!  DSN    - data-set number</span>
+<span class="w">   </span><span class="c">!  DELT   - time step for get</span>
+<span class="w">   </span><span class="c">!  DATES  - starting date</span>
+<span class="w">   </span><span class="c">!  NVAL   - number of values</span>
+<span class="w">   </span><span class="c">!  DTRAN  - transformation code</span>
+<span class="w">   </span><span class="c">!  0 - ave,same</span>
+<span class="w">   </span><span class="c">!  1 - sum,div</span>
+<span class="w">   </span><span class="c">!  2 - max</span>
+<span class="w">   </span><span class="c">!  3 - min</span>
+<span class="w">   </span><span class="c">!  QUALFG - allowed quality code</span>
+<span class="w">   </span><span class="c">!  TUNITS - time units for get</span>
+<span class="w">   </span><span class="c">!  RVAL   - array to place retrieved values in</span>
+<span class="w">   </span><span class="c">!  RETCOD - return code</span>
+<span class="w">   </span><span class="c">!  0 - everything O.K.</span>
+<span class="w">   </span><span class="c">!  -8 - invalid date</span>
+<span class="w">   </span><span class="c">!  -14 - date specified not within valid range for data set</span>
+<span class="w">   </span><span class="c">!  -20 - problem with one or more of following:</span>
+<span class="w">   </span><span class="c">!  GPFLG, DXX, NVAL, QUALVL, LTSTEP, LTUNIT</span>
+<span class="w">   </span><span class="c">!  -21 - date from WDM doesn't match expected date</span>
+<span class="w">   </span><span class="c">!  -81 - data set does not exist</span>
+<span class="w">   </span><span class="c">!  -82 - data set exists, but is wrong DSTYP</span>
+<span class="w">   </span><span class="c">!  -84 - data set number out of range</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">compfg</span><span class="p">,</span><span class="w"> </span><span class="n">getqk</span><span class="p">,</span><span class="w"> </span><span class="n">gpflg</span><span class="p">,</span><span class="w"> </span><span class="n">gpind</span><span class="p">,</span><span class="w"> </span><span class="n">gposen</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="n">ltstep</span><span class="p">,</span><span class="w"> </span><span class="n">ltunit</span><span class="p">,</span><span class="w"> </span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">rind</span><span class="p">,</span><span class="w"> </span><span class="n">tcode</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tdsfrc</span><span class="p">,</span><span class="w"> </span><span class="n">tgroup</span><span class="p">,</span><span class="w"> </span><span class="n">tsform</span><span class="p">,</span><span class="w"> </span><span class="n">tspsc1</span><span class="p">,</span><span class="w"> </span><span class="n">tspsc2</span><span class="p">,</span><span class="w"> </span><span class="n">tsptad</span><span class="p">,</span><span class="w"> </span><span class="n">tsstep</span><span class="p">,</span><span class="w"> </span><span class="n">vbtime</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">defval</span><span class="p">,</span><span class="w"> </span><span class="n">getqra</span><span class="p">,</span><span class="w"> </span><span class="n">rtmp</span><span class="p">,</span><span class="w"> </span><span class="n">tolr</span><span class="p">,</span><span class="w"> </span><span class="n">tsfill</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">enddat</span><span class="p">,</span><span class="w"> </span><span class="n">getdat</span><span class="p">,</span><span class="w"> </span><span class="n">gpsdat</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i4nval</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">wdrcgo</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">wdatcp</span><span class="p">,</span><span class="w"> </span><span class="n">wid2ud</span><span class="p">,</span><span class="w"> </span><span class="n">wtdspx</span><span class="p">,</span><span class="w"> </span><span class="n">wtfndg</span><span class="p">,</span><span class="w"> </span><span class="n">wtgtvl</span><span class="p">,</span><span class="w"> </span><span class="n">wtpmck</span><span class="p">,</span><span class="w"> </span><span class="n">wtscsc</span><span class="p">,</span><span class="w"> </span><span class="n">zipr</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">i4nval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nval</span>
+<span class="w">   </span><span class="n">ltstep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Delt</span>
+<span class="w">   </span><span class="n">ltunit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tunits</span>
+<span class="w">   </span><span class="n">gpflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">tsfill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wid2ud</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Dsn</span><span class="p">,</span><span class="w"> </span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  check the user supplied parameters</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wtpmck</span><span class="p">(</span><span class="n">gpflg</span><span class="p">,</span><span class="w"> </span><span class="n">Dtran</span><span class="p">,</span><span class="w"> </span><span class="n">Dates</span><span class="p">,</span><span class="w"> </span><span class="n">Nval</span><span class="p">,</span><span class="w"> </span><span class="n">Qualfg</span><span class="p">,</span><span class="w"> </span><span class="n">ltstep</span><span class="p">,</span><span class="w"> </span><span class="n">ltunit</span><span class="p">,</span><span class="w"> </span><span class="n">Retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!       check the data set and figure out which groups have been req.</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">wtfndg</span><span class="p">(</span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="n">gpflg</span><span class="p">,</span><span class="w"> </span><span class="n">Dates</span><span class="p">,</span><span class="w"> </span><span class="n">ltstep</span><span class="p">,</span><span class="w"> </span><span class="n">ltunit</span><span class="p">,</span><span class="w"> </span><span class="n">i4nval</span><span class="p">,</span><span class="w"> </span><span class="n">tdsfrc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tsfill</span><span class="p">,</span><span class="w"> </span><span class="n">tgroup</span><span class="p">,</span><span class="w"> </span><span class="n">tolr</span><span class="p">,</span><span class="w"> </span><span class="n">tsptad</span><span class="p">,</span><span class="w"> </span><span class="n">gpind</span><span class="p">,</span><span class="w"> </span><span class="n">gposen</span><span class="p">,</span><span class="w"> </span><span class="n">gpsdat</span><span class="p">,</span><span class="w"> </span><span class="n">enddat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">Retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!  fill in RVAL with defaults</span>
+<span class="w">   </span><span class="n">defval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tsfill</span>
+<span class="w">   </span><span class="c">!  max</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Dtran</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">defval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">   </span><span class="c">!  min</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Dtran</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">defval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0E30</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zipr</span><span class="p">(</span><span class="n">Nval</span><span class="p">,</span><span class="w"> </span><span class="n">defval</span><span class="p">,</span><span class="w"> </span><span class="n">Rval</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!     get additional parameters</span>
+<span class="w">      </span><span class="n">rind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wdrcgo</span><span class="p">(</span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">tdsfrc</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">wtdspx</span><span class="p">(</span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">rind</span><span class="p">),</span><span class="w"> </span><span class="n">compfg</span><span class="p">,</span><span class="w"> </span><span class="n">tsform</span><span class="p">,</span><span class="w"> </span><span class="n">vbtime</span><span class="p">,</span><span class="w"> </span><span class="n">tsstep</span><span class="p">,</span><span class="w"> </span><span class="n">tcode</span><span class="p">)</span>
+<span class="w">      </span><span class="n">getqk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="c">!     can we do a quick get?</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">vbtime</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        do a general get</span>
+<span class="w">         </span><span class="n">getqk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="c">!        yes, if time units and step ok</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">tcode</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">ltunit</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        time units days or shorter, a quick get may work</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">wtscsc</span><span class="p">(</span><span class="n">ltunit</span><span class="p">,</span><span class="w"> </span><span class="n">ltstep</span><span class="p">,</span><span class="w"> </span><span class="n">tspsc1</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">wtscsc</span><span class="p">(</span><span class="n">tcode</span><span class="p">,</span><span class="w"> </span><span class="n">tsstep</span><span class="p">,</span><span class="w"> </span><span class="n">tspsc2</span><span class="p">)</span>
+<span class="w">         </span><span class="n">getqra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0E-8</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">float</span><span class="p">(</span><span class="n">tspsc2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">float</span><span class="p">(</span><span class="n">tspsc1</span><span class="p">)</span>
+<span class="w">         </span><span class="n">rtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getqra</span>
+<span class="w">         </span><span class="c">!             wdm interval less than user interval</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">rtmp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="n">rtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">getqra</span>
+<span class="w">         </span><span class="c">!             ok to do a quick get</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">rtmp</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0E-6</span><span class="p">)</span><span class="w"> </span><span class="n">getqk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">tcode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ltunit</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        time units are the same, a quick get will work</span>
+<span class="w">         </span><span class="n">getqk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">getqra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0E-8</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">float</span><span class="p">(</span><span class="n">tsstep</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">float</span><span class="p">(</span><span class="n">ltstep</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="w">      </span><span class="c">!     make a working copy of the starting date</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">wdatcp</span><span class="p">(</span><span class="n">Dates</span><span class="p">,</span><span class="w"> </span><span class="n">getdat</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!     get the data</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">wtgtvl</span><span class="p">(</span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="n">gposen</span><span class="p">,</span><span class="w"> </span><span class="n">Nval</span><span class="p">,</span><span class="w"> </span><span class="n">ltunit</span><span class="p">,</span><span class="w"> </span><span class="n">ltstep</span><span class="p">,</span><span class="w"> </span><span class="n">Dtran</span><span class="p">,</span><span class="w"> </span><span class="n">Qualfg</span><span class="p">,</span><span class="w"> </span><span class="n">enddat</span><span class="p">,</span><span class="w"> </span><span class="n">tdsfrc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">tsfill</span><span class="p">,</span><span class="w"> </span><span class="n">tgroup</span><span class="p">,</span><span class="w"> </span><span class="n">getqk</span><span class="p">,</span><span class="w"> </span><span class="n">getqra</span><span class="p">,</span><span class="w"> </span><span class="n">vbtime</span><span class="p">,</span><span class="w"> </span><span class="n">Rval</span><span class="p">,</span><span class="w"> </span><span class="n">getdat</span><span class="p">,</span><span class="w"> </span><span class="n">gpsdat</span><span class="p">,</span><span class="w"> </span><span class="n">gpind</span><span class="p">,</span><span class="w"> </span><span class="n">Retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">wdtget</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

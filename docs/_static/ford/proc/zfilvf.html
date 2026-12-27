@@ -1,0 +1,986 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>zfilvf &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>zfilvf
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">191 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/Z0UTIL.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/z0util.f90.html'>Z0UTIL.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">zfilvf</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/zfilvf.html#src">zfilvf</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine zfilvf(Ffld, Iopen, String, Ierr)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_screen_field_state.html'>hspf_screen_field_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_zcntrl_state.html'>hspf_zcntrl_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zfilvf~~UsesGraph Pages: 1 -->
+<svg id="proczfilvfUsesGraph" width="345pt" height="74pt"
+ viewBox="0.00 0.00 345.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zfilvf~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~zfilvf~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 340.54,-69.52 340.54,4 -4,4"/>
+<!-- proc~zfilvf -->
+<g id="proc~~zfilvf~~UsesGraph_node1" class="node">
+<title>proc~zfilvf</title>
+<polygon fill="none" stroke="black" points="336.54,-44.52 282.54,-44.52 282.54,-21 336.54,-21 336.54,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="309.54" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">zfilvf</text>
+</g>
+<!-- module~hspf_screen_field_state -->
+<g id="proc~~zfilvf~~UsesGraph_node2" class="node">
+<title>module~hspf_screen_field_state</title>
+<g id="a_proc~~zfilvf~~UsesGraph_node2"><a xlink:href="../module/hspf_screen_field_state.html" xlink:title="hspf_screen_field_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="246.54,-65.52 121.77,-65.52 121.77,-42 246.54,-42 246.54,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="184.15" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_screen_field_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zfilvf&#45;&gt;module~hspf_screen_field_state -->
+<g id="proc~~zfilvf~~UsesGraph_edge1" class="edge">
+<title>proc~zfilvf&#45;&gt;module~hspf_screen_field_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M282.07,-37.27C274.83,-38.5 266.62,-39.89 258.12,-41.34"/>
+<polygon fill="#000000" stroke="#000000" points="257.58,-37.88 248.31,-43.01 258.76,-44.78 257.58,-37.88"/>
+</g>
+<!-- module~hspf_zcntrl_state -->
+<g id="proc~~zfilvf~~UsesGraph_node3" class="node">
+<title>module~hspf_zcntrl_state</title>
+<g id="a_proc~~zfilvf~~UsesGraph_node3"><a xlink:href="../module/hspf_zcntrl_state.html" xlink:title="hspf_zcntrl_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="230.41,-23.52 137.89,-23.52 137.89,0 230.41,0 230.41,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="184.15" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_zcntrl_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zfilvf&#45;&gt;module~hspf_zcntrl_state -->
+<g id="proc~~zfilvf~~UsesGraph_edge2" class="edge">
+<title>proc~zfilvf&#45;&gt;module~hspf_zcntrl_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M282.07,-28.25C270.23,-26.24 255.78,-23.78 241.69,-21.38"/>
+<polygon fill="#000000" stroke="#000000" points="242.46,-17.96 232.01,-19.74 241.28,-24.86 242.46,-17.96"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~zfilvf~~UsesGraph_node4" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~zfilvf~~UsesGraph_node4"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="85.77,-65.52 0,-65.52 0,-42 85.77,-42 85.77,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="42.88" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_screen_field_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~zfilvf~~UsesGraph_edge3" class="edge">
+<title>module~hspf_screen_field_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M121.66,-53.76C113.54,-53.76 105.26,-53.76 97.28,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="97.38,-50.26 87.38,-53.76 97.38,-57.26 97.38,-50.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ffld"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ffld</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iopen"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Iopen</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-string~17"></span>
+              character(len=78),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>String</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ierr~7"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ierr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zfilvf~~CallsGraph Pages: 1 -->
+<svg id="proczfilvfCallsGraph" width="152pt" height="494pt"
+ viewBox="0.00 0.00 152.00 494.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zfilvf~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 489.52)">
+<title>proc~~zfilvf~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-489.52 148,-489.52 148,4 -4,4"/>
+<!-- proc~zfilvf -->
+<g id="proc~~zfilvf~~CallsGraph_node1" class="node">
+<title>proc~zfilvf</title>
+<polygon fill="none" stroke="black" points="54,-254.52 0,-254.52 0,-231 54,-231 54,-254.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-238.78" font-family="Helvetica,sans-Serif" font-size="10.50">zfilvf</text>
+</g>
+<!-- carvar -->
+<g id="proc~~zfilvf~~CallsGraph_node2" class="node">
+<title>carvar</title>
+<polygon fill="#777777" stroke="#777777" points="144,-485.52 90,-485.52 90,-462 144,-462 144,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">carvar</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;carvar -->
+<g id="proc~~zfilvf~~CallsGraph_edge1" class="edge">
+<title>proc~zfilvf&#45;&gt;carvar</title>
+<path fill="none" stroke="#000000" d="M29.04,-254.72C32.46,-288.54 45.85,-386.71 90,-452.76 90.14,-452.97 90.28,-453.17 90.42,-453.37"/>
+<polygon fill="#000000" stroke="#000000" points="87.72,-455.6 97.05,-460.61 92.88,-450.87 87.72,-455.6"/>
+</g>
+<!-- ckfspc -->
+<g id="proc~~zfilvf~~CallsGraph_node3" class="node">
+<title>ckfspc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-443.52 90,-443.52 90,-420 144,-420 144,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ckfspc</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;ckfspc -->
+<g id="proc~~zfilvf~~CallsGraph_edge2" class="edge">
+<title>proc~zfilvf&#45;&gt;ckfspc</title>
+<path fill="none" stroke="#000000" d="M30.14,-254.79C35.78,-283.89 53.2,-359.49 90,-410.76 90.14,-410.96 90.29,-411.16 90.44,-411.36"/>
+<polygon fill="#000000" stroke="#000000" points="87.79,-413.65 97.21,-418.51 92.87,-408.84 87.79,-413.65"/>
+</g>
+<!-- fspars -->
+<g id="proc~~zfilvf~~CallsGraph_node4" class="node">
+<title>fspars</title>
+<polygon fill="#777777" stroke="#777777" points="144,-401.52 90,-401.52 90,-378 144,-378 144,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fspars</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;fspars -->
+<g id="proc~~zfilvf~~CallsGraph_edge3" class="edge">
+<title>proc~zfilvf&#45;&gt;fspars</title>
+<path fill="none" stroke="#000000" d="M31.95,-254.85C40.09,-278.51 60.47,-331.82 90,-368.76 90.24,-369.06 90.48,-369.35 90.73,-369.65"/>
+<polygon fill="#000000" stroke="#000000" points="88.14,-372.02 97.71,-376.57 93.07,-367.04 88.14,-372.02"/>
+</g>
+<!-- getfun -->
+<g id="proc~~zfilvf~~CallsGraph_node5" class="node">
+<title>getfun</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">getfun</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;getfun -->
+<g id="proc~~zfilvf~~CallsGraph_edge4" class="edge">
+<title>proc~zfilvf&#45;&gt;getfun</title>
+<path fill="none" stroke="#000000" d="M35.55,-254.91C46.43,-271.95 67.69,-303.45 90,-326.76 90.46,-327.24 90.94,-327.73 91.42,-328.21"/>
+<polygon fill="#000000" stroke="#000000" points="88.86,-330.61 98.64,-334.7 93.54,-325.41 88.86,-330.61"/>
+</g>
+<!-- ioeset -->
+<g id="proc~~zfilvf~~CallsGraph_node6" class="node">
+<title>ioeset</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ioeset</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;ioeset -->
+<g id="proc~~zfilvf~~CallsGraph_edge5" class="edge">
+<title>proc~zfilvf&#45;&gt;ioeset</title>
+<path fill="none" stroke="#000000" d="M44.97,-254.91C57.75,-264.06 75.5,-276.77 90.06,-287.19"/>
+<polygon fill="#000000" stroke="#000000" points="87.69,-289.79 97.85,-292.77 91.76,-284.1 87.69,-289.79"/>
+</g>
+<!-- qfclos -->
+<g id="proc~~zfilvf~~CallsGraph_node7" class="node">
+<title>qfclos</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qfclos</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;qfclos -->
+<g id="proc~~zfilvf~~CallsGraph_edge6" class="edge">
+<title>proc~zfilvf&#45;&gt;qfclos</title>
+<path fill="none" stroke="#000000" d="M54.4,-249.06C61.97,-250.87 70.38,-252.87 78.48,-254.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-258.2 88.14,-257.11 79.23,-251.39 77.6,-258.2"/>
+</g>
+<!-- qfdprs -->
+<g id="proc~~zfilvf~~CallsGraph_node8" class="node">
+<title>qfdprs</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qfdprs</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;qfdprs -->
+<g id="proc~~zfilvf~~CallsGraph_edge7" class="edge">
+<title>proc~zfilvf&#45;&gt;qfdprs</title>
+<path fill="none" stroke="#000000" d="M54.4,-236.46C61.97,-234.65 70.38,-232.65 78.48,-230.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-234.13 88.14,-228.41 77.6,-227.32 79.23,-234.13"/>
+</g>
+<!-- qupcas -->
+<g id="proc~~zfilvf~~CallsGraph_node9" class="node">
+<title>qupcas</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qupcas</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;qupcas -->
+<g id="proc~~zfilvf~~CallsGraph_edge8" class="edge">
+<title>proc~zfilvf&#45;&gt;qupcas</title>
+<path fill="none" stroke="#000000" d="M44.97,-230.61C57.75,-221.46 75.5,-208.75 90.06,-198.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.76,-201.42 97.85,-192.75 87.69,-195.73 91.76,-201.42"/>
+</g>
+<!-- wdbopn -->
+<g id="proc~~zfilvf~~CallsGraph_node10" class="node">
+<title>wdbopn</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbopn</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;wdbopn -->
+<g id="proc~~zfilvf~~CallsGraph_edge9" class="edge">
+<title>proc~zfilvf&#45;&gt;wdbopn</title>
+<path fill="none" stroke="#000000" d="M35.55,-230.61C46.43,-213.57 67.69,-182.07 90,-158.76 90.46,-158.28 90.94,-157.79 91.42,-157.31"/>
+<polygon fill="#000000" stroke="#000000" points="93.54,-160.11 98.64,-150.82 88.86,-154.91 93.54,-160.11"/>
+</g>
+<!-- wdflcl -->
+<g id="proc~~zfilvf~~CallsGraph_node11" class="node">
+<title>wdflcl</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdflcl</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;wdflcl -->
+<g id="proc~~zfilvf~~CallsGraph_edge10" class="edge">
+<title>proc~zfilvf&#45;&gt;wdflcl</title>
+<path fill="none" stroke="#000000" d="M31.95,-230.67C40.09,-207.01 60.47,-153.7 90,-116.76 90.24,-116.46 90.48,-116.17 90.73,-115.87"/>
+<polygon fill="#000000" stroke="#000000" points="93.07,-118.48 97.71,-108.95 88.14,-113.5 93.07,-118.48"/>
+</g>
+<!-- wmspis -->
+<g id="proc~~zfilvf~~CallsGraph_node12" class="node">
+<title>wmspis</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmspis</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;wmspis -->
+<g id="proc~~zfilvf~~CallsGraph_edge11" class="edge">
+<title>proc~zfilvf&#45;&gt;wmspis</title>
+<path fill="none" stroke="#000000" d="M30.14,-230.73C35.78,-201.63 53.2,-126.03 90,-74.76 90.14,-74.56 90.29,-74.36 90.44,-74.16"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-76.68 97.21,-67.01 87.79,-71.87 92.87,-76.68"/>
+</g>
+<!-- zwrtb3 -->
+<g id="proc~~zfilvf~~CallsGraph_node13" class="node">
+<title>zwrtb3</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zwrtb3</text>
+</g>
+<!-- proc~zfilvf&#45;&gt;zwrtb3 -->
+<g id="proc~~zfilvf~~CallsGraph_edge12" class="edge">
+<title>proc~zfilvf&#45;&gt;zwrtb3</title>
+<path fill="none" stroke="#000000" d="M29.04,-230.8C32.46,-196.98 45.85,-98.81 90,-32.76 90.14,-32.55 90.28,-32.35 90.42,-32.15"/>
+<polygon fill="#000000" stroke="#000000" points="92.88,-34.65 97.05,-24.91 87.72,-29.92 92.88,-34.65"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">zfilvf</span><span class="p">(</span><span class="n">Ffld</span><span class="p">,</span><span class="w"> </span><span class="n">Iopen</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Ierr</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_screen_field_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">nflds</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">scol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">flen</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">apos</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">flin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fdval</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zfilun</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ftyp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fdfmt</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_zcntrl_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">mxrsln</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zmntxt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rspstr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zmntx1</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!  Check validity of file name entered in a file type data field.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ffld</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Iopen</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">78</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">String</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ierr</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!  FFLD   - field number for this file</span>
+<span class="w">   </span><span class="c">!  IOPEN  - open file flag,</span>
+<span class="w">   </span><span class="c">!  0 - don't open, just check validity of file</span>
+<span class="w">   </span><span class="c">!  1 - open file, store unit number in common</span>
+<span class="w">   </span><span class="c">!  STRING - character variable containing file name entered</span>
+<span class="w">   </span><span class="c">!  IERR   - error code, non-zero indicates problems</span>
+
+<span class="w">   </span><span class="c">!  + + + PARAMETERS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'PMXFLD.INC'</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cacces</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cform</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chapnd</span><span class="p">,</span><span class="w"> </span><span class="n">chovwr</span><span class="p">,</span><span class="w"> </span><span class="n">tmpstr</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cstat</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">wrkdir</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fsptxt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="n">ilen</span><span class="p">,</span><span class="w"> </span><span class="n">imatch</span><span class="p">,</span><span class="w"> </span><span class="n">ios</span><span class="p">,</span><span class="w"> </span><span class="n">ipos</span><span class="p">,</span><span class="w"> </span><span class="n">irecl</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">lopen</span><span class="p">,</span><span class="w"> </span><span class="n">namlen</span><span class="p">,</span><span class="w"> </span><span class="n">nfiles</span><span class="p">,</span><span class="w"> </span><span class="n">nfld</span><span class="p">,</span><span class="w"> </span><span class="n">olen</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">retcod</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">wdmflg</span><span class="p">,</span><span class="w"> </span><span class="n">wndid</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ioerr</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lexist</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">names</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">MXRSLN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">strmat</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tmpst1</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">tmpst1</span><span class="p">,</span><span class="w"> </span><span class="n">tmpstr</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lenstr</span><span class="p">,</span><span class="w"> </span><span class="n">zlntxt</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">carvar</span><span class="p">,</span><span class="w"> </span><span class="n">ckfspc</span><span class="p">,</span><span class="w"> </span><span class="n">fspars</span><span class="p">,</span><span class="w"> </span><span class="n">getfun</span><span class="p">,</span><span class="w"> </span><span class="n">ioeset</span><span class="p">,</span><span class="w"> </span><span class="n">qfclos</span><span class="p">,</span><span class="w"> </span><span class="n">qfdprs</span><span class="p">,</span><span class="w"> </span><span class="n">qupcas</span><span class="p">,</span><span class="w"> </span><span class="n">wdbopn</span><span class="p">,</span><span class="w"> </span><span class="n">wdflcl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wmspis</span><span class="p">,</span><span class="w"> </span><span class="n">zwrtb3</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">chovwr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"OVERWRIT"</span>
+<span class="w">   </span><span class="n">chapnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"APPEND  "</span>
+<span class="w">   </span><span class="n">lopen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">!  set file specifications defaults</span>
+<span class="w">   </span><span class="n">cstat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"OLD"</span>
+<span class="w">   </span><span class="n">cacces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SEQUENTIAL"</span>
+<span class="w">   </span><span class="n">cform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"FORMATTED"</span>
+<span class="w">   </span><span class="n">irecl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">wdmflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">namlen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">wndid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FDval</span><span class="p">(</span><span class="n">Ffld</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!     determine offset position and length of file specs in response buffer</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">wmspis</span><span class="p">(</span><span class="n">FDval</span><span class="p">(</span><span class="n">Ffld</span><span class="p">),</span><span class="w"> </span><span class="n">ipos</span><span class="p">,</span><span class="w"> </span><span class="n">ilen</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!     put specs from buffer into file specs string</span>
+<span class="w">      </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">carvar</span><span class="p">(</span><span class="n">ilen</span><span class="p">,</span><span class="w"> </span><span class="n">RSpstr</span><span class="p">(</span><span class="n">ipos</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">fsptxt</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">fspars</span><span class="p">(</span><span class="n">fsptxt</span><span class="p">,</span><span class="w"> </span><span class="n">cstat</span><span class="p">,</span><span class="w"> </span><span class="n">cacces</span><span class="p">,</span><span class="w"> </span><span class="n">cform</span><span class="p">,</span><span class="w"> </span><span class="n">irecl</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">wdmflg</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">      </span><span class="n">namlen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zlntxt</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!  assume no match</span>
+<span class="w">   </span><span class="n">imatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">fname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">64</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ilen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zlntxt</span><span class="p">(</span><span class="n">String</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ilen</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">namlen</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!     name entered and/or specs defined, check for match</span>
+<span class="w">      </span><span class="n">ifl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cstat</span><span class="o">/=</span><span class="s2">"OLD"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        file entered may not exist</span>
+<span class="w">         </span><span class="k">INQUIRE</span><span class="p">(</span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">EXIST</span><span class="o">=</span><span class="n">lexist</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">lexist</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           file doesn't exist, create temporary version for checking</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">getfun</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ifl</span><span class="p">)</span>
+<span class="w">            </span><span class="k">OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="s2">"NEW"</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="w">            </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">50</span>
+<span class="w">            </span><span class="c">!           problem opening file</span>
+<span class="w">            </span><span class="mi">10</span><span class="w"> </span><span class="n">ifl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="w">      </span><span class="c">!     check for match to file specifications</span>
+<span class="w">      </span><span class="c">!     looking for unique match, add to length to indicate so</span>
+<span class="w">      </span><span class="mi">50</span><span class="w"> </span><span class="n">ilen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ilen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">ckfspc</span><span class="p">(</span><span class="n">ilen</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">namlen</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">MXRSLN</span><span class="p">,</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">Ffld</span><span class="p">),</span><span class="w"> </span><span class="n">olen</span><span class="p">,</span><span class="w"> </span><span class="n">nfiles</span><span class="p">,</span><span class="w"> </span><span class="n">strmat</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ifl</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        temp file opened, close and delete it</span>
+<span class="w">         </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">qfclos</span><span class="p">(</span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">nfiles</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        unique match found</span>
+<span class="w">         </span><span class="n">imatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="c">!        fill in full file name, separate into directory and file name</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">qfdprs</span><span class="p">(</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">wrkdir</span><span class="p">,</span><span class="w"> </span><span class="n">fname</span><span class="p">)</span>
+<span class="w">         </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zlntxt</span><span class="p">(</span><span class="n">wrkdir</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!           include working directory</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wrkdir</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!        put full name of matching file into string</span>
+<span class="w">         </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">78</span>
+<span class="w">         </span><span class="n">ilen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lenstr</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">strmat</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">carvar</span><span class="p">(</span><span class="n">ilen</span><span class="p">,</span><span class="w"> </span><span class="n">strmat</span><span class="p">,</span><span class="w"> </span><span class="mi">78</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">78</span><span class="p">))</span>
+<span class="w">         </span><span class="n">fname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">64</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">imatch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!     name is ok, check validity of file</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cstat</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"NEW"</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Iopen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        for new file, only check existence</span>
+<span class="w">         </span><span class="k">INQUIRE</span><span class="p">(</span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">EXIST</span><span class="o">=</span><span class="n">lexist</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">lexist</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           file exists, problem if overwrite not allowed</span>
+<span class="w">            </span><span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">ioeset</span><span class="p">(</span><span class="n">ios</span><span class="p">,</span><span class="w"> </span><span class="n">ioerr</span><span class="p">)</span>
+<span class="w">            </span><span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ioerr</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           doesn't exist, should open ok</span>
+<span class="w">            </span><span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      ELSE</span>
+<span class="w">         </span><span class="c">!        for old file (or actual open), see if file opens using full specs</span>
+<span class="w">         </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">getfun</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ifl</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cacces</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"DIRECT    "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           open for direct access files</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cstat</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"SCRATCH"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="nb">ACCESS</span><span class="o">=</span><span class="n">cacces</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="n">cstat</span><span class="p">,</span><span class="w"> </span><span class="n">RECL</span><span class="o">=</span><span class="n">irecl</span><span class="p">,</span><span class="w"> </span><span class="n">FORM</span><span class="o">=</span><span class="n">cform</span><span class="p">,</span><span class="w"> </span><span class="n">IOSTAT</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">wdmflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!              WDM file, use special routine to open</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cstat</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"NEW"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="k">                  </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               CALL </span><span class="n">wdbopn</span><span class="p">(</span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 problem opening WDM file, IOS is -RETCOD</span>
+<span class="w">                  </span><span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">retcod</span>
+<span class="w">                  </span><span class="n">wdmflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!                 WDM file opened ok</span>
+<span class="w">                  </span><span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            ELSE</span>
+<span class="k">               OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="nb">ACCESS</span><span class="o">=</span><span class="n">cacces</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="n">cstat</span><span class="p">,</span><span class="w"> </span><span class="n">RECL</span><span class="o">=</span><span class="n">irecl</span><span class="p">,</span><span class="w"> </span><span class="n">FORM</span><span class="o">=</span><span class="n">cform</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="n">IOSTAT</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="w">            </span><span class="c">!           open for sequential files</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cstat</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"SCRATCH"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="nb">ACCESS</span><span class="o">=</span><span class="n">cacces</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="n">cstat</span><span class="p">,</span><span class="w"> </span><span class="n">FORM</span><span class="o">=</span><span class="n">cform</span><span class="p">,</span><span class="w"> </span><span class="n">IOSTAT</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="k">            OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="nb">ACCESS</span><span class="o">=</span><span class="n">cacces</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="n">cstat</span><span class="p">,</span><span class="w"> </span><span class="n">FORM</span><span class="o">=</span><span class="n">cform</span><span class="p">,</span><span class="w"> </span><span class="n">IOSTAT</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="w">         </span><span class="c">!           file was opened, but only temporarily</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Iopen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">lopen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        couldn't open file, problem</span>
+<span class="w">         </span><span class="n">Ierr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">ioeset</span><span class="p">(</span><span class="n">ios</span><span class="p">,</span><span class="w"> </span><span class="n">ioerr</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ioerr</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Ffld</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NFlds</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           file exists and STATUS='NEW', see if overwrite is ok</span>
+<span class="w">            </span><span class="n">nfld</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ffld</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="c">!           is next field an overwrite? field</span>
+<span class="w">            </span><span class="n">tmpstr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FDfmt</span><span class="p">(</span><span class="n">nfld</span><span class="p">)</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">qupcas</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">tmpst1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">index</span><span class="p">(</span><span class="n">tmpstr</span><span class="p">,</span><span class="w"> </span><span class="s2">"OVER"</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!              it is an overwrite field</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">nfld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"O"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 option type field, check toggle value</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZMntx1</span><span class="p">(</span><span class="n">SCol</span><span class="p">(</span><span class="n">nfld</span><span class="p">),</span><span class="w"> </span><span class="n">FLin</span><span class="p">(</span><span class="n">nfld</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"X"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    overwrite? option field is on, file ok to open</span>
+<span class="w">                     </span><span class="n">Ierr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                     </span><span class="n">cstat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"OLD"</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!                    overwrite allowed, but not currently toggled ON</span>
+<span class="w">                     </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">110</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">nfld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"C"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 character type field, check response value</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">index</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">FLin</span><span class="p">(</span><span class="n">nfld</span><span class="p">))(</span><span class="n">SCol</span><span class="p">(</span><span class="n">nfld</span><span class="p">):</span><span class="n">SCol</span><span class="p">(</span><span class="n">nfld</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                        </span><span class="n">FLen</span><span class="p">(</span><span class="n">nfld</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">chovwr</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    user wants to overwrite file, ok to open</span>
+<span class="w">                     </span><span class="n">Ierr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                     </span><span class="n">cstat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"OLD"</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="nb">index</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">FLin</span><span class="p">(</span><span class="n">nfld</span><span class="p">))(</span><span class="n">SCol</span><span class="p">(</span><span class="n">nfld</span><span class="p">):</span><span class="n">SCol</span><span class="p">(</span><span class="n">nfld</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">FLen</span><span class="p">(</span><span class="n">nfld</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">chapnd</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    user wants to append to file, ok to open</span>
+<span class="w">                     </span><span class="n">Ierr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                     </span><span class="n">cstat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"OLD"</span>
+<span class="w">                     </span><span class="n">cacces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"APPEND"</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!                    overwrite or append allowed, but not currently set to do</span>
+<span class="w">                     </span><span class="c">! so</span>
+<span class="w">                     </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">111</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END IF</span>
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ierr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 trying to overwrite or append to file</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Iopen</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    ok for now</span>
+<span class="w">                     </span><span class="n">ios</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                     </span><span class="c">!                    try opening file with overwrite or append specs</span>
+<span class="w">                  </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cacces</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"DIRECT    "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="nb">ACCESS</span><span class="o">=</span><span class="n">cacces</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="n">cstat</span><span class="p">,</span><span class="w"> </span><span class="n">RECL</span><span class="o">=</span><span class="n">irecl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">FORM</span><span class="o">=</span><span class="n">cform</span><span class="p">,</span><span class="w"> </span><span class="n">IOSTAT</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="k">                     OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="nb">ACCESS</span><span class="o">=</span><span class="n">cacces</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="n">cstat</span><span class="p">,</span><span class="w"> </span><span class="n">FORM</span><span class="o">=</span><span class="n">cform</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">IOSTAT</span><span class="o">=</span><span class="n">ios</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    some other problem</span>
+<span class="w">                     </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">115</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END IF</span>
+<span class="k">            ELSE</span>
+<span class="w">               </span><span class="c">!              overwrite or append not allowed, problem</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">112</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ioerr</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           file does not exist and STATUS='OLD'</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">113</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ioerr</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           file currently in use</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">114</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           some other problem</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">115</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!     name doesn't match any of those listed in specs</span>
+<span class="w">      </span><span class="n">Ierr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">116</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">ios</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!     file opens ok</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">lopen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        checked validity of file name by opening, close it for now</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">wdmflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           normal close</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">qfclos</span><span class="p">(</span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           close WDM file with special routine</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">wdflcl</span><span class="p">(</span><span class="n">ifl</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!           return unit number to available file unit numbers</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">getfun</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ifl</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Iopen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        assign unit number to common variable</span>
+<span class="w">         </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">APos</span><span class="p">(</span><span class="n">Ffld</span><span class="p">)</span>
+<span class="w">         </span><span class="n">ZFilun</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ifl</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">zfilvf</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

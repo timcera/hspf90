@@ -56,4 +56,5 @@ SUBROUTINE psfscn(Ival)
    END IF
    ! ------
    !D    WRITE(3,*)'C,CL,IVAL ',C,CL,IVAL,N,' 90-',CF
-   99999 END SUBROUTINE psfscn
+   99999 CONTINUE
+END SUBROUTINE psfscn

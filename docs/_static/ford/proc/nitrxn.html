@@ -1,0 +1,1783 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>nitrxn &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>nitrxn
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.5% of total for procedures.">448 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HPERNIT.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hpernit.f90.html'>HPERNIT.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">nitrxn</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/nitrxn.html#src">nitrxn</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine nitrxn(Lsno, Msgfl, Datim, Messu, Itmaxa, Gnpm, Brxnfg, Crxnfg, Forafg, Tmp, Moistm, Soilm, Npm, Layid, Kpln, Nuptfg, Fixnfg, Alpnfg, Amvofg, Nuptg, Nmxrat, Wiltpt, Ornpm, Kvol, Thvol, Trfvol, Ksat, Csat, Kret, Kretf, Anutf, Smst, Ndefc, Nwcnt, Necnt, Agpltn, Nit, Nitrxf)
+</h2>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lsno"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Lsno</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-msgfl~25"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Msgfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-datim~11"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(5)
+            </td>
+            <td>::</td>
+            <td><strong>Datim</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messu~30"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Messu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-itmaxa"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Itmaxa</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-gnpm"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(11)
+            </td>
+            <td>::</td>
+            <td><strong>Gnpm</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-brxnfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Brxnfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-crxnfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Crxnfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-forafg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Forafg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tmp"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tmp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-moistm"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Moistm</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-soilm"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Soilm</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-npm"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(11)
+            </td>
+            <td>::</td>
+            <td><strong>Npm</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-layid"></span>
+              character(len=4),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Layid</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kpln"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Kpln</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nuptfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nuptfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fixnfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Fixnfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-alpnfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Alpnfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-amvofg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Amvofg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nuptg"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nuptg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nmxrat"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nmxrat</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wiltpt~2"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Wiltpt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ornpm"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4)
+            </td>
+            <td>::</td>
+            <td><strong>Ornpm</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kvol"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Kvol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-thvol"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Thvol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-trfvol"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Trfvol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ksat"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4)
+            </td>
+            <td>::</td>
+            <td><strong>Ksat</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-csat"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(4)
+            </td>
+            <td>::</td>
+            <td><strong>Csat</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kret"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Kret</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kretf"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Kretf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-anutf"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Anutf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-smst"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Smst</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndefc"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ndefc</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nwcnt"></span>
+              integer,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(6)
+            </td>
+            <td>::</td>
+            <td><strong>Nwcnt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-necnt"></span>
+              integer,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(1)
+            </td>
+            <td>::</td>
+            <td><strong>Necnt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-agpltn"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Agpltn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nit"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(8)
+            </td>
+            <td>::</td>
+            <td><strong>Nit</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nitrxf"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(16)
+            </td>
+            <td>::</td>
+            <td><strong>Nitrxf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~nitrxn~~CallsGraph Pages: 1 -->
+<svg id="procnitrxnCallsGraph" width="152pt" height="284pt"
+ viewBox="0.00 0.00 152.00 284.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~nitrxn~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 279.52)">
+<title>proc~~nitrxn~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-279.52 148,-279.52 148,4 -4,4"/>
+<!-- proc~nitrxn -->
+<g id="proc~~nitrxn~~CallsGraph_node1" class="node">
+<title>proc~nitrxn</title>
+<polygon fill="none" stroke="black" points="54,-149.52 0,-149.52 0,-126 54,-126 54,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50">nitrxn</text>
+</g>
+<!-- firord -->
+<g id="proc~~nitrxn~~CallsGraph_node2" class="node">
+<title>firord</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">firord</text>
+</g>
+<!-- proc~nitrxn&#45;&gt;firord -->
+<g id="proc~~nitrxn~~CallsGraph_edge1" class="edge">
+<title>proc~nitrxn&#45;&gt;firord</title>
+<path fill="none" stroke="#000000" d="M33.44,-150C42.97,-170.58 64.12,-212.8 90,-242.76 90.34,-243.16 90.69,-243.55 91.05,-243.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-246.33 98.15,-250.67 93.3,-241.25 88.48,-246.33"/>
+</g>
+<!-- omsg -->
+<g id="proc~~nitrxn~~CallsGraph_node3" class="node">
+<title>omsg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsg</text>
+</g>
+<!-- proc~nitrxn&#45;&gt;omsg -->
+<g id="proc~~nitrxn~~CallsGraph_edge2" class="edge">
+<title>proc~nitrxn&#45;&gt;omsg</title>
+<path fill="none" stroke="#000000" d="M39.04,-149.77C51.15,-162.76 71.35,-183.86 90,-200.76 90.61,-201.32 91.24,-201.87 91.87,-202.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-204.85 99.2,-208.63 93.82,-199.5 89.31,-204.85"/>
+</g>
+<!-- omstc -->
+<g id="proc~~nitrxn~~CallsGraph_node4" class="node">
+<title>omstc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstc</text>
+</g>
+<!-- proc~nitrxn&#45;&gt;omstc -->
+<g id="proc~~nitrxn~~CallsGraph_edge3" class="edge">
+<title>proc~nitrxn&#45;&gt;omstc</title>
+<path fill="none" stroke="#000000" d="M53.45,-149.91C61.84,-153.91 71.34,-158.44 80.35,-162.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-165.84 89.24,-166.99 81.72,-159.52 78.71,-165.84"/>
+</g>
+<!-- omstd -->
+<g id="proc~~nitrxn~~CallsGraph_node5" class="node">
+<title>omstd</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstd</text>
+</g>
+<!-- proc~nitrxn&#45;&gt;omstd -->
+<g id="proc~~nitrxn~~CallsGraph_edge4" class="edge">
+<title>proc~nitrxn&#45;&gt;omstd</title>
+<path fill="none" stroke="#000000" d="M54.4,-137.76C61.89,-137.76 70.18,-137.76 78.2,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-141.26 88.1,-137.76 78.1,-134.26 78.1,-141.26"/>
+</g>
+<!-- omsti -->
+<g id="proc~~nitrxn~~CallsGraph_node6" class="node">
+<title>omsti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsti</text>
+</g>
+<!-- proc~nitrxn&#45;&gt;omsti -->
+<g id="proc~~nitrxn~~CallsGraph_edge5" class="edge">
+<title>proc~nitrxn&#45;&gt;omsti</title>
+<path fill="none" stroke="#000000" d="M53.45,-125.61C61.84,-121.61 71.34,-117.08 80.35,-112.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-116 89.24,-108.53 78.71,-109.68 81.72,-116"/>
+</g>
+<!-- omstr -->
+<g id="proc~~nitrxn~~CallsGraph_node7" class="node">
+<title>omstr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstr</text>
+</g>
+<!-- proc~nitrxn&#45;&gt;omstr -->
+<g id="proc~~nitrxn~~CallsGraph_edge6" class="edge">
+<title>proc~nitrxn&#45;&gt;omstr</title>
+<path fill="none" stroke="#000000" d="M39.04,-125.75C51.15,-112.76 71.35,-91.66 90,-74.76 90.61,-74.2 91.24,-73.65 91.87,-73.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-76.02 99.2,-66.89 89.31,-70.67 93.82,-76.02"/>
+</g>
+<!-- sv -->
+<g id="proc~~nitrxn~~CallsGraph_node8" class="node">
+<title>sv</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">sv</text>
+</g>
+<!-- proc~nitrxn&#45;&gt;sv -->
+<g id="proc~~nitrxn~~CallsGraph_edge7" class="edge">
+<title>proc~nitrxn&#45;&gt;sv</title>
+<path fill="none" stroke="#000000" d="M33.44,-125.52C42.97,-104.94 64.12,-62.72 90,-32.76 90.34,-32.36 90.69,-31.97 91.05,-31.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-34.27 98.15,-24.85 88.48,-29.19 93.3,-34.27"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">nitrxn</span><span class="p">(</span><span class="n">Lsno</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Datim</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Itmaxa</span><span class="p">,</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">,</span><span class="w"> </span><span class="n">Brxnfg</span><span class="p">,</span><span class="w"> </span><span class="n">Crxnfg</span><span class="p">,</span><span class="w"> </span><span class="n">Forafg</span><span class="p">,</span><span class="w"> </span><span class="n">Tmp</span><span class="p">,</span><span class="w"> </span><span class="n">Moistm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Soilm</span><span class="p">,</span><span class="w"> </span><span class="n">Npm</span><span class="p">,</span><span class="w"> </span><span class="n">Layid</span><span class="p">,</span><span class="w"> </span><span class="n">Kpln</span><span class="p">,</span><span class="w"> </span><span class="n">Nuptfg</span><span class="p">,</span><span class="w"> </span><span class="n">Fixnfg</span><span class="p">,</span><span class="w"> </span><span class="n">Alpnfg</span><span class="p">,</span><span class="w"> </span><span class="n">Amvofg</span><span class="p">,</span><span class="w"> </span><span class="n">Nuptg</span><span class="p">,</span><span class="w"> </span><span class="n">Nmxrat</span><span class="p">,</span><span class="w"> </span><span class="n">Wiltpt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Ornpm</span><span class="p">,</span><span class="w"> </span><span class="n">Kvol</span><span class="p">,</span><span class="w"> </span><span class="n">Thvol</span><span class="p">,</span><span class="w"> </span><span class="n">Trfvol</span><span class="p">,</span><span class="w"> </span><span class="n">Ksat</span><span class="p">,</span><span class="w"> </span><span class="n">Csat</span><span class="p">,</span><span class="w"> </span><span class="n">Kret</span><span class="p">,</span><span class="w"> </span><span class="n">Kretf</span><span class="p">,</span><span class="w"> </span><span class="n">Anutf</span><span class="p">,</span><span class="w"> </span><span class="n">Smst</span><span class="p">,</span><span class="w"> </span><span class="n">Ndefc</span><span class="p">,</span><span class="w"> </span><span class="n">Nwcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Necnt</span><span class="p">,</span><span class="w"> </span><span class="n">Agpltn</span><span class="p">,</span><span class="w"> </span><span class="n">Nit</span><span class="p">,</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Perform reactions on nitrogen forms</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Lsno</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Msgfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Datim</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Messu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Itmaxa</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Gnpm</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Brxnfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Crxnfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Forafg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tmp</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Moistm</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Soilm</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Npm</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Layid</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Kpln</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nuptfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Fixnfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Alpnfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Amvofg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nuptg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nmxrat</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Wiltpt</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ornpm</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Kvol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Thvol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Trfvol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ksat</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Csat</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Kret</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Kretf</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Anutf</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Smst</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ndefc</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nwcnt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Necnt</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Agpltn</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nit</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nitrxf</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     LSNO   - land segment number of PERLND</span>
+<span class="w">   </span><span class="c">!     MSGFL  - fortran unit number of HSPF message file</span>
+<span class="w">   </span><span class="c">!     DATIM  - date and time of day</span>
+<span class="w">   </span><span class="c">!     MESSU  - ftn unit no. to be used for printout of messages</span>
+<span class="w">   </span><span class="c">!     ITMAXA - maximum number of iterations allowed for convergence of</span>
+<span class="w">   </span><span class="c">!              Freundlich method for ammonia adsorption/desorption</span>
+<span class="w">   </span><span class="c">!     GNPM   - general nitrogen parameters</span>
+<span class="w">   </span><span class="c">!     BRXNFG - flag indicating whether biological reaction fluxes are</span>
+<span class="w">   </span><span class="c">!              recalculated this interval</span>
+<span class="w">   </span><span class="c">!     CRXNFG - flag indicating whether chemical reaction fluxes are</span>
+<span class="w">   </span><span class="c">!              recalculated this interval (adsorption/desorption)</span>
+<span class="w">   </span><span class="c">!     FORAFG - flag indicating which method is used to calculate adsorption/</span>
+<span class="w">   </span><span class="c">!              desorption - 1: first-order rates; 2: single-valued Freundlich</span>
+<span class="w">   </span><span class="c">!     TMP    - soil temperature in this layer</span>
+<span class="w">   </span><span class="c">!     MOISTM - soil moisture in this layer (lb or kg)</span>
+<span class="w">   </span><span class="c">!     SOILM  - soil mass of this layer (lb or kg)</span>
+<span class="w">   </span><span class="c">!     NPM    - nitrogen parameters for this layer</span>
+<span class="w">   </span><span class="c">!     LAYID  - character identifier for this layer</span>
+<span class="w">   </span><span class="c">!     KPLN   - first-order plant-uptake parameter for this layer</span>
+<span class="w">   </span><span class="c">!     NUPTFG - flag indicating which method is used to calculate plant uptake</span>
+<span class="w">   </span><span class="c">!              0: first-order rate; 1: yield-based algorithm;</span>
+<span class="w">   </span><span class="c">!              2 or -2: half-saturation (Michaelis-Menton) kinetics</span>
+<span class="w">   </span><span class="c">!     FIXNFG - flag to turn on/off nitrogen fixation (NUPTFG= 1 only)</span>
+<span class="w">   </span><span class="c">!     ALPNFG - flag to turn on/off above-ground and litter n compartments</span>
+<span class="w">   </span><span class="c">!     AMVOFG - flag to turn on/off ammonia volatilization</span>
+<span class="w">   </span><span class="c">!     NUPTG  - plant uptake target for this layer (NUPTFG= 1)</span>
+<span class="w">   </span><span class="c">!     NMXRAT - ratio of maximum plant uptake to target uptake (NUPTFG= 1)</span>
+<span class="w">   </span><span class="c">!     WILTPT - wilting point: soil moisture cutoff for plant uptake for this</span>
+<span class="w">   </span><span class="c">!              layer (NUPTFG= 1)</span>
+<span class="w">   </span><span class="c">!     ORNPM  - organic n parameters for this layer</span>
+<span class="w">   </span><span class="c">!     KVOL   - first-order ammonia volatilization rate for this layer</span>
+<span class="w">   </span><span class="c">!     THVOL  - temperature correction coefficient for ammonia volatilization</span>
+<span class="w">   </span><span class="c">!     TRFVOL - reference temperature for ammonia volatilization</span>
+<span class="w">   </span><span class="c">!     KSAT   - max rate parameters for half-saturation kinetics for this layer</span>
+<span class="w">   </span><span class="c">!     CSAT   - half-saturation constants for this layer</span>
+<span class="w">   </span><span class="c">!     KRET   - plant N return rate for this layer</span>
+<span class="w">   </span><span class="c">!     KRETF  - refractory fraction of plant N return</span>
+<span class="w">   </span><span class="c">!     ANUTF  - above-ground plant uptake fraction</span>
+<span class="w">   </span><span class="c">!     SMST   - soil moisture storage in inches</span>
+<span class="w">   </span><span class="c">!     NDEFC  - cumulative plant uptake deficit for this layer (NUPTFG= 1)</span>
+<span class="w">   </span><span class="c">!     NWCNT  - warning counts</span>
+<span class="w">   </span><span class="c">!     NECNT  - error count</span>
+<span class="w">   </span><span class="c">!     AGPLTN - above-ground plant n storage</span>
+<span class="w">   </span><span class="c">!     NIT    - storages of each species of nitrogen in this layer</span>
+<span class="w">   </span><span class="c">!     NITRXF - current reaction fluxes for this layer</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nh4id</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">adsam</span><span class="p">,</span><span class="w"> </span><span class="n">agutf</span><span class="p">,</span><span class="w"> </span><span class="n">amad</span><span class="p">,</span><span class="w"> </span><span class="n">amconc</span><span class="p">,</span><span class="w"> </span><span class="n">amcy</span><span class="p">,</span><span class="w"> </span><span class="n">amdefc</span><span class="p">,</span><span class="w"> </span><span class="n">ammif</span><span class="p">,</span><span class="w"> </span><span class="n">amsu</span><span class="p">,</span><span class="w"> </span><span class="n">amsulo</span><span class="p">,</span><span class="w"> </span><span class="n">amvo</span><span class="p">,</span><span class="w"> </span><span class="n">cmaxam</span><span class="p">,</span><span class="w"> </span><span class="n">csiam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">csini</span><span class="p">,</span><span class="w"> </span><span class="n">csuam</span><span class="p">,</span><span class="w"> </span><span class="n">csuni</span><span class="p">,</span><span class="w"> </span><span class="n">deni</span><span class="p">,</span><span class="w"> </span><span class="n">desam</span><span class="p">,</span><span class="w"> </span><span class="n">dif35</span><span class="p">,</span><span class="w"> </span><span class="n">frac</span><span class="p">,</span><span class="w"> </span><span class="n">immam</span><span class="p">,</span><span class="w"> </span><span class="n">immni</span><span class="p">,</span><span class="w"> </span><span class="n">kadam</span><span class="p">,</span><span class="w"> </span><span class="n">kam</span><span class="p">,</span><span class="w"> </span><span class="n">kamk</span><span class="p">,</span><span class="w"> </span><span class="n">kdni</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kdnik</span><span class="p">,</span><span class="w"> </span><span class="n">kdsam</span><span class="p">,</span><span class="w"> </span><span class="n">kf1am</span><span class="p">,</span><span class="w"> </span><span class="n">kimam</span><span class="p">,</span><span class="w"> </span><span class="n">kimamk</span><span class="p">,</span><span class="w"> </span><span class="n">kimni</span><span class="p">,</span><span class="w"> </span><span class="n">kimnik</span><span class="p">,</span><span class="w"> </span><span class="n">klon</span><span class="p">,</span><span class="w"> </span><span class="n">kni</span><span class="p">,</span><span class="w"> </span><span class="n">knik</span><span class="p">,</span><span class="w"> </span><span class="n">konlr</span><span class="p">,</span><span class="w"> </span><span class="n">konlrk</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kplnk</span><span class="p">,</span><span class="w"> </span><span class="n">kron</span><span class="p">,</span><span class="w"> </span><span class="n">ksiam</span><span class="p">,</span><span class="w"> </span><span class="n">ksiamk</span><span class="p">,</span><span class="w"> </span><span class="n">ksini</span><span class="p">,</span><span class="w"> </span><span class="n">ksinik</span><span class="p">,</span><span class="w"> </span><span class="n">ksuam</span><span class="p">,</span><span class="w"> </span><span class="n">ksuamk</span><span class="p">,</span><span class="w"> </span><span class="n">ksuni</span><span class="p">,</span><span class="w"> </span><span class="n">ksunik</span><span class="p">,</span><span class="w"> </span><span class="n">kvolk</span><span class="p">,</span><span class="w"> </span><span class="n">maxupt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">n1iam</span><span class="p">,</span><span class="w"> </span><span class="n">nfix</span><span class="p">,</span><span class="w"> </span><span class="n">nh4utf</span><span class="p">,</span><span class="w"> </span><span class="n">niconc</span><span class="p">,</span><span class="w"> </span><span class="n">nitrf</span><span class="p">,</span><span class="w"> </span><span class="n">no3</span><span class="p">,</span><span class="w"> </span><span class="n">no3utf</span><span class="p">,</span><span class="w"> </span><span class="n">plon</span><span class="p">,</span><span class="w"> </span><span class="n">pltn</span><span class="p">,</span><span class="w"> </span><span class="n">pret</span><span class="p">,</span><span class="w"> </span><span class="n">pretl</span><span class="p">,</span><span class="w"> </span><span class="n">pretr</span><span class="p">,</span><span class="w"> </span><span class="n">pron</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rfon</span><span class="p">,</span><span class="w"> </span><span class="n">slon</span><span class="p">,</span><span class="w"> </span><span class="n">sron</span><span class="p">,</span><span class="w"> </span><span class="n">tamad</span><span class="p">,</span><span class="w"> </span><span class="n">tamsu</span><span class="p">,</span><span class="w"> </span><span class="n">tfrac</span><span class="p">,</span><span class="w"> </span><span class="n">thkada</span><span class="p">,</span><span class="w"> </span><span class="n">thkam</span><span class="p">,</span><span class="w"> </span><span class="n">thkdni</span><span class="p">,</span><span class="w"> </span><span class="n">thkdsa</span><span class="p">,</span><span class="w"> </span><span class="n">thkima</span><span class="p">,</span><span class="w"> </span><span class="n">thkimn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">thkni</span><span class="p">,</span><span class="w"> </span><span class="n">thnlr</span><span class="p">,</span><span class="w"> </span><span class="n">thpln</span><span class="p">,</span><span class="w"> </span><span class="n">tlon</span><span class="p">,</span><span class="w"> </span><span class="n">tnh4</span><span class="p">,</span><span class="w"> </span><span class="n">tno3</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chstr</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chstr1</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tplon</span><span class="p">,</span><span class="w"> </span><span class="n">tpltn</span><span class="p">,</span><span class="w"> </span><span class="n">tron</span><span class="p">,</span><span class="w"> </span><span class="n">utam</span><span class="p">,</span><span class="w"> </span><span class="n">utama</span><span class="p">,</span><span class="w"> </span><span class="n">utamab</span><span class="p">,</span><span class="w"> </span><span class="n">utamfr</span><span class="p">,</span><span class="w"> </span><span class="n">utnact</span><span class="p">,</span><span class="w"> </span><span class="n">utni</span><span class="p">,</span><span class="w"> </span><span class="n">utnia</span><span class="p">,</span><span class="w"> </span><span class="n">utntot</span><span class="p">,</span><span class="w"> </span><span class="n">xfixam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">xmaxam</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">chstr</span><span class="p">,</span><span class="w"> </span><span class="n">chstr1</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">nh4id</span><span class="o">/</span><span class="s2">"AMMO"</span><span class="p">,</span><span class="w"> </span><span class="s2">"NIUM"</span><span class="p">,</span><span class="w"> </span><span class="s2">"    "</span><span class="p">,</span><span class="w"> </span><span class="s2">"    "</span><span class="p">,</span><span class="w"> </span><span class="s2">"    "</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">firord</span><span class="p">,</span><span class="w"> </span><span class="n">omsg</span><span class="p">,</span><span class="w"> </span><span class="n">omstc</span><span class="p">,</span><span class="w"> </span><span class="n">omstd</span><span class="p">,</span><span class="w"> </span><span class="n">omsti</span><span class="p">,</span><span class="w"> </span><span class="n">omstr</span><span class="p">,</span><span class="w"> </span><span class="n">sv</span>
+
+<span class="w">   </span><span class="c">!     + + + HISTORY + + +</span>
+<span class="w">   </span><span class="c">!     10/16/2008  PBD prevent divide by zero error if storages</span>
+<span class="w">   </span><span class="c">!                 are practically zero</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     write(messu,*) 'into HPERNIT:NITRXN'</span>
+<span class="w">   </span><span class="n">i4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">sclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">310</span>
+<span class="w">   </span><span class="c">!     assign values to local variables where necessary</span>
+<span class="w">   </span><span class="c">!     general parameters</span>
+<span class="w">   </span><span class="n">no3utf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">nh4utf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thpln</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thkdsa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thkada</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thkimn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thkam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thkdni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thkni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thkima</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="w">   </span><span class="n">cmaxam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gnpm</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     layer specific parameters</span>
+<span class="w">   </span><span class="n">kdsam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">kadam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">kimni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">kam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">kdni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">   </span><span class="n">kni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">   </span><span class="n">kimam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="w">   </span><span class="n">xfixam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="w">   </span><span class="n">xmaxam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="w">   </span><span class="n">kf1am</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="w">   </span><span class="n">n1iam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Npm</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     organic nitrogen parameters</span>
+<span class="w">   </span><span class="n">klon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ornpm</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">kron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ornpm</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">konlr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ornpm</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">thnlr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ornpm</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     saturation kinetics parameters</span>
+<span class="w">   </span><span class="n">ksuni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ksat</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ksuam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ksat</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ksini</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ksat</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ksiam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ksat</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">csuni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Csat</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">csuam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Csat</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">csini</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Csat</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">csiam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Csat</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     layer specific storages of nitrogen</span>
+<span class="w">   </span><span class="n">plon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">amad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">amsu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">no3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nit</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">pltn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nit</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">   </span><span class="n">slon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nit</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">   </span><span class="n">pron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nit</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="w">   </span><span class="n">sron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nit</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     layer specific reaction fluxes</span>
+<span class="w">   </span><span class="n">adsam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">desam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ammif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">immam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">   </span><span class="n">immni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">   </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="w">   </span><span class="n">nitrf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="w">   </span><span class="n">deni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="w">   </span><span class="n">amvo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="w">   </span><span class="n">rfon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+<span class="w">   </span><span class="n">pretl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="w">   </span><span class="n">pretr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span>
+<span class="w">   </span><span class="n">utama</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">14</span><span class="p">)</span>
+<span class="w">   </span><span class="n">utnia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<span class="w">   </span><span class="n">nfix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     set other needed local variables</span>
+<span class="w">   </span><span class="n">utntot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utam</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Alpnfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       above-ground and litter compartments being simulated</span>
+<span class="w">      </span><span class="n">agutf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Anutf</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       no above-ground plant uptake</span>
+<span class="w">      </span><span class="n">agutf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     write(messu,*) '  in HPERNIT:NITRXN at CRXNFG'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Crxnfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       chemical (adsorption/desorption) fluxes are</span>
+<span class="w">      </span><span class="c">!       recalculated this interval</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Forafg</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         ammonium is adsorbed/desorbed by first order kinetics</span>
+<span class="w">         </span><span class="c">!         with this method the adsorption/desorption fluxes are</span>
+<span class="w">         </span><span class="c">!         calculated every cnumn intervals in units of the basic</span>
+<span class="w">         </span><span class="c">!         simulation interval (mass/area-ivl); the updating of the</span>
+<span class="w">         </span><span class="c">!         storages is done every interval</span>
+
+<span class="w">         </span><span class="k">CALL </span><span class="n">firord</span><span class="p">(</span><span class="n">Tmp</span><span class="p">,</span><span class="w"> </span><span class="n">Moistm</span><span class="p">,</span><span class="w"> </span><span class="n">kdsam</span><span class="p">,</span><span class="w"> </span><span class="n">kadam</span><span class="p">,</span><span class="w"> </span><span class="n">thkdsa</span><span class="p">,</span><span class="w"> </span><span class="n">thkada</span><span class="p">,</span><span class="w"> </span><span class="n">amsu</span><span class="p">,</span><span class="w"> </span><span class="n">amad</span><span class="p">,</span><span class="w"> </span><span class="n">adsam</span><span class="p">,</span><span class="w"> </span><span class="n">desam</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         ammonium is adsorbed/desorbed using the single value</span>
+<span class="w">         </span><span class="c">!         freundlich method</span>
+<span class="w">         </span><span class="c">!         with this method the adsorption/desorption is instantaneous</span>
+<span class="w">         </span><span class="c">!         and is done every cnumn intervals.  because this method is</span>
+<span class="w">         </span><span class="c">!         instantaneous, no updating of the storages is done during</span>
+<span class="w">         </span><span class="c">!         intermediate intervals</span>
+
+<span class="w">         </span><span class="c">!         total ammonium</span>
+<span class="w">         </span><span class="n">tnh4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amsu</span>
+
+<span class="w">         </span><span class="k">CALL </span><span class="n">sv</span><span class="p">(</span><span class="n">Moistm</span><span class="p">,</span><span class="w"> </span><span class="n">Soilm</span><span class="p">,</span><span class="w"> </span><span class="n">tnh4</span><span class="p">,</span><span class="w"> </span><span class="n">xfixam</span><span class="p">,</span><span class="w"> </span><span class="n">cmaxam</span><span class="p">,</span><span class="w"> </span><span class="n">xmaxam</span><span class="p">,</span><span class="w"> </span><span class="n">kf1am</span><span class="p">,</span><span class="w"> </span><span class="n">n1iam</span><span class="p">,</span><span class="w"> </span><span class="n">Lsno</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">Datim</span><span class="p">,</span><span class="w"> </span><span class="n">Itmaxa</span><span class="p">,</span><span class="w"> </span><span class="n">nh4id</span><span class="p">,</span><span class="w"> </span><span class="n">Layid</span><span class="p">,</span><span class="w"> </span><span class="n">amsu</span><span class="p">,</span><span class="w"> </span><span class="n">Necnt</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">amcy</span><span class="p">,</span><span class="w"> </span><span class="n">amad</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         zero fluxes since this method is based on</span>
+<span class="w">         </span><span class="c">!         instantaneous equilibrium</span>
+<span class="w">         </span><span class="n">adsam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">desam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">         </span><span class="c">!         any crystalline ammonium formed is considered adsorbed</span>
+<span class="w">         </span><span class="n">amad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amcy</span>
+
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!     write(messu,*) '  in HPERNIT:NITRXN at BRXNFG'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Brxnfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       biochemical transformation fluxes are recalculated</span>
+<span class="w">      </span><span class="c">!       this interval</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Tmp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Moistm</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="mf">0.0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is sufficient soil layer temperature (in deg c)</span>
+<span class="w">         </span><span class="c">!         and moisture for biochemical transformations to occur</span>
+
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Tmp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="mf">5.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           soil layer temperature in deg c is less than</span>
+<span class="w">            </span><span class="c">!           optimum, modify inputted first order reaction rates</span>
+<span class="w">            </span><span class="c">!           decrease the inputted first order reaction rates</span>
+<span class="w">            </span><span class="c">!           by the modified arrhenius equation</span>
+<span class="w">            </span><span class="n">dif35</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tmp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="mf">5.0</span>
+<span class="w">            </span><span class="n">kdnik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kdni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thkdni</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">            </span><span class="n">kimamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kimam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thkima</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">            </span><span class="n">kimnik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kimni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thkimn</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">            </span><span class="n">kamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thkam</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">            </span><span class="c">!             first order plant uptake</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">kplnk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Kpln</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thpln</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">            </span><span class="n">knik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thkni</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">            </span><span class="n">konlrk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">konlr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thnlr</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             max rates for saturation kinetics</span>
+<span class="w">               </span><span class="n">ksunik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksuni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thpln</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">               </span><span class="n">ksuamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksuam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thpln</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">               </span><span class="n">ksinik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksini</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thkimn</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">               </span><span class="n">ksiamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksiam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">thkima</span><span class="o">**</span><span class="n">dif35</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             zero rates</span>
+<span class="w">               </span><span class="n">ksunik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">ksuamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">ksinik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">ksiamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         ELSE</span>
+<span class="w">            </span><span class="c">!           soil layer temperature in deg c is at optimum,</span>
+<span class="w">            </span><span class="c">!           use inputted first order reaction rates</span>
+<span class="w">            </span><span class="n">kdnik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kdni</span>
+<span class="w">            </span><span class="n">kimamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kimam</span>
+<span class="w">            </span><span class="n">kimnik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kimni</span>
+<span class="w">            </span><span class="n">kamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kam</span>
+<span class="w">            </span><span class="c">!             first order plant uptake</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">kplnk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Kpln</span>
+<span class="w">            </span><span class="n">knik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kni</span>
+<span class="w">            </span><span class="n">konlrk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">konlr</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             max rates for saturation kinetics</span>
+<span class="w">               </span><span class="n">ksunik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksuni</span>
+<span class="w">               </span><span class="n">ksuamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksuam</span>
+<span class="w">               </span><span class="n">ksinik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksini</span>
+<span class="w">               </span><span class="n">ksiamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksiam</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             zero rates</span>
+<span class="w">               </span><span class="n">ksunik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">ksuamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">ksinik</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">               </span><span class="n">ksiamk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">Amvofg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           temperature correction for ammonia volatilization</span>
+<span class="w">            </span><span class="n">kvolk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Kvol</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Thvol</span><span class="o">**</span><span class="p">(</span><span class="n">Tmp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Trfvol</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           zero rate</span>
+<span class="w">            </span><span class="n">kvolk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">END IF</span>
+
+<span class="w">         </span><span class="c">!         recompute transformation fluxes.  this is done every</span>
+<span class="w">         </span><span class="c">!         bnumn intervals in units of the basic simulation</span>
+<span class="w">         </span><span class="c">!         interval (mass/area-ivl); however, the updating</span>
+<span class="w">         </span><span class="c">!         of the storages is done every interval;  the exception</span>
+<span class="w">         </span><span class="c">!         is nitrogen fixation, which is recomputed every interval</span>
+
+<span class="w">         </span><span class="c">!         nitrification</span>
+<span class="w">         </span><span class="n">nitrf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">knik</span>
+
+<span class="w">         </span><span class="c">!         denitrification</span>
+<span class="w">         </span><span class="n">deni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">no3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kdnik</span>
+
+<span class="w">         </span><span class="c">!         organic nitrogen ammonification</span>
+<span class="w">         </span><span class="n">ammif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plon</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kamk</span>
+
+<span class="w">         </span><span class="c">!         ammonia volatilization</span>
+<span class="w">         </span><span class="n">amvo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kvolk</span>
+
+<span class="w">         </span><span class="c">!         conversion of particulate labile organic n to refractory</span>
+<span class="w">         </span><span class="n">rfon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plon</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">konlrk</span>
+
+<span class="w">         </span><span class="c">!         plant nitrogen return - not temperature-adjusted</span>
+<span class="w">         </span><span class="n">pret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pltn</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Kret</span>
+<span class="w">         </span><span class="n">pretr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pret</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Kretf</span>
+<span class="w">         </span><span class="n">pretl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pret</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pretr</span>
+
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           immobilization is first-order</span>
+
+<span class="w">            </span><span class="c">!           nitrate immobilization</span>
+<span class="w">            </span><span class="n">immni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">no3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kimnik</span>
+
+<span class="w">            </span><span class="c">!           ammonium immobilization</span>
+<span class="w">            </span><span class="n">immam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kimamk</span>
+
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">((</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           immobilization is half-saturation kinetics</span>
+
+<span class="w">            </span><span class="c">!           compute current concentrations</span>
+<span class="w">            </span><span class="n">niconc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">no3</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Moistm</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0E6</span>
+<span class="w">            </span><span class="n">amconc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Moistm</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0E6</span>
+
+<span class="w">            </span><span class="c">!           nitrate immobilization</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">niconc</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             no nitrate present</span>
+<span class="w">               </span><span class="n">immni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             nitrate present</span>
+<span class="w">               </span><span class="n">immni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksinik</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">niconc</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">csini</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">niconc</span><span class="p">)</span>
+<span class="w">               </span><span class="n">immni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">immni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Moistm</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1.0E6</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!           ammonium immobilization</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">amconc</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             no solution ammonia present</span>
+<span class="w">               </span><span class="n">immam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             solution ammonia present</span>
+<span class="w">               </span><span class="n">immam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksiamk</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">amconc</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">csiam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amconc</span><span class="p">)</span>
+<span class="w">               </span><span class="n">immam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">immam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Moistm</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1.0E6</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="k">         END IF</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           plant uptake is first-order</span>
+
+<span class="w">            </span><span class="c">!           plant uptake of nitrate</span>
+<span class="w">            </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">no3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kplnk</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">no3utf</span>
+
+<span class="w">            </span><span class="c">!           plant uptake of ammonium</span>
+<span class="w">            </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kplnk</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nh4utf</span>
+
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           plant uptake is yield-based</span>
+
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Smst</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Wiltpt</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             soil moisture is at or above wilting point</span>
+
+<span class="w">               </span><span class="c">!             try to take up optimum target plus seasonal deficit</span>
+<span class="w">               </span><span class="n">utntot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nuptg</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ndefc</span>
+
+<span class="w">               </span><span class="c">!             make sure maximum rate is not exceeded</span>
+<span class="w">               </span><span class="n">maxupt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nuptg</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Nmxrat</span>
+<span class="w">               </span><span class="c">!               reduce to maximum rate</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">utntot</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">maxupt</span><span class="p">)</span><span class="w"> </span><span class="n">utntot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">maxupt</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             soil moisture is below wilting point</span>
+<span class="w">               </span><span class="n">utntot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!           divide total target between nitrate and ammonia</span>
+<span class="w">            </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utntot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">no3utf</span>
+<span class="w">            </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utntot</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nh4utf</span>
+
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">((</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           plant uptake uses saturation kinetics</span>
+
+<span class="w">            </span><span class="c">!           nitrate</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">niconc</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             no nitrate present</span>
+<span class="w">               </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             nitrate present</span>
+<span class="w">               </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksunik</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">niconc</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">csuni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">niconc</span><span class="p">)</span>
+<span class="w">               </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Moistm</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1.0E6</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!           ammonia</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">amconc</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             no solution ammonia present</span>
+<span class="w">               </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             solution ammonia present</span>
+<span class="w">               </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ksuamk</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">amconc</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">csuam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amconc</span><span class="p">)</span>
+<span class="w">               </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Moistm</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1.0E6</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="k">         END IF</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">Alpnfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           divide plant uptake into above- and below-ground</span>
+<span class="w">            </span><span class="n">utama</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">agutf</span>
+<span class="w">            </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utama</span>
+<span class="w">            </span><span class="n">utnia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">agutf</span>
+<span class="w">            </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utnia</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      ELSE</span>
+<span class="w">         </span><span class="c">!         there are no biochemical transformations occurring due</span>
+<span class="w">         </span><span class="c">!         to either low temperatures or low moisture</span>
+<span class="w">         </span><span class="c">!         zero fluxes</span>
+<span class="w">         </span><span class="n">deni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">immni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">ammif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">immam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">nitrf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">amvo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">rfon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">pretl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">pretr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">utama</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">utnia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">utntot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!     update all storages to account for fluxes - done every</span>
+<span class="w">   </span><span class="c">!     interval; check and fix any storages that may be negative</span>
+
+<span class="w">   </span><span class="c">!     initalize the fraction used to change any negative storages</span>
+<span class="w">   </span><span class="c">!     that may have been computed; frac also acts as a flag</span>
+<span class="w">   </span><span class="c">!     indicating negative storages were projected (when &lt; 1.0)</span>
+<span class="w">   </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+
+<span class="w">   </span><span class="c">!     calculate temporary particulate labile organic nitrogen in storage</span>
+<span class="w">   </span><span class="c">!       set to zero if practically zero</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">plon</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0E-20</span><span class="p">)</span><span class="w"> </span><span class="n">plon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="n">tplon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ammif</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">immam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">immni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pretl</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rfon</span>
+
+<span class="w">   </span><span class="c">!     write(messu,*) '  in HPERNIT:NITRXN at TPLON'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tplon</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       negative storage value is unrealistic</span>
+<span class="w">      </span><span class="c">!       calculate that fraction of the flux that is</span>
+<span class="w">      </span><span class="c">!       needed to make the storage zero</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">plon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tplon</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1E-20</span><span class="p">)</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plon</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">plon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tplon</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       write a warning that the organic nitrogen value will</span>
+<span class="w">      </span><span class="c">!       be fixed up so that it does not go negative</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstd</span><span class="p">(</span><span class="n">Datim</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Lsno</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">frac</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">plon</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">tplon</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">ammif</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">immam</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">immni</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">pretl</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">rfon</span><span class="p">)</span>
+<span class="w">      </span><span class="n">chstr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Layid</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">chstr1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Nwcnt</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     calculate temporary adsorbed ammonium in storage</span>
+<span class="w">   </span><span class="c">!       set to zero if practically zero</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">amad</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0E-20</span><span class="p">)</span><span class="w"> </span><span class="n">amad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="n">tamad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">desam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">adsam</span>
+
+<span class="w">   </span><span class="c">!     write(messu,*) '  in HPERNIT:NITRXN at TAMAD'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tamad</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="w">      </span><span class="c">!       negative storage value is unrealistic</span>
+<span class="w">      </span><span class="c">!       calculate that fraction of the flux that is</span>
+<span class="w">      </span><span class="c">!       needed to make the storage zero</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">amad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tamad</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1E-20</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">tfrac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amad</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">amad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tamad</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         keep the smaller fraction; the smaller fraction</span>
+<span class="w">         </span><span class="c">!         of the fluxes will make all the storages either zero</span>
+<span class="w">         </span><span class="c">!         or positive</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tfrac</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frac</span><span class="p">)</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tfrac</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       write a warning that the adsorbed value of ammonium will</span>
+<span class="w">      </span><span class="c">!       be fixed up so that it does not go negative</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstd</span><span class="p">(</span><span class="n">Datim</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Lsno</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">frac</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">amad</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">tamad</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">adsam</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">desam</span><span class="p">)</span>
+<span class="w">      </span><span class="n">chstr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Layid</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">chstr1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Nwcnt</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     calculate temporary nitrate in storage</span>
+<span class="w">   </span><span class="c">!       set to zero if practically zero</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">no3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0E-20</span><span class="p">)</span><span class="w"> </span><span class="n">no3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="n">tno3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">no3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nitrf</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">immni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">deni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utnia</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     write(messu,*) '  in HPERNIT:NITRXN at TNO3'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tno3</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       negative storage value is unrealistic</span>
+<span class="w">      </span><span class="c">!       calculate that fraction of the flux that is</span>
+<span class="w">      </span><span class="c">!       needed to make the storage zero</span>
+<span class="w">      </span><span class="c">!       write(messu,*) '  in HPERNIT:NITRXN:NO3,TNO3 ',NO3,TNO3</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">no3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tno3</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1E-20</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">tfrac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">no3</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">no3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tno3</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!         write(messu,*) '  in HPERNIT:NITRXN:TFRAC ',TFRAC</span>
+
+<span class="w">         </span><span class="c">!         keep the smaller fraction; the smaller fraction</span>
+<span class="w">         </span><span class="c">!         of the fluxes will make all the storages either zero</span>
+<span class="w">         </span><span class="c">!         or positive</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tfrac</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frac</span><span class="p">)</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tfrac</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       write a warning that the value of nitrate in storage will</span>
+<span class="w">      </span><span class="c">!       be fixed up so that it does not go negative</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstd</span><span class="p">(</span><span class="n">Datim</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Lsno</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">frac</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">no3</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">tno3</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">nitrf</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">immni</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">deni</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">utni</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">utnia</span><span class="p">)</span>
+<span class="w">      </span><span class="n">chstr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Layid</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">chstr1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Nwcnt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     calculate temporary solution ammonium in storage</span>
+<span class="w">   </span><span class="c">!       set to zero if practically zero</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">amsu</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0E-20</span><span class="p">)</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="n">tamsu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">desam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ammif</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">adsam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">immam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utama</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nitrf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amvo</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     write(messu,*) '  in HPERNIT:NITRXN at NUPTFG'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       set a threshold value for solution ammonium in storage</span>
+<span class="w">      </span><span class="n">amsulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.001</span>
+<span class="w">      </span><span class="n">utamab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utama</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">tamsu</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">amsulo</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">utamab</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         determine reduction</span>
+<span class="w">         </span><span class="n">amdefc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsulo</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tamsu</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">amdefc</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">utamab</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           shut off uptake completely</span>
+<span class="w">            </span><span class="n">tamsu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tamsu</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utamab</span>
+<span class="w">            </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="n">utama</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           prorate reduction</span>
+<span class="w">            </span><span class="n">utamfr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amdefc</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">utamab</span>
+<span class="w">            </span><span class="n">tamsu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tamsu</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">utamfr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">utamab</span><span class="p">)</span>
+<span class="w">            </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utamfr</span><span class="p">)</span>
+<span class="w">            </span><span class="n">utama</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utama</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utamfr</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">tamsu</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       negative storage value is unrealistic</span>
+<span class="w">      </span><span class="c">!       write a warning that the solution value of ammonium will</span>
+<span class="w">      </span><span class="c">!       be fixed up so that it does not go negative</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">amsu</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tamsu</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1E-20</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">tfrac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">amsu</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tamsu</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         keep the smaller fraction; the smaller fraction</span>
+<span class="w">         </span><span class="c">!         of the fluxes will make all the storages either zero</span>
+<span class="w">         </span><span class="c">!         or positive</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tfrac</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frac</span><span class="p">)</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tfrac</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      CALL </span><span class="n">omstd</span><span class="p">(</span><span class="n">Datim</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Lsno</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">frac</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">amsu</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">tamsu</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">adsam</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">desam</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">ammif</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">immam</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">nitrf</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">utam</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">utama</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">amvo</span><span class="p">)</span>
+<span class="w">      </span><span class="n">chstr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Layid</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">chstr1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Nwcnt</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     calculate temporary below-ground plant n in storage</span>
+<span class="w">   </span><span class="c">!       set to zero if practically zero</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">pltn</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0E-20</span><span class="p">)</span><span class="w"> </span><span class="n">pltn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="n">tpltn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pltn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pretl</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pretr</span>
+
+<span class="w">   </span><span class="c">!     write(messu,*) '  in HPERNIT:NITRXN at TPLTN'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tpltn</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       negative storage value is unrealistic</span>
+<span class="w">      </span><span class="c">!       calculate that fraction of the flux that is</span>
+<span class="w">      </span><span class="c">!       needed to make the storage zero</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">pltn</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tpltn</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1E-20</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">tfrac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pltn</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">pltn</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tpltn</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         keep the smaller fraction; the smaller fraction</span>
+<span class="w">         </span><span class="c">!         of the fluxes will make all the storages either zero</span>
+<span class="w">         </span><span class="c">!         or positive</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tfrac</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">frac</span><span class="p">)</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tfrac</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">frac</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       no storages have gone negative; use the temporary values</span>
+<span class="w">      </span><span class="n">plon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tplon</span>
+<span class="w">      </span><span class="n">amad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tamad</span>
+<span class="w">      </span><span class="n">no3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tno3</span>
+<span class="w">      </span><span class="n">amsu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tamsu</span>
+<span class="w">      </span><span class="n">pltn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tpltn</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       at least one of the storages has gone negative</span>
+<span class="w">      </span><span class="c">!       use frac to adjust the fluxes to make all the storages</span>
+<span class="w">      </span><span class="c">!       zero or positive</span>
+<span class="w">      </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.9999</span>
+<span class="w">      </span><span class="n">adsam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adsam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">desam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">desam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">ammif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ammif</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">immam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">immam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">utam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">immni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">immni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">utni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">nitrf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nitrf</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">deni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deni</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">amvo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amvo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">rfon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rfon</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">pretl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pretl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">pretr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pretr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">utama</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utama</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+<span class="w">      </span><span class="n">utnia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utnia</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span>
+
+<span class="w">      </span><span class="c">!       recalculate the storages</span>
+<span class="w">      </span><span class="n">plon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ammif</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">immam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">immni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pretl</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rfon</span>
+<span class="w">      </span><span class="n">amad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amad</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">desam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">adsam</span>
+<span class="w">      </span><span class="n">no3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">no3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nitrf</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">immni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">deni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utnia</span><span class="p">)</span>
+<span class="w">      </span><span class="n">amsu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">desam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ammif</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">adsam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">immam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utama</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nitrf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amvo</span><span class="p">)</span>
+<span class="w">      </span><span class="n">pltn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pltn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pretl</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pretr</span>
+
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     add converted organic n and plant return to refractory storage</span>
+<span class="w">   </span><span class="n">pron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pron</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rfon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pretr</span>
+
+<span class="w">   </span><span class="c">!     partition particulate and solution fractions of organic n storages</span>
+
+<span class="w">   </span><span class="c">!     labile</span>
+<span class="w">   </span><span class="n">tlon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">slon</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">klon</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0E15</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       infinite paritition coefficient for labile</span>
+<span class="w">      </span><span class="n">slon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       partition labile</span>
+<span class="w">      </span><span class="n">slon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tlon</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">klon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="k">   </span><span class="n">plon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tlon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">slon</span>
+
+<span class="w">   </span><span class="c">!     refractory</span>
+<span class="w">   </span><span class="n">tron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pron</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sron</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">kron</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0E15</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       infinite paritition coefficient for labile</span>
+<span class="w">      </span><span class="n">sron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       partition labile</span>
+<span class="w">      </span><span class="n">sron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tron</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">kron</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="k">   </span><span class="n">pron</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tron</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">sron</span>
+
+<span class="w">   </span><span class="c">!       above-ground compartment simulated</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Alpnfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">Agpltn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Agpltn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utama</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utnia</span>
+
+<span class="w">   </span><span class="c">!     calculate nitrogen fixation every interval</span>
+<span class="w">   </span><span class="n">nfix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Fixnfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       see if there is still unsatisfied demand for uptake</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Tmp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Moistm</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="mf">0.0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is sufficient soil layer temperature (in deg c)</span>
+<span class="w">         </span><span class="c">!         and moisture for biochemical transformations to occur</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Smst</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Wiltpt</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           soil moisture is at or above wilting point</span>
+<span class="w">            </span><span class="n">utnact</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utnia</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">utama</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">utntot</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">utnact</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             still unsatisfied plant uptake demand</span>
+<span class="w">               </span><span class="n">nfix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utntot</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utnact</span>
+<span class="w">               </span><span class="n">pltn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pltn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nfix</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">agutf</span><span class="p">)</span>
+<span class="w">               </span><span class="n">Agpltn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Agpltn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nfix</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">agutf</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nuptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       accumulate any deficit</span>
+<span class="w">      </span><span class="n">Ndefc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ndefc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Nuptg</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utam</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utni</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utama</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">utnia</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">nfix</span>
+<span class="w">      </span><span class="c">!         deficit has been erased</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ndefc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0E-06</span><span class="p">)</span><span class="w"> </span><span class="n">Ndefc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     reassign storages to "permanent" array</span>
+<span class="w">   </span><span class="n">Nit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plon</span>
+<span class="w">   </span><span class="n">Nit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amad</span>
+<span class="w">   </span><span class="n">Nit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amsu</span>
+<span class="w">   </span><span class="n">Nit</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">no3</span>
+<span class="w">   </span><span class="n">Nit</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pltn</span>
+<span class="w">   </span><span class="n">Nit</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slon</span>
+<span class="w">   </span><span class="n">Nit</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pron</span>
+<span class="w">   </span><span class="n">Nit</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sron</span>
+
+<span class="w">   </span><span class="c">!     reassign fluxes to "permanent" array</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adsam</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">desam</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ammif</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">immam</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utam</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">immni</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utni</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nitrf</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">deni</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amvo</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rfon</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pretl</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pretr</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">14</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utama</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">utnia</span>
+<span class="w">   </span><span class="n">Nitrxf</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nfix</span>
+<span class="w">   </span><span class="c">!     write(messu,*) 'outof HPERNIT:NITRXN'</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">nitrxn</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

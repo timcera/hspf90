@@ -58,9 +58,6 @@ set_property(DIRECTORY PROPERTY ADDITIONAL_MAKE_CLEAN_FILES
 # syntax checking)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Optional documentation generation
-option(BUILD_DOCS "Build documentation" OFF)
-
 # Optional testing
 option(BUILD_TESTING "Build tests" OFF)
 
@@ -104,9 +101,6 @@ if(BUILD_TESTING)
   add_subdirectory(${CMAKE_SOURCE_DIR}/tests)
 endif()
 
-# Build the documentation
-add_subdirectory(docs)
-
 # Export this project for use by others
 set(INSTALL_CONFIGDIR ${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME})
 
@@ -126,12 +120,6 @@ configure_package_config_file(
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}Config.cmake
               ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}ConfigVersion.cmake
         DESTINATION ${INSTALL_CONFIGDIR})
-
-# Install the documentation
-install(
-  DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/docs/
-  DESTINATION ${CMAKE_INSTALL_DOCDIR}
-  OPTIONAL MESSAGE_NEVER)
 
 set(CONDA_PREFIX "$ENV{CONDA_PREFIX}")
 

@@ -34,7 +34,6 @@ SUBROUTINE vansi(Idsp)
    DATA lexit/.FALSE./
 
    IF (.NOT.(LFirst)) GOTO 200
-   !     CALL VANBK
    LFirst = .FALSE.
    GOTO 100
 
@@ -145,17 +144,3 @@ SUBROUTINE vansi(Idsp)
 
    !     ENDIF
 END SUBROUTINE vansi
-BLOCKDATA vanbk
-   IMPLICIT NONE(TYPE, EXTERNAL)
-   !
-   ! COMMON variable declarations
-   !
-   !
-   ! End of declarations
-   !
-   !  SUBROUTINE VANBK
-
-   !  Block data to set common block words.
-
-   !  RETURN
-END BLOCKDATA vanbk

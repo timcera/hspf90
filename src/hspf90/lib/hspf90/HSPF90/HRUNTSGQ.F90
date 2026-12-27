@@ -1983,4 +1983,5 @@ SUBROUTINE seqrd(Pvar, File, Datlen, Numval, Sclu, Messu, Msgfl, Knt, Endf, Crdd
    !       end of file was found
    300 Endf = 1
 
-   99999 END SUBROUTINE seqrd
+   99999 CONTINUE
+END SUBROUTINE seqrd

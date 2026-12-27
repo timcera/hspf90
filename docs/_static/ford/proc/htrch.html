@@ -1,0 +1,1079 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>htrch &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>htrch
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">183 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HRCHHTR.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hrchhtr.f90.html'>HRCHHTR.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">htrch</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/htrch.html#src">htrch</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine htrch()
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_crhht.html'>hspf_scratch_crhht</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_base.html'>hspf_scratch_base</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~htrch~~UsesGraph Pages: 1 -->
+<svg id="prochtrchUsesGraph" width="541pt" height="96pt"
+ viewBox="0.00 0.00 541.00 96.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~htrch~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 91.87)">
+<title>proc~~htrch~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-91.87 536.56,-91.87 536.56,4 -4,4"/>
+<!-- proc~htrch -->
+<g id="proc~~htrch~~UsesGraph_node1" class="node">
+<title>proc~htrch</title>
+<polygon fill="none" stroke="black" points="532.56,-65.52 478.56,-65.52 478.56,-42 532.56,-42 532.56,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="505.56" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50">htrch</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~htrch~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~htrch~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- proc~htrch&#45;&gt;iso_fortran_env -->
+<g id="proc~~htrch~~UsesGraph_edge1" class="edge">
+<title>proc~htrch&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M478.19,-64.81C467.36,-68.79 454.56,-72.78 442.56,-74.76 318.66,-95.17 284.88,-88.12 160.02,-74.76 145.69,-73.23 130.37,-70.45 116.23,-67.41"/>
+<polygon fill="#000000" stroke="#000000" points="117.19,-64.04 106.67,-65.27 115.66,-70.87 117.19,-64.04"/>
+</g>
+<!-- module~hspf_scratch_base -->
+<g id="proc~~htrch~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_base</title>
+<g id="a_proc~~htrch~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_base.html" xlink:title="hspf_scratch_base">
+<polygon fill="#337ab7" stroke="#337ab7" points="282.92,-23.52 181.39,-23.52 181.39,0 282.92,0 282.92,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.16" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_base</text>
+</a>
+</g>
+</g>
+<!-- proc~htrch&#45;&gt;module~hspf_scratch_base -->
+<g id="proc~~htrch~~UsesGraph_edge2" class="edge">
+<title>proc~htrch&#45;&gt;module~hspf_scratch_base</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M478.08,-43.31C467.23,-39.42 454.44,-35.33 442.56,-32.76 393.44,-22.12 336.64,-16.85 294.6,-14.25"/>
+<polygon fill="#000000" stroke="#000000" points="294.85,-10.76 284.66,-13.68 294.44,-17.75 294.85,-10.76"/>
+</g>
+<!-- module~hspf_scratch_crhht -->
+<g id="proc~~htrch~~UsesGraph_node4" class="node">
+<title>module~hspf_scratch_crhht</title>
+<g id="a_proc~~htrch~~UsesGraph_node4"><a xlink:href="../module/hspf_scratch_crhht.html" xlink:title="hspf_scratch_crhht">
+<polygon fill="#337ab7" stroke="#337ab7" points="442.56,-65.52 340.29,-65.52 340.29,-42 442.56,-42 442.56,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="391.43" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_crhht</text>
+</a>
+</g>
+</g>
+<!-- proc~htrch&#45;&gt;module~hspf_scratch_crhht -->
+<g id="proc~~htrch~~UsesGraph_edge3" class="edge">
+<title>proc~htrch&#45;&gt;module~hspf_scratch_crhht</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M478.27,-53.76C470.89,-53.76 462.54,-53.76 454.01,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="454.29,-50.26 444.29,-53.76 454.29,-57.26 454.29,-50.26"/>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;iso_fortran_env -->
+<g id="proc~~htrch~~UsesGraph_edge4" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M182.52,-23.91C161.8,-29.08 137.57,-35.14 116.36,-40.43"/>
+<polygon fill="#000000" stroke="#000000" points="115.58,-37.02 106.73,-42.84 117.28,-43.81 115.58,-37.02"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="proc~~htrch~~UsesGraph_node5" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_proc~~htrch~~UsesGraph_node5"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~htrch~~UsesGraph_edge5" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M181.16,-11.76C166.83,-11.76 150.9,-11.76 135.51,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="135.93,-8.26 125.93,-11.76 135.93,-15.26 135.93,-8.26"/>
+</g>
+<!-- module~hspf_scratch_crhht_storage -->
+<g id="proc~~htrch~~UsesGraph_node6" class="node">
+<title>module~hspf_scratch_crhht_storage</title>
+<g id="a_proc~~htrch~~UsesGraph_node6"><a xlink:href="../module/hspf_scratch_crhht_storage.html" xlink:title="hspf_scratch_crhht_storage">
+<polygon fill="#337ab7" stroke="#337ab7" points="304.29,-65.52 160.02,-65.52 160.02,-42 304.29,-42 304.29,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.16" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_crhht_storage</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_crhht&#45;&gt;module~hspf_scratch_crhht_storage -->
+<g id="proc~~htrch~~UsesGraph_edge6" class="edge">
+<title>module~hspf_scratch_crhht&#45;&gt;module~hspf_scratch_crhht_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M339.8,-53.76C332.17,-53.76 324.14,-53.76 316.04,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="316.11,-50.26 306.11,-53.76 316.11,-57.26 316.11,-50.26"/>
+</g>
+<!-- module~hspf_scratch_crhht_storage&#45;&gt;iso_fortran_env -->
+<g id="proc~~htrch~~UsesGraph_edge7" class="edge">
+<title>module~hspf_scratch_crhht_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.85,-53.76C145.3,-53.76 130.23,-53.76 116.44,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="116.71,-50.26 106.71,-53.76 116.71,-57.26 116.71,-50.26"/>
+</g>
+<!-- module~hspf_scratch_crhht_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~htrch~~UsesGraph_edge8" class="edge">
+<title>module~hspf_scratch_crhht_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M182.52,-41.61C163.87,-36.95 142.36,-31.58 122.78,-26.69"/>
+<polygon fill="#000000" stroke="#000000" points="123.84,-23.35 113.29,-24.32 122.15,-30.14 123.84,-23.35"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+    <em>None</em>
+    <br>
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~htrch~~CallsGraph Pages: 1 -->
+<svg id="prochtrchCallsGraph" width="152pt" height="368pt"
+ viewBox="0.00 0.00 152.00 368.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~htrch~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 363.52)">
+<title>proc~~htrch~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-363.52 148,-363.52 148,4 -4,4"/>
+<!-- proc~htrch -->
+<g id="proc~~htrch~~CallsGraph_node1" class="node">
+<title>proc~htrch</title>
+<polygon fill="none" stroke="black" points="54,-191.52 0,-191.52 0,-168 54,-168 54,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50">htrch</text>
+</g>
+<!-- advect -->
+<g id="proc~~htrch~~CallsGraph_node2" class="node">
+<title>advect</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">advect</text>
+</g>
+<!-- proc~htrch&#45;&gt;advect -->
+<g id="proc~~htrch~~CallsGraph_edge1" class="edge">
+<title>proc~htrch&#45;&gt;advect</title>
+<path fill="none" stroke="#000000" d="M30.92,-191.83C37.77,-218.32 56.85,-282.72 90,-326.76 90.15,-326.96 90.3,-327.15 90.45,-327.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-329.69 97.31,-334.43 92.87,-324.81 87.84,-329.69"/>
+</g>
+<!-- bedht2 -->
+<g id="proc~~htrch~~CallsGraph_node3" class="node">
+<title>bedht2</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bedht2</text>
+</g>
+<!-- proc~htrch&#45;&gt;bedht2 -->
+<g id="proc~~htrch~~CallsGraph_edge2" class="edge">
+<title>proc~htrch&#45;&gt;bedht2</title>
+<path fill="none" stroke="#000000" d="M33.44,-192C42.97,-212.58 64.12,-254.8 90,-284.76 90.34,-285.16 90.69,-285.55 91.05,-285.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-288.33 98.15,-292.67 93.3,-283.25 88.48,-288.33"/>
+</g>
+<!-- hreqts -->
+<g id="proc~~htrch~~CallsGraph_node4" class="node">
+<title>hreqts</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hreqts</text>
+</g>
+<!-- proc~htrch&#45;&gt;hreqts -->
+<g id="proc~~htrch~~CallsGraph_edge3" class="edge">
+<title>proc~htrch&#45;&gt;hreqts</title>
+<path fill="none" stroke="#000000" d="M39.04,-191.77C51.15,-204.76 71.35,-225.86 90,-242.76 90.61,-243.32 91.24,-243.87 91.87,-244.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-246.85 99.2,-250.63 93.82,-241.5 89.31,-246.85"/>
+</g>
+<!-- omsg -->
+<g id="proc~~htrch~~CallsGraph_node5" class="node">
+<title>omsg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsg</text>
+</g>
+<!-- proc~htrch&#45;&gt;omsg -->
+<g id="proc~~htrch~~CallsGraph_edge4" class="edge">
+<title>proc~htrch&#45;&gt;omsg</title>
+<path fill="none" stroke="#000000" d="M53.45,-191.91C61.84,-195.91 71.34,-200.44 80.35,-204.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-207.84 89.24,-208.99 81.72,-201.52 78.71,-207.84"/>
+</g>
+<!-- omstd -->
+<g id="proc~~htrch~~CallsGraph_node6" class="node">
+<title>omstd</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstd</text>
+</g>
+<!-- proc~htrch&#45;&gt;omstd -->
+<g id="proc~~htrch~~CallsGraph_edge5" class="edge">
+<title>proc~htrch&#45;&gt;omstd</title>
+<path fill="none" stroke="#000000" d="M54.4,-179.76C61.89,-179.76 70.18,-179.76 78.2,-179.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-183.26 88.1,-179.76 78.1,-176.26 78.1,-183.26"/>
+</g>
+<!-- omsti -->
+<g id="proc~~htrch~~CallsGraph_node7" class="node">
+<title>omsti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsti</text>
+</g>
+<!-- proc~htrch&#45;&gt;omsti -->
+<g id="proc~~htrch~~CallsGraph_edge6" class="edge">
+<title>proc~htrch&#45;&gt;omsti</title>
+<path fill="none" stroke="#000000" d="M53.45,-167.61C61.84,-163.61 71.34,-159.08 80.35,-154.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-158 89.24,-150.53 78.71,-151.68 81.72,-158"/>
+</g>
+<!-- omstr -->
+<g id="proc~~htrch~~CallsGraph_node8" class="node">
+<title>omstr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstr</text>
+</g>
+<!-- proc~htrch&#45;&gt;omstr -->
+<g id="proc~~htrch~~CallsGraph_edge7" class="edge">
+<title>proc~htrch&#45;&gt;omstr</title>
+<path fill="none" stroke="#000000" d="M39.04,-167.75C51.15,-154.76 71.35,-133.66 90,-116.76 90.61,-116.2 91.24,-115.65 91.87,-115.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-118.02 99.2,-108.89 89.31,-112.67 93.82,-118.02"/>
+</g>
+<!-- ratemp -->
+<g id="proc~~htrch~~CallsGraph_node9" class="node">
+<title>ratemp</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ratemp</text>
+</g>
+<!-- proc~htrch&#45;&gt;ratemp -->
+<g id="proc~~htrch~~CallsGraph_edge8" class="edge">
+<title>proc~htrch&#45;&gt;ratemp</title>
+<path fill="none" stroke="#000000" d="M33.44,-167.52C42.97,-146.94 64.12,-104.72 90,-74.76 90.34,-74.36 90.69,-73.97 91.05,-73.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-76.27 98.15,-66.85 88.48,-71.19 93.3,-76.27"/>
+</g>
+<!-- shadeh -->
+<g id="proc~~htrch~~CallsGraph_node10" class="node">
+<title>shadeh</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">shadeh</text>
+</g>
+<!-- proc~htrch&#45;&gt;shadeh -->
+<g id="proc~~htrch~~CallsGraph_edge9" class="edge">
+<title>proc~htrch&#45;&gt;shadeh</title>
+<path fill="none" stroke="#000000" d="M30.92,-167.69C37.77,-141.2 56.85,-76.8 90,-32.76 90.15,-32.56 90.3,-32.37 90.45,-32.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-34.71 97.31,-25.09 87.84,-29.83 92.87,-34.71"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">htrch</span>
+<span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">REAL64</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_crhht</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">adfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">airtmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">avdep</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">avdfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">bedflg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ccfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cfpres</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cfsaex</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cloud</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">datim</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dayfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delh</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delt60</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">deltt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dewfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dewtmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dsolar</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dsolfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">eldat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">eovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">erovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gatfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gatmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">htcf4</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">htexch</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">htwcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hydrfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iheat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ihtfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iunits</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ivl1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">katrad</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kcond</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kevap</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kgrnd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmud</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lapse</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">muddep</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndays</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nexits</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nxtmon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">oheat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">precfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qbed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qcon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qevap</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qlongw</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qprec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qsolar</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qtotal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rchno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rheat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">roheat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">shadfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">solfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">solrad</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">srovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tgflg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tgrnd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tgrndm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tgrndx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tmud</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tmuddt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tstop</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tw</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uunits</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">vol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">vols</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wdfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wind</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_base</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pad</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Simulate heat exchange and water temperature</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     + + + COMMON BLOCKS- SCRTCH, VERSION HTRCH2 + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tssub</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">avdepe</span><span class="p">,</span><span class="w"> </span><span class="n">cldfac</span><span class="p">,</span><span class="w"> </span><span class="n">cvqt</span><span class="p">,</span><span class="w"> </span><span class="n">delttw</span><span class="p">,</span><span class="w"> </span><span class="n">evap</span><span class="p">,</span><span class="w"> </span><span class="n">mprec</span><span class="p">,</span><span class="w"> </span><span class="n">otw</span><span class="p">,</span><span class="w"> </span><span class="n">rtw</span><span class="p">,</span><span class="w"> </span><span class="n">spd</span><span class="p">,</span><span class="w"> </span><span class="n">srad</span><span class="p">,</span><span class="w"> </span><span class="n">takelv</span><span class="p">,</span><span class="w"> </span><span class="n">tmp</span><span class="p">,</span><span class="w"> </span><span class="n">twkelv</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tws</span><span class="p">,</span><span class="w"> </span><span class="n">vpresa</span><span class="p">,</span><span class="w"> </span><span class="n">vpresw</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">REAL64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dtw</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dayval</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lvapor</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">tssub</span><span class="o">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="o">/</span><span class="s2">"RCHRES"</span><span class="p">,</span><span class="w"> </span><span class="s2">"HTRCH "</span><span class="p">,</span><span class="w"> </span><span class="s2">"HYDR  "</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">advect</span><span class="p">,</span><span class="w"> </span><span class="n">bedht2</span><span class="p">,</span><span class="w"> </span><span class="n">hreqts</span><span class="p">,</span><span class="w"> </span><span class="n">omsg</span><span class="p">,</span><span class="w"> </span><span class="n">omstd</span><span class="p">,</span><span class="w"> </span><span class="n">omsti</span><span class="p">,</span><span class="w"> </span><span class="n">omstr</span><span class="p">,</span><span class="w"> </span><span class="n">ratemp</span><span class="p">,</span><span class="w"> </span><span class="n">shadeh</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     get input time series; inflow of heat to rch/res is</span>
+<span class="w">   </span><span class="c">!     expressed in kcal.vol/l.ivl; heat is relative to 0 degreees c</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IHtfp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">IHeat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">IHtfp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="k">      </span><span class="n">IHeat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     volume of water in rch/res is obtained from inpad if module</span>
+<span class="w">   </span><span class="c">!     section hydr is inactive for this operation; avdepe is the</span>
+<span class="w">   </span><span class="c">!     average depth in english units</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">HYdrfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!THJ        AVDEP= PAD(AVDFP + IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"HYDR  "</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AVDEP "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">AVdfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">AVdep</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     convert average depth to english units and surface area to</span>
+<span class="w">   </span><span class="c">!     metric units, if necesary, for htrch calculations</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">UUnits</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">avdepe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVdep</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.28</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="k">      </span><span class="n">avdepe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AVdep</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     adcalc is always active if constituents are being simulated,</span>
+<span class="w">   </span><span class="c">!     so time series obtained from it do not have to be read from</span>
+<span class="w">   </span><span class="c">!     inpad</span>
+
+<span class="w">   </span><span class="c">!     perform advection; watertemp tw is treated as a concentration</span>
+<span class="w">   </span><span class="c">!     also save TW (TWS) for later use in the bed conduction models</span>
+<span class="w">   </span><span class="n">dtw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span>
+<span class="w">   </span><span class="n">tws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">advect</span><span class="p">(</span><span class="n">IHeat</span><span class="p">,</span><span class="w"> </span><span class="n">VOls</span><span class="p">,</span><span class="w"> </span><span class="n">SRovol</span><span class="p">,</span><span class="w"> </span><span class="n">VOl</span><span class="p">,</span><span class="w"> </span><span class="n">ERovol</span><span class="p">,</span><span class="w"> </span><span class="n">SOvol</span><span class="p">,</span><span class="w"> </span><span class="n">EOvol</span><span class="p">,</span><span class="w"> </span><span class="n">NExits</span><span class="p">,</span><span class="w"> </span><span class="n">dtw</span><span class="p">,</span><span class="w"> </span><span class="n">ROheat</span><span class="p">,</span><span class="w"> </span><span class="n">OHeat</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dtw</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">6</span><span class="mf">6.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ADfg</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         warning - water temperature is too high,</span>
+<span class="w">         </span><span class="c">!         may result in instability in OXREA</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstd</span><span class="p">(</span><span class="n">DAtim</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">RChno</span><span class="p">)</span>
+<span class="w">         </span><span class="n">rtw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="n">dtw</span><span class="p">,</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">rtw</span><span class="p">))</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">rtw</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">344</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">HTwcnt</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         reset water temp to value prior to advection</span>
+<span class="w">         </span><span class="n">dtw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tws</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+<span class="k">   </span><span class="n">TW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="n">dtw</span><span class="p">,</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">TW</span><span class="p">))</span>
+
+<span class="w">   </span><span class="c">!     simulate heat exchange with the atmosphere</span>
+
+<span class="w">   </span><span class="c">!     calculate solar radiation absorbed(qsolar); solrad,</span>
+<span class="w">   </span><span class="c">!     which is expressed in langleys/ivl, is the solar</span>
+<span class="w">   </span><span class="c">!     radiation at gage corrected for location of reach;</span>
+
+<span class="w">   </span><span class="c">!THJ      SOLRAD= PAD(SOLFP + IVL1)</span>
+<span class="w">   </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SOLRAD"</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">SOlfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">SOlrad</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SHadfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       perform shading calculations</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         get total daily input radiation</span>
+<span class="w">         </span><span class="c">!THJ          DSOL= PAD(DSOLFP+ IVL1)</span>
+<span class="w">         </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"DSOLAR"</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SHADFG"</span>
+<span class="w">         </span><span class="n">flgval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">DSolfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">DSolar</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       use shade module to compute solar radiation absorbed by stream</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">shadeh</span><span class="p">(</span><span class="n">srad</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!       10.0 is the conversion from ly/ivl to kcal/m2.ivl.</span>
+<span class="w">      </span><span class="n">QSolar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">srad</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       use constant shading factor</span>
+<span class="w">      </span><span class="c">!       0.97 accounts for surface reflection (assumed 3 percent);</span>
+<span class="w">      </span><span class="c">!       cfsaex is the ratio of radiation incident to water surface</span>
+<span class="w">      </span><span class="c">!       to gage radiation values (accounts for regional</span>
+<span class="w">      </span><span class="c">!       differences, shading of water surface,etc);</span>
+<span class="w">      </span><span class="c">!       10.0 is the conversion from ly/ivl to kcal/m2.ivl.</span>
+<span class="w">      </span><span class="n">QSolar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.97</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">CFsaex</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SOlrad</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     calculate heat transfer rates for water surface; units are</span>
+<span class="w">   </span><span class="c">!     kcal/m2.ivl</span>
+
+<span class="w">   </span><span class="c">!     get quantity of precipitation and convert ft/ivl to m/ivl,</span>
+<span class="w">   </span><span class="c">!     if necessary</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PRecfp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">PRec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">PRecfp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PRec</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">IUnits</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            </span><span class="n">mprec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRec</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="k">            </span><span class="n">mprec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRec</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.2808</span>
+<span class="w">         </span><span class="k">END IF</span>
+
+<span class="w">         </span><span class="c">!         calculate heat added by precip, assuming temperature is</span>
+<span class="w">         </span><span class="c">!         equal to reach/res water temperature</span>
+<span class="w">         </span><span class="n">QPrec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mprec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">QPrec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">mprec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       precipitation not considered</span>
+<span class="w">      </span><span class="n">QPrec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">mprec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     calculate cloud cover factor for determination of</span>
+<span class="w">   </span><span class="c">!     atmospheric longwave radiation</span>
+<span class="w">   </span><span class="c">!THJ      CLOUD = PAD(CCFP+IVL1)</span>
+<span class="w">   </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CLOUD "</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">CCfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">CLoud</span><span class="p">)</span>
+<span class="w">   </span><span class="n">cldfac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0017</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">CLoud</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="w">   </span><span class="c">!     get gage air temperature</span>
+<span class="w">   </span><span class="c">!THJ      GATMP = PAD(GATFP+IVL1)</span>
+<span class="w">   </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"GATMP "</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">GAtfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">GAtmp</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     get gage dewpoint temperature</span>
+<span class="w">   </span><span class="c">!THJ      DEWTMP= PAD(DEWFP+IVL1)</span>
+<span class="w">   </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"DEWTMP"</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">DEwfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">DEwtmp</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     get wind movement expressed in m/ivl</span>
+<span class="w">   </span><span class="c">!BRB  WIND  = PAD(WDFP+IVL1)</span>
+<span class="w">   </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"WIND  "</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">WDfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">WInd</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     correct air temperature for elevation differences</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">ratemp</span><span class="p">(</span><span class="n">mprec</span><span class="p">,</span><span class="w"> </span><span class="n">DElt</span><span class="p">,</span><span class="w"> </span><span class="n">LApse</span><span class="p">,</span><span class="w"> </span><span class="n">GAtmp</span><span class="p">,</span><span class="w"> </span><span class="n">ELdat</span><span class="p">,</span><span class="w"> </span><span class="n">HR</span><span class="p">,</span><span class="w"> </span><span class="n">AIrtmp</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">avdepe</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.17</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="w">      </span><span class="c">!       convert water temperature and air temperature to degrees</span>
+<span class="w">      </span><span class="c">!       kelvin for determination of atmospheric longwave radiation</span>
+<span class="w">      </span><span class="n">twkelv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">27</span><span class="mf">3.16</span>
+<span class="w">      </span><span class="n">takelv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AIrtmp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">27</span><span class="mf">3.16</span>
+
+<span class="w">      </span><span class="c">!       calculate net flux of longwave radiation; qlongw is expressed</span>
+<span class="w">      </span><span class="c">!       in kcal/m2.ivl; 4.73e-8 is the stephan-boltzmann constant</span>
+<span class="w">      </span><span class="c">!       multiplied by .97 to account for emissivity of water; katrad</span>
+<span class="w">      </span><span class="c">!       is the atmospheric longwave radiation coefficient</span>
+<span class="w">      </span><span class="c">!       (changed sign of qlongw to make it consistent with other</span>
+<span class="w">      </span><span class="c">!       fluxes; ie, positive = gain of heat by reach; brb 6/95)</span>
+<span class="w">      </span><span class="n">QLongw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.73E-8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">((</span><span class="n">twkelv</span><span class="o">**</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">KAtrad</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0E-6</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cldfac</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">takelv</span><span class="o">**</span><span class="mi">6</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">DElt60</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       calculate conductive-convective heat transport; qcon is</span>
+<span class="w">      </span><span class="c">!       expressed in kcal/m2.ivl; kcond is the heat transport</span>
+<span class="w">      </span><span class="c">!       coefficient for conduction-convection</span>
+<span class="w">      </span><span class="c">!       (changed sign of qcon to make it consistent with other</span>
+<span class="w">      </span><span class="c">!       fluxes; ie, positive = gain of heat by reach; brb 6/95)</span>
+<span class="w">      </span><span class="n">QCon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CFpres</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">KCond</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0E-4</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">WInd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">AIrtmp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">TW</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       determine vapor pressure of air above water surface; vpresa</span>
+<span class="w">      </span><span class="c">!       is expressed in millibars</span>
+<span class="w">      </span><span class="n">vpresa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lvapor</span><span class="p">(</span><span class="n">DEwtmp</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       determine saturation vapor pressure at the water surface;</span>
+<span class="w">      </span><span class="c">!       vpresw is expressed in millibars</span>
+<span class="w">      </span><span class="n">vpresw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lvapor</span><span class="p">(</span><span class="n">TW</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       calculate quantity of water evaporated during interval; evap</span>
+<span class="w">      </span><span class="c">!       is expressed in meters/ivl; kevap is the evaporation</span>
+<span class="w">      </span><span class="c">!       coefficient</span>
+<span class="w">      </span><span class="n">evap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KEvap</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0E-9</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">WInd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">vpresw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">vpresa</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       calculate heat loss due to evaporation; qevap is expressed in</span>
+<span class="w">      </span><span class="c">!       kcal/m2.ivl; (597300. - 570.*tw)= latent heat of vaporization</span>
+<span class="w">      </span><span class="c">!       (597.3 - .57*tw) multiplied by the density of water</span>
+<span class="w">      </span><span class="c">!       (1000 kg/m3)</span>
+<span class="w">      </span><span class="c">!       (changed sign of qevap to make it consistent with other</span>
+<span class="w">      </span><span class="c">!       fluxes; ie, positive = gain of heat by reach; brb 6/95)</span>
+<span class="w">      </span><span class="n">QEvap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">59730</span><span class="mf">0.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">57</span><span class="mf">0.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TW</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">evap</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       bed conduction</span>
+<span class="w">      </span><span class="c">!       first get ground temperature if method 1 or 2</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">BEdflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">BEdflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">TGflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           user-defined timeseries of ground temperature</span>
+<span class="w">            </span><span class="c">!THJ            TGRND= PAD(TGRNDX + IVL1)</span>
+<span class="w">            </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">            </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TGRND "</span>
+<span class="w">            </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"BEDFLG"</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">TGrndx</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">RChno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">BEdflg</span><span class="p">,</span><span class="w"> </span><span class="n">TGrnd</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">TGflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           single used-defined value</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">TGflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           monthly values supplied by user</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">TGrnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">TGrndm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">TGrndm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+
+<span class="w">      </span><span class="c">!       compute conduction heat flux</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">BEdflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         one-layer bed conduction model</span>
+<span class="w">         </span><span class="n">QBed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KMud</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TGrnd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">TW</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">BEdflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         two-layer bed conduction model - brock/caupp</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">bedht2</span><span class="p">(</span><span class="n">TW</span><span class="p">,</span><span class="w"> </span><span class="n">KMud</span><span class="p">,</span><span class="w"> </span><span class="n">KGrnd</span><span class="p">,</span><span class="w"> </span><span class="n">MUddep</span><span class="p">,</span><span class="w"> </span><span class="n">TGrnd</span><span class="p">,</span><span class="w"> </span><span class="n">TMud</span><span class="p">,</span><span class="w"> </span><span class="n">TMuddt</span><span class="p">,</span><span class="w"> </span><span class="n">QBed</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">BEdflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         Jobson's bed conduction model; set qbed to 0 initially</span>
+<span class="w">         </span><span class="c">!         in order to compute preliminary deltt which will be</span>
+<span class="w">         </span><span class="c">!         used later for computing qbed</span>
+<span class="w">         </span><span class="n">QBed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no bed conductance</span>
+<span class="w">         </span><span class="n">QBed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       calculate total heat exchange at water surface; qtotal is</span>
+<span class="w">      </span><span class="c">!       expressed in kcal/m2.ivl</span>
+<span class="w">      </span><span class="n">QTotal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QSolar</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">QLongw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">QCon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">QEvap</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">QPrec</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">QBed</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">QTotal</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         if net heat flux &gt; 1 kcal/m2.ivl, calculate new water</span>
+<span class="w">         </span><span class="c">!         temperature</span>
+
+<span class="w">         </span><span class="c">!         solution technique requires sum of partial derivatives of</span>
+<span class="w">         </span><span class="c">!         qlongw, qcon, and qevap with respect to water temperature;</span>
+<span class="w">         </span><span class="c">!         this value, spd, is derived by a series of three sets</span>
+<span class="w">         </span><span class="c">!         of operations; the actual value of spd is not derived</span>
+<span class="w">         </span><span class="c">!         until the last operation</span>
+
+<span class="w">         </span><span class="n">spd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">8.92E-8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">twkelv</span><span class="o">**</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">DElt60</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">CFpres</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">KCond</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0E-4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">WInd</span>
+<span class="w">         </span><span class="n">spd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KEvap</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0E-9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">WInd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">58875</span><span class="mf">0.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="p">(</span><span class="mf">0.4436</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="mf">8.63195E-3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">0.8E-3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">0.01124E-3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.00013E-3</span><span class="p">))))</span>
+<span class="w">         </span><span class="n">spd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">spd</span>
+
+<span class="w">         </span><span class="c">!         calculate conversion factor to convert total heat exchange</span>
+<span class="w">         </span><span class="c">!         expressed in kcal/m2.ivl to degrees c/ivl for the volume</span>
+<span class="w">         </span><span class="c">!         of water in the reach;</span>
+<span class="w">         </span><span class="c">!         3.281e-3= (1000 cal/kcal)*(1 m3/10e6 cm3)*(3.281 ft/m)</span>
+<span class="w">         </span><span class="n">cvqt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">3.281E-3</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">avdepe</span>
+
+<span class="w">         </span><span class="c">!         calculate change in water temperature</span>
+<span class="w">         </span><span class="c">!         (if Jobsons bed conduction method is being used,</span>
+<span class="w">         </span><span class="c">!         this is a preliminary calculation of TW and DELTTW)</span>
+<span class="w">         </span><span class="n">delttw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cvqt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QTotal</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">spd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cvqt</span><span class="p">)</span>
+<span class="w">         </span><span class="n">otw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span>
+<span class="w">         </span><span class="n">TW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">delttw</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">TW</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.04</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            </span><span class="n">delttw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delttw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.04</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">TW</span>
+<span class="w">            </span><span class="n">TW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.04</span>
+<span class="w">         </span><span class="k">END IF</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">BEdflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           Jobson's bed conductance model</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tws</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E10</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">DEltt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="k">               </span><span class="n">DEltt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tws</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">            DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">TStop</span>
+<span class="w">               </span><span class="n">QBed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QBed</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">DElh</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">DEltt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">            </span><span class="n">QTotal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QTotal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">QBed</span>
+<span class="w">            </span><span class="c">!           recalculate change in water temperature</span>
+<span class="w">            </span><span class="n">delttw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cvqt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">QTotal</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">spd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cvqt</span><span class="p">)</span>
+<span class="w">            </span><span class="n">TW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">delttw</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">TW</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.04</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">delttw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delttw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.04</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">TW</span>
+<span class="w">               </span><span class="n">TW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.04</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+
+<span class="k">         </span><span class="n">HTexch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="n">delttw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">VOl</span><span class="p">,</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">HTexch</span><span class="p">))</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         water temperature remains unchanged</span>
+<span class="w">         </span><span class="n">HTexch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       there is too little water in reach to simulate heat exchange</span>
+<span class="w">      </span><span class="c">!       with atmosphere; set water temp to air temp</span>
+<span class="w">      </span><span class="n">delttw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AIrtmp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">TW</span>
+<span class="w">      </span><span class="n">TW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AIrtmp</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">TW</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.04</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">delttw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delttw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.04</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">TW</span>
+<span class="w">         </span><span class="n">TW</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.04</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      </span><span class="n">HTexch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="n">delttw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">VOl</span><span class="p">,</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">HTexch</span><span class="p">))</span>
+<span class="w">      </span><span class="c">!       set all atmospheric/bed fluxes to 0</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">         </span><span class="n">HTcf4</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END DO</span>
+
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!     update deltt array for next time step of</span>
+<span class="w">   </span><span class="c">!     jobsons bed conductance model</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">BEdflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">tws</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E10</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E10</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">DEltt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">DEltt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tws</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TStop</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="n">DEltt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DEltt</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END DO</span>
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!     calculate storage of thermal energy in rchres</span>
+<span class="w">   </span><span class="n">RHeat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TW</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">VOl</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">htrch</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

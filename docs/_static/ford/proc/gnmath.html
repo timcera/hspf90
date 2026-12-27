@@ -1,0 +1,1139 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>gnmath &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>gnmath
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">233 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/PGENER.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/pgener.f90.html'>PGENER.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">gnmath</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/gnmath.html#src">gnmath</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine gnmath(Messfl, Sclu, Wdmsfl, Tardsn, Tsdate, Edate, Newdsn)
+</h2>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messfl~19"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Messfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sclu~32"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sclu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wdmsfl~40"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Wdmsfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tardsn"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tardsn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tsdate"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(6)
+            </td>
+            <td>::</td>
+            <td><strong>Tsdate</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-edate"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(6)
+            </td>
+            <td>::</td>
+            <td><strong>Edate</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-newdsn"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Newdsn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~gnmath~~CallsGraph Pages: 1 -->
+<svg id="procgnmathCallsGraph" width="152pt" height="1292pt"
+ viewBox="0.00 0.00 152.00 1292.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~gnmath~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 1287.52)">
+<title>proc~~gnmath~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1287.52 148,-1287.52 148,4 -4,4"/>
+<!-- proc~gnmath -->
+<g id="proc~~gnmath~~CallsGraph_node1" class="node">
+<title>proc~gnmath</title>
+<polygon fill="none" stroke="black" points="54,-653.52 0,-653.52 0,-630 54,-630 54,-653.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-637.78" font-family="Helvetica,sans-Serif" font-size="10.50">gnmath</text>
+</g>
+<!-- carvar -->
+<g id="proc~~gnmath~~CallsGraph_node2" class="node">
+<title>carvar</title>
+<polygon fill="#777777" stroke="#777777" points="144,-1283.52 90,-1283.52 90,-1260 144,-1260 144,-1283.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1267.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">carvar</text>
+</g>
+<!-- proc~gnmath&#45;&gt;carvar -->
+<g id="proc~~gnmath~~CallsGraph_edge1" class="edge">
+<title>proc~gnmath&#45;&gt;carvar</title>
+<path fill="none" stroke="#000000" d="M27.98,-653.96C28.07,-728.26 31.12,-1120.86 91.97,-1249.68"/>
+<polygon fill="#000000" stroke="#000000" points="88.67,-1250.91 96.36,-1258.21 94.9,-1247.71 88.67,-1250.91"/>
+</g>
+<!-- getfun -->
+<g id="proc~~gnmath~~CallsGraph_node3" class="node">
+<title>getfun</title>
+<polygon fill="#777777" stroke="#777777" points="144,-1241.52 90,-1241.52 90,-1218 144,-1218 144,-1241.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1225.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">getfun</text>
+</g>
+<!-- proc~gnmath&#45;&gt;getfun -->
+<g id="proc~~gnmath~~CallsGraph_edge2" class="edge">
+<title>proc~gnmath&#45;&gt;getfun</title>
+<path fill="none" stroke="#000000" d="M28.08,-653.58C28.76,-723.8 34.68,-1086.77 91.93,-1207.61"/>
+<polygon fill="#000000" stroke="#000000" points="88.67,-1208.92 96.37,-1216.2 94.89,-1205.71 88.67,-1208.92"/>
+</g>
+<!-- gettxt -->
+<g id="proc~~gnmath~~CallsGraph_node4" class="node">
+<title>gettxt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-1199.52 90,-1199.52 90,-1176 144,-1176 144,-1199.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1183.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">gettxt</text>
+</g>
+<!-- proc~gnmath&#45;&gt;gettxt -->
+<g id="proc~~gnmath~~CallsGraph_edge3" class="edge">
+<title>proc~gnmath&#45;&gt;gettxt</title>
+<path fill="none" stroke="#000000" d="M28.2,-653.59C29.51,-720.6 38.32,-1053.14 91.94,-1165.65"/>
+<polygon fill="#000000" stroke="#000000" points="88.66,-1166.94 96.39,-1174.19 94.87,-1163.7 88.66,-1166.94"/>
+</g>
+<!-- gnmexe -->
+<g id="proc~~gnmath~~CallsGraph_node5" class="node">
+<title>gnmexe</title>
+<polygon fill="#777777" stroke="#777777" points="144,-1157.52 90,-1157.52 90,-1134 144,-1134 144,-1157.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1141.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">gnmexe</text>
+</g>
+<!-- proc~gnmath&#45;&gt;gnmexe -->
+<g id="proc~~gnmath~~CallsGraph_edge4" class="edge">
+<title>proc~gnmath&#45;&gt;gnmexe</title>
+<path fill="none" stroke="#000000" d="M28.35,-653.92C30.36,-718.24 41.98,-1019.3 91.84,-1123.49"/>
+<polygon fill="#000000" stroke="#000000" points="88.66,-1124.95 96.41,-1132.17 94.85,-1121.69 88.66,-1124.95"/>
+</g>
+<!-- intchr -->
+<g id="proc~~gnmath~~CallsGraph_node6" class="node">
+<title>intchr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-1115.52 90,-1115.52 90,-1092 144,-1092 144,-1115.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1099.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">intchr</text>
+</g>
+<!-- proc~gnmath&#45;&gt;intchr -->
+<g id="proc~~gnmath~~CallsGraph_edge5" class="edge">
+<title>proc~gnmath&#45;&gt;intchr</title>
+<path fill="none" stroke="#000000" d="M28.5,-653.68C31.32,-716.18 46.55,-1006.08 90,-1082.76 90.06,-1082.86 90.12,-1082.97 90.18,-1083.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.35,-1085.14 96.44,-1090.57 92.72,-1080.65 87.35,-1085.14"/>
+</g>
+<!-- pmxcnw -->
+<g id="proc~~gnmath~~CallsGraph_node7" class="node">
+<title>pmxcnw</title>
+<polygon fill="#777777" stroke="#777777" points="144,-1073.52 90,-1073.52 90,-1050 144,-1050 144,-1073.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1057.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pmxcnw</text>
+</g>
+<!-- proc~gnmath&#45;&gt;pmxcnw -->
+<g id="proc~~gnmath~~CallsGraph_edge6" class="edge">
+<title>proc~gnmath&#45;&gt;pmxcnw</title>
+<path fill="none" stroke="#000000" d="M28.7,-653.69C32.33,-712.57 50.36,-971.97 90,-1040.76 90.06,-1040.86 90.12,-1040.97 90.18,-1041.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.36,-1043.16 96.48,-1048.55 92.72,-1038.65 87.36,-1043.16"/>
+</g>
+<!-- pmxtxi -->
+<g id="proc~~gnmath~~CallsGraph_node8" class="node">
+<title>pmxtxi</title>
+<polygon fill="#777777" stroke="#777777" points="144,-1031.52 90,-1031.52 90,-1008 144,-1008 144,-1031.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1015.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pmxtxi</text>
+</g>
+<!-- proc~gnmath&#45;&gt;pmxtxi -->
+<g id="proc~~gnmath~~CallsGraph_edge7" class="edge">
+<title>proc~gnmath&#45;&gt;pmxtxi</title>
+<path fill="none" stroke="#000000" d="M28.96,-653.88C33.51,-709.23 54.2,-937.89 90,-998.76 90.06,-998.86 90.12,-998.97 90.18,-999.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.38,-1001.17 96.52,-1006.53 92.71,-996.64 87.38,-1001.17"/>
+</g>
+<!-- pmxtxr -->
+<g id="proc~~gnmath~~CallsGraph_node9" class="node">
+<title>pmxtxr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-989.52 90,-989.52 90,-966 144,-966 144,-989.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-973.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pmxtxr</text>
+</g>
+<!-- proc~gnmath&#45;&gt;pmxtxr -->
+<g id="proc~~gnmath~~CallsGraph_edge8" class="edge">
+<title>proc~gnmath&#45;&gt;pmxtxr</title>
+<path fill="none" stroke="#000000" d="M27.54,-653.95C26.41,-698.16 27.38,-852.96 90,-956.76 90.06,-956.86 90.12,-956.96 90.19,-957.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.4,-959.2 96.58,-964.5 92.71,-954.63 87.4,-959.2"/>
+</g>
+<!-- prntxt -->
+<g id="proc~~gnmath~~CallsGraph_node10" class="node">
+<title>prntxt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-947.52 90,-947.52 90,-924 144,-924 144,-947.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-931.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">prntxt</text>
+</g>
+<!-- proc~gnmath&#45;&gt;prntxt -->
+<g id="proc~~gnmath~~CallsGraph_edge9" class="edge">
+<title>proc~gnmath&#45;&gt;prntxt</title>
+<path fill="none" stroke="#000000" d="M28.01,-653.98C28.59,-694.41 34.86,-826.28 90,-914.76 90.06,-914.86 90.13,-914.96 90.19,-915.06"/>
+<polygon fill="#000000" stroke="#000000" points="87.43,-917.23 96.65,-922.46 92.71,-912.62 87.43,-917.23"/>
+</g>
+<!-- prterr -->
+<g id="proc~~gnmath~~CallsGraph_node11" class="node">
+<title>prterr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-905.52 90,-905.52 90,-882 144,-882 144,-905.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-889.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">prterr</text>
+</g>
+<!-- proc~gnmath&#45;&gt;prterr -->
+<g id="proc~~gnmath~~CallsGraph_edge10" class="edge">
+<title>proc~gnmath&#45;&gt;prterr</title>
+<path fill="none" stroke="#000000" d="M28.64,-653.86C31.08,-690.01 42.22,-799.32 90,-872.76 90.07,-872.86 90.13,-872.96 90.2,-873.06"/>
+<polygon fill="#000000" stroke="#000000" points="87.47,-875.26 96.74,-880.4 92.7,-870.61 87.47,-875.26"/>
+</g>
+<!-- q1edit -->
+<g id="proc~~gnmath~~CallsGraph_node12" class="node">
+<title>q1edit</title>
+<polygon fill="#777777" stroke="#777777" points="144,-863.52 90,-863.52 90,-840 144,-840 144,-863.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-847.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">q1edit</text>
+</g>
+<!-- proc~gnmath&#45;&gt;q1edit -->
+<g id="proc~~gnmath~~CallsGraph_edge11" class="edge">
+<title>proc~gnmath&#45;&gt;q1edit</title>
+<path fill="none" stroke="#000000" d="M29.55,-653.87C34.07,-685.51 49.59,-772.22 90,-830.76 90.14,-830.96 90.28,-831.16 90.43,-831.37"/>
+<polygon fill="#000000" stroke="#000000" points="87.75,-833.63 97.12,-838.56 92.87,-828.86 87.75,-833.63"/>
+</g>
+<!-- q1init -->
+<g id="proc~~gnmath~~CallsGraph_node13" class="node">
+<title>q1init</title>
+<polygon fill="#777777" stroke="#777777" points="144,-821.52 90,-821.52 90,-798 144,-798 144,-821.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-805.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">q1init</text>
+</g>
+<!-- proc~gnmath&#45;&gt;q1init -->
+<g id="proc~~gnmath~~CallsGraph_edge12" class="edge">
+<title>proc~gnmath&#45;&gt;q1init</title>
+<path fill="none" stroke="#000000" d="M30.92,-653.83C37.77,-680.32 56.85,-744.72 90,-788.76 90.15,-788.96 90.3,-789.15 90.45,-789.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-791.69 97.31,-796.43 92.87,-786.81 87.84,-791.69"/>
+</g>
+<!-- qfclos -->
+<g id="proc~~gnmath~~CallsGraph_node14" class="node">
+<title>qfclos</title>
+<polygon fill="#777777" stroke="#777777" points="144,-779.52 90,-779.52 90,-756 144,-756 144,-779.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-763.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qfclos</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qfclos -->
+<g id="proc~~gnmath~~CallsGraph_edge13" class="edge">
+<title>proc~gnmath&#45;&gt;qfclos</title>
+<path fill="none" stroke="#000000" d="M33.44,-654C42.97,-674.58 64.12,-716.8 90,-746.76 90.34,-747.16 90.69,-747.55 91.05,-747.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-750.33 98.15,-754.67 93.3,-745.25 88.48,-750.33"/>
+</g>
+<!-- qgetct -->
+<g id="proc~~gnmath~~CallsGraph_node15" class="node">
+<title>qgetct</title>
+<polygon fill="#777777" stroke="#777777" points="144,-737.52 90,-737.52 90,-714 144,-714 144,-737.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-721.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qgetct</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qgetct -->
+<g id="proc~~gnmath~~CallsGraph_edge14" class="edge">
+<title>proc~gnmath&#45;&gt;qgetct</title>
+<path fill="none" stroke="#000000" d="M39.04,-653.77C51.15,-666.76 71.35,-687.86 90,-704.76 90.61,-705.32 91.24,-705.87 91.87,-706.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-708.85 99.2,-712.63 93.82,-703.5 89.31,-708.85"/>
+</g>
+<!-- qgeti -->
+<g id="proc~~gnmath~~CallsGraph_node16" class="node">
+<title>qgeti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-695.52 90,-695.52 90,-672 144,-672 144,-695.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-679.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qgeti</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qgeti -->
+<g id="proc~~gnmath~~CallsGraph_edge15" class="edge">
+<title>proc~gnmath&#45;&gt;qgeti</title>
+<path fill="none" stroke="#000000" d="M53.45,-653.91C61.84,-657.91 71.34,-662.44 80.35,-666.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-669.84 89.24,-670.99 81.72,-663.52 78.71,-669.84"/>
+</g>
+<!-- qgetop -->
+<g id="proc~~gnmath~~CallsGraph_node17" class="node">
+<title>qgetop</title>
+<polygon fill="#777777" stroke="#777777" points="144,-653.52 90,-653.52 90,-630 144,-630 144,-653.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-637.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qgetop</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qgetop -->
+<g id="proc~~gnmath~~CallsGraph_edge16" class="edge">
+<title>proc~gnmath&#45;&gt;qgetop</title>
+<path fill="none" stroke="#000000" d="M54.4,-641.76C61.89,-641.76 70.18,-641.76 78.2,-641.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-645.26 88.1,-641.76 78.1,-638.26 78.1,-645.26"/>
+</g>
+<!-- qgetr -->
+<g id="proc~~gnmath~~CallsGraph_node18" class="node">
+<title>qgetr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-611.52 90,-611.52 90,-588 144,-588 144,-611.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-595.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qgetr</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qgetr -->
+<g id="proc~~gnmath~~CallsGraph_edge17" class="edge">
+<title>proc~gnmath&#45;&gt;qgetr</title>
+<path fill="none" stroke="#000000" d="M53.45,-629.61C61.84,-625.61 71.34,-621.08 80.35,-616.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-620 89.24,-612.53 78.71,-613.68 81.72,-620"/>
+</g>
+<!-- qsetcb -->
+<g id="proc~~gnmath~~CallsGraph_node19" class="node">
+<title>qsetcb</title>
+<polygon fill="#777777" stroke="#777777" points="144,-569.52 90,-569.52 90,-546 144,-546 144,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qsetcb</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qsetcb -->
+<g id="proc~~gnmath~~CallsGraph_edge18" class="edge">
+<title>proc~gnmath&#45;&gt;qsetcb</title>
+<path fill="none" stroke="#000000" d="M39.04,-629.75C51.15,-616.76 71.35,-595.66 90,-578.76 90.61,-578.2 91.24,-577.65 91.87,-577.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-580.02 99.2,-570.89 89.31,-574.67 93.82,-580.02"/>
+</g>
+<!-- qsetct -->
+<g id="proc~~gnmath~~CallsGraph_node20" class="node">
+<title>qsetct</title>
+<polygon fill="#777777" stroke="#777777" points="144,-527.52 90,-527.52 90,-504 144,-504 144,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qsetct</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qsetct -->
+<g id="proc~~gnmath~~CallsGraph_edge19" class="edge">
+<title>proc~gnmath&#45;&gt;qsetct</title>
+<path fill="none" stroke="#000000" d="M33.44,-629.52C42.97,-608.94 64.12,-566.72 90,-536.76 90.34,-536.36 90.69,-535.97 91.05,-535.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-538.27 98.15,-528.85 88.48,-533.19 93.3,-538.27"/>
+</g>
+<!-- qseti -->
+<g id="proc~~gnmath~~CallsGraph_node21" class="node">
+<title>qseti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-485.52 90,-485.52 90,-462 144,-462 144,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qseti</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qseti -->
+<g id="proc~~gnmath~~CallsGraph_edge20" class="edge">
+<title>proc~gnmath&#45;&gt;qseti</title>
+<path fill="none" stroke="#000000" d="M30.92,-629.69C37.77,-603.2 56.85,-538.8 90,-494.76 90.15,-494.56 90.3,-494.37 90.45,-494.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-496.71 97.31,-487.09 87.84,-491.83 92.87,-496.71"/>
+</g>
+<!-- qsetop -->
+<g id="proc~~gnmath~~CallsGraph_node22" class="node">
+<title>qsetop</title>
+<polygon fill="#777777" stroke="#777777" points="144,-443.52 90,-443.52 90,-420 144,-420 144,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qsetop</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qsetop -->
+<g id="proc~~gnmath~~CallsGraph_edge21" class="edge">
+<title>proc~gnmath&#45;&gt;qsetop</title>
+<path fill="none" stroke="#000000" d="M29.55,-629.65C34.07,-598.01 49.59,-511.3 90,-452.76 90.14,-452.56 90.28,-452.36 90.43,-452.15"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-454.66 97.12,-444.96 87.75,-449.89 92.87,-454.66"/>
+</g>
+<!-- qsetr -->
+<g id="proc~~gnmath~~CallsGraph_node23" class="node">
+<title>qsetr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-401.52 90,-401.52 90,-378 144,-378 144,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">qsetr</text>
+</g>
+<!-- proc~gnmath&#45;&gt;qsetr -->
+<g id="proc~~gnmath~~CallsGraph_edge22" class="edge">
+<title>proc~gnmath&#45;&gt;qsetr</title>
+<path fill="none" stroke="#000000" d="M28.64,-629.66C31.08,-593.51 42.22,-484.2 90,-410.76 90.07,-410.66 90.13,-410.56 90.2,-410.46"/>
+<polygon fill="#000000" stroke="#000000" points="92.7,-412.91 96.74,-403.12 87.47,-408.26 92.7,-412.91"/>
+</g>
+<!-- wdbsgi -->
+<g id="proc~~gnmath~~CallsGraph_node24" class="node">
+<title>wdbsgi</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbsgi</text>
+</g>
+<!-- proc~gnmath&#45;&gt;wdbsgi -->
+<g id="proc~~gnmath~~CallsGraph_edge23" class="edge">
+<title>proc~gnmath&#45;&gt;wdbsgi</title>
+<path fill="none" stroke="#000000" d="M28.01,-629.54C28.59,-589.11 34.86,-457.24 90,-368.76 90.06,-368.66 90.13,-368.56 90.19,-368.46"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-370.9 96.65,-361.06 87.43,-366.29 92.71,-370.9"/>
+</g>
+<!-- wddsck -->
+<g id="proc~~gnmath~~CallsGraph_node25" class="node">
+<title>wddsck</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wddsck</text>
+</g>
+<!-- proc~gnmath&#45;&gt;wddsck -->
+<g id="proc~~gnmath~~CallsGraph_edge24" class="edge">
+<title>proc~gnmath&#45;&gt;wddsck</title>
+<path fill="none" stroke="#000000" d="M27.54,-629.57C26.41,-585.36 27.38,-430.56 90,-326.76 90.06,-326.66 90.12,-326.56 90.19,-326.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-328.89 96.58,-319.02 87.4,-324.32 92.71,-328.89"/>
+</g>
+<!-- wddscl -->
+<g id="proc~~gnmath~~CallsGraph_node26" class="node">
+<title>wddscl</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wddscl</text>
+</g>
+<!-- proc~gnmath&#45;&gt;wddscl -->
+<g id="proc~~gnmath~~CallsGraph_edge25" class="edge">
+<title>proc~gnmath&#45;&gt;wddscl</title>
+<path fill="none" stroke="#000000" d="M28.96,-629.64C33.51,-574.29 54.2,-345.63 90,-284.76 90.06,-284.66 90.12,-284.55 90.18,-284.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-286.88 96.52,-276.99 87.38,-282.35 92.71,-286.88"/>
+</g>
+<!-- wid2ud -->
+<g id="proc~~gnmath~~CallsGraph_node27" class="node">
+<title>wid2ud</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wid2ud</text>
+</g>
+<!-- proc~gnmath&#45;&gt;wid2ud -->
+<g id="proc~~gnmath~~CallsGraph_edge26" class="edge">
+<title>proc~gnmath&#45;&gt;wid2ud</title>
+<path fill="none" stroke="#000000" d="M28.7,-629.83C32.33,-570.95 50.36,-311.55 90,-242.76 90.06,-242.66 90.12,-242.55 90.18,-242.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.72,-244.87 96.48,-234.97 87.36,-240.36 92.72,-244.87"/>
+</g>
+<!-- wtfndt -->
+<g id="proc~~gnmath~~CallsGraph_node28" class="node">
+<title>wtfndt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtfndt</text>
+</g>
+<!-- proc~gnmath&#45;&gt;wtfndt -->
+<g id="proc~~gnmath~~CallsGraph_edge27" class="edge">
+<title>proc~gnmath&#45;&gt;wtfndt</title>
+<path fill="none" stroke="#000000" d="M28.5,-629.84C31.32,-567.34 46.55,-277.44 90,-200.76 90.06,-200.66 90.12,-200.55 90.18,-200.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.72,-202.87 96.44,-192.95 87.35,-198.38 92.72,-202.87"/>
+</g>
+<!-- wua2id -->
+<g id="proc~~gnmath~~CallsGraph_node29" class="node">
+<title>wua2id</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wua2id</text>
+</g>
+<!-- proc~gnmath&#45;&gt;wua2id -->
+<g id="proc~~gnmath~~CallsGraph_edge28" class="edge">
+<title>proc~gnmath&#45;&gt;wua2id</title>
+<path fill="none" stroke="#000000" d="M28.35,-629.6C30.36,-565.28 41.98,-264.22 91.84,-160.03"/>
+<polygon fill="#000000" stroke="#000000" points="94.85,-161.83 96.41,-151.35 88.66,-158.57 94.85,-161.83"/>
+</g>
+<!-- zcbsst -->
+<g id="proc~~gnmath~~CallsGraph_node30" class="node">
+<title>zcbsst</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcbsst</text>
+</g>
+<!-- proc~gnmath&#45;&gt;zcbsst -->
+<g id="proc~~gnmath~~CallsGraph_edge29" class="edge">
+<title>proc~gnmath&#45;&gt;zcbsst</title>
+<path fill="none" stroke="#000000" d="M28.2,-629.93C29.51,-562.92 38.32,-230.38 91.94,-117.87"/>
+<polygon fill="#000000" stroke="#000000" points="94.87,-119.82 96.39,-109.33 88.66,-116.58 94.87,-119.82"/>
+</g>
+<!-- zipc -->
+<g id="proc~~gnmath~~CallsGraph_node31" class="node">
+<title>zipc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zipc</text>
+</g>
+<!-- proc~gnmath&#45;&gt;zipc -->
+<g id="proc~~gnmath~~CallsGraph_edge30" class="edge">
+<title>proc~gnmath&#45;&gt;zipc</title>
+<path fill="none" stroke="#000000" d="M28.08,-629.94C28.76,-559.72 34.68,-196.75 91.93,-75.91"/>
+<polygon fill="#000000" stroke="#000000" points="94.89,-77.81 96.37,-67.32 88.67,-74.6 94.89,-77.81"/>
+</g>
+<!-- zstcma -->
+<g id="proc~~gnmath~~CallsGraph_node32" class="node">
+<title>zstcma</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zstcma</text>
+</g>
+<!-- proc~gnmath&#45;&gt;zstcma -->
+<g id="proc~~gnmath~~CallsGraph_edge31" class="edge">
+<title>proc~gnmath&#45;&gt;zstcma</title>
+<path fill="none" stroke="#000000" d="M27.98,-629.56C28.07,-555.26 31.12,-162.66 91.97,-33.84"/>
+<polygon fill="#000000" stroke="#000000" points="94.9,-35.81 96.36,-25.31 88.67,-32.61 94.9,-35.81"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">gnmath</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Tardsn</span><span class="p">,</span><span class="w"> </span><span class="n">Tsdate</span><span class="p">,</span><span class="w"> </span><span class="n">Edate</span><span class="p">,</span><span class="w"> </span><span class="n">Newdsn</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="c">! PARAMETER definitions</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">PARAMETER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">KSIZ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Create a new time series from an existing time series by</span>
+<span class="w">   </span><span class="c">!     transforming the time series by mathematical functions.</span>
+<span class="w">   </span><span class="c">!     The user is asked to specify input and output data sets, the</span>
+<span class="w">   </span><span class="c">!     time period to be transformed, and the type of transformation.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Messfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sclu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Wdmsfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tardsn</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tsdate</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Edate</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Newdsn</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     MESSFL - Fortran unit number of ANNIE message file</span>
+<span class="w">   </span><span class="c">!     SCLU   - screen cluster number</span>
+<span class="w">   </span><span class="c">!     WDMSFL - Fortran unit number of WDM file</span>
+<span class="w">   </span><span class="c">!     TARDSN - target data set number</span>
+<span class="w">   </span><span class="c">!     TSDATE - target starting date</span>
+<span class="w">   </span><span class="c">!     EDATE  - target ending date</span>
+<span class="w">   </span><span class="c">!     NEWDSN - flag indicating if we have added a data set</span>
+
+<span class="w">   </span><span class="c">!  + + + PARAMETERS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">24</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ndsn</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">blnk</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">KSIZ</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">clen</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cnum</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">,</span><span class="w"> </span><span class="n">dsn2</span><span class="p">,</span><span class="w"> </span><span class="n">errflg</span><span class="p">,</span><span class="w"> </span><span class="n">fctn</span><span class="p">,</span><span class="w"> </span><span class="n">flag</span><span class="p">,</span><span class="w"> </span><span class="n">fltabl</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i10</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="n">i64</span><span class="p">,</span><span class="w"> </span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="n">init</span><span class="p">,</span><span class="w"> </span><span class="n">inum</span><span class="p">,</span><span class="w"> </span><span class="n">iwrt</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">jlen</span><span class="p">,</span><span class="w"> </span><span class="n">k1</span><span class="p">,</span><span class="w"> </span><span class="n">kount</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">nin</span><span class="p">,</span><span class="w"> </span><span class="n">opcnt</span><span class="p">,</span><span class="w"> </span><span class="n">oplen</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">resp</span><span class="p">,</span><span class="w"> </span><span class="n">retc</span><span class="p">,</span><span class="w"> </span><span class="n">rnum</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">sigfig</span><span class="p">,</span><span class="w"> </span><span class="n">srcds1</span><span class="p">,</span><span class="w"> </span><span class="n">srcds2</span><span class="p">,</span><span class="w"> </span><span class="n">tblsiz</span><span class="p">,</span><span class="w"> </span><span class="n">tlen</span><span class="p">,</span><span class="w"> </span><span class="n">wdmfl2</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">const1</span><span class="p">,</span><span class="w"> </span><span class="n">const2</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span>
+<span class="nb">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cstr1</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">126</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctxt</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dec</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dsn</span><span class="p">,</span><span class="w"> </span><span class="n">tstep</span><span class="p">,</span><span class="w"> </span><span class="n">tunit</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fname</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ival</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mnsel</span><span class="p">,</span><span class="w"> </span><span class="n">opval</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rval</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="k">stop</span>
+<span class="k">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">wdid1</span><span class="p">,</span><span class="w"> </span><span class="n">wdid2</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">23</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">wndnam</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chrdec</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chrint</span><span class="p">,</span><span class="w"> </span><span class="n">lenstr</span><span class="p">,</span><span class="w"> </span><span class="n">strfnd</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">ndsn</span><span class="o">/</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">carvar</span><span class="p">,</span><span class="w"> </span><span class="n">getfun</span><span class="p">,</span><span class="w"> </span><span class="n">gettxt</span><span class="p">,</span><span class="w"> </span><span class="n">gnmexe</span><span class="p">,</span><span class="w"> </span><span class="n">intchr</span><span class="p">,</span><span class="w"> </span><span class="n">pmxcnw</span><span class="p">,</span><span class="w"> </span><span class="n">pmxtxi</span><span class="p">,</span><span class="w"> </span><span class="n">pmxtxr</span><span class="p">,</span><span class="w"> </span><span class="n">prntxt</span><span class="p">,</span><span class="w"> </span><span class="n">prterr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">q1edit</span><span class="p">,</span><span class="w"> </span><span class="n">q1init</span><span class="p">,</span><span class="w"> </span><span class="n">qfclos</span><span class="p">,</span><span class="w"> </span><span class="n">qgetct</span><span class="p">,</span><span class="w"> </span><span class="n">qgeti</span><span class="p">,</span><span class="w"> </span><span class="n">qgetop</span><span class="p">,</span><span class="w"> </span><span class="n">qgetr</span><span class="p">,</span><span class="w"> </span><span class="n">qsetcb</span><span class="p">,</span><span class="w"> </span><span class="n">qsetct</span><span class="p">,</span><span class="w"> </span><span class="n">qseti</span><span class="p">,</span><span class="w"> </span><span class="n">qsetop</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qsetr</span><span class="p">,</span><span class="w"> </span><span class="n">wdbsgi</span><span class="p">,</span><span class="w"> </span><span class="n">wddsck</span><span class="p">,</span><span class="w"> </span><span class="n">wddscl</span><span class="p">,</span><span class="w"> </span><span class="n">wid2ud</span><span class="p">,</span><span class="w"> </span><span class="n">wtfndt</span><span class="p">,</span><span class="w"> </span><span class="n">wua2id</span><span class="p">,</span><span class="w"> </span><span class="n">zcbsst</span><span class="p">,</span><span class="w"> </span><span class="n">zipc</span><span class="p">,</span><span class="w"> </span><span class="n">zstcma</span>
+
+<span class="w">   </span><span class="c">!     + + + KEYWORDS + + +</span>
+<span class="w">   </span><span class="c">!     WDM file, message file</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">i0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">i1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">i2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">i4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">i5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">   </span><span class="n">i10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">   </span><span class="n">i64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+<span class="w">   </span><span class="n">i80</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span>
+<span class="w">   </span><span class="n">fctn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">srcds1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">srcds2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">sigfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">const1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="n">const2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="n">blnk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+
+<span class="w">   </span><span class="c">!     allow Previous command</span>
+<span class="w">   </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zstcma</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     do second screen for compute</span>
+<span class="w">   </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">q1init</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     set character call back</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">qsetcb</span><span class="p">(</span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     set option field initial values for math function</span>
+<span class="w">   </span><span class="n">opcnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">oplen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">mnsel</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">opval</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fctn</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">qsetop</span><span class="p">(</span><span class="n">opcnt</span><span class="p">,</span><span class="w"> </span><span class="n">oplen</span><span class="p">,</span><span class="w"> </span><span class="n">mnsel</span><span class="p">,</span><span class="w"> </span><span class="n">mnsel</span><span class="p">,</span><span class="w"> </span><span class="n">opval</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     set initial integer values</span>
+<span class="w">   </span><span class="n">ival</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">srcds1</span>
+<span class="w">   </span><span class="n">ival</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">srcds2</span>
+<span class="w">   </span><span class="n">ival</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sigfig</span>
+<span class="w">   </span><span class="n">inum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">qseti</span><span class="p">(</span><span class="n">inum</span><span class="p">,</span><span class="w"> </span><span class="n">ival</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     set initial real values</span>
+<span class="w">   </span><span class="n">rval</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">const1</span>
+<span class="w">   </span><span class="n">rval</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">const2</span>
+<span class="w">   </span><span class="n">rnum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">qsetr</span><span class="p">(</span><span class="n">rnum</span><span class="p">,</span><span class="w"> </span><span class="n">rval</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     set initial character values</span>
+<span class="w">   </span><span class="n">cnum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">   </span><span class="n">clen</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+<span class="w">   </span><span class="n">clen</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">clen</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">clen</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">   </span><span class="n">clen</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">49</span>
+<span class="w">   </span><span class="n">tlen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">126</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zipc</span><span class="p">(</span><span class="n">tlen</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">)</span>
+<span class="w">   </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">51</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fctn</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">gettxt</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">ctxt</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">   </span><span class="n">clen</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">qsetct</span><span class="p">(</span><span class="n">cnum</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">tlen</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     put message file unit number, cluster number for call back</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zipc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">cstr1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">i10</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">jlen</span><span class="p">,</span><span class="w"> </span><span class="n">cstr1</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">i10</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">jlen</span><span class="p">,</span><span class="w"> </span><span class="n">cstr1</span><span class="p">(</span><span class="mi">11</span><span class="p">))</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zcbsst</span><span class="p">(</span><span class="n">cstr1</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     now edit second screen</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">q1edit</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     turn off Previous command</span>
+<span class="w">   </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">zstcma</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">resp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       user wants to continue, get values from screen</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">qgetop</span><span class="p">(</span><span class="n">oplen</span><span class="p">,</span><span class="w"> </span><span class="n">opval</span><span class="p">)</span>
+<span class="w">      </span><span class="n">fctn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opval</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">fctn</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         not 'NONE', get integer values</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">qgeti</span><span class="p">(</span><span class="n">inum</span><span class="p">,</span><span class="w"> </span><span class="n">ival</span><span class="p">)</span>
+<span class="w">         </span><span class="n">srcds1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ival</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">         </span><span class="n">srcds2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ival</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sigfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ival</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!         get real values</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">qgetr</span><span class="p">(</span><span class="n">rnum</span><span class="p">,</span><span class="w"> </span><span class="n">rval</span><span class="p">)</span>
+<span class="w">         </span><span class="n">const1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">         </span><span class="n">const2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!         get character values</span>
+<span class="w">         </span><span class="n">clen</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+<span class="w">         </span><span class="n">clen</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">clen</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="n">clen</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">         </span><span class="n">clen</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">49</span>
+<span class="w">         </span><span class="n">tlen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">126</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">zipc</span><span class="p">(</span><span class="n">tlen</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">qgetct</span><span class="p">(</span><span class="n">cnum</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">tlen</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">)</span>
+<span class="w">         </span><span class="n">dsn</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tardsn</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">carvar</span><span class="p">(</span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">(</span><span class="mi">65</span><span class="p">),</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">wdid1</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!         translate dsn and wdm file id to a dsnid</span>
+<span class="w">         </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">wua2id</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">srcds1</span><span class="p">,</span><span class="w"> </span><span class="n">wdid1</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">)</span>
+<span class="w">         </span><span class="n">dsn</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ldsn</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">carvar</span><span class="p">(</span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">(</span><span class="mi">69</span><span class="p">),</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">wdid2</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!         translate dsn and wdm file id to a dsnid</span>
+<span class="w">         </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">wua2id</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">srcds2</span><span class="p">,</span><span class="w"> </span><span class="n">wdid2</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">)</span>
+<span class="w">         </span><span class="n">dsn</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ldsn</span>
+<span class="w">         </span><span class="n">nin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ndsn</span><span class="p">(</span><span class="n">fctn</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">in</span>
+<span class="w">            </span><span class="c">!           check if dsn exists</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">wid2ud</span><span class="p">(</span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">dsn</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">wddsck</span><span class="p">(</span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">,</span><span class="w"> </span><span class="n">retc</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             output data set does not exist, copy input attrib</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">wid2ud</span><span class="p">(</span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">dsn</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">wdmfl2</span><span class="p">,</span><span class="w"> </span><span class="n">dsn2</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">wddscl</span><span class="p">(</span><span class="n">wdmfl2</span><span class="p">,</span><span class="w"> </span><span class="n">dsn2</span><span class="p">,</span><span class="w"> </span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">retc</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retc</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               attributes not successfully copied</span>
+<span class="w">                  </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!               create and copy ok, let user know</span>
+<span class="w">                  </span><span class="n">ival</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dsn</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">ival</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dsn</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">90</span>
+<span class="w">                  </span><span class="n">inum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">pmxtxi</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">inum</span><span class="p">,</span><span class="w"> </span><span class="n">ival</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">Newdsn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dsn</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">retc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             input data set does not exist</span>
+<span class="w">               </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">83</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">pmxtxi</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">dsn</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">            IF</span><span class="w"> </span><span class="p">(</span><span class="n">retc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             data set exists, get details</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">wdbsgi</span><span class="p">(</span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="mi">33</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">retc</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">wdbsgi</span><span class="p">(</span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">tunit</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">retc</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">wtfndt</span><span class="p">(</span><span class="n">lwdmfl</span><span class="p">,</span><span class="w"> </span><span class="n">ldsn</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="k">stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">retc</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END DO</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">flag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           check for compatible time steps</span>
+<span class="w">            </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">ndsn</span><span class="p">(</span><span class="n">fctn</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tunit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="n">tunit</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="n">tstep</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               time units/steps not the same</span>
+<span class="w">                  </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">84</span>
+<span class="w">                  </span><span class="n">ival</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tunit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">ival</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">ival</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tunit</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">ival</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">pmxtxi</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">ival</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            END DO</span>
+<span class="k">         END IF</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">flag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           set coefficients</span>
+<span class="w">            </span><span class="n">k1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dsn</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">            </span><span class="n">c1</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">const1</span>
+<span class="w">            </span><span class="n">c2</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">const2</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">fctn</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">c2</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c1</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">fctn</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             time series raised to a power, check for decimal</span>
+<span class="w">               </span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lenstr</span><span class="p">(</span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">(</span><span class="mi">73</span><span class="p">))</span>
+<span class="w">               </span><span class="n">dec</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"."</span>
+<span class="w">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strfnd</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">(</span><span class="mi">73</span><span class="p">),</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">dec</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               an integer constant</span>
+<span class="w">                  </span><span class="n">k1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chrint</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">(</span><span class="mi">73</span><span class="p">))</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!               a real constant</span>
+<span class="w">                  </span><span class="n">c1</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chrdec</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">ctxt</span><span class="p">(</span><span class="mi">73</span><span class="p">))</span>
+<span class="w">                  </span><span class="n">k1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            END IF</span>
+<span class="w">            </span><span class="c">!             sig figs</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">fctn</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">22</span><span class="p">)</span><span class="w"> </span><span class="n">k1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sigfig</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">flag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">fctn</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">24</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             File for table?</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">getfun</span><span class="p">(</span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">fltabl</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">carvar</span><span class="p">(</span><span class="n">clen</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">ctxt</span><span class="p">(</span><span class="mi">78</span><span class="p">),</span><span class="w"> </span><span class="n">i64</span><span class="p">,</span><span class="w"> </span><span class="n">fname</span><span class="p">)</span>
+<span class="w">               </span><span class="k">OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fltabl</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="s2">"OLD"</span><span class="p">)</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">               </span><span class="c">!             flag error in file opening</span>
+<span class="w">               </span><span class="mi">5</span><span class="w"> </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="mi">10</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="n">Loop_1_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">                  </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">READ</span><span class="p">(</span><span class="n">fltabl</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="k">END</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="n">c1</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">c2</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 C1 must be increasing function</span>
+<span class="w">                     </span><span class="c">!                   problem with C1 values</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">c1</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">c1</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">KSIZ</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">EXIT </span><span class="n">Loop_1_1</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END DO </span><span class="n">Loop_1_1</span>
+<span class="w">               </span><span class="mi">15</span><span class="w"> </span><span class="n">tblsiz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="c">!               not enough values read</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tblsiz</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">flag</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               had problem with table file</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">89</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">prntxt</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="w">               </span><span class="c">!             close table file</span>
+<span class="w">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">qfclos</span><span class="p">(</span><span class="n">fltabl</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">flag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             table size is 1 for all other options</span>
+<span class="w">               </span><span class="n">tblsiz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="k">            IF</span><span class="w"> </span><span class="p">(</span><span class="n">flag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             everything okay, perform computation</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">gnmexe</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">dsn</span><span class="p">,</span><span class="w"> </span><span class="n">fctn</span><span class="p">,</span><span class="w"> </span><span class="n">nin</span><span class="p">,</span><span class="w"> </span><span class="n">tstep</span><span class="p">,</span><span class="w"> </span><span class="n">tunit</span><span class="p">,</span><span class="w"> </span><span class="n">Tsdate</span><span class="p">,</span><span class="w"> </span><span class="n">Edate</span><span class="p">,</span><span class="w"> </span><span class="n">tblsiz</span><span class="p">,</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="n">k1</span><span class="p">,</span><span class="w"> </span><span class="n">errflg</span><span class="p">,</span><span class="w"> </span><span class="nb">sum</span><span class="p">,</span><span class="w"> </span><span class="n">kount</span><span class="p">)</span>
+
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               problem with generate</span>
+<span class="w">                  </span><span class="n">wndnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Execute (DTGCE) Problem"</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">prterr</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">wndnam</span><span class="p">,</span><span class="w"> </span><span class="n">errflg</span><span class="p">)</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!               generate performed successfully</span>
+<span class="w">                  </span><span class="n">init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">iwrt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">fctn</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">21</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 output sum of timeseries</span>
+<span class="w">                     </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">85</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">sum</span>
+<span class="nb">                     </span><span class="k">CALL </span><span class="n">pmxtxr</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">init</span><span class="p">,</span><span class="w"> </span><span class="n">iwrt</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">rval</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">kount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 some values out of range</span>
+<span class="w">                     </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">86</span>
+<span class="w">                     </span><span class="n">ival</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kount</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">pmxtxi</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">init</span><span class="p">,</span><span class="w"> </span><span class="n">iwrt</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ival</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="w">                  </span><span class="c">!               generate complete</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">87</span>
+<span class="w">                  </span><span class="n">iwrt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">pmxcnw</span><span class="p">(</span><span class="n">Messfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">init</span><span class="p">,</span><span class="w"> </span><span class="n">iwrt</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            END IF</span>
+<span class="k">         END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">gnmath</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

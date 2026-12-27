@@ -1,0 +1,1436 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>norout &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>norout
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">132 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HRCHHYD.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hrchhyd.f90.html'>HRCHHYD.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">norout</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/norout.html#src">norout</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine norout(Volt, Ks, Coks, Os, Ros, Delts, Nexits, Maxex, Odgtfg, Outdgt, Cotdgt, Vzerpt, Aux1fg, Nrows, Ncols, Rchtab, Rchno, Messu, Msgfl, Sclu, Datim, Ncats, Ncogt, Cogtc, Cogte, Irexit, Irrdem, Cirrwd, Corels, Cvolt, Cfrac, Rowpt, Hywcnt, Vol, O, Ro, Ovol, Rovol, Corel, Cvol, Co, Cro, Covol, Crovol)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~norout~~UsesGraph Pages: 1 -->
+<svg id="procnoroutUsesGraph" width="184pt" height="32pt"
+ viewBox="0.00 0.00 184.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~norout~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>proc~~norout~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 179.77,-27.52 179.77,4 -4,4"/>
+<!-- proc~norout -->
+<g id="proc~~norout~~UsesGraph_node1" class="node">
+<title>proc~norout</title>
+<polygon fill="none" stroke="black" points="175.77,-23.52 121.77,-23.52 121.77,0 175.77,0 175.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="148.77" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">norout</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~norout~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~norout~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="85.77,-23.52 0,-23.52 0,0 85.77,0 85.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="42.88" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- proc~norout&#45;&gt;iso_fortran_env -->
+<g id="proc~~norout~~UsesGraph_edge1" class="edge">
+<title>proc~norout&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M121.29,-11.76C113.93,-11.76 105.67,-11.76 97.35,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="97.58,-8.26 87.58,-11.76 97.58,-15.26 97.58,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-volt~2"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Volt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ks~4"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ks</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coks~3"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Coks</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-os"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(nexits)
+            </td>
+            <td>::</td>
+            <td><strong>Os</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ros"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ros</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delts~6"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Delts</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nexits~8"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nexits</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-maxex~4"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Maxex</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-odgtfg~4"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(Nexits)
+            </td>
+            <td>::</td>
+            <td><strong>Odgtfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-outdgt~2"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(Nexits)
+            </td>
+            <td>::</td>
+            <td><strong>Outdgt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cotdgt~2"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(maxex, ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Cotdgt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vzerpt~3"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Vzerpt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-aux1fg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Aux1fg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nrows~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nrows</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ncols~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ncols</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rchtab~4"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(1000)
+            </td>
+            <td>::</td>
+            <td><strong>Rchtab</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rchno~4"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Rchno</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messu~45"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Messu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-msgfl~38"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Msgfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sclu~43"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sclu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-datim~24"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(5)
+            </td>
+            <td>::</td>
+            <td><strong>Datim</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ncats~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ncats</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ncogt~3"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ncogt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cogtc~3"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(Ncogt)
+            </td>
+            <td>::</td>
+            <td><strong>Cogtc</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cogte~3"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(Ncogt)
+            </td>
+            <td>::</td>
+            <td><strong>Cogte</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irexit~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Irexit</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irrdem~3"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Irrdem</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cirrwd"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Cirrwd</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-corels~3"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(Maxex, Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Corels</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cvolt~4"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Cvolt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cfrac~4"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              DIMENSION(Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Cfrac</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rowpt~2"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Rowpt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-hywcnt~2"></span>
+              integer,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(2)
+            </td>
+            <td>::</td>
+            <td><strong>Hywcnt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vol~9"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Vol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-o~2"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(Nexits)
+            </td>
+            <td>::</td>
+            <td><strong>O</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ro"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ro</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ovol"></span>
+              real,
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              DIMENSION(Nexits)
+            </td>
+            <td>::</td>
+            <td><strong>Ovol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rovol"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Rovol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-corel~4"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(Maxex, Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Corel</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cvol~2"></span>
+              real(kind=REAL64),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Cvol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-co~2"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(Maxex, Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Co</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cro~2"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Cro</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-covol~3"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(Maxex, Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Covol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-crovol~2"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(Ncats)
+            </td>
+            <td>::</td>
+            <td><strong>Crovol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~norout~~CallsGraph Pages: 1 -->
+<svg id="procnoroutCallsGraph" width="152pt" height="242pt"
+ viewBox="0.00 0.00 152.00 242.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~norout~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 237.52)">
+<title>proc~~norout~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-237.52 148,-237.52 148,4 -4,4"/>
+<!-- proc~norout -->
+<g id="proc~~norout~~CallsGraph_node1" class="node">
+<title>proc~norout</title>
+<polygon fill="none" stroke="black" points="54,-128.52 0,-128.52 0,-105 54,-105 54,-128.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-112.79" font-family="Helvetica,sans-Serif" font-size="10.50">norout</text>
+</g>
+<!-- catadj -->
+<g id="proc~~norout~~CallsGraph_node2" class="node">
+<title>catadj</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">catadj</text>
+</g>
+<!-- proc~norout&#45;&gt;catadj -->
+<g id="proc~~norout~~CallsGraph_edge1" class="edge">
+<title>proc~norout&#45;&gt;catadj</title>
+<path fill="none" stroke="#000000" d="M35.55,-128.91C46.43,-145.95 67.69,-177.45 90,-200.76 90.46,-201.24 90.94,-201.73 91.42,-202.21"/>
+<polygon fill="#000000" stroke="#000000" points="88.86,-204.61 98.64,-208.7 93.54,-199.41 88.86,-204.61"/>
+</g>
+<!-- catall -->
+<g id="proc~~norout~~CallsGraph_node3" class="node">
+<title>catall</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">catall</text>
+</g>
+<!-- proc~norout&#45;&gt;catall -->
+<g id="proc~~norout~~CallsGraph_edge2" class="edge">
+<title>proc~norout&#45;&gt;catall</title>
+<path fill="none" stroke="#000000" d="M44.97,-128.91C57.75,-138.06 75.5,-150.77 90.06,-161.19"/>
+<polygon fill="#000000" stroke="#000000" points="87.69,-163.79 97.85,-166.77 91.76,-158.1 87.69,-163.79"/>
+</g>
+<!-- copyr -->
+<g id="proc~~norout~~CallsGraph_node4" class="node">
+<title>copyr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">copyr</text>
+</g>
+<!-- proc~norout&#45;&gt;copyr -->
+<g id="proc~~norout~~CallsGraph_edge3" class="edge">
+<title>proc~norout&#45;&gt;copyr</title>
+<path fill="none" stroke="#000000" d="M54.4,-123.06C61.97,-124.87 70.38,-126.87 78.48,-128.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-132.2 88.14,-131.11 79.23,-125.39 77.6,-132.2"/>
+</g>
+<!-- demand -->
+<g id="proc~~norout~~CallsGraph_node5" class="node">
+<title>demand</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">demand</text>
+</g>
+<!-- proc~norout&#45;&gt;demand -->
+<g id="proc~~norout~~CallsGraph_edge4" class="edge">
+<title>proc~norout&#45;&gt;demand</title>
+<path fill="none" stroke="#000000" d="M54.4,-110.46C61.97,-108.65 70.38,-106.65 78.48,-104.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-108.13 88.14,-102.41 77.6,-101.32 79.23,-108.13"/>
+</g>
+<!-- fndrow -->
+<g id="proc~~norout~~CallsGraph_node6" class="node">
+<title>fndrow</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fndrow</text>
+</g>
+<!-- proc~norout&#45;&gt;fndrow -->
+<g id="proc~~norout~~CallsGraph_edge5" class="edge">
+<title>proc~norout&#45;&gt;fndrow</title>
+<path fill="none" stroke="#000000" d="M44.97,-104.61C57.75,-95.46 75.5,-82.75 90.06,-72.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.76,-75.42 97.85,-66.75 87.69,-69.73 91.76,-75.42"/>
+</g>
+<!-- zipr -->
+<g id="proc~~norout~~CallsGraph_node7" class="node">
+<title>zipr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zipr</text>
+</g>
+<!-- proc~norout&#45;&gt;zipr -->
+<g id="proc~~norout~~CallsGraph_edge6" class="edge">
+<title>proc~norout&#45;&gt;zipr</title>
+<path fill="none" stroke="#000000" d="M35.55,-104.61C46.43,-87.57 67.69,-56.07 90,-32.76 90.46,-32.28 90.94,-31.79 91.42,-31.31"/>
+<polygon fill="#000000" stroke="#000000" points="93.54,-34.11 98.64,-24.82 88.86,-28.91 93.54,-34.11"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">norout</span><span class="p">(</span><span class="n">Volt</span><span class="p">,</span><span class="w"> </span><span class="n">Ks</span><span class="p">,</span><span class="w"> </span><span class="n">Coks</span><span class="p">,</span><span class="w"> </span><span class="n">Os</span><span class="p">,</span><span class="w"> </span><span class="n">Ros</span><span class="p">,</span><span class="w"> </span><span class="n">Delts</span><span class="p">,</span><span class="w"> </span><span class="n">Nexits</span><span class="p">,</span><span class="w"> </span><span class="n">Maxex</span><span class="p">,</span><span class="w"> </span><span class="n">Odgtfg</span><span class="p">,</span><span class="w"> </span><span class="n">Outdgt</span><span class="p">,</span><span class="w"> </span><span class="n">Cotdgt</span><span class="p">,</span><span class="w"> </span><span class="n">Vzerpt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Aux1fg</span><span class="p">,</span><span class="w"> </span><span class="n">Nrows</span><span class="p">,</span><span class="w"> </span><span class="n">Ncols</span><span class="p">,</span><span class="w"> </span><span class="n">Rchtab</span><span class="p">,</span><span class="w"> </span><span class="n">Rchno</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Datim</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">,</span><span class="w"> </span><span class="n">Ncogt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Cogtc</span><span class="p">,</span><span class="w"> </span><span class="n">Cogte</span><span class="p">,</span><span class="w"> </span><span class="n">Irexit</span><span class="p">,</span><span class="w"> </span><span class="n">Irrdem</span><span class="p">,</span><span class="w"> </span><span class="n">Cirrwd</span><span class="p">,</span><span class="w"> </span><span class="n">Corels</span><span class="p">,</span><span class="w"> </span><span class="n">Cvolt</span><span class="p">,</span><span class="w"> </span><span class="n">Cfrac</span><span class="p">,</span><span class="w"> </span><span class="n">Rowpt</span><span class="p">,</span><span class="w"> </span><span class="n">Hywcnt</span><span class="p">,</span><span class="w"> </span><span class="n">Vol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">O</span><span class="p">,</span><span class="w"> </span><span class="n">Ro</span><span class="p">,</span><span class="w"> </span><span class="n">Ovol</span><span class="p">,</span><span class="w"> </span><span class="n">Rovol</span><span class="p">,</span><span class="w"> </span><span class="n">Corel</span><span class="p">,</span><span class="w"> </span><span class="n">Cvol</span><span class="p">,</span><span class="w"> </span><span class="n">Co</span><span class="p">,</span><span class="w"> </span><span class="n">Cro</span><span class="p">,</span><span class="w"> </span><span class="n">Covol</span><span class="p">,</span><span class="w"> </span><span class="n">Crovol</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">REAL64</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'PMXEXI.INC'</span>
+<span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'PHCAT.INC'</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Find the state of the reach or reservoir at the end of</span>
+<span class="w">   </span><span class="c">!     the time interval and the outflows from it.</span>
+
+<span class="w">   </span><span class="c">!     This algorithm is used where none of the outflow demands</span>
+<span class="w">   </span><span class="c">!     depend on VOL.  Hence, hydraulic routing is not required.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">REAL64</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Volt</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ks</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Coks</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Os</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ros</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Delts</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nexits</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Maxex</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Nexits</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Odgtfg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Nexits</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Outdgt</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cotdgt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Vzerpt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Aux1fg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nrows</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ncols</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rchtab</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rchno</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Messu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Msgfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sclu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Datim</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ncats</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ncogt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Ncogt</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cogtc</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Ncogt</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cogte</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Irexit</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Irrdem</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cirrwd</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Maxex</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Corels</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">REAL64</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cvolt</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">REAL64</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cfrac</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rowpt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Hywcnt</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">REAL64</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Vol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Nexits</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">O</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ro</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Nexits</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ovol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rovol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Maxex</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Corel</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">REAL64</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cvol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Maxex</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Co</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cro</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Maxex</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Covol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">Ncats</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Crovol</span>
+<span class="w">   </span><span class="k">DIMENSION </span><span class="n">Os</span><span class="p">(</span><span class="n">Nexits</span><span class="p">),</span><span class="w"> </span><span class="n">Cotdgt</span><span class="p">(</span><span class="n">Maxex</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     VOLT   - volume in the reach after inflow, precip and evap</span>
+<span class="w">   </span><span class="c">!     KS     - weighting factor</span>
+<span class="w">   </span><span class="c">!     COKS   - complement of KS (1-KS)</span>
+<span class="w">   </span><span class="c">!     OS     - rate of outflow from each exit of reach at start of interval</span>
+<span class="w">   </span><span class="c">!     ROS    - total rate of outflow from reach at start of interval</span>
+<span class="w">   </span><span class="c">!     DELTS  - simulation interval in seconds</span>
+<span class="w">   </span><span class="c">!     NEXITS - number of exits from the operation</span>
+<span class="w">   </span><span class="c">!     MAXEX  - maximum number of exits</span>
+<span class="w">   </span><span class="c">!     ODGTFG - flag indicating outflow as function of time for each exit</span>
+<span class="w">   </span><span class="c">!     OUTDGT - current time varing outflow demand amount</span>
+<span class="w">   </span><span class="c">!     COTDGT - value of category demand time series at end of interval</span>
+<span class="w">   </span><span class="c">!     VZERPT - pointer to highest row with zero volume</span>
+<span class="w">   </span><span class="c">!     AUX1FG - auxiliary calculation flag - 0: no calculation</span>
+<span class="w">   </span><span class="c">!                                 1: calc DEP,STAGE,AVDEP,TWID,HRAD,SAREA</span>
+<span class="w">   </span><span class="c">!                                    if VOL &gt; 0</span>
+<span class="w">   </span><span class="c">!                                 2: calc same even if VOL = 0</span>
+<span class="w">   </span><span class="c">!     NROWS  - number of rows in ftable</span>
+<span class="w">   </span><span class="c">!     NCOLS  - number of columns in ftable</span>
+<span class="w">   </span><span class="c">!     RCHTAB - ftable stored as a scaler</span>
+<span class="w">   </span><span class="c">!     RCHNO  - reach number</span>
+<span class="w">   </span><span class="c">!     MESSU  - ftn unit no. to be used for printout of messages</span>
+<span class="w">   </span><span class="c">!     MSGFL  - fortran unit number of HSPF message file</span>
+<span class="w">   </span><span class="c">!     SCLU   - cluster containing error and warning message details</span>
+<span class="w">   </span><span class="c">!     DATIM  - date and time of day</span>
+<span class="w">   </span><span class="c">!     NCATS  - number of categories active</span>
+<span class="w">   </span><span class="c">!     NCOGT  - number of category demands</span>
+<span class="w">   </span><span class="c">!     COGTC  - category of a category demand</span>
+<span class="w">   </span><span class="c">!     COGTE  - exit of a category demand</span>
+<span class="w">   </span><span class="c">!     IREXIT - exit number for irrigation demand</span>
+<span class="w">   </span><span class="c">!     IRRDEM - rate of irrigation demand</span>
+<span class="w">   </span><span class="c">!     CIRRWD - irrigation withdrawal from each category</span>
+<span class="w">   </span><span class="c">!     CORELS - time-varying outflow demand amount for each category</span>
+<span class="w">   </span><span class="c">!              at beginning of interval - input: original; output: effective</span>
+<span class="w">   </span><span class="c">!     CVOLT  - volume in each category after inflow, precip, and evap</span>
+<span class="w">   </span><span class="c">!     CFRAC  - fraction of total volume belonging to each category</span>
+<span class="w">   </span><span class="c">!     ROWPT  - starting row to search in ftable, updated for next time</span>
+<span class="w">   </span><span class="c">!     HYWCNT - count of warning messages for section HYDR</span>
+<span class="w">   </span><span class="c">!     VOL    - volume of water in reach above bed</span>
+<span class="w">   </span><span class="c">!     O      - rate of outflow from each reach exit at end of interval</span>
+<span class="w">   </span><span class="c">!     RO     - total rate of outflow from reach at end of interval</span>
+<span class="w">   </span><span class="c">!     OVOL   - volume of water leaving reach in an interval by exit</span>
+<span class="w">   </span><span class="c">!     ROVOL  - total volume of water leaving reach in an interval</span>
+<span class="w">   </span><span class="c">!     COREL  - current time-varying outflow demand amount for each category</span>
+<span class="w">   </span><span class="c">!              adjusted for category shortage</span>
+<span class="w">   </span><span class="c">!     CVOL   - volume of water in category above bed</span>
+<span class="w">   </span><span class="c">!     CO     - rate of outflow from each category exit at end of interval</span>
+<span class="w">   </span><span class="c">!     CRO    - total rate of outflow from category at end of interval</span>
+<span class="w">   </span><span class="c">!     COVOL  - volume of water leaving category in an interval by exit</span>
+<span class="w">   </span><span class="c">!     CROVOL - total volume of water leaving category in an interval</span>
+
+<span class="w">   </span><span class="c">!  + + + PARAMETERS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i0</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ifive</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r0</span><span class="p">,</span><span class="w"> </span><span class="n">r1</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rfive</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">MXCUSR</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cdumi</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">MXCUSR</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cdumr</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cirrdm</span><span class="p">,</span><span class="w"> </span><span class="n">ointsp</span><span class="p">,</span><span class="w"> </span><span class="n">rod</span><span class="p">,</span><span class="w"> </span><span class="n">roseff</span><span class="p">,</span><span class="w"> </span><span class="n">tro</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ic</span><span class="p">,</span><span class="w"> </span><span class="n">ix</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="n">MXEXIT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">od</span><span class="p">,</span><span class="w"> </span><span class="n">oseff</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">REAL64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">oint</span><span class="p">,</span><span class="w"> </span><span class="n">volint</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">ifive</span><span class="o">/</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">r0</span><span class="p">,</span><span class="w"> </span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="n">rfive</span><span class="o">/</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">catadj</span><span class="p">,</span><span class="w"> </span><span class="n">catall</span><span class="p">,</span><span class="w"> </span><span class="n">copyr</span><span class="p">,</span><span class="w"> </span><span class="n">demand</span><span class="p">,</span><span class="w"> </span><span class="n">fndrow</span><span class="p">,</span><span class="w"> </span><span class="n">zipr</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">roseff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ros</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">copyr</span><span class="p">(</span><span class="n">Nexits</span><span class="p">,</span><span class="w"> </span><span class="n">Os</span><span class="p">,</span><span class="w"> </span><span class="n">oseff</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!       categories - see if any categories run out</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ncats</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">catadj</span><span class="p">(</span><span class="n">Nexits</span><span class="p">,</span><span class="w"> </span><span class="n">MXCAT</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">,</span><span class="w"> </span><span class="n">Maxex</span><span class="p">,</span><span class="w"> </span><span class="n">Cotdgt</span><span class="p">,</span><span class="w"> </span><span class="n">Ks</span><span class="p">,</span><span class="w"> </span><span class="n">Coks</span><span class="p">,</span><span class="w"> </span><span class="n">Delts</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Cvolt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">Cfrac</span><span class="p">,</span><span class="w"> </span><span class="n">MXCUSR</span><span class="p">,</span><span class="w"> </span><span class="n">cdumi</span><span class="p">,</span><span class="w"> </span><span class="n">cdumi</span><span class="p">,</span><span class="w"> </span><span class="n">cdumi</span><span class="p">,</span><span class="w"> </span><span class="n">cdumr</span><span class="p">,</span><span class="w"> </span><span class="n">Ncogt</span><span class="p">,</span><span class="w"> </span><span class="n">Cogtc</span><span class="p">,</span><span class="w"> </span><span class="n">Cogte</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">Odgtfg</span><span class="p">,</span><span class="w"> </span><span class="n">Corels</span><span class="p">,</span><span class="w"> </span><span class="n">oseff</span><span class="p">,</span><span class="w"> </span><span class="n">roseff</span><span class="p">,</span><span class="w"> </span><span class="n">Corel</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     find intercept of EQ 4 on VOL axis</span>
+<span class="w">   </span><span class="n">volint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Volt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Ks</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">roseff</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Delts</span>
+<span class="w">   </span><span class="c">!       prevent underflow</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">volint</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Volt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.0E-5</span><span class="p">)</span><span class="w"> </span><span class="n">volint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">volint</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       case 3 -- no solution to simultaneous equations</span>
+<span class="w">      </span><span class="c">!       set state variables to reflect empty condition</span>
+<span class="w">      </span><span class="n">Rowpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vzerpt</span>
+<span class="w">      </span><span class="n">Vol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">Ro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">zipr</span><span class="p">(</span><span class="n">Nexits</span><span class="p">,</span><span class="w"> </span><span class="n">r0</span><span class="p">,</span><span class="w"> </span><span class="n">O</span><span class="p">)</span>
+<span class="w">      </span><span class="n">Rovol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="n">Volt</span><span class="p">,</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">Rovol</span><span class="p">))</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">ix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Nexits</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">roseff</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           prorate by starting flow rates</span>
+<span class="w">            </span><span class="n">Ovol</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rovol</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">oseff</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">roseff</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           divide equally among exits</span>
+<span class="w">            </span><span class="n">Ovol</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rovol</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Nexits</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END DO</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       case 1 or 2</span>
+<span class="w">      </span><span class="c">!       find intercept of eq 4 on the o axis</span>
+<span class="w">      </span><span class="n">oint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">volint</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Delts</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Coks</span><span class="p">)</span>
+<span class="w">      </span><span class="n">ointsp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="n">oint</span><span class="p">,</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">ointsp</span><span class="p">))</span>
+
+<span class="w">      </span><span class="c">!       find the outflow demands</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">demand</span><span class="p">(</span><span class="n">Ncols</span><span class="p">,</span><span class="w"> </span><span class="n">Rchtab</span><span class="p">,</span><span class="w"> </span><span class="n">Nexits</span><span class="p">,</span><span class="w"> </span><span class="n">ifive</span><span class="p">,</span><span class="w"> </span><span class="n">Odgtfg</span><span class="p">,</span><span class="w"> </span><span class="n">r1</span><span class="p">,</span><span class="w"> </span><span class="n">rfive</span><span class="p">,</span><span class="w"> </span><span class="n">Outdgt</span><span class="p">,</span><span class="w"> </span><span class="n">ifive</span><span class="p">,</span><span class="w"> </span><span class="n">MXCAT</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">MXEXIT</span><span class="p">,</span><span class="w"> </span><span class="n">Corel</span><span class="p">,</span><span class="w"> </span><span class="n">Volt</span><span class="p">,</span><span class="w"> </span><span class="n">Delts</span><span class="p">,</span><span class="w"> </span><span class="n">od</span><span class="p">,</span><span class="w"> </span><span class="n">rod</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ointsp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">rod</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         case 1 -- outflow demands are met in full</span>
+<span class="w">         </span><span class="n">Ro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rod</span>
+<span class="w">         </span><span class="n">Vol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">volint</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Coks</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Ro</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Delts</span>
+<span class="w">         </span><span class="c">!           prevent underflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Vol</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0E-5</span><span class="p">)</span><span class="w"> </span><span class="n">Vol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">DO </span><span class="n">ix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Nexits</span>
+<span class="w">            </span><span class="n">O</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">od</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END DO</span>
+<span class="k">      ELSE</span>
+<span class="w">         </span><span class="c">!         case 2 -- outflow demands cannot be met in full</span>
+<span class="w">         </span><span class="c">!         find the actual outflows -- satisfy as many as poss in full</span>
+<span class="w">         </span><span class="c">!         satisfy others partially or not at all</span>
+
+<span class="w">         </span><span class="n">Rowpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vzerpt</span>
+<span class="w">         </span><span class="n">Vol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">Ro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">         </span><span class="k">DO </span><span class="n">ix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Nexits</span>
+<span class="w">            </span><span class="n">tro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ro</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">od</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tro</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">ointsp</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             demand met</span>
+<span class="w">               </span><span class="n">O</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">od</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span>
+<span class="w">               </span><span class="n">Ro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tro</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             demand part met</span>
+<span class="w">               </span><span class="n">O</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ointsp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Ro</span>
+<span class="w">               </span><span class="n">Ro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ointsp</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END DO</span>
+<span class="k">      END IF</span>
+
+<span class="w">      </span><span class="c">!         set rchtab row pointer, ready for subroutine auxil</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Aux1fg</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">fndrow</span><span class="p">(</span><span class="n">Nrows</span><span class="p">,</span><span class="w"> </span><span class="n">Ncols</span><span class="p">,</span><span class="w"> </span><span class="n">Rchtab</span><span class="p">,</span><span class="w"> </span><span class="n">Vol</span><span class="p">,</span><span class="w"> </span><span class="n">Rchno</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Datim</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">Rowpt</span><span class="p">,</span><span class="w"> </span><span class="n">Hywcnt</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Irexit</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Irrdem</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         an irrigation demand was made before routing</span>
+<span class="w">         </span><span class="n">oseff</span><span class="p">(</span><span class="n">Irexit</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Irrdem</span>
+<span class="w">         </span><span class="n">O</span><span class="p">(</span><span class="n">Irexit</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Irrdem</span>
+<span class="w">         </span><span class="n">roseff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">roseff</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Irrdem</span>
+<span class="w">         </span><span class="n">Ro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ro</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Irrdem</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       estimate the volumes of outflow</span>
+<span class="w">      </span><span class="n">Rovol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Ks</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">roseff</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Coks</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Ro</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Delts</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">ix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Nexits</span>
+<span class="w">         </span><span class="n">Ovol</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Ks</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">oseff</span><span class="p">(</span><span class="n">ix</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Coks</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">O</span><span class="p">(</span><span class="n">ix</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Delts</span>
+<span class="w">      </span><span class="k">END DO</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ncats</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       allocate outflows among categories</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">catall</span><span class="p">(</span><span class="n">Nexits</span><span class="p">,</span><span class="w"> </span><span class="n">MXEXIT</span><span class="p">,</span><span class="w"> </span><span class="n">oseff</span><span class="p">,</span><span class="w"> </span><span class="n">O</span><span class="p">,</span><span class="w"> </span><span class="n">Ks</span><span class="p">,</span><span class="w"> </span><span class="n">Coks</span><span class="p">,</span><span class="w"> </span><span class="n">Delts</span><span class="p">,</span><span class="w"> </span><span class="n">MXCAT</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span><span class="p">,</span><span class="w"> </span><span class="n">Cvolt</span><span class="p">,</span><span class="w"> </span><span class="n">Corels</span><span class="p">,</span><span class="w"> </span><span class="n">Corel</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">cdumi</span><span class="p">,</span><span class="w"> </span><span class="n">MXCUSR</span><span class="p">,</span><span class="w"> </span><span class="n">cdumi</span><span class="p">,</span><span class="w"> </span><span class="n">cdumi</span><span class="p">,</span><span class="w"> </span><span class="n">cdumr</span><span class="p">,</span><span class="w"> </span><span class="n">Odgtfg</span><span class="p">,</span><span class="w"> </span><span class="n">Ncogt</span><span class="p">,</span><span class="w"> </span><span class="n">Cogtc</span><span class="p">,</span><span class="w"> </span><span class="n">Cogte</span><span class="p">,</span><span class="w"> </span><span class="n">ifive</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">Irexit</span><span class="p">,</span><span class="w"> </span><span class="n">Cfrac</span><span class="p">,</span><span class="w"> </span><span class="n">Cvol</span><span class="p">,</span><span class="w"> </span><span class="n">Co</span><span class="p">,</span><span class="w"> </span><span class="n">Cro</span><span class="p">,</span><span class="w"> </span><span class="n">Covol</span><span class="p">,</span><span class="w"> </span><span class="n">Crovol</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Irexit</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Irrdem</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         an irrigation demand was made before routing</span>
+<span class="w">         </span><span class="k">DO </span><span class="n">ic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ncats</span>
+<span class="w">            </span><span class="n">cirrdm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cirrwd</span><span class="p">(</span><span class="n">ic</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Delts</span>
+<span class="w">            </span><span class="n">Co</span><span class="p">(</span><span class="n">Irexit</span><span class="p">,</span><span class="w"> </span><span class="n">ic</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cirrdm</span>
+<span class="w">            </span><span class="n">Covol</span><span class="p">(</span><span class="n">Irexit</span><span class="p">,</span><span class="w"> </span><span class="n">ic</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cirrwd</span><span class="p">(</span><span class="n">ic</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Cro</span><span class="p">(</span><span class="n">ic</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cro</span><span class="p">(</span><span class="n">ic</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">cirrdm</span>
+<span class="w">            </span><span class="n">Crovol</span><span class="p">(</span><span class="n">ic</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crovol</span><span class="p">(</span><span class="n">ic</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Cirrwd</span><span class="p">(</span><span class="n">ic</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END DO</span>
+<span class="k">      END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">norout</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

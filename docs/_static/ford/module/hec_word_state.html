@@ -1,0 +1,959 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hec_word_state &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hec_word_state
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for modules and submodules.">8 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/WORDSTATE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/wordstate.f90.html'>WORDSTATE.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hec_word_state</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hec_word_state.html#variable-iword">IWord</a>
+            <a class="list-group-item" href="../module/hec_word_state.html#variable-ncmw">NCmw</a>
+            <a class="list-group-item" href="../module/hec_word_state.html#variable-ncpw">NCpw</a>
+            <a class="list-group-item" href="../module/hec_word_state.html#variable-iwds">IWds</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hec_word_state~~UsedByGraph Pages: 1 -->
+<svg id="modulehec_word_stateUsedByGraph" width="318pt" height="1059pt"
+ viewBox="0.00 0.00 318.00 1059.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hec_word_state~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 1054.52)">
+<title>module~~hec_word_state~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1054.52 314.29,-1054.52 314.29,4 -4,4"/>
+<!-- module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_node1" class="node">
+<title>module~hec_word_state</title>
+<polygon fill="none" stroke="black" points="87.27,-336.52 0,-336.52 0,-313 87.27,-313 87.27,-336.52"/>
+<text xml:space="preserve" text-anchor="middle" x="43.63" y="-320.78" font-family="Helvetica,sans-Serif" font-size="10.50">hec_word_state</text>
+</g>
+<!-- module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_node2" class="node">
+<title>module~hec_zdssnz_state</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node2"><a xlink:href="../module/hec_zdssnz_state.html" xlink:title="hec_zdssnz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="220.29,-651.52 123.27,-651.52 123.27,-628 220.29,-628 220.29,-651.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-635.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssnz_state</text>
+</a>
+</g>
+</g>
+<!-- module~hec_zdssnz_state&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge1" class="edge">
+<title>module~hec_zdssnz_state&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M133.7,-627.5C129.8,-625.07 126.2,-622.19 123.27,-618.76 54.09,-537.94 45.09,-402.37 44.4,-348.18"/>
+<polygon fill="#000000" stroke="#000000" points="47.9,-348.29 44.37,-338.3 40.9,-348.31 47.9,-348.29"/>
+</g>
+<!-- proc~ch2hol -->
+<g id="module~~hec_word_state~~UsedByGraph_node3" class="node">
+<title>proc~ch2hol</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node3"><a xlink:href="../proc/ch2hol.html" xlink:title="ch2hol">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-609.52 144.78,-609.52 144.78,-586 198.78,-586 198.78,-609.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-593.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ch2hol</text>
+</a>
+</g>
+</g>
+<!-- proc~ch2hol&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge2" class="edge">
+<title>proc~ch2hol&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.56,-590.77C136.82,-587.6 128.91,-583.09 123.27,-576.76 63.33,-509.58 49.08,-397.11 45.69,-348.42"/>
+<polygon fill="#000000" stroke="#000000" points="49.19,-348.26 45.11,-338.48 42.2,-348.67 49.19,-348.26"/>
+</g>
+<!-- proc~dcdltr -->
+<g id="module~~hec_word_state~~UsedByGraph_node4" class="node">
+<title>proc~dcdltr</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node4"><a xlink:href="../proc/dcdltr.html" xlink:title="dcdltr">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-567.52 144.78,-567.52 144.78,-544 198.78,-544 198.78,-567.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-551.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dcdltr</text>
+</a>
+</g>
+</g>
+<!-- proc~dcdltr&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge3" class="edge">
+<title>proc~dcdltr&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.77,-548.58C137.04,-545.39 129.09,-540.93 123.27,-534.76 72.31,-480.76 53.64,-390.66 47.43,-348.23"/>
+<polygon fill="#000000" stroke="#000000" points="50.91,-347.85 46.11,-338.41 43.97,-348.78 50.91,-347.85"/>
+</g>
+<!-- proc~dcreal -->
+<g id="module~~hec_word_state~~UsedByGraph_node5" class="node">
+<title>proc~dcreal</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node5"><a xlink:href="../proc/dcreal.html" xlink:title="dcreal">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-525.52 144.78,-525.52 144.78,-502 198.78,-502 198.78,-525.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-509.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dcreal</text>
+</a>
+</g>
+</g>
+<!-- proc~dcreal&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge4" class="edge">
+<title>proc~dcreal&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.57,-506.09C137,-502.91 129.2,-498.56 123.27,-492.76 81.06,-451.46 58.98,-383.12 49.84,-347.68"/>
+<polygon fill="#000000" stroke="#000000" points="53.27,-346.96 47.5,-338.08 46.47,-348.62 53.27,-346.96"/>
+</g>
+<!-- proc~dcrept -->
+<g id="module~~hec_word_state~~UsedByGraph_node6" class="node">
+<title>proc~dcrept</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node6"><a xlink:href="../proc/dcrept.html" xlink:title="dcrept">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-483.52 144.78,-483.52 144.78,-460 198.78,-460 198.78,-483.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-467.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dcrept</text>
+</a>
+</g>
+</g>
+<!-- proc~dcrept&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge5" class="edge">
+<title>proc~dcrept&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.49,-463.43C137.09,-460.25 129.4,-456.08 123.27,-450.76 89.86,-421.78 65.93,-375.08 53.76,-347.41"/>
+<polygon fill="#000000" stroke="#000000" points="56.99,-346.06 49.87,-338.22 50.55,-348.79 56.99,-346.06"/>
+</g>
+<!-- proc~dcsd3r -->
+<g id="module~~hec_word_state~~UsedByGraph_node7" class="node">
+<title>proc~dcsd3r</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node7"><a xlink:href="../proc/dcsd3r.html" xlink:title="dcsd3r">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-441.52 144.78,-441.52 144.78,-418 198.78,-418 198.78,-441.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-425.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dcsd3r</text>
+</a>
+</g>
+</g>
+<!-- proc~dcsd3r&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge6" class="edge">
+<title>proc~dcsd3r&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.61,-420.43C137.38,-417.27 129.74,-413.35 123.27,-408.76 98.28,-391.02 75,-364.37 60.35,-345.87"/>
+<polygon fill="#000000" stroke="#000000" points="63.14,-343.75 54.26,-337.97 57.6,-348.03 63.14,-343.75"/>
+</g>
+<!-- proc~dhinit -->
+<g id="module~~hec_word_state~~UsedByGraph_node8" class="node">
+<title>proc~dhinit</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node8"><a xlink:href="../proc/dhinit.html" xlink:title="dhinit">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-399.52 144.78,-399.52 144.78,-376 198.78,-376 198.78,-399.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-383.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dhinit</text>
+</a>
+</g>
+</g>
+<!-- proc~dhinit&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge7" class="edge">
+<title>proc~dhinit&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.48,-376.55C137.54,-373.48 130.08,-370.08 123.27,-366.76 107.6,-359.12 90.49,-350.07 76.25,-342.33"/>
+<polygon fill="#000000" stroke="#000000" points="78.22,-339.43 67.77,-337.7 74.86,-345.57 78.22,-339.43"/>
+</g>
+<!-- proc~dureal -->
+<g id="module~~hec_word_state~~UsedByGraph_node9" class="node">
+<title>proc~dureal</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node9"><a xlink:href="../proc/dureal.html" xlink:title="dureal">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-357.52 144.78,-357.52 144.78,-334 198.78,-334 198.78,-357.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-341.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dureal</text>
+</a>
+</g>
+</g>
+<!-- proc~dureal&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge8" class="edge">
+<title>proc~dureal&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.34,-341.36C131.08,-339.15 114.52,-336.39 98.73,-333.77"/>
+<polygon fill="#000000" stroke="#000000" points="99.36,-330.32 88.92,-332.13 98.21,-337.23 99.36,-330.32"/>
+</g>
+<!-- proc~durept -->
+<g id="module~~hec_word_state~~UsedByGraph_node10" class="node">
+<title>proc~durept</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node10"><a xlink:href="../proc/durept.html" xlink:title="durept">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-315.52 144.78,-315.52 144.78,-292 198.78,-292 198.78,-315.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-299.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">durept</text>
+</a>
+</g>
+</g>
+<!-- proc~durept&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge9" class="edge">
+<title>proc~durept&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.34,-308.16C131.08,-310.37 114.52,-313.13 98.73,-315.75"/>
+<polygon fill="#000000" stroke="#000000" points="98.21,-312.29 88.92,-317.39 99.36,-319.2 98.21,-312.29"/>
+</g>
+<!-- proc~dusd3r -->
+<g id="module~~hec_word_state~~UsedByGraph_node11" class="node">
+<title>proc~dusd3r</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node11"><a xlink:href="../proc/dusd3r.html" xlink:title="dusd3r">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-273.52 144.78,-273.52 144.78,-250 198.78,-250 198.78,-273.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-257.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dusd3r</text>
+</a>
+</g>
+</g>
+<!-- proc~dusd3r&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge10" class="edge">
+<title>proc~dusd3r&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.48,-272.97C137.54,-276.04 130.08,-279.44 123.27,-282.76 107.6,-290.4 90.49,-299.45 76.25,-307.19"/>
+<polygon fill="#000000" stroke="#000000" points="74.86,-303.95 67.77,-311.82 78.22,-310.09 74.86,-303.95"/>
+</g>
+<!-- proc~gethol -->
+<g id="module~~hec_word_state~~UsedByGraph_node12" class="node">
+<title>proc~gethol</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node12"><a xlink:href="../proc/gethol.html" xlink:title="gethol">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-231.52 144.78,-231.52 144.78,-208 198.78,-208 198.78,-231.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-215.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">gethol</text>
+</a>
+</g>
+</g>
+<!-- proc~gethol&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge11" class="edge">
+<title>proc~gethol&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.61,-229.09C137.38,-232.25 129.74,-236.17 123.27,-240.76 98.28,-258.5 75,-285.15 60.35,-303.65"/>
+<polygon fill="#000000" stroke="#000000" points="57.6,-301.49 54.26,-311.55 63.14,-305.77 57.6,-301.49"/>
+</g>
+<!-- proc~hol2ch -->
+<g id="module~~hec_word_state~~UsedByGraph_node13" class="node">
+<title>proc~hol2ch</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node13"><a xlink:href="../proc/hol2ch.html" xlink:title="hol2ch">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-189.52 144.78,-189.52 144.78,-166 198.78,-166 198.78,-189.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-173.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hol2ch</text>
+</a>
+</g>
+</g>
+<!-- proc~hol2ch&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge12" class="edge">
+<title>proc~hol2ch&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.49,-186.09C137.09,-189.27 129.4,-193.44 123.27,-198.76 89.86,-227.74 65.93,-274.44 53.76,-302.11"/>
+<polygon fill="#000000" stroke="#000000" points="50.55,-300.73 49.87,-311.3 56.99,-303.46 50.55,-300.73"/>
+</g>
+<!-- proc~puthol -->
+<g id="module~~hec_word_state~~UsedByGraph_node14" class="node">
+<title>proc~puthol</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node14"><a xlink:href="../proc/puthol.html" xlink:title="puthol">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-147.52 144.78,-147.52 144.78,-124 198.78,-124 198.78,-147.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-131.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">puthol</text>
+</a>
+</g>
+</g>
+<!-- proc~puthol&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge13" class="edge">
+<title>proc~puthol&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.57,-143.43C137,-146.61 129.2,-150.96 123.27,-156.76 81.06,-198.06 58.98,-266.4 49.84,-301.84"/>
+<polygon fill="#000000" stroke="#000000" points="46.47,-300.9 47.5,-311.44 53.27,-302.56 46.47,-300.9"/>
+</g>
+<!-- proc~zclose -->
+<g id="module~~hec_word_state~~UsedByGraph_node15" class="node">
+<title>proc~zclose</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node15"><a xlink:href="../proc/zclose.html" xlink:title="zclose">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-105.52 144.78,-105.52 144.78,-82 198.78,-82 198.78,-105.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-89.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zclose</text>
+</a>
+</g>
+</g>
+<!-- proc~zclose&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge14" class="edge">
+<title>proc~zclose&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.77,-100.94C137.04,-104.13 129.09,-108.59 123.27,-114.76 72.31,-168.76 53.64,-258.86 47.43,-301.29"/>
+<polygon fill="#000000" stroke="#000000" points="43.97,-300.74 46.11,-311.11 50.91,-301.67 43.97,-300.74"/>
+</g>
+<!-- proc~zdebug -->
+<g id="module~~hec_word_state~~UsedByGraph_node16" class="node">
+<title>proc~zdebug</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node16"><a xlink:href="../proc/zdebug.html" xlink:title="zdebug">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.78,-63.52 144.78,-63.52 144.78,-40 198.78,-40 198.78,-63.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.78" y="-47.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zdebug</text>
+</a>
+</g>
+</g>
+<!-- proc~zdebug&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge15" class="edge">
+<title>proc~zdebug&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M144.56,-58.75C136.82,-61.92 128.91,-66.43 123.27,-72.76 63.33,-139.94 49.08,-252.41 45.69,-301.1"/>
+<polygon fill="#000000" stroke="#000000" points="42.2,-300.85 45.11,-311.04 49.19,-301.26 42.2,-300.85"/>
+</g>
+<!-- proc~zinit -->
+<g id="module~~hec_word_state~~UsedByGraph_node17" class="node">
+<title>proc~zinit</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node17"><a xlink:href="../proc/zinit.html" xlink:title="zinit">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-65.52 256.29,-65.52 256.29,-42 310.29,-42 310.29,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zinit</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge16" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M261.5,-41.51C234.38,-26.26 188.52,-3.2 172.78,-11.76"/>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge25" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M280.13,-65.8C275.28,-93.11 263.43,-161.86 256.29,-219.76 245.4,-308.12 272.18,-546.42 220.29,-618.76 219.97,-619.2 219.65,-619.63 219.31,-620.05"/>
+<polygon fill="#000000" stroke="#000000" points="217.09,-617.34 212.03,-626.65 221.79,-622.53 217.09,-617.34"/>
+</g>
+<!-- proc~zinqir -->
+<g id="module~~hec_word_state~~UsedByGraph_node18" class="node">
+<title>proc~zinqir</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node18"><a xlink:href="../proc/zinqir.html" xlink:title="zinqir">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-23.52 256.29,-23.52 256.29,0 310.29,0 310.29,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zinqir</text>
+</a>
+</g>
+</g>
+<!-- proc~zinqir&#45;&gt;module~hec_word_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge17" class="edge">
+<title>proc~zinqir&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M256.24,-5.1C232.91,-0.61 198.5,2.23 172.78,-11.76"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M170.78,-11.76C150.8,-22.62 138.37,-13.75 123.27,-30.76 52.65,-110.33 44.47,-246.62 44.2,-301.17"/>
+<polygon fill="#000000" stroke="#000000" points="40.7,-301.15 44.25,-311.13 47.7,-301.11 40.7,-301.15"/>
+</g>
+<!-- proc~zinqir&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge26" class="edge">
+<title>proc~zinqir&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.23,-23.91C260.47,-26.5 257.99,-29.46 256.29,-32.76 196.46,-148.7 294.81,-511.67 220.29,-618.76 219.98,-619.2 219.66,-619.64 219.33,-620.06"/>
+<polygon fill="#000000" stroke="#000000" points="217.1,-617.36 212.12,-626.71 221.85,-622.5 217.1,-617.36"/>
+</g>
+<!-- proc~zcatfi -->
+<g id="module~~hec_word_state~~UsedByGraph_node19" class="node">
+<title>proc~zcatfi</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node19"><a xlink:href="../proc/zcatfi.html" xlink:title="zcatfi">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-798.52 256.29,-798.52 256.29,-775 310.29,-775 310.29,-798.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-782.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcatfi</text>
+</a>
+</g>
+</g>
+<!-- proc~zcatfi&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge18" class="edge">
+<title>proc~zcatfi&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.66,-774.6C262.39,-771.86 259.1,-768.85 256.29,-765.76 226.31,-732.81 199.37,-688.16 184.62,-661.81"/>
+<polygon fill="#000000" stroke="#000000" points="187.69,-660.13 179.8,-653.05 181.56,-663.5 187.69,-660.13"/>
+</g>
+<!-- proc~zcheck -->
+<g id="module~~hec_word_state~~UsedByGraph_node20" class="node">
+<title>proc~zcheck</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node20"><a xlink:href="../proc/zcheck.html" xlink:title="zcheck">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-756.52 256.29,-756.52 256.29,-733 310.29,-733 310.29,-756.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-740.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcheck</text>
+</a>
+</g>
+</g>
+<!-- proc~zcheck&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge19" class="edge">
+<title>proc~zcheck&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M266.66,-732.59C263.19,-729.76 259.56,-726.71 256.29,-723.76 233.27,-703 208.41,-677.57 191.85,-660.16"/>
+<polygon fill="#000000" stroke="#000000" points="194.46,-657.82 185.05,-652.96 189.37,-662.63 194.46,-657.82"/>
+</g>
+<!-- proc~zcorec -->
+<g id="module~~hec_word_state~~UsedByGraph_node21" class="node">
+<title>proc~zcorec</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node21"><a xlink:href="../proc/zcorec.html" xlink:title="zcorec">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-714.52 256.29,-714.52 256.29,-691 310.29,-691 310.29,-714.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-698.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcorec</text>
+</a>
+</g>
+</g>
+<!-- proc~zcorec&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge20" class="edge">
+<title>proc~zcorec&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M261.18,-690.61C244.89,-681.24 222.12,-668.15 203.77,-657.59"/>
+<polygon fill="#000000" stroke="#000000" points="205.56,-654.58 195.14,-652.62 202.06,-660.64 205.56,-654.58"/>
+</g>
+<!-- proc~zdelet -->
+<g id="module~~hec_word_state~~UsedByGraph_node22" class="node">
+<title>proc~zdelet</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node22"><a xlink:href="../proc/zdelet.html" xlink:title="zdelet">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-672.52 256.29,-672.52 256.29,-649 310.29,-649 310.29,-672.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-656.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zdelet</text>
+</a>
+</g>
+</g>
+<!-- proc~zdelet&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge21" class="edge">
+<title>proc~zdelet&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M256.06,-655.73C248.67,-654.31 240.31,-652.71 231.82,-651.08"/>
+<polygon fill="#000000" stroke="#000000" points="232.62,-647.67 222.13,-649.22 231.3,-654.55 232.62,-647.67"/>
+</g>
+<!-- proc~zfsize -->
+<g id="module~~hec_word_state~~UsedByGraph_node23" class="node">
+<title>proc~zfsize</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node23"><a xlink:href="../proc/zfsize.html" xlink:title="zfsize">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-630.52 256.29,-630.52 256.29,-607 310.29,-607 310.29,-630.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-614.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zfsize</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge22" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M256.06,-623.79C248.67,-625.21 240.31,-626.81 231.82,-628.44"/>
+<polygon fill="#000000" stroke="#000000" points="231.3,-624.97 222.13,-630.3 232.62,-631.85 231.3,-624.97"/>
+</g>
+<!-- proc~zgetci -->
+<g id="module~~hec_word_state~~UsedByGraph_node24" class="node">
+<title>proc~zgetci</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node24"><a xlink:href="../proc/zgetci.html" xlink:title="zgetci">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-588.52 256.29,-588.52 256.29,-565 310.29,-565 310.29,-588.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-572.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgetci</text>
+</a>
+</g>
+</g>
+<!-- proc~zgetci&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge23" class="edge">
+<title>proc~zgetci&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.96,-589.01C253.75,-597.87 236.44,-609.82 220.29,-618.76 217.93,-620.07 215.47,-621.36 212.96,-622.62"/>
+<polygon fill="#000000" stroke="#000000" points="211.46,-619.45 203.94,-626.92 214.48,-625.77 211.46,-619.45"/>
+</g>
+<!-- proc~zgtrec -->
+<g id="module~~hec_word_state~~UsedByGraph_node25" class="node">
+<title>proc~zgtrec</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node25"><a xlink:href="../proc/zgtrec.html" xlink:title="zgtrec">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-546.52 256.29,-546.52 256.29,-523 310.29,-523 310.29,-546.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-530.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgtrec</text>
+</a>
+</g>
+</g>
+<!-- proc~zgtrec&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge24" class="edge">
+<title>proc~zgtrec&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.23,-547.01C262.06,-549.7 258.92,-552.67 256.29,-555.76 235.39,-580.32 244.24,-597.16 220.29,-618.76 219.24,-619.71 218.13,-620.63 216.99,-621.5"/>
+<polygon fill="#000000" stroke="#000000" points="215.4,-618.36 208.87,-626.71 219.18,-624.25 215.4,-618.36"/>
+</g>
+<!-- proc~zmultu -->
+<g id="module~~hec_word_state~~UsedByGraph_node26" class="node">
+<title>proc~zmultu</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node26"><a xlink:href="../proc/zmultu.html" xlink:title="zmultu">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-504.52 256.29,-504.52 256.29,-481 310.29,-481 310.29,-504.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-488.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zmultu</text>
+</a>
+</g>
+</g>
+<!-- proc~zmultu&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge27" class="edge">
+<title>proc~zmultu&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M264.48,-504.87C261.45,-507.53 258.55,-510.53 256.29,-513.76 227.99,-554.17 253.64,-582.41 220.29,-618.76 219.6,-619.52 218.87,-620.25 218.12,-620.95"/>
+<polygon fill="#000000" stroke="#000000" points="216.33,-617.92 210.38,-626.69 220.5,-623.54 216.33,-617.92"/>
+</g>
+<!-- proc~znwrit -->
+<g id="module~~hec_word_state~~UsedByGraph_node27" class="node">
+<title>proc~znwrit</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node27"><a xlink:href="../proc/znwrit.html" xlink:title="znwrit">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-462.52 256.29,-462.52 256.29,-439 310.29,-439 310.29,-462.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-446.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">znwrit</text>
+</a>
+</g>
+</g>
+<!-- proc~znwrit&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge28" class="edge">
+<title>proc~znwrit&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.98,-462.95C261.07,-465.57 258.34,-468.53 256.29,-471.76 220.23,-528.54 263.49,-567.2 220.29,-618.76 219.84,-619.3 219.37,-619.83 218.88,-620.34"/>
+<polygon fill="#000000" stroke="#000000" points="216.7,-617.61 211.11,-626.61 221.09,-623.06 216.7,-617.61"/>
+</g>
+<!-- proc~zopen -->
+<g id="module~~hec_word_state~~UsedByGraph_node28" class="node">
+<title>proc~zopen</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node28"><a xlink:href="../proc/zopen.html" xlink:title="zopen">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-420.52 256.29,-420.52 256.29,-397 310.29,-397 310.29,-420.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-404.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zopen</text>
+</a>
+</g>
+</g>
+<!-- proc~zopen&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge29" class="edge">
+<title>proc~zopen&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.84,-420.86C260.94,-423.49 258.26,-426.47 256.29,-429.76 212.34,-503.11 273.49,-551.81 220.29,-618.76 219.85,-619.31 219.4,-619.85 218.92,-620.37"/>
+<polygon fill="#000000" stroke="#000000" points="216.72,-617.65 211.28,-626.74 221.2,-623.03 216.72,-617.65"/>
+</g>
+<!-- proc~zowrit -->
+<g id="module~~hec_word_state~~UsedByGraph_node29" class="node">
+<title>proc~zowrit</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node29"><a xlink:href="../proc/zowrit.html" xlink:title="zowrit">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-378.52 256.29,-378.52 256.29,-355 310.29,-355 310.29,-378.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-362.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zowrit</text>
+</a>
+</g>
+</g>
+<!-- proc~zowrit&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge30" class="edge">
+<title>proc~zowrit&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.74,-378.81C260.86,-381.44 258.2,-384.44 256.29,-387.76 204.39,-477.78 283.55,-536.33 220.29,-618.76 219.86,-619.32 219.41,-619.86 218.95,-620.39"/>
+<polygon fill="#000000" stroke="#000000" points="216.74,-617.68 211.38,-626.82 221.27,-623.02 216.74,-617.68"/>
+</g>
+<!-- proc~zptrec -->
+<g id="module~~hec_word_state~~UsedByGraph_node30" class="node">
+<title>proc~zptrec</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node30"><a xlink:href="../proc/zptrec.html" xlink:title="zptrec">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-336.52 256.29,-336.52 256.29,-313 310.29,-313 310.29,-336.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-320.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zptrec</text>
+</a>
+</g>
+</g>
+<!-- proc~zptrec&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge31" class="edge">
+<title>proc~zptrec&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.42,-337.01C260.64,-339.59 258.11,-342.52 256.29,-345.76 196.41,-452.5 293.66,-520.81 220.29,-618.76 219.97,-619.19 219.63,-619.62 219.28,-620.03"/>
+<polygon fill="#000000" stroke="#000000" points="217.08,-617.31 211.9,-626.56 221.71,-622.56 217.08,-617.31"/>
+</g>
+<!-- proc~zrdbuf -->
+<g id="module~~hec_word_state~~UsedByGraph_node31" class="node">
+<title>proc~zrdbuf</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node31"><a xlink:href="../proc/zrdbuf.html" xlink:title="zrdbuf">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-294.52 256.29,-294.52 256.29,-271 310.29,-271 310.29,-294.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-278.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zrdbuf</text>
+</a>
+</g>
+</g>
+<!-- proc~zrdbuf&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge32" class="edge">
+<title>proc~zrdbuf&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.37,-294.99C260.6,-297.57 258.08,-300.51 256.29,-303.76 188.41,-427.25 303.78,-505.25 220.29,-618.76 219.97,-619.2 219.64,-619.62 219.3,-620.04"/>
+<polygon fill="#000000" stroke="#000000" points="217.08,-617.32 211.95,-626.6 221.75,-622.55 217.08,-617.32"/>
+</g>
+<!-- proc~zrdinf -->
+<g id="module~~hec_word_state~~UsedByGraph_node32" class="node">
+<title>proc~zrdinf</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node32"><a xlink:href="../proc/zrdinf.html" xlink:title="zrdinf">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-252.52 256.29,-252.52 256.29,-229 310.29,-229 310.29,-252.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-236.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zrdinf</text>
+</a>
+</g>
+</g>
+<!-- proc~zrdinf&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge33" class="edge">
+<title>proc~zrdinf&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.33,-252.97C260.57,-255.55 258.06,-258.49 256.29,-261.76 180.4,-402.02 313.93,-489.67 220.29,-618.76 219.97,-619.2 219.64,-619.63 219.3,-620.05"/>
+<polygon fill="#000000" stroke="#000000" points="217.09,-617.33 212,-626.62 221.77,-622.54 217.09,-617.33"/>
+</g>
+<!-- proc~zset -->
+<g id="module~~hec_word_state~~UsedByGraph_node33" class="node">
+<title>proc~zset</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node33"><a xlink:href="../proc/zset.html" xlink:title="zset">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-1050.52 256.29,-1050.52 256.29,-1027 310.29,-1027 310.29,-1050.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-1034.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zset</text>
+</a>
+</g>
+</g>
+<!-- proc~zset&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge34" class="edge">
+<title>proc~zset&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.91,-1026.61C261.01,-1023.99 258.31,-1021.02 256.29,-1017.76 183.14,-899.62 173.68,-725.75 172.74,-663.23"/>
+<polygon fill="#000000" stroke="#000000" points="176.24,-663.43 172.66,-653.46 169.24,-663.48 176.24,-663.43"/>
+</g>
+<!-- proc~zsitsx -->
+<g id="module~~hec_word_state~~UsedByGraph_node34" class="node">
+<title>proc~zsitsx</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node34"><a xlink:href="../proc/zsitsx.html" xlink:title="zsitsx">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-1008.52 256.29,-1008.52 256.29,-985 310.29,-985 310.29,-1008.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-992.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zsitsx</text>
+</a>
+</g>
+</g>
+<!-- proc~zsitsx&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge35" class="edge">
+<title>proc~zsitsx&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M263.99,-984.56C261.07,-981.95 258.35,-978.99 256.29,-975.76 190.51,-872.56 176.54,-720.98 173.58,-663.26"/>
+<polygon fill="#000000" stroke="#000000" points="177.08,-663.18 173.14,-653.34 170.08,-663.49 177.08,-663.18"/>
+</g>
+<!-- proc~zsrtsx -->
+<g id="module~~hec_word_state~~UsedByGraph_node35" class="node">
+<title>proc~zsrtsx</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node35"><a xlink:href="../proc/zsrtsx.html" xlink:title="zsrtsx">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-966.52 256.29,-966.52 256.29,-943 310.29,-943 310.29,-966.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-950.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zsrtsx</text>
+</a>
+</g>
+</g>
+<!-- proc~zsrtsx&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge36" class="edge">
+<title>proc~zsrtsx&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M264.07,-942.51C261.15,-939.9 258.4,-936.95 256.29,-933.76 197.77,-845.23 179.72,-715.57 174.62,-663.09"/>
+<polygon fill="#000000" stroke="#000000" points="178.12,-662.91 173.74,-653.26 171.14,-663.53 178.12,-662.91"/>
+</g>
+<!-- proc~ztagfi -->
+<g id="module~~hec_word_state~~UsedByGraph_node36" class="node">
+<title>proc~ztagfi</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node36"><a xlink:href="../proc/ztagfi.html" xlink:title="ztagfi">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-924.52 256.29,-924.52 256.29,-901 310.29,-901 310.29,-924.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-908.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ztagfi</text>
+</a>
+</g>
+</g>
+<!-- proc~ztagfi&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge37" class="edge">
+<title>proc~ztagfi&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M264.45,-900.67C261.42,-898.01 258.54,-895 256.29,-891.76 205.09,-817.83 183.43,-710.21 176.02,-663.2"/>
+<polygon fill="#000000" stroke="#000000" points="179.49,-662.74 174.55,-653.37 172.56,-663.77 179.49,-662.74"/>
+</g>
+<!-- proc~zudall -->
+<g id="module~~hec_word_state~~UsedByGraph_node37" class="node">
+<title>proc~zudall</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node37"><a xlink:href="../proc/zudall.html" xlink:title="zudall">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-882.52 256.29,-882.52 256.29,-859 310.29,-859 310.29,-882.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-866.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zudall</text>
+</a>
+</g>
+</g>
+<!-- proc~zudall&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge38" class="edge">
+<title>proc~zudall&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M264.61,-858.56C261.56,-855.91 258.63,-852.94 256.29,-849.76 212.21,-789.93 187.64,-703.68 177.84,-662.85"/>
+<polygon fill="#000000" stroke="#000000" points="181.28,-662.15 175.61,-653.19 174.45,-663.73 181.28,-662.15"/>
+</g>
+<!-- proc~zuprts -->
+<g id="module~~hec_word_state~~UsedByGraph_node38" class="node">
+<title>proc~zuprts</title>
+<g id="a_module~~hec_word_state~~UsedByGraph_node38"><a xlink:href="../proc/zuprts.html" xlink:title="zuprts">
+<polygon fill="#d9534f" stroke="#d9534f" points="310.29,-840.52 256.29,-840.52 256.29,-817 310.29,-817 310.29,-840.52"/>
+<text xml:space="preserve" text-anchor="middle" x="283.29" y="-824.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zuprts</text>
+</a>
+</g>
+</g>
+<!-- proc~zuprts&#45;&gt;module~hec_zdssnz_state -->
+<g id="module~~hec_word_state~~UsedByGraph_edge39" class="edge">
+<title>proc~zuprts&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.09,-816.63C261.93,-813.93 258.83,-810.93 256.29,-807.76 219.27,-761.63 192.75,-696.42 180.46,-662.4"/>
+<polygon fill="#000000" stroke="#000000" points="183.84,-661.45 177.22,-653.18 177.23,-663.77 183.84,-661.45"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iword"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>IWord</strong>(10)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ncmw"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>NCmw</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ncpw"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>NCpw</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iwds"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>IWds</strong>(8)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

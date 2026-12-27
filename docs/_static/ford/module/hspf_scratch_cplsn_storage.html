@@ -1,0 +1,3738 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hspf_scratch_cplsn_storage &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hspf_scratch_cplsn_storage
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.5% of total for modules and submodules.">19 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/SCRATCH_CPLSN.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/scratch_cplsn.f90.html'>SCRATCH_CPLSN.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hspf_scratch_cplsn_storage</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#common-0"
+         aria-expanded="false" aria-controls="common-0">
+         <h4 class="card-header bg-primary text-white">Common Blocks</h4>
+      </a>
+      <div id="common-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#common-hspf_scratch_internal~16">hspf_scratch_internal</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-scratch_storage_words~16">scratch_storage_words</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_airtfg">s_cplsn_airtfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snowfg">s_cplsn_snowfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pwatfg">s_cplsn_pwatfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_sedfg">s_cplsn_sedfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pstfg">s_cplsn_pstfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pwgfg">s_cplsn_pwgfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pqalfg">s_cplsn_pqalfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_mstlfg">s_cplsn_mstlfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pestfg">s_cplsn_pestfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_nitrfg">s_cplsn_nitrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_phosfg">s_cplsn_phosfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_tracfg">s_cplsn_tracfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_agfg">s_cplsn_agfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pflag">s_cplsn_pflag</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_bflag">s_cplsn_bflag</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pivl">s_cplsn_pivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_bivl">s_cplsn_bivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pyrend">s_cplsn_pyrend</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_byrend">s_cplsn_byrend</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_perpfg">s_cplsn_perpfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_perbfg">s_cplsn_perbfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_uunits">s_cplsn_uunits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_iunits">s_cplsn_iunits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_ounits">s_cplsn_ounits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_punit">s_cplsn_punit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_bunit">s_cplsn_bunit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_messu">s_cplsn_messu</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_msgfl">s_cplsn_msgfl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_lsno">s_cplsn_lsno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_lsid">s_cplsn_lsid</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_nday">s_cplsn_nday</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_ndays">s_cplsn_ndays</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dumw">s_cplsn_dumw</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_hrfg">s_cplsn_hrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dayfg">s_cplsn_dayfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_stfg">s_cplsn_stfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_edayfg">s_cplsn_edayfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_emonfg">s_cplsn_emonfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_epyrfg">s_cplsn_epyrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_ebyrfg">s_cplsn_ebyrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_yr">s_cplsn_yr</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_mon">s_cplsn_mon</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_day">s_cplsn_day</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_hr">s_cplsn_hr</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_min">s_cplsn_min</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_ivl">s_cplsn_ivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_ivl1">s_cplsn_ivl1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pivlno">s_cplsn_pivlno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_bivlno">s_cplsn_bivlno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_nxtmon">s_cplsn_nxtmon</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_spafp">s_cplsn_spafp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_spaknd">s_cplsn_spaknd</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_spivl">s_cplsn_spivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_spopno">s_cplsn_spopno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_spout">s_cplsn_spout</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_spnund">s_cplsn_spnund</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dumgen">s_cplsn_dumgen</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_precfp">s_cplsn_precfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_airtfp">s_cplsn_airtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dtgfp">s_cplsn_dtgfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_winmfp">s_cplsn_winmfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_solrfp">s_cplsn_solrfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_ccfp">s_cplsn_ccfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_icefg">s_cplsn_icefg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snopfg">s_cplsn_snopfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_vkmfg">s_cplsn_vkmfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dryfg">s_cplsn_dryfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_iregfg">s_cplsn_iregfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snoffg">s_cplsn_snoffg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_rainfg">s_cplsn_rainfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_hr6fg">s_cplsn_hr6fg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snwcnt">s_cplsn_snwcnt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snecnt">s_cplsn_snecnt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_packfp">s_cplsn_packfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pffp">s_cplsn_pffp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pwfp">s_cplsn_pwfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pifp">s_cplsn_pifp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pdepfp">s_cplsn_pdepfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_covxfp">s_cplsn_covxfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_nhtsfp">s_cplsn_nhtsfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_xlnmfp">s_cplsn_xlnmfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_rdpffp">s_cplsn_rdpffp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_skycfp">s_cplsn_skycfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snocfp">s_cplsn_snocfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dullfp">s_cplsn_dullfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_albfp">s_cplsn_albfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_paktfp">s_cplsn_paktfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dewtfp">s_cplsn_dewtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snotfp">s_cplsn_snotfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snffp">s_cplsn_snffp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_prnfp">s_cplsn_prnfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snefp">s_cplsn_snefp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_wyfp">s_cplsn_wyfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_meltfp">s_cplsn_meltfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_rnffp">s_cplsn_rnffp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_delt">s_cplsn_delt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_delt60">s_cplsn_delt60</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_delt5">s_cplsn_delt5</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_airtmp">s_cplsn_airtmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snif">s_cplsn_snif</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dtmpg">s_cplsn_dtmpg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_winmov">s_cplsn_winmov</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_solrad">s_cplsn_solrad</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_svp">s_cplsn_svp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_lat">s_cplsn_lat</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_melev">s_cplsn_melev</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_shade">s_cplsn_shade</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snowcf">s_cplsn_snowcf</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_covind">s_cplsn_covind</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_kmelt">s_cplsn_kmelt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_tbase">s_cplsn_tbase</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_rdcsn">s_cplsn_rdcsn</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_tsnow">s_cplsn_tsnow</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snoevp">s_cplsn_snoevp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_ccfact">s_cplsn_ccfact</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_mwater">s_cplsn_mwater</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_mgmelt">s_cplsn_mgmelt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_kmeltm">s_cplsn_kmeltm</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_packf">s_cplsn_packf</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_packw">s_cplsn_packw</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_packi">s_cplsn_packi</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pdepth">s_cplsn_pdepth</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_covinx">s_cplsn_covinx</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_neghts">s_cplsn_neghts</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_xlnmlt">s_cplsn_xlnmlt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_rdenpf">s_cplsn_rdenpf</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_skyclr">s_cplsn_skyclr</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snocov">s_cplsn_snocov</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dull">s_cplsn_dull</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_albedo">s_cplsn_albedo</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_paktmp">s_cplsn_paktmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dewtmp">s_cplsn_dewtmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snotmp">s_cplsn_snotmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snst4">s_cplsn_snst4</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_rdnsn">s_cplsn_rdnsn</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_mneghs">s_cplsn_mneghs</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_packwc">s_cplsn_packwc</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_neght">s_cplsn_neght</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_gmeltr">s_cplsn_gmeltr</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_compct">s_cplsn_compct</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snowep">s_cplsn_snowep</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_mostht">s_cplsn_mostht</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_vap">s_cplsn_vap</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_sncf1">s_cplsn_sncf1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_sncf2">s_cplsn_sncf2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_rainf">s_cplsn_rainf</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dum1">s_cplsn_dum1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dum2">s_cplsn_dum2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dum3">s_cplsn_dum3</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_dumper">s_cplsn_dumper</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_asvec">s_cplsn_asvec</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_unit">s_cplsn_unit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_timfg">s_cplsn_timfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_datim">s_cplsn_datim</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_prec">s_cplsn_prec</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snpm1">s_cplsn_snpm1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snpm2">s_cplsn_snpm2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snst1">s_cplsn_snst1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snst2">s_cplsn_snst2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snst3">s_cplsn_snst3</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pack">s_cplsn_pack</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snowf">s_cplsn_snowf</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_prain">s_cplsn_prain</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_snowe">s_cplsn_snowe</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_wyield">s_cplsn_wyield</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_melt">s_cplsn_melt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pakin">s_cplsn_pakin</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cplsn_storage.html#variable-s_cplsn_pakdif">s_cplsn_pakdif</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='hspf_scratch_constants.html'>hspf_scratch_constants</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_scratch_cplsn_storage~~UsesGraph Pages: 1 -->
+<svg id="modulehspf_scratch_cplsn_storageUsesGraph" width="313pt" height="74pt"
+ viewBox="0.00 0.00 313.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_scratch_cplsn_storage~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>module~~hspf_scratch_cplsn_storage~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 309.04,-69.52 309.04,4 -4,4"/>
+<!-- module~hspf_scratch_cplsn_storage -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsesGraph_node1" class="node">
+<title>module~hspf_scratch_cplsn_storage</title>
+<polygon fill="none" stroke="black" points="305.04,-44.52 160.02,-44.52 160.02,-21 305.04,-21 305.04,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.53" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_scratch_cplsn_storage</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cplsn_storage&#45;&gt;iso_fortran_env -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsesGraph_edge1" class="edge">
+<title>module~hspf_scratch_cplsn_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.57,-41.73C145.04,-43.54 130,-45.41 116.25,-47.13"/>
+<polygon fill="#000000" stroke="#000000" points="116.02,-43.63 106.53,-48.34 116.89,-50.57 116.02,-43.63"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cplsn_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsesGraph_edge2" class="edge">
+<title>module~hspf_scratch_cplsn_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.57,-23.79C151.7,-22.81 143.68,-21.81 135.8,-20.83"/>
+<polygon fill="#000000" stroke="#000000" points="136.23,-17.36 125.88,-19.59 135.37,-24.3 136.23,-17.36"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_scratch_cplsn_storage~~UsedByGraph Pages: 1 -->
+<svg id="modulehspf_scratch_cplsn_storageUsedByGraph" width="382pt" height="284pt"
+ viewBox="0.00 0.00 382.00 284.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 279.52)">
+<title>module~~hspf_scratch_cplsn_storage~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-279.52 378.04,-279.52 378.04,4 -4,4"/>
+<!-- module~hspf_scratch_cplsn_storage -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node1" class="node">
+<title>module~hspf_scratch_cplsn_storage</title>
+<polygon fill="none" stroke="black" points="145.02,-149.52 0,-149.52 0,-126 145.02,-126 145.02,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="72.51" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_scratch_cplsn_storage</text>
+</g>
+<!-- module~hspf_scratch_cplsn -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node2" class="node">
+<title>module~hspf_scratch_cplsn</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsedByGraph_node2"><a xlink:href="../module/hspf_scratch_cplsn.html" xlink:title="hspf_scratch_cplsn">
+<polygon fill="#337ab7" stroke="#337ab7" points="284.04,-149.52 181.02,-149.52 181.02,-126 284.04,-126 284.04,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.53" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cplsn</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cplsn&#45;&gt;module~hspf_scratch_cplsn_storage -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_edge1" class="edge">
+<title>module~hspf_scratch_cplsn&#45;&gt;module~hspf_scratch_cplsn_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M180.66,-137.76C173,-137.76 164.92,-137.76 156.79,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="156.8,-134.26 146.8,-137.76 156.8,-141.26 156.8,-134.26"/>
+</g>
+<!-- proc~psnow -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node3" class="node">
+<title>proc~psnow</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsedByGraph_node3"><a xlink:href="../proc/psnow.html" xlink:title="psnow">
+<polygon fill="#d9534f" stroke="#d9534f" points="374.04,-275.52 320.04,-275.52 320.04,-252 374.04,-252 374.04,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="347.04" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">psnow</text>
+</a>
+</g>
+</g>
+<!-- proc~psnow&#45;&gt;module~hspf_scratch_cplsn -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_edge2" class="edge">
+<title>proc~psnow&#45;&gt;module~hspf_scratch_cplsn</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M329.93,-251.59C326.55,-248.81 323.09,-245.78 320.04,-242.76 292.82,-215.81 265.38,-180.87 248.91,-158.88"/>
+<polygon fill="#000000" stroke="#000000" points="251.82,-156.93 243.06,-150.97 246.2,-161.09 251.82,-156.93"/>
+</g>
+<!-- proc~snoacc -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node4" class="node">
+<title>proc~snoacc</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsedByGraph_node4"><a xlink:href="../proc/snoacc.html" xlink:title="snoacc">
+<polygon fill="#d9534f" stroke="#d9534f" points="374.04,-233.52 320.04,-233.52 320.04,-210 374.04,-210 374.04,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="347.04" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">snoacc</text>
+</a>
+</g>
+</g>
+<!-- proc~snoacc&#45;&gt;module~hspf_scratch_cplsn -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_edge3" class="edge">
+<title>proc~snoacc&#45;&gt;module~hspf_scratch_cplsn</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M329.92,-209.72C311.29,-195.81 280.4,-172.76 258.62,-156.49"/>
+<polygon fill="#000000" stroke="#000000" points="260.94,-153.86 250.83,-150.68 256.75,-159.47 260.94,-153.86"/>
+</g>
+<!-- proc~snoprt -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node5" class="node">
+<title>proc~snoprt</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsedByGraph_node5"><a xlink:href="../proc/snoprt.html" xlink:title="snoprt">
+<polygon fill="#d9534f" stroke="#d9534f" points="374.04,-191.52 320.04,-191.52 320.04,-168 374.04,-168 374.04,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="347.04" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">snoprt</text>
+</a>
+</g>
+</g>
+<!-- proc~snoprt&#45;&gt;module~hspf_scratch_cplsn -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_edge4" class="edge">
+<title>proc~snoprt&#45;&gt;module~hspf_scratch_cplsn</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M319.66,-169.91C306.93,-165.16 291.32,-159.33 276.9,-153.95"/>
+<polygon fill="#000000" stroke="#000000" points="278.19,-150.7 267.6,-150.48 275.74,-157.25 278.19,-150.7"/>
+</g>
+<!-- proc~snorst -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node6" class="node">
+<title>proc~snorst</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsedByGraph_node6"><a xlink:href="../proc/snorst.html" xlink:title="snorst">
+<polygon fill="#d9534f" stroke="#d9534f" points="374.04,-149.52 320.04,-149.52 320.04,-126 374.04,-126 374.04,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="347.04" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">snorst</text>
+</a>
+</g>
+</g>
+<!-- proc~snorst&#45;&gt;module~hspf_scratch_cplsn -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_edge5" class="edge">
+<title>proc~snorst&#45;&gt;module~hspf_scratch_cplsn</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M319.66,-137.76C312.43,-137.76 304.27,-137.76 295.92,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="296.01,-134.26 286.01,-137.76 296.01,-141.26 296.01,-134.26"/>
+</g>
+<!-- proc~snow -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node7" class="node">
+<title>proc~snow</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsedByGraph_node7"><a xlink:href="../proc/snow.html" xlink:title="snow">
+<polygon fill="#d9534f" stroke="#d9534f" points="374.04,-107.52 320.04,-107.52 320.04,-84 374.04,-84 374.04,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="347.04" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">snow</text>
+</a>
+</g>
+</g>
+<!-- proc~snow&#45;&gt;module~hspf_scratch_cplsn -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_edge6" class="edge">
+<title>proc~snow&#45;&gt;module~hspf_scratch_cplsn</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M319.66,-105.61C306.93,-110.36 291.32,-116.19 276.9,-121.57"/>
+<polygon fill="#000000" stroke="#000000" points="275.74,-118.27 267.6,-125.04 278.19,-124.82 275.74,-118.27"/>
+</g>
+<!-- proc~snowpb -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node8" class="node">
+<title>proc~snowpb</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsedByGraph_node8"><a xlink:href="../proc/snowpb.html" xlink:title="snowpb">
+<polygon fill="#d9534f" stroke="#d9534f" points="374.04,-65.52 320.04,-65.52 320.04,-42 374.04,-42 374.04,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="347.04" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">snowpb</text>
+</a>
+</g>
+</g>
+<!-- proc~snowpb&#45;&gt;module~hspf_scratch_cplsn -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_edge7" class="edge">
+<title>proc~snowpb&#45;&gt;module~hspf_scratch_cplsn</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M329.92,-65.8C311.29,-79.71 280.4,-102.76 258.62,-119.03"/>
+<polygon fill="#000000" stroke="#000000" points="256.75,-116.05 250.83,-124.84 260.94,-121.66 256.75,-116.05"/>
+</g>
+<!-- proc~snowpt -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_node9" class="node">
+<title>proc~snowpt</title>
+<g id="a_module~~hspf_scratch_cplsn_storage~~UsedByGraph_node9"><a xlink:href="../proc/snowpt.html" xlink:title="snowpt">
+<polygon fill="#d9534f" stroke="#d9534f" points="374.04,-23.52 320.04,-23.52 320.04,0 374.04,0 374.04,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="347.04" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">snowpt</text>
+</a>
+</g>
+</g>
+<!-- proc~snowpt&#45;&gt;module~hspf_scratch_cplsn -->
+<g id="module~~hspf_scratch_cplsn_storage~~UsedByGraph_edge8" class="edge">
+<title>proc~snowpt&#45;&gt;module~hspf_scratch_cplsn</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M329.93,-23.93C326.55,-26.71 323.09,-29.74 320.04,-32.76 292.82,-59.71 265.38,-94.65 248.91,-116.64"/>
+<polygon fill="#000000" stroke="#000000" points="246.2,-114.43 243.06,-124.55 251.82,-118.59 246.2,-114.43"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+        <section>
+          <h2>Common Blocks</h2>
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="common-hspf_scratch_internal~16"></span>
+      <h3>
+        <a href="#"
+           data-bs-toggle="popover"
+           data-bs-html="true"
+           data-bs-trigger="focus"
+           data-bs-title="Used elsewhere:"
+           data-bs-content="<a href="../module/hspf_scratch_base.html#common-hspf_scratch_internal~25">hspf_scratch_base</a>
+      (module)<br><a href="../module/hspf_scratch_cbmpr_storage.html#common-hspf_scratch_internal~49">hspf_scratch_cbmpr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ccopy_storage.html#common-hspf_scratch_internal~18">hspf_scratch_ccopy_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cdisp_storage.html#common-hspf_scratch_internal~29">hspf_scratch_cdisp_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cdura_storage.html#common-hspf_scratch_internal~41">hspf_scratch_cdura_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cgene_storage.html#common-hspf_scratch_internal">hspf_scratch_cgene_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilat_storage.html#common-hspf_scratch_internal~17">hspf_scratch_cilat_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilge_storage.html#common-hspf_scratch_internal~35">hspf_scratch_cilge_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilig_storage.html#common-hspf_scratch_internal~42">hspf_scratch_cilig_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ciliq_storage.html#common-hspf_scratch_internal~13">hspf_scratch_ciliq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ciliw_storage.html#common-hspf_scratch_internal~22">hspf_scratch_ciliw_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilsl_storage.html#common-hspf_scratch_internal~21">hspf_scratch_cilsl_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilsn_storage.html#common-hspf_scratch_internal~34">hspf_scratch_cilsn_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmdum_storage.html#common-hspf_scratch_internal~10">hspf_scratch_cmdum_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmosv_storage.html#common-hspf_scratch_internal~7">hspf_scratch_cmosv_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmuts_storage.html#common-hspf_scratch_internal~32">hspf_scratch_cmuts_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplat_storage.html#common-hspf_scratch_internal~8">hspf_scratch_cplat_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplms_storage.html#common-hspf_scratch_internal~37">hspf_scratch_cplms_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplni_storage.html#common-hspf_scratch_internal~36">hspf_scratch_cplni_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpe_storage.html#common-hspf_scratch_internal~43">hspf_scratch_cplpe_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpg_storage.html#common-hspf_scratch_internal~33">hspf_scratch_cplpg_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplph_storage.html#common-hspf_scratch_internal~2">hspf_scratch_cplph_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpq_storage.html#common-hspf_scratch_internal~24">hspf_scratch_cplpq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplps_storage.html#common-hspf_scratch_internal~4">hspf_scratch_cplps_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpw_storage.html#common-hspf_scratch_internal~46">hspf_scratch_cplpw_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplse_storage.html#common-hspf_scratch_internal~5">hspf_scratch_cplse_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplst_storage.html#common-hspf_scratch_internal~52">hspf_scratch_cplst_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cpltg_storage.html#common-hspf_scratch_internal~15">hspf_scratch_cpltg_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cpltr_storage.html#common-hspf_scratch_internal~51">hspf_scratch_cpltr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crept_storage.html#common-hspf_scratch_internal~39">hspf_scratch_crept_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhac_storage.html#common-hspf_scratch_internal~44">hspf_scratch_crhac_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhad_storage.html#common-hspf_scratch_internal~28">hspf_scratch_crhad_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhco_storage.html#common-hspf_scratch_internal~53">hspf_scratch_crhco_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhge_storage.html#common-hspf_scratch_internal~27">hspf_scratch_crhge_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhgq_storage.html#common-hspf_scratch_internal~20">hspf_scratch_crhgq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhhd_storage.html#common-hspf_scratch_internal~30">hspf_scratch_crhhd_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhht_storage.html#common-hspf_scratch_internal~40">hspf_scratch_crhht_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhnu_storage.html#common-hspf_scratch_internal~23">hspf_scratch_crhnu_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhox_storage.html#common-hspf_scratch_internal~48">hspf_scratch_crhox_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhph_storage.html#common-hspf_scratch_internal~31">hspf_scratch_crhph_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhpl_storage.html#common-hspf_scratch_internal~14">hspf_scratch_crhpl_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhrq_storage.html#common-hspf_scratch_internal~9">hspf_scratch_crhrq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhse_storage.html#common-hspf_scratch_internal~3">hspf_scratch_crhse_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhsh_storage.html#common-hspf_scratch_internal~6">hspf_scratch_crhsh_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdd_storage.html#common-hspf_scratch_internal~50">hspf_scratch_ctsdd_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsde_storage.html#common-hspf_scratch_internal~12">hspf_scratch_ctsde_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdi_storage.html#common-hspf_scratch_internal~26">hspf_scratch_ctsdi_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdr_storage.html#common-hspf_scratch_internal~55">hspf_scratch_ctsdr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsla_storage.html#common-hspf_scratch_internal~47">hspf_scratch_ctsla_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslb_storage.html#common-hspf_scratch_internal~11">hspf_scratch_ctslb_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslr_storage.html#common-hspf_scratch_internal~19">hspf_scratch_ctslr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslx_storage.html#common-hspf_scratch_internal~38">hspf_scratch_ctslx_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cwork_storage.html#common-hspf_scratch_internal~45">hspf_scratch_cwork_storage</a>
+      (module)<br><a href="../module/hspf_scratch_state.html#common-hspf_scratch_internal~54">hspf_scratch_state</a>
+      (module)<br>">
+           common /hspf_scratch_internal/        </a>
+
+      </h3>
+    </div>
+    <div class="card-body">
+
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-hspf_scratch_storage~16"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>hspf_scratch_storage</strong>(scratch_storage_words)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+        <script>
+          $(function () {
+          $('[data-bs-toggle="popover"]').popover()
+          })
+        </script>
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-scratch_storage_words~16"></span>
+              integer,
+            </td>
+              <td>private,</td>
+            <td>
+parameter
+            </td>
+            <td>::</td>
+            <td><strong>scratch_storage_words</strong></td>
+<td> =</td>
+                <td>10500000</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_airtfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_airtfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snowfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snowfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pwatfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pwatfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_sedfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_sedfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pstfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pstfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pwgfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pwgfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pqalfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pqalfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_mstlfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_mstlfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pestfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pestfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_nitrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_nitrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_phosfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_phosfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_tracfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_tracfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_agfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_agfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pflag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pflag</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_bflag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_bflag</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_bivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_bivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pyrend"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pyrend</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_byrend"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_byrend</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_perpfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_perpfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_perbfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_perbfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_uunits"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_uunits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_iunits"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_iunits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_ounits"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_ounits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_punit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_punit</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_bunit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_bunit</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_messu"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_messu</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_msgfl"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_msgfl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_lsno"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_lsno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_lsid"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_lsid</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_nday"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_nday</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_ndays"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_ndays</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dumw"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dumw</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_hrfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_hrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dayfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dayfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_stfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_stfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_edayfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_edayfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_emonfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_emonfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_epyrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_epyrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_ebyrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_ebyrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_yr"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_yr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_mon"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_mon</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_day"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_day</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_hr"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_hr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_min"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_min</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_ivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_ivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_ivl1"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_ivl1</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pivlno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pivlno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_bivlno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_bivlno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_nxtmon"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_nxtmon</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_spafp"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_spafp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_spaknd"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_spaknd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_spivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_spivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_spopno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_spopno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_spout"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_spout</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_spnund"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_spnund</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dumgen"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dumgen</strong>(13)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_precfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_precfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_airtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_airtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dtgfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dtgfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_winmfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_winmfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_solrfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_solrfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_ccfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_ccfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_icefg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_icefg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snopfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snopfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_vkmfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_vkmfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dryfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dryfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_iregfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_iregfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snoffg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snoffg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_rainfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_rainfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_hr6fg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_hr6fg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snwcnt"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snwcnt</strong>(1)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snecnt"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snecnt</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_packfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_packfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pffp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pffp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pwfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pwfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pifp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pifp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pdepfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pdepfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_covxfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_covxfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_nhtsfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_nhtsfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_xlnmfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_xlnmfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_rdpffp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_rdpffp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_skycfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_skycfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snocfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snocfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dullfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dullfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_albfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_albfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_paktfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_paktfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dewtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dewtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snotfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snotfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snffp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snffp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_prnfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_prnfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snefp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snefp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_wyfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_wyfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_meltfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_meltfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_rnffp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_rnffp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_delt"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_delt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_delt60"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_delt60</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_delt5"></span>
+              real,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_delt5</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_airtmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_airtmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snif"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snif</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dtmpg"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dtmpg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_winmov"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_winmov</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_solrad"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_solrad</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_svp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_svp</strong>(40)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_lat"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_lat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_melev"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_melev</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_shade"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_shade</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snowcf"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snowcf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_covind"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_covind</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_kmelt"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_kmelt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_tbase"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_tbase</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_rdcsn"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_rdcsn</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_tsnow"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_tsnow</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snoevp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snoevp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_ccfact"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_ccfact</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_mwater"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_mwater</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_mgmelt"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_mgmelt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_kmeltm"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_kmeltm</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_packf"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_packf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_packw"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_packw</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_packi"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_packi</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pdepth"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pdepth</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_covinx"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_covinx</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_neghts"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_neghts</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_xlnmlt"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_xlnmlt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_rdenpf"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_rdenpf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_skyclr"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_skyclr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snocov"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snocov</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dull"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dull</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_albedo"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_albedo</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_paktmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_paktmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dewtmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dewtmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snotmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snotmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snst4"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snst4</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_rdnsn"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_rdnsn</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_mneghs"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_mneghs</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_packwc"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_packwc</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_neght"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_neght</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_gmeltr"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_gmeltr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_compct"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_compct</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snowep"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snowep</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_mostht"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_mostht</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_vap"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_vap</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_sncf1"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_sncf1</strong>(5,5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_sncf2"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_sncf2</strong>(2,5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_rainf"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_rainf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dum1"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dum1</strong>(3)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dum2"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dum2</strong>(25)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dum3"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dum3</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_dumper"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_dumper</strong>(17681)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_asvec"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_asvec</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_unit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_unit</strong>(7)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_timfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_timfg</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_datim"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_datim</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_prec"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_prec</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snpm1"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snpm1</strong>(7)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snpm2"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snpm2</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snst1"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snst1</strong>(7)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snst2"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snst2</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snst3"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snst3</strong>(3)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pack"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pack</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snowf"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snowf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_prain"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_prain</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_snowe"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_snowe</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_wyield"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_wyield</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_melt"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_melt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pakin"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pakin</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cplsn_pakdif"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cplsn_pakdif</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

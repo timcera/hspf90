@@ -1,0 +1,1080 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>wdmex &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>wdmex
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.3% of total for procedures.">268 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/WDIMEX.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/wdimex.f90.html'>WDIMEX.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">wdmex</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/wdmex.html#src">wdmex</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine wdmex(Sucifl, Wdmsfl, Atmsfl)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_shared_buffer_state.html'>hspf_shared_buffer_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_wdm_file_location_state.html'>hspf_wdm_file_location_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~wdmex~~UsesGraph Pages: 1 -->
+<svg id="procwdmexUsesGraph" width="372pt" height="74pt"
+ viewBox="0.00 0.00 372.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~wdmex~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~wdmex~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 367.54,-69.52 367.54,4 -4,4"/>
+<!-- proc~wdmex -->
+<g id="proc~~wdmex~~UsesGraph_node1" class="node">
+<title>proc~wdmex</title>
+<polygon fill="none" stroke="black" points="363.54,-44.52 309.54,-44.52 309.54,-21 363.54,-21 363.54,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336.54" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">wdmex</text>
+</g>
+<!-- module~hspf_shared_buffer_state -->
+<g id="proc~~wdmex~~UsesGraph_node2" class="node">
+<title>module~hspf_shared_buffer_state</title>
+<g id="a_proc~~wdmex~~UsesGraph_node2"><a xlink:href="../module/hspf_shared_buffer_state.html" xlink:title="hspf_shared_buffer_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="264.54,-65.52 130.77,-65.52 130.77,-42 264.54,-42 264.54,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="197.66" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_shared_buffer_state</text>
+</a>
+</g>
+</g>
+<!-- proc~wdmex&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="proc~~wdmex~~UsesGraph_edge1" class="edge">
+<title>proc~wdmex&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M309.15,-36.81C299.55,-38.28 288.15,-40.03 276.38,-41.84"/>
+<polygon fill="#000000" stroke="#000000" points="275.88,-38.37 266.53,-43.35 276.94,-45.29 275.88,-38.37"/>
+</g>
+<!-- module~hspf_wdm_file_location_state -->
+<g id="proc~~wdmex~~UsesGraph_node3" class="node">
+<title>module~hspf_wdm_file_location_state</title>
+<g id="a_proc~~wdmex~~UsesGraph_node3"><a xlink:href="../module/hspf_wdm_file_location_state.html" xlink:title="hspf_wdm_file_location_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="273.54,-23.52 121.77,-23.52 121.77,0 273.54,0 273.54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="197.66" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_wdm_file_location_state</text>
+</a>
+</g>
+</g>
+<!-- proc~wdmex&#45;&gt;module~hspf_wdm_file_location_state -->
+<g id="proc~~wdmex~~UsesGraph_edge2" class="edge">
+<title>proc~wdmex&#45;&gt;module~hspf_wdm_file_location_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M309.15,-28.71C301.94,-27.6 293.71,-26.34 285.07,-25.02"/>
+<polygon fill="#000000" stroke="#000000" points="285.87,-21.6 275.45,-23.54 284.8,-28.52 285.87,-21.6"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~wdmex~~UsesGraph_node4" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~wdmex~~UsesGraph_node4"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="85.77,-65.52 0,-65.52 0,-42 85.77,-42 85.77,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="42.88" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_shared_buffer_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~wdmex~~UsesGraph_edge3" class="edge">
+<title>module~hspf_shared_buffer_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M130.54,-53.76C119.4,-53.76 107.97,-53.76 97.22,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="97.37,-50.26 87.37,-53.76 97.37,-57.26 97.37,-50.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sucifl~2"></span>
+              integer
+            </td>
+<td></td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sucifl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wdmsfl~6"></span>
+              integer
+            </td>
+<td></td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Wdmsfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-atmsfl~2"></span>
+              integer
+            </td>
+<td></td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Atmsfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~wdmex~~CallsGraph Pages: 1 -->
+<svg id="procwdmexCallsGraph" width="152pt" height="536pt"
+ viewBox="0.00 0.00 152.00 536.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~wdmex~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 531.52)">
+<title>proc~~wdmex~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-531.52 148,-531.52 148,4 -4,4"/>
+<!-- proc~wdmex -->
+<g id="proc~~wdmex~~CallsGraph_node1" class="node">
+<title>proc~wdmex</title>
+<polygon fill="none" stroke="black" points="54,-275.52 0,-275.52 0,-252 54,-252 54,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50">wdmex</text>
+</g>
+<!-- chrchr -->
+<g id="proc~~wdmex~~CallsGraph_node2" class="node">
+<title>chrchr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-527.52 90,-527.52 90,-504 144,-504 144,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chrchr</text>
+</g>
+<!-- proc~wdmex&#45;&gt;chrchr -->
+<g id="proc~~wdmex~~CallsGraph_edge1" class="edge">
+<title>proc~wdmex&#45;&gt;chrchr</title>
+<path fill="none" stroke="#000000" d="M28.64,-275.86C31.08,-312.01 42.22,-421.32 90,-494.76 90.07,-494.86 90.13,-494.96 90.2,-495.06"/>
+<polygon fill="#000000" stroke="#000000" points="87.47,-497.26 96.74,-502.4 92.7,-492.61 87.47,-497.26"/>
+</g>
+<!-- decchr -->
+<g id="proc~~wdmex~~CallsGraph_node3" class="node">
+<title>decchr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-485.52 90,-485.52 90,-462 144,-462 144,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">decchr</text>
+</g>
+<!-- proc~wdmex&#45;&gt;decchr -->
+<g id="proc~~wdmex~~CallsGraph_edge2" class="edge">
+<title>proc~wdmex&#45;&gt;decchr</title>
+<path fill="none" stroke="#000000" d="M29.55,-275.87C34.07,-307.51 49.59,-394.22 90,-452.76 90.14,-452.96 90.28,-453.16 90.43,-453.37"/>
+<polygon fill="#000000" stroke="#000000" points="87.75,-455.63 97.12,-460.56 92.87,-450.86 87.75,-455.63"/>
+</g>
+<!-- intchr -->
+<g id="proc~~wdmex~~CallsGraph_node4" class="node">
+<title>intchr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-443.52 90,-443.52 90,-420 144,-420 144,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">intchr</text>
+</g>
+<!-- proc~wdmex&#45;&gt;intchr -->
+<g id="proc~~wdmex~~CallsGraph_edge3" class="edge">
+<title>proc~wdmex&#45;&gt;intchr</title>
+<path fill="none" stroke="#000000" d="M30.92,-275.83C37.77,-302.32 56.85,-366.72 90,-410.76 90.15,-410.96 90.3,-411.15 90.45,-411.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-413.69 97.31,-418.43 92.87,-408.81 87.84,-413.69"/>
+</g>
+<!-- prwmae -->
+<g id="proc~~wdmex~~CallsGraph_node5" class="node">
+<title>prwmae</title>
+<polygon fill="#777777" stroke="#777777" points="144,-401.52 90,-401.52 90,-378 144,-378 144,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">prwmae</text>
+</g>
+<!-- proc~wdmex&#45;&gt;prwmae -->
+<g id="proc~~wdmex~~CallsGraph_edge4" class="edge">
+<title>proc~wdmex&#45;&gt;prwmae</title>
+<path fill="none" stroke="#000000" d="M33.44,-276C42.97,-296.58 64.12,-338.8 90,-368.76 90.34,-369.16 90.69,-369.55 91.05,-369.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-372.33 98.15,-376.67 93.3,-367.25 88.48,-372.33"/>
+</g>
+<!-- prwmde -->
+<g id="proc~~wdmex~~CallsGraph_node6" class="node">
+<title>prwmde</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">prwmde</text>
+</g>
+<!-- proc~wdmex&#45;&gt;prwmde -->
+<g id="proc~~wdmex~~CallsGraph_edge5" class="edge">
+<title>proc~wdmex&#45;&gt;prwmde</title>
+<path fill="none" stroke="#000000" d="M39.04,-275.77C51.15,-288.76 71.35,-309.86 90,-326.76 90.61,-327.32 91.24,-327.87 91.87,-328.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-330.85 99.2,-334.63 93.82,-325.5 89.31,-330.85"/>
+</g>
+<!-- prwmme -->
+<g id="proc~~wdmex~~CallsGraph_node7" class="node">
+<title>prwmme</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">prwmme</text>
+</g>
+<!-- proc~wdmex&#45;&gt;prwmme -->
+<g id="proc~~wdmex~~CallsGraph_edge6" class="edge">
+<title>proc~wdmex&#45;&gt;prwmme</title>
+<path fill="none" stroke="#000000" d="M53.45,-275.91C61.84,-279.91 71.34,-284.44 80.35,-288.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-291.84 89.24,-292.99 81.72,-285.52 78.71,-291.84"/>
+</g>
+<!-- prwmte -->
+<g id="proc~~wdmex~~CallsGraph_node8" class="node">
+<title>prwmte</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">prwmte</text>
+</g>
+<!-- proc~wdmex&#45;&gt;prwmte -->
+<g id="proc~~wdmex~~CallsGraph_edge7" class="edge">
+<title>proc~wdmex&#45;&gt;prwmte</title>
+<path fill="none" stroke="#000000" d="M54.4,-263.76C61.89,-263.76 70.18,-263.76 78.2,-263.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-267.26 88.1,-263.76 78.1,-260.26 78.1,-267.26"/>
+</g>
+<!-- prwmxe -->
+<g id="proc~~wdmex~~CallsGraph_node9" class="node">
+<title>prwmxe</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">prwmxe</text>
+</g>
+<!-- proc~wdmex&#45;&gt;prwmxe -->
+<g id="proc~~wdmex~~CallsGraph_edge8" class="edge">
+<title>proc~wdmex&#45;&gt;prwmxe</title>
+<path fill="none" stroke="#000000" d="M53.45,-251.61C61.84,-247.61 71.34,-243.08 80.35,-238.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-242 89.24,-234.53 78.71,-235.68 81.72,-242"/>
+</g>
+<!-- wddsck -->
+<g id="proc~~wdmex~~CallsGraph_node10" class="node">
+<title>wddsck</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wddsck</text>
+</g>
+<!-- proc~wdmex&#45;&gt;wddsck -->
+<g id="proc~~wdmex~~CallsGraph_edge9" class="edge">
+<title>proc~wdmex&#45;&gt;wddsck</title>
+<path fill="none" stroke="#000000" d="M39.04,-251.75C51.15,-238.76 71.35,-217.66 90,-200.76 90.61,-200.2 91.24,-199.65 91.87,-199.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-202.02 99.2,-192.89 89.31,-196.67 93.82,-202.02"/>
+</g>
+<!-- wdsagy -->
+<g id="proc~~wdmex~~CallsGraph_node11" class="node">
+<title>wdsagy</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdsagy</text>
+</g>
+<!-- proc~wdmex&#45;&gt;wdsagy -->
+<g id="proc~~wdmex~~CallsGraph_edge10" class="edge">
+<title>proc~wdmex&#45;&gt;wdsagy</title>
+<path fill="none" stroke="#000000" d="M33.44,-251.52C42.97,-230.94 64.12,-188.72 90,-158.76 90.34,-158.36 90.69,-157.97 91.05,-157.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-160.27 98.15,-150.85 88.48,-155.19 93.3,-160.27"/>
+</g>
+<!-- wtfndt -->
+<g id="proc~~wdmex~~CallsGraph_node12" class="node">
+<title>wtfndt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtfndt</text>
+</g>
+<!-- proc~wdmex&#45;&gt;wtfndt -->
+<g id="proc~~wdmex~~CallsGraph_edge11" class="edge">
+<title>proc~wdmex&#45;&gt;wtfndt</title>
+<path fill="none" stroke="#000000" d="M30.92,-251.69C37.77,-225.2 56.85,-160.8 90,-116.76 90.15,-116.56 90.3,-116.37 90.45,-116.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-118.71 97.31,-109.09 87.84,-113.83 92.87,-118.71"/>
+</g>
+<!-- wtgprv -->
+<g id="proc~~wdmex~~CallsGraph_node13" class="node">
+<title>wtgprv</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtgprv</text>
+</g>
+<!-- proc~wdmex&#45;&gt;wtgprv -->
+<g id="proc~~wdmex~~CallsGraph_edge12" class="edge">
+<title>proc~wdmex&#45;&gt;wtgprv</title>
+<path fill="none" stroke="#000000" d="M29.55,-251.65C34.07,-220.01 49.59,-133.3 90,-74.76 90.14,-74.56 90.28,-74.36 90.43,-74.15"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-76.66 97.12,-66.96 87.75,-71.89 92.87,-76.66"/>
+</g>
+<!-- zipc -->
+<g id="proc~~wdmex~~CallsGraph_node14" class="node">
+<title>zipc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zipc</text>
+</g>
+<!-- proc~wdmex&#45;&gt;zipc -->
+<g id="proc~~wdmex~~CallsGraph_edge13" class="edge">
+<title>proc~wdmex&#45;&gt;zipc</title>
+<path fill="none" stroke="#000000" d="M28.64,-251.66C31.08,-215.51 42.22,-106.2 90,-32.76 90.07,-32.66 90.13,-32.56 90.2,-32.46"/>
+<polygon fill="#000000" stroke="#000000" points="92.7,-34.91 96.74,-25.12 87.47,-30.26 92.7,-34.91"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">wdmex</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Atmsfl</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_shared_buffer_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wibuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wrbuff</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_wdm_file_location_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ptsnum</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Export data sets (clusters) from WDM file to sequential file.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sucifl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Wdmsfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Atmsfl</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     SUCIFL - Fortran unit number of sequential export file</span>
+<span class="w">   </span><span class="c">!     WDMSFL - Fortran unit number of WDM file</span>
+<span class="w">   </span><span class="c">!     ATMSFL - Fortran unit number of WDM file containing attributes</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">blnk</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">chclu</span><span class="p">,</span><span class="w"> </span><span class="n">cndn</span><span class="p">,</span><span class="w"> </span><span class="n">cndp</span><span class="p">,</span><span class="w"> </span><span class="n">cnsa</span><span class="p">,</span><span class="w"> </span><span class="n">cnsp</span><span class="p">,</span><span class="w"> </span><span class="n">cnup</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">36</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cdstyp</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chtyp</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">52</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cstr</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">gpflg</span><span class="p">,</span><span class="w"> </span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">just</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ans</span><span class="p">,</span><span class="w"> </span><span class="n">clmxtp</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="n">cluind</span><span class="p">,</span><span class="w"> </span><span class="n">clunxt</span><span class="p">,</span><span class="w"> </span><span class="n">clutyp</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">,</span><span class="w"> </span><span class="n">donfg</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">,</span><span class="w"> </span><span class="n">dsaind</span><span class="p">,</span><span class="w"> </span><span class="n">dsfrec</span><span class="p">,</span><span class="w"> </span><span class="n">ftgrp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ftsbyr</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">jw</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="n">l2</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">pfclu</span><span class="p">,</span><span class="w"> </span><span class="n">psa</span><span class="p">,</span><span class="w"> </span><span class="n">psaval</span><span class="p">,</span><span class="w"> </span><span class="n">psind</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">,</span><span class="w"> </span><span class="n">rndp</span><span class="p">,</span><span class="w"> </span><span class="n">rtgrp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rtsbyr</span><span class="p">,</span><span class="w"> </span><span class="n">salen</span><span class="p">,</span><span class="w"> </span><span class="n">samax</span><span class="p">,</span><span class="w"> </span><span class="n">satyp</span><span class="p">,</span><span class="w"> </span><span class="n">updatr</span><span class="p">,</span><span class="w"> </span><span class="n">wrtfg</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buff</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cdum</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cresp</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ledat</span><span class="p">,</span><span class="w"> </span><span class="n">lsdat</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">r</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lenstr</span><span class="p">,</span><span class="w"> </span><span class="n">wdrcgo</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">gpflg</span><span class="o">/</span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">cdstyp</span><span class="o">/</span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"I"</span><span class="p">,</span><span class="w"> </span><span class="s2">"M"</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="s2">"B"</span><span class="p">,</span><span class="w"> </span><span class="s2">"L"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"C"</span><span class="p">,</span><span class="w"> </span><span class="s2">"H"</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">"P"</span><span class="p">,</span><span class="w"> </span><span class="s2">"R"</span><span class="p">,</span><span class="w"> </span><span class="s2">"O"</span><span class="p">,</span><span class="w"> </span><span class="s2">"J"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">"V"</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">"C"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"R"</span><span class="p">,</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"P"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"I"</span><span class="p">,</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"R"</span><span class="p">,</span><span class="w"> </span><span class="s2">"M"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">blnk</span><span class="o">/</span><span class="s2">" "</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">cstr</span><span class="o">/</span><span class="s2">"W"</span><span class="p">,</span><span class="w"> </span><span class="s2">"D"</span><span class="p">,</span><span class="w"> </span><span class="s2">"M"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"F"</span><span class="p">,</span><span class="w"> </span><span class="s2">"L"</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">"D"</span><span class="p">,</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">"Y"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">"M"</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">"C"</span><span class="p">,</span><span class="w"> </span><span class="s2">"O"</span><span class="p">,</span><span class="w"> </span><span class="s2">"M"</span><span class="p">,</span><span class="w"> </span><span class="s2">"M"</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">"L"</span><span class="p">,</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="s2">"B"</span><span class="p">,&amp;</span>
+<span class="w">         </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">"L"</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">"P"</span><span class="p">,</span><span class="w"> </span><span class="s2">"O"</span><span class="p">,</span><span class="w"> </span><span class="s2">"I"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"D"</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">chclu</span><span class="p">,</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">chtyp</span><span class="o">/</span><span class="s2">"C"</span><span class="p">,</span><span class="w"> </span><span class="s2">"L"</span><span class="p">,</span><span class="w"> </span><span class="s2">"U"</span><span class="p">,</span><span class="w"> </span><span class="s2">"D"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"T"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Y"</span><span class="p">,</span><span class="w"> </span><span class="s2">"P"</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">cndn</span><span class="p">,</span><span class="w"> </span><span class="n">cnup</span><span class="o">/</span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"D"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"U"</span><span class="p">,</span><span class="w"> </span><span class="s2">"P"</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">cnsa</span><span class="p">,</span><span class="w"> </span><span class="n">cnsp</span><span class="p">,</span><span class="w"> </span><span class="n">cndp</span><span class="o">/</span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"S"</span><span class="p">,</span><span class="w"> </span><span class="s2">"P"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"D"</span><span class="p">,</span><span class="w"> </span><span class="s2">"P"</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">chrchr</span><span class="p">,</span><span class="w"> </span><span class="n">decchr</span><span class="p">,</span><span class="w"> </span><span class="n">intchr</span><span class="p">,</span><span class="w"> </span><span class="n">prwmae</span><span class="p">,</span><span class="w"> </span><span class="n">prwmde</span><span class="p">,</span><span class="w"> </span><span class="n">prwmme</span><span class="p">,</span><span class="w"> </span><span class="n">prwmte</span><span class="p">,</span><span class="w"> </span><span class="n">prwmxe</span><span class="p">,</span><span class="w"> </span><span class="n">wddsck</span><span class="p">,</span><span class="w"> </span><span class="n">wdsagy</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wtfndt</span><span class="p">,</span><span class="w"> </span><span class="n">wtgprv</span><span class="p">,</span><span class="w"> </span><span class="n">zipc</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     write out general headings</span>
+<span class="w">   </span><span class="c">!     date</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)(</span><span class="n">cstr</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     wdmsfl</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)(</span><span class="n">cstr</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     system</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)(</span><span class="n">cstr</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     comment</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)(</span><span class="n">cstr</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     prompt for comment lines</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99012</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99012</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s1">' Enter comment line(s) for export file, use "Enter" '</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="s2">" (carriage return) to quit:"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="n">Loop_1_2</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">      CALL </span><span class="n">zipc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">buff</span><span class="p">)</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">buff</span>
+<span class="w">      </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lenstr</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">buff</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">buff</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!     end comments</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)(</span><span class="n">cstr</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">49</span><span class="p">,</span><span class="w"> </span><span class="mi">52</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">cstr</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span>
+
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">99005</span><span class="p">)</span>
+<span class="w">         </span><span class="mi">99005</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" Completed export of headers and comments"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">         </span><span class="k">DO</span>
+
+<span class="w">            </span><span class="c">!       archive all or selected clusters?</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99013</span><span class="p">)</span>
+<span class="w">            </span><span class="mi">99013</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Export All or Selected dsn/clu (A or S)?"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">cresp</span>
+<span class="w">            </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"A"</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"a"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">cluind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">               </span><span class="n">clunxt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="n">clmxtp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">               </span><span class="n">clu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"S"</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"s"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">cluind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="k">               </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">            IF</span><span class="w"> </span><span class="p">(</span><span class="n">ans</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">               </span><span class="n">clutyp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">               </span><span class="n">updatr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">DO</span>
+<span class="w">                  </span><span class="c">!     write cluster loop</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cluind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     </span><span class="n">Loop_4_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="w">                        </span><span class="c">!         get next cluster to archive from directory</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">clunxt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!             no clusters of current type, try next one</span>
+<span class="w">                           </span><span class="n">clutyp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clutyp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">clmxtp</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                              </span><span class="c">!               get directory record</span>
+<span class="w">                              </span><span class="n">drec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                              </span><span class="n">dind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wdrcgo</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">)</span>
+<span class="w">                              </span><span class="n">pfclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PTsnum</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                              </span><span class="n">clunxt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="n">pfclu</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                        END IF</span>
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">clunxt</span><span class="o">/=</span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">clutyp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">clmxtp</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                           </span><span class="n">clu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clunxt</span>
+
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">clu</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                              </span><span class="c">!           get next cluster</span>
+<span class="w">                              </span><span class="k">CALL </span><span class="n">wddsck</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">                              </span><span class="n">dind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wdrcgo</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">drec</span><span class="p">)</span>
+<span class="w">                              </span><span class="n">clunxt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                           EXIT </span><span class="n">Loop_4_1</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="k">                     END DO </span><span class="n">Loop_4_1</span>
+
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!         specify cluster/data set to export, 0 to end</span>
+<span class="w">                     </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99014</span><span class="p">)</span>
+<span class="w">                     </span><span class="mi">99014</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Enter dsn/clu to export (0 to indicate export "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="s2">"complete):"</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">clu</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!         another cluster to export</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">wddsck</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="n">dsfrec</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dsfrec</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!           cluster doesnt exist</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99008</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">99008</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span>
+<span class="w">                     </span><span class="k">ELSE</span>
+<span class="k">                        </span><span class="n">dind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wdrcgo</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">dsfrec</span><span class="p">)</span>
+<span class="w">                        </span><span class="c">!           init template cluster record</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zipc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">)</span>
+<span class="w">                        </span><span class="c">!           fill in type</span>
+<span class="w">                        </span><span class="n">clutyp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                        </span><span class="c">!           assume no attribute update for this one</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="n">updatr</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                              </span><span class="c">!               update ATTRs and PTRs (Yes,No,All,Xnone)</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99015</span><span class="p">)</span>
+<span class="w">                              </span><span class="mi">99015</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Do you want to update attributes and pointers?"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,&amp;</span>
+<span class="w">                                    </span><span class="s2">"      Yes - update for this data set,"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"       No - not for this data set,"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"      All - update all data sets, do not ask again,"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"    Xnone - update no data sets, do not ask again"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"   (Note: if Yes or All are selected, wdimex will "</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s1">'          attempt to provide "better" values for '</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"          attributes tsbyr, tgroup, and vbtime and"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"          the number of data group pointers."</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">" Enter Y, N, A, or X:"</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">cresp</span>
+<span class="w">                              </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"N"</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"n"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                 </span><span class="n">updatr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                              </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"Y"</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"y"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                 </span><span class="n">updatr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                              </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"A"</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"a"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                 </span><span class="n">updatr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">                              </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"X"</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">cresp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"x"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                 </span><span class="n">updatr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                              </span><span class="k">ELSE</span>
+<span class="w">                                 </span><span class="c">!                 assume no</span>
+<span class="w">                                 </span><span class="n">updatr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                              </span><span class="k">END IF</span>
+<span class="k">                           END IF</span>
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">updatr</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">wtgprv</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="n">rtsbyr</span><span class="p">,</span><span class="w"> </span><span class="n">rtgrp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="n">rndp</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">ELSE</span>
+<span class="w">                           </span><span class="c">!             dont know how to update non timeseries</span>
+<span class="w">                           </span><span class="n">updatr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="k">                        </span><span class="n">dind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wdrcgo</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">dsfrec</span><span class="p">)</span>
+<span class="w">                        </span><span class="c">!           type of cluster being exported</span>
+<span class="w">                        </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">cdstyp</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">cdstyp</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!             use CLUster as header for start of data</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">chclu</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">ELSE</span>
+<span class="w">                           </span><span class="c">!             use DSN as header for start of data</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">cdsn</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="k">                        </span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">11</span><span class="p">))</span>
+<span class="w">                        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">chtyp</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">21</span><span class="p">))</span>
+<span class="w">                        </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">cdstyp</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">27</span><span class="p">))</span>
+<span class="w">                        </span><span class="c">!           fill in ndn</span>
+<span class="w">                        </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                        </span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">cndn</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">34</span><span class="p">))</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">38</span><span class="p">))</span>
+<span class="w">                        </span><span class="c">!           fill in nup</span>
+<span class="w">                        </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">cnup</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">44</span><span class="p">))</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">48</span><span class="p">))</span>
+<span class="w">                        </span><span class="c">!           fill in nsa</span>
+<span class="w">                        </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">WIbuff</span><span class="p">((</span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">cnsa</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">54</span><span class="p">))</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">58</span><span class="p">))</span>
+<span class="w">                        </span><span class="c">!           fill in nsasp (nsp)</span>
+<span class="w">                        </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">cnsp</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">64</span><span class="p">))</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">68</span><span class="p">))</span>
+<span class="w">                        </span><span class="c">!           fill in ndp</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">updatr</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!             revised number of data pointers</span>
+<span class="w">                           </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rndp</span>
+<span class="w">                        </span><span class="k">ELSE</span>
+<span class="k">                           </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="k">                        CALL </span><span class="n">chrchr</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">cndp</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">74</span><span class="p">))</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">cclu</span><span class="p">(</span><span class="mi">78</span><span class="p">))</span>
+<span class="w">                        </span><span class="c">!           write out label parms</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)(</span><span class="n">cclu</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="c">!           *** add label comments ***</span>
+
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">cstr</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">33</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">psa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">samax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="n">psa</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">samax</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="nb">mod</span><span class="p">(</span><span class="n">updatr</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                              </span><span class="c">!               be sure to write out TGROUP and TSBYR</span>
+<span class="w">                              </span><span class="n">ftgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                              </span><span class="n">ftsbyr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                           </span><span class="k">ELSE</span>
+<span class="w">                              </span><span class="c">!               no updates, dont care</span>
+<span class="w">                              </span><span class="n">ftgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                              </span><span class="n">ftsbyr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                           </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                           </span><span class="mi">2</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="n">psind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">psa</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">dsaind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="n">psind</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">psaval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="n">psind</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">zipc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">buff</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">wdsagy</span><span class="p">(</span><span class="n">Atmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">dsaind</span><span class="p">,</span><span class="w"> </span><span class="n">buff</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">satyp</span><span class="p">,</span><span class="w"> </span><span class="n">salen</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">)</span>
+<span class="w">                           </span><span class="c">!               be sure label still in memory</span>
+<span class="w">                           </span><span class="n">dind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wdrcgo</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">dsfrec</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">satyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">salen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">salen</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">                           </span><span class="n">donfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                           </span><span class="n">wrtfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                           </span><span class="nb">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">                           </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                           </span><span class="n">jw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">                           </span><span class="mi">4</span><span class="w"> </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">satyp</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="w">                              </span><span class="c">!                   real type</span>
+<span class="w">                              </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WRbuff</span><span class="p">(</span><span class="n">psaval</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">CALL </span><span class="n">decchr</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">buff</span><span class="p">(</span><span class="n">jw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+<span class="w">                              </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="n">wrtfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                              </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">                           </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">                              </span><span class="c">!                   character type</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="n">cdum</span><span class="p">,</span><span class="w"> </span><span class="mi">99007</span><span class="p">)</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="n">psaval</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                              </span><span class="mi">99007</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a4</span><span class="p">)</span>
+<span class="w">                              </span><span class="n">l1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">                              </span><span class="n">l2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">                              </span><span class="k">READ</span><span class="p">(</span><span class="n">cdum</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)(</span><span class="n">buff</span><span class="p">(</span><span class="n">l</span><span class="p">),</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="n">l2</span><span class="p">)</span>
+
+<span class="w">                              </span><span class="c">!     + + + INPUT FORMATS + + +</span>
+<span class="w">                              </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">4</span><span class="n">A1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">l2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="n">wrtfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                              </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">                           </span><span class="k">END SELECT</span>
+<span class="w">                           </span><span class="c">!                   integer type</span>
+<span class="w">                           </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WIbuff</span><span class="p">(</span><span class="n">psaval</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">dind</span><span class="p">)</span>
+<span class="w">                           </span><span class="c">!                     fixes bad vbtime values from illinois</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dsaind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">85</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dsaind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">34</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">ftgrp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtgrp</span>
+<span class="w">                              </span><span class="n">ftgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="n">dsaind</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">27</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">ftsbyr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rtsbyr</span>
+<span class="w">                              </span><span class="n">ftsbyr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                           CALL </span><span class="n">intchr</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="nb">len</span><span class="p">,</span><span class="w"> </span><span class="n">just</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">buff</span><span class="p">(</span><span class="n">jw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="n">wrtfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">                           </span><span class="mi">6</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="n">jw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">salen</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">wrtfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                              </span><span class="n">donfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="n">wrtfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">buff</span>
+<span class="w">                              </span><span class="n">jw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                              </span><span class="n">wrtfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                              </span><span class="k">CALL </span><span class="n">zipc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">buff</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="n">donfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">samax</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">ftgrp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="s2">"TGROUP"</span><span class="p">,</span><span class="w"> </span><span class="n">rtgrp</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ftsbyr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="s2">"TSBYR "</span><span class="p">,</span><span class="w"> </span><span class="n">rtsbyr</span>
+
+<span class="w">                        </span><span class="c">!           write end label</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="n">blnk</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">cstr</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">49</span><span class="p">,</span><span class="w"> </span><span class="mi">52</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">cstr</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">33</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="mi">40</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="c">!           *** add pointer write here ****</span>
+
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!             timseries data set</span>
+<span class="w">                           </span><span class="c">!             what data is avialable for this dsn?</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">wtfndt</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="n">gpflg</span><span class="p">,</span><span class="w"> </span><span class="n">dsfrec</span><span class="p">,</span><span class="w"> </span><span class="n">lsdat</span><span class="p">,</span><span class="w"> </span><span class="n">ledat</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                              </span><span class="c">!               no data to export</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99010</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span>
+<span class="w">                              </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">99010</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span>
+<span class="w">                           </span><span class="k">ELSE</span>
+<span class="w">                              </span><span class="c">!               export the data</span>
+<span class="w">                              </span><span class="k">CALL </span><span class="n">prwmte</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">,</span><span class="w"> </span><span class="n">lsdat</span><span class="p">,</span><span class="w"> </span><span class="n">ledat</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                        ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!             table type data</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">prwmxe</span><span class="p">(</span><span class="n">Atmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!             vector (DLG) data cluster</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">prwmde</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!             attribute data cluster</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">prwmae</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">clutyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!             message file cluster</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">prwmme</span><span class="p">(</span><span class="n">Wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="n">clu</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">END IF</span>
+
+<span class="w">                        </span><span class="c">!           write end cluster</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)(</span><span class="n">cstr</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">49</span><span class="p">,</span><span class="w"> </span><span class="mi">52</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">cclu</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="c">!           indicate cluster exported</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99009</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span>
+<span class="w">                        </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">99009</span><span class="p">)</span><span class="w"> </span><span class="n">clu</span>
+
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                  END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">clu</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="w">                     </span><span class="c">!     all done, close export file</span>
+<span class="w">                     </span><span class="k">CLOSE</span><span class="p">(</span><span class="n">Sucifl</span><span class="p">)</span>
+
+<span class="w">                     </span><span class="k">WRITE</span><span class="p">(</span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="mi">99011</span><span class="p">)</span>
+<span class="w">                     </span><span class="mi">99011</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Export of specified DSN/CLUs complete."</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">EXIT </span><span class="n">Loop_1_2</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END DO</span>
+<span class="k">            END IF</span>
+<span class="k">         END DO</span>
+<span class="k">      END IF</span>
+<span class="k">   END DO </span><span class="n">Loop_1_2</span>
+<span class="w">   </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">80</span><span class="n">A1</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     + + + OUTPUT FORMATS + + +</span>
+<span class="w">   </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">80</span><span class="n">A1</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">4</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">i10</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99006</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" Beginning export of DSN/CLU "</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="s2">" type is "</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="n">A1</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99008</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" DSN/CLU "</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="s2">" does not exist"</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99009</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" Completed export of DSN/CLU "</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99010</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" No data to export for DSN/CLU "</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">wdmex</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

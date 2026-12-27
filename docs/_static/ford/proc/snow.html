@@ -1,0 +1,1104 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>snow &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>snow
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">124 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HPERSNO.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hpersno.f90.html'>HPERSNO.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">snow</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/snow.html#src">snow</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine snow(Optyp)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_cplsn.html'>hspf_scratch_cplsn</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_base.html'>hspf_scratch_base</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~snow~~UsesGraph Pages: 1 -->
+<svg id="procsnowUsesGraph" width="542pt" height="74pt"
+ viewBox="0.00 0.00 542.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~snow~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~snow~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 538.06,-69.52 538.06,4 -4,4"/>
+<!-- proc~snow -->
+<g id="proc~~snow~~UsesGraph_node1" class="node">
+<title>proc~snow</title>
+<polygon fill="none" stroke="black" points="534.06,-44.52 480.06,-44.52 480.06,-21 534.06,-21 534.06,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="507.06" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">snow</text>
+</g>
+<!-- module~hspf_scratch_base -->
+<g id="proc~~snow~~UsesGraph_node2" class="node">
+<title>module~hspf_scratch_base</title>
+<g id="a_proc~~snow~~UsesGraph_node2"><a xlink:href="../module/hspf_scratch_base.html" xlink:title="hspf_scratch_base">
+<polygon fill="#337ab7" stroke="#337ab7" points="283.29,-65.52 181.77,-65.52 181.77,-42 283.29,-42 283.29,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.53" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_base</text>
+</a>
+</g>
+</g>
+<!-- proc~snow&#45;&gt;module~hspf_scratch_base -->
+<g id="proc~~snow~~UsesGraph_edge1" class="edge">
+<title>proc~snow&#45;&gt;module~hspf_scratch_base</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M479.93,-34.77C437.65,-38.03 353.12,-44.54 294.96,-49.03"/>
+<polygon fill="#000000" stroke="#000000" points="294.91,-45.52 285.21,-49.78 295.45,-52.5 294.91,-45.52"/>
+</g>
+<!-- module~hspf_scratch_cplsn -->
+<g id="proc~~snow~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_cplsn</title>
+<g id="a_proc~~snow~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_cplsn.html" xlink:title="hspf_scratch_cplsn">
+<polygon fill="#337ab7" stroke="#337ab7" points="444.06,-24.52 341.04,-24.52 341.04,-1 444.06,-1 444.06,-24.52"/>
+<text xml:space="preserve" text-anchor="middle" x="392.55" y="-8.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cplsn</text>
+</a>
+</g>
+</g>
+<!-- proc~snow&#45;&gt;module~hspf_scratch_cplsn -->
+<g id="proc~~snow~~UsesGraph_edge2" class="edge">
+<title>proc~snow&#45;&gt;module~hspf_scratch_cplsn</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M479.68,-28.07C472.37,-26.77 464.1,-25.3 455.66,-23.8"/>
+<polygon fill="#000000" stroke="#000000" points="456.47,-20.39 446.01,-22.09 455.24,-27.28 456.47,-20.39"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~snow~~UsesGraph_node4" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~snow~~UsesGraph_node4"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;iso_fortran_env -->
+<g id="proc~~snow~~UsesGraph_edge3" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M181.42,-53.76C161.05,-53.76 137.48,-53.76 116.75,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="116.76,-50.26 106.76,-53.76 116.76,-57.26 116.76,-50.26"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="proc~~snow~~UsesGraph_node5" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_proc~~snow~~UsesGraph_node5"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~snow~~UsesGraph_edge4" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M182.79,-41.61C164.09,-36.95 142.54,-31.58 122.92,-26.69"/>
+<polygon fill="#000000" stroke="#000000" points="123.95,-23.34 113.4,-24.32 122.26,-30.13 123.95,-23.34"/>
+</g>
+<!-- module~hspf_scratch_cplsn_storage -->
+<g id="proc~~snow~~UsesGraph_node6" class="node">
+<title>module~hspf_scratch_cplsn_storage</title>
+<g id="a_proc~~snow~~UsesGraph_node6"><a xlink:href="../module/hspf_scratch_cplsn_storage.html" xlink:title="hspf_scratch_cplsn_storage">
+<polygon fill="#337ab7" stroke="#337ab7" points="305.04,-23.52 160.02,-23.52 160.02,0 305.04,0 305.04,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.53" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cplsn_storage</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cplsn&#45;&gt;module~hspf_scratch_cplsn_storage -->
+<g id="proc~~snow~~UsesGraph_edge5" class="edge">
+<title>module~hspf_scratch_cplsn&#45;&gt;module~hspf_scratch_cplsn_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M340.68,-12.44C333.02,-12.39 324.94,-12.34 316.81,-12.29"/>
+<polygon fill="#000000" stroke="#000000" points="316.85,-8.79 306.82,-12.22 316.8,-15.79 316.85,-8.79"/>
+</g>
+<!-- module~hspf_scratch_cplsn_storage&#45;&gt;iso_fortran_env -->
+<g id="proc~~snow~~UsesGraph_edge6" class="edge">
+<title>module~hspf_scratch_cplsn_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M182.79,-23.91C162.02,-29.08 137.74,-35.14 116.48,-40.43"/>
+<polygon fill="#000000" stroke="#000000" points="115.68,-37.03 106.82,-42.84 117.37,-43.82 115.68,-37.03"/>
+</g>
+<!-- module~hspf_scratch_cplsn_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~snow~~UsesGraph_edge7" class="edge">
+<title>module~hspf_scratch_cplsn_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.57,-11.76C151.7,-11.76 143.68,-11.76 135.8,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="135.89,-8.26 125.89,-11.76 135.89,-15.26 135.89,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-optyp~6"></span>
+              character(len=6),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Optyp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~snow~~CallsGraph Pages: 1 -->
+<svg id="procsnowCallsGraph" width="152pt" height="746pt"
+ viewBox="0.00 0.00 152.00 746.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~snow~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 741.52)">
+<title>proc~~snow~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-741.52 148,-741.52 148,4 -4,4"/>
+<!-- proc~snow -->
+<g id="proc~~snow~~CallsGraph_node1" class="node">
+<title>proc~snow</title>
+<polygon fill="none" stroke="black" points="54,-380.52 0,-380.52 0,-357 54,-357 54,-380.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-364.78" font-family="Helvetica,sans-Serif" font-size="10.50">snow</text>
+</g>
+<!-- compac -->
+<g id="proc~~snow~~CallsGraph_node2" class="node">
+<title>compac</title>
+<polygon fill="#777777" stroke="#777777" points="144,-737.52 90,-737.52 90,-714 144,-714 144,-737.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-721.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">compac</text>
+</g>
+<!-- proc~snow&#45;&gt;compac -->
+<g id="proc~~snow~~CallsGraph_edge1" class="edge">
+<title>proc~snow&#45;&gt;compac</title>
+<path fill="none" stroke="#000000" d="M29.1,-380.88C34.13,-434.19 56.09,-647.8 90,-704.76 90.06,-704.86 90.12,-704.97 90.19,-705.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.39,-707.18 96.55,-712.51 92.71,-702.64 87.39,-707.18"/>
+</g>
+<!-- cooler -->
+<g id="proc~~snow~~CallsGraph_node3" class="node">
+<title>cooler</title>
+<polygon fill="#777777" stroke="#777777" points="144,-695.52 90,-695.52 90,-672 144,-672 144,-695.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-679.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cooler</text>
+</g>
+<!-- proc~snow&#45;&gt;cooler -->
+<g id="proc~~snow~~CallsGraph_edge2" class="edge">
+<title>proc~snow&#45;&gt;cooler</title>
+<path fill="none" stroke="#000000" d="M27.76,-381.01C27.47,-423.43 31.14,-566.68 90,-662.76 90.06,-662.86 90.13,-662.96 90.19,-663.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.42,-665.21 96.61,-670.48 92.71,-660.63 87.42,-665.21"/>
+</g>
+<!-- degday -->
+<g id="proc~~snow~~CallsGraph_node4" class="node">
+<title>degday</title>
+<polygon fill="#777777" stroke="#777777" points="144,-653.52 90,-653.52 90,-630 144,-630 144,-653.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-637.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">degday</text>
+</g>
+<!-- proc~snow&#45;&gt;degday -->
+<g id="proc~~snow~~CallsGraph_edge3" class="edge">
+<title>proc~snow&#45;&gt;degday</title>
+<path fill="none" stroke="#000000" d="M28.3,-380.85C29.78,-419.1 38.51,-539.78 90,-620.76 90.06,-620.86 90.13,-620.96 90.19,-621.06"/>
+<polygon fill="#000000" stroke="#000000" points="87.45,-623.24 96.69,-628.43 92.7,-618.62 87.45,-623.24"/>
+</g>
+<!-- effprc -->
+<g id="proc~~snow~~CallsGraph_node5" class="node">
+<title>effprc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-611.52 90,-611.52 90,-588 144,-588 144,-611.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-595.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">effprc</text>
+</g>
+<!-- proc~snow&#45;&gt;effprc -->
+<g id="proc~~snow~~CallsGraph_edge4" class="edge">
+<title>proc~snow&#45;&gt;effprc</title>
+<path fill="none" stroke="#000000" d="M29.04,-380.72C32.46,-414.54 45.85,-512.71 90,-578.76 90.14,-578.97 90.28,-579.17 90.42,-579.37"/>
+<polygon fill="#000000" stroke="#000000" points="87.72,-581.6 97.05,-586.61 92.88,-576.87 87.72,-581.6"/>
+</g>
+<!-- gmelt -->
+<g id="proc~~snow~~CallsGraph_node6" class="node">
+<title>gmelt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-569.52 90,-569.52 90,-546 144,-546 144,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">gmelt</text>
+</g>
+<!-- proc~snow&#45;&gt;gmelt -->
+<g id="proc~~snow~~CallsGraph_edge5" class="edge">
+<title>proc~snow&#45;&gt;gmelt</title>
+<path fill="none" stroke="#000000" d="M30.14,-380.79C35.78,-409.89 53.2,-485.49 90,-536.76 90.14,-536.96 90.29,-537.16 90.44,-537.36"/>
+<polygon fill="#000000" stroke="#000000" points="87.79,-539.65 97.21,-544.51 92.87,-534.84 87.79,-539.65"/>
+</g>
+<!-- hexchr -->
+<g id="proc~~snow~~CallsGraph_node7" class="node">
+<title>hexchr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-527.52 90,-527.52 90,-504 144,-504 144,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hexchr</text>
+</g>
+<!-- proc~snow&#45;&gt;hexchr -->
+<g id="proc~~snow~~CallsGraph_edge6" class="edge">
+<title>proc~snow&#45;&gt;hexchr</title>
+<path fill="none" stroke="#000000" d="M31.95,-380.85C40.09,-404.51 60.47,-457.82 90,-494.76 90.24,-495.06 90.48,-495.35 90.73,-495.65"/>
+<polygon fill="#000000" stroke="#000000" points="88.14,-498.02 97.71,-502.57 93.07,-493.04 88.14,-498.02"/>
+</g>
+<!-- hreqts -->
+<g id="proc~~snow~~CallsGraph_node8" class="node">
+<title>hreqts</title>
+<polygon fill="#777777" stroke="#777777" points="144,-485.52 90,-485.52 90,-462 144,-462 144,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hreqts</text>
+</g>
+<!-- proc~snow&#45;&gt;hreqts -->
+<g id="proc~~snow~~CallsGraph_edge7" class="edge">
+<title>proc~snow&#45;&gt;hreqts</title>
+<path fill="none" stroke="#000000" d="M35.55,-380.91C46.43,-397.95 67.69,-429.45 90,-452.76 90.46,-453.24 90.94,-453.73 91.42,-454.21"/>
+<polygon fill="#000000" stroke="#000000" points="88.86,-456.61 98.64,-460.7 93.54,-451.41 88.86,-456.61"/>
+</g>
+<!-- icing -->
+<g id="proc~~snow~~CallsGraph_node9" class="node">
+<title>icing</title>
+<polygon fill="#777777" stroke="#777777" points="144,-443.52 90,-443.52 90,-420 144,-420 144,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">icing</text>
+</g>
+<!-- proc~snow&#45;&gt;icing -->
+<g id="proc~~snow~~CallsGraph_edge8" class="edge">
+<title>proc~snow&#45;&gt;icing</title>
+<path fill="none" stroke="#000000" d="M44.97,-380.91C57.75,-390.06 75.5,-402.77 90.06,-413.19"/>
+<polygon fill="#000000" stroke="#000000" points="87.69,-415.79 97.85,-418.77 91.76,-410.1 87.69,-415.79"/>
+</g>
+<!-- liquid -->
+<g id="proc~~snow~~CallsGraph_node10" class="node">
+<title>liquid</title>
+<polygon fill="#777777" stroke="#777777" points="144,-401.52 90,-401.52 90,-378 144,-378 144,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">liquid</text>
+</g>
+<!-- proc~snow&#45;&gt;liquid -->
+<g id="proc~~snow~~CallsGraph_edge9" class="edge">
+<title>proc~snow&#45;&gt;liquid</title>
+<path fill="none" stroke="#000000" d="M54.4,-375.06C61.97,-376.87 70.38,-378.87 78.48,-380.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-384.2 88.14,-383.11 79.23,-377.39 77.6,-384.2"/>
+</g>
+<!-- melter -->
+<g id="proc~~snow~~CallsGraph_node11" class="node">
+<title>melter</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">melter</text>
+</g>
+<!-- proc~snow&#45;&gt;melter -->
+<g id="proc~~snow~~CallsGraph_edge10" class="edge">
+<title>proc~snow&#45;&gt;melter</title>
+<path fill="none" stroke="#000000" d="M54.4,-362.46C61.97,-360.65 70.38,-358.65 78.48,-356.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-360.13 88.14,-354.41 77.6,-353.32 79.23,-360.13"/>
+</g>
+<!-- meteor -->
+<g id="proc~~snow~~CallsGraph_node12" class="node">
+<title>meteor</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">meteor</text>
+</g>
+<!-- proc~snow&#45;&gt;meteor -->
+<g id="proc~~snow~~CallsGraph_edge11" class="edge">
+<title>proc~snow&#45;&gt;meteor</title>
+<path fill="none" stroke="#000000" d="M44.97,-356.61C57.75,-347.46 75.5,-334.75 90.06,-324.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.76,-327.42 97.85,-318.75 87.69,-321.73 91.76,-327.42"/>
+</g>
+<!-- nopack -->
+<g id="proc~~snow~~CallsGraph_node13" class="node">
+<title>nopack</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">nopack</text>
+</g>
+<!-- proc~snow&#45;&gt;nopack -->
+<g id="proc~~snow~~CallsGraph_edge12" class="edge">
+<title>proc~snow&#45;&gt;nopack</title>
+<path fill="none" stroke="#000000" d="M35.55,-356.61C46.43,-339.57 67.69,-308.07 90,-284.76 90.46,-284.28 90.94,-283.79 91.42,-283.31"/>
+<polygon fill="#000000" stroke="#000000" points="93.54,-286.11 98.64,-276.82 88.86,-280.91 93.54,-286.11"/>
+</g>
+<!-- omsg -->
+<g id="proc~~snow~~CallsGraph_node14" class="node">
+<title>omsg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsg</text>
+</g>
+<!-- proc~snow&#45;&gt;omsg -->
+<g id="proc~~snow~~CallsGraph_edge13" class="edge">
+<title>proc~snow&#45;&gt;omsg</title>
+<path fill="none" stroke="#000000" d="M31.95,-356.67C40.09,-333.01 60.47,-279.7 90,-242.76 90.24,-242.46 90.48,-242.17 90.73,-241.87"/>
+<polygon fill="#000000" stroke="#000000" points="93.07,-244.48 97.71,-234.95 88.14,-239.5 93.07,-244.48"/>
+</g>
+<!-- omstd -->
+<g id="proc~~snow~~CallsGraph_node15" class="node">
+<title>omstd</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstd</text>
+</g>
+<!-- proc~snow&#45;&gt;omstd -->
+<g id="proc~~snow~~CallsGraph_edge14" class="edge">
+<title>proc~snow&#45;&gt;omstd</title>
+<path fill="none" stroke="#000000" d="M30.14,-356.73C35.78,-327.63 53.2,-252.03 90,-200.76 90.14,-200.56 90.29,-200.36 90.44,-200.16"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-202.68 97.21,-193.01 87.79,-197.87 92.87,-202.68"/>
+</g>
+<!-- omsti -->
+<g id="proc~~snow~~CallsGraph_node16" class="node">
+<title>omsti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsti</text>
+</g>
+<!-- proc~snow&#45;&gt;omsti -->
+<g id="proc~~snow~~CallsGraph_edge15" class="edge">
+<title>proc~snow&#45;&gt;omsti</title>
+<path fill="none" stroke="#000000" d="M29.04,-356.8C32.46,-322.98 45.85,-224.81 90,-158.76 90.14,-158.55 90.28,-158.35 90.42,-158.15"/>
+<polygon fill="#000000" stroke="#000000" points="92.88,-160.65 97.05,-150.91 87.72,-155.92 92.88,-160.65"/>
+</g>
+<!-- omstr -->
+<g id="proc~~snow~~CallsGraph_node17" class="node">
+<title>omstr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstr</text>
+</g>
+<!-- proc~snow&#45;&gt;omstr -->
+<g id="proc~~snow~~CallsGraph_edge16" class="edge">
+<title>proc~snow&#45;&gt;omstr</title>
+<path fill="none" stroke="#000000" d="M28.3,-356.67C29.78,-318.42 38.51,-197.74 90,-116.76 90.06,-116.66 90.13,-116.56 90.19,-116.46"/>
+<polygon fill="#000000" stroke="#000000" points="92.7,-118.9 96.69,-109.09 87.45,-114.28 92.7,-118.9"/>
+</g>
+<!-- snowev -->
+<g id="proc~~snow~~CallsGraph_node18" class="node">
+<title>snowev</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">snowev</text>
+</g>
+<!-- proc~snow&#45;&gt;snowev -->
+<g id="proc~~snow~~CallsGraph_edge17" class="edge">
+<title>proc~snow&#45;&gt;snowev</title>
+<path fill="none" stroke="#000000" d="M27.76,-356.51C27.47,-314.09 31.14,-170.84 90,-74.76 90.06,-74.66 90.13,-74.56 90.19,-74.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-76.89 96.61,-67.04 87.42,-72.31 92.71,-76.89"/>
+</g>
+<!-- warmup -->
+<g id="proc~~snow~~CallsGraph_node19" class="node">
+<title>warmup</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">warmup</text>
+</g>
+<!-- proc~snow&#45;&gt;warmup -->
+<g id="proc~~snow~~CallsGraph_edge18" class="edge">
+<title>proc~snow&#45;&gt;warmup</title>
+<path fill="none" stroke="#000000" d="M29.1,-356.64C34.13,-303.33 56.09,-89.72 90,-32.76 90.06,-32.66 90.12,-32.55 90.19,-32.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-34.88 96.55,-25.01 87.39,-30.34 92.71,-34.88"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">snow</span><span class="p">(</span><span class="n">Optyp</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_cplsn</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">airtfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">airtfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">airtmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">albedo</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ccfact</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ccfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">compct</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">covind</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">covinx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">datim</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dayfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delt60</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dewtmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dryfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dtgfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dtmpg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dull</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gmeltr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hr6fg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hrfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">icefg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iregfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ivl1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmelt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmeltm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lsno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">melev</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">melt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mgmelt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mneghs</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mostht</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mwater</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndays</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">neght</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">neghts</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nxtmon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="nb">pack</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">packf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">packi</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">packw</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">packwc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pakdif</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pakin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">paktmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pdepth</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">prain</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">precfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rainf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rainfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rdcsn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rdenpf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rdnsn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">shade</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">skyclr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snecnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snocov</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snoevp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snoffg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snopfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snotmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snowcf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snowe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snowep</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snowf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">solrad</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">solrfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">svp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tbase</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tsnow</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">vap</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">vkmfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">winmfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">winmov</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wyield</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">xlnmlt</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_base</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pad</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Simulate the accumulation and melting of snow and ice,</span>
+<span class="w">   </span><span class="c">!     and retention and release of liquid water.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Optyp</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     OPTYP  - operation type ("PERLND" or "IMPLND")</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     + + + COMMON BLOCKS- SCRTCH, VERSION SNOW2 + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tssub</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ecnt1</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rnfrz</span><span class="p">,</span><span class="w"> </span><span class="n">rnsht</span><span class="p">,</span><span class="w"> </span><span class="n">sumht</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">tssub</span><span class="o">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="o">/</span><span class="s2">"SNOW  "</span><span class="p">,</span><span class="w"> </span><span class="s2">"ATEMP "</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">compac</span><span class="p">,</span><span class="w"> </span><span class="n">cooler</span><span class="p">,</span><span class="w"> </span><span class="n">degday</span><span class="p">,</span><span class="w"> </span><span class="n">effprc</span><span class="p">,</span><span class="w"> </span><span class="n">gmelt</span><span class="p">,</span><span class="w"> </span><span class="n">hexchr</span><span class="p">,</span><span class="w"> </span><span class="n">hreqts</span><span class="p">,</span><span class="w"> </span><span class="n">icing</span><span class="p">,</span><span class="w"> </span><span class="n">liquid</span><span class="p">,</span><span class="w"> </span><span class="n">melter</span><span class="p">,</span><span class="w"> </span><span class="n">meteor</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nopack</span><span class="p">,</span><span class="w"> </span><span class="n">omsg</span><span class="p">,</span><span class="w"> </span><span class="n">omstd</span><span class="p">,</span><span class="w"> </span><span class="n">omsti</span><span class="p">,</span><span class="w"> </span><span class="n">omstr</span><span class="p">,</span><span class="w"> </span><span class="n">snowev</span><span class="p">,</span><span class="w"> </span><span class="n">warmup</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">sclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">302</span>
+<span class="w">   </span><span class="c">!     get input time series</span>
+<span class="w">   </span><span class="c">!thj      PREC= PAD(PRECFP + IVL1)</span>
+<span class="w">   </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PREC  "</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">PRecfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">Optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">PRec</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">AIrtfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       if air temperature is an input series, not from atemp</span>
+<span class="w">      </span><span class="c">!thj        AIRTMP= PAD(AIRTFP + IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AIRTMP"</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">AIrtfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">Optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">AIrtmp</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">SNopfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       dewpoint is input - required for energy balance</span>
+<span class="w">      </span><span class="c">!thj        DTMPG= PAD(DTGFP + IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"DTMPG "</span>
+<span class="w">      </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SNOPFG"</span>
+<span class="w">      </span><span class="n">flgval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">DTgfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">Optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">DTmpg</span><span class="p">)</span>
+<span class="w">   </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">DTgfp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       dewpoint is input - optional for degree-day</span>
+<span class="w">      </span><span class="n">DTmpg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">DTgfp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       dewpoint is not input - use dummy value</span>
+<span class="w">      </span><span class="n">DTmpg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">99</span><span class="mf">9.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">SNopfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       wind and solar radiation are required for energy balance</span>
+<span class="w">      </span><span class="c">!thj        WINMOV= PAD(WINMFP + IVL1)</span>
+<span class="w">      </span><span class="c">!thj        SOLRAD= PAD(SOLRFP + IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SNOPFG"</span>
+<span class="w">      </span><span class="n">flgval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"WINMOV"</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">WInmfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">Optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">WInmov</span><span class="p">)</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SOLRAD"</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">SOlrfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">Optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">SOlrad</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     estimate meteorological conditions</span>
+
+<span class="w">   </span><span class="k">CALL </span><span class="n">meteor</span><span class="p">(</span><span class="n">SNopfg</span><span class="p">,</span><span class="w"> </span><span class="n">PRec</span><span class="p">,</span><span class="w"> </span><span class="n">HRfg</span><span class="p">,</span><span class="w"> </span><span class="n">AIrtmp</span><span class="p">,</span><span class="w"> </span><span class="n">TSnow</span><span class="p">,</span><span class="w"> </span><span class="n">DTmpg</span><span class="p">,</span><span class="w"> </span><span class="n">SNowcf</span><span class="p">,</span><span class="w"> </span><span class="n">RDcsn</span><span class="p">,</span><span class="w"> </span><span class="n">DElt</span><span class="p">,</span><span class="w"> </span><span class="n">CCfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">SNotmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">DRyfg</span><span class="p">,</span><span class="w"> </span><span class="n">SKyclr</span><span class="p">,</span><span class="w"> </span><span class="n">DEwtmp</span><span class="p">,</span><span class="w"> </span><span class="n">SNoffg</span><span class="p">,</span><span class="w"> </span><span class="n">SNowf</span><span class="p">,</span><span class="w"> </span><span class="n">RAinfg</span><span class="p">,</span><span class="w"> </span><span class="n">RAinf</span><span class="p">,</span><span class="w"> </span><span class="n">RDnsn</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     do the pack simulation if a pack already exists</span>
+<span class="w">   </span><span class="c">!     or if it is snowing</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PAckf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">SNoffg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       there is a snowpack or it is snowing,</span>
+<span class="w">      </span><span class="c">!       simulate snow accumulation and melt</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="nb">abs</span><span class="p">(</span><span class="n">PAckf</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         a pack is just starting to accumulate</span>
+<span class="w">         </span><span class="c">!         initialize variables</span>
+<span class="w">         </span><span class="c">!         iregfg is set on to trigger intermittent calculations</span>
+<span class="w">         </span><span class="n">IRegfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="c">!           dull was previously undefined</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SNopfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">DUll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="c">!         iregfg governs intermittently performed calculations</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">HRfg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">IRegfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">IRegfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       start the calculations by simulating the effect of precipitation</span>
+<span class="w">      </span><span class="c">!       on the pack</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">effprc</span><span class="p">(</span><span class="n">SNopfg</span><span class="p">,</span><span class="w"> </span><span class="n">SNoffg</span><span class="p">,</span><span class="w"> </span><span class="n">SNowf</span><span class="p">,</span><span class="w"> </span><span class="n">RAinfg</span><span class="p">,</span><span class="w"> </span><span class="n">RAinf</span><span class="p">,</span><span class="w"> </span><span class="n">RDnsn</span><span class="p">,</span><span class="w"> </span><span class="n">COvind</span><span class="p">,</span><span class="w"> </span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="n">SNocov</span><span class="p">,</span><span class="w"> </span><span class="n">COvinx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">,</span><span class="w"> </span><span class="n">DUll</span><span class="p">,</span><span class="w"> </span><span class="n">PRain</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       simulate compaction of the pack</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">compac</span><span class="p">(</span><span class="n">IRegfg</span><span class="p">,</span><span class="w"> </span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">,</span><span class="w"> </span><span class="n">COmpct</span><span class="p">)</span>
+
+<span class="w">      </span><span class="n">ecnt1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SNecnt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SNopfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         estimate vapor pressures and rate of evaporation from snow</span>
+
+<span class="w">         </span><span class="k">CALL </span><span class="n">snowev</span><span class="p">(</span><span class="n">IRegfg</span><span class="p">,</span><span class="w"> </span><span class="n">SVp</span><span class="p">,</span><span class="w"> </span><span class="n">DEwtmp</span><span class="p">,</span><span class="w"> </span><span class="n">AIrtmp</span><span class="p">,</span><span class="w"> </span><span class="n">SNocov</span><span class="p">,</span><span class="w"> </span><span class="n">SNoevp</span><span class="p">,</span><span class="w"> </span><span class="n">WInmov</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">SNowep</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">,</span><span class="w"> </span><span class="n">PAcki</span><span class="p">,</span><span class="w"> </span><span class="n">ecnt1</span><span class="p">,</span><span class="w"> </span><span class="n">SNowe</span><span class="p">,</span><span class="w"> </span><span class="n">VAp</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         evaporation subsumed under other parameters</span>
+<span class="w">         </span><span class="n">SNowe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       estimate the rate of heat exchange, except for contributions</span>
+<span class="w">      </span><span class="c">!       from groundmelt and rain  - this is done intermittently</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IRegfg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">SNopfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           energy balance approach</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hexchr</span><span class="p">(</span><span class="n">CCfact</span><span class="p">,</span><span class="w"> </span><span class="n">WInmov</span><span class="p">,</span><span class="w"> </span><span class="n">VAp</span><span class="p">,</span><span class="w"> </span><span class="n">AIrtmp</span><span class="p">,</span><span class="w"> </span><span class="n">MElev</span><span class="p">,</span><span class="w"> </span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">LAt</span><span class="p">,</span><span class="w"> </span><span class="n">DUll</span><span class="p">,</span><span class="w"> </span><span class="n">SOlrad</span><span class="p">,</span><span class="w"> </span><span class="n">SHade</span><span class="p">,</span><span class="w"> </span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">SKyclr</span><span class="p">,</span><span class="w"> </span><span class="n">MOstht</span><span class="p">,</span><span class="w"> </span><span class="n">ALbedo</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           degree-day approach</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">degday</span><span class="p">(</span><span class="n">AIrtmp</span><span class="p">,</span><span class="w"> </span><span class="n">TBase</span><span class="p">,</span><span class="w"> </span><span class="n">DAyfg</span><span class="p">,</span><span class="w"> </span><span class="n">VKmfg</span><span class="p">,</span><span class="w"> </span><span class="n">KMeltm</span><span class="p">,</span><span class="w"> </span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NXtmon</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">,</span><span class="w"> </span><span class="n">KMelt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">MOstht</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+
+<span class="w">      </span><span class="c">!       find sensible heat available from rain -- done</span>
+<span class="w">      </span><span class="c">!       every interval</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">RAinf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">rnsht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">AIrtmp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">RAinf</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">14</span><span class="mf">4.0</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">rnsht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       sum the heat components calculated so far and correct for</span>
+<span class="w">      </span><span class="c">!       incomplete areal snowcover, if necessary - units are</span>
+<span class="w">      </span><span class="c">!       inches of water with equivalent latent heat/ivl -- done</span>
+<span class="w">      </span><span class="c">!       every interval</span>
+
+<span class="w">      </span><span class="n">sumht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOstht</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rnsht</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SNocov</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="n">sumht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sumht</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SNocov</span>
+
+<span class="w">      </span><span class="c">!       simulate the heating or cooling of the pack</span>
+
+<span class="w">      </span><span class="c">!       find the current temperature of the pack (paktmp)</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="nb">abs</span><span class="p">(</span><span class="n">NEghts</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">PAktmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">PAktmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">NEghts</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">0.00695</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PAckf</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       when heat transfer (sumht) is negative,</span>
+<span class="w">      </span><span class="c">!       simulate loss of heat from the pack</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">cooler</span><span class="p">(</span><span class="n">IRegfg</span><span class="p">,</span><span class="w"> </span><span class="n">AIrtmp</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">PAktmp</span><span class="p">,</span><span class="w"> </span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="n">sumht</span><span class="p">,</span><span class="w"> </span><span class="n">MNeghs</span><span class="p">,</span><span class="w"> </span><span class="n">NEght</span><span class="p">,</span><span class="w"> </span><span class="n">NEghts</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       when sumht is positive, use some or all of it and</span>
+<span class="w">      </span><span class="c">!       latent heat of rain to warm the pack towards 32 deg f</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">NEghts</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is negative heat storage in the pack,</span>
+<span class="w">         </span><span class="c">!         so it can be warmed up</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">warmup</span><span class="p">(</span><span class="n">PRain</span><span class="p">,</span><span class="w"> </span><span class="n">sumht</span><span class="p">,</span><span class="w"> </span><span class="n">NEghts</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">rnfrz</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         pack cannot be warmed up, so no rain can freeze</span>
+<span class="w">         </span><span class="n">rnfrz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       when there is still unused heat, melt some of the pack</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">melter</span><span class="p">(</span><span class="n">sumht</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">PAcki</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">,</span><span class="w"> </span><span class="n">MElt</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       handle liquid water</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">liquid</span><span class="p">(</span><span class="n">IRegfg</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">,</span><span class="w"> </span><span class="n">MWater</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">MElt</span><span class="p">,</span><span class="w"> </span><span class="n">PRain</span><span class="p">,</span><span class="w"> </span><span class="n">rnfrz</span><span class="p">,</span><span class="w"> </span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="n">PAckw</span><span class="p">,</span><span class="w"> </span><span class="n">PAckwc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">WYield</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!         simulate the effects of frozen ground</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ICefg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">icing</span><span class="p">(</span><span class="n">HR</span><span class="p">,</span><span class="w"> </span><span class="n">SNocov</span><span class="p">,</span><span class="w"> </span><span class="n">AIrtmp</span><span class="p">,</span><span class="w"> </span><span class="n">HR6fg</span><span class="p">,</span><span class="w"> </span><span class="n">XLnmlt</span><span class="p">,</span><span class="w"> </span><span class="n">WYield</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">PAcki</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       the component of ice in the pack cannot exceed the</span>
+<span class="w">      </span><span class="c">!       total frozen contents</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PAcki</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">PAckf</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         this condition should never occur.  after the code</span>
+<span class="w">         </span><span class="c">!         has shaken down, remove the test from the module</span>
+<span class="w">         </span><span class="c">!         ice content of pack exceeds total content of pack.</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstd</span><span class="p">(</span><span class="n">DAtim</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">LSno</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">PAckf</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstr</span><span class="p">(</span><span class="n">PAcki</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">SNecnt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       simulate ground melt</span>
+
+<span class="w">      </span><span class="k">CALL </span><span class="n">gmelt</span><span class="p">(</span><span class="n">IRegfg</span><span class="p">,</span><span class="w"> </span><span class="n">PAktmp</span><span class="p">,</span><span class="w"> </span><span class="n">MGmelt</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">WYield</span><span class="p">,</span><span class="w"> </span><span class="n">PAckw</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">,</span><span class="w"> </span><span class="n">PAcki</span><span class="p">,</span><span class="w"> </span><span class="n">GMeltr</span><span class="p">,</span><span class="w"> </span><span class="n">NEghts</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       final exercises</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PAckf</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.005</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         total storage in the pack</span>
+<span class="w">         </span><span class="nb">PAck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAckf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PAckw</span>
+<span class="w">         </span><span class="c">!         find relative density of the pack</span>
+<span class="w">         </span><span class="n">RDenpf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAckf</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">PDepth</span>
+
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="nb">abs</span><span class="p">(</span><span class="n">NEghts</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            </span><span class="n">PAktmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="k">            </span><span class="n">PAktmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">2.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">NEghts</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">0.00695</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PAckf</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">PAckf</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">COvinx</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            </span><span class="n">SNocov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAckf</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">COvinx</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="k">            </span><span class="n">SNocov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      ELSE</span>
+<span class="w">         </span><span class="c">!         assume pack is gone.</span>
+<span class="w">         </span><span class="n">MElt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MElt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PAckf</span>
+<span class="w">         </span><span class="n">WYield</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WYield</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PAckf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PAckw</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">nopack</span><span class="p">(</span><span class="n">SNopfg</span><span class="p">,</span><span class="w"> </span><span class="n">COvind</span><span class="p">,</span><span class="w"> </span><span class="n">HR6fg</span><span class="p">,</span><span class="w"> </span><span class="n">PAckf</span><span class="p">,</span><span class="w"> </span><span class="n">PAcki</span><span class="p">,</span><span class="w"> </span><span class="n">PAckw</span><span class="p">,</span><span class="w"> </span><span class="nb">PAck</span><span class="p">,</span><span class="w"> </span><span class="n">PDepth</span><span class="p">,</span><span class="w"> </span><span class="n">RDenpf</span><span class="p">,</span><span class="w"> </span><span class="n">COvinx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">SNocov</span><span class="p">,</span><span class="w"> </span><span class="n">DUll</span><span class="p">,</span><span class="w"> </span><span class="n">ALbedo</span><span class="p">,</span><span class="w"> </span><span class="n">XLnmlt</span><span class="p">,</span><span class="w"> </span><span class="n">MNeghs</span><span class="p">,</span><span class="w"> </span><span class="n">PAktmp</span><span class="p">,</span><span class="w"> </span><span class="n">NEghts</span><span class="p">,</span><span class="w"> </span><span class="n">PAckwc</span><span class="p">,</span><span class="w"> </span><span class="n">NEght</span><span class="p">,</span><span class="w"> </span><span class="n">GMeltr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">COmpct</span><span class="p">,</span><span class="w"> </span><span class="n">SNowep</span><span class="p">,</span><span class="w"> </span><span class="n">MOstht</span><span class="p">,</span><span class="w"> </span><span class="n">VAp</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       there is no snow or pack</span>
+<span class="w">      </span><span class="n">PRain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">SNowe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">WYield</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">MElt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     total moisture supplied to the pack</span>
+<span class="w">   </span><span class="n">PAkin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SNowf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PRain</span>
+
+<span class="w">   </span><span class="c">!     net moisture change in the pack</span>
+<span class="w">   </span><span class="n">PAkdif</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAkin</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">SNowe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">WYield</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">snow</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

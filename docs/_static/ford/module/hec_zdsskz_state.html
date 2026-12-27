@@ -1,0 +1,2991 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hec_zdsskz_state &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hec_zdsskz_state
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for modules and submodules.">8 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ZDSSKZSTATE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/zdsskzstate.f90.html'>ZDSSKZSTATE.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hec_zdsskz_state</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-nbsize">nbsize</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-knv">knv</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kunit">kunit</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kmult">kmult</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kperm">kperm</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kdss">kdss</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-knrecs">knrecs</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kfsize">kfsize</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-khsize">khsize</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-klock">klock</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kdead">kdead</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kvers">kvers</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kcreat">kcreat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-klwdat">klwdat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-klwtim">klwtim</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-ktags">ktags</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kreado">kreado</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-khash">khash</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-ktable">ktable</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbnblk">kbnblk</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbnrem">kbnrem</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbnsiz">kbnsiz</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kafbin">kafbin</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kseqno">kseqno</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kanbin">kanbin</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kfilew">kfilew</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kpnhea">kpnhea</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kpndat">kpndat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-klpfou">klpfou</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kintab">kintab</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiqual">kiqual</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kainfo">kainfo</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kdtype">kdtype</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-klpatl">klpatl</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-klpath">klpath</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbstat">kbstat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbnpat">kbnpat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbpath">kbpath</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbainf">kbainf</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbnhea">kbnhea</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbndat">kbndat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbtype">kbtype</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kblnda">kblnda</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbtag">kbtag</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbres1">kbres1</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiflag">kiflag</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kicomp">kicomp</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kmxrec">kmxrec</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbsadd">kbsadd</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kistat">kistat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kinpat">kinpat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kipath">kipath</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kipass">kipass</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kmxprt">kmxprt</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kires">kires</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiadat">kiadat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kilnda">kilnda</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kindat">kindat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitype">kitype</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiver">kiver</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiprog">kiprog</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kidate">kidate</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitime">kitime</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitag">kitag</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiaihe">kiaihe</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kinihe">kinihe</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiache">kiache</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kinche">kinche</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiauhe">kiauhe</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kinuhe">kinuhe</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kiprec">kiprec</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kpadd">kpadd</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kpjbin">kpjbin</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-key1">key1</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-key2">key2</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-key3">key3</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbhash">kbhash</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-ktagbk">ktagbk</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbins">kbins</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-khused">khused</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kbover">kbover</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kmaxph">kmaxph</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kmaxhc">kmaxhc</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-krbnpa">krbnpa</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-krbhbe">krbhbe</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-krbhen">krbhen</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-krbdbe">krbdbe</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-krbden">krbden</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-krbpat">krbpat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kwbnpa">kwbnpa</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kwbsiz">kwbsiz</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kwbhad">kwbhad</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kwbdad">kwbdad</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kwbpat">kwbpat</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kcompi">kcompi</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kcompn">kcompn</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kcomp">kcomp</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-khandl">khandl</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kfiles">kfiles</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kname~3">kname</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitsin">kitsin</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitsda">kitsda</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitsmo">kitsmo</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitsye">kitsye</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitsde">kitsde</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kitsce">kitsce</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kwlock">kwlock</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kexcl">kexcl</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-ksuser">ksuser</a>
+            <a class="list-group-item" href="../module/hec_zdsskz_state.html#variable-kfpass">kfpass</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hec_zdsskz_state~~UsedByGraph Pages: 1 -->
+<svg id="modulehec_zdsskz_stateUsedByGraph" width="327pt" height="1082pt"
+ viewBox="0.00 0.00 327.00 1082.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hec_zdsskz_state~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 1077.52)">
+<title>module~~hec_zdsskz_state~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1077.52 323.29,-1077.52 323.29,4 -4,4"/>
+<!-- module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node1" class="node">
+<title>module~hec_zdsskz_state</title>
+<polygon fill="none" stroke="black" points="96.27,-745.52 0,-745.52 0,-722 96.27,-722 96.27,-745.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-729.78" font-family="Helvetica,sans-Serif" font-size="10.50">hec_zdsskz_state</text>
+</g>
+<!-- module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node2" class="node">
+<title>module~hec_zdssbz_state</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node2"><a xlink:href="../module/hec_zdssbz_state.html" xlink:title="hec_zdssbz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="229.29,-909.52 132.27,-909.52 132.27,-886 229.29,-886 229.29,-909.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-893.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssbz_state</text>
+</a>
+</g>
+</g>
+<!-- module~hec_zdssbz_state&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge1" class="edge">
+<title>module~hec_zdssbz_state&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M151.98,-885.73C145.04,-881.91 137.97,-877.23 132.27,-871.76 96.99,-837.91 71.13,-785.95 58.27,-756.39"/>
+<polygon fill="#000000" stroke="#000000" points="61.55,-755.15 54.44,-747.29 55.1,-757.87 61.55,-755.15"/>
+</g>
+<!-- module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node3" class="node">
+<title>module~hec_zdssiz_state</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node3"><a xlink:href="../module/hec_zdssiz_state.html" xlink:title="hec_zdssiz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="227.41,-485.52 134.14,-485.52 134.14,-462 227.41,-462 227.41,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssiz_state</text>
+</a>
+</g>
+</g>
+<!-- module~hec_zdssiz_state&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge2" class="edge">
+<title>module~hec_zdssiz_state&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M162.5,-485.72C152.54,-493.35 140.42,-503.99 132.27,-515.76 88.29,-579.27 63.7,-669.15 54.02,-710.85"/>
+<polygon fill="#000000" stroke="#000000" points="50.63,-709.95 51.86,-720.47 57.46,-711.48 50.63,-709.95"/>
+</g>
+<!-- proc~zbdump -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node4" class="node">
+<title>proc~zbdump</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node4"><a xlink:href="../proc/zbdump.html" xlink:title="zbdump">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-1073.52 265.29,-1073.52 265.29,-1050 319.29,-1050 319.29,-1073.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-1057.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zbdump</text>
+</a>
+</g>
+</g>
+<!-- proc~zbdump&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge3" class="edge">
+<title>proc~zbdump&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.12,-1054.98C242.03,-1048.25 208.04,-1036.53 181.78,-1019.76"/>
+</g>
+<!-- proc~zbdump&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge35" class="edge">
+<title>proc~zbdump&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.67,-1049.51C270.62,-1046.86 267.67,-1043.91 265.29,-1040.76 240.77,-1008.38 250.22,-991.57 229.29,-956.76 221.03,-943.02 209.87,-928.99 200.44,-918.06"/>
+<polygon fill="#000000" stroke="#000000" points="203.28,-915.99 194.03,-910.82 198.03,-920.63 203.28,-915.99"/>
+</g>
+<!-- proc~zcat -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node5" class="node">
+<title>proc~zcat</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node5"><a xlink:href="../proc/zcat.html" xlink:title="zcat">
+<polygon fill="#d9534f" stroke="#d9534f" points="207.78,-989.52 153.78,-989.52 153.78,-966 207.78,-966 207.78,-989.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-973.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcat</text>
+</a>
+</g>
+</g>
+<!-- proc~zcat&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge4" class="edge">
+<title>proc~zcat&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.76,-967.7C146.03,-963.7 138.08,-958.42 132.27,-951.76 81.26,-893.27 60.04,-800.23 52.59,-757.11"/>
+<polygon fill="#000000" stroke="#000000" points="56.07,-756.69 51.01,-747.38 49.16,-757.81 56.07,-756.69"/>
+</g>
+<!-- proc~zcatfi -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node6" class="node">
+<title>proc~zcatfi</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node6"><a xlink:href="../proc/zcatfi.html" xlink:title="zcatfi">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-905.52 265.29,-905.52 265.29,-882 319.29,-882 319.29,-905.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-889.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcatfi</text>
+</a>
+</g>
+</g>
+<!-- proc~zcatfi&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge5" class="edge">
+<title>proc~zcatfi&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265,-884.12C242.99,-876.29 210.62,-865.34 181.78,-857.76"/>
+</g>
+<!-- proc~zcatfi&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge36" class="edge">
+<title>proc~zcatfi&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.06,-894.72C257.75,-894.99 249.5,-895.29 241.11,-895.59"/>
+<polygon fill="#000000" stroke="#000000" points="241.03,-892.09 231.16,-895.96 241.28,-899.09 241.03,-892.09"/>
+</g>
+<!-- proc~zcatfi&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge44" class="edge">
+<title>proc~zcatfi&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.33,-881.55C269.57,-878.97 267.06,-876.03 265.29,-872.76 189.4,-732.5 302.04,-657.67 229.29,-515.76 224.74,-506.89 217.47,-499.04 209.96,-492.59"/>
+<polygon fill="#000000" stroke="#000000" points="212.41,-490.07 202.39,-486.64 208.08,-495.57 212.41,-490.07"/>
+</g>
+<!-- proc~zcheck -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node7" class="node">
+<title>proc~zcheck</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node7"><a xlink:href="../proc/zcheck.html" xlink:title="zcheck">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-695.52 265.29,-695.52 265.29,-672 319.29,-672 319.29,-695.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-679.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcheck</text>
+</a>
+</g>
+</g>
+<!-- proc~zcheck&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge6" class="edge">
+<title>proc~zcheck&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M269.47,-671.6C247.67,-660.84 212.98,-647.46 181.78,-651.76"/>
+</g>
+<!-- proc~zcheck&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge45" class="edge">
+<title>proc~zcheck&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.98,-671.57C270.07,-668.95 267.34,-665.99 265.29,-662.76 229.23,-605.98 264.08,-573.33 229.29,-515.76 224.05,-507.09 216.44,-499.23 208.84,-492.71"/>
+<polygon fill="#000000" stroke="#000000" points="211.25,-490.16 201.25,-486.66 206.89,-495.63 211.25,-490.16"/>
+</g>
+<!-- proc~zclose -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node8" class="node">
+<title>proc~zclose</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node8"><a xlink:href="../proc/zclose.html" xlink:title="zclose">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-1031.52 265.29,-1031.52 265.29,-1008 319.29,-1008 319.29,-1031.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-1015.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zclose</text>
+</a>
+</g>
+</g>
+<!-- proc~zclose&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge7" class="edge">
+<title>proc~zclose&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.2,-1027.17C241.52,-1032.27 206.62,-1035.62 181.78,-1019.76"/>
+</g>
+<!-- proc~zclose&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge37" class="edge">
+<title>proc~zclose&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M275.18,-1007.59C271.8,-1004.81 268.34,-1001.78 265.29,-998.76 258.13,-991.68 220.9,-946.05 198.64,-918.6"/>
+<polygon fill="#000000" stroke="#000000" points="201.43,-916.49 192.42,-910.92 195.99,-920.89 201.43,-916.49"/>
+</g>
+<!-- proc~zcorec -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node9" class="node">
+<title>proc~zcorec</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node9"><a xlink:href="../proc/zcorec.html" xlink:title="zcorec">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-653.52 265.29,-653.52 265.29,-630 319.29,-630 319.29,-653.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-637.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcorec</text>
+</a>
+</g>
+</g>
+<!-- proc~zcorec&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge8" class="edge">
+<title>proc~zcorec&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.1,-643.47C242.87,-645.09 210.15,-647.85 181.78,-651.76"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.78,-651.76C135.09,-657.93 92.64,-691.49 68.83,-713.72"/>
+<polygon fill="#000000" stroke="#000000" points="66.52,-711.09 61.75,-720.56 71.38,-716.13 66.52,-711.09"/>
+</g>
+<!-- proc~zcorec&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge46" class="edge">
+<title>proc~zcorec&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.48,-629.65C270.45,-626.99 267.55,-623.99 265.29,-620.76 236.99,-580.35 256.68,-556.79 229.29,-515.76 223.67,-507.34 215.95,-499.54 208.37,-493.01"/>
+<polygon fill="#000000" stroke="#000000" points="210.82,-490.49 200.84,-486.92 206.41,-495.93 210.82,-490.49"/>
+</g>
+<!-- proc~zdelet -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node10" class="node">
+<title>proc~zdelet</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node10"><a xlink:href="../proc/zdelet.html" xlink:title="zdelet">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-611.52 265.29,-611.52 265.29,-588 319.29,-588 319.29,-611.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-595.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zdelet</text>
+</a>
+</g>
+</g>
+<!-- proc~zdelet&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge9" class="edge">
+<title>proc~zdelet&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M276.14,-587.58C272.57,-584.7 268.79,-581.63 265.29,-578.76 232.02,-551.47 221.84,-514.03 181.78,-529.76"/>
+</g>
+<!-- proc~zdelet&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge47" class="edge">
+<title>proc~zdelet&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.23,-587.51C271.06,-584.82 267.92,-581.85 265.29,-578.76 244.39,-554.2 249.64,-540.77 229.29,-515.76 222.7,-507.66 214.47,-499.79 206.72,-493.1"/>
+<polygon fill="#000000" stroke="#000000" points="209.06,-490.5 199.13,-486.81 204.59,-495.89 209.06,-490.5"/>
+</g>
+<!-- proc~zfsize -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node11" class="node">
+<title>proc~zfsize</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node11"><a xlink:href="../proc/zfsize.html" xlink:title="zfsize">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-569.52 265.29,-569.52 265.29,-546 319.29,-546 319.29,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zfsize</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge10" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M271.85,-545.62C249.59,-533.35 212.28,-517.78 181.78,-529.76"/>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge48" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M275.6,-545.72C257.55,-531.88 227.67,-508.96 206.49,-492.71"/>
+<polygon fill="#000000" stroke="#000000" points="208.71,-490 198.64,-486.69 204.45,-495.56 208.71,-490"/>
+</g>
+<!-- proc~zgetad -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node12" class="node">
+<title>proc~zgetad</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node12"><a xlink:href="../proc/zgetad.html" xlink:title="zgetad">
+<polygon fill="#d9534f" stroke="#d9534f" points="207.78,-829.52 153.78,-829.52 153.78,-806 207.78,-806 207.78,-829.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-813.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgetad</text>
+</a>
+</g>
+</g>
+<!-- proc~zgetad&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge11" class="edge">
+<title>proc~zgetad&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.59,-807.48C146.51,-804.36 138.95,-800.7 132.27,-796.76 110.62,-784.01 88.01,-766.57 71.85,-753.27"/>
+<polygon fill="#000000" stroke="#000000" points="74.21,-750.68 64.29,-746.96 69.72,-756.06 74.21,-750.68"/>
+</g>
+<!-- proc~zgetag -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node13" class="node">
+<title>proc~zgetag</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node13"><a xlink:href="../proc/zgetag.html" xlink:title="zgetag">
+<polygon fill="#d9534f" stroke="#d9534f" points="207.78,-787.52 153.78,-787.52 153.78,-764 207.78,-764 207.78,-787.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-771.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgetag</text>
+</a>
+</g>
+</g>
+<!-- proc~zgetag&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge12" class="edge">
+<title>proc~zgetag&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.34,-767.26C137.45,-762.15 116.73,-755.49 97.95,-749.45"/>
+<polygon fill="#000000" stroke="#000000" points="99.2,-746.18 88.61,-746.45 97.06,-752.84 99.2,-746.18"/>
+</g>
+<!-- proc~zgetci -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node14" class="node">
+<title>proc~zgetci</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node14"><a xlink:href="../proc/zgetci.html" xlink:title="zgetci">
+<polygon fill="#d9534f" stroke="#d9534f" points="207.78,-745.52 153.78,-745.52 153.78,-722 207.78,-722 207.78,-745.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-729.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgetci</text>
+</a>
+</g>
+</g>
+<!-- proc~zgetci&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge13" class="edge">
+<title>proc~zgetci&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.34,-733.76C140.26,-733.76 123.91,-733.76 108.07,-733.76"/>
+<polygon fill="#000000" stroke="#000000" points="108.19,-730.26 98.19,-733.76 108.19,-737.26 108.19,-730.26"/>
+</g>
+<!-- proc~zgetrw -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node15" class="node">
+<title>proc~zgetrw</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node15"><a xlink:href="../proc/zgetrw.html" xlink:title="zgetrw">
+<polygon fill="#d9534f" stroke="#d9534f" points="207.78,-703.52 153.78,-703.52 153.78,-680 207.78,-680 207.78,-703.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-687.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgetrw</text>
+</a>
+</g>
+</g>
+<!-- proc~zgetrw&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge14" class="edge">
+<title>proc~zgetrw&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.34,-700.26C137.45,-705.37 116.73,-712.03 97.95,-718.07"/>
+<polygon fill="#000000" stroke="#000000" points="97.06,-714.68 88.61,-721.07 99.2,-721.34 97.06,-714.68"/>
+</g>
+<!-- proc~zgtrec -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node16" class="node">
+<title>proc~zgtrec</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node16"><a xlink:href="../proc/zgtrec.html" xlink:title="zgtrec">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-989.52 265.29,-989.52 265.29,-966 319.29,-966 319.29,-989.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-973.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgtrec</text>
+</a>
+</g>
+</g>
+<!-- proc~zgtrec&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge15" class="edge">
+<title>proc~zgtrec&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M271.24,-989.8C244.03,-1005.4 197.05,-1029.51 181.78,-1019.76"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.78,-1019.76C160.32,-1007.34 147.65,-1015.97 132.27,-998.76 68.44,-927.33 53.61,-807.18 50.17,-756.94"/>
+<polygon fill="#000000" stroke="#000000" points="53.68,-757.03 49.61,-747.25 46.7,-757.44 53.68,-757.03"/>
+</g>
+<!-- proc~zgtrec&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge38" class="edge">
+<title>proc~zgtrec&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.66,-965.61C256.79,-952.55 228.16,-931.64 207.4,-916.48"/>
+<polygon fill="#000000" stroke="#000000" points="209.57,-913.73 199.43,-910.66 205.44,-919.38 209.57,-913.73"/>
+</g>
+<!-- proc~zinit -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node17" class="node">
+<title>proc~zinit</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node17"><a xlink:href="../proc/zinit.html" xlink:title="zinit">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-863.52 265.29,-863.52 265.29,-840 319.29,-840 319.29,-863.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-847.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zinit</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge16" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.17,-857.65C242.69,-861.67 209.59,-865.07 181.78,-857.76"/>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge39" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.06,-862.78C251.92,-868.3 235.75,-875.09 221.16,-881.22"/>
+<polygon fill="#000000" stroke="#000000" points="220.14,-877.85 212.27,-884.95 222.85,-884.31 220.14,-877.85"/>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge49" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.37,-839.53C269.6,-836.95 267.08,-834.01 265.29,-830.76 197.41,-707.27 294.4,-640.73 229.29,-515.76 224.68,-506.92 217.39,-499.08 209.89,-492.63"/>
+<polygon fill="#000000" stroke="#000000" points="212.34,-490.11 202.32,-486.67 208.01,-495.61 212.34,-490.11"/>
+</g>
+<!-- proc~zinqir -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node18" class="node">
+<title>proc~zinqir</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node18"><a xlink:href="../proc/zinqir.html" xlink:title="zinqir">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-527.52 265.29,-527.52 265.29,-504 319.29,-504 319.29,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zinqir</text>
+</a>
+</g>
+</g>
+<!-- proc~zinqir&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge17" class="edge">
+<title>proc~zinqir&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.18,-515.54C242.42,-516.17 208.9,-519.11 181.78,-529.76"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.78,-529.76C158.61,-538.07 148.68,-533.02 132.27,-548.76 84.8,-594.28 62.34,-671.86 53.67,-710.49"/>
+<polygon fill="#000000" stroke="#000000" points="50.28,-709.58 51.64,-720.09 57.13,-711.03 50.28,-709.58"/>
+</g>
+<!-- proc~zinqir&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge50" class="edge">
+<title>proc~zinqir&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.06,-505.7C252.88,-501.03 238.08,-495.35 224.36,-490.09"/>
+<polygon fill="#000000" stroke="#000000" points="225.66,-486.84 215.07,-486.53 223.15,-493.38 225.66,-486.84"/>
+</g>
+<!-- proc~zirbeg -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node19" class="node">
+<title>proc~zirbeg</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node19"><a xlink:href="../proc/zirbeg.html" xlink:title="zirbeg">
+<polygon fill="#d9534f" stroke="#d9534f" points="207.78,-623.52 153.78,-623.52 153.78,-600 207.78,-600 207.78,-623.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-607.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zirbeg</text>
+</a>
+</g>
+</g>
+<!-- proc~zirbeg&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge18" class="edge">
+<title>proc~zirbeg&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.57,-623.94C146.34,-627.87 138.71,-632.56 132.27,-637.76 104.99,-659.77 79.53,-691.47 64.15,-712.33"/>
+<polygon fill="#000000" stroke="#000000" points="61.35,-710.23 58.33,-720.39 67.03,-714.33 61.35,-710.23"/>
+</g>
+<!-- proc~zmultu -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node20" class="node">
+<title>proc~zmultu</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node20"><a xlink:href="../proc/zmultu.html" xlink:title="zmultu">
+<polygon fill="#d9534f" stroke="#d9534f" points="207.78,-581.52 153.78,-581.52 153.78,-558 207.78,-558 207.78,-581.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.78" y="-565.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zmultu</text>
+</a>
+</g>
+</g>
+<!-- proc~zmultu&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge19" class="edge">
+<title>proc~zmultu&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.39,-577.97C145.98,-581.14 138.32,-585.35 132.27,-590.76 94.33,-624.73 69.06,-680.26 57.11,-711.18"/>
+<polygon fill="#000000" stroke="#000000" points="53.92,-709.71 53.71,-720.31 60.48,-712.15 53.92,-709.71"/>
+</g>
+<!-- proc~znwbin -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node21" class="node">
+<title>proc~znwbin</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node21"><a xlink:href="../proc/znwbin.html" xlink:title="znwbin">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-821.52 265.29,-821.52 265.29,-798 319.29,-798 319.29,-821.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-805.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">znwbin</text>
+</a>
+</g>
+</g>
+<!-- proc~znwbin&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge20" class="edge">
+<title>proc~znwbin&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M271.52,-821.99C245.1,-837.7 199.55,-862.43 181.78,-857.76"/>
+</g>
+<!-- proc~znwbin&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge40" class="edge">
+<title>proc~znwbin&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M275.25,-822C271.87,-824.78 268.39,-827.79 265.29,-830.76 247.79,-847.55 248.21,-856.6 229.29,-871.76 225.76,-874.59 221.88,-877.27 217.9,-879.77"/>
+<polygon fill="#000000" stroke="#000000" points="216.16,-876.73 209.27,-884.79 219.68,-882.78 216.16,-876.73"/>
+</g>
+<!-- proc~znwbin&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge51" class="edge">
+<title>proc~znwbin&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.42,-797.51C269.64,-794.93 267.11,-792 265.29,-788.76 205.41,-682.02 286.78,-623.8 229.29,-515.76 224.61,-506.96 217.29,-499.13 209.79,-492.68"/>
+<polygon fill="#000000" stroke="#000000" points="212.26,-490.17 202.24,-486.72 207.92,-495.66 212.26,-490.17"/>
+</g>
+<!-- proc~znwrit -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node22" class="node">
+<title>proc~znwrit</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node22"><a xlink:href="../proc/znwrit.html" xlink:title="znwrit">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-443.52 265.29,-443.52 265.29,-420 319.29,-420 319.29,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">znwrit</text>
+</a>
+</g>
+</g>
+<!-- proc~znwrit&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge21" class="edge">
+<title>proc~znwrit&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.09,-419.63C270.93,-416.93 267.83,-413.93 265.29,-410.76 213.1,-345.73 242.99,-186.13 181.78,-242.76"/>
+</g>
+<!-- proc~znwrit&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge52" class="edge">
+<title>proc~znwrit&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.06,-441.82C252.88,-446.49 238.08,-452.17 224.36,-457.43"/>
+<polygon fill="#000000" stroke="#000000" points="223.15,-454.14 215.07,-460.99 225.66,-460.68 223.15,-454.14"/>
+</g>
+<!-- proc~zopen -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node23" class="node">
+<title>proc~zopen</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node23"><a xlink:href="../proc/zopen.html" xlink:title="zopen">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-779.52 265.29,-779.52 265.29,-756 319.29,-756 319.29,-779.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-763.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zopen</text>
+</a>
+</g>
+</g>
+<!-- proc~zopen&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge22" class="edge">
+<title>proc~zopen&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.75,-780.01C271.47,-782.74 268.16,-785.73 265.29,-788.76 232.2,-823.73 228.34,-870 181.78,-857.76"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.78,-857.76C157.79,-851.98 150.5,-852.36 132.27,-838.76 101.56,-815.86 75.94,-778.94 61.58,-755.54"/>
+<polygon fill="#000000" stroke="#000000" points="64.7,-753.93 56.58,-747.13 58.69,-757.51 64.7,-753.93"/>
+</g>
+<!-- proc~zopen&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge41" class="edge">
+<title>proc~zopen&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.95,-779.79C270.81,-782.49 267.75,-785.53 265.29,-788.76 240.95,-820.76 256.39,-842.06 229.29,-871.76 226.68,-874.63 223.67,-877.24 220.47,-879.62"/>
+<polygon fill="#000000" stroke="#000000" points="218.86,-876.49 212.35,-884.85 222.65,-882.37 218.86,-876.49"/>
+</g>
+<!-- proc~zopen&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge53" class="edge">
+<title>proc~zopen&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.74,-755.71C269.86,-753.08 267.2,-750.08 265.29,-746.76 213.39,-656.74 279.17,-606.91 229.29,-515.76 224.5,-507.01 217.16,-499.2 209.66,-492.75"/>
+<polygon fill="#000000" stroke="#000000" points="212.14,-490.25 202.13,-486.78 207.79,-495.73 212.14,-490.25"/>
+</g>
+<!-- proc~zowrit -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node24" class="node">
+<title>proc~zowrit</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node24"><a xlink:href="../proc/zowrit.html" xlink:title="zowrit">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-737.52 265.29,-737.52 265.29,-714 319.29,-714 319.29,-737.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-721.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zowrit</text>
+</a>
+</g>
+</g>
+<!-- proc~zowrit&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge23" class="edge">
+<title>proc~zowrit&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M275.73,-713.52C272.25,-710.69 268.61,-707.66 265.29,-704.76 232.19,-675.84 225.33,-645.75 181.78,-651.76"/>
+</g>
+<!-- proc~zowrit&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge42" class="edge">
+<title>proc~zowrit&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.08,-738.02C270.16,-740.63 267.41,-743.57 265.29,-746.76 233.32,-794.93 265.43,-826.63 229.29,-871.76 227.13,-874.46 224.6,-876.92 221.87,-879.16"/>
+<polygon fill="#000000" stroke="#000000" points="220.09,-876.14 213.84,-884.69 224.06,-881.9 220.09,-876.14"/>
+</g>
+<!-- proc~zowrit&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge54" class="edge">
+<title>proc~zowrit&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.84,-713.66C269.94,-711.03 267.26,-708.05 265.29,-704.76 221.34,-631.41 271.6,-590.07 229.29,-515.76 224.36,-507.1 216.97,-499.31 209.48,-492.85"/>
+<polygon fill="#000000" stroke="#000000" points="211.97,-490.36 201.97,-486.87 207.61,-495.84 211.97,-490.36"/>
+</g>
+<!-- proc~zptrec -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node25" class="node">
+<title>proc~zptrec</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node25"><a xlink:href="../proc/zptrec.html" xlink:title="zptrec">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-947.52 265.29,-947.52 265.29,-924 319.29,-924 319.29,-947.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-931.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zptrec</text>
+</a>
+</g>
+</g>
+<!-- proc~zptrec&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge24" class="edge">
+<title>proc~zptrec&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M264.83,-940.38C230.79,-944.78 171.38,-947.12 132.27,-918.76 78.4,-879.69 58.76,-797.47 52.17,-757.11"/>
+<polygon fill="#000000" stroke="#000000" points="55.64,-756.68 50.71,-747.31 48.72,-757.71 55.64,-756.68"/>
+</g>
+<!-- proc~zptrec&#45;&gt;module~hec_zdssbz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge43" class="edge">
+<title>proc~zptrec&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.06,-926.66C253.79,-922.75 240.28,-918.06 227.46,-913.61"/>
+<polygon fill="#000000" stroke="#000000" points="228.93,-910.42 218.34,-910.45 226.64,-917.03 228.93,-910.42"/>
+</g>
+<!-- proc~zrdbuf -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node26" class="node">
+<title>proc~zrdbuf</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node26"><a xlink:href="../proc/zrdbuf.html" xlink:title="zrdbuf">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-401.52 265.29,-401.52 265.29,-378 319.29,-378 319.29,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zrdbuf</text>
+</a>
+</g>
+</g>
+<!-- proc~zrdbuf&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge25" class="edge">
+<title>proc~zrdbuf&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.66,-377.6C271.39,-374.86 268.1,-371.85 265.29,-368.76 220.07,-319.07 231.1,-197.14 181.78,-242.76"/>
+</g>
+<!-- proc~zrdbuf&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge55" class="edge">
+<title>proc~zrdbuf&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M275.6,-401.8C257.55,-415.64 227.67,-438.56 206.49,-454.81"/>
+<polygon fill="#000000" stroke="#000000" points="204.45,-451.96 198.64,-460.83 208.71,-457.52 204.45,-451.96"/>
+</g>
+<!-- proc~zrdinf -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node27" class="node">
+<title>proc~zrdinf</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node27"><a xlink:href="../proc/zrdinf.html" xlink:title="zrdinf">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-359.52 265.29,-359.52 265.29,-336 319.29,-336 319.29,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zrdinf</text>
+</a>
+</g>
+</g>
+<!-- proc~zrdinf&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge26" class="edge">
+<title>proc~zrdinf&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M275.66,-335.59C272.19,-332.76 268.56,-329.71 265.29,-326.76 226.2,-291.5 220.42,-207.01 181.78,-242.76"/>
+</g>
+<!-- proc~zrdinf&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge56" class="edge">
+<title>proc~zrdinf&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M275.14,-359.89C271.76,-362.67 268.31,-365.71 265.29,-368.76 238.68,-395.57 212.27,-430.55 196.49,-452.59"/>
+<polygon fill="#000000" stroke="#000000" points="193.82,-450.31 190.9,-460.49 199.53,-454.35 193.82,-450.31"/>
+</g>
+<!-- proc~zreadx -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node28" class="node">
+<title>proc~zreadx</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node28"><a xlink:href="../proc/zreadx.html" xlink:title="zreadx">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-317.52 265.29,-317.52 265.29,-294 319.29,-294 319.29,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zreadx</text>
+</a>
+</g>
+</g>
+<!-- proc~zreadx&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge27" class="edge">
+<title>proc~zreadx&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.28,-293.63C245.45,-273.41 189.39,-235.72 181.78,-242.76"/>
+</g>
+<!-- proc~zreadx&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge57" class="edge">
+<title>proc~zreadx&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.22,-318.01C271.05,-320.69 267.92,-323.66 265.29,-326.76 231.77,-366.24 204.78,-421.14 191.25,-451.44"/>
+<polygon fill="#000000" stroke="#000000" points="188.14,-449.81 187.34,-460.38 194.55,-452.62 188.14,-449.81"/>
+</g>
+<!-- proc~zrrtsb -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node29" class="node">
+<title>proc~zrrtsb</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node29"><a xlink:href="../proc/zrrtsb.html" xlink:title="zrrtsb">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-275.52 265.29,-275.52 265.29,-252 319.29,-252 319.29,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zrrtsb</text>
+</a>
+</g>
+</g>
+<!-- proc~zrrtsb&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge28" class="edge">
+<title>proc~zrrtsb&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.39,-251.64C248.21,-237.81 206.51,-219.89 181.78,-242.76"/>
+</g>
+<!-- proc~zrrtsb&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge58" class="edge">
+<title>proc~zrrtsb&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.97,-275.8C270.82,-278.5 267.76,-281.54 265.29,-284.76 224.74,-337.69 199.05,-413.4 188.02,-450.9"/>
+<polygon fill="#000000" stroke="#000000" points="184.74,-449.63 185.36,-460.2 191.47,-451.55 184.74,-449.63"/>
+</g>
+<!-- proc~zrrtsx -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node30" class="node">
+<title>proc~zrrtsx</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node30"><a xlink:href="../proc/zrrtsx.html" xlink:title="zrrtsx">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-233.52 265.29,-233.52 265.29,-210 319.29,-210 319.29,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zrrtsx</text>
+</a>
+</g>
+</g>
+<!-- proc~zrrtsx&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge29" class="edge">
+<title>proc~zrrtsx&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M264.83,-219.49C240.22,-218.9 204.09,-222.12 181.78,-242.76"/>
+</g>
+<!-- proc~zrrtsx&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge59" class="edge">
+<title>proc~zrrtsx&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.52,-233.9C270.49,-236.56 267.58,-239.55 265.29,-242.76 217.66,-309.6 194.45,-406.5 185.86,-450.48"/>
+<polygon fill="#000000" stroke="#000000" points="182.45,-449.69 184.05,-460.16 189.33,-450.97 182.45,-449.69"/>
+</g>
+<!-- proc~zsrtsx -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node31" class="node">
+<title>proc~zsrtsx</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node31"><a xlink:href="../proc/zsrtsx.html" xlink:title="zsrtsx">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-191.52 265.29,-191.52 265.29,-168 319.29,-168 319.29,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zsrtsx</text>
+</a>
+</g>
+</g>
+<!-- proc~zsrtsx&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge30" class="edge">
+<title>proc~zsrtsx&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M264.8,-190.87C241.17,-201.68 206.57,-219.82 181.78,-242.76"/>
+</g>
+<!-- proc~zsrtsx&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge61" class="edge">
+<title>proc~zsrtsx&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.39,-191.81C270.37,-194.48 267.5,-197.49 265.29,-200.76 210.54,-281.8 190.58,-400.11 184.3,-450.08"/>
+<polygon fill="#000000" stroke="#000000" points="180.83,-449.67 183.14,-460.01 187.78,-450.48 180.83,-449.67"/>
+</g>
+<!-- proc~ztagfi -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node32" class="node">
+<title>proc~ztagfi</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node32"><a xlink:href="../proc/ztagfi.html" xlink:title="ztagfi">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-149.52 265.29,-149.52 265.29,-126 319.29,-126 319.29,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ztagfi</text>
+</a>
+</g>
+</g>
+<!-- proc~ztagfi&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge31" class="edge">
+<title>proc~ztagfi&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M275.66,-149.93C272.19,-152.76 268.56,-155.81 265.29,-158.76 226.2,-194.02 220.42,-207.01 181.78,-242.76"/>
+</g>
+<!-- proc~ztagfi&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge62" class="edge">
+<title>proc~ztagfi&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.03,-149.98C270.11,-152.59 267.37,-155.55 265.29,-158.76 249.03,-183.84 202.7,-382.2 187.03,-450.64"/>
+<polygon fill="#000000" stroke="#000000" points="183.63,-449.83 184.81,-460.36 190.45,-451.39 183.63,-449.83"/>
+</g>
+<!-- proc~zudall -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node33" class="node">
+<title>proc~zudall</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node33"><a xlink:href="../proc/zudall.html" xlink:title="zudall">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-107.52 265.29,-107.52 265.29,-84 319.29,-84 319.29,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-91.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zudall</text>
+</a>
+</g>
+</g>
+<!-- proc~zudall&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge32" class="edge">
+<title>proc~zudall&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.66,-107.92C271.39,-110.66 268.1,-113.67 265.29,-116.76 220.07,-166.45 231.1,-197.14 181.78,-242.76"/>
+</g>
+<!-- proc~zudall&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge63" class="edge">
+<title>proc~zudall&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.95,-107.93C270.04,-110.55 267.33,-113.52 265.29,-116.76 256.17,-131.28 203.24,-374.27 186.71,-450.84"/>
+<polygon fill="#000000" stroke="#000000" points="183.39,-449.65 184.7,-460.16 190.23,-451.13 183.39,-449.65"/>
+</g>
+<!-- proc~zuprts -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node34" class="node">
+<title>proc~zuprts</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node34"><a xlink:href="../proc/zuprts.html" xlink:title="zuprts">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-65.52 265.29,-65.52 265.29,-42 319.29,-42 319.29,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zuprts</text>
+</a>
+</g>
+</g>
+<!-- proc~zuprts&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge33" class="edge">
+<title>proc~zuprts&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M274.09,-65.89C270.93,-68.59 267.83,-71.59 265.29,-74.76 213.1,-139.79 242.99,-186.13 181.78,-242.76"/>
+</g>
+<!-- proc~zuprts&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge64" class="edge">
+<title>proc~zuprts&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.86,-65.88C269.96,-68.5 267.27,-71.48 265.29,-74.76 222.66,-145.34 246.11,-176.04 229.29,-256.76 214.57,-327.43 195.97,-410.78 187.04,-450.47"/>
+<polygon fill="#000000" stroke="#000000" points="183.66,-449.54 184.88,-460.07 190.49,-451.08 183.66,-449.54"/>
+</g>
+<!-- proc~zwritx -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node35" class="node">
+<title>proc~zwritx</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node35"><a xlink:href="../proc/zwritx.html" xlink:title="zwritx">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-23.52 265.29,-23.52 265.29,0 319.29,0 319.29,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zwritx</text>
+</a>
+</g>
+</g>
+<!-- proc~zwritx&#45;&gt;module~hec_zdsskz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge34" class="edge">
+<title>proc~zwritx&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M273.61,-23.96C270.56,-26.61 267.63,-29.58 265.29,-32.76 205.71,-113.63 255.51,-174.55 181.78,-242.76"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.78,-242.76C108.81,-308.42 63.59,-621.67 52.06,-710.33"/>
+<polygon fill="#000000" stroke="#000000" points="48.59,-709.86 50.79,-720.23 55.53,-710.75 48.59,-709.86"/>
+</g>
+<!-- proc~zwritx&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge65" class="edge">
+<title>proc~zwritx&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M272.76,-23.82C269.87,-26.45 267.21,-29.45 265.29,-32.76 214.72,-119.99 248.08,-157.69 229.29,-256.76 215.84,-327.69 196.66,-410.91 187.32,-450.53"/>
+<polygon fill="#000000" stroke="#000000" points="183.95,-449.56 185.05,-460.1 190.76,-451.18 183.95,-449.56"/>
+</g>
+<!-- proc~zset -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_node36" class="node">
+<title>proc~zset</title>
+<g id="a_module~~hec_zdsskz_state~~UsedByGraph_node36"><a xlink:href="../proc/zset.html" xlink:title="zset">
+<polygon fill="#d9534f" stroke="#d9534f" points="319.29,-485.52 265.29,-485.52 265.29,-462 319.29,-462 319.29,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zset</text>
+</a>
+</g>
+</g>
+<!-- proc~zset&#45;&gt;module~hec_zdssiz_state -->
+<g id="module~~hec_zdsskz_state~~UsedByGraph_edge60" class="edge">
+<title>proc~zset&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M265.06,-473.76C257.23,-473.76 248.32,-473.76 239.31,-473.76"/>
+<polygon fill="#000000" stroke="#000000" points="239.43,-470.26 229.43,-473.76 239.43,-477.26 239.43,-470.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nbsize"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>nbsize</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-knv"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>knv</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kunit"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kunit</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kmult"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kmult</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kperm"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kperm</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kdss"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kdss</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-knrecs"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>knrecs</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kfsize"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kfsize</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-khsize"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>khsize</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-klock"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>klock</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kdead"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kdead</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kvers"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kvers</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kcreat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kcreat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-klwdat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>klwdat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-klwtim"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>klwtim</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ktags"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ktags</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kreado"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kreado</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-khash"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>khash</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ktable"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ktable</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbnblk"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbnblk</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbnrem"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbnrem</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbnsiz"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbnsiz</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kafbin"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kafbin</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kseqno"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kseqno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kanbin"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kanbin</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kfilew"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kfilew</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kpnhea"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kpnhea</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kpndat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kpndat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-klpfou"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>klpfou</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kintab"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kintab</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiqual"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiqual</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kainfo"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kainfo</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kdtype"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kdtype</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-klpatl"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>klpatl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-klpath"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>klpath</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbstat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbstat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbnpat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbnpat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbpath"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbpath</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbainf"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbainf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbnhea"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbnhea</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbndat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbndat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbtype"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbtype</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kblnda"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kblnda</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbtag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbtag</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbres1"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbres1</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiflag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiflag</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kicomp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kicomp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kmxrec"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kmxrec</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbsadd"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbsadd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kistat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kistat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kinpat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kinpat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kipath"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kipath</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kipass"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kipass</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kmxprt"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kmxprt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kires"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kires</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiadat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiadat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kilnda"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kilnda</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kindat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kindat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitype"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitype</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiver"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiver</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiprog"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiprog</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kidate"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kidate</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitime"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitime</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitag</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiaihe"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiaihe</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kinihe"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kinihe</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiache"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiache</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kinche"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kinche</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiauhe"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiauhe</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kinuhe"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kinuhe</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kiprec"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kiprec</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kpadd"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kpadd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kpjbin"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kpjbin</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-key1"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>key1</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-key2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>key2</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-key3"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>key3</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbhash"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbhash</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ktagbk"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ktagbk</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbins"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbins</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-khused"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>khused</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kbover"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kbover</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kmaxph"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kmaxph</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kmaxhc"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kmaxhc</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-krbnpa"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>krbnpa</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-krbhbe"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>krbhbe</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-krbhen"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>krbhen</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-krbdbe"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>krbdbe</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-krbden"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>krbden</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-krbpat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>krbpat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kwbnpa"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kwbnpa</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kwbsiz"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kwbsiz</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kwbhad"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kwbhad</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kwbdad"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kwbdad</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kwbpat"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kwbpat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kcompi"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kcompi</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kcompn"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kcompn</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kcomp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kcomp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-khandl"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>khandl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kfiles"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kfiles</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kname~3"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kname</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitsin"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitsin</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitsda"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitsda</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitsmo"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitsmo</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitsye"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitsye</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitsde"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitsde</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kitsce"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kitsce</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kwlock"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kwlock</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kexcl"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kexcl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ksuser"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ksuser</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kfpass"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>kfpass</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

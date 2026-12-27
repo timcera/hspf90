@@ -1,0 +1,1125 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hspfbat &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hspfbat      <small>Program</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title="11.3% of total for programs.">101 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HSPFBAT.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hspfbat.f90.html'>HSPFBAT.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hspfbat</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../program/hspfbat.html#variable-messfl~15">messfl</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-acc~3">acc</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-stat~3">stat</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-cline~6">cline</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-fname~7">fname</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-versn~3">versn</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-comma">comma</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-space">space</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-files">files</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-filnam~10">filnam</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-hmsnam">hmsnam</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-frmt">frmt</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-i~444">i</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-i0~70">i0</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-i1~101">i1</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-icomma">icomma</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-iopt~7">iopt</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-ispace">ispace</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-messu~16">messu</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-rcl~4">rcl</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-retcod~58">retcod</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-sclu~96">sclu</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-sgrp~113">sgrp</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-slen">slen</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-usrfl">usrfl</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-lenstr~43">lenstr</a>
+            <a class="list-group-item" href="../program/hspfbat.html#variable-strfnd~21">strfnd</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../program/hspfbat.html#src">hspfbat</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: program~~hspfbat~~CallsGraph Pages: 1 -->
+<svg id="programhspfbatCallsGraph" width="197pt" height="578pt"
+ viewBox="0.00 0.00 197.00 578.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="program~~hspfbat~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 573.52)">
+<title>program~~hspfbat~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-573.52 192.52,-573.52 192.52,4 -4,4"/>
+<!-- program~hspfbat -->
+<g id="program~~hspfbat~~CallsGraph_node1" class="node">
+<title>program~hspfbat</title>
+<polygon fill="none" stroke="black" points="54,-296.52 0,-296.52 0,-273 54,-273 54,-296.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-280.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspfbat</text>
+</g>
+<!-- dssclo -->
+<g id="program~~hspfbat~~CallsGraph_node2" class="node">
+<title>dssclo</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-569.52 112.26,-569.52 112.26,-546 166.26,-546 166.26,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dssclo</text>
+</g>
+<!-- program~hspfbat&#45;&gt;dssclo -->
+<g id="program~~hspfbat~~CallsGraph_edge1" class="edge">
+<title>program~hspfbat&#45;&gt;dssclo</title>
+<path fill="none" stroke="#000000" d="M27.44,-296.93C26.27,-336.48 27.83,-463.07 90,-536.76 93.27,-540.64 97.39,-543.82 101.84,-546.43"/>
+<polygon fill="#000000" stroke="#000000" points="100.01,-549.43 110.53,-550.61 103.04,-543.12 100.01,-549.43"/>
+</g>
+<!-- filblk -->
+<g id="program~~hspfbat~~CallsGraph_node3" class="node">
+<title>filblk</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-527.52 112.26,-527.52 112.26,-504 166.26,-504 166.26,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">filblk</text>
+</g>
+<!-- program~hspfbat&#45;&gt;filblk -->
+<g id="program~~hspfbat~~CallsGraph_edge2" class="edge">
+<title>program~hspfbat&#45;&gt;filblk</title>
+<path fill="none" stroke="#000000" d="M28.17,-296.87C29.28,-331.95 37.14,-434.94 90,-494.76 93.23,-498.42 97.22,-501.47 101.5,-504"/>
+<polygon fill="#000000" stroke="#000000" points="99.94,-507.13 110.46,-508.35 103,-500.83 99.94,-507.13"/>
+</g>
+<!-- filopn -->
+<g id="program~~hspfbat~~CallsGraph_node4" class="node">
+<title>filopn</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-485.52 112.26,-485.52 112.26,-462 166.26,-462 166.26,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">filopn</text>
+</g>
+<!-- program~hspfbat&#45;&gt;filopn -->
+<g id="program~~hspfbat~~CallsGraph_edge3" class="edge">
+<title>program~hspfbat&#45;&gt;filopn</title>
+<path fill="none" stroke="#000000" d="M29.19,-296.59C32.8,-326.57 46.23,-406.43 90,-452.76 93.32,-456.27 97.32,-459.23 101.59,-461.71"/>
+<polygon fill="#000000" stroke="#000000" points="99.94,-464.8 110.47,-466.02 103,-458.5 99.94,-464.8"/>
+</g>
+<!-- get_hspf_msg_file -->
+<g id="program~~hspfbat~~CallsGraph_node5" class="node">
+<title>get_hspf_msg_file</title>
+<polygon fill="#777777" stroke="#777777" points="188.52,-443.52 90,-443.52 90,-420 188.52,-420 188.52,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_hspf_msg_file</text>
+</g>
+<!-- program~hspfbat&#45;&gt;get_hspf_msg_file -->
+<g id="program~~hspfbat~~CallsGraph_edge4" class="edge">
+<title>program~hspfbat&#45;&gt;get_hspf_msg_file</title>
+<path fill="none" stroke="#000000" d="M30.92,-296.84C37.45,-321.44 55.43,-377.77 90,-410.76 90.89,-411.61 91.82,-412.43 92.79,-413.22"/>
+<polygon fill="#000000" stroke="#000000" points="90.69,-416.03 100.95,-418.69 94.59,-410.21 90.69,-416.03"/>
+</g>
+<!-- hdmesc -->
+<g id="program~~hspfbat~~CallsGraph_node6" class="node">
+<title>hdmesc</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-401.52 112.26,-401.52 112.26,-378 166.26,-378 166.26,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hdmesc</text>
+</g>
+<!-- program~hspfbat&#45;&gt;hdmesc -->
+<g id="program~~hspfbat~~CallsGraph_edge5" class="edge">
+<title>program~hspfbat&#45;&gt;hdmesc</title>
+<path fill="none" stroke="#000000" d="M34.24,-296.9C43.97,-314.79 64.34,-348.32 90,-368.76 93.52,-371.56 97.47,-374.06 101.55,-376.28"/>
+<polygon fill="#000000" stroke="#000000" points="99.92,-379.37 110.45,-380.53 102.94,-373.06 99.92,-379.37"/>
+</g>
+<!-- hdmesi -->
+<g id="program~~hspfbat~~CallsGraph_node7" class="node">
+<title>hdmesi</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-359.52 112.26,-359.52 112.26,-336 166.26,-336 166.26,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hdmesi</text>
+</g>
+<!-- program~hspfbat&#45;&gt;hdmesi -->
+<g id="program~~hspfbat~~CallsGraph_edge6" class="edge">
+<title>program~hspfbat&#45;&gt;hdmesi</title>
+<path fill="none" stroke="#000000" d="M44.05,-296.85C56.27,-305.74 73.71,-317.8 90,-326.76 93.66,-328.77 97.55,-330.73 101.47,-332.6"/>
+<polygon fill="#000000" stroke="#000000" points="99.86,-335.71 110.41,-336.66 102.75,-329.34 99.86,-335.71"/>
+</g>
+<!-- hdmest -->
+<g id="program~~hspfbat~~CallsGraph_node8" class="node">
+<title>hdmest</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-317.52 112.26,-317.52 112.26,-294 166.26,-294 166.26,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hdmest</text>
+</g>
+<!-- program~hspfbat&#45;&gt;hdmest -->
+<g id="program~~hspfbat~~CallsGraph_edge7" class="edge">
+<title>program~hspfbat&#45;&gt;hdmest</title>
+<path fill="none" stroke="#000000" d="M54.41,-289.79C68.32,-292.44 85.62,-295.73 100.88,-298.64"/>
+<polygon fill="#000000" stroke="#000000" points="100.1,-302.06 110.58,-300.49 101.41,-295.18 100.1,-302.06"/>
+</g>
+<!-- hspf -->
+<g id="program~~hspfbat~~CallsGraph_node9" class="node">
+<title>hspf</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-275.52 112.26,-275.52 112.26,-252 166.26,-252 166.26,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf</text>
+</g>
+<!-- program~hspfbat&#45;&gt;hspf -->
+<g id="program~~hspfbat~~CallsGraph_edge8" class="edge">
+<title>program~hspfbat&#45;&gt;hspf</title>
+<path fill="none" stroke="#000000" d="M54.41,-279.73C68.32,-277.08 85.62,-273.79 100.88,-270.88"/>
+<polygon fill="#000000" stroke="#000000" points="101.41,-274.34 110.58,-269.03 100.1,-267.46 101.41,-274.34"/>
+</g>
+<!-- scclal -->
+<g id="program~~hspfbat~~CallsGraph_node10" class="node">
+<title>scclal</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-233.52 112.26,-233.52 112.26,-210 166.26,-210 166.26,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">scclal</text>
+</g>
+<!-- program~hspfbat&#45;&gt;scclal -->
+<g id="program~~hspfbat~~CallsGraph_edge9" class="edge">
+<title>program~hspfbat&#45;&gt;scclal</title>
+<path fill="none" stroke="#000000" d="M44.05,-272.67C56.27,-263.78 73.71,-251.72 90,-242.76 93.66,-240.75 97.55,-238.79 101.47,-236.92"/>
+<polygon fill="#000000" stroke="#000000" points="102.75,-240.18 110.41,-232.86 99.86,-233.81 102.75,-240.18"/>
+</g>
+<!-- uciinp -->
+<g id="program~~hspfbat~~CallsGraph_node11" class="node">
+<title>uciinp</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-191.52 112.26,-191.52 112.26,-168 166.26,-168 166.26,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">uciinp</text>
+</g>
+<!-- program~hspfbat&#45;&gt;uciinp -->
+<g id="program~~hspfbat~~CallsGraph_edge10" class="edge">
+<title>program~hspfbat&#45;&gt;uciinp</title>
+<path fill="none" stroke="#000000" d="M34.24,-272.62C43.97,-254.73 64.34,-221.2 90,-200.76 93.52,-197.96 97.47,-195.46 101.55,-193.24"/>
+<polygon fill="#000000" stroke="#000000" points="102.94,-196.46 110.45,-188.99 99.92,-190.15 102.94,-196.46"/>
+</g>
+<!-- wdbfin -->
+<g id="program~~hspfbat~~CallsGraph_node12" class="node">
+<title>wdbfin</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-149.52 112.26,-149.52 112.26,-126 166.26,-126 166.26,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbfin</text>
+</g>
+<!-- program~hspfbat&#45;&gt;wdbfin -->
+<g id="program~~hspfbat~~CallsGraph_edge11" class="edge">
+<title>program~hspfbat&#45;&gt;wdbfin</title>
+<path fill="none" stroke="#000000" d="M30.92,-272.68C37.45,-248.08 55.43,-191.75 90,-158.76 93.46,-155.46 97.52,-152.63 101.79,-150.22"/>
+<polygon fill="#000000" stroke="#000000" points="103.1,-153.47 110.59,-145.98 100.06,-147.17 103.1,-153.47"/>
+</g>
+<!-- wdbopn -->
+<g id="program~~hspfbat~~CallsGraph_node13" class="node">
+<title>wdbopn</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-107.52 112.26,-107.52 112.26,-84 166.26,-84 166.26,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbopn</text>
+</g>
+<!-- program~hspfbat&#45;&gt;wdbopn -->
+<g id="program~~hspfbat~~CallsGraph_edge12" class="edge">
+<title>program~hspfbat&#45;&gt;wdbopn</title>
+<path fill="none" stroke="#000000" d="M29.19,-272.93C32.8,-242.95 46.23,-163.09 90,-116.76 93.32,-113.25 97.32,-110.29 101.59,-107.81"/>
+<polygon fill="#000000" stroke="#000000" points="103,-111.02 110.47,-103.5 99.94,-104.72 103,-111.02"/>
+</g>
+<!-- xgtarg -->
+<g id="program~~hspfbat~~CallsGraph_node14" class="node">
+<title>xgtarg</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-65.52 112.26,-65.52 112.26,-42 166.26,-42 166.26,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">xgtarg</text>
+</g>
+<!-- program~hspfbat&#45;&gt;xgtarg -->
+<g id="program~~hspfbat~~CallsGraph_edge13" class="edge">
+<title>program~hspfbat&#45;&gt;xgtarg</title>
+<path fill="none" stroke="#000000" d="M28.17,-272.65C29.28,-237.57 37.14,-134.58 90,-74.76 93.23,-71.1 97.22,-68.05 101.5,-65.52"/>
+<polygon fill="#000000" stroke="#000000" points="103,-68.69 110.46,-61.17 99.94,-62.39 103,-68.69"/>
+</g>
+<!-- zipi -->
+<g id="program~~hspfbat~~CallsGraph_node15" class="node">
+<title>zipi</title>
+<polygon fill="#777777" stroke="#777777" points="166.26,-23.52 112.26,-23.52 112.26,0 166.26,0 166.26,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="139.26" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zipi</text>
+</g>
+<!-- program~hspfbat&#45;&gt;zipi -->
+<g id="program~~hspfbat~~CallsGraph_edge14" class="edge">
+<title>program~hspfbat&#45;&gt;zipi</title>
+<path fill="none" stroke="#000000" d="M27.44,-272.59C26.27,-233.04 27.83,-106.45 90,-32.76 93.27,-28.88 97.39,-25.7 101.84,-23.09"/>
+<polygon fill="#000000" stroke="#000000" points="103.04,-26.4 110.53,-18.91 100.01,-20.09 103.04,-26.4"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<br>
+
+    <section>
+    <h2>Variables</h2>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messfl~15"></span>
+              integer,
+            </td>
+            <td>
+parameter
+            </td>
+            <td>::</td>
+            <td><strong>messfl</strong></td>
+<td> =</td>
+                <td>9</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-acc~3"></span>
+              character(len=12)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>acc</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-stat~3"></span>
+              character(len=12)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>stat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cline~6"></span>
+              character(len=64)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>cline</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fname~7"></span>
+              character(len=64)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>fname</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-versn~3"></span>
+              character(len=64)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>versn</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-comma"></span>
+              character(len=1)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>comma</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-space"></span>
+              character(len=1)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>space</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-files"></span>
+              integer,
+            </td>
+            <td>
+              DIMENSION(15)
+            </td>
+            <td>::</td>
+            <td><strong>files</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-filnam~10"></span>
+              character(len=256)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>filnam</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-hmsnam"></span>
+              character(len=256)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>hmsnam</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-frmt"></span>
+              character(len=30)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>frmt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-i~444"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>i</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-i0~70"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>i0</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-i1~101"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>i1</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-icomma"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>icomma</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iopt~7"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>iopt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ispace"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ispace</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messu~16"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>messu</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rcl~4"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>rcl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-retcod~58"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>retcod</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sclu~96"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>sclu</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sgrp~113"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>sgrp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-slen"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>slen</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-usrfl"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>usrfl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lenstr~43"></span>
+              integer,
+            </td>
+            <td>
+              EXTERNAL
+            </td>
+            <td>::</td>
+            <td><strong>lenstr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-strfnd~21"></span>
+              integer,
+            </td>
+            <td>
+              EXTERNAL
+            </td>
+            <td>::</td>
+            <td><strong>strfnd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    </section>
+    <br>
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2 id="src">Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">PROGRAM </span><span class="n">hspfbat</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!  Batch HSPF, file management and system dependent stuff here,</span>
+<span class="w">   </span><span class="c">!  then call generic code shared with interactive</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + PARAMETERS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'PMESFL.INC'</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">acc</span><span class="p">,</span><span class="w"> </span><span class="nb">stat</span>
+<span class="nb">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cline</span><span class="p">,</span><span class="w"> </span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">versn</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">comma</span><span class="p">,</span><span class="w"> </span><span class="n">space</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">files</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">256</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">filnam</span><span class="p">,</span><span class="w"> </span><span class="n">hmsnam</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">frmt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">icomma</span><span class="p">,</span><span class="w"> </span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">ispace</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">rcl</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">slen</span><span class="p">,</span><span class="w"> </span><span class="n">usrfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lenstr</span><span class="p">,</span><span class="w"> </span><span class="n">strfnd</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">dssclo</span><span class="p">,</span><span class="w"> </span><span class="n">filblk</span><span class="p">,</span><span class="w"> </span><span class="n">filopn</span><span class="p">,</span><span class="w"> </span><span class="n">get_hspf_msg_file</span><span class="p">,</span><span class="w"> </span><span class="n">hdmesc</span><span class="p">,</span><span class="w"> </span><span class="n">hdmesi</span><span class="p">,</span><span class="w"> </span><span class="n">hdmest</span><span class="p">,</span><span class="w"> </span><span class="n">hspf</span><span class="p">,</span><span class="w"> </span><span class="n">scclal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uciinp</span><span class="p">,</span><span class="w"> </span><span class="n">wdbfin</span><span class="p">,</span><span class="w"> </span><span class="n">wdbopn</span><span class="p">,</span><span class="w"> </span><span class="n">xgtarg</span><span class="p">,</span><span class="w"> </span><span class="n">zipi</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+<span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'VERSN.INC'</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  version info and unix what info</span>
+
+<span class="w">   </span><span class="k">OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="s2">"error.fil"</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  initialize wdm file common block</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wdbfin</span>
+
+<span class="w">   </span><span class="c">!  get command line - this is a system-specific routine</span>
+<span class="w">   </span><span class="n">cline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hspfuci.inp"</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">xgtarg</span><span class="p">(</span><span class="n">cline</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  parse command line to get input filename - must be first argument</span>
+<span class="w">   </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+<span class="w">   </span><span class="n">i1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">comma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">","</span>
+<span class="w">   </span><span class="n">space</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+<span class="w">   </span><span class="n">slen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lenstr</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">cline</span><span class="p">)</span>
+<span class="w">   </span><span class="n">icomma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strfnd</span><span class="p">(</span><span class="n">slen</span><span class="p">,</span><span class="w"> </span><span class="n">cline</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">comma</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">ispace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strfnd</span><span class="p">(</span><span class="n">slen</span><span class="p">,</span><span class="w"> </span><span class="n">cline</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">space</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">icomma</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">icomma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slen</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ispace</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">ispace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slen</span>
+<span class="w">   </span><span class="n">slen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">icomma</span><span class="p">,</span><span class="w"> </span><span class="n">ispace</span><span class="p">)</span>
+<span class="w">   </span><span class="n">filnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">slen</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  open message file</span>
+<span class="w">   </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">get_hspf_msg_file</span><span class="p">(</span><span class="n">hmsnam</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wdbopn</span><span class="p">(</span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">hmsnam</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!     problem with opening message file, prompt for other file name</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"Problem:"</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="s2">" with "</span><span class="p">,</span><span class="w"> </span><span class="n">hmsnam</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"NAME OF WDM MESSAGE FILE: "</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">fname</span>
+
+<span class="w">      </span><span class="c">!  + + + INPUT FORMATS + + +</span>
+<span class="w">      </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a64</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">wdbopn</span><span class="p">(</span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">fname</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!     do opening message</span>
+<span class="w">      </span><span class="c">!     clear screen</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">scclal</span>
+<span class="w">      </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">sclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">201</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hdmesc</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">filnam</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!     open input file</span>
+<span class="w">      </span><span class="n">usrfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">      </span><span class="n">acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SEQUENTIAL"</span>
+<span class="w">      </span><span class="n">frmt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"FORMATTED"</span>
+<span class="w">      </span><span class="n">rcl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="nb">stat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"OLD"</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">filopn</span><span class="p">(</span><span class="n">acc</span><span class="p">,</span><span class="w"> </span><span class="n">frmt</span><span class="p">,</span><span class="w"> </span><span class="n">rcl</span><span class="p">,</span><span class="w"> </span><span class="nb">stat</span><span class="p">,</span><span class="w"> </span><span class="n">usrfl</span><span class="p">,</span><span class="w"> </span><span class="n">filnam</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        input file opened, process files block in input file</span>
+<span class="w">         </span><span class="c">!        initialize files to closed</span>
+<span class="w">         </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span>
+<span class="w">         </span><span class="n">i0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">zipi</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">files</span><span class="p">)</span>
+<span class="w">         </span><span class="n">files</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MESSFL</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">filblk</span><span class="p">(</span><span class="n">usrfl</span><span class="p">,</span><span class="w"> </span><span class="n">files</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!        back to beginning of input file</span>
+<span class="w">         </span><span class="k">REWIND</span><span class="p">(</span><span class="n">usrfl</span><span class="p">)</span>
+
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           file block processed without error - beginning message</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">scclal</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">51</span>
+<span class="w">            </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hdmest</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!           read users uci file</span>
+<span class="w">            </span><span class="n">messu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">files</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">uciinp</span><span class="p">(</span><span class="n">usrfl</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!           close users input file</span>
+<span class="w">            </span><span class="k">CLOSE</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">usrfl</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!           proceed to run model</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hspf</span><span class="p">(</span><span class="n">files</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!           simulation complete</span>
+<span class="w">            </span><span class="c">!           clear screen</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">scclal</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">52</span>
+<span class="w">               </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">hdmest</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!              runfg=0 in global block - must stop</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">53</span>
+<span class="w">               </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">hdmest</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!              errors in input file -  must stop</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">54</span>
+<span class="w">               </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">hdmest</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!              no run keyword found in input file</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">55</span>
+<span class="w">               </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">hdmest</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         ELSE</span>
+<span class="w">            </span><span class="c">!           error in files block</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">56</span>
+<span class="w">            </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hdmesi</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      ELSE</span>
+<span class="w">         </span><span class="c">!        error opening uci file</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">57</span>
+<span class="w">         </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hdmesi</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">MESSFL</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!     close any dss files</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">dssclo</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">END PROGRAM </span><span class="n">hspfbat</span>
+</pre></div>
+
+    </section>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

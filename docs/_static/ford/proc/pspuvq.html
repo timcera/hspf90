@@ -1,0 +1,1065 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>pspuvq &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>pspuvq
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">197 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/SPECACT.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/specact.f90.html'>SPECACT.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">pspuvq</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/pspuvq.html#src">pspuvq</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine pspuvq(Ucibuf, Messu, Outlev, Msgfl, Sclu, Locdir, Delt, Maxopn, Opntab, Nopns, Spout, Optyl1, Ecount, Runwid)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_special_quantity_state.html'>hspf_special_quantity_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~pspuvq~~UsesGraph Pages: 1 -->
+<svg id="procpspuvqUsesGraph" width="242pt" height="32pt"
+ viewBox="0.00 0.00 242.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~pspuvq~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>proc~~pspuvq~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 237.52,-27.52 237.52,4 -4,4"/>
+<!-- proc~pspuvq -->
+<g id="proc~~pspuvq~~UsesGraph_node1" class="node">
+<title>proc~pspuvq</title>
+<polygon fill="none" stroke="black" points="233.52,-23.52 179.52,-23.52 179.52,0 233.52,0 233.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="206.52" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">pspuvq</text>
+</g>
+<!-- module~hspf_special_quantity_state -->
+<g id="proc~~pspuvq~~UsesGraph_node2" class="node">
+<title>module~hspf_special_quantity_state</title>
+<g id="a_proc~~pspuvq~~UsesGraph_node2"><a xlink:href="../module/hspf_special_quantity_state.html" xlink:title="hspf_special_quantity_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="143.52,-23.52 0,-23.52 0,0 143.52,0 143.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="71.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_special_quantity_state</text>
+</a>
+</g>
+</g>
+<!-- proc~pspuvq&#45;&gt;module~hspf_special_quantity_state -->
+<g id="proc~~pspuvq~~UsesGraph_edge1" class="edge">
+<title>proc~pspuvq&#45;&gt;module~hspf_special_quantity_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.29,-11.76C172.09,-11.76 163.89,-11.76 155.29,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="155.34,-8.26 145.34,-11.76 155.34,-15.26 155.34,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ucibuf~3"></span>
+              character(len=80),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ucibuf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messu~69"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Messu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-outlev~27"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Outlev</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-msgfl~61"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Msgfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sclu~57"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sclu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-locdir~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Locdir</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delt~35"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Delt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-maxopn~8"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Maxopn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-opntab~10"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(20, Maxopn)
+            </td>
+            <td>::</td>
+            <td><strong>Opntab</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nopns~6"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nopns</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-spout~6"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Spout</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-optyl1"></span>
+              character(len=1),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(60)
+            </td>
+            <td>::</td>
+            <td><strong>Optyl1</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ecount~27"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ecount</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-runwid~7"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Runwid</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~pspuvq~~CallsGraph Pages: 1 -->
+<svg id="procpspuvqCallsGraph" width="152pt" height="242pt"
+ viewBox="0.00 0.00 152.00 242.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~pspuvq~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 237.52)">
+<title>proc~~pspuvq~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-237.52 148,-237.52 148,4 -4,4"/>
+<!-- proc~pspuvq -->
+<g id="proc~~pspuvq~~CallsGraph_node1" class="node">
+<title>proc~pspuvq</title>
+<polygon fill="none" stroke="black" points="54,-128.52 0,-128.52 0,-105 54,-105 54,-128.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-112.79" font-family="Helvetica,sans-Serif" font-size="10.50">pspuvq</text>
+</g>
+<!-- 2 -->
+<g id="proc~~pspuvq~~CallsGraph_node2" class="node">
+<title>2</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">2</text>
+</g>
+<!-- proc~pspuvq&#45;&gt;2 -->
+<g id="proc~~pspuvq~~CallsGraph_edge1" class="edge">
+<title>proc~pspuvq&#45;&gt;2</title>
+<path fill="none" stroke="#000000" d="M35.55,-128.91C46.43,-145.95 67.69,-177.45 90,-200.76 90.46,-201.24 90.94,-201.73 91.42,-202.21"/>
+<polygon fill="#000000" stroke="#000000" points="88.86,-204.61 98.64,-208.7 93.54,-199.41 88.86,-204.61"/>
+</g>
+<!-- cktcod -->
+<g id="proc~~pspuvq~~CallsGraph_node3" class="node">
+<title>cktcod</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">cktcod</text>
+</g>
+<!-- proc~pspuvq&#45;&gt;cktcod -->
+<g id="proc~~pspuvq~~CallsGraph_edge2" class="edge">
+<title>proc~pspuvq&#45;&gt;cktcod</title>
+<path fill="none" stroke="#000000" d="M44.97,-128.91C57.75,-138.06 75.5,-150.77 90.06,-161.19"/>
+<polygon fill="#000000" stroke="#000000" points="87.69,-163.79 97.85,-166.77 91.76,-158.1 87.69,-163.79"/>
+</g>
+<!-- mkaddr -->
+<g id="proc~~pspuvq~~CallsGraph_node4" class="node">
+<title>mkaddr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">mkaddr</text>
+</g>
+<!-- proc~pspuvq&#45;&gt;mkaddr -->
+<g id="proc~~pspuvq~~CallsGraph_edge3" class="edge">
+<title>proc~pspuvq&#45;&gt;mkaddr</title>
+<path fill="none" stroke="#000000" d="M54.4,-123.06C61.97,-124.87 70.38,-126.87 78.48,-128.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-132.2 88.14,-131.11 79.23,-125.39 77.6,-132.2"/>
+</g>
+<!-- omsg -->
+<g id="proc~~pspuvq~~CallsGraph_node5" class="node">
+<title>omsg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsg</text>
+</g>
+<!-- proc~pspuvq&#45;&gt;omsg -->
+<g id="proc~~pspuvq~~CallsGraph_edge4" class="edge">
+<title>proc~pspuvq&#45;&gt;omsg</title>
+<path fill="none" stroke="#000000" d="M54.4,-110.46C61.97,-108.65 70.38,-106.65 78.48,-104.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-108.13 88.14,-102.41 77.6,-101.32 79.23,-108.13"/>
+</g>
+<!-- omstc -->
+<g id="proc~~pspuvq~~CallsGraph_node6" class="node">
+<title>omstc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstc</text>
+</g>
+<!-- proc~pspuvq&#45;&gt;omstc -->
+<g id="proc~~pspuvq~~CallsGraph_edge5" class="edge">
+<title>proc~pspuvq&#45;&gt;omstc</title>
+<path fill="none" stroke="#000000" d="M44.97,-104.61C57.75,-95.46 75.5,-82.75 90.06,-72.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.76,-75.42 97.85,-66.75 87.69,-69.73 91.76,-75.42"/>
+</g>
+<!-- omsti -->
+<g id="proc~~pspuvq~~CallsGraph_node7" class="node">
+<title>omsti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsti</text>
+</g>
+<!-- proc~pspuvq&#45;&gt;omsti -->
+<g id="proc~~pspuvq~~CallsGraph_edge6" class="edge">
+<title>proc~pspuvq&#45;&gt;omsti</title>
+<path fill="none" stroke="#000000" d="M35.55,-104.61C46.43,-87.57 67.69,-56.07 90,-32.76 90.46,-32.28 90.94,-31.79 91.42,-31.31"/>
+<polygon fill="#000000" stroke="#000000" points="93.54,-34.11 98.64,-24.82 88.86,-28.91 93.54,-34.11"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">pspuvq</span><span class="p">(</span><span class="n">Ucibuf</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Outlev</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Locdir</span><span class="p">,</span><span class="w"> </span><span class="n">Delt</span><span class="p">,</span><span class="w"> </span><span class="n">Maxopn</span><span class="p">,</span><span class="w"> </span><span class="n">Opntab</span><span class="p">,</span><span class="w"> </span><span class="n">Nopns</span><span class="p">,</span><span class="w"> </span><span class="n">Spout</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Optyl1</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Runwid</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_special_quantity_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mxspvq</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nvqd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqopn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqopx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqsub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqadd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqtyp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqlag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqagg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqafg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqmul</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqbnm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uvqnm1</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     read and process user-defined variable quantity from ucifl</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ucibuf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Messu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Outlev</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Msgfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sclu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Locdir</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Delt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Maxopn</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="n">Maxopn</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Opntab</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nopns</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Spout</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Optyl1</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ecount</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Runwid</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     UCIBUF - buffer containing current record from uci file</span>
+<span class="w">   </span><span class="c">!     MESSU  - unit number to write messages on</span>
+<span class="w">   </span><span class="c">!     OUTLEV - output level</span>
+<span class="w">   </span><span class="c">!     MSGFL  - unit number for file containing error messages</span>
+<span class="w">   </span><span class="c">!     SCLU   - cluster in file containing error text</span>
+<span class="w">   </span><span class="c">!     LOCDIR - specs method(s) available for spec. actions input</span>
+<span class="w">   </span><span class="c">!              0 - variable name required;</span>
+<span class="w">   </span><span class="c">!              1 - either variable name or address required;</span>
+<span class="w">   </span><span class="c">!              2 - address required</span>
+<span class="w">   </span><span class="c">!     DELT   - simulation interval in minutes</span>
+<span class="w">   </span><span class="c">!     MAXOPN - maximum number of operations</span>
+<span class="w">   </span><span class="c">!     OPNTAB - information on operations</span>
+<span class="w">   </span><span class="c">!     NOPNS  - number of operations</span>
+<span class="w">   </span><span class="c">!     SPOUT  - runtime Special Action output level</span>
+<span class="w">   </span><span class="c">!     OPTYL1 - operation type name library</span>
+<span class="w">   </span><span class="c">!     ECOUNT - error count</span>
+<span class="w">   </span><span class="c">!     RUNWID - maximum run span width allowed by user-defined variable</span>
+<span class="w">   </span><span class="c">!              quantities - 0 if no restrictions</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     user defined variable quantity definitions</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">i60</span><span class="p">,</span><span class="w"> </span><span class="n">i80</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tcmin</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">errflg</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">imax</span><span class="p">,</span><span class="w"> </span><span class="n">imin</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">sdelt</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">tcode</span><span class="p">,</span><span class="w"> </span><span class="n">topx</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">caddr</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">copty1</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">coptyp</span><span class="p">,</span><span class="w"> </span><span class="n">obuff</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctcode</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctran</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ebuf1</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ebuff</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tstep</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">coptyp</span><span class="p">,</span><span class="w"> </span><span class="n">copty1</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="p">(</span><span class="n">obuff</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span><span class="w"> </span><span class="p">(</span><span class="n">ebuff</span><span class="p">,</span><span class="w"> </span><span class="n">ebuf1</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chkstr</span><span class="p">,</span><span class="w"> </span><span class="n">opnno</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">i60</span><span class="p">,</span><span class="w"> </span><span class="n">i80</span><span class="o">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">tcmin</span><span class="o">/</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">1440</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">cktcod</span><span class="p">,</span><span class="w"> </span><span class="n">mkaddr</span><span class="p">,</span><span class="w"> </span><span class="n">omsg</span><span class="p">,</span><span class="w"> </span><span class="n">omstc</span><span class="p">,</span><span class="w"> </span><span class="n">omsti</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">bgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">102</span>
+
+<span class="w">   </span><span class="n">NVqd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NVqd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">NVqd</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">MXSPVQ</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       error - too many uvquans</span>
+<span class="w">      </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">MXSPVQ</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">77</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       read line</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="n">Ucibuf</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">coptyp</span><span class="p">,</span><span class="w"> </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">caddr</span><span class="p">,</span><span class="w"> </span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">UVqmul</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">ctcode</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">ctcode</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">ctran</span>
+
+<span class="w">      </span><span class="c">!     + + + INPUT FORMATS + + +</span>
+<span class="w">      </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">9</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a15</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="n">f10</span><span class="p">.</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a4</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">      </span><span class="c">!         error - read format</span>
+<span class="w">      </span><span class="mi">50</span><span class="w"> </span><span class="n">ebuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ucibuf</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">ebuf1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">      </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="mi">100</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         echo initial read</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">coptyp</span><span class="p">,</span><span class="w"> </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">caddr</span><span class="p">,</span><span class="w"> </span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">UVqmul</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">ctcode</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">ctcode</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">ctran</span>
+
+<span class="w">         </span><span class="c">!     + + + OUTPUT FORMATS + + +</span>
+<span class="w">         </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"  UVQUAN :"</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="s2">": COPTYP :"</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="s2">": OPTNO "</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="s2">" CADDR :"</span><span class="p">,</span><span class="w"> </span><span class="n">a15</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="s2">": UVQTYP"</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="s2">" UVQMUL "</span><span class="p">,</span><span class="w"> </span><span class="n">g10</span><span class="p">.</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s2">" LAGCOD :"</span><span class="p">,</span><span class="w"> </span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="s2">": LAGSTP "</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="s2">"  AGGCOD :"</span><span class="p">,</span><span class="w"> </span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="s2">": AGGSTP "</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="s2">" TRNCOD :"</span><span class="p">,</span><span class="w"> </span><span class="n">a4</span><span class="p">,</span><span class="w"> </span><span class="s2">":"</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">((</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">NVqd</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       check name for uniqueness</span>
+<span class="w">      </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NVqd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">obuff</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">      </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chkstr</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">,</span><span class="w"> </span><span class="n">UVqnm1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         error - repeated name</span>
+<span class="w">         </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">obuff</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">61</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       check operation type and store in integer version</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">coptyp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"GLOBAL"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         special case for global workspace variable</span>
+<span class="w">         </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         check for legal operation type</span>
+<span class="w">         </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chkstr</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">i60</span><span class="p">,</span><span class="w"> </span><span class="n">copty1</span><span class="p">,</span><span class="w"> </span><span class="n">Optyl1</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           error - invalid operation type</span>
+<span class="w">            </span><span class="n">obuff</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">copty1</span><span class="p">)</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">62</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">            </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="w">      </span><span class="c">!         echo operation type</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"  operation type"</span><span class="p">,</span><span class="w"> </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       check opid and find its row in operation table</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         workspace - no operation</span>
+<span class="w">         </span><span class="n">UVqopx</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         see if base operation is active</span>
+<span class="w">         </span><span class="n">topx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opnno</span><span class="p">(</span><span class="n">coptyp</span><span class="p">,</span><span class="w"> </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">Maxopn</span><span class="p">,</span><span class="w"> </span><span class="n">Opntab</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">Nopns</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">topx</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           error - base variable not available</span>
+<span class="w">            </span><span class="n">obuff</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">copty1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">))</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">63</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">            </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">UVqopx</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           store row number</span>
+<span class="w">            </span><span class="n">UVqopx</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">topx</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="w">      </span><span class="c">!         echo operation index</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"  operation index"</span><span class="p">,</span><span class="w"> </span><span class="n">UVqopx</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       get address of base variable</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">mkaddr</span><span class="p">(</span><span class="n">Locdir</span><span class="p">,</span><span class="w"> </span><span class="n">caddr</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">errflg</span><span class="p">,</span><span class="w"> </span><span class="n">UVqbnm</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">UVqsub</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqadd</span><span class="p">(</span><span class="n">NVqd</span><span class="p">))</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         echo base variable info</span>
+<span class="w">         </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">UVqbnm</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">UVqsub</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">UVqadd</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">         </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">"  UVQBNM,UVQSUB,ADDR: "</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">I3</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       check type code</span>
+<span class="w">      </span><span class="c">!         default to real</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="n">imin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">      </span><span class="n">imax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">imin</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">imax</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         error - bad type code</span>
+<span class="w">         </span><span class="n">obuff</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">))</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">imin</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">imax</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">         </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="w">      </span><span class="c">!         echo type</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"  type"</span><span class="p">,</span><span class="w"> </span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       check multiplier</span>
+<span class="w">      </span><span class="c">!         default to one</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">UVqmul</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">UVqmul</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">      </span><span class="c">!         echo multiplier</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"  multiplier"</span><span class="p">,</span><span class="w"> </span><span class="n">UVqmul</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       check lag and aggregate intervals</span>
+
+<span class="w">      </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">         </span><span class="c">!         check tcode</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">cktcod</span><span class="p">(</span><span class="n">ctcode</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">errflg</span><span class="p">,</span><span class="w"> </span><span class="n">tcode</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tcode</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           error - tcode cannot be months or years</span>
+<span class="w">            </span><span class="n">obuff</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">ctcode</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">65</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">            </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">tcode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">            </span><span class="c">!           check tstep</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">tstep</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             tstep out of range</span>
+<span class="w">            </span><span class="n">obuff</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">tstep</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<span class="w">            </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">66</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">            </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">tstep</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!             calculate intervals</span>
+<span class="w">            </span><span class="n">sdelt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tstep</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">tcmin</span><span class="p">(</span><span class="n">tcode</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Delt</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               lag defaults to zero</span>
+<span class="w">               </span><span class="n">UVqlag</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sdelt</span>
+<span class="w">               </span><span class="c">!                 echo lag interval</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"  lag intervals"</span><span class="p">,</span><span class="w"> </span><span class="n">UVqlag</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!               aggregation defaults to one</span>
+<span class="w">               </span><span class="n">UVqagg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">sdelt</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">)</span>
+<span class="w">               </span><span class="c">!                 echo aggregate interval</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"  ag intervals"</span><span class="p">,</span><span class="w"> </span><span class="n">UVqagg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="k">      END DO</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       check aggregation transormation function</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">ctran</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"SUM "</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">ctran</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"    "</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         sum over intervals - default</span>
+<span class="w">         </span><span class="n">UVqafg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">((</span><span class="n">ctran</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"AVER"</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         average over intervals - real or dp only</span>
+<span class="w">         </span><span class="n">UVqafg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ctran</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"MAX "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         maximum over intervals</span>
+<span class="w">         </span><span class="n">UVqafg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ctran</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"MIN "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         minimum over intervals</span>
+<span class="w">         </span><span class="n">UVqafg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         error - invalid aggregation code</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">ctran</span><span class="p">)</span>
+<span class="w">         </span><span class="n">obuff</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">obuf1</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">67</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">         </span><span class="n">errflg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="w">      </span><span class="c">!         echo aggregation function code</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Spout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"  aggregation code"</span><span class="p">,</span><span class="w"> </span><span class="n">UVqafg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">errflg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       condition was legal</span>
+
+<span class="w">      </span><span class="c">!         run width must be determined in pspips</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Runwid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">Runwid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+
+<span class="w">      </span><span class="c">!       echo definition</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Outlev</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         echo to message unit</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">NVqd</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           echo header lines</span>
+<span class="w">            </span><span class="k">WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span>
+<span class="w">            </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" USER-DEFINED VARIABLE QUANTITIES"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">"  NAME OPTYP"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="s2">" OPTNO OPNO      ADDR TYP  MULTIPLY LAGIVL AGGIVL "</span><span class="p">,</span><span class="w"> </span><span class="s2">"AGGCD"</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         WRITE</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99005</span><span class="p">)</span><span class="w"> </span><span class="n">UVqnam</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqopn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqopx</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">UVqadd</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqtyp</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqmul</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqlag</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="n">UVqagg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">UVqafg</span><span class="p">(</span><span class="n">NVqd</span><span class="p">)</span>
+<span class="w">         </span><span class="mi">99005</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">I6</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="n">i10</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">g10</span><span class="p">.</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">I7</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       ignore condition</span>
+<span class="w">      </span><span class="n">NVqd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NVqd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">pspuvq</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

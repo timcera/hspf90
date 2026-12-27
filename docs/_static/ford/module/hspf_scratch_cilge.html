@@ -1,0 +1,577 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hspf_scratch_cilge &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hspf_scratch_cilge
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for modules and submodules.">6 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/SCRATCH_CILGE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/scratch_cilge.f90.html'>SCRATCH_CILGE.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hspf_scratch_cilge</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <em>None</em>
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='hspf_scratch_cilge_storage.html'>hspf_scratch_cilge_storage</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_scratch_cilge~~UsesGraph Pages: 1 -->
+<svg id="modulehspf_scratch_cilgeUsesGraph" width="446pt" height="74pt"
+ viewBox="0.00 0.00 446.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_scratch_cilge~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>module~~hspf_scratch_cilge~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 442.06,-69.52 442.06,4 -4,4"/>
+<!-- module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsesGraph_node1" class="node">
+<title>module~hspf_scratch_cilge</title>
+<polygon fill="none" stroke="black" points="438.06,-44.52 338.04,-44.52 338.04,-21 438.06,-21 438.06,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="388.05" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_scratch_cilge</text>
+</g>
+<!-- module~hspf_scratch_cilge_storage -->
+<g id="module~~hspf_scratch_cilge~~UsesGraph_node2" class="node">
+<title>module~hspf_scratch_cilge_storage</title>
+<g id="a_module~~hspf_scratch_cilge~~UsesGraph_node2"><a xlink:href="../module/hspf_scratch_cilge_storage.html" xlink:title="hspf_scratch_cilge_storage">
+<polygon fill="#337ab7" stroke="#337ab7" points="302.04,-44.52 160.02,-44.52 160.02,-21 302.04,-21 302.04,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="231.03" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cilge_storage</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cilge&#45;&gt;module~hspf_scratch_cilge_storage -->
+<g id="module~~hspf_scratch_cilge~~UsesGraph_edge1" class="edge">
+<title>module~hspf_scratch_cilge&#45;&gt;module~hspf_scratch_cilge_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M337.57,-32.76C329.99,-32.76 321.98,-32.76 313.92,-32.76"/>
+<polygon fill="#000000" stroke="#000000" points="314.02,-29.26 304.02,-32.76 314.02,-36.26 314.02,-29.26"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~hspf_scratch_cilge~~UsesGraph_node3" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~hspf_scratch_cilge~~UsesGraph_node3"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cilge_storage&#45;&gt;iso_fortran_env -->
+<g id="module~~hspf_scratch_cilge~~UsesGraph_edge2" class="edge">
+<title>module~hspf_scratch_cilge_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.68,-41.61C145.2,-43.43 130.17,-45.32 116.4,-47.05"/>
+<polygon fill="#000000" stroke="#000000" points="116.16,-43.55 106.67,-48.27 117.03,-50.5 116.16,-43.55"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="module~~hspf_scratch_cilge~~UsesGraph_node4" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_module~~hspf_scratch_cilge~~UsesGraph_node4"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cilge_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="module~~hspf_scratch_cilge~~UsesGraph_edge3" class="edge">
+<title>module~hspf_scratch_cilge_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.68,-23.91C151.68,-22.91 143.52,-21.88 135.49,-20.87"/>
+<polygon fill="#000000" stroke="#000000" points="136.13,-17.43 125.77,-19.65 135.26,-24.37 136.13,-17.43"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_scratch_cilge~~UsedByGraph Pages: 1 -->
+<svg id="modulehspf_scratch_cilgeUsedByGraph" width="198pt" height="368pt"
+ viewBox="0.00 0.00 198.00 368.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_scratch_cilge~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 363.52)">
+<title>module~~hspf_scratch_cilge~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-363.52 194.02,-363.52 194.02,4 -4,4"/>
+<!-- module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node1" class="node">
+<title>module~hspf_scratch_cilge</title>
+<polygon fill="none" stroke="black" points="100.02,-191.52 0,-191.52 0,-168 100.02,-168 100.02,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="50.01" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_scratch_cilge</text>
+</g>
+<!-- proc~ibarot -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node2" class="node">
+<title>proc~ibarot</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node2"><a xlink:href="../proc/ibarot.html" xlink:title="ibarot">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-359.52 136.02,-359.52 136.02,-336 190.02,-336 190.02,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ibarot</text>
+</a>
+</g>
+</g>
+<!-- proc~ibarot&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge1" class="edge">
+<title>proc~ibarot&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M145.24,-335.73C141.98,-332.98 138.74,-329.93 136.02,-326.76 102.2,-287.24 74.61,-232.36 60.73,-202.07"/>
+<polygon fill="#000000" stroke="#000000" points="64.01,-200.82 56.72,-193.13 57.62,-203.69 64.01,-200.82"/>
+</g>
+<!-- proc~impacc -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node3" class="node">
+<title>proc~impacc</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node3"><a xlink:href="../proc/impacc.html" xlink:title="impacc">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-317.52 136.02,-317.52 136.02,-294 190.02,-294 190.02,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">impacc</text>
+</a>
+</g>
+</g>
+<!-- proc~impacc&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge2" class="edge">
+<title>proc~impacc&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M145.89,-293.61C142.51,-290.83 139.06,-287.79 136.02,-284.76 109.11,-257.88 82.18,-222.92 66.06,-200.91"/>
+<polygon fill="#000000" stroke="#000000" points="69.03,-199.05 60.33,-193 63.36,-203.16 69.03,-199.05"/>
+</g>
+<!-- proc~implnd -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node4" class="node">
+<title>proc~implnd</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node4"><a xlink:href="../proc/implnd.html" xlink:title="implnd">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-275.52 136.02,-275.52 136.02,-252 190.02,-252 190.02,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">implnd</text>
+</a>
+</g>
+</g>
+<!-- proc~implnd&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge3" class="edge">
+<title>proc~implnd&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M146.11,-251.72C127.81,-237.88 97.53,-214.96 76.06,-198.71"/>
+<polygon fill="#000000" stroke="#000000" points="78.18,-195.93 68.09,-192.69 73.95,-201.51 78.18,-195.93"/>
+</g>
+<!-- proc~impprt -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node5" class="node">
+<title>proc~impprt</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node5"><a xlink:href="../proc/impprt.html" xlink:title="impprt">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-233.52 136.02,-233.52 136.02,-210 190.02,-210 190.02,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">impprt</text>
+</a>
+</g>
+</g>
+<!-- proc~impprt&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge4" class="edge">
+<title>proc~impprt&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M135.71,-211.81C123.14,-207.05 107.78,-201.24 93.61,-195.88"/>
+<polygon fill="#000000" stroke="#000000" points="95.08,-192.69 84.49,-192.43 92.6,-199.24 95.08,-192.69"/>
+</g>
+<!-- proc~imprst -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node6" class="node">
+<title>proc~imprst</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node6"><a xlink:href="../proc/imprst.html" xlink:title="imprst">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-191.52 136.02,-191.52 136.02,-168 190.02,-168 190.02,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">imprst</text>
+</a>
+</g>
+</g>
+<!-- proc~imprst&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge5" class="edge">
+<title>proc~imprst&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M135.71,-179.76C128.31,-179.76 119.94,-179.76 111.42,-179.76"/>
+<polygon fill="#000000" stroke="#000000" points="111.71,-176.26 101.71,-179.76 111.71,-183.26 111.71,-176.26"/>
+</g>
+<!-- proc~iprint -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node7" class="node">
+<title>proc~iprint</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node7"><a xlink:href="../proc/iprint.html" xlink:title="iprint">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-149.52 136.02,-149.52 136.02,-126 190.02,-126 190.02,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iprint</text>
+</a>
+</g>
+</g>
+<!-- proc~iprint&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge6" class="edge">
+<title>proc~iprint&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M135.71,-147.71C123.14,-152.47 107.78,-158.28 93.61,-163.64"/>
+<polygon fill="#000000" stroke="#000000" points="92.6,-160.28 84.49,-167.09 95.08,-166.83 92.6,-160.28"/>
+</g>
+<!-- proc~iptot -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node8" class="node">
+<title>proc~iptot</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node8"><a xlink:href="../proc/iptot.html" xlink:title="iptot">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-107.52 136.02,-107.52 136.02,-84 190.02,-84 190.02,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iptot</text>
+</a>
+</g>
+</g>
+<!-- proc~iptot&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge7" class="edge">
+<title>proc~iptot&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M146.11,-107.8C127.81,-121.64 97.53,-144.56 76.06,-160.81"/>
+<polygon fill="#000000" stroke="#000000" points="73.95,-158.01 68.09,-166.83 78.18,-163.59 73.95,-158.01"/>
+</g>
+<!-- proc~pigen -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node9" class="node">
+<title>proc~pigen</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node9"><a xlink:href="../proc/pigen.html" xlink:title="pigen">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-65.52 136.02,-65.52 136.02,-42 190.02,-42 190.02,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pigen</text>
+</a>
+</g>
+</g>
+<!-- proc~pigen&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge8" class="edge">
+<title>proc~pigen&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M145.89,-65.91C142.51,-68.69 139.06,-71.73 136.02,-74.76 109.11,-101.64 82.18,-136.6 66.06,-158.61"/>
+<polygon fill="#000000" stroke="#000000" points="63.36,-156.36 60.33,-166.52 69.03,-160.47 63.36,-156.36"/>
+</g>
+<!-- proc~pimpln -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_node10" class="node">
+<title>proc~pimpln</title>
+<g id="a_module~~hspf_scratch_cilge~~UsedByGraph_node10"><a xlink:href="../proc/pimpln.html" xlink:title="pimpln">
+<polygon fill="#d9534f" stroke="#d9534f" points="190.02,-23.52 136.02,-23.52 136.02,0 190.02,0 190.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="163.02" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pimpln</text>
+</a>
+</g>
+</g>
+<!-- proc~pimpln&#45;&gt;module~hspf_scratch_cilge -->
+<g id="module~~hspf_scratch_cilge~~UsedByGraph_edge9" class="edge">
+<title>proc~pimpln&#45;&gt;module~hspf_scratch_cilge</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M145.24,-23.79C141.98,-26.54 138.74,-29.59 136.02,-32.76 102.2,-72.28 74.61,-127.16 60.73,-157.45"/>
+<polygon fill="#000000" stroke="#000000" points="57.62,-155.83 56.72,-166.39 64.01,-158.7 57.62,-155.83"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

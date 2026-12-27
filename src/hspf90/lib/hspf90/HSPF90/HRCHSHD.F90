@@ -439,7 +439,8 @@ SUBROUTINE rveg(Vegfl, Nssp, Mxsp, Mxpl, Rchno, Tsal, Tsar, Skop, Vsal, Vsar, Nv
 
    !     completed processing
 
-   99999 END SUBROUTINE rveg
+   99999 CONTINUE
+END SUBROUTINE rveg
 
 
 SUBROUTINE shadeh(Srad)

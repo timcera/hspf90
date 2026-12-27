@@ -1,0 +1,1266 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>zedt0m &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>zedt0m
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.3% of total for procedures.">271 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/Z0UTIL.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/z0util.f90.html'>Z0UTIL.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">zedt0m</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/zedt0m.html#src">zedt0m</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine zedt0m(Sglchr, Iret)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_callback_state.html'>hspf_callback_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_screen_field_state.html'>hspf_screen_field_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_hidden_field_state.html'>hspf_hidden_field_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_option_field_state.html'>hspf_option_field_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_zcntrl_state.html'>hspf_zcntrl_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zedt0m~~UsesGraph Pages: 1 -->
+<svg id="proczedt0mUsesGraph" width="384pt" height="196pt"
+ viewBox="0.00 0.00 384.00 196.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zedt0m~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 191.52)">
+<title>proc~~zedt0m~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-191.52 379.54,-191.52 379.54,4 -4,4"/>
+<!-- proc~zedt0m -->
+<g id="proc~~zedt0m~~UsesGraph_node1" class="node">
+<title>proc~zedt0m</title>
+<polygon fill="none" stroke="black" points="375.54,-107.52 321.54,-107.52 321.54,-84 375.54,-84 375.54,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="348.54" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50">zedt0m</text>
+</g>
+<!-- module~hspf_callback_state -->
+<g id="proc~~zedt0m~~UsesGraph_node2" class="node">
+<title>module~hspf_callback_state</title>
+<g id="a_proc~~zedt0m~~UsesGraph_node2"><a xlink:href="../module/hspf_callback_state.html" xlink:title="hspf_callback_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="275.79,-187.52 170.52,-187.52 170.52,-164 275.79,-164 275.79,-187.52"/>
+<text xml:space="preserve" text-anchor="middle" x="223.15" y="-171.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_callback_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zedt0m&#45;&gt;module~hspf_callback_state -->
+<g id="proc~~zedt0m~~UsesGraph_edge1" class="edge">
+<title>proc~zedt0m&#45;&gt;module~hspf_callback_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M336.09,-107.74C324.28,-119.59 304.91,-137.66 285.54,-149.76 280.26,-153.06 274.5,-156.12 268.68,-158.89"/>
+<polygon fill="#000000" stroke="#000000" points="267.32,-155.67 259.63,-162.95 270.18,-162.05 267.32,-155.67"/>
+</g>
+<!-- module~hspf_hidden_field_state -->
+<g id="proc~~zedt0m~~UsesGraph_node3" class="node">
+<title>module~hspf_hidden_field_state</title>
+<g id="a_proc~~zedt0m~~UsesGraph_node3"><a xlink:href="../module/hspf_hidden_field_state.html" xlink:title="hspf_hidden_field_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.77,-127.52 0,-127.52 0,-104 124.77,-104 124.77,-127.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.38" y="-111.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_hidden_field_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zedt0m&#45;&gt;module~hspf_hidden_field_state -->
+<g id="proc~~zedt0m~~UsesGraph_edge2" class="edge">
+<title>proc~zedt0m&#45;&gt;module~hspf_hidden_field_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M321.17,-106.81C310.34,-110.79 297.54,-114.78 285.54,-116.76 236.28,-124.88 180.04,-124.53 136.48,-122.2"/>
+<polygon fill="#000000" stroke="#000000" points="136.81,-118.72 126.63,-121.62 136.4,-125.7 136.81,-118.72"/>
+</g>
+<!-- module~hspf_option_field_state -->
+<g id="proc~~zedt0m~~UsesGraph_node4" class="node">
+<title>module~hspf_option_field_state</title>
+<g id="a_proc~~zedt0m~~UsesGraph_node4"><a xlink:href="../module/hspf_option_field_state.html" xlink:title="hspf_option_field_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="284.04,-107.52 162.27,-107.52 162.27,-84 284.04,-84 284.04,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="223.15" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_option_field_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zedt0m&#45;&gt;module~hspf_option_field_state -->
+<g id="proc~~zedt0m~~UsesGraph_edge3" class="edge">
+<title>proc~zedt0m&#45;&gt;module~hspf_option_field_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M321.07,-95.76C313.45,-95.76 304.76,-95.76 295.77,-95.76"/>
+<polygon fill="#000000" stroke="#000000" points="295.81,-92.26 285.81,-95.76 295.81,-99.26 295.81,-92.26"/>
+</g>
+<!-- module~hspf_screen_field_state -->
+<g id="proc~~zedt0m~~UsesGraph_node5" class="node">
+<title>module~hspf_screen_field_state</title>
+<g id="a_proc~~zedt0m~~UsesGraph_node5"><a xlink:href="../module/hspf_screen_field_state.html" xlink:title="hspf_screen_field_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="285.54,-65.52 160.77,-65.52 160.77,-42 285.54,-42 285.54,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="223.15" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_screen_field_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zedt0m&#45;&gt;module~hspf_screen_field_state -->
+<g id="proc~~zedt0m~~UsesGraph_edge4" class="edge">
+<title>proc~zedt0m&#45;&gt;module~hspf_screen_field_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M321.07,-86.75C306.43,-81.77 287.82,-75.43 270.82,-69.64"/>
+<polygon fill="#000000" stroke="#000000" points="271.97,-66.34 261.38,-66.43 269.72,-72.97 271.97,-66.34"/>
+</g>
+<!-- module~hspf_zcntrl_state -->
+<g id="proc~~zedt0m~~UsesGraph_node6" class="node">
+<title>module~hspf_zcntrl_state</title>
+<g id="a_proc~~zedt0m~~UsesGraph_node6"><a xlink:href="../module/hspf_zcntrl_state.html" xlink:title="hspf_zcntrl_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="269.41,-23.52 176.89,-23.52 176.89,0 269.41,0 269.41,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="223.15" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_zcntrl_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zedt0m&#45;&gt;module~hspf_zcntrl_state -->
+<g id="proc~~zedt0m~~UsesGraph_edge5" class="edge">
+<title>proc~zedt0m&#45;&gt;module~hspf_zcntrl_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M338.73,-83.91C327.72,-69.87 307.62,-46.65 285.54,-32.76 283.25,-31.32 280.84,-29.96 278.37,-28.69"/>
+<polygon fill="#000000" stroke="#000000" points="279.84,-25.51 269.29,-24.53 276.93,-31.88 279.84,-25.51"/>
+</g>
+<!-- module~hspf_option_field_state&#45;&gt;module~hspf_hidden_field_state -->
+<g id="proc~~zedt0m~~UsesGraph_edge6" class="edge">
+<title>module~hspf_option_field_state&#45;&gt;module~hspf_hidden_field_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M162.13,-103.32C153.7,-104.38 144.97,-105.48 136.34,-106.57"/>
+<polygon fill="#000000" stroke="#000000" points="136.06,-103.08 126.58,-107.8 136.94,-110.02 136.06,-103.08"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~zedt0m~~UsesGraph_node7" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~zedt0m~~UsesGraph_node7"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="105.27,-65.52 19.5,-65.52 19.5,-42 105.27,-42 105.27,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.38" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_screen_field_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~zedt0m~~UsesGraph_edge7" class="edge">
+<title>module~hspf_screen_field_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M160.32,-53.76C146.03,-53.76 130.95,-53.76 117.05,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="117.2,-50.26 107.2,-53.76 117.2,-57.26 117.2,-50.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sglchr"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sglchr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iret~3"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Iret</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zedt0m~~CallsGraph Pages: 1 -->
+<svg id="proczedt0mCallsGraph" width="152pt" height="872pt"
+ viewBox="0.00 0.00 152.00 872.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zedt0m~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 867.52)">
+<title>proc~~zedt0m~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-867.52 148,-867.52 148,4 -4,4"/>
+<!-- proc~zedt0m -->
+<g id="proc~~zedt0m~~CallsGraph_node1" class="node">
+<title>proc~zedt0m</title>
+<polygon fill="none" stroke="black" points="54,-443.52 0,-443.52 0,-420 54,-420 54,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50">zedt0m</text>
+</g>
+<!-- sccumv -->
+<g id="proc~~zedt0m~~CallsGraph_node2" class="node">
+<title>sccumv</title>
+<polygon fill="#777777" stroke="#777777" points="144,-863.52 90,-863.52 90,-840 144,-840 144,-863.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-847.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">sccumv</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;sccumv -->
+<g id="proc~~zedt0m~~CallsGraph_edge1" class="edge">
+<title>proc~zedt0m&#45;&gt;sccumv</title>
+<path fill="none" stroke="#000000" d="M28.7,-443.69C32.33,-502.57 50.36,-761.97 90,-830.76 90.06,-830.86 90.12,-830.97 90.18,-831.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.36,-833.16 96.48,-838.55 92.72,-828.65 87.36,-833.16"/>
+</g>
+<!-- zarcmp -->
+<g id="proc~~zedt0m~~CallsGraph_node3" class="node">
+<title>zarcmp</title>
+<polygon fill="#777777" stroke="#777777" points="144,-821.52 90,-821.52 90,-798 144,-798 144,-821.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-805.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zarcmp</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zarcmp -->
+<g id="proc~~zedt0m~~CallsGraph_edge2" class="edge">
+<title>proc~zedt0m&#45;&gt;zarcmp</title>
+<path fill="none" stroke="#000000" d="M28.96,-443.88C33.51,-499.23 54.2,-727.89 90,-788.76 90.06,-788.86 90.12,-788.97 90.18,-789.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.38,-791.17 96.52,-796.53 92.71,-786.64 87.38,-791.17"/>
+</g>
+<!-- zbeep -->
+<g id="proc~~zedt0m~~CallsGraph_node4" class="node">
+<title>zbeep</title>
+<polygon fill="#777777" stroke="#777777" points="144,-779.52 90,-779.52 90,-756 144,-756 144,-779.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-763.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zbeep</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zbeep -->
+<g id="proc~~zedt0m~~CallsGraph_edge3" class="edge">
+<title>proc~zedt0m&#45;&gt;zbeep</title>
+<path fill="none" stroke="#000000" d="M27.54,-443.95C26.41,-488.16 27.38,-642.96 90,-746.76 90.06,-746.86 90.12,-746.96 90.19,-747.07"/>
+<polygon fill="#000000" stroke="#000000" points="87.4,-749.2 96.58,-754.5 92.71,-744.63 87.4,-749.2"/>
+</g>
+<!-- zcbchr -->
+<g id="proc~~zedt0m~~CallsGraph_node5" class="node">
+<title>zcbchr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-737.52 90,-737.52 90,-714 144,-714 144,-737.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-721.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcbchr</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zcbchr -->
+<g id="proc~~zedt0m~~CallsGraph_edge4" class="edge">
+<title>proc~zedt0m&#45;&gt;zcbchr</title>
+<path fill="none" stroke="#000000" d="M28.01,-443.98C28.59,-484.41 34.86,-616.28 90,-704.76 90.06,-704.86 90.13,-704.96 90.19,-705.06"/>
+<polygon fill="#000000" stroke="#000000" points="87.43,-707.23 96.65,-712.46 92.71,-702.62 87.43,-707.23"/>
+</g>
+<!-- zcbext -->
+<g id="proc~~zedt0m~~CallsGraph_node6" class="node">
+<title>zcbext</title>
+<polygon fill="#777777" stroke="#777777" points="144,-695.52 90,-695.52 90,-672 144,-672 144,-695.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-679.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcbext</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zcbext -->
+<g id="proc~~zedt0m~~CallsGraph_edge5" class="edge">
+<title>proc~zedt0m&#45;&gt;zcbext</title>
+<path fill="none" stroke="#000000" d="M28.64,-443.86C31.08,-480.01 42.22,-589.32 90,-662.76 90.07,-662.86 90.13,-662.96 90.2,-663.06"/>
+<polygon fill="#000000" stroke="#000000" points="87.47,-665.26 96.74,-670.4 92.7,-660.61 87.47,-665.26"/>
+</g>
+<!-- zcbfld -->
+<g id="proc~~zedt0m~~CallsGraph_node7" class="node">
+<title>zcbfld</title>
+<polygon fill="#777777" stroke="#777777" points="144,-653.52 90,-653.52 90,-630 144,-630 144,-653.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-637.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcbfld</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zcbfld -->
+<g id="proc~~zedt0m~~CallsGraph_edge6" class="edge">
+<title>proc~zedt0m&#45;&gt;zcbfld</title>
+<path fill="none" stroke="#000000" d="M29.55,-443.87C34.07,-475.51 49.59,-562.22 90,-620.76 90.14,-620.96 90.28,-621.16 90.43,-621.37"/>
+<polygon fill="#000000" stroke="#000000" points="87.75,-623.63 97.12,-628.56 92.87,-618.86 87.75,-623.63"/>
+</g>
+<!-- zcurmv -->
+<g id="proc~~zedt0m~~CallsGraph_node8" class="node">
+<title>zcurmv</title>
+<polygon fill="#777777" stroke="#777777" points="144,-611.52 90,-611.52 90,-588 144,-588 144,-611.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-595.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zcurmv</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zcurmv -->
+<g id="proc~~zedt0m~~CallsGraph_edge7" class="edge">
+<title>proc~zedt0m&#45;&gt;zcurmv</title>
+<path fill="none" stroke="#000000" d="M30.92,-443.83C37.77,-470.32 56.85,-534.72 90,-578.76 90.15,-578.96 90.3,-579.15 90.45,-579.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-581.69 97.31,-586.43 92.87,-576.81 87.84,-581.69"/>
+</g>
+<!-- zdrwsc -->
+<g id="proc~~zedt0m~~CallsGraph_node9" class="node">
+<title>zdrwsc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-569.52 90,-569.52 90,-546 144,-546 144,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zdrwsc</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zdrwsc -->
+<g id="proc~~zedt0m~~CallsGraph_edge8" class="edge">
+<title>proc~zedt0m&#45;&gt;zdrwsc</title>
+<path fill="none" stroke="#000000" d="M33.44,-444C42.97,-464.58 64.12,-506.8 90,-536.76 90.34,-537.16 90.69,-537.55 91.05,-537.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-540.33 98.15,-544.67 93.3,-535.25 88.48,-540.33"/>
+</g>
+<!-- zfilvf -->
+<g id="proc~~zedt0m~~CallsGraph_node10" class="node">
+<title>zfilvf</title>
+<polygon fill="#777777" stroke="#777777" points="144,-527.52 90,-527.52 90,-504 144,-504 144,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zfilvf</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zfilvf -->
+<g id="proc~~zedt0m~~CallsGraph_edge9" class="edge">
+<title>proc~zedt0m&#45;&gt;zfilvf</title>
+<path fill="none" stroke="#000000" d="M39.04,-443.77C51.15,-456.76 71.35,-477.86 90,-494.76 90.61,-495.32 91.24,-495.87 91.87,-496.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-498.85 99.2,-502.63 93.82,-493.5 89.31,-498.85"/>
+</g>
+<!-- zgtkyd -->
+<g id="proc~~zedt0m~~CallsGraph_node11" class="node">
+<title>zgtkyd</title>
+<polygon fill="#777777" stroke="#777777" points="144,-485.52 90,-485.52 90,-462 144,-462 144,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgtkyd</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zgtkyd -->
+<g id="proc~~zedt0m~~CallsGraph_edge10" class="edge">
+<title>proc~zedt0m&#45;&gt;zgtkyd</title>
+<path fill="none" stroke="#000000" d="M53.45,-443.91C61.84,-447.91 71.34,-452.44 80.35,-456.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-459.84 89.24,-460.99 81.72,-453.52 78.71,-459.84"/>
+</g>
+<!-- zipi -->
+<g id="proc~~zedt0m~~CallsGraph_node12" class="node">
+<title>zipi</title>
+<polygon fill="#777777" stroke="#777777" points="144,-443.52 90,-443.52 90,-420 144,-420 144,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zipi</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zipi -->
+<g id="proc~~zedt0m~~CallsGraph_edge11" class="edge">
+<title>proc~zedt0m&#45;&gt;zipi</title>
+<path fill="none" stroke="#000000" d="M54.4,-431.76C61.89,-431.76 70.18,-431.76 78.2,-431.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-435.26 88.1,-431.76 78.1,-428.26 78.1,-435.26"/>
+</g>
+<!-- zlimit -->
+<g id="proc~~zedt0m~~CallsGraph_node13" class="node">
+<title>zlimit</title>
+<polygon fill="#777777" stroke="#777777" points="144,-401.52 90,-401.52 90,-378 144,-378 144,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zlimit</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zlimit -->
+<g id="proc~~zedt0m~~CallsGraph_edge12" class="edge">
+<title>proc~zedt0m&#45;&gt;zlimit</title>
+<path fill="none" stroke="#000000" d="M53.45,-419.61C61.84,-415.61 71.34,-411.08 80.35,-406.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-410 89.24,-402.53 78.71,-403.68 81.72,-410"/>
+</g>
+<!-- zljust -->
+<g id="proc~~zedt0m~~CallsGraph_node14" class="node">
+<title>zljust</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zljust</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zljust -->
+<g id="proc~~zedt0m~~CallsGraph_edge13" class="edge">
+<title>proc~zedt0m&#45;&gt;zljust</title>
+<path fill="none" stroke="#000000" d="M39.04,-419.75C51.15,-406.76 71.35,-385.66 90,-368.76 90.61,-368.2 91.24,-367.65 91.87,-367.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-370.02 99.2,-360.89 89.31,-364.67 93.82,-370.02"/>
+</g>
+<!-- zlocfd -->
+<g id="proc~~zedt0m~~CallsGraph_node15" class="node">
+<title>zlocfd</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zlocfd</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zlocfd -->
+<g id="proc~~zedt0m~~CallsGraph_edge14" class="edge">
+<title>proc~zedt0m&#45;&gt;zlocfd</title>
+<path fill="none" stroke="#000000" d="M33.44,-419.52C42.97,-398.94 64.12,-356.72 90,-326.76 90.34,-326.36 90.69,-325.97 91.05,-325.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-328.27 98.15,-318.85 88.48,-323.19 93.3,-328.27"/>
+</g>
+<!-- zmvmse -->
+<g id="proc~~zedt0m~~CallsGraph_node16" class="node">
+<title>zmvmse</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zmvmse</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zmvmse -->
+<g id="proc~~zedt0m~~CallsGraph_edge15" class="edge">
+<title>proc~zedt0m&#45;&gt;zmvmse</title>
+<path fill="none" stroke="#000000" d="M30.92,-419.69C37.77,-393.2 56.85,-328.8 90,-284.76 90.15,-284.56 90.3,-284.37 90.45,-284.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-286.71 97.31,-277.09 87.84,-281.83 92.87,-286.71"/>
+</g>
+<!-- zopfld -->
+<g id="proc~~zedt0m~~CallsGraph_node17" class="node">
+<title>zopfld</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zopfld</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zopfld -->
+<g id="proc~~zedt0m~~CallsGraph_edge16" class="edge">
+<title>proc~zedt0m&#45;&gt;zopfld</title>
+<path fill="none" stroke="#000000" d="M29.55,-419.65C34.07,-388.01 49.59,-301.3 90,-242.76 90.14,-242.56 90.28,-242.36 90.43,-242.15"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-244.66 97.12,-234.96 87.75,-239.89 92.87,-244.66"/>
+</g>
+<!-- zverif -->
+<g id="proc~~zedt0m~~CallsGraph_node18" class="node">
+<title>zverif</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zverif</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zverif -->
+<g id="proc~~zedt0m~~CallsGraph_edge17" class="edge">
+<title>proc~zedt0m&#45;&gt;zverif</title>
+<path fill="none" stroke="#000000" d="M28.64,-419.66C31.08,-383.51 42.22,-274.2 90,-200.76 90.07,-200.66 90.13,-200.56 90.2,-200.46"/>
+<polygon fill="#000000" stroke="#000000" points="92.7,-202.91 96.74,-193.12 87.47,-198.26 92.7,-202.91"/>
+</g>
+<!-- zwrscr -->
+<g id="proc~~zedt0m~~CallsGraph_node19" class="node">
+<title>zwrscr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zwrscr</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zwrscr -->
+<g id="proc~~zedt0m~~CallsGraph_edge18" class="edge">
+<title>proc~zedt0m&#45;&gt;zwrscr</title>
+<path fill="none" stroke="#000000" d="M28.01,-419.54C28.59,-379.11 34.86,-247.24 90,-158.76 90.06,-158.66 90.13,-158.56 90.19,-158.46"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-160.9 96.65,-151.06 87.43,-156.29 92.71,-160.9"/>
+</g>
+<!-- zwrtb3 -->
+<g id="proc~~zedt0m~~CallsGraph_node20" class="node">
+<title>zwrtb3</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zwrtb3</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zwrtb3 -->
+<g id="proc~~zedt0m~~CallsGraph_edge19" class="edge">
+<title>proc~zedt0m&#45;&gt;zwrtb3</title>
+<path fill="none" stroke="#000000" d="M27.54,-419.57C26.41,-375.36 27.38,-220.56 90,-116.76 90.06,-116.66 90.12,-116.56 90.19,-116.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-118.89 96.58,-109.02 87.4,-114.32 92.71,-118.89"/>
+</g>
+<!-- zwrtmn -->
+<g id="proc~~zedt0m~~CallsGraph_node21" class="node">
+<title>zwrtmn</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zwrtmn</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zwrtmn -->
+<g id="proc~~zedt0m~~CallsGraph_edge20" class="edge">
+<title>proc~zedt0m&#45;&gt;zwrtmn</title>
+<path fill="none" stroke="#000000" d="M28.96,-419.64C33.51,-364.29 54.2,-135.63 90,-74.76 90.06,-74.66 90.12,-74.55 90.18,-74.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-76.88 96.52,-66.99 87.38,-72.35 92.71,-76.88"/>
+</g>
+<!-- zwrvdr -->
+<g id="proc~~zedt0m~~CallsGraph_node22" class="node">
+<title>zwrvdr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zwrvdr</text>
+</g>
+<!-- proc~zedt0m&#45;&gt;zwrvdr -->
+<g id="proc~~zedt0m~~CallsGraph_edge21" class="edge">
+<title>proc~zedt0m&#45;&gt;zwrvdr</title>
+<path fill="none" stroke="#000000" d="M28.7,-419.83C32.33,-360.95 50.36,-101.55 90,-32.76 90.06,-32.66 90.12,-32.55 90.18,-32.45"/>
+<polygon fill="#000000" stroke="#000000" points="92.72,-34.87 96.48,-24.97 87.36,-30.36 92.72,-34.87"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">zedt0m</span><span class="p">(</span><span class="n">Sglchr</span><span class="p">,</span><span class="w"> </span><span class="n">Iret</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_option_field_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">opset</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">opstno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">opbox</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">opmnsl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cursel</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_hidden_field_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">numhid</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hidfld</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hidflg</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_callback_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cbchid</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cbflid</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cbexid</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_screen_field_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nflds</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cfld</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">qflag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fprot</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">scol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">flen</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">imin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">imax</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">apos</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">flin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fdval</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fdinv</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rmin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">rmax</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="nb">dmin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="nb">dmax</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fti</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ftr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ftd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fto</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ftf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ftyp</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_zcntrl_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zerr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zret</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zmnlen</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zwn2id</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zwn3id</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zgp3</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zmnsav</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zhllin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zhlcol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zhllen</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zcrlin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zcrcol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zmntxt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zmntx1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zb1f</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zb1n</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!  perform menu selections for multiple responses</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sglchr</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Iret</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!  SGLCHR - single character exit flag,</span>
+<span class="w">   </span><span class="c">!  0 - stay in this routine until user exits (IRET&gt;0)</span>
+<span class="w">   </span><span class="c">!  1 - return to application after each keystroke</span>
+<span class="w">   </span><span class="c">!  IRET   - return control code</span>
+
+<span class="w">   </span><span class="c">!  + + + PARAMETERS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!  control parameters</span>
+<span class="w">   </span><span class="c">!  screen control parameters</span>
+<span class="w">   </span><span class="c">!  option field parameters</span>
+<span class="w">   </span><span class="c">!  hidden field parameters</span>
+<span class="w">   </span><span class="c">!  callback IDs</span>
+
+<span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'PMXFLD.INC'</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">at1</span><span class="p">,</span><span class="w"> </span><span class="n">cleard</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">blnkfg</span><span class="p">,</span><span class="w"> </span><span class="n">dispfg</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cnone</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">icha</span><span class="p">,</span><span class="w"> </span><span class="n">iswi</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cflhid</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">group</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ilen</span><span class="p">,</span><span class="w"> </span><span class="n">ind</span><span class="p">,</span><span class="w"> </span><span class="n">iopen</span><span class="p">,</span><span class="w"> </span><span class="n">itmp</span><span class="p">,</span><span class="w"> </span><span class="n">iwrt</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">lfld</span><span class="p">,</span><span class="w"> </span><span class="n">lgrp</span><span class="p">,</span><span class="w"> </span><span class="n">mcol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mrow</span><span class="p">,</span><span class="w"> </span><span class="n">nfld</span><span class="p">,</span><span class="w"> </span><span class="n">wndid</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lmax</span><span class="p">,</span><span class="w"> </span><span class="n">lmin</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">78</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">oldstr</span><span class="p">,</span><span class="w"> </span><span class="n">string</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fldhid</span><span class="p">,</span><span class="w"> </span><span class="n">zlntxt</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">dispfg</span><span class="p">,</span><span class="w"> </span><span class="n">blnkfg</span><span class="o">/</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">sccumv</span><span class="p">,</span><span class="w"> </span><span class="n">zarcmp</span><span class="p">,</span><span class="w"> </span><span class="n">zbeep</span><span class="p">,</span><span class="w"> </span><span class="n">zcbchr</span><span class="p">,</span><span class="w"> </span><span class="n">zcbext</span><span class="p">,</span><span class="w"> </span><span class="n">zcbfld</span><span class="p">,</span><span class="w"> </span><span class="n">zcurmv</span><span class="p">,</span><span class="w"> </span><span class="n">zdrwsc</span><span class="p">,</span><span class="w"> </span><span class="n">zfilvf</span><span class="p">,</span><span class="w"> </span><span class="n">zgtkyd</span><span class="p">,</span><span class="w"> </span><span class="n">zipi</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zlimit</span><span class="p">,</span><span class="w"> </span><span class="n">zljust</span><span class="p">,</span><span class="w"> </span><span class="n">zlocfd</span><span class="p">,</span><span class="w"> </span><span class="n">zmvmse</span><span class="p">,</span><span class="w"> </span><span class="n">zopfld</span><span class="p">,</span><span class="w"> </span><span class="n">zverif</span><span class="p">,</span><span class="w"> </span><span class="n">zwrscr</span><span class="p">,</span><span class="w"> </span><span class="n">zwrtb3</span><span class="p">,</span><span class="w"> </span><span class="n">zwrtmn</span><span class="p">,</span><span class="w"> </span><span class="n">zwrvdr</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dispfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">cnone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"none"</span>
+<span class="w">      </span><span class="n">at1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">      </span><span class="n">cleard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">      </span><span class="n">icha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="c">!     draw screen box</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">zdrwsc</span>
+<span class="w">      </span><span class="c">!     display menu</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">zwrtmn</span><span class="p">(</span><span class="n">ZB1f</span><span class="p">,</span><span class="w"> </span><span class="n">ZB1n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ZMntxt</span><span class="p">,</span><span class="w"> </span><span class="n">ZMnlen</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!     set to not display next time through</span>
+<span class="w">      </span><span class="n">dispfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">Sglchr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!     display current field</span>
+<span class="w">      </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SCol</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">zwrvdr</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">ZHllin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ZHlcol</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!         position cursor at end of current field (unless option field)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="o">/=</span><span class="n">FTo</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">iswi</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">ZCrcol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">zlntxt</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">blnkfg</span>
+<span class="w">      </span><span class="n">blnkfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!     always re-init changed value flag for regular edit mode</span>
+<span class="w">      </span><span class="n">icha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   </span><span class="n">ZWn3id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">ZGp3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">Iret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">ZRet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">Loop_1_4</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">      </span><span class="n">iswi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTo</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        different instruction message for option type field</span>
+<span class="w">         </span><span class="n">lgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">95</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">QFlag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        not all fields protected, 'enter data' message</span>
+<span class="w">         </span><span class="n">lgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">85</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!        all fields protected, 'view data' message</span>
+<span class="w">         </span><span class="n">lgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">87</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      CALL </span><span class="n">sccumv</span><span class="p">(</span><span class="n">ZCrlin</span><span class="p">,</span><span class="w"> </span><span class="n">ZCrcol</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">zgtkyd</span><span class="p">(</span><span class="n">lgrp</span><span class="p">,</span><span class="w"> </span><span class="n">CFld</span><span class="p">,</span><span class="w"> </span><span class="n">group</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTo</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        option type field, handle differently than numeric/character fields</span>
+<span class="w">         </span><span class="c">!        clear any error messages</span>
+<span class="w">         </span><span class="n">ZErr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">zopfld</span><span class="p">(</span><span class="n">group</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">Iret</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!        numeric or character field</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">group</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           normal ascii</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZHlcol</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ZHllen</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZCrcol</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!              too far in field</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">zbeep</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!              save new character</span>
+<span class="w">               </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">char</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">icha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 save current string</span>
+<span class="w">                  </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZHlcol</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ZHllen</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">oldstr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">ZHlcol</span><span class="p">:</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                  </span><span class="c">!hnb              CALL ZLJUST (OLDSTR)</span>
+<span class="w">                  </span><span class="c">!                 first edit, clear whats in field</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">at1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">ZHlcol</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+<span class="w">                     </span><span class="n">cleard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  </span><span class="n">icha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">ZErr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                  </span><span class="n">at1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">ZCrcol</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">ZCrcol</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">key</span>
+<span class="w">               </span><span class="c">!               single character mode, indicate blank entered to save it</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">" "</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Sglchr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">blnkfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTi</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTr</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTd</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">((</span><span class="n">key</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s2">"0"</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="s2">"9"</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">cleard</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     </span><span class="n">Loop_2_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZCrcol</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">ZHlcol</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ZHllen</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="o">/=</span><span class="s2">" "</span><span class="p">)</span><span class="w"> </span><span class="k">EXIT </span><span class="n">Loop_2_1</span>
+<span class="w">                        </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0"</span>
+<span class="w">                     </span><span class="k">END DO </span><span class="n">Loop_2_1</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END IF</span>
+
+<span class="k">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SCol</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">zwrvdr</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">ZCrcol</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ZCrlin</span><span class="p">,</span><span class="w"> </span><span class="n">ZCrcol</span><span class="p">)</span>
+<span class="w">               </span><span class="n">ZMnlen</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zlntxt</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">))</span>
+<span class="w">               </span><span class="n">ZCrcol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZCrcol</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZRet</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           trying to exit, make sure current field value is checked</span>
+<span class="w">            </span><span class="n">iswi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">group</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           special character or cursor movement keys</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zcurmv</span><span class="p">(</span><span class="n">group</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="n">ZHlcol</span><span class="p">,</span><span class="w"> </span><span class="n">ZHllen</span><span class="p">,</span><span class="w"> </span><span class="n">ZCrlin</span><span class="p">,</span><span class="w"> </span><span class="n">ZCrcol</span><span class="p">,</span><span class="w"> </span><span class="n">iswi</span><span class="p">,</span><span class="w"> </span><span class="n">icha</span><span class="p">,</span><span class="w"> </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">ZMnlen</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">))</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">ZCrcol</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="n">ZHlcol</span><span class="p">)</span><span class="w"> </span><span class="n">at1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">group</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           mouse movement - what is new field</span>
+<span class="w">            </span><span class="n">mrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span>
+<span class="w">            </span><span class="n">mcol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">code</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zmvmse</span><span class="p">(</span><span class="n">mrow</span><span class="p">,</span><span class="w"> </span><span class="n">mcol</span><span class="p">,</span><span class="w"> </span><span class="n">nfld</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nfld</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">iswi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">nfld</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END IF</span>
+<span class="w">         </span><span class="c">!        make character response event callback</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">zcbchr</span><span class="p">(</span><span class="n">CBchid</span><span class="p">,</span><span class="w"> </span><span class="n">CFld</span><span class="p">,</span><span class="w"> </span><span class="n">ZErr</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">iswi</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">ZErr</span><span class="o">/=</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           switch fields</span>
+<span class="w">            </span><span class="n">ZErr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">at1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">            </span><span class="n">cleard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">icha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!              changed current value, check new one</span>
+<span class="w">               </span><span class="n">iwrt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SCol</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="n">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">ZHlcol</span><span class="p">:</span><span class="n">i</span><span class="p">)</span>
+<span class="w">               </span><span class="c">!hnb           CALL ZLJUST(STRING)</span>
+<span class="w">               </span><span class="n">ind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">APos</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"I"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 put integer values in reals</span>
+<span class="w">                  </span><span class="n">lmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IMin</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">lmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IMax</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+<span class="w">               </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"R"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 put real field ranges in local min/max/def</span>
+<span class="w">                  </span><span class="n">lmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RMin</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">lmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RMax</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+<span class="w">               </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"D"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 put double precision values in reals</span>
+<span class="w">                  </span><span class="n">lmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">DMin</span><span class="p">(</span><span class="n">ind</span><span class="p">),</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">lmin</span><span class="p">))</span>
+<span class="w">                  </span><span class="n">lmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">DMax</span><span class="p">(</span><span class="n">ind</span><span class="p">),</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">lmax</span><span class="p">))</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTi</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTr</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTd</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 may have arithmetic expression</span>
+<span class="w">                  </span><span class="c">!hnb</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">zljust</span><span class="p">(</span><span class="n">string</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">zljust</span><span class="p">(</span><span class="n">oldstr</span><span class="p">)</span>
+<span class="w">                  </span><span class="c">!hnb</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">zarcmp</span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">),</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">CFld</span><span class="p">),</span><span class="w"> </span><span class="n">oldstr</span><span class="p">,</span><span class="w"> </span><span class="n">string</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTf</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 file type field, check file validity</span>
+<span class="w">                  </span><span class="n">iopen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">zfilvf</span><span class="p">(</span><span class="n">CFld</span><span class="p">,</span><span class="w"> </span><span class="n">iopen</span><span class="p">,</span><span class="w"> </span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ZErr</span><span class="p">)</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!                 numeric or character field, verify validity</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">zverif</span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">),</span><span class="w"> </span><span class="n">lmin</span><span class="p">,</span><span class="w"> </span><span class="n">lmax</span><span class="p">,</span><span class="w"> </span><span class="n">FDval</span><span class="p">(</span><span class="n">CFld</span><span class="p">),</span><span class="w"> </span><span class="n">FDinv</span><span class="p">(</span><span class="n">CFld</span><span class="p">),</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">CFld</span><span class="p">),</span><span class="w"> </span><span class="n">iwrt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                        </span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ZErr</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="w">               </span><span class="c">!              ok to rewrite menu text with new value</span>
+<span class="w">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SCol</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"C"</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">FTyp</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"F"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 character field, left justify</span>
+<span class="w">                  </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">SCol</span><span class="p">(</span><span class="n">CFld</span><span class="p">):</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">string</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!                 numeric field, right justify, clear field first</span>
+<span class="w">                  </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">SCol</span><span class="p">(</span><span class="n">CFld</span><span class="p">):</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">zlntxt</span><span class="p">(</span><span class="n">string</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    something entered in field (otherwise leave field blank)</span>
+<span class="w">                     </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">zlntxt</span><span class="p">(</span><span class="n">string</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">j</span><span class="p">:</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">string</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">               END IF</span>
+<span class="w">               </span><span class="c">!               field must be correct and it isn't</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZErr</span><span class="o">/=</span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">FProt</span><span class="p">(</span><span class="n">CFld</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">ZErr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">               </span><span class="c">!              make field exit event callback</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">zcbfld</span><span class="p">(</span><span class="n">CBflid</span><span class="p">,</span><span class="w"> </span><span class="n">CFld</span><span class="p">,</span><span class="w"> </span><span class="n">ZErr</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">zwrvdr</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">ZHlcol</span><span class="p">:</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ZHllin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ZHlcol</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZErr</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 move back to start of this field</span>
+<span class="w">                  </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                  </span><span class="c">!                 dont exit</span>
+<span class="w">                  </span><span class="n">ZRet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="w">               </span><span class="c">!              turn change flag off</span>
+<span class="w">               </span><span class="n">icha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="w">            </span><span class="c">!             locate next field(or start of this one)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZRet</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">zlocfd</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="w">         </span><span class="c">!           limits currently displayed, make call to check for matches</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZWn2id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">ZRet</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">zlimit</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZRet</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!        user wants out</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZRet</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           next screen, everything filled in here?</span>
+<span class="w">            </span><span class="n">iwrt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">Loop_2_3</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="c">!              check to see if current field is hidden</span>
+<span class="w">               </span><span class="n">cflhid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fldhid</span><span class="p">(</span><span class="n">NUmhid</span><span class="p">,</span><span class="w"> </span><span class="n">HIdfld</span><span class="p">,</span><span class="w"> </span><span class="n">HIdflg</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FTo</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">cflhid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 option field, check number of options selected for this set</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">OPstno</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">OPset</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    first field of set, check this set for min selected</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">CUrsel</span><span class="p">(</span><span class="n">OPset</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">OPmnsl</span><span class="p">(</span><span class="n">OPset</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                       too few options selected for this set</span>
+<span class="w">                        </span><span class="n">wndid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span>
+<span class="w">                        </span><span class="n">lgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">97</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">lgrp</span><span class="p">)</span>
+<span class="w">                        </span><span class="c">!                       move to this field, save current field</span>
+<span class="w">                        </span><span class="n">lfld</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CFld</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zlocfd</span><span class="p">(</span><span class="o">-</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                        </span><span class="c">!                     moved out of this field,</span>
+<span class="w">                        </span><span class="c">!                     but box next to it needs highlighting</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">OPbox</span><span class="p">(</span><span class="n">lfld</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">zwrvdr</span><span class="p">(</span><span class="n">ZMntx1</span><span class="p">(</span><span class="n">SCol</span><span class="p">(</span><span class="n">lfld</span><span class="p">),</span><span class="w"> </span><span class="n">FLin</span><span class="p">(</span><span class="n">lfld</span><span class="p">)),</span><span class="w"> </span><span class="n">FLin</span><span class="p">(</span><span class="n">lfld</span><span class="p">)&amp;</span>
+<span class="w">                              </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">SCol</span><span class="p">(</span><span class="n">lfld</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                        </span><span class="c">!                       dont exit yet</span>
+<span class="w">                        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NFlds</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                  END IF</span>
+<span class="k">               ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cflhid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!                 character or numeric, check value in field</span>
+<span class="w">                  </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FLin</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SCol</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FLen</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    use all characters of 'none' string</span>
+<span class="w">                     </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!                    use only FLEN characters of 'none' string</span>
+<span class="w">                     </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  </span><span class="n">itmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">j</span><span class="p">)(</span><span class="n">SCol</span><span class="p">(</span><span class="n">i</span><span class="p">):</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">cnone</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">l</span><span class="p">))</span>
+<span class="w">                  </span><span class="n">ilen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zlntxt</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">j</span><span class="p">)(</span><span class="n">SCol</span><span class="p">(</span><span class="n">i</span><span class="p">):</span><span class="n">k</span><span class="p">))</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">itmp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">ilen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">FProt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    no value (or 'none') in this field and we wont allow it</span>
+<span class="w">                     </span><span class="n">wndid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span>
+<span class="w">                     </span><span class="n">lgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">76</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">lgrp</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">zlocfd</span><span class="p">(</span><span class="o">-</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NFlds</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">NFlds</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    not a null value, verify its a good one</span>
+<span class="w">                     </span><span class="n">ind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">APos</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"I"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                       put integer values in reals</span>
+<span class="w">                        </span><span class="n">lmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IMin</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">lmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IMax</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"R"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                       put real field ranges in local min/max/def</span>
+<span class="w">                        </span><span class="n">lmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RMin</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">lmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RMax</span><span class="p">(</span><span class="n">ind</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"D"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                       put double precision values in reals</span>
+<span class="w">                        </span><span class="n">lmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">DMin</span><span class="p">(</span><span class="n">ind</span><span class="p">),</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">lmin</span><span class="p">))</span>
+<span class="w">                        </span><span class="n">lmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">REAL</span><span class="p">(</span><span class="nb">DMax</span><span class="p">(</span><span class="n">ind</span><span class="p">),</span><span class="w"> </span><span class="nb">KIND</span><span class="o">=</span><span class="nb">KIND</span><span class="p">(</span><span class="n">lmax</span><span class="p">))</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     </span><span class="n">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">j</span><span class="p">)(</span><span class="n">SCol</span><span class="p">(</span><span class="n">i</span><span class="p">):</span><span class="n">k</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"F"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                       file type field, check file validity</span>
+<span class="w">                        </span><span class="n">iopen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zfilvf</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">iopen</span><span class="p">,</span><span class="w"> </span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ZErr</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">ELSE</span>
+<span class="w">                        </span><span class="c">!                       numeric or character field, verify validity</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zverif</span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">lmin</span><span class="p">,</span><span class="w"> </span><span class="n">lmax</span><span class="p">,</span><span class="w"> </span><span class="n">FDval</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">FDinv</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">iwrt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ZErr</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                     IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZErr</span><span class="o">/=</span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">FProt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"F"</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                        </span><span class="c">!                       field must be correct and it isn't</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">/=</span><span class="s2">"F"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!                          display message for numeric/character field</span>
+<span class="w">                           </span><span class="n">wndid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span>
+<span class="w">                           </span><span class="n">lgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">75</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">zwrtb3</span><span class="p">(</span><span class="n">wndid</span><span class="p">,</span><span class="w"> </span><span class="n">lgrp</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="w">                        </span><span class="c">!                       move to problem field</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zlocfd</span><span class="p">(</span><span class="o">-</span><span class="n">i</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NFlds</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">END IF</span>
+<span class="k">                  END IF</span>
+<span class="k">               END IF</span>
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">NFlds</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NFlds</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                    all data present, may need to open files</span>
+<span class="w">                     </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                     </span><span class="n">Loop_3_2</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="w">                        </span><span class="c">!                       check for any file type fields</span>
+<span class="w">                        </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FTyp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"F"</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">fldhid</span><span class="p">(</span><span class="n">NUmhid</span><span class="p">,</span><span class="w"> </span><span class="n">HIdfld</span><span class="p">,</span><span class="w"> </span><span class="n">HIdflg</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!                          open file by name in this field</span>
+<span class="w">                           </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SCol</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FLen</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="n">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">FLin</span><span class="p">(</span><span class="n">i</span><span class="p">))(</span><span class="n">SCol</span><span class="p">(</span><span class="n">i</span><span class="p">):</span><span class="n">k</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">iopen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="n">ZErr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">zfilvf</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">iopen</span><span class="p">,</span><span class="w"> </span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ZErr</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZErr</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                              </span><span class="c">!                             couldn't open file</span>
+<span class="w">                              </span><span class="n">ZRet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                              </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NFlds</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                        END IF</span>
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">NFlds</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!               make screen exit event callback</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZRet</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">zcbext</span><span class="p">(</span><span class="n">CBexid</span><span class="p">,</span><span class="w"> </span><span class="n">ZErr</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ZErr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">Iret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZRet</span>
+<span class="w">                           </span><span class="k">EXIT </span><span class="n">Loop_3_2</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="k">                     END DO </span><span class="n">Loop_3_2</span>
+<span class="w">                  </span><span class="k">ELSE</span>
+<span class="w">                     </span><span class="c">!                    missing or bad data</span>
+<span class="w">                     </span><span class="n">ZRet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  EXIT </span><span class="n">Loop_2_3</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            END DO </span><span class="n">Loop_2_3</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           other exits</span>
+<span class="w">            </span><span class="n">Iret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZRet</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.(</span><span class="n">Iret</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Sglchr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">group</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">)))</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">Iret</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           user leaving screen for good, clear out highlignt</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ZHlcol</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ZHllen</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zwrscr</span><span class="p">(</span><span class="n">ZMntxt</span><span class="p">(</span><span class="n">ZHllin</span><span class="p">)(</span><span class="n">ZHlcol</span><span class="p">:</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">ZHllin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ZHlcol</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!           now no active highlight</span>
+<span class="w">            </span><span class="n">ZHllin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="c">!           set dont save menu</span>
+<span class="w">            </span><span class="n">ZMnsav</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="c">!           reset protection, box flags (option type fields), and hidden fields</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zipi</span><span class="p">(</span><span class="n">NFlds</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">FProt</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zipi</span><span class="p">(</span><span class="n">NFlds</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">OPbox</span><span class="p">)</span>
+<span class="w">            </span><span class="n">NUmhid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="c">!           set flag to display screen next time through</span>
+<span class="w">            </span><span class="n">dispfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         EXIT </span><span class="n">Loop_1_4</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END DO </span><span class="n">Loop_1_4</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">zedt0m</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

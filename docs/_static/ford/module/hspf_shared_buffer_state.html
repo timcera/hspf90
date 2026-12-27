@@ -1,0 +1,1809 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hspf_shared_buffer_state &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hspf_shared_buffer_state
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.3% of total for modules and submodules.">10 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/CFBUFFSTATE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/cfbuffstate.f90.html'>CFBUFFSTATE.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hspf_shared_buffer_state</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-conrec">conrec</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-mxwdm">mxwdm</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-recno~2">recno</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-wdmfun">wdmfun</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-nxtpos">nxtpos</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-prepos">prepos</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-frepos">frepos</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-wdmcnt">wdmcnt</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-wdmopn">wdmopn</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-maxrec">maxrec</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-wibuff">wibuff</a>
+            <a class="list-group-item" href="../module/hspf_shared_buffer_state.html#variable-wrbuff">wrbuff</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_shared_buffer_state~~UsesGraph Pages: 1 -->
+<svg id="modulehspf_shared_buffer_stateUsesGraph" width="264pt" height="32pt"
+ viewBox="0.00 0.00 264.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_shared_buffer_state~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>module~~hspf_shared_buffer_state~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 259.54,-27.52 259.54,4 -4,4"/>
+<!-- module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsesGraph_node1" class="node">
+<title>module~hspf_shared_buffer_state</title>
+<polygon fill="none" stroke="black" points="255.54,-23.52 121.77,-23.52 121.77,0 255.54,0 255.54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="188.66" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_shared_buffer_state</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~hspf_shared_buffer_state~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="85.77,-23.52 0,-23.52 0,0 85.77,0 85.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="42.88" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_shared_buffer_state&#45;&gt;iso_fortran_env -->
+<g id="module~~hspf_shared_buffer_state~~UsesGraph_edge1" class="edge">
+<title>module~hspf_shared_buffer_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M121.66,-11.76C113.53,-11.76 105.29,-11.76 97.38,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="97.57,-8.26 87.57,-11.76 97.57,-15.26 97.57,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_shared_buffer_state~~UsedByGraph Pages: 1 -->
+<svg id="modulehspf_shared_buffer_stateUsedByGraph" width="232pt" height="3224pt"
+ viewBox="0.00 0.00 232.00 3224.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 3219.52)">
+<title>module~~hspf_shared_buffer_state~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-3219.52 227.77,-3219.52 227.77,4 -4,4"/>
+<!-- module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node1" class="node">
+<title>module~hspf_shared_buffer_state</title>
+<polygon fill="none" stroke="black" points="133.77,-1619.52 0,-1619.52 0,-1596 133.77,-1596 133.77,-1619.52"/>
+<text xml:space="preserve" text-anchor="middle" x="66.89" y="-1603.79" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_shared_buffer_state</text>
+</g>
+<!-- proc~mkdsn -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node2" class="node">
+<title>proc~mkdsn</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node2"><a xlink:href="../proc/mkdsn.html" xlink:title="mkdsn">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-3215.52 169.77,-3215.52 169.77,-3192 223.77,-3192 223.77,-3215.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-3199.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">mkdsn</text>
+</a>
+</g>
+</g>
+<!-- proc~mkdsn&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge1" class="edge">
+<title>proc~mkdsn&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.72,-3191.61C173.96,-3189.02 171.48,-3186.06 169.77,-3182.76 95.22,-3038.87 71.45,-1815.9 68.27,-1631.11"/>
+<polygon fill="#000000" stroke="#000000" points="71.77,-1631.08 68.1,-1621.14 64.77,-1631.2 71.77,-1631.08"/>
+</g>
+<!-- proc~prwmte -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node3" class="node">
+<title>proc~prwmte</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node3"><a xlink:href="../proc/prwmte.html" xlink:title="prwmte">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-3173.52 169.77,-3173.52 169.77,-3150 223.77,-3150 223.77,-3173.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-3157.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">prwmte</text>
+</a>
+</g>
+</g>
+<!-- proc~prwmte&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge2" class="edge">
+<title>proc~prwmte&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.72,-3149.6C173.96,-3147.02 171.48,-3144.06 169.77,-3140.76 97.16,-3000.9 71.78,-1812.81 68.31,-1631.05"/>
+<polygon fill="#000000" stroke="#000000" points="71.81,-1631.17 68.13,-1621.24 64.82,-1631.31 71.81,-1631.17"/>
+</g>
+<!-- proc~wadadi -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node4" class="node">
+<title>proc~wadadi</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node4"><a xlink:href="../proc/wadadi.html" xlink:title="wadadi">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-3131.52 169.77,-3131.52 169.77,-3108 223.77,-3108 223.77,-3131.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-3115.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wadadi</text>
+</a>
+</g>
+</g>
+<!-- proc~wadadi&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge3" class="edge">
+<title>proc~wadadi&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.73,-3107.6C173.97,-3105.01 171.48,-3102.05 169.77,-3098.76 99.12,-2962.98 72.15,-1810.74 68.36,-1631.23"/>
+<polygon fill="#000000" stroke="#000000" points="71.86,-1631.25 68.16,-1621.33 64.86,-1631.4 71.86,-1631.25"/>
+</g>
+<!-- proc~waddsi -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node5" class="node">
+<title>proc~waddsi</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node5"><a xlink:href="../proc/waddsi.html" xlink:title="waddsi">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-3089.52 169.77,-3089.52 169.77,-3066 223.77,-3066 223.77,-3089.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-3073.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">waddsi</text>
+</a>
+</g>
+</g>
+<!-- proc~waddsi&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge4" class="edge">
+<title>proc~waddsi&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.73,-3065.6C173.97,-3063.01 171.49,-3060.05 169.77,-3056.76 101.07,-2925.06 72.53,-1808.47 68.41,-1631.38"/>
+<polygon fill="#000000" stroke="#000000" points="71.91,-1631.31 68.19,-1621.39 64.92,-1631.47 71.91,-1631.31"/>
+</g>
+<!-- proc~wadgtl -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node6" class="node">
+<title>proc~wadgtl</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node6"><a xlink:href="../proc/wadgtl.html" xlink:title="wadgtl">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-3047.52 169.77,-3047.52 169.77,-3024 223.77,-3024 223.77,-3047.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-3031.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wadgtl</text>
+</a>
+</g>
+</g>
+<!-- proc~wadgtl&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge5" class="edge">
+<title>proc~wadgtl&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.74,-3023.59C173.98,-3021.01 171.49,-3018.05 169.77,-3014.76 102.99,-2887.06 72.88,-1804.9 68.46,-1631.23"/>
+<polygon fill="#000000" stroke="#000000" points="71.97,-1631.35 68.22,-1621.44 64.97,-1631.53 71.97,-1631.35"/>
+</g>
+<!-- proc~wadqck -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node7" class="node">
+<title>proc~wadqck</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node7"><a xlink:href="../proc/wadqck.html" xlink:title="wadqck">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-3005.52 169.77,-3005.52 169.77,-2982 223.77,-2982 223.77,-3005.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2989.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wadqck</text>
+</a>
+</g>
+</g>
+<!-- proc~wadqck&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge6" class="edge">
+<title>proc~wadqck&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.74,-2981.59C173.98,-2979.01 171.49,-2976.05 169.77,-2972.76 104.94,-2849.12 73.28,-1802.25 68.52,-1631.32"/>
+<polygon fill="#000000" stroke="#000000" points="72.02,-1631.38 68.25,-1621.48 65.03,-1631.57 72.02,-1631.38"/>
+</g>
+<!-- proc~wdatfx -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node8" class="node">
+<title>proc~wdatfx</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node8"><a xlink:href="../proc/wdatfx.html" xlink:title="wdatfx">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2963.52 169.77,-2963.52 169.77,-2940 223.77,-2940 223.77,-2963.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2947.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdatfx</text>
+</a>
+</g>
+</g>
+<!-- proc~wdatfx&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge7" class="edge">
+<title>proc~wdatfx&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.75,-2939.59C173.99,-2937 171.5,-2934.05 169.77,-2930.76 106.88,-2811.16 73.68,-1799.39 68.58,-1631.36"/>
+<polygon fill="#000000" stroke="#000000" points="72.08,-1631.38 68.28,-1621.49 65.09,-1631.59 72.08,-1631.38"/>
+</g>
+<!-- proc~wdbfin -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node9" class="node">
+<title>proc~wdbfin</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node9"><a xlink:href="../proc/wdbfin.html" xlink:title="wdbfin">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2921.52 169.77,-2921.52 169.77,-2898 223.77,-2898 223.77,-2921.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2905.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbfin</text>
+</a>
+</g>
+</g>
+<!-- proc~wdbfin&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge8" class="edge">
+<title>proc~wdbfin&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.76,-2897.58C173.99,-2895 171.5,-2892.04 169.77,-2888.76 108.78,-2773.13 74.06,-1795.35 68.64,-1631.12"/>
+<polygon fill="#000000" stroke="#000000" points="72.15,-1631.37 68.32,-1621.49 65.15,-1631.6 72.15,-1631.37"/>
+</g>
+<!-- proc~wdbsac -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node10" class="node">
+<title>proc~wdbsac</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node10"><a xlink:href="../proc/wdbsac.html" xlink:title="wdbsac">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2879.52 169.77,-2879.52 169.77,-2856 223.77,-2856 223.77,-2879.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2863.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbsac</text>
+</a>
+</g>
+</g>
+<!-- proc~wdbsac&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge9" class="edge">
+<title>proc~wdbsac&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.76,-2855.58C174,-2853 171.51,-2850.04 169.77,-2846.76 110.74,-2735.2 74.52,-1793.06 68.71,-1631.34"/>
+<polygon fill="#000000" stroke="#000000" points="72.21,-1631.33 68.36,-1621.46 65.22,-1631.58 72.21,-1631.33"/>
+</g>
+<!-- proc~wdbsai -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node11" class="node">
+<title>proc~wdbsai</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node11"><a xlink:href="../proc/wdbsai.html" xlink:title="wdbsai">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2837.52 169.77,-2837.52 169.77,-2814 223.77,-2814 223.77,-2837.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2821.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbsai</text>
+</a>
+</g>
+</g>
+<!-- proc~wdbsai&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge10" class="edge">
+<title>proc~wdbsai&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.77,-2813.58C174.01,-2810.99 171.51,-2808.04 169.77,-2804.76 112.63,-2697.15 74.91,-1788.69 68.77,-1631.03"/>
+<polygon fill="#000000" stroke="#000000" points="72.28,-1631.28 68.4,-1621.42 65.29,-1631.55 72.28,-1631.28"/>
+</g>
+<!-- proc~wdbsar -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node12" class="node">
+<title>proc~wdbsar</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node12"><a xlink:href="../proc/wdbsar.html" xlink:title="wdbsar">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2795.52 169.77,-2795.52 169.77,-2772 223.77,-2772 223.77,-2795.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2779.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbsar</text>
+</a>
+</g>
+</g>
+<!-- proc~wdbsar&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge11" class="edge">
+<title>proc~wdbsar&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.78,-2771.57C174.01,-2768.99 171.52,-2766.04 169.77,-2762.76 114.57,-2659.2 75.39,-1785.93 68.85,-1631.16"/>
+<polygon fill="#000000" stroke="#000000" points="72.36,-1631.2 68.44,-1621.36 65.36,-1631.49 72.36,-1631.2"/>
+</g>
+<!-- proc~wdbsgc -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node13" class="node">
+<title>proc~wdbsgc</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node13"><a xlink:href="../proc/wdbsgc.html" xlink:title="wdbsgc">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2753.52 169.77,-2753.52 169.77,-2730 223.77,-2730 223.77,-2753.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2737.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbsgc</text>
+</a>
+</g>
+</g>
+<!-- proc~wdbsgc&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge12" class="edge">
+<title>proc~wdbsgc&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.79,-2729.57C174.02,-2726.98 171.52,-2724.03 169.77,-2720.76 63.8,-2522.72 66.17,-1772.61 67.59,-1630.93"/>
+<polygon fill="#000000" stroke="#000000" points="71.09,-1631.34 67.7,-1621.31 64.09,-1631.27 71.09,-1631.34"/>
+</g>
+<!-- proc~wdbsgi -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node14" class="node">
+<title>proc~wdbsgi</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node14"><a xlink:href="../proc/wdbsgi.html" xlink:title="wdbsgi">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2711.52 169.77,-2711.52 169.77,-2688 223.77,-2688 223.77,-2711.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2695.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbsgi</text>
+</a>
+</g>
+</g>
+<!-- proc~wdbsgi&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge13" class="edge">
+<title>proc~wdbsgi&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.8,-2687.56C174.03,-2684.98 171.53,-2682.03 169.77,-2678.76 67.74,-2488.9 66.87,-1770.89 67.69,-1631.34"/>
+<polygon fill="#000000" stroke="#000000" points="71.18,-1631.53 67.75,-1621.51 64.19,-1631.49 71.18,-1631.53"/>
+</g>
+<!-- proc~wdbsgr -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node15" class="node">
+<title>proc~wdbsgr</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node15"><a xlink:href="../proc/wdbsgr.html" xlink:title="wdbsgr">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2669.52 169.77,-2669.52 169.77,-2646 223.77,-2646 223.77,-2669.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2653.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbsgr</text>
+</a>
+</g>
+</g>
+<!-- proc~wdbsgr&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge14" class="edge">
+<title>proc~wdbsgr&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.81,-2645.56C174.04,-2642.97 171.53,-2640.03 169.77,-2636.76 71.56,-2454.84 67.6,-1767.35 67.79,-1631.25"/>
+<polygon fill="#000000" stroke="#000000" points="71.29,-1631.36 67.82,-1621.35 64.29,-1631.34 71.29,-1631.36"/>
+</g>
+<!-- proc~wdckdt -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node16" class="node">
+<title>proc~wdckdt</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node16"><a xlink:href="../proc/wdckdt.html" xlink:title="wdckdt">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="223.77,-2627.52 169.77,-2627.52 169.77,-2604 223.77,-2604 223.77,-2627.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2611.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdckdt</text>
+</a>
+</g>
+</g>
+<!-- proc~wdckdt&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge15" class="edge">
+<title>proc~wdckdt&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.82,-2603.55C174.05,-2600.97 171.54,-2598.02 169.77,-2594.76 75.36,-2420.76 68.35,-1763.63 67.9,-1631.13"/>
+<polygon fill="#000000" stroke="#000000" points="71.4,-1631.48 67.88,-1621.49 64.4,-1631.5 71.4,-1631.48"/>
+</g>
+<!-- proc~wdcrea -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node17" class="node">
+<title>proc~wdcrea</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node17"><a xlink:href="../proc/wdcrea.html" xlink:title="wdcrea">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2585.52 169.77,-2585.52 169.77,-2562 223.77,-2562 223.77,-2585.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2569.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdcrea</text>
+</a>
+</g>
+</g>
+<!-- proc~wdcrea&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge16" class="edge">
+<title>proc~wdcrea&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.83,-2561.54C174.06,-2558.96 171.55,-2556.02 169.77,-2552.76 79.15,-2386.63 69.13,-1759.62 68.02,-1630.93"/>
+<polygon fill="#000000" stroke="#000000" points="71.52,-1631.25 67.95,-1621.28 64.52,-1631.31 71.52,-1631.25"/>
+</g>
+<!-- proc~wddrrc -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node18" class="node">
+<title>proc~wddrrc</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node18"><a xlink:href="../proc/wddrrc.html" xlink:title="wddrrc">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="223.77,-2543.52 169.77,-2543.52 169.77,-2520 223.77,-2520 223.77,-2543.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2527.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wddrrc</text>
+</a>
+</g>
+</g>
+<!-- proc~wddrrc&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge17" class="edge">
+<title>proc~wddrrc&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.85,-2519.54C174.07,-2516.96 171.56,-2514.02 169.77,-2510.76 83,-2352.64 69.95,-1756.63 68.15,-1631.07"/>
+<polygon fill="#000000" stroke="#000000" points="71.66,-1631.3 68.03,-1621.35 64.66,-1631.39 71.66,-1631.3"/>
+</g>
+<!-- proc~wddsck -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node19" class="node">
+<title>proc~wddsck</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node19"><a xlink:href="../proc/wddsck.html" xlink:title="wddsck">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2501.52 169.77,-2501.52 169.77,-2478 223.77,-2478 223.77,-2501.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2485.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wddsck</text>
+</a>
+</g>
+</g>
+<!-- proc~wddsck&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge18" class="edge">
+<title>proc~wddsck&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.86,-2477.53C174.09,-2474.95 171.57,-2472.01 169.77,-2468.76 86.84,-2318.59 70.82,-1753.27 68.3,-1631.12"/>
+<polygon fill="#000000" stroke="#000000" points="71.8,-1631.3 68.11,-1621.37 64.81,-1631.44 71.8,-1631.3"/>
+</g>
+<!-- proc~wddscl -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node20" class="node">
+<title>proc~wddscl</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node20"><a xlink:href="../proc/wddscl.html" xlink:title="wddscl">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2459.52 169.77,-2459.52 169.77,-2436 223.77,-2436 223.77,-2459.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2443.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wddscl</text>
+</a>
+</g>
+</g>
+<!-- proc~wddscl&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge19" class="edge">
+<title>proc~wddscl&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.88,-2435.52C174.1,-2432.94 171.57,-2430.01 169.77,-2426.76 90.65,-2284.5 71.72,-1749.57 68.46,-1631.09"/>
+<polygon fill="#000000" stroke="#000000" points="71.96,-1631.26 68.2,-1621.35 64.97,-1631.44 71.96,-1631.26"/>
+</g>
+<!-- proc~wddsdl -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node21" class="node">
+<title>proc~wddsdl</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node21"><a xlink:href="../proc/wddsdl.html" xlink:title="wddsdl">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2417.52 169.77,-2417.52 169.77,-2394 223.77,-2394 223.77,-2417.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2401.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wddsdl</text>
+</a>
+</g>
+</g>
+<!-- proc~wddsdl&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge20" class="edge">
+<title>proc~wddsdl&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.9,-2393.51C174.12,-2390.93 171.59,-2388 169.77,-2384.76 94.43,-2250.35 72.65,-1745.5 68.63,-1630.97"/>
+<polygon fill="#000000" stroke="#000000" points="72.14,-1631.16 68.3,-1621.29 65.14,-1631.4 72.14,-1631.16"/>
+</g>
+<!-- proc~wddsnp -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node22" class="node">
+<title>proc~wddsnp</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node22"><a xlink:href="../proc/wddsnp.html" xlink:title="wddsnp">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2375.52 169.77,-2375.52 169.77,-2352 223.77,-2352 223.77,-2375.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2359.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wddsnp</text>
+</a>
+</g>
+</g>
+<!-- proc~wddsnp&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge21" class="edge">
+<title>proc~wddsnp&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.18,-2351.74C174.3,-2349.1 171.65,-2346.09 169.77,-2342.76 98.27,-2216.29 73.67,-1742.1 68.83,-1631.1"/>
+<polygon fill="#000000" stroke="#000000" points="72.34,-1631.29 68.42,-1621.44 65.35,-1631.58 72.34,-1631.29"/>
+</g>
+<!-- proc~wdfcup -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node23" class="node">
+<title>proc~wdfcup</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node23"><a xlink:href="../proc/wdfcup.html" xlink:title="wdfcup">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2333.52 169.77,-2333.52 169.77,-2310 223.77,-2310 223.77,-2333.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2317.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdfcup</text>
+</a>
+</g>
+</g>
+<!-- proc~wdfcup&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge22" class="edge">
+<title>proc~wdfcup&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.2,-2309.72C174.32,-2307.09 171.67,-2304.09 169.77,-2300.76 102.07,-2182.15 74.73,-1738.17 69.05,-1631.1"/>
+<polygon fill="#000000" stroke="#000000" points="72.55,-1631.07 68.54,-1621.27 65.56,-1631.44 72.55,-1631.07"/>
+</g>
+<!-- proc~wdfdup -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node24" class="node">
+<title>proc~wdfdup</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node24"><a xlink:href="../proc/wdfdup.html" xlink:title="wdfdup">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2291.52 169.77,-2291.52 169.77,-2268 223.77,-2268 223.77,-2291.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2275.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdfdup</text>
+</a>
+</g>
+</g>
+<!-- proc~wdfdup&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge23" class="edge">
+<title>proc~wdfdup&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.23,-2267.71C174.34,-2265.08 171.68,-2262.08 169.77,-2258.76 105.83,-2147.95 75.84,-1733.81 69.29,-1630.98"/>
+<polygon fill="#000000" stroke="#000000" points="72.8,-1631.06 68.69,-1621.3 65.82,-1631.49 72.8,-1631.06"/>
+</g>
+<!-- proc~wdflck -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node25" class="node">
+<title>proc~wdflck</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node25"><a xlink:href="../proc/wdflck.html" xlink:title="wdflck">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2249.52 169.77,-2249.52 169.77,-2226 223.77,-2226 223.77,-2249.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2233.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdflck</text>
+</a>
+</g>
+</g>
+<!-- proc~wdflck&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge24" class="edge">
+<title>proc~wdflck&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.25,-2225.69C174.36,-2223.06 171.7,-2220.07 169.77,-2216.76 109.69,-2113.89 77.14,-1730.6 69.6,-1631.35"/>
+<polygon fill="#000000" stroke="#000000" points="73.1,-1631.2 68.86,-1621.49 66.12,-1631.72 73.1,-1631.2"/>
+</g>
+<!-- proc~wdflcl -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node26" class="node">
+<title>proc~wdflcl</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node26"><a xlink:href="../proc/wdflcl.html" xlink:title="wdflcl">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2207.52 169.77,-2207.52 169.77,-2184 223.77,-2184 223.77,-2207.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2191.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdflcl</text>
+</a>
+</g>
+</g>
+<!-- proc~wdflcl&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge25" class="edge">
+<title>proc~wdflcl&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.29,-2183.67C174.39,-2181.05 171.72,-2178.06 169.77,-2174.76 113.38,-2079.52 78.34,-1725.15 69.88,-1630.91"/>
+<polygon fill="#000000" stroke="#000000" points="73.38,-1630.77 69.02,-1621.12 66.41,-1631.39 73.38,-1630.77"/>
+</g>
+<!-- proc~wdflnu -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node27" class="node">
+<title>proc~wdflnu</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node27"><a xlink:href="../proc/wdflnu.html" xlink:title="wdflnu">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2165.52 169.77,-2165.52 169.77,-2142 223.77,-2142 223.77,-2165.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2149.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdflnu</text>
+</a>
+</g>
+</g>
+<!-- proc~wdflnu&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge26" class="edge">
+<title>proc~wdflnu&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.33,-2141.65C174.43,-2139.03 171.74,-2136.04 169.77,-2132.76 117.15,-2045.27 79.75,-1720.65 70.25,-1630.89"/>
+<polygon fill="#000000" stroke="#000000" points="73.75,-1630.71 69.23,-1621.13 66.79,-1631.43 73.75,-1630.71"/>
+</g>
+<!-- proc~wdgivl -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node28" class="node">
+<title>proc~wdgivl</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node28"><a xlink:href="../proc/wdgivl.html" xlink:title="wdgivl">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="223.77,-2123.52 169.77,-2123.52 169.77,-2100 223.77,-2100 223.77,-2123.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2107.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdgivl</text>
+</a>
+</g>
+</g>
+<!-- proc~wdgivl&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge27" class="edge">
+<title>proc~wdgivl&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.37,-2099.62C174.47,-2097 171.77,-2094.03 169.77,-2090.76 74.54,-1935.3 67.22,-1704.69 67.47,-1631.17"/>
+<polygon fill="#000000" stroke="#000000" points="70.97,-1631.22 67.57,-1621.19 63.97,-1631.16 70.97,-1631.22"/>
+</g>
+<!-- proc~wdlang -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node29" class="node">
+<title>proc~wdlang</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node29"><a xlink:href="../proc/wdlang.html" xlink:title="wdlang">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2081.52 169.77,-2081.52 169.77,-2058 223.77,-2058 223.77,-2081.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2065.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdlang</text>
+</a>
+</g>
+</g>
+<!-- proc~wdlang&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge28" class="edge">
+<title>proc~wdlang&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.42,-2057.59C174.51,-2054.97 171.8,-2052.01 169.77,-2048.76 81.86,-1908.3 69.65,-1700.01 68.07,-1630.94"/>
+<polygon fill="#000000" stroke="#000000" points="71.58,-1631.17 67.91,-1621.23 64.58,-1631.29 71.58,-1631.17"/>
+</g>
+<!-- proc~wdlbax -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node30" class="node">
+<title>proc~wdlbax</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node30"><a xlink:href="../proc/wdlbax.html" xlink:title="wdlbax">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-2039.52 169.77,-2039.52 169.77,-2016 223.77,-2016 223.77,-2039.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-2023.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdlbax</text>
+</a>
+</g>
+</g>
+<!-- proc~wdlbax&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge29" class="edge">
+<title>proc~wdlbax&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.48,-2015.55C174.57,-2012.94 171.84,-2009.98 169.77,-2006.76 89.39,-1881.54 72.36,-1696.21 68.81,-1631.27"/>
+<polygon fill="#000000" stroke="#000000" points="72.31,-1631.27 68.33,-1621.45 65.32,-1631.61 72.31,-1631.27"/>
+</g>
+<!-- proc~wdlget -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node31" class="node">
+<title>proc~wdlget</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node31"><a xlink:href="../proc/wdlget.html" xlink:title="wdlget">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1997.52 169.77,-1997.52 169.77,-1974 223.77,-1974 223.77,-1997.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1981.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdlget</text>
+</a>
+</g>
+</g>
+<!-- proc~wdlget&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge30" class="edge">
+<title>proc~wdlget&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.56,-1973.5C174.64,-1970.9 171.88,-1967.95 169.77,-1964.76 96.7,-1854.37 75.3,-1691.31 69.69,-1631.16"/>
+<polygon fill="#000000" stroke="#000000" points="73.2,-1631.11 68.85,-1621.45 66.22,-1631.71 73.2,-1631.11"/>
+</g>
+<!-- proc~wdllck -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node32" class="node">
+<title>proc~wdllck</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node32"><a xlink:href="../proc/wdllck.html" xlink:title="wdllck">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1955.52 169.77,-1955.52 169.77,-1932 223.77,-1932 223.77,-1955.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1939.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdllck</text>
+</a>
+</g>
+</g>
+<!-- proc~wdllck&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge31" class="edge">
+<title>proc~wdllck&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.91,-1931.68C174.89,-1929.02 172,-1926.01 169.77,-1922.76 104.08,-1827.18 78.65,-1686.57 70.82,-1631.3"/>
+<polygon fill="#000000" stroke="#000000" points="74.3,-1630.94 69.5,-1621.5 67.37,-1631.88 74.3,-1630.94"/>
+</g>
+<!-- proc~wdllsu -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node33" class="node">
+<title>proc~wdllsu</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node33"><a xlink:href="../proc/wdllsu.html" xlink:title="wdllsu">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1913.52 169.77,-1913.52 169.77,-1890 223.77,-1890 223.77,-1913.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1897.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdllsu</text>
+</a>
+</g>
+</g>
+<!-- proc~wdllsu&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge32" class="edge">
+<title>proc~wdllsu&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M178.03,-1889.6C174.99,-1886.94 172.08,-1883.96 169.77,-1880.76 111.3,-1799.59 82.37,-1680.93 72.23,-1631.13"/>
+<polygon fill="#000000" stroke="#000000" points="75.7,-1630.64 70.34,-1621.5 68.83,-1631.99 75.7,-1630.64"/>
+</g>
+<!-- proc~wdlput -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node34" class="node">
+<title>proc~wdlput</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node34"><a xlink:href="../proc/wdlput.html" xlink:title="wdlput">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1871.52 169.77,-1871.52 169.77,-1848 223.77,-1848 223.77,-1871.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1855.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdlput</text>
+</a>
+</g>
+</g>
+<!-- proc~wdlput&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge33" class="edge">
+<title>proc~wdlput&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M178.45,-1847.72C175.3,-1845.02 172.24,-1841.99 169.77,-1838.76 118.38,-1771.64 86.59,-1674.54 74.04,-1630.73"/>
+<polygon fill="#000000" stroke="#000000" points="77.47,-1630.01 71.42,-1621.31 70.73,-1631.89 77.47,-1630.01"/>
+</g>
+<!-- proc~wdmex -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node35" class="node">
+<title>proc~wdmex</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node35"><a xlink:href="../proc/wdmex.html" xlink:title="wdmex">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1829.52 169.77,-1829.52 169.77,-1806 223.77,-1806 223.77,-1829.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1813.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdmex</text>
+</a>
+</g>
+</g>
+<!-- proc~wdmex&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge34" class="edge">
+<title>proc~wdmex&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M178.65,-1805.56C175.48,-1802.87 172.36,-1799.89 169.77,-1796.76 125.32,-1743.22 91.52,-1667.26 76.47,-1630.05"/>
+<polygon fill="#000000" stroke="#000000" points="79.91,-1629.22 72.97,-1621.22 73.4,-1631.8 79.91,-1629.22"/>
+</g>
+<!-- proc~wdnxdv -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node36" class="node">
+<title>proc~wdnxdv</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node36"><a xlink:href="../proc/wdnxdv.html" xlink:title="wdnxdv">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1787.52 169.77,-1787.52 169.77,-1764 223.77,-1764 223.77,-1787.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1771.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdnxdv</text>
+</a>
+</g>
+</g>
+<!-- proc~wdnxdv&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge35" class="edge">
+<title>proc~wdnxdv&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.19,-1763.55C175.91,-1760.82 172.61,-1757.82 169.77,-1754.76 132.31,-1714.44 97.88,-1659.49 80.25,-1629.49"/>
+<polygon fill="#000000" stroke="#000000" points="83.34,-1627.85 75.29,-1620.95 77.28,-1631.36 83.34,-1627.85"/>
+</g>
+<!-- proc~wdnxps -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node37" class="node">
+<title>proc~wdnxps</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node37"><a xlink:href="../proc/wdnxps.html" xlink:title="wdnxps">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1745.52 169.77,-1745.52 169.77,-1722 223.77,-1722 223.77,-1745.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1729.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdnxps</text>
+</a>
+</g>
+</g>
+<!-- proc~wdnxps&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge36" class="edge">
+<title>proc~wdnxps&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M180.11,-1721.62C176.64,-1718.79 173.03,-1715.73 169.77,-1712.76 139.24,-1684.89 106.35,-1650.02 86.44,-1628.31"/>
+<polygon fill="#000000" stroke="#000000" points="89.09,-1626.02 79.77,-1620.99 83.92,-1630.74 89.09,-1626.02"/>
+</g>
+<!-- proc~wdprps -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node38" class="node">
+<title>proc~wdprps</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node38"><a xlink:href="../proc/wdprps.html" xlink:title="wdprps">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1703.52 169.77,-1703.52 169.77,-1680 223.77,-1680 223.77,-1703.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1687.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdprps</text>
+</a>
+</g>
+</g>
+<!-- proc~wdprps&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge37" class="edge">
+<title>proc~wdprps&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.17,-1679.55C155.86,-1665.55 120.71,-1642.46 96.04,-1626.25"/>
+<polygon fill="#000000" stroke="#000000" points="98.05,-1623.38 87.77,-1620.82 94.2,-1629.24 98.05,-1623.38"/>
+</g>
+<!-- proc~wdrcad -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node39" class="node">
+<title>proc~wdrcad</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node39"><a xlink:href="../proc/wdrcad.html" xlink:title="wdrcad">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1661.52 169.77,-1661.52 169.77,-1638 223.77,-1638 223.77,-1661.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1645.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdrcad</text>
+</a>
+</g>
+</g>
+<!-- proc~wdrcad&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge38" class="edge">
+<title>proc~wdrcad&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M169.27,-1641.06C153.81,-1635.98 133.84,-1629.42 115.72,-1623.47"/>
+<polygon fill="#000000" stroke="#000000" points="117.05,-1620.22 106.45,-1620.43 114.86,-1626.87 117.05,-1620.22"/>
+</g>
+<!-- proc~wdrcdl -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node40" class="node">
+<title>proc~wdrcdl</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node40"><a xlink:href="../proc/wdrcdl.html" xlink:title="wdrcdl">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="223.77,-1619.52 169.77,-1619.52 169.77,-1596 223.77,-1596 223.77,-1619.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1603.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdrcdl</text>
+</a>
+</g>
+</g>
+<!-- proc~wdrcdl&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge39" class="edge">
+<title>proc~wdrcdl&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M169.27,-1607.76C162.1,-1607.76 153.96,-1607.76 145.48,-1607.76"/>
+<polygon fill="#000000" stroke="#000000" points="145.7,-1604.26 135.7,-1607.76 145.7,-1611.26 145.7,-1604.26"/>
+</g>
+<!-- proc~wdrcgn -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node41" class="node">
+<title>proc~wdrcgn</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node41"><a xlink:href="../proc/wdrcgn.html" xlink:title="wdrcgn">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="223.77,-1577.52 169.77,-1577.52 169.77,-1554 223.77,-1554 223.77,-1577.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1561.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdrcgn</text>
+</a>
+</g>
+</g>
+<!-- proc~wdrcgn&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge40" class="edge">
+<title>proc~wdrcgn&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M169.27,-1574.46C153.81,-1579.54 133.84,-1586.1 115.72,-1592.05"/>
+<polygon fill="#000000" stroke="#000000" points="114.86,-1588.65 106.45,-1595.09 117.05,-1595.3 114.86,-1588.65"/>
+</g>
+<!-- proc~wdrcgo -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node42" class="node">
+<title>proc~wdrcgo</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node42"><a xlink:href="../proc/wdrcgo.html" xlink:title="wdrcgo">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="223.77,-1535.52 169.77,-1535.52 169.77,-1512 223.77,-1512 223.77,-1535.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1519.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdrcgo</text>
+</a>
+</g>
+</g>
+<!-- proc~wdrcgo&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge41" class="edge">
+<title>proc~wdrcgo&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.17,-1535.97C155.86,-1549.97 120.71,-1573.06 96.04,-1589.27"/>
+<polygon fill="#000000" stroke="#000000" points="94.2,-1586.28 87.77,-1594.7 98.05,-1592.14 94.2,-1586.28"/>
+</g>
+<!-- proc~wdrcup -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node43" class="node">
+<title>proc~wdrcup</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node43"><a xlink:href="../proc/wdrcup.html" xlink:title="wdrcup">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1493.52 169.77,-1493.52 169.77,-1470 223.77,-1470 223.77,-1493.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1477.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdrcup</text>
+</a>
+</g>
+</g>
+<!-- proc~wdrcup&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge42" class="edge">
+<title>proc~wdrcup&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M180.11,-1493.9C176.64,-1496.73 173.03,-1499.79 169.77,-1502.76 139.24,-1530.63 106.35,-1565.5 86.44,-1587.21"/>
+<polygon fill="#000000" stroke="#000000" points="83.92,-1584.78 79.77,-1594.53 89.09,-1589.5 83.92,-1584.78"/>
+</g>
+<!-- proc~wdscha -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node44" class="node">
+<title>proc~wdscha</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node44"><a xlink:href="../proc/wdscha.html" xlink:title="wdscha">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1451.52 169.77,-1451.52 169.77,-1428 223.77,-1428 223.77,-1451.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1435.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdscha</text>
+</a>
+</g>
+</g>
+<!-- proc~wdscha&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge43" class="edge">
+<title>proc~wdscha&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M179.19,-1451.97C175.91,-1454.7 172.61,-1457.7 169.77,-1460.76 132.31,-1501.08 97.88,-1556.03 80.25,-1586.03"/>
+<polygon fill="#000000" stroke="#000000" points="77.28,-1584.16 75.29,-1594.57 83.34,-1587.67 77.28,-1584.16"/>
+</g>
+<!-- proc~wdsetd -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node45" class="node">
+<title>proc~wdsetd</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node45"><a xlink:href="../proc/wdsetd.html" xlink:title="wdsetd">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1409.52 169.77,-1409.52 169.77,-1386 223.77,-1386 223.77,-1409.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1393.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdsetd</text>
+</a>
+</g>
+</g>
+<!-- proc~wdsetd&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge44" class="edge">
+<title>proc~wdsetd&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M178.65,-1409.96C175.48,-1412.65 172.36,-1415.63 169.77,-1418.76 125.32,-1472.3 91.52,-1548.26 76.47,-1585.47"/>
+<polygon fill="#000000" stroke="#000000" points="73.4,-1583.72 72.97,-1594.3 79.91,-1586.3 73.4,-1583.72"/>
+</g>
+<!-- proc~wdskbk -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node46" class="node">
+<title>proc~wdskbk</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node46"><a xlink:href="../proc/wdskbk.html" xlink:title="wdskbk">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1367.52 169.77,-1367.52 169.77,-1344 223.77,-1344 223.77,-1367.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1351.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdskbk</text>
+</a>
+</g>
+</g>
+<!-- proc~wdskbk&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge45" class="edge">
+<title>proc~wdskbk&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M178.45,-1367.8C175.3,-1370.5 172.24,-1373.53 169.77,-1376.76 118.38,-1443.88 86.59,-1540.98 74.04,-1584.79"/>
+<polygon fill="#000000" stroke="#000000" points="70.73,-1583.63 71.42,-1594.21 77.47,-1585.51 70.73,-1583.63"/>
+</g>
+<!-- proc~wdtbfn -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node47" class="node">
+<title>proc~wdtbfn</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node47"><a xlink:href="../proc/wdtbfn.html" xlink:title="wdtbfn">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1325.52 169.77,-1325.52 169.77,-1302 223.77,-1302 223.77,-1325.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1309.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdtbfn</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtbfn&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge46" class="edge">
+<title>proc~wdtbfn&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M178.03,-1325.92C174.99,-1328.58 172.08,-1331.56 169.77,-1334.76 111.3,-1415.93 82.37,-1534.59 72.23,-1584.39"/>
+<polygon fill="#000000" stroke="#000000" points="68.83,-1583.53 70.34,-1594.02 75.7,-1584.88 68.83,-1583.53"/>
+</g>
+<!-- proc~wdtbfx -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node48" class="node">
+<title>proc~wdtbfx</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node48"><a xlink:href="../proc/wdtbfx.html" xlink:title="wdtbfx">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1283.52 169.77,-1283.52 169.77,-1260 223.77,-1260 223.77,-1283.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1267.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdtbfx</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtbfx&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge47" class="edge">
+<title>proc~wdtbfx&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.91,-1283.84C174.89,-1286.5 172,-1289.51 169.77,-1292.76 104.08,-1388.34 78.65,-1528.95 70.82,-1584.22"/>
+<polygon fill="#000000" stroke="#000000" points="67.37,-1583.64 69.5,-1594.02 74.3,-1584.58 67.37,-1583.64"/>
+</g>
+<!-- proc~wdtbsp -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node49" class="node">
+<title>proc~wdtbsp</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node49"><a xlink:href="../proc/wdtbsp.html" xlink:title="wdtbsp">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1241.52 169.77,-1241.52 169.77,-1218 223.77,-1218 223.77,-1241.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1225.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdtbsp</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtbsp&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge48" class="edge">
+<title>proc~wdtbsp&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.56,-1242.02C174.64,-1244.62 171.88,-1247.57 169.77,-1250.76 96.7,-1361.15 75.3,-1524.21 69.69,-1584.36"/>
+<polygon fill="#000000" stroke="#000000" points="66.22,-1583.81 68.85,-1594.07 73.2,-1584.41 66.22,-1583.81"/>
+</g>
+<!-- proc~wdtbsu -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node50" class="node">
+<title>proc~wdtbsu</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node50"><a xlink:href="../proc/wdtbsu.html" xlink:title="wdtbsu">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1199.52 169.77,-1199.52 169.77,-1176 223.77,-1176 223.77,-1199.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1183.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdtbsu</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtbsu&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge49" class="edge">
+<title>proc~wdtbsu&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.48,-1199.97C174.57,-1202.58 171.84,-1205.54 169.77,-1208.76 89.39,-1333.98 72.36,-1519.31 68.81,-1584.25"/>
+<polygon fill="#000000" stroke="#000000" points="65.32,-1583.91 68.33,-1594.07 72.31,-1584.25 65.32,-1583.91"/>
+</g>
+<!-- proc~wdtbtm -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node51" class="node">
+<title>proc~wdtbtm</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node51"><a xlink:href="../proc/wdtbtm.html" xlink:title="wdtbtm">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1157.52 169.77,-1157.52 169.77,-1134 223.77,-1134 223.77,-1157.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1141.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdtbtm</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtbtm&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge50" class="edge">
+<title>proc~wdtbtm&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.42,-1157.93C174.51,-1160.55 171.8,-1163.51 169.77,-1166.76 81.86,-1307.22 69.65,-1515.51 68.07,-1584.58"/>
+<polygon fill="#000000" stroke="#000000" points="64.58,-1584.23 67.91,-1594.29 71.58,-1584.35 64.58,-1584.23"/>
+</g>
+<!-- proc~wdtget -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node52" class="node">
+<title>proc~wdtget</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node52"><a xlink:href="../proc/wdtget.html" xlink:title="wdtget">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1115.52 169.77,-1115.52 169.77,-1092 223.77,-1092 223.77,-1115.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1099.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdtget</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtget&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge51" class="edge">
+<title>proc~wdtget&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.37,-1115.9C174.47,-1118.52 171.77,-1121.49 169.77,-1124.76 74.54,-1280.22 67.22,-1510.83 67.47,-1584.35"/>
+<polygon fill="#000000" stroke="#000000" points="63.97,-1584.36 67.57,-1594.33 70.97,-1584.3 63.97,-1584.36"/>
+</g>
+<!-- proc~wdtpfx -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node53" class="node">
+<title>proc~wdtpfx</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node53"><a xlink:href="../proc/wdtpfx.html" xlink:title="wdtpfx">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1073.52 169.77,-1073.52 169.77,-1050 223.77,-1050 223.77,-1073.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1057.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdtpfx</text>
+</a>
+</g>
+</g>
+<!-- proc~wdtpfx&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge52" class="edge">
+<title>proc~wdtpfx&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.33,-1073.87C174.43,-1076.49 171.74,-1079.48 169.77,-1082.76 117.15,-1170.25 79.75,-1494.87 70.25,-1584.63"/>
+<polygon fill="#000000" stroke="#000000" points="66.79,-1584.09 69.23,-1594.39 73.75,-1584.81 66.79,-1584.09"/>
+</g>
+<!-- proc~wmsadi -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node54" class="node">
+<title>proc~wmsadi</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node54"><a xlink:href="../proc/wmsadi.html" xlink:title="wmsadi">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-1031.52 169.77,-1031.52 169.77,-1008 223.77,-1008 223.77,-1031.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-1015.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsadi</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsadi&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge53" class="edge">
+<title>proc~wmsadi&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.29,-1031.85C174.39,-1034.47 171.72,-1037.46 169.77,-1040.76 113.38,-1136 78.34,-1490.37 69.88,-1584.61"/>
+<polygon fill="#000000" stroke="#000000" points="66.41,-1584.13 69.02,-1594.4 73.38,-1584.75 66.41,-1584.13"/>
+</g>
+<!-- proc~wmsang -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node55" class="node">
+<title>proc~wmsang</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node55"><a xlink:href="../proc/wmsang.html" xlink:title="wmsang">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-989.52 169.77,-989.52 169.77,-966 223.77,-966 223.77,-989.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-973.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsang</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsang&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge54" class="edge">
+<title>proc~wmsang&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.25,-989.83C174.36,-992.46 171.7,-995.45 169.77,-998.76 109.69,-1101.63 77.14,-1484.92 69.6,-1584.17"/>
+<polygon fill="#000000" stroke="#000000" points="66.12,-1583.8 68.86,-1594.03 73.1,-1584.32 66.12,-1583.8"/>
+</g>
+<!-- proc~wmsbcx -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node56" class="node">
+<title>proc~wmsbcx</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node56"><a xlink:href="../proc/wmsbcx.html" xlink:title="wmsbcx">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-947.52 169.77,-947.52 169.77,-924 223.77,-924 223.77,-947.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-931.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsbcx</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsbcx&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge55" class="edge">
+<title>proc~wmsbcx&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.23,-947.81C174.34,-950.44 171.68,-953.44 169.77,-956.76 105.83,-1067.57 75.84,-1481.71 69.29,-1584.54"/>
+<polygon fill="#000000" stroke="#000000" points="65.82,-1584.03 68.69,-1594.22 72.8,-1584.46 65.82,-1584.03"/>
+</g>
+<!-- proc~wmsbtr -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node57" class="node">
+<title>proc~wmsbtr</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node57"><a xlink:href="../proc/wmsbtr.html" xlink:title="wmsbtr">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-905.52 169.77,-905.52 169.77,-882 223.77,-882 223.77,-905.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-889.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsbtr</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsbtr&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge56" class="edge">
+<title>proc~wmsbtr&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.2,-905.8C174.32,-908.43 171.67,-911.43 169.77,-914.76 102.07,-1033.37 74.73,-1477.35 69.05,-1584.42"/>
+<polygon fill="#000000" stroke="#000000" points="65.56,-1584.08 68.54,-1594.25 72.55,-1584.45 65.56,-1584.08"/>
+</g>
+<!-- proc~wmscon -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node58" class="node">
+<title>proc~wmscon</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node58"><a xlink:href="../proc/wmscon.html" xlink:title="wmscon">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-863.52 169.77,-863.52 169.77,-840 223.77,-840 223.77,-863.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-847.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmscon</text>
+</a>
+</g>
+</g>
+<!-- proc~wmscon&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge57" class="edge">
+<title>proc~wmscon&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M177.18,-863.78C174.3,-866.42 171.65,-869.43 169.77,-872.76 98.27,-999.23 73.67,-1473.42 68.83,-1584.42"/>
+<polygon fill="#000000" stroke="#000000" points="65.35,-1583.94 68.42,-1594.08 72.34,-1584.23 65.35,-1583.94"/>
+</g>
+<!-- proc~wmsfbc -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node59" class="node">
+<title>proc~wmsfbc</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node59"><a xlink:href="../proc/wmsfbc.html" xlink:title="wmsfbc">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-821.52 169.77,-821.52 169.77,-798 223.77,-798 223.77,-821.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-805.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsfbc</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsfbc&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge58" class="edge">
+<title>proc~wmsfbc&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.9,-822.01C174.12,-824.59 171.59,-827.52 169.77,-830.76 94.43,-965.17 72.65,-1470.02 68.63,-1584.55"/>
+<polygon fill="#000000" stroke="#000000" points="65.14,-1584.12 68.3,-1594.23 72.14,-1584.36 65.14,-1584.12"/>
+</g>
+<!-- proc~wmsgte -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node60" class="node">
+<title>proc~wmsgte</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node60"><a xlink:href="../proc/wmsgte.html" xlink:title="wmsgte">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-779.52 169.77,-779.52 169.77,-756 223.77,-756 223.77,-779.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-763.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsgte</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsgte&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge59" class="edge">
+<title>proc~wmsgte&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.88,-780C174.1,-782.58 171.57,-785.51 169.77,-788.76 90.65,-931.02 71.72,-1465.95 68.46,-1584.43"/>
+<polygon fill="#000000" stroke="#000000" points="64.97,-1584.08 68.2,-1594.17 71.96,-1584.26 64.97,-1584.08"/>
+</g>
+<!-- proc~wmsgtf -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node61" class="node">
+<title>proc~wmsgtf</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node61"><a xlink:href="../proc/wmsgtf.html" xlink:title="wmsgtf">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-737.52 169.77,-737.52 169.77,-714 223.77,-714 223.77,-737.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-721.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsgtf</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsgtf&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge60" class="edge">
+<title>proc~wmsgtf&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.86,-737.99C174.09,-740.57 171.57,-743.51 169.77,-746.76 86.84,-896.93 70.82,-1462.25 68.3,-1584.4"/>
+<polygon fill="#000000" stroke="#000000" points="64.81,-1584.08 68.11,-1594.15 71.8,-1584.22 64.81,-1584.08"/>
+</g>
+<!-- proc~wmsgtm -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node62" class="node">
+<title>proc~wmsgtm</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node62"><a xlink:href="../proc/wmsgtm.html" xlink:title="wmsgtm">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-695.52 169.77,-695.52 169.77,-672 223.77,-672 223.77,-695.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-679.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsgtm</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsgtm&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge61" class="edge">
+<title>proc~wmsgtm&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.85,-695.98C174.07,-698.56 171.56,-701.5 169.77,-704.76 83,-862.88 69.95,-1458.89 68.15,-1584.45"/>
+<polygon fill="#000000" stroke="#000000" points="64.66,-1584.13 68.03,-1594.17 71.66,-1584.22 64.66,-1584.13"/>
+</g>
+<!-- proc~wmsgtp -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node63" class="node">
+<title>proc~wmsgtp</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node63"><a xlink:href="../proc/wmsgtp.html" xlink:title="wmsgtp">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-653.52 169.77,-653.52 169.77,-630 223.77,-630 223.77,-653.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-637.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsgtp</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsgtp&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge62" class="edge">
+<title>proc~wmsgtp&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.83,-653.98C174.06,-656.56 171.55,-659.5 169.77,-662.76 79.15,-828.89 69.13,-1455.9 68.02,-1584.59"/>
+<polygon fill="#000000" stroke="#000000" points="64.52,-1584.21 67.95,-1594.24 71.52,-1584.27 64.52,-1584.21"/>
+</g>
+<!-- proc~wmsgtt -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node64" class="node">
+<title>proc~wmsgtt</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node64"><a xlink:href="../proc/wmsgtt.html" xlink:title="wmsgtt">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-611.52 169.77,-611.52 169.77,-588 223.77,-588 223.77,-611.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-595.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsgtt</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsgtt&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge63" class="edge">
+<title>proc~wmsgtt&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.82,-611.97C174.05,-614.55 171.54,-617.5 169.77,-620.76 75.36,-794.76 68.35,-1451.89 67.9,-1584.39"/>
+<polygon fill="#000000" stroke="#000000" points="64.4,-1584.02 67.88,-1594.03 71.4,-1584.04 64.4,-1584.02"/>
+</g>
+<!-- proc~wmspte -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node65" class="node">
+<title>proc~wmspte</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node65"><a xlink:href="../proc/wmspte.html" xlink:title="wmspte">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-569.52 169.77,-569.52 169.77,-546 223.77,-546 223.77,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmspte</text>
+</a>
+</g>
+</g>
+<!-- proc~wmspte&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge64" class="edge">
+<title>proc~wmspte&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.81,-569.96C174.04,-572.55 171.53,-575.49 169.77,-578.76 71.56,-760.68 67.6,-1448.17 67.79,-1584.27"/>
+<polygon fill="#000000" stroke="#000000" points="64.29,-1584.18 67.82,-1594.17 71.29,-1584.16 64.29,-1584.18"/>
+</g>
+<!-- proc~wmsqck -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node66" class="node">
+<title>proc~wmsqck</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node66"><a xlink:href="../proc/wmsqck.html" xlink:title="wmsqck">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-527.52 169.77,-527.52 169.77,-504 223.77,-504 223.77,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsqck</text>
+</a>
+</g>
+</g>
+<!-- proc~wmsqck&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge65" class="edge">
+<title>proc~wmsqck&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.8,-527.96C174.03,-530.54 171.53,-533.49 169.77,-536.76 67.74,-726.62 66.87,-1444.63 67.69,-1584.18"/>
+<polygon fill="#000000" stroke="#000000" points="64.19,-1584.03 67.75,-1594.01 71.18,-1583.99 64.19,-1584.03"/>
+</g>
+<!-- proc~wtbget -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node67" class="node">
+<title>proc~wtbget</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node67"><a xlink:href="../proc/wtbget.html" xlink:title="wtbget">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-485.52 169.77,-485.52 169.77,-462 223.77,-462 223.77,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtbget</text>
+</a>
+</g>
+</g>
+<!-- proc~wtbget&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge66" class="edge">
+<title>proc~wtbget&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.79,-485.95C174.02,-488.54 171.52,-491.49 169.77,-494.76 63.8,-692.8 66.17,-1442.91 67.59,-1584.59"/>
+<polygon fill="#000000" stroke="#000000" points="64.09,-1584.25 67.7,-1594.21 71.09,-1584.18 64.09,-1584.25"/>
+</g>
+<!-- proc~wtbput -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node68" class="node">
+<title>proc~wtbput</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node68"><a xlink:href="../proc/wtbput.html" xlink:title="wtbput">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-443.52 169.77,-443.52 169.77,-420 223.77,-420 223.77,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtbput</text>
+</a>
+</g>
+</g>
+<!-- proc~wtbput&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge67" class="edge">
+<title>proc~wtbput&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.78,-443.95C174.01,-446.53 171.52,-449.48 169.77,-452.76 114.57,-556.32 75.39,-1429.59 68.85,-1584.36"/>
+<polygon fill="#000000" stroke="#000000" points="65.36,-1584.03 68.44,-1594.16 72.36,-1584.32 65.36,-1584.03"/>
+</g>
+<!-- proc~wtbyfx -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node69" class="node">
+<title>proc~wtbyfx</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node69"><a xlink:href="../proc/wtbyfx.html" xlink:title="wtbyfx">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-401.52 169.77,-401.52 169.77,-378 223.77,-378 223.77,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtbyfx</text>
+</a>
+</g>
+</g>
+<!-- proc~wtbyfx&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge68" class="edge">
+<title>proc~wtbyfx&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.77,-401.94C174.01,-404.53 171.51,-407.48 169.77,-410.76 112.63,-518.37 74.91,-1426.83 68.77,-1584.49"/>
+<polygon fill="#000000" stroke="#000000" points="65.29,-1583.97 68.4,-1594.1 72.28,-1584.24 65.29,-1583.97"/>
+</g>
+<!-- proc~wtddel -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node70" class="node">
+<title>proc~wtddel</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node70"><a xlink:href="../proc/wtddel.html" xlink:title="wtddel">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-359.52 169.77,-359.52 169.77,-336 223.77,-336 223.77,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtddel</text>
+</a>
+</g>
+</g>
+<!-- proc~wtddel&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge69" class="edge">
+<title>proc~wtddel&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.76,-359.94C174,-362.52 171.51,-365.48 169.77,-368.76 110.74,-480.32 74.52,-1422.46 68.71,-1584.18"/>
+<polygon fill="#000000" stroke="#000000" points="65.22,-1583.94 68.36,-1594.06 72.21,-1584.19 65.22,-1583.94"/>
+</g>
+<!-- proc~wtfndg -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node71" class="node">
+<title>proc~wtfndg</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node71"><a xlink:href="../proc/wtfndg.html" xlink:title="wtfndg">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-317.52 169.77,-317.52 169.77,-294 223.77,-294 223.77,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtfndg</text>
+</a>
+</g>
+</g>
+<!-- proc~wtfndg&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge70" class="edge">
+<title>proc~wtfndg&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.76,-317.94C173.99,-320.52 171.5,-323.48 169.77,-326.76 108.78,-442.39 74.06,-1420.17 68.64,-1584.4"/>
+<polygon fill="#000000" stroke="#000000" points="65.15,-1583.92 68.32,-1594.03 72.15,-1584.15 65.15,-1583.92"/>
+</g>
+<!-- proc~wtfndt -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node72" class="node">
+<title>proc~wtfndt</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node72"><a xlink:href="../proc/wtfndt.html" xlink:title="wtfndt">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-275.52 169.77,-275.52 169.77,-252 223.77,-252 223.77,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtfndt</text>
+</a>
+</g>
+</g>
+<!-- proc~wtfndt&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge71" class="edge">
+<title>proc~wtfndt&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.75,-275.93C173.99,-278.52 171.5,-281.47 169.77,-284.76 106.88,-404.36 73.68,-1416.13 68.58,-1584.16"/>
+<polygon fill="#000000" stroke="#000000" points="65.09,-1583.93 68.28,-1594.03 72.08,-1584.14 65.09,-1583.93"/>
+</g>
+<!-- proc~wtgpck -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node73" class="node">
+<title>proc~wtgpck</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node73"><a xlink:href="../proc/wtgpck.html" xlink:title="wtgpck">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-233.52 169.77,-233.52 169.77,-210 223.77,-210 223.77,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtgpck</text>
+</a>
+</g>
+</g>
+<!-- proc~wtgpck&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge72" class="edge">
+<title>proc~wtgpck&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.74,-233.93C173.98,-236.51 171.49,-239.47 169.77,-242.76 104.94,-366.4 73.28,-1413.27 68.52,-1584.2"/>
+<polygon fill="#000000" stroke="#000000" points="65.03,-1583.95 68.25,-1594.04 72.02,-1584.14 65.03,-1583.95"/>
+</g>
+<!-- proc~wtgprv -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node74" class="node">
+<title>proc~wtgprv</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node74"><a xlink:href="../proc/wtgprv.html" xlink:title="wtgprv">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-191.52 169.77,-191.52 169.77,-168 223.77,-168 223.77,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtgprv</text>
+</a>
+</g>
+</g>
+<!-- proc~wtgprv&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge73" class="edge">
+<title>proc~wtgprv&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.74,-191.93C173.98,-194.51 171.49,-197.47 169.77,-200.76 102.99,-328.46 72.88,-1410.62 68.46,-1584.29"/>
+<polygon fill="#000000" stroke="#000000" points="64.97,-1583.99 68.22,-1594.08 71.97,-1584.17 64.97,-1583.99"/>
+</g>
+<!-- proc~wtgtnv -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node75" class="node">
+<title>proc~wtgtnv</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node75"><a xlink:href="../proc/wtgtnv.html" xlink:title="wtgtnv">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-149.52 169.77,-149.52 169.77,-126 223.77,-126 223.77,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtgtnv</text>
+</a>
+</g>
+</g>
+<!-- proc~wtgtnv&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge74" class="edge">
+<title>proc~wtgtnv&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.73,-149.92C173.97,-152.51 171.49,-155.47 169.77,-158.76 101.07,-290.46 72.53,-1407.05 68.41,-1584.14"/>
+<polygon fill="#000000" stroke="#000000" points="64.92,-1584.05 68.19,-1594.13 71.91,-1584.21 64.92,-1584.05"/>
+</g>
+<!-- proc~wtnwbk -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node76" class="node">
+<title>proc~wtnwbk</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node76"><a xlink:href="../proc/wtnwbk.html" xlink:title="wtnwbk">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-107.52 169.77,-107.52 169.77,-84 223.77,-84 223.77,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtnwbk</text>
+</a>
+</g>
+</g>
+<!-- proc~wtnwbk&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge75" class="edge">
+<title>proc~wtnwbk&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.73,-107.92C173.97,-110.51 171.48,-113.47 169.77,-116.76 99.12,-252.54 72.15,-1404.78 68.36,-1584.29"/>
+<polygon fill="#000000" stroke="#000000" points="64.86,-1584.12 68.16,-1594.19 71.86,-1584.27 64.86,-1584.12"/>
+</g>
+<!-- proc~wtptvl -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node77" class="node">
+<title>proc~wtptvl</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node77"><a xlink:href="../proc/wtptvl.html" xlink:title="wtptvl">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-65.52 169.77,-65.52 169.77,-42 223.77,-42 223.77,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtptvl</text>
+</a>
+</g>
+</g>
+<!-- proc~wtptvl&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge76" class="edge">
+<title>proc~wtptvl&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.72,-65.92C173.96,-68.5 171.48,-71.46 169.77,-74.76 97.16,-214.62 71.78,-1402.71 68.31,-1584.47"/>
+<polygon fill="#000000" stroke="#000000" points="64.82,-1584.21 68.13,-1594.28 71.81,-1584.35 64.82,-1584.21"/>
+</g>
+<!-- proc~wtskvx -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_node78" class="node">
+<title>proc~wtskvx</title>
+<g id="a_module~~hspf_shared_buffer_state~~UsedByGraph_node78"><a xlink:href="../proc/wtskvx.html" xlink:title="wtskvx">
+<polygon fill="#d9534f" stroke="#d9534f" points="223.77,-23.52 169.77,-23.52 169.77,0 223.77,0 223.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="196.77" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wtskvx</text>
+</a>
+</g>
+</g>
+<!-- proc~wtskvx&#45;&gt;module~hspf_shared_buffer_state -->
+<g id="module~~hspf_shared_buffer_state~~UsedByGraph_edge77" class="edge">
+<title>proc~wtskvx&#45;&gt;module~hspf_shared_buffer_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M176.72,-23.91C173.96,-26.5 171.48,-29.46 169.77,-32.76 95.22,-176.65 71.45,-1399.62 68.27,-1584.41"/>
+<polygon fill="#000000" stroke="#000000" points="64.77,-1584.32 68.1,-1594.38 71.77,-1584.44 64.77,-1584.32"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-conrec"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter
+            </td>
+            <td>::</td>
+            <td><strong>conrec</strong></td>
+<td> =</td>
+                <td>10</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mxwdm"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter
+            </td>
+            <td>::</td>
+            <td><strong>mxwdm</strong></td>
+<td> =</td>
+                <td>5</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-recno~2"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>recno</strong>(conrec)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wdmfun"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>wdmfun</strong>(conrec)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nxtpos"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>nxtpos</strong>(conrec)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-prepos"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>prepos</strong>(conrec)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-frepos"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>frepos</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wdmcnt"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>wdmcnt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wdmopn"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>wdmopn</strong>(mxwdm)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-maxrec"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>maxrec</strong>(mxwdm)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wibuff"></span>
+              integer(kind=INT32),
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>wibuff</strong>(512,conrec)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wrbuff"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>wrbuff</strong>(512,conrec)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

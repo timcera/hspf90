@@ -1,0 +1,955 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>ftable &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>ftable
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">186 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HRCHHYD.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hrchhyd.f90.html'>HRCHHYD.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">ftable</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/ftable.html#src">ftable</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine ftable(Ftabno, Afact, Vfact, Nrows, Ncols, Rchtab, Vzerpt, Retcod)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_crintp_storage.html'>hspf_crintp_storage</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~ftable~~UsesGraph Pages: 1 -->
+<svg id="procftableUsesGraph" width="365pt" height="32pt"
+ viewBox="0.00 0.00 365.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~ftable~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>proc~~ftable~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 360.79,-27.52 360.79,4 -4,4"/>
+<!-- proc~ftable -->
+<g id="proc~~ftable~~UsesGraph_node1" class="node">
+<title>proc~ftable</title>
+<polygon fill="none" stroke="black" points="356.79,-23.52 302.79,-23.52 302.79,0 356.79,0 356.79,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="329.79" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">ftable</text>
+</g>
+<!-- module~hspf_crintp_storage -->
+<g id="proc~~ftable~~UsesGraph_node2" class="node">
+<title>module~hspf_crintp_storage</title>
+<g id="a_proc~~ftable~~UsesGraph_node2"><a xlink:href="../module/hspf_crintp_storage.html" xlink:title="hspf_crintp_storage">
+<polygon fill="#337ab7" stroke="#337ab7" points="266.79,-23.52 160.77,-23.52 160.77,0 266.79,0 266.79,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="213.78" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_crintp_storage</text>
+</a>
+</g>
+</g>
+<!-- proc~ftable&#45;&gt;module~hspf_crintp_storage -->
+<g id="proc~~ftable~~UsesGraph_edge1" class="edge">
+<title>proc~ftable&#45;&gt;module~hspf_crintp_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M302.35,-11.76C295.11,-11.76 286.94,-11.76 278.58,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="278.63,-8.26 268.63,-11.76 278.63,-15.26 278.63,-8.26"/>
+</g>
+<!-- module~hspf_crintp_parameters -->
+<g id="proc~~ftable~~UsesGraph_node3" class="node">
+<title>module~hspf_crintp_parameters</title>
+<g id="a_proc~~ftable~~UsesGraph_node3"><a xlink:href="../module/hspf_crintp_parameters.html" xlink:title="hspf_crintp_parameters">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.77,-23.52 0,-23.52 0,0 124.77,0 124.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.38" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_crintp_parameters</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_crintp_storage&#45;&gt;module~hspf_crintp_parameters -->
+<g id="proc~~ftable~~UsesGraph_edge2" class="edge">
+<title>module~hspf_crintp_storage&#45;&gt;module~hspf_crintp_parameters</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M160.53,-11.76C152.75,-11.76 144.62,-11.76 136.5,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="136.61,-8.26 126.61,-11.76 136.61,-15.26 136.61,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ftabno"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ftabno</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-afact"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Afact</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vfact"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Vfact</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nrows~2"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nrows</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ncols"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ncols</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rchtab"></span>
+              real,
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              DIMENSION(1000)
+            </td>
+            <td>::</td>
+            <td><strong>Rchtab</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vzerpt"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Vzerpt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-retcod~41"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Retcod</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~ftable~~CallsGraph Pages: 1 -->
+<svg id="procftableCallsGraph" width="152pt" height="242pt"
+ viewBox="0.00 0.00 152.00 242.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~ftable~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 237.52)">
+<title>proc~~ftable~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-237.52 148,-237.52 148,4 -4,4"/>
+<!-- proc~ftable -->
+<g id="proc~~ftable~~CallsGraph_node1" class="node">
+<title>proc~ftable</title>
+<polygon fill="none" stroke="black" points="54,-128.52 0,-128.52 0,-105 54,-105 54,-128.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-112.79" font-family="Helvetica,sans-Serif" font-size="10.50">ftable</text>
+</g>
+<!-- dumper -->
+<g id="proc~~ftable~~CallsGraph_node2" class="node">
+<title>dumper</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dumper</text>
+</g>
+<!-- proc~ftable&#45;&gt;dumper -->
+<g id="proc~~ftable~~CallsGraph_edge1" class="edge">
+<title>proc~ftable&#45;&gt;dumper</title>
+<path fill="none" stroke="#000000" d="M35.55,-128.91C46.43,-145.95 67.69,-177.45 90,-200.76 90.46,-201.24 90.94,-201.73 91.42,-202.21"/>
+<polygon fill="#000000" stroke="#000000" points="88.86,-204.61 98.64,-208.7 93.54,-199.41 88.86,-204.61"/>
+</g>
+<!-- getuci -->
+<g id="proc~~ftable~~CallsGraph_node3" class="node">
+<title>getuci</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">getuci</text>
+</g>
+<!-- proc~ftable&#45;&gt;getuci -->
+<g id="proc~~ftable~~CallsGraph_edge2" class="edge">
+<title>proc~ftable&#45;&gt;getuci</title>
+<path fill="none" stroke="#000000" d="M44.97,-128.91C57.75,-138.06 75.5,-150.77 90.06,-161.19"/>
+<polygon fill="#000000" stroke="#000000" points="87.69,-163.79 97.85,-166.77 91.76,-158.1 87.69,-163.79"/>
+</g>
+<!-- getvec -->
+<g id="proc~~ftable~~CallsGraph_node4" class="node">
+<title>getvec</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">getvec</text>
+</g>
+<!-- proc~ftable&#45;&gt;getvec -->
+<g id="proc~~ftable~~CallsGraph_edge3" class="edge">
+<title>proc~ftable&#45;&gt;getvec</title>
+<path fill="none" stroke="#000000" d="M54.4,-123.06C61.97,-124.87 70.38,-126.87 78.48,-128.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-132.2 88.14,-131.11 79.23,-125.39 77.6,-132.2"/>
+</g>
+<!-- omsg -->
+<g id="proc~~ftable~~CallsGraph_node5" class="node">
+<title>omsg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsg</text>
+</g>
+<!-- proc~ftable&#45;&gt;omsg -->
+<g id="proc~~ftable~~CallsGraph_edge4" class="edge">
+<title>proc~ftable&#45;&gt;omsg</title>
+<path fill="none" stroke="#000000" d="M54.4,-110.46C61.97,-108.65 70.38,-106.65 78.48,-104.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-108.13 88.14,-102.41 77.6,-101.32 79.23,-108.13"/>
+</g>
+<!-- omstc -->
+<g id="proc~~ftable~~CallsGraph_node6" class="node">
+<title>omstc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstc</text>
+</g>
+<!-- proc~ftable&#45;&gt;omstc -->
+<g id="proc~~ftable~~CallsGraph_edge5" class="edge">
+<title>proc~ftable&#45;&gt;omstc</title>
+<path fill="none" stroke="#000000" d="M44.97,-104.61C57.75,-95.46 75.5,-82.75 90.06,-72.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.76,-75.42 97.85,-66.75 87.69,-69.73 91.76,-75.42"/>
+</g>
+<!-- omsti -->
+<g id="proc~~ftable~~CallsGraph_node7" class="node">
+<title>omsti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsti</text>
+</g>
+<!-- proc~ftable&#45;&gt;omsti -->
+<g id="proc~~ftable~~CallsGraph_edge6" class="edge">
+<title>proc~ftable&#45;&gt;omsti</title>
+<path fill="none" stroke="#000000" d="M35.55,-104.61C46.43,-87.57 67.69,-56.07 90,-32.76 90.46,-32.28 90.94,-31.79 91.42,-31.31"/>
+<polygon fill="#000000" stroke="#000000" points="93.54,-34.11 98.64,-24.82 88.86,-28.91 93.54,-34.11"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">ftable</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">,</span><span class="w"> </span><span class="n">Afact</span><span class="p">,</span><span class="w"> </span><span class="n">Vfact</span><span class="p">,</span><span class="w"> </span><span class="n">Nrows</span><span class="p">,</span><span class="w"> </span><span class="n">Ncols</span><span class="p">,</span><span class="w"> </span><span class="n">Rchtab</span><span class="p">,</span><span class="w"> </span><span class="n">Vzerpt</span><span class="p">,</span><span class="w"> </span><span class="n">Retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_crintp_storage</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ecount</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">crinv1_ecount</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="k">file</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">crinv1_file</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nftabs</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">crinv1_nftabs</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">outlev</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">crinv1_outlev</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tabinx</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">crinv1_tabinx</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Process an FTABLE referred to in the input to the HYDR section</span>
+<span class="w">   </span><span class="c">!     of the RCHRES module</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ftabno</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Afact</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Vfact</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nrows</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ncols</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rchtab</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Vzerpt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Retcod</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     FTABNO - ftable number</span>
+<span class="w">   </span><span class="c">!     AFACT  - area conversion factor</span>
+<span class="w">   </span><span class="c">!     VFACT  - volume conversion factor</span>
+<span class="w">   </span><span class="c">!     NROWS  - number of rows in ftable</span>
+<span class="w">   </span><span class="c">!     NCOLS  - number of columns in ftable</span>
+<span class="w">   </span><span class="c">!     RCHTAB - ftable stored as a scaler</span>
+<span class="w">   </span><span class="c">!     VZERPT - pointer to highest row for which volume is zero</span>
+<span class="w">   </span><span class="c">!     RETCOD - return code</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     + + + COMMON BLOCKS- SCRTCH, VERSION INTERP1 + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cextfg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dummy</span><span class="p">,</span><span class="w"> </span><span class="n">errfg</span><span class="p">,</span><span class="w"> </span><span class="n">extfg</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">ibase</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">keynd</span><span class="p">,</span><span class="w"> </span><span class="n">keyst</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">nc</span><span class="p">,</span><span class="w"> </span><span class="n">no</span><span class="p">,</span><span class="w"> </span><span class="n">nr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">valset</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pdepth</span><span class="p">,</span><span class="w"> </span><span class="n">pvol</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rval</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rval5</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ucibf</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ucibf1</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">valno</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">dumper</span><span class="p">,</span><span class="w"> </span><span class="n">getuci</span><span class="p">,</span><span class="w"> </span><span class="n">getvec</span><span class="p">,</span><span class="w"> </span><span class="n">omsg</span><span class="p">,</span><span class="w"> </span><span class="n">omstc</span><span class="p">,</span><span class="w"> </span><span class="n">omsti</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">i0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="n">messu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">FIle</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">msgfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">FIle</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<span class="w">   </span><span class="n">sclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">341</span>
+
+<span class="w">   </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">OUtlev</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       processing message</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99005</span><span class="p">)</span><span class="w"> </span><span class="n">Ftabno</span>
+
+<span class="w">      </span><span class="c">!     + + + OUTPUT FORMATS + + +</span>
+<span class="w">      </span><span class="mi">99005</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" PROCESSING FTABLE NO. "</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     check that the reference is valid</span>
+<span class="w">   </span><span class="n">no</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valno</span><span class="p">(</span><span class="n">NFtabs</span><span class="p">,</span><span class="w"> </span><span class="n">TAbinx</span><span class="p">,</span><span class="w"> </span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">no</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       error - ftable referred to not found in ftable index</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">      </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       ftable found - process it</span>
+<span class="w">      </span><span class="n">keyst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TAbinx</span><span class="p">(</span><span class="n">no</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">      </span><span class="n">keynd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TAbinx</span><span class="p">(</span><span class="n">no</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!         dump ftable records</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">OUtlev</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">dumper</span><span class="p">(</span><span class="n">keyst</span><span class="p">,</span><span class="w"> </span><span class="n">keynd</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">)</span>
+
+<span class="w">      </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">keyst</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">getuci</span><span class="p">(</span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf</span><span class="p">)</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="n">Nrows</span><span class="p">,</span><span class="w"> </span><span class="n">Ncols</span>
+
+<span class="w">      </span><span class="c">!     + + + INPUT FORMATS + + +</span>
+<span class="w">      </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">2</span><span class="n">I5</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">      </span><span class="c">!         error - invalid numeric input</span>
+<span class="w">      </span><span class="mi">50</span><span class="w"> </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">      </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">28</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">      </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+
+<span class="w">      </span><span class="c">!       check to see if this is the new extended format ftable</span>
+<span class="w">      </span><span class="mi">100</span><span class="w"> </span><span class="n">extfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span><span class="w"> </span><span class="n">cextfg</span>
+<span class="w">      </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">14</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a1</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!         this is the extended format ftable</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cextfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"E"</span><span class="p">)</span><span class="w"> </span><span class="n">extfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">      </span><span class="c">!       check values from heading</span>
+<span class="w">      </span><span class="mi">150</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nrows</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         no rows</span>
+<span class="w">         </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ncols</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">Ncols</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         not enough or too many columns</span>
+<span class="w">         </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">dummy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ncols</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Nrows</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">dummy</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           too much space required</span>
+<span class="w">            </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!           heading values ok</span>
+<span class="w">            </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      END IF</span>
+<span class="w">      </span><span class="c">!         too many columns for extended format version</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">extfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Ncols</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">errfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         error - ftable must have one or more rows, between three</span>
+<span class="w">         </span><span class="c">!         and eight columns and not more than 1000 values</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Nrows</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ncols</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">         </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">errfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         error for extended format - ftable must have one or more rows,</span>
+<span class="w">         </span><span class="c">!         between three and five columns and not more than 1000 values</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Nrows</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ncols</span><span class="p">)</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">45</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">         </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         process the ftable</span>
+<span class="w">         </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="n">pdepth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="n">pvol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">         </span><span class="c">!         dountil nr= nrows or errfg= 1</span>
+<span class="w">         </span><span class="n">Vzerpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="n">nr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="n">Loop_1_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="k">            </span><span class="n">nr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">keynd</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!             error - no. of rows spec'd for ftable puts it beyond</span>
+<span class="w">               </span><span class="c">!             its end delimiter</span>
+<span class="w">               </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Nrows</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">keynd</span><span class="p">)</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">               </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="w">               </span><span class="c">!             process the row</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">getuci</span><span class="p">(</span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="k">FIle</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               pest supplemental file in use</span>
+<span class="w">                  </span><span class="c">!               see if this record needs updating</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">getvec</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Ncols</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">OUtlev</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="n">rval</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">,</span><span class="w"> </span><span class="n">valset</span><span class="p">)</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!               no pest supplemental file in use</span>
+<span class="w">                  </span><span class="n">valset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">END IF</span>
+
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">extfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               normal ftable format</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">valset</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 no values from pest sup file</span>
+<span class="w">                     </span><span class="k">READ</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">152</span><span class="p">)</span><span class="w"> </span><span class="n">rval</span>
+<span class="w">                     </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">8</span><span class="n">F10</span><span class="p">.</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  GOTO</span><span class="w"> </span><span class="mi">155</span>
+<span class="w">                  </span><span class="c">!                 error - invalid numeric input</span>
+<span class="w">                  </span><span class="mi">152</span><span class="w"> </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">nr</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">29</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="w">                  </span><span class="c">!               extended format ftable</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">valset</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                     </span><span class="c">!                 no values from pest sup file</span>
+<span class="w">                     </span><span class="k">READ</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">154</span><span class="p">)</span><span class="w"> </span><span class="n">rval5</span>
+<span class="w">                     </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">5</span><span class="n">F15</span><span class="p">.</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval5</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval5</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval5</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval5</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval5</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">                     </span><span class="n">rval</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">                  </span><span class="k">END IF</span>
+<span class="k">                  GOTO</span><span class="w"> </span><span class="mi">155</span>
+<span class="w">                  </span><span class="c">!                 error - invalid numeric input</span>
+<span class="w">                  </span><span class="mi">154</span><span class="w"> </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">nr</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">29</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">               </span><span class="k">END IF</span>
+
+<span class="w">               </span><span class="c">!             check values are not negative</span>
+<span class="w">               </span><span class="mi">155</span><span class="w"> </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">DO </span><span class="n">nc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ncols</span>
+<span class="w">                  </span><span class="c">!                 negative value</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">rval</span><span class="p">(</span><span class="n">nc</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">errfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">END DO</span>
+
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">errfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               error - negative value</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">nr</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">               </span><span class="k">END IF</span>
+
+<span class="w">               </span><span class="c">!             check that depth and volume are not decreasing</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">rval</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">pdepth</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">rval</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">pvol</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!               error</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">nr</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">               </span><span class="k">END IF</span>
+
+<span class="w">               </span><span class="c">!             if (rval(3).ne.0.0) then</span>
+<span class="w">               </span><span class="c">!               update value which points to highest row for which</span>
+<span class="w">               </span><span class="c">!               volume is zero</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">rval</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">1.0E-10</span><span class="p">)</span><span class="w"> </span><span class="n">Vzerpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nr</span>
+
+<span class="w">               </span><span class="c">!             remember depth and volume for processing next row</span>
+<span class="w">               </span><span class="n">pdepth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">               </span><span class="n">pvol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">               </span><span class="c">!             convert values to internal units</span>
+<span class="w">               </span><span class="c">!             area</span>
+<span class="w">               </span><span class="n">rval</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Afact</span>
+<span class="w">               </span><span class="c">!             volume</span>
+<span class="w">               </span><span class="n">rval</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Vfact</span>
+
+<span class="w">               </span><span class="c">!             store values in rchtab(*)</span>
+<span class="w">               </span><span class="n">ibase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">nr</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Ncols</span>
+<span class="w">               </span><span class="k">DO </span><span class="n">nc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ncols</span>
+<span class="w">                  </span><span class="n">Rchtab</span><span class="p">(</span><span class="n">ibase</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nc</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rval</span><span class="p">(</span><span class="n">nc</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END DO</span>
+<span class="k">            END IF</span>
+<span class="w">            </span><span class="c">!           loop back for more rows</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Nrows</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">errfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">Vzerpt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!           error - ftable must have at least one row with zero volume</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Ftabno</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">Vzerpt</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">19</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">ECount</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               EXIT </span><span class="n">Loop_1_1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">         END DO </span><span class="n">Loop_1_1</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">OUtlev</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span><span class="w"> </span><span class="n">Ftabno</span>
+<span class="w">      </span><span class="mi">99006</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" FINISHED PROCESSING FTABLE NO. "</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">ftable</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1042 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>phos &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>phos
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">146 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HPERPHO.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hperpho.f90.html'>HPERPHO.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">phos</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/phos.html#src">phos</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine phos()
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_cplph.html'>hspf_scratch_cplph</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_base.html'>hspf_scratch_base</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~phos~~UsesGraph Pages: 1 -->
+<svg id="procphosUsesGraph" width="544pt" height="74pt"
+ viewBox="0.00 0.00 544.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~phos~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~phos~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 539.56,-69.52 539.56,4 -4,4"/>
+<!-- proc~phos -->
+<g id="proc~~phos~~UsesGraph_node1" class="node">
+<title>proc~phos</title>
+<polygon fill="none" stroke="black" points="535.56,-44.52 481.56,-44.52 481.56,-21 535.56,-21 535.56,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="508.56" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">phos</text>
+</g>
+<!-- module~hspf_scratch_base -->
+<g id="proc~~phos~~UsesGraph_node2" class="node">
+<title>module~hspf_scratch_base</title>
+<g id="a_proc~~phos~~UsesGraph_node2"><a xlink:href="../module/hspf_scratch_base.html" xlink:title="hspf_scratch_base">
+<polygon fill="#337ab7" stroke="#337ab7" points="283.67,-65.52 182.14,-65.52 182.14,-42 283.67,-42 283.67,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.91" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_base</text>
+</a>
+</g>
+</g>
+<!-- proc~phos&#45;&gt;module~hspf_scratch_base -->
+<g id="proc~~phos~~UsesGraph_edge1" class="edge">
+<title>proc~phos&#45;&gt;module~hspf_scratch_base</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M481.32,-34.77C438.8,-38.04 353.74,-44.56 295.33,-49.05"/>
+<polygon fill="#000000" stroke="#000000" points="295.24,-45.54 285.53,-49.8 295.77,-52.52 295.24,-45.54"/>
+</g>
+<!-- module~hspf_scratch_cplph -->
+<g id="proc~~phos~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_cplph</title>
+<g id="a_proc~~phos~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_cplph.html" xlink:title="hspf_scratch_cplph">
+<polygon fill="#337ab7" stroke="#337ab7" points="445.56,-24.52 341.79,-24.52 341.79,-1 445.56,-1 445.56,-24.52"/>
+<text xml:space="preserve" text-anchor="middle" x="393.68" y="-8.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cplph</text>
+</a>
+</g>
+</g>
+<!-- proc~phos&#45;&gt;module~hspf_scratch_cplph -->
+<g id="proc~~phos~~UsesGraph_edge2" class="edge">
+<title>proc~phos&#45;&gt;module~hspf_scratch_cplph</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M481.09,-28.07C473.75,-26.77 465.46,-25.3 456.99,-23.8"/>
+<polygon fill="#000000" stroke="#000000" points="457.76,-20.38 447.3,-22.08 456.54,-27.28 457.76,-20.38"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~phos~~UsesGraph_node4" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~phos~~UsesGraph_node4"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;iso_fortran_env -->
+<g id="proc~~phos~~UsesGraph_edge3" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M181.69,-53.76C161.18,-53.76 137.42,-53.76 116.58,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="116.85,-50.26 106.85,-53.76 116.85,-57.26 116.85,-50.26"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="proc~~phos~~UsesGraph_node5" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_proc~~phos~~UsesGraph_node5"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~phos~~UsesGraph_edge4" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M183.05,-41.61C164.32,-36.95 142.72,-31.58 123.05,-26.69"/>
+<polygon fill="#000000" stroke="#000000" points="124.06,-23.34 113.51,-24.32 122.37,-30.13 124.06,-23.34"/>
+</g>
+<!-- module~hspf_scratch_cplph_storage -->
+<g id="proc~~phos~~UsesGraph_node6" class="node">
+<title>module~hspf_scratch_cplph_storage</title>
+<g id="a_proc~~phos~~UsesGraph_node6"><a xlink:href="../module/hspf_scratch_cplph_storage.html" xlink:title="hspf_scratch_cplph_storage">
+<polygon fill="#337ab7" stroke="#337ab7" points="305.79,-23.52 160.02,-23.52 160.02,0 305.79,0 305.79,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.91" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cplph_storage</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cplph&#45;&gt;module~hspf_scratch_cplph_storage -->
+<g id="proc~~phos~~UsesGraph_edge5" class="edge">
+<title>module~hspf_scratch_cplph&#45;&gt;module~hspf_scratch_cplph_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M341.57,-12.44C333.77,-12.39 325.57,-12.34 317.3,-12.29"/>
+<polygon fill="#000000" stroke="#000000" points="317.56,-8.79 307.54,-12.22 317.52,-15.79 317.56,-8.79"/>
+</g>
+<!-- module~hspf_scratch_cplph_storage&#45;&gt;iso_fortran_env -->
+<g id="proc~~phos~~UsesGraph_edge6" class="edge">
+<title>module~hspf_scratch_cplph_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M183.05,-23.91C162.06,-29.13 137.48,-35.24 116.05,-40.57"/>
+<polygon fill="#000000" stroke="#000000" points="115.49,-37.1 106.63,-42.91 117.18,-43.9 115.49,-37.1"/>
+</g>
+<!-- module~hspf_scratch_cplph_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~phos~~UsesGraph_edge7" class="edge">
+<title>module~hspf_scratch_cplph_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.79,-11.76C151.9,-11.76 143.86,-11.76 135.96,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="136.03,-8.26 126.03,-11.76 136.03,-15.26 136.03,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+    <em>None</em>
+    <br>
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~phos~~CallsGraph Pages: 1 -->
+<svg id="procphosCallsGraph" width="152pt" height="368pt"
+ viewBox="0.00 0.00 152.00 368.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~phos~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 363.52)">
+<title>proc~~phos~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-363.52 148,-363.52 148,4 -4,4"/>
+<!-- proc~phos -->
+<g id="proc~~phos~~CallsGraph_node1" class="node">
+<title>proc~phos</title>
+<polygon fill="none" stroke="black" points="54,-191.52 0,-191.52 0,-168 54,-168 54,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50">phos</text>
+</g>
+<!-- agrget -->
+<g id="proc~~phos~~CallsGraph_node2" class="node">
+<title>agrget</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">agrget</text>
+</g>
+<!-- proc~phos&#45;&gt;agrget -->
+<g id="proc~~phos~~CallsGraph_edge1" class="edge">
+<title>proc~phos&#45;&gt;agrget</title>
+<path fill="none" stroke="#000000" d="M30.92,-191.83C37.77,-218.32 56.85,-282.72 90,-326.76 90.15,-326.96 90.3,-327.15 90.45,-327.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-329.69 97.31,-334.43 92.87,-324.81 87.84,-329.69"/>
+</g>
+<!-- hreqts -->
+<g id="proc~~phos~~CallsGraph_node3" class="node">
+<title>hreqts</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hreqts</text>
+</g>
+<!-- proc~phos&#45;&gt;hreqts -->
+<g id="proc~~phos~~CallsGraph_edge2" class="edge">
+<title>proc~phos&#45;&gt;hreqts</title>
+<path fill="none" stroke="#000000" d="M33.44,-192C42.97,-212.58 64.12,-254.8 90,-284.76 90.34,-285.16 90.69,-285.55 91.05,-285.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-288.33 98.15,-292.67 93.3,-283.25 88.48,-288.33"/>
+</g>
+<!-- phorxn -->
+<g id="proc~~phos~~CallsGraph_node4" class="node">
+<title>phorxn</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">phorxn</text>
+</g>
+<!-- proc~phos&#45;&gt;phorxn -->
+<g id="proc~~phos~~CallsGraph_edge3" class="edge">
+<title>proc~phos&#45;&gt;phorxn</title>
+<path fill="none" stroke="#000000" d="M39.04,-191.77C51.15,-204.76 71.35,-225.86 90,-242.76 90.61,-243.32 91.24,-243.87 91.87,-244.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-246.85 99.2,-250.63 93.82,-241.5 89.31,-246.85"/>
+</g>
+<!-- sdfrac -->
+<g id="proc~~phos~~CallsGraph_node5" class="node">
+<title>sdfrac</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">sdfrac</text>
+</g>
+<!-- proc~phos&#45;&gt;sdfrac -->
+<g id="proc~~phos~~CallsGraph_edge4" class="edge">
+<title>proc~phos&#45;&gt;sdfrac</title>
+<path fill="none" stroke="#000000" d="M53.45,-191.91C61.84,-195.91 71.34,-200.44 80.35,-204.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-207.84 89.24,-208.99 81.72,-201.52 78.71,-207.84"/>
+</g>
+<!-- sedmov -->
+<g id="proc~~phos~~CallsGraph_node6" class="node">
+<title>sedmov</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">sedmov</text>
+</g>
+<!-- proc~phos&#45;&gt;sedmov -->
+<g id="proc~~phos~~CallsGraph_edge5" class="edge">
+<title>proc~phos&#45;&gt;sedmov</title>
+<path fill="none" stroke="#000000" d="M54.4,-179.76C61.89,-179.76 70.18,-179.76 78.2,-179.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-183.26 88.1,-179.76 78.1,-176.26 78.1,-183.26"/>
+</g>
+<!-- submov -->
+<g id="proc~~phos~~CallsGraph_node7" class="node">
+<title>submov</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">submov</text>
+</g>
+<!-- proc~phos&#45;&gt;submov -->
+<g id="proc~~phos~~CallsGraph_edge6" class="edge">
+<title>proc~phos&#45;&gt;submov</title>
+<path fill="none" stroke="#000000" d="M53.45,-167.61C61.84,-163.61 71.34,-159.08 80.35,-154.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-158 89.24,-150.53 78.71,-151.68 81.72,-158"/>
+</g>
+<!-- topmov -->
+<g id="proc~~phos~~CallsGraph_node8" class="node">
+<title>topmov</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">topmov</text>
+</g>
+<!-- proc~phos&#45;&gt;topmov -->
+<g id="proc~~phos~~CallsGraph_edge7" class="edge">
+<title>proc~phos&#45;&gt;topmov</title>
+<path fill="none" stroke="#000000" d="M39.04,-167.75C51.15,-154.76 71.35,-133.66 90,-116.76 90.61,-116.2 91.24,-115.65 91.87,-115.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-118.02 99.2,-108.89 89.31,-112.67 93.82,-118.02"/>
+</g>
+<!-- yupini -->
+<g id="proc~~phos~~CallsGraph_node9" class="node">
+<title>yupini</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">yupini</text>
+</g>
+<!-- proc~phos&#45;&gt;yupini -->
+<g id="proc~~phos~~CallsGraph_edge8" class="edge">
+<title>proc~phos&#45;&gt;yupini</title>
+<path fill="none" stroke="#000000" d="M33.44,-167.52C42.97,-146.94 64.12,-104.72 90,-74.76 90.34,-74.36 90.69,-73.97 91.05,-73.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-76.27 98.15,-66.85 88.48,-71.19 93.3,-76.27"/>
+</g>
+<!-- yuptgt -->
+<g id="proc~~phos~~CallsGraph_node10" class="node">
+<title>yuptgt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">yuptgt</text>
+</g>
+<!-- proc~phos&#45;&gt;yuptgt -->
+<g id="proc~~phos~~CallsGraph_edge9" class="edge">
+<title>proc~phos&#45;&gt;yuptgt</title>
+<path fill="none" stroke="#000000" d="M30.92,-167.69C37.77,-141.2 56.85,-76.8 90,-32.76 90.15,-32.56 90.3,-32.37 90.45,-32.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-34.71 97.31,-25.09 87.84,-29.83 92.87,-34.71"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">phos</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_cplph</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">agws</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">akplp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">akplpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">alsm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ap</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">apdfc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">appm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">apputg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aprxf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">apuptg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">apuptm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">bivlp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">bnump</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">civlp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cnump</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">crpdat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">crpday</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">crpfrc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">datim</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dayfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">delt60</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">forpfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">frac</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">fracfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gppm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ip</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">itmaxp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ivl1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lgtfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lgtmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lip4s</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lip4sx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lisdpx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lisedp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lkplp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lkplpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">llsm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lpdfc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lppm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lpputg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lprxf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lpuptg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lpuptm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lsno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lzs</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mst</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mstfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mstlfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ncrp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nday</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndays</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nitrfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nxtmon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">orpmn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">p4imb</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pecnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pestfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phacfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phacnm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phaddr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phadep</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phadfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phadwt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phaffp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phafxm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">phoif</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pmxrat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pophos</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">prec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">precfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pstfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pswcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">puptfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">puptfm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">puptgt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pwcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sedfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sedp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">skplp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">skplpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">slme</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">slsm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sltfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sltmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sosdfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sosed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sosedp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">spdfc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sppm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">spputg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sprxf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">spuptg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">spuptm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ssp4s</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">stfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">surs</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">totpho</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tpdfc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tpho</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tsp4s</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ukplp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ukplpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ulsm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ultfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ultmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">up</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">updfc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uppm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">upputg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uprxf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">upuptg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">upuptm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">uzs</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">vputfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wiltpt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">yr</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_base</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pad</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Simulate phosphorus behavior in detail</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     + + + COMMON BLOCKS- SCRTCH, VERSION PHOS2 + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">layid</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tssub</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">brxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">crxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">tmpfg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fsd</span><span class="p">,</span><span class="w"> </span><span class="n">moistm</span><span class="p">,</span><span class="w"> </span><span class="n">phadcn</span><span class="p">,</span><span class="w"> </span><span class="n">phadfx</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dayval</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">layid</span><span class="o">/</span><span class="s2">"SURF"</span><span class="p">,</span><span class="w"> </span><span class="s2">"UPPR"</span><span class="p">,</span><span class="w"> </span><span class="s2">"LOWR"</span><span class="p">,</span><span class="w"> </span><span class="s2">"GRND"</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">tssub</span><span class="o">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="o">/</span><span class="s2">"PERLND"</span><span class="p">,</span><span class="w"> </span><span class="s2">"PHOS  "</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">agrget</span><span class="p">,</span><span class="w"> </span><span class="n">hreqts</span><span class="p">,</span><span class="w"> </span><span class="n">phorxn</span><span class="p">,</span><span class="w"> </span><span class="n">sdfrac</span><span class="p">,</span><span class="w"> </span><span class="n">sedmov</span><span class="p">,</span><span class="w"> </span><span class="n">submov</span><span class="p">,</span><span class="w"> </span><span class="n">topmov</span><span class="p">,</span><span class="w"> </span><span class="n">yupini</span><span class="p">,</span><span class="w"> </span><span class="n">yuptgt</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">tmpfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="c">!     check whether soil temperature is required</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FOrpfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">tmpfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="c">!       get time series needed for agrichemical sections</span>
+<span class="w">   </span><span class="c">!       the time series for the agri-chemical sections</span>
+<span class="w">   </span><span class="c">!       are already available</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">PEstfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">NItrfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">tmpfg</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">agrget</span><span class="p">(</span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">SEdfg</span><span class="p">,&amp;</span>
+<span class="w">         </span><span class="n">MStlfg</span><span class="p">,</span><span class="w"> </span><span class="n">PStfg</span><span class="p">,</span><span class="w"> </span><span class="n">tmpfg</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">SOsdfp</span><span class="p">,</span><span class="w"> </span><span class="n">MStfp</span><span class="p">,</span><span class="w"> </span><span class="n">FRacfp</span><span class="p">,</span><span class="w"> </span><span class="n">SLtfp</span><span class="p">,</span><span class="w"> </span><span class="n">ULtfp</span><span class="p">,</span><span class="w"> </span><span class="n">LGtfp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">SOsed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">MSt</span><span class="p">,</span><span class="w"> </span><span class="n">FRac</span><span class="p">,</span><span class="w"> </span><span class="n">SLtmp</span><span class="p">,</span><span class="w"> </span><span class="n">ULtmp</span><span class="p">,</span><span class="w"> </span><span class="n">LGtmp</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!THJ      PREC= PAD(PRECFP+IVL1)</span>
+<span class="w">   </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PREC  "</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">PRecfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">PRec</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     get lateral inflows</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LIp4sx</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         lateral inflow of solution phosphate</span>
+<span class="w">         </span><span class="n">LIp4s</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">LIp4sx</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">LIp4s</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END DO</span>
+
+<span class="k">   DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LIsdpx</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         lateral inflow of sediment-associated p</span>
+<span class="w">         </span><span class="n">LIsedp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">LIsdpx</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no lateral inflow</span>
+<span class="w">         </span><span class="n">LIsedp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END DO</span>
+
+<span class="w">   </span><span class="c">!     compute atmospheric deposition influx</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">         </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="c">!         dry deposition</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PHadfg</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!THJ            PHADDR(J,I)= PAD(PHAFFP(J,I)+IVL1)</span>
+<span class="w">            </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">            </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHADFG"</span>
+<span class="w">            </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHADFX"</span>
+<span class="w">            </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span>
+<span class="w">            </span><span class="n">tssub</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">PHaffp</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">PHadfg</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">phadfx</span><span class="p">)</span>
+<span class="w">            </span><span class="n">PHaddr</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">phadfx</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">PHadfg</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            </span><span class="n">PHaddr</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">PHafxm</span><span class="p">(</span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">PHafxm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="k">            </span><span class="n">PHaddr</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="w">         </span><span class="c">!         wet deposition</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PHadfg</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!THJ            PHADWT(J,I)= PREC*PAD(PHACFP(J,I)+IVL1)</span>
+<span class="w">            </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">            </span><span class="n">opfgnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHADFG"</span>
+<span class="w">            </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PHADCN"</span>
+<span class="w">            </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span>
+<span class="w">            </span><span class="n">tssub</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">PHacfp</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">PHadfg</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">phadcn</span><span class="p">)</span>
+<span class="w">            </span><span class="n">PHadwt</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">phadcn</span>
+<span class="w">         </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">PHadfg</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            </span><span class="n">PHadwt</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">PHacnm</span><span class="p">(</span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">PHacnm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="k">            </span><span class="n">PHadwt</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         </span><span class="n">PHadep</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PHaddr</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PHadwt</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END DO</span>
+<span class="k">   END DO</span>
+<span class="k">   </span><span class="n">tssub</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">tssub</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     re-sum application accumulators in case a special action</span>
+<span class="w">   </span><span class="c">!     occurred this interval</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">      </span><span class="n">PHoif</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PHoif</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PHoif</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END DO</span>
+
+<span class="w">   </span><span class="c">!     determine when reactions should be done</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">BIvlp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BNump</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       biochemical reaction fluxes are to be recalculated this</span>
+<span class="w">      </span><span class="c">!       interval</span>
+<span class="w">      </span><span class="c">!       set biochemical reaction flag on</span>
+<span class="w">      </span><span class="n">brxpfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">BIvlp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       biochemical reaction fluxes are not to be recalculated</span>
+<span class="w">      </span><span class="c">!       this interval</span>
+<span class="w">      </span><span class="n">BIvlp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BIvlp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">brxpfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">CIvlp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CNump</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       chemical reaction (adsorption/desorption) fluxes are</span>
+<span class="w">      </span><span class="c">!       to be calculated this interval</span>
+<span class="w">      </span><span class="c">!       set chemical (adsorption/desorption) reaction flag on</span>
+<span class="w">      </span><span class="n">crxpfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">CIvlp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       chemical reaction (adsorption/desorption) fluxes are not</span>
+<span class="w">      </span><span class="c">!       to be recalculated this interval</span>
+<span class="w">      </span><span class="n">CIvlp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CIvlp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">crxpfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       it is the first interval of the day</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">PUptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">VPutfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         first order plant uptake reaction rate parmameters for</span>
+<span class="w">         </span><span class="c">!         phosphorus are allowed to vary throughout the year</span>
+<span class="w">         </span><span class="c">!         interpolate for the daily value</span>
+
+<span class="w">         </span><span class="c">!         linearly interpolate skplp between two values from the</span>
+<span class="w">         </span><span class="c">!         monthly array skplpm(12)</span>
+<span class="w">         </span><span class="n">SKplp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">SKplpm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">SKplpm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         linearly interpolate ukplp between two values from the</span>
+<span class="w">         </span><span class="c">!         monthly array ukplpm(12)</span>
+<span class="w">         </span><span class="n">UKplp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">UKplpm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">UKplpm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         linearly interpolate lkplp between two values from the</span>
+<span class="w">         </span><span class="c">!         monthly array lkplpm(12)</span>
+<span class="w">         </span><span class="n">LKplp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">LKplpm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">LKplpm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!         linearly interpolate akplp between two values from the</span>
+<span class="w">         </span><span class="c">!         monthly array akplpm(12)</span>
+<span class="w">         </span><span class="n">AKplp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">AKplpm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">AKplpm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!         plant uptake reaction rate parameters for phosphorus do not</span>
+<span class="w">         </span><span class="c">!         vary throughout the year.  values for skplp, ukplp, lkplp,</span>
+<span class="w">         </span><span class="c">!         and akplp have been supplied by the run interpreter</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">PUptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         yield-based plant uptake parameters vary monthly, and</span>
+<span class="w">         </span><span class="c">!         daily targets must be calculated from a trapezoidal</span>
+<span class="w">         </span><span class="c">!         function</span>
+
+<span class="w">         </span><span class="c">!           get initial values of previous month's final daily uptake target</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">STfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">yupini</span><span class="p">(</span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="n">YR</span><span class="p">,</span><span class="w"> </span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDay</span><span class="p">,</span><span class="w"> </span><span class="n">NCrp</span><span class="p">,</span><span class="w"> </span><span class="n">CRpdat</span><span class="p">,</span><span class="w"> </span><span class="n">CRpday</span><span class="p">,</span><span class="w"> </span><span class="n">CRpfrc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">PUptgt</span><span class="p">,</span><span class="w"> </span><span class="n">PUptfm</span><span class="p">,</span><span class="w"> </span><span class="n">SPuptm</span><span class="p">,</span><span class="w"> </span><span class="n">UPuptm</span><span class="p">,</span><span class="w"> </span><span class="n">LPuptm</span><span class="p">,</span><span class="w"> </span><span class="n">APuptm</span><span class="p">,</span><span class="w"> </span><span class="n">SPputg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">UPputg</span><span class="p">,</span><span class="w"> </span><span class="n">LPputg</span><span class="p">,</span><span class="w"> </span><span class="n">APputg</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">yuptgt</span><span class="p">(</span><span class="n">DElt60</span><span class="p">,</span><span class="w"> </span><span class="n">YR</span><span class="p">,</span><span class="w"> </span><span class="n">MOn</span><span class="p">,</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">,</span><span class="w"> </span><span class="n">NCrp</span><span class="p">,</span><span class="w"> </span><span class="n">CRpdat</span><span class="p">,</span><span class="w"> </span><span class="n">CRpday</span><span class="p">,</span><span class="w"> </span><span class="n">CRpfrc</span><span class="p">,</span><span class="w"> </span><span class="n">PUptgt</span><span class="p">,</span><span class="w"> </span><span class="n">PUptfm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">SPuptm</span><span class="p">,</span><span class="w"> </span><span class="n">UPuptm</span><span class="p">,</span><span class="w"> </span><span class="n">LPuptm</span><span class="p">,</span><span class="w"> </span><span class="n">APuptm</span><span class="p">,</span><span class="w"> </span><span class="n">SPputg</span><span class="p">,</span><span class="w"> </span><span class="n">UPputg</span><span class="p">,</span><span class="w"> </span><span class="n">LPputg</span><span class="p">,</span><span class="w"> </span><span class="n">APputg</span><span class="p">,</span><span class="w"> </span><span class="n">SPdfc</span><span class="p">,</span><span class="w"> </span><span class="n">UPdfc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">LPdfc</span><span class="p">,</span><span class="w"> </span><span class="n">APdfc</span><span class="p">,</span><span class="w"> </span><span class="n">TPdfc</span><span class="p">,</span><span class="w"> </span><span class="n">SPuptg</span><span class="p">,</span><span class="w"> </span><span class="n">UPuptg</span><span class="p">,</span><span class="w"> </span><span class="n">LPuptg</span><span class="p">,</span><span class="w"> </span><span class="n">APuptg</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!     update storages for atmospheric deposition</span>
+<span class="w">   </span><span class="n">SP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LIsedp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PHadep</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">SP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LIsedp</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">SP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LIp4s</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PHadep</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">UP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PHadep</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">UP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LIp4s</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">PHadep</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">IP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LIp4s</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SOsed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       there is sediment/soil being eroded from the land surface</span>
+
+<span class="w">      </span><span class="c">!       determine the fraction of phosphorus in the</span>
+<span class="w">      </span><span class="c">!       surface layer storage being removed on/with sediment</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">sdfrac</span><span class="p">(</span><span class="n">SOsed</span><span class="p">,</span><span class="w"> </span><span class="n">SLme</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">PSwcnt</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">PSwcnt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">fsd</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       transport organic phosphorus with/on sediment</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">sedmov</span><span class="p">(</span><span class="n">fsd</span><span class="p">,</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">SEdp</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="w">      </span><span class="c">!       transport adsorbed phosphate with/on sediment</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">sedmov</span><span class="p">(</span><span class="n">fsd</span><span class="p">,</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">SEdp</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!       there is no sediment/soil being eroded from the land</span>
+<span class="w">      </span><span class="c">!       surface so zero fluxes</span>
+<span class="w">      </span><span class="n">SEdp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">SEdp</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     move solution phosphate with water in the topsoil layers</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">topmov</span><span class="p">(</span><span class="n">FRac</span><span class="p">,</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">IP</span><span class="p">,</span><span class="w"> </span><span class="n">TSp4s</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     perform reactions on phosphorus in the surface layer storage</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">phorxn</span><span class="p">(</span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">ITmaxp</span><span class="p">,</span><span class="w"> </span><span class="n">GPpm</span><span class="p">,</span><span class="w"> </span><span class="n">brxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">crxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">FOrpfg</span><span class="p">,</span><span class="w"> </span><span class="n">SLtmp</span><span class="p">,</span><span class="w"> </span><span class="n">MSt</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">SLsm</span><span class="p">,</span><span class="w"> </span><span class="n">SPpm</span><span class="p">,</span><span class="w"> </span><span class="n">layid</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">SKplp</span><span class="p">,</span><span class="w"> </span><span class="n">PUptfg</span><span class="p">,</span><span class="w"> </span><span class="n">SPuptg</span><span class="p">,</span><span class="w"> </span><span class="n">PMxrat</span><span class="p">,</span><span class="w"> </span><span class="n">WIltpt</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">SUrs</span><span class="p">,</span><span class="w"> </span><span class="n">SPdfc</span><span class="p">,</span><span class="w"> </span><span class="n">PWcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">PEcnt</span><span class="p">,</span><span class="w"> </span><span class="n">SP</span><span class="p">,</span><span class="w"> </span><span class="n">SPrxf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     perform reactions on phosphorus in the upper layer</span>
+<span class="w">   </span><span class="c">!     principal storage</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">phorxn</span><span class="p">(</span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">ITmaxp</span><span class="p">,</span><span class="w"> </span><span class="n">GPpm</span><span class="p">,</span><span class="w"> </span><span class="n">brxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">crxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">FOrpfg</span><span class="p">,</span><span class="w"> </span><span class="n">ULtmp</span><span class="p">,</span><span class="w"> </span><span class="n">MSt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ULsm</span><span class="p">,</span><span class="w"> </span><span class="n">UPpm</span><span class="p">,</span><span class="w"> </span><span class="n">layid</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">UKplp</span><span class="p">,</span><span class="w"> </span><span class="n">PUptfg</span><span class="p">,</span><span class="w"> </span><span class="n">UPuptg</span><span class="p">,</span><span class="w"> </span><span class="n">PMxrat</span><span class="p">,</span><span class="w"> </span><span class="n">WIltpt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">UZs</span><span class="p">,</span><span class="w"> </span><span class="n">UPdfc</span><span class="p">,</span><span class="w"> </span><span class="n">PWcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">PEcnt</span><span class="p">,</span><span class="w"> </span><span class="n">UP</span><span class="p">,</span><span class="w"> </span><span class="n">UPrxf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     add lateral inflows</span>
+<span class="w">   </span><span class="n">LP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LIp4s</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">AP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LIp4s</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     transport solution phosphate in the subsurface layers</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">submov</span><span class="p">(</span><span class="n">TSp4s</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">FRac</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">FRac</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="n">FRac</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">SSp4s</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     perform reactions on phosphorus in the lower layer storage</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">phorxn</span><span class="p">(</span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">ITmaxp</span><span class="p">,</span><span class="w"> </span><span class="n">GPpm</span><span class="p">,</span><span class="w"> </span><span class="n">brxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">crxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">FOrpfg</span><span class="p">,</span><span class="w"> </span><span class="n">LGtmp</span><span class="p">,</span><span class="w"> </span><span class="n">MSt</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">LLsm</span><span class="p">,</span><span class="w"> </span><span class="n">LPpm</span><span class="p">,</span><span class="w"> </span><span class="n">layid</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">LKplp</span><span class="p">,</span><span class="w"> </span><span class="n">PUptfg</span><span class="p">,</span><span class="w"> </span><span class="n">LPuptg</span><span class="p">,</span><span class="w"> </span><span class="n">PMxrat</span><span class="p">,</span><span class="w"> </span><span class="n">WIltpt</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">LZs</span><span class="p">,</span><span class="w"> </span><span class="n">LPdfc</span><span class="p">,</span><span class="w"> </span><span class="n">PWcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">PEcnt</span><span class="p">,</span><span class="w"> </span><span class="n">LP</span><span class="p">,</span><span class="w"> </span><span class="n">LPrxf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     perform reactions on phosphorus in the active</span>
+<span class="w">   </span><span class="c">!     groundwater storage</span>
+<span class="w">   </span><span class="c">!     the calculation of mst(5) in section mstlay results in a</span>
+<span class="w">   </span><span class="c">!     non-zero value when frac(8)=1.0.  this causes adsorption</span>
+<span class="w">   </span><span class="c">!     calculations by sv to compute a negative po4 storage;</span>
+<span class="w">   </span><span class="c">!     moistm is a dummy soil moisture which is set to 0.0 if</span>
+<span class="w">   </span><span class="c">!     frac(8)= 1.0.</span>
+<span class="w">   </span><span class="n">moistm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MSt</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">FRac</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="n">moistm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">   </span><span class="k">CALL </span><span class="n">phorxn</span><span class="p">(</span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">ITmaxp</span><span class="p">,</span><span class="w"> </span><span class="n">GPpm</span><span class="p">,</span><span class="w"> </span><span class="n">brxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">crxpfg</span><span class="p">,</span><span class="w"> </span><span class="n">FOrpfg</span><span class="p">,</span><span class="w"> </span><span class="n">LGtmp</span><span class="p">,</span><span class="w"> </span><span class="n">moistm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ALsm</span><span class="p">,</span><span class="w"> </span><span class="n">APpm</span><span class="p">,</span><span class="w"> </span><span class="n">layid</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">AKplp</span><span class="p">,</span><span class="w"> </span><span class="n">PUptfg</span><span class="p">,</span><span class="w"> </span><span class="n">APuptg</span><span class="p">,</span><span class="w"> </span><span class="n">PMxrat</span><span class="p">,</span><span class="w"> </span><span class="n">WIltpt</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">AGws</span><span class="p">,</span><span class="w"> </span><span class="n">APdfc</span><span class="p">,</span><span class="w"> </span><span class="n">PWcnt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">PEcnt</span><span class="p">,</span><span class="w"> </span><span class="n">AP</span><span class="p">,</span><span class="w"> </span><span class="n">APrxf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     find total phosphorus outflows due to overland flow erosion</span>
+<span class="w">   </span><span class="n">SOsedp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SEdp</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SEdp</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     find total outflow of phosphorus from the pervious land segment</span>
+<span class="w">   </span><span class="n">POphos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TSp4s</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TSp4s</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SSp4s</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SOsedp</span>
+
+<span class="w">   </span><span class="c">!     store fluxes for po4 immobilization, orgp mineralization</span>
+<span class="w">   </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SPrxf</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SPrxf</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UPrxf</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UPrxf</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LPrxf</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LPrxf</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">APrxf</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">APrxf</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">   </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">P4imb</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ORpmn</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     find the totals of phosphorus in soil storage</span>
+<span class="w">   </span><span class="n">TP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">TP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">TP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     find the total phosphorus in plant storage</span>
+<span class="w">   </span><span class="n">TP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!       find the total P uptake deficit</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PUptfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">TPdfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SPdfc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UPdfc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LPdfc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">APdfc</span>
+
+<span class="w">   </span><span class="c">!     total phosphorus in storage</span>
+<span class="w">   </span><span class="n">TPho</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">TPho</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">UP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">TPho</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IP</span>
+<span class="w">   </span><span class="n">TPho</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">LP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">TPho</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">   </span><span class="n">TOtpho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TP</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TP</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TP</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TP</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">phos</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

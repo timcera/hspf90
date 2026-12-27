@@ -1,0 +1,462 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>PNUMSSTATE.F90 &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>PNUMSSTATE.F90
+      <small>Source File</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.0% of total for source files.">12 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/PNUMSSTATE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+            <li class="breadcrumb-item active" aria-current="page">PNUMSSTATE.F90</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#mods-0"
+         aria-expanded="false" aria-controls="mods-0">
+         <h4 class="card-header bg-primary text-white">Modules</h4>
+      </a>
+      <div id="mods-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hec_pnums_state.html">hec_pnums_state</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../sourcefile/pnumsstate.f90.html#src">PNUMSSTATE.F90</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    <div class="col-md-9" id='text'>
+
+      <br>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Files dependent on this one</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: sourcefile~~pnumsstate.f90~~AfferentGraph Pages: 1 -->
+<svg id="sourcefilepnumsstatef90AfferentGraph" width="223pt" height="452pt"
+ viewBox="0.00 0.00 223.00 452.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 447.52)">
+<title>sourcefile~~pnumsstate.f90~~AfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-447.52 219.04,-447.52 219.04,4 -4,4"/>
+<!-- sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node1" class="node">
+<title>sourcefile~pnumsstate.f90</title>
+<polygon fill="none" stroke="black" points="102.27,-233.52 0,-233.52 0,-210 102.27,-210 102.27,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="51.13" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50">PNUMSSTATE.F90</text>
+</g>
+<!-- sourcefile~pcdlin.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node2" class="node">
+<title>sourcefile~pcdlin.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node2"><a xlink:href="../sourcefile/pcdlin.f90.html" xlink:title="PCDLIN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="212.41,-443.52 140.9,-443.52 140.9,-420 212.41,-420 212.41,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PCDLIN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pcdlin.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge1" class="edge">
+<title>sourcefile~pcdlin.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M149.17,-419.71C145.2,-417.14 141.39,-414.16 138.27,-410.76 92.69,-361.17 67.77,-283.33 57.62,-244.86"/>
+<polygon fill="#000000" stroke="#000000" points="61.05,-244.15 55.21,-235.31 54.27,-245.86 61.05,-244.15"/>
+</g>
+<!-- sourcefile~pdisp.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node3" class="node">
+<title>sourcefile~pdisp.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node3"><a xlink:href="../sourcefile/pdisp.f90.html" xlink:title="PDISP.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="207.91,-401.52 145.4,-401.52 145.4,-378 207.91,-378 207.91,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PDISP.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pdisp.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge2" class="edge">
+<title>sourcefile~pdisp.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M149.85,-377.67C145.71,-375.08 141.67,-372.1 138.27,-368.76 100.84,-332.01 73.93,-275.63 60.93,-244.46"/>
+<polygon fill="#000000" stroke="#000000" points="64.2,-243.2 57.2,-235.24 57.71,-245.82 64.2,-243.2"/>
+</g>
+<!-- sourcefile~pedit.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node4" class="node">
+<title>sourcefile~pedit.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node4"><a xlink:href="../sourcefile/pedit.f90.html" xlink:title="PEDIT.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="207.91,-359.52 145.4,-359.52 145.4,-336 207.91,-336 207.91,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PEDIT.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pedit.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge3" class="edge">
+<title>sourcefile~pedit.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M151.06,-335.68C146.6,-333.02 142.15,-330.01 138.27,-326.76 108.66,-301.93 81.66,-265.86 66.06,-243.11"/>
+<polygon fill="#000000" stroke="#000000" points="69.06,-241.29 60.57,-234.94 63.25,-245.2 69.06,-241.29"/>
+</g>
+<!-- sourcefile~pgtlin.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node5" class="node">
+<title>sourcefile~pgtlin.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node5"><a xlink:href="../sourcefile/pgtlin.f90.html" xlink:title="PGTLIN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="212.41,-317.52 140.9,-317.52 140.9,-294 212.41,-294 212.41,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PGTLIN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pgtlin.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge4" class="edge">
+<title>sourcefile~pgtlin.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M152.86,-293.53C147.98,-290.75 142.9,-287.74 138.27,-284.76 116.71,-270.89 93.29,-253.61 76.32,-240.65"/>
+<polygon fill="#000000" stroke="#000000" points="78.87,-238.2 68.81,-234.88 74.6,-243.75 78.87,-238.2"/>
+</g>
+<!-- sourcefile~pldfun.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node6" class="node">
+<title>sourcefile~pldfun.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node6"><a xlink:href="../sourcefile/pldfun.f90.html" xlink:title="PLDFUN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="214.29,-275.52 139.02,-275.52 139.02,-252 214.29,-252 214.29,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PLDFUN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pldfun.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge5" class="edge">
+<title>sourcefile~pldfun.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M139.93,-251.61C127,-247.22 112.2,-242.18 98.49,-237.52"/>
+<polygon fill="#000000" stroke="#000000" points="99.81,-234.27 89.21,-234.37 97.56,-240.9 99.81,-234.27"/>
+</g>
+<!-- sourcefile~pldmac.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node7" class="node">
+<title>sourcefile~pldmac.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node7"><a xlink:href="../sourcefile/pldmac.f90.html" xlink:title="PLDMAC.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="215.04,-233.52 138.27,-233.52 138.27,-210 215.04,-210 215.04,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PLDMAC.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pldmac.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge6" class="edge">
+<title>sourcefile~pldmac.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M137.92,-221.76C130.22,-221.76 121.92,-221.76 113.63,-221.76"/>
+<polygon fill="#000000" stroke="#000000" points="113.89,-218.26 103.89,-221.76 113.89,-225.26 113.89,-218.26"/>
+</g>
+<!-- sourcefile~pldscn.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node8" class="node">
+<title>sourcefile~pldscn.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node8"><a xlink:href="../sourcefile/pldscn.f90.html" xlink:title="PLDSCN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="214.29,-191.52 139.02,-191.52 139.02,-168 214.29,-168 214.29,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PLDSCN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pldscn.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge7" class="edge">
+<title>sourcefile~pldscn.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M139.93,-191.91C127,-196.3 112.2,-201.34 98.49,-206"/>
+<polygon fill="#000000" stroke="#000000" points="97.56,-202.62 89.21,-209.15 99.81,-209.25 97.56,-202.62"/>
+</g>
+<!-- sourcefile~pmain.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node9" class="node">
+<title>sourcefile~pmain.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node9"><a xlink:href="../sourcefile/pmain.f90.html" xlink:title="PMAIN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="209.79,-149.52 143.52,-149.52 143.52,-126 209.79,-126 209.79,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PMAIN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pmain.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge8" class="edge">
+<title>sourcefile~pmain.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M152.86,-149.99C147.98,-152.77 142.9,-155.78 138.27,-158.76 116.71,-172.63 93.29,-189.91 76.32,-202.87"/>
+<polygon fill="#000000" stroke="#000000" points="74.6,-199.77 68.81,-208.64 78.87,-205.32 74.6,-199.77"/>
+</g>
+<!-- sourcefile~pset.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node10" class="node">
+<title>sourcefile~pset.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node10"><a xlink:href="../sourcefile/pset.f90.html" xlink:title="PSET.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="206.04,-107.52 147.27,-107.52 147.27,-84 206.04,-84 206.04,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PSET.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pset.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge9" class="edge">
+<title>sourcefile~pset.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M151.06,-107.84C146.6,-110.5 142.15,-113.51 138.27,-116.76 108.66,-141.59 81.66,-177.66 66.06,-200.41"/>
+<polygon fill="#000000" stroke="#000000" points="63.25,-198.32 60.57,-208.58 69.06,-202.23 63.25,-198.32"/>
+</g>
+<!-- sourcefile~psetfn.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node11" class="node">
+<title>sourcefile~psetfn.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node11"><a xlink:href="../sourcefile/psetfn.f90.html" xlink:title="PSETFN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="213.91,-65.52 139.4,-65.52 139.4,-42 213.91,-42 213.91,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PSETFN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~psetfn.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge10" class="edge">
+<title>sourcefile~psetfn.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M149.85,-65.85C145.71,-68.44 141.67,-71.42 138.27,-74.76 100.84,-111.51 73.93,-167.89 60.93,-199.06"/>
+<polygon fill="#000000" stroke="#000000" points="57.71,-197.7 57.2,-208.28 64.2,-200.32 57.71,-197.7"/>
+</g>
+<!-- sourcefile~pslscn.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_node12" class="node">
+<title>sourcefile~pslscn.f90</title>
+<g id="a_sourcefile~~pnumsstate.f90~~AfferentGraph_node12"><a xlink:href="../sourcefile/pslscn.f90.html" xlink:title="PSLSCN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="213.91,-23.52 139.4,-23.52 139.4,0 213.91,0 213.91,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="176.66" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">PSLSCN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~pslscn.f90&#45;&gt;sourcefile~pnumsstate.f90 -->
+<g id="sourcefile~~pnumsstate.f90~~AfferentGraph_edge11" class="edge">
+<title>sourcefile~pslscn.f90&#45;&gt;sourcefile~pnumsstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M149.17,-23.81C145.2,-26.38 141.39,-29.36 138.27,-32.76 92.69,-82.35 67.77,-160.19 57.62,-198.66"/>
+<polygon fill="#000000" stroke="#000000" points="54.27,-197.66 55.21,-208.21 61.05,-199.37 54.27,-197.66"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#AfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="AfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="188pt" height="32pt"
+ viewBox="0.00 0.00 188.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 183.89,-27.52 183.89,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="65.52,-23.52 0,-23.52 0,0 65.52,0 65.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="32.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="179.89,-23.52 83.62,-23.52 83.62,0 179.89,0 179.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="131.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+<br>
+      <section>
+        <h2><span class="anchor" id="src"></span>Source Code</h2>
+        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="k">MODULE </span><span class="n">hec_pnums_state</span>
+<a id="ln-2" name="ln-2" href="#ln-2"></a><span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<a id="ln-3" name="ln-3" href="#ln-3"></a><span class="w">   </span><span class="k">PRIVATE</span>
+<a id="ln-4" name="ln-4" href="#ln-4"></a><span class="w">   </span><span class="c">! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-</span>
+<a id="ln-5" name="ln-5" href="#ln-5"></a>
+<a id="ln-6" name="ln-6" href="#ln-6"></a><span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ikb</span><span class="p">,</span><span class="w"> </span><span class="n">ikba</span><span class="p">,</span><span class="w"> </span><span class="n">iin</span><span class="p">,</span><span class="w"> </span><span class="n">idsp</span><span class="p">,</span><span class="w"> </span><span class="n">idspa</span><span class="p">,</span><span class="w"> </span><span class="n">ipu</span><span class="p">,</span><span class="w"> </span><span class="n">ilp</span><span class="p">,</span><span class="w"> </span><span class="n">idig</span><span class="p">,</span><span class="w"> </span><span class="n">iplot</span>
+<a id="ln-7" name="ln-7" href="#ln-7"></a>
+<a id="ln-8" name="ln-8" href="#ln-8"></a><span class="w">   </span><span class="c">! -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-</span>
+<a id="ln-9" name="ln-9" href="#ln-9"></a><span class="w">   </span><span class="k">DATA </span><span class="n">IKb</span><span class="p">,</span><span class="w"> </span><span class="n">IKba</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="o">/</span>
+<a id="ln-10" name="ln-10" href="#ln-10"></a>
+<a id="ln-11" name="ln-11" href="#ln-11"></a><span class="w">   </span><span class="k">DATA </span><span class="n">IIn</span><span class="p">,</span><span class="w"> </span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="n">IDspa</span><span class="o">/</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="o">/</span>
+<a id="ln-12" name="ln-12" href="#ln-12"></a>
+<a id="ln-13" name="ln-13" href="#ln-13"></a><span class="w">   </span><span class="k">DATA </span><span class="n">IPu</span><span class="o">/</span><span class="mi">7</span><span class="o">/</span>
+<a id="ln-14" name="ln-14" href="#ln-14"></a>
+<a id="ln-15" name="ln-15" href="#ln-15"></a><span class="w">   </span><span class="k">DATA </span><span class="n">ILp</span><span class="o">/</span><span class="mi">6</span><span class="o">/</span>
+<a id="ln-16" name="ln-16" href="#ln-16"></a>
+<a id="ln-17" name="ln-17" href="#ln-17"></a><span class="w">   </span><span class="k">DATA </span><span class="n">IDig</span><span class="o">/</span><span class="mi">3</span><span class="o">/</span>
+<a id="ln-18" name="ln-18" href="#ln-18"></a>
+<a id="ln-19" name="ln-19" href="#ln-19"></a><span class="w">   </span><span class="k">DATA </span><span class="n">IPlot</span><span class="o">/</span><span class="mi">22</span><span class="o">/</span>
+<a id="ln-20" name="ln-20" href="#ln-20"></a>
+<a id="ln-21" name="ln-21" href="#ln-21"></a><span class="w">   </span><span class="k">PUBLIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-22" name="ln-22" href="#ln-22"></a><span class="w">         </span><span class="n">ikb</span><span class="p">,</span><span class="w"> </span><span class="n">iin</span><span class="p">,</span><span class="w"> </span><span class="n">idsp</span><span class="p">,</span><span class="w"> </span><span class="n">idig</span>
+<a id="ln-23" name="ln-23" href="#ln-23"></a><span class="k">END MODULE </span><span class="n">hec_pnums_state</span>
+</pre></div>
+
+      </section>
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

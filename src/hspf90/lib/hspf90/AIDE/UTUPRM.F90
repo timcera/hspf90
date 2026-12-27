@@ -224,6 +224,7 @@ SUBROUTINE anprrd(Messfl, Uprmct, Uparms)
    100 WRITE(*, 99010)
    99010 FORMAT(" optional TERM.DAT file not opened, using defaults")
 
-   99999 END SUBROUTINE anprrd
+   99999 CONTINUE
+END SUBROUTINE anprrd
 
 ! SUBROUTINE glvini is unused by hspf90 and was moved to 'unused_by_hspf90/UTUPRM.F90'

@@ -1,0 +1,1475 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>zrrtsx &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>zrrtsx
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.3% of total for procedures.">266 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ZRRTSX.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/zrrtsx.f90.html'>ZRRTSX.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">zrrtsx</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/zrrtsx.html#src">zrrtsx</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine zrrtsx(Ifltab, Cpath, Cdate, Ctime, Nvals, Values, Jqual, Lqual, Lqread, Cunits, Ctype, Iuhead, Kuhead, Nuhead, Iofset, Jcomp, Istat)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hec_zdssts_state.html'>hec_zdssts_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssmz_state.html'>hec_zdssmz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssiz_state.html'>hec_zdssiz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdsskz_state.html'>hec_zdsskz_state</a></li>
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zrrtsx~~UsesGraph Pages: 1 -->
+<svg id="proczrrtsxUsesGraph" width="330pt" height="173pt"
+ viewBox="0.00 0.00 330.00 173.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zrrtsx~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 169.24)">
+<title>proc~~zrrtsx~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-169.24 326.29,-169.24 326.29,4 -4,4"/>
+<!-- proc~zrrtsx -->
+<g id="proc~~zrrtsx~~UsesGraph_node1" class="node">
+<title>proc~zrrtsx</title>
+<polygon fill="none" stroke="black" points="322.29,-85.24 268.29,-85.24 268.29,-61.72 322.29,-61.72 322.29,-85.24"/>
+<text xml:space="preserve" text-anchor="middle" x="295.29" y="-69.51" font-family="Helvetica,sans-Serif" font-size="10.50">zrrtsx</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~zrrtsx~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~zrrtsx~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="91.02,-125.24 5.25,-125.24 5.25,-101.72 91.02,-101.72 91.02,-125.24"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-109.51" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- proc~zrrtsx&#45;&gt;iso_fortran_env -->
+<g id="proc~~zrrtsx~~UsesGraph_edge1" class="edge">
+<title>proc~zrrtsx&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.8,-83.91C256.95,-87.8 244.17,-91.89 232.29,-94.48 189.31,-103.87 139.62,-108.65 102.84,-111.07"/>
+<polygon fill="#000000" stroke="#000000" points="102.66,-107.58 92.9,-111.69 103.09,-114.57 102.66,-107.58"/>
+</g>
+<!-- module~hec_zdssiz_state -->
+<g id="proc~~zrrtsx~~UsesGraph_node3" class="node">
+<title>module~hec_zdssiz_state</title>
+<g id="a_proc~~zrrtsx~~UsesGraph_node3"><a xlink:href="../module/hec_zdssiz_state.html" xlink:title="hec_zdssiz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="228.91,-85.24 135.64,-85.24 135.64,-61.72 228.91,-61.72 228.91,-85.24"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-69.51" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssiz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zrrtsx&#45;&gt;module~hec_zdssiz_state -->
+<g id="proc~~zrrtsx~~UsesGraph_edge2" class="edge">
+<title>proc~zrrtsx&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.98,-73.48C259.69,-73.48 250.18,-73.48 240.59,-73.48"/>
+<polygon fill="#000000" stroke="#000000" points="240.89,-69.99 230.89,-73.49 240.89,-76.99 240.89,-69.99"/>
+</g>
+<!-- module~hec_zdsskz_state -->
+<g id="proc~~zrrtsx~~UsesGraph_node4" class="node">
+<title>module~hec_zdsskz_state</title>
+<g id="a_proc~~zrrtsx~~UsesGraph_node4"><a xlink:href="../module/hec_zdsskz_state.html" xlink:title="hec_zdsskz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="96.27,-43.24 0,-43.24 0,-19.72 96.27,-19.72 96.27,-43.24"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-27.51" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdsskz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zrrtsx&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zrrtsx~~UsesGraph_edge3" class="edge">
+<title>proc~zrrtsx&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M286.86,-61.41C276.71,-46.2 256.92,-20.8 232.29,-10.48 186.08,8.87 127.89,-3.3 89.66,-15.67"/>
+<polygon fill="#000000" stroke="#000000" points="88.73,-12.29 80.39,-18.83 90.98,-18.92 88.73,-12.29"/>
+</g>
+<!-- module~hec_zdssmz_state -->
+<g id="proc~~zrrtsx~~UsesGraph_node5" class="node">
+<title>module~hec_zdssmz_state</title>
+<g id="a_proc~~zrrtsx~~UsesGraph_node5"><a xlink:href="../module/hec_zdssmz_state.html" xlink:title="hec_zdssmz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="232.29,-43.24 132.27,-43.24 132.27,-19.72 232.29,-19.72 232.29,-43.24"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-27.51" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssmz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zrrtsx&#45;&gt;module~hec_zdssmz_state -->
+<g id="proc~~zrrtsx~~UsesGraph_edge4" class="edge">
+<title>proc~zrrtsx&#45;&gt;module~hec_zdssmz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.98,-63.53C255.41,-58.78 240.05,-52.96 225.88,-47.6"/>
+<polygon fill="#000000" stroke="#000000" points="227.35,-44.42 216.76,-44.15 224.87,-50.96 227.35,-44.42"/>
+</g>
+<!-- module~hec_zdssts_state -->
+<g id="proc~~zrrtsx~~UsesGraph_node6" class="node">
+<title>module~hec_zdssts_state</title>
+<g id="a_proc~~zrrtsx~~UsesGraph_node6"><a xlink:href="../module/hec_zdssts_state.html" xlink:title="hec_zdssts_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="229.29,-165.24 135.27,-165.24 135.27,-141.72 229.29,-141.72 229.29,-165.24"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-149.51" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssts_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zrrtsx&#45;&gt;module~hec_zdssts_state -->
+<g id="proc~~zrrtsx~~UsesGraph_edge5" class="edge">
+<title>proc~zrrtsx&#45;&gt;module~hec_zdssts_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M282.16,-85.55C270.14,-97.13 250.88,-114.71 232.29,-127.48 228.07,-130.39 223.48,-133.2 218.87,-135.85"/>
+<polygon fill="#000000" stroke="#000000" points="217.28,-132.73 210.19,-140.6 220.64,-138.87 217.28,-132.73"/>
+</g>
+<!-- module~hec_zdssiz_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~zrrtsx~~UsesGraph_edge6" class="edge">
+<title>module~hec_zdssiz_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M140.91,-85.7C127.98,-89.62 113.48,-94.01 99.9,-98.12"/>
+<polygon fill="#000000" stroke="#000000" points="99.26,-94.66 90.7,-100.9 101.29,-101.36 99.26,-94.66"/>
+</g>
+<!-- module~hec_zdssiz_state&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zrrtsx~~UsesGraph_edge7" class="edge">
+<title>module~hec_zdssiz_state&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M143.06,-61.34C128.95,-56.85 112.77,-51.71 97.86,-46.97"/>
+<polygon fill="#000000" stroke="#000000" points="99.3,-43.76 88.71,-44.06 97.18,-50.43 99.3,-43.76"/>
+</g>
+<!-- module~hec_zdssts_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~zrrtsx~~UsesGraph_edge8" class="edge">
+<title>module~hec_zdssts_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M140.91,-141.27C127.98,-137.35 113.48,-132.96 99.9,-128.85"/>
+<polygon fill="#000000" stroke="#000000" points="101.29,-125.61 90.7,-126.07 99.26,-132.31 101.29,-125.61"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ifltab~6"></span>
+              integer(kind=INT32),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(*)
+            </td>
+            <td>::</td>
+            <td><strong>Ifltab</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cpath~5"></span>
+              character(len=*)
+            </td>
+<td></td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cpath</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cdate"></span>
+              character(len=*)
+            </td>
+<td></td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cdate</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ctime~2"></span>
+              character(len=*)
+            </td>
+<td></td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ctime</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nvals~2"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nvals</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-values~2"></span>
+              real,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(*)
+            </td>
+            <td>::</td>
+            <td><strong>Values</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jqual"></span>
+              integer(kind=INT32),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(*)
+            </td>
+            <td>::</td>
+            <td><strong>Jqual</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lqual"></span>
+              logical,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Lqual</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lqread"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Lqread</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cunits~2"></span>
+              character(len=*),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cunits</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ctype"></span>
+              character(len=*),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ctype</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iuhead"></span>
+              integer(kind=INT32),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(*)
+            </td>
+            <td>::</td>
+            <td><strong>Iuhead</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kuhead"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Kuhead</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nuhead~2"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nuhead</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iofset"></span>
+              integer(kind=INT32),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Iofset</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jcomp~2"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Jcomp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-istat~3"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Istat</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zrrtsx~~CallsGraph Pages: 1 -->
+<svg id="proczrrtsxCallsGraph" width="152pt" height="620pt"
+ viewBox="0.00 0.00 152.00 620.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zrrtsx~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 615.52)">
+<title>proc~~zrrtsx~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-615.52 148,-615.52 148,4 -4,4"/>
+<!-- proc~zrrtsx -->
+<g id="proc~~zrrtsx~~CallsGraph_node1" class="node">
+<title>proc~zrrtsx</title>
+<polygon fill="none" stroke="black" points="54,-317.52 0,-317.52 0,-294 54,-294 54,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50">zrrtsx</text>
+</g>
+<!-- chrlnb -->
+<g id="proc~~zrrtsx~~CallsGraph_node2" class="node">
+<title>chrlnb</title>
+<polygon fill="#777777" stroke="#777777" points="144,-611.52 90,-611.52 90,-588 144,-588 144,-611.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-595.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chrlnb</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;chrlnb -->
+<g id="proc~~zrrtsx~~CallsGraph_edge1" class="edge">
+<title>proc~zrrtsx&#45;&gt;chrlnb</title>
+<path fill="none" stroke="#000000" d="M28.01,-317.98C28.59,-358.41 34.86,-490.28 90,-578.76 90.06,-578.86 90.13,-578.96 90.19,-579.06"/>
+<polygon fill="#000000" stroke="#000000" points="87.43,-581.23 96.65,-586.46 92.71,-576.62 87.43,-581.23"/>
+</g>
+<!-- datjul -->
+<g id="proc~~zrrtsx~~CallsGraph_node3" class="node">
+<title>datjul</title>
+<polygon fill="#777777" stroke="#777777" points="144,-569.52 90,-569.52 90,-546 144,-546 144,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">datjul</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;datjul -->
+<g id="proc~~zrrtsx~~CallsGraph_edge2" class="edge">
+<title>proc~zrrtsx&#45;&gt;datjul</title>
+<path fill="none" stroke="#000000" d="M28.64,-317.86C31.08,-354.01 42.22,-463.32 90,-536.76 90.07,-536.86 90.13,-536.96 90.2,-537.06"/>
+<polygon fill="#000000" stroke="#000000" points="87.47,-539.26 96.74,-544.4 92.7,-534.61 87.47,-539.26"/>
+</g>
+<!-- holchr -->
+<g id="proc~~zrrtsx~~CallsGraph_node4" class="node">
+<title>holchr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-527.52 90,-527.52 90,-504 144,-504 144,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">holchr</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;holchr -->
+<g id="proc~~zrrtsx~~CallsGraph_edge3" class="edge">
+<title>proc~zrrtsx&#45;&gt;holchr</title>
+<path fill="none" stroke="#000000" d="M29.55,-317.87C34.07,-349.51 49.59,-436.22 90,-494.76 90.14,-494.96 90.28,-495.16 90.43,-495.37"/>
+<polygon fill="#000000" stroke="#000000" points="87.75,-497.63 97.12,-502.56 92.87,-492.86 87.75,-497.63"/>
+</g>
+<!-- juldat -->
+<g id="proc~~zrrtsx~~CallsGraph_node5" class="node">
+<title>juldat</title>
+<polygon fill="#777777" stroke="#777777" points="144,-485.52 90,-485.52 90,-462 144,-462 144,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">juldat</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;juldat -->
+<g id="proc~~zrrtsx~~CallsGraph_edge4" class="edge">
+<title>proc~zrrtsx&#45;&gt;juldat</title>
+<path fill="none" stroke="#000000" d="M30.92,-317.83C37.77,-344.32 56.85,-408.72 90,-452.76 90.15,-452.96 90.3,-453.15 90.45,-453.35"/>
+<polygon fill="#000000" stroke="#000000" points="87.84,-455.69 97.31,-460.43 92.87,-450.81 87.84,-455.69"/>
+</g>
+<!-- ymddat -->
+<g id="proc~~zrrtsx~~CallsGraph_node6" class="node">
+<title>ymddat</title>
+<polygon fill="#777777" stroke="#777777" points="144,-443.52 90,-443.52 90,-420 144,-420 144,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ymddat</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;ymddat -->
+<g id="proc~~zrrtsx~~CallsGraph_edge5" class="edge">
+<title>proc~zrrtsx&#45;&gt;ymddat</title>
+<path fill="none" stroke="#000000" d="M33.44,-318C42.97,-338.58 64.12,-380.8 90,-410.76 90.34,-411.16 90.69,-411.55 91.05,-411.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-414.33 98.15,-418.67 93.3,-409.25 88.48,-414.33"/>
+</g>
+<!-- zbdump -->
+<g id="proc~~zrrtsx~~CallsGraph_node7" class="node">
+<title>zbdump</title>
+<polygon fill="#777777" stroke="#777777" points="144,-401.52 90,-401.52 90,-378 144,-378 144,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zbdump</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zbdump -->
+<g id="proc~~zrrtsx~~CallsGraph_edge6" class="edge">
+<title>proc~zrrtsx&#45;&gt;zbdump</title>
+<path fill="none" stroke="#000000" d="M39.04,-317.77C51.15,-330.76 71.35,-351.86 90,-368.76 90.61,-369.32 91.24,-369.87 91.87,-370.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-372.85 99.2,-376.63 93.82,-367.5 89.31,-372.85"/>
+</g>
+<!-- zbegdt -->
+<g id="proc~~zrrtsx~~CallsGraph_node8" class="node">
+<title>zbegdt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zbegdt</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zbegdt -->
+<g id="proc~~zrrtsx~~CallsGraph_edge7" class="edge">
+<title>proc~zrrtsx&#45;&gt;zbegdt</title>
+<path fill="none" stroke="#000000" d="M53.45,-317.91C61.84,-321.91 71.34,-326.44 80.35,-330.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-333.84 89.24,-334.99 81.72,-327.52 78.71,-333.84"/>
+</g>
+<!-- zerror -->
+<g id="proc~~zrrtsx~~CallsGraph_node9" class="node">
+<title>zerror</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zerror</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zerror -->
+<g id="proc~~zrrtsx~~CallsGraph_edge8" class="edge">
+<title>proc~zrrtsx&#45;&gt;zerror</title>
+<path fill="none" stroke="#000000" d="M54.4,-305.76C61.89,-305.76 70.18,-305.76 78.2,-305.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-309.26 88.1,-305.76 78.1,-302.26 78.1,-309.26"/>
+</g>
+<!-- zgintl -->
+<g id="proc~~zrrtsx~~CallsGraph_node10" class="node">
+<title>zgintl</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgintl</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zgintl -->
+<g id="proc~~zrrtsx~~CallsGraph_edge9" class="edge">
+<title>proc~zrrtsx&#45;&gt;zgintl</title>
+<path fill="none" stroke="#000000" d="M53.45,-293.61C61.84,-289.61 71.34,-285.08 80.35,-280.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-284 89.24,-276.53 78.71,-277.68 81.72,-284"/>
+</g>
+<!-- zgtrec -->
+<g id="proc~~zrrtsx~~CallsGraph_node11" class="node">
+<title>zgtrec</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zgtrec</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zgtrec -->
+<g id="proc~~zrrtsx~~CallsGraph_edge10" class="edge">
+<title>proc~zrrtsx&#45;&gt;zgtrec</title>
+<path fill="none" stroke="#000000" d="M39.04,-293.75C51.15,-280.76 71.35,-259.66 90,-242.76 90.61,-242.2 91.24,-241.65 91.87,-241.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-244.02 99.2,-234.89 89.31,-238.67 93.82,-244.02"/>
+</g>
+<!-- zincbk -->
+<g id="proc~~zrrtsx~~CallsGraph_node12" class="node">
+<title>zincbk</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zincbk</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zincbk -->
+<g id="proc~~zrrtsx~~CallsGraph_edge11" class="edge">
+<title>proc~zrrtsx&#45;&gt;zincbk</title>
+<path fill="none" stroke="#000000" d="M33.44,-293.52C42.97,-272.94 64.12,-230.72 90,-200.76 90.34,-200.36 90.69,-199.97 91.05,-199.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-202.27 98.15,-192.85 88.48,-197.19 93.3,-202.27"/>
+</g>
+<!-- zofset -->
+<g id="proc~~zrrtsx~~CallsGraph_node13" class="node">
+<title>zofset</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zofset</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zofset -->
+<g id="proc~~zrrtsx~~CallsGraph_edge12" class="edge">
+<title>proc~zrrtsx&#45;&gt;zofset</title>
+<path fill="none" stroke="#000000" d="M30.92,-293.69C37.77,-267.2 56.85,-202.8 90,-158.76 90.15,-158.56 90.3,-158.37 90.45,-158.17"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-160.71 97.31,-151.09 87.84,-155.83 92.87,-160.71"/>
+</g>
+<!-- zrdinf -->
+<g id="proc~~zrrtsx~~CallsGraph_node14" class="node">
+<title>zrdinf</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zrdinf</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zrdinf -->
+<g id="proc~~zrrtsx~~CallsGraph_edge13" class="edge">
+<title>proc~zrrtsx&#45;&gt;zrdinf</title>
+<path fill="none" stroke="#000000" d="M29.55,-293.65C34.07,-262.01 49.59,-175.3 90,-116.76 90.14,-116.56 90.28,-116.36 90.43,-116.15"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-118.66 97.12,-108.96 87.75,-113.89 92.87,-118.66"/>
+</g>
+<!-- zrrtsb -->
+<g id="proc~~zrrtsx~~CallsGraph_node15" class="node">
+<title>zrrtsb</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zrrtsb</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zrrtsb -->
+<g id="proc~~zrrtsx~~CallsGraph_edge14" class="edge">
+<title>proc~zrrtsx&#45;&gt;zrrtsb</title>
+<path fill="none" stroke="#000000" d="M28.64,-293.66C31.08,-257.51 42.22,-148.2 90,-74.76 90.07,-74.66 90.13,-74.56 90.2,-74.46"/>
+<polygon fill="#000000" stroke="#000000" points="92.7,-76.91 96.74,-67.12 87.47,-72.26 92.7,-76.91"/>
+</g>
+<!-- zupath -->
+<g id="proc~~zrrtsx~~CallsGraph_node16" class="node">
+<title>zupath</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zupath</text>
+</g>
+<!-- proc~zrrtsx&#45;&gt;zupath -->
+<g id="proc~~zrrtsx~~CallsGraph_edge15" class="edge">
+<title>proc~zrrtsx&#45;&gt;zupath</title>
+<path fill="none" stroke="#000000" d="M28.01,-293.54C28.59,-253.11 34.86,-121.24 90,-32.76 90.06,-32.66 90.13,-32.56 90.19,-32.46"/>
+<polygon fill="#000000" stroke="#000000" points="92.71,-34.9 96.65,-25.06 87.43,-30.29 92.71,-34.9"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">zrrtsx</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span><span class="p">,</span><span class="w"> </span><span class="n">Cdate</span><span class="p">,</span><span class="w"> </span><span class="nb">Ctime</span><span class="p">,</span><span class="w"> </span><span class="n">Nvals</span><span class="p">,</span><span class="w"> </span><span class="n">Values</span><span class="p">,</span><span class="w"> </span><span class="n">Jqual</span><span class="p">,</span><span class="w"> </span><span class="n">Lqual</span><span class="p">,</span><span class="w"> </span><span class="n">Lqread</span><span class="p">,</span><span class="w"> </span><span class="n">Cunits</span><span class="p">,</span><span class="w"> </span><span class="n">Ctype</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Iuhead</span><span class="p">,</span><span class="w"> </span><span class="n">Kuhead</span><span class="p">,</span><span class="w"> </span><span class="n">Nuhead</span><span class="p">,</span><span class="w"> </span><span class="n">Iofset</span><span class="p">,</span><span class="w"> </span><span class="n">Jcomp</span><span class="p">,</span><span class="w"> </span><span class="n">Istat</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">INT32</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsskz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">kunit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiqual</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kdtype</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kicomp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kilnda</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiver</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiaihe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kinihe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiauhe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kinuhe</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssiz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nppwrd</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssmz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">l80col</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">munit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mlevel</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssts_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">intbuf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">int32</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Dummy argument declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ifltab</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cdate</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">Ctime</span>
+<span class="nb">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nvals</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Values</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Jqual</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Lqual</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Lqread</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cunits</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ctype</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Iuhead</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Kuhead</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nuhead</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Iofset</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Jcomp</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Istat</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Local variable declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cdate1</span><span class="p">,</span><span class="w"> </span><span class="n">cdate2</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cscrat</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctime1</span><span class="p">,</span><span class="w"> </span><span class="n">ctime2</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctspat</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">iblock</span><span class="p">,</span><span class="w"> </span><span class="n">iday</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">,</span><span class="w"> </span><span class="n">ietime</span><span class="p">,</span><span class="w"> </span><span class="n">ifunit</span><span class="p">,</span><span class="w"> </span><span class="n">imon</span><span class="p">,</span><span class="w"> </span><span class="n">istime</span><span class="p">,</span><span class="w"> </span><span class="n">iyr</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">jday</span><span class="p">,</span><span class="w"> </span><span class="n">jmon</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">,</span><span class="w"> </span><span class="n">jyr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nadata</span><span class="p">,</span><span class="w"> </span><span class="n">ndate1</span><span class="p">,</span><span class="w"> </span><span class="n">ndate2</span><span class="p">,</span><span class="w"> </span><span class="n">nday</span><span class="p">,</span><span class="w"> </span><span class="n">nhead</span><span class="p">,</span><span class="w"> </span><span class="n">nldata</span><span class="p">,</span><span class="w"> </span><span class="n">npath</span><span class="p">,</span><span class="w"> </span><span class="n">nstart</span><span class="p">,</span><span class="w"> </span><span class="n">ntspat</span><span class="p">,</span><span class="w"> </span><span class="n">numdat</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ibpart</span><span class="p">,</span><span class="w"> </span><span class="n">iepart</span><span class="p">,</span><span class="w"> </span><span class="n">ilpart</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">idaywk</span><span class="p">,</span><span class="w"> </span><span class="n">ihm2m</span><span class="p">,</span><span class="w"> </span><span class="n">inctim</span><span class="p">,</span><span class="w"> </span><span class="n">m2ihm</span><span class="p">,</span><span class="w"> </span><span class="n">nindx</span><span class="p">,</span><span class="w"> </span><span class="n">nopers</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="n">ioff</span><span class="p">,</span><span class="w"> </span><span class="n">jul</span><span class="p">,</span><span class="w"> </span><span class="n">julast</span><span class="p">,</span><span class="w"> </span><span class="n">jule</span><span class="p">,</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">julsd</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">),</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iymdjl</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lfound</span><span class="p">,</span><span class="w"> </span><span class="n">lpath</span><span class="p">,</span><span class="w"> </span><span class="n">lqblok</span><span class="p">,</span><span class="w"> </span><span class="n">ltimew</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">chrlnb</span><span class="p">,</span><span class="w"> </span><span class="n">datjul</span><span class="p">,</span><span class="w"> </span><span class="n">holchr</span><span class="p">,</span><span class="w"> </span><span class="n">juldat</span><span class="p">,</span><span class="w"> </span><span class="n">ymddat</span><span class="p">,</span><span class="w"> </span><span class="n">zbdump</span><span class="p">,</span><span class="w"> </span><span class="n">zbegdt</span><span class="p">,</span><span class="w"> </span><span class="n">zerror</span><span class="p">,</span><span class="w"> </span><span class="n">zgintl</span><span class="p">,</span><span class="w"> </span><span class="n">zgtrec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">zincbk</span><span class="p">,</span><span class="w"> </span><span class="n">zofset</span><span class="p">,</span><span class="w"> </span><span class="n">zrdinf</span><span class="p">,</span><span class="w"> </span><span class="n">zrrtsb</span><span class="p">,</span><span class="w"> </span><span class="n">zupath</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! End of declarations</span>
+<span class="w">   </span><span class="c">!</span>
+
+<span class="w">   </span><span class="c">!     Z-Retrieve Regular interval Time-Series data</span>
+<span class="w">   </span><span class="c">!     This routine provides an altertantive means from ZGTDTS of</span>
+<span class="w">   </span><span class="c">!     retrieving time-series data.  Data can either be retrieved</span>
+<span class="w">   </span><span class="c">!     according to a time window set, or all the data from the</span>
+<span class="w">   </span><span class="c">!     pathname specified.</span>
+
+<span class="w">   </span><span class="c">!     Input:</span>
+<span class="w">   </span><span class="c">!        IFLTAB:  Working DSS array used in ZOPEN call.  Must be</span>
+<span class="w">   </span><span class="c">!                 be dimensioned as INTEGER with 1200 words</span>
+<span class="w">   </span><span class="c">!        CPATH:   Pathname of the data to be retrieved.  If a time</span>
+<span class="w">   </span><span class="c">!                 window is specified (CDATE and CTIME), the 'D'</span>
+<span class="w">   </span><span class="c">!                 part is ignored;  Otherwise all parts must be</span>
+<span class="w">   </span><span class="c">!                 correct.  CPATH sould be declared as CHARACTER*80</span>
+<span class="w">   </span><span class="c">!        CDATE:   Beginning date of the time window.  This may be</span>
+<span class="w">   </span><span class="c">!                 a standard military style date (e.g. 01MAR74).</span>
+<span class="w">   </span><span class="c">!                 If the data is to be retrieved without a time window</span>
+<span class="w">   </span><span class="c">!                 (i.e. all data specified by pathname), set CDATE to</span>
+<span class="w">   </span><span class="c">!                 all blanks, or make length short (e.g. ' ').</span>
+<span class="w">   </span><span class="c">!        CTIME:   Beginning time of the time window.  This must be</span>
+<span class="w">   </span><span class="c">!                 a standard 24 hour clock time (e.g. 1630).  If no</span>
+<span class="w">   </span><span class="c">!                 time window is set, this parameter is ignored.</span>
+<span class="w">   </span><span class="c">!                 CTIME should be declared as CHARACTER*4.</span>
+<span class="w">   </span><span class="c">!        NVALS:   The number of data values to retrieve.  This parameter</span>
+<span class="w">   </span><span class="c">!                 defines the end of the time window.  If the entire</span>
+<span class="w">   </span><span class="c">!                 record is to be retrived (CDATE equal ' '), then NVALS</span>
+<span class="w">   </span><span class="c">!                 is returned with the number of data read.  In this</span>
+<span class="w">   </span><span class="c">!                 case, VALUES must be dimensioned large enough to</span>
+<span class="w">   </span><span class="c">!                 hold all the data in the record, and NVALS may be</span>
+<span class="w">   </span><span class="c">!                 the dimension of the array VALUES.</span>
+<span class="w">   </span><span class="c">!     Output:</span>
+<span class="w">   </span><span class="c">!        NVALS:   The number of data retrieved.  Note that this is</span>
+<span class="w">   </span><span class="c">!                 also and input argument.</span>
+<span class="w">   </span><span class="c">!        VALUES:  The data retrieved.</span>
+<span class="w">   </span><span class="c">!        CUNITS:  Character string returning the units of the data.</span>
+<span class="w">   </span><span class="c">!                 CUNITS must be declared CHARACTER*8</span>
+<span class="w">   </span><span class="c">!        CTYPE:   Character string returning the type of the data</span>
+<span class="w">   </span><span class="c">!                 (e.g., PER-AVER).  CTYPE must be declared CHARACTER*8</span>
+<span class="w">   </span><span class="c">!        IOFSET:  The time offset of the data in minutes.  If there</span>
+<span class="w">   </span><span class="c">!                 is no offset, IOFSET is returned as zero.</span>
+<span class="w">   </span><span class="c">!        ISTAT:   Integer status parameter, indicating the</span>
+<span class="w">   </span><span class="c">!                 successfullness of the retrieval.</span>
+<span class="w">   </span><span class="c">!                 ISTAT = 0  All ok.</span>
+<span class="w">   </span><span class="c">!                 ISTAT = 1  Some missing data (still ok)</span>
+<span class="w">   </span><span class="c">!                 ISTAT = 2  Missing data blocks, but some data found</span>
+<span class="w">   </span><span class="c">!                 ISTAT = 3  Combination of 1 and 2 (some data found)</span>
+<span class="w">   </span><span class="c">!                 ISTAT = 4  No data found, although a pathname was read</span>
+<span class="w">   </span><span class="c">!                 ISTAT = 5  No pathname(s) found</span>
+<span class="w">   </span><span class="c">!                 ISTAT &gt; 9  Illegal call to ZRRTS</span>
+
+<span class="w">   </span><span class="c">!     Written by Bill Charley</span>
+
+<span class="w">   </span><span class="c">!     DIMENSION STATEMENTS</span>
+
+<span class="w">   </span><span class="c">!     Argument Dimensions</span>
+
+<span class="w">   </span><span class="c">!     INTEGER*6 IFLTAB(*), IUHEAD(*), JQUAL(*)</span>
+<span class="w">   </span><span class="c">!     INTEGER IFLTAB(*), IUHEAD(*), JQUAL(*)</span>
+
+<span class="w">   </span><span class="c">!     Local Dimensions</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSKZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSIZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSMZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSTS</span>
+
+<span class="w">   </span><span class="n">nstart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">Jcomp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">Nuhead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">lpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">   </span><span class="n">Lqread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+
+<span class="w">   </span><span class="n">ifunit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KUnit</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     IF (IFLTAB(1).EQ.4) THEN</span>
+<span class="w">   </span><span class="c">!     CALL ZRRTS ( IFLTAB, CPATH, CDATE, CTIME, NVALS, VALUES,</span>
+<span class="w">   </span><span class="c">!    * CUNITS, CTYPE, IOFSET, ISTAT)</span>
+<span class="w">   </span><span class="c">!     NUHEAD = 0</span>
+<span class="w">   </span><span class="c">!     JCOMP = 0</span>
+<span class="w">   </span><span class="c">!     LQREAD = .FALSE.</span>
+<span class="w">   </span><span class="c">!     RETURN</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     If a debug level is on, print out information</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">ifunit</span>
+<span class="w">      </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"----- Entering ZRRTSX for unit"</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="s2">" -----"</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     Check that IFLTAB is valid (e.g., the DSS file is open)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ifltab</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">zerror</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s2">"ZRRTSX"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     Unform the pathname</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">chrlnb</span><span class="p">(</span><span class="n">Cpath</span><span class="p">,</span><span class="w"> </span><span class="n">npath</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">npath</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">npath</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      CALL </span><span class="n">zupath</span><span class="p">(</span><span class="n">Cpath</span><span class="p">,</span><span class="w"> </span><span class="n">ibpart</span><span class="p">,</span><span class="w"> </span><span class="n">iepart</span><span class="p">,</span><span class="w"> </span><span class="n">ilpart</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ierr</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">ilpart</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">            IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">            </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - NO TIME"</span><span class="p">,</span><span class="w"> </span><span class="s2">" INTERVAL"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span>
+<span class="w">            </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">         </span><span class="k">ELSE</span>
+
+<span class="k">            IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">            </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+
+<span class="w">            </span><span class="c">!     Determine the time, interval in minutes</span>
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">zgintl</span><span class="p">(</span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span><span class="p">(</span><span class="n">ibpart</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span><span class="n">iepart</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span><span class="w"> </span><span class="n">numdat</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">               IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="n">Cpath</span><span class="p">(</span><span class="n">ibpart</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span><span class="n">iepart</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span><span class="w"> </span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">               </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - NON-STANDARD TIME"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="s2">" INTERVAL"</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="s2">" Interval: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">               </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">            </span><span class="k">ELSE</span>
+
+<span class="w">               </span><span class="c">!     See if a time window has been set</span>
+<span class="w">               </span><span class="n">ltimew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">Cdate</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nindx</span><span class="p">(</span><span class="n">Cdate</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">ltimew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">               </span><span class="k">END IF</span>
+
+<span class="w">               </span><span class="c">!     Check that a positive number of data was requested</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nvals</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99005</span><span class="p">)</span><span class="w"> </span><span class="n">Nvals</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">                  </span><span class="mi">99005</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - NUMBER OF VALUES"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                        </span><span class="s2">" REQUESTED LESS THAN 1"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" NVALS: "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span>
+<span class="w">                  </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">               </span><span class="k">ELSE</span>
+
+<span class="k">                  IF</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">ltimew</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span><span class="w"> </span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="n">Nvals</span>
+<span class="w">                     </span><span class="mi">99006</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"No time Window set.  Interval:"</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">,</span><span class="w"> </span><span class="s2">"  Maximum"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="s2">" number of data values:"</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"Computed Maximum Times:"</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nvals</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">numdat</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99007</span><span class="p">)</span><span class="w"> </span><span class="n">Cpath</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">npath</span><span class="p">),</span><span class="w"> </span><span class="n">Nvals</span><span class="p">,</span><span class="w"> </span><span class="n">numdat</span>
+<span class="w">                        </span><span class="mi">99007</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" -----DSS--- ZRRTS:  Warning - More data available"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="s2">" than requested"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Number requested:"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="s2">"  Number Available:"</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">END IF</span>
+
+<span class="w">                     </span><span class="c">!     If no time window set, compute the starting date and time</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ilpart</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">datjul</span><span class="p">(</span><span class="n">Cpath</span><span class="p">(</span><span class="n">ibpart</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span><span class="n">iepart</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ierr</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">                     </span><span class="n">istime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                     </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inctim</span><span class="p">(</span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">istime</span><span class="p">,</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">istime</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">Nvals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">min0</span><span class="p">(</span><span class="n">Nvals</span><span class="p">,</span><span class="w"> </span><span class="n">numdat</span><span class="p">)</span>
+
+<span class="w">                  </span><span class="k">ELSE</span>
+
+<span class="w">                     </span><span class="c">!     Time window set - compute julian dates and times</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">datjul</span><span class="p">(</span><span class="n">Cdate</span><span class="p">,</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ierr</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99008</span><span class="p">)</span><span class="w"> </span><span class="n">Cdate</span><span class="p">,</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">                        </span><span class="mi">99008</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - ILLEGAL STARTING"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="s2">" DATE SPECIFIED"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Date: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="o">/</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span>
+<span class="w">                        </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">                     </span><span class="k">ELSE</span>
+<span class="k">                        </span><span class="n">istime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ihm2m</span><span class="p">(</span><span class="nb">Ctime</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">istime</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                           </span><span class="n">juls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">juls</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="n">istime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1440</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="w">                        </span><span class="c">!     Check for an illegal starting time</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">istime</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">istime</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1440</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99009</span><span class="p">)</span><span class="w"> </span><span class="nb">Ctime</span><span class="p">,</span><span class="w"> </span><span class="n">istime</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">                           </span><span class="mi">99009</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - ILLEGAL STARTING"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="s2">" TIME SPECIFIED"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Time: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span>
+<span class="w">                           </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">                        </span><span class="k">ELSE</span>
+<span class="w">                           </span><span class="c">!     If the time is not on the standard boundaries, adjust it</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">zofset</span><span class="p">(</span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">istime</span><span class="p">,</span><span class="w"> </span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ioff</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="k">                     END IF</span>
+
+<span class="k">                  END IF</span>
+
+<span class="w">                  </span><span class="c">!     Compute the ending time from the number of values desired</span>
+<span class="w">                  </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inctim</span><span class="p">(</span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Nvals</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">istime</span><span class="p">,</span><span class="w"> </span><span class="n">jule</span><span class="p">,</span><span class="w"> </span><span class="n">ietime</span><span class="p">)</span>
+
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                     IF</span><span class="w"> </span><span class="p">(</span><span class="n">ltimew</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99010</span><span class="p">)</span><span class="w"> </span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="n">Nvals</span>
+<span class="w">                     </span><span class="mi">99010</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"Time Window set.  Interval:"</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="s2">"  Number of"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="s2">" data values:"</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">juldat</span><span class="p">(</span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cdate1</span><span class="p">,</span><span class="w"> </span><span class="n">ndate1</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">juldat</span><span class="p">(</span><span class="n">jule</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cdate2</span><span class="p">,</span><span class="w"> </span><span class="n">ndate2</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m2ihm</span><span class="p">(</span><span class="n">istime</span><span class="p">,</span><span class="w"> </span><span class="n">ctime1</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m2ihm</span><span class="p">(</span><span class="n">ietime</span><span class="p">,</span><span class="w"> </span><span class="n">ctime2</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99011</span><span class="p">)</span><span class="w"> </span><span class="n">cdate1</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">ndate1</span><span class="p">),</span><span class="w"> </span><span class="n">ctime1</span><span class="p">,</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">istime</span><span class="p">,</span><span class="w"> </span><span class="n">cdate2</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">ndate2</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="p">,</span><span class="w"> </span><span class="n">ctime2</span><span class="p">,</span><span class="w"> </span><span class="n">jule</span><span class="p">,</span><span class="w"> </span><span class="n">ietime</span><span class="p">,</span><span class="w"> </span><span class="n">ioff</span>
+<span class="w">                     </span><span class="mi">99011</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"Starting date and time:  "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="s2">"  ("</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="s2">")"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"Ending   date and time:  "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="s2">"  ("</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="s2">")"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                           </span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"Input time offset:"</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END IF</span>
+
+<span class="w">                  </span><span class="c">!     Obtain the date of the first block</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">zbegdt</span><span class="p">(</span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="n">iyr</span><span class="p">,</span><span class="w"> </span><span class="n">imon</span><span class="p">,</span><span class="w"> </span><span class="n">iday</span><span class="p">,</span><span class="w"> </span><span class="n">iblock</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">julsd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iymdjl</span><span class="p">(</span><span class="n">iyr</span><span class="p">,</span><span class="w"> </span><span class="n">imon</span><span class="p">,</span><span class="w"> </span><span class="n">iday</span><span class="p">)</span>
+
+<span class="w">                  </span><span class="c">!     Get the date of the last block</span>
+<span class="w">                  </span><span class="k">CALL </span><span class="n">zbegdt</span><span class="p">(</span><span class="n">jule</span><span class="p">,</span><span class="w"> </span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="n">jyr</span><span class="p">,</span><span class="w"> </span><span class="n">jmon</span><span class="p">,</span><span class="w"> </span><span class="n">jday</span><span class="p">,</span><span class="w"> </span><span class="n">iblock</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">julast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iymdjl</span><span class="p">(</span><span class="n">jyr</span><span class="p">,</span><span class="w"> </span><span class="n">jmon</span><span class="p">,</span><span class="w"> </span><span class="n">jday</span><span class="p">)</span>
+
+<span class="w">                  </span><span class="c">!     Loop, reading data blocks, changing the D (date)</span>
+<span class="w">                  </span><span class="c">!     part of the pathname each time</span>
+
+<span class="w">                  </span><span class="n">cdate1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+<span class="w">                  </span><span class="k">DO</span>
+<span class="w">                     </span><span class="c">!     Get the new D (Date) part</span>
+<span class="w">                     </span><span class="k">CALL </span><span class="n">ymddat</span><span class="p">(</span><span class="n">iyr</span><span class="p">,</span><span class="w"> </span><span class="n">imon</span><span class="p">,</span><span class="w"> </span><span class="n">iday</span><span class="p">,</span><span class="w"> </span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="n">cdate1</span><span class="p">,</span><span class="w"> </span><span class="n">ndate1</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ierr</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99012</span><span class="p">)</span><span class="w"> </span><span class="n">cdate1</span><span class="p">,</span><span class="w"> </span><span class="n">iyr</span><span class="p">,</span><span class="w"> </span><span class="n">imon</span><span class="p">,</span><span class="w"> </span><span class="n">iday</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">                        </span><span class="mi">99012</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - UNABLE TO GENERATE"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="s2">" BLOCK DATE"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Date: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">I8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span>
+<span class="w">                        </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">                     </span><span class="k">ELSE</span>
+<span class="k">                        </span><span class="n">julsd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iymdjl</span><span class="p">(</span><span class="n">iyr</span><span class="p">,</span><span class="w"> </span><span class="n">imon</span><span class="p">,</span><span class="w"> </span><span class="n">iday</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iepart</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ilpart</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iepart</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">ctspat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cpath</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">cdate1</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">ndate1</span><span class="p">)</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">Cpath</span><span class="p">(</span><span class="n">ibpart</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">npath</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">chrlnb</span><span class="p">(</span><span class="n">ctspat</span><span class="p">,</span><span class="w"> </span><span class="n">ntspat</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="c">!     Get the time of the next data block</span>
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zincbk</span><span class="p">(</span><span class="n">iblock</span><span class="p">,</span><span class="w"> </span><span class="n">jul</span><span class="p">,</span><span class="w"> </span><span class="n">iyr</span><span class="p">,</span><span class="w"> </span><span class="n">imon</span><span class="p">,</span><span class="w"> </span><span class="n">iday</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">intl</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10080</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                           </span><span class="c">!     Weekly data.  Set so that the data is always on</span>
+<span class="w">                           </span><span class="c">!     Saturday at 2400 hours.</span>
+<span class="w">                           </span><span class="n">nday</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idaywk</span><span class="p">(</span><span class="n">jul</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">jul</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jul</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">nday</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                           </span><span class="n">nday</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idaywk</span><span class="p">(</span><span class="n">julsd</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">julsd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">julsd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">nday</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                        </span><span class="k">END IF</span>
+
+<span class="w">                        </span><span class="c">!     Determine if this record exists.</span>
+<span class="w">                        </span><span class="c">!     If it does, read its information block.</span>
+
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zrdinf</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="n">ctspat</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">ntspat</span><span class="p">),</span><span class="w"> </span><span class="n">nhead</span><span class="p">,</span><span class="w"> </span><span class="n">nadata</span><span class="p">,</span><span class="w"> </span><span class="n">jstat</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">jstat</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                           </span><span class="n">lfound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">                        </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KDtype</span><span class="p">)</span><span class="o">/=</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99013</span><span class="p">)</span><span class="w"> </span><span class="n">Cpath</span><span class="p">,</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KDtype</span><span class="p">)</span>
+<span class="w">                           </span><span class="mi">99013</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - The Data is not"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="s2">" Regular-Interval Time Series"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="s2">" Data Type:"</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">                           </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">                        </span><span class="k">ELSE</span>
+<span class="k">                           </span><span class="n">lfound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">                        </span><span class="k">END IF</span>
+
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                           WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99014</span><span class="p">)</span><span class="w"> </span><span class="n">lfound</span><span class="p">,</span><span class="w"> </span><span class="n">ctspat</span>
+<span class="w">                           </span><span class="mi">99014</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"After ZRDINF, Record found:"</span><span class="p">,</span><span class="w"> </span><span class="n">l2</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="s2">"Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="n">a</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">lfound</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99015</span><span class="p">)</span><span class="w"> </span><span class="n">nadata</span><span class="p">,</span><span class="w"> </span><span class="n">nhead</span><span class="p">,</span><span class="w"> </span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KIcomp</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KIqual</span><span class="p">)</span>
+<span class="w">                              </span><span class="mi">99015</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"Number of actual data:"</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"  Header length:"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"Compression:"</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="s2">"  Quality:"</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                        END IF</span>
+
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">lfound</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="w">                           </span><span class="c">!     Write the message that the data was read</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              IF</span><span class="w"> </span><span class="p">(</span><span class="n">L80col</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                 WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99016</span><span class="p">)</span><span class="w"> </span><span class="n">ctspat</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">ntspat</span><span class="p">)</span>
+<span class="w">                                 </span><span class="mi">99016</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" --ZREAD:  "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">ELSE</span>
+<span class="k">                                 WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99017</span><span class="p">)</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KUnit</span><span class="p">),</span><span class="w"> </span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KIver</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                       </span><span class="n">ctspat</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">ntspat</span><span class="p">)</span>
+<span class="w">                                 </span><span class="mi">99017</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" -----DSS--- ZREAD Unit"</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="s2">"; Vers."</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="s2">":"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">X</span><span class="p">&amp;</span>
+<span class="w">                                       </span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">END IF</span>
+<span class="k">                           END IF</span>
+
+<span class="w">                           </span><span class="c">!     Determine the number of logical data values (which is different</span>
+<span class="w">                           </span><span class="c">!     when data compression or quality flags are used)</span>
+<span class="w">                           </span><span class="n">nldata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KIlnda</span><span class="p">)</span>
+
+<span class="w">                           </span><span class="c">!     Determine if the data quality flag is set</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KIqual</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">lqblok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">                           </span><span class="k">ELSE</span>
+<span class="k">                              </span><span class="n">lqblok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">                           </span><span class="k">END IF</span>
+
+<span class="w">                           </span><span class="c">!     Read the internal header (containing offset, units, etc.)</span>
+<span class="w">                           </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KInihe</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">zgtrec</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="n">INtbuf</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KIaihe</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.)</span>
+
+<span class="w">                           </span><span class="c">!     If there is a user header, retrieve that</span>
+<span class="w">                           </span><span class="n">Nuhead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KInuhe</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">Nuhead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">min0</span><span class="p">(</span><span class="n">Nuhead</span><span class="p">,</span><span class="w"> </span><span class="n">Kuhead</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nuhead</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">zgtrec</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="n">Iuhead</span><span class="p">,</span><span class="w"> </span><span class="n">Nuhead</span><span class="p">,</span><span class="w"> </span><span class="n">INfo</span><span class="p">(</span><span class="n">NPpwrd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KIauhe</span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.)</span>
+
+<span class="w">                        </span><span class="k">ELSE</span>
+
+<span class="w">                           </span><span class="c">!     Record not found - need to compute the number of data that would</span>
+<span class="w">                           </span><span class="c">!     have been read</span>
+<span class="w">                           </span><span class="n">nldata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nopers</span><span class="p">(</span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">julsd</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">jul</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="k">END IF</span>
+
+<span class="w">                        </span><span class="c">!     If there is no time window, set the number of data</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">ltimew</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                           </span><span class="n">nldata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">min0</span><span class="p">(</span><span class="n">nldata</span><span class="p">,</span><span class="w"> </span><span class="n">Nvals</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">Nvals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nldata</span>
+<span class="w">                        </span><span class="k">END IF</span>
+
+<span class="w">                        </span><span class="c">!     Now retrieve the data</span>
+
+<span class="w">                        </span><span class="k">CALL </span><span class="n">zrrtsb</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="n">juls</span><span class="p">,</span><span class="w"> </span><span class="n">istime</span><span class="p">,</span><span class="w"> </span><span class="n">intl</span><span class="p">,</span><span class="w"> </span><span class="n">julsd</span><span class="p">,</span><span class="w"> </span><span class="n">nstart</span><span class="p">,</span><span class="w"> </span><span class="n">nldata</span><span class="p">,</span><span class="w"> </span><span class="n">nadata</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="n">Nvals</span><span class="p">,</span><span class="w"> </span><span class="n">Values</span><span class="p">,</span><span class="w"> </span><span class="n">Jqual</span><span class="p">,</span><span class="w"> </span><span class="n">lqblok</span><span class="p">,</span><span class="w"> </span><span class="n">Lqual</span><span class="p">,</span><span class="w"> </span><span class="n">Jcomp</span><span class="p">,</span><span class="w"> </span><span class="n">lfound</span><span class="p">,</span><span class="w"> </span><span class="n">Istat</span><span class="p">)</span>
+<span class="w">                        </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Istat</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                           IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99018</span><span class="p">)</span><span class="w"> </span><span class="n">Istat</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">                           </span><span class="mi">99018</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - UNABLE TO "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                 </span><span class="s2">" RETRIEVE DATA"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Status: "</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">                           </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">                        </span><span class="k">ELSE</span>
+
+<span class="w">                           </span><span class="c">!     Clear the Buffer save flags set above by calling ZBDUMP</span>
+<span class="w">                           </span><span class="k">CALL </span><span class="n">zbdump</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+
+<span class="w">                           </span><span class="c">!     If this record was not found, write an error message</span>
+
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">lfound</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                              IF</span><span class="w"> </span><span class="p">((</span><span class="n">Istat</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99019</span><span class="p">)</span><span class="w"> </span><span class="n">ifunit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="n">ctspat</span>
+<span class="w">                              </span><span class="mi">99019</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" -----DSS*** ZRRTS:  CAUTION - Data block not "</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                    </span><span class="s2">"found in file.  Unit:"</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+
+<span class="w">                              </span><span class="k">IF</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">ltimew</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                 </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">                                 </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                              </span><span class="k">ELSE</span>
+<span class="k">                                 </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                              </span><span class="k">END IF</span>
+
+<span class="k">                           ELSE</span>
+<span class="w">                              </span><span class="c">!     Get the data time offset, data type, and data units</span>
+<span class="w">                              </span><span class="n">Iofset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INtbuf</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="k">CALL </span><span class="n">holchr</span><span class="p">(</span><span class="n">INtbuf</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">cscrat</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="n">Cunits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cscrat</span>
+<span class="w">                              </span><span class="k">CALL </span><span class="n">holchr</span><span class="p">(</span><span class="n">INtbuf</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">cscrat</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                              </span><span class="n">Ctype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cscrat</span>
+<span class="w">                              </span><span class="n">lpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">                           </span><span class="k">END IF</span>
+
+<span class="k">                           IF</span><span class="w"> </span><span class="p">((</span><span class="n">lqblok</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Lqual</span><span class="p">))</span><span class="w"> </span><span class="n">Lqread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+
+<span class="w">                           </span><span class="c">!     If not time window set, set the status flag and return.</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ltimew</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                              </span><span class="c">!     Are we done reading the data?</span>
+<span class="w">                              </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nstart</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">Nvals</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                                 </span><span class="c">!     Need to read more data, loop back to 100</span>
+<span class="w">                                 </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">jul</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">julast</span><span class="p">)</span><span class="w"> </span><span class="k">CYCLE</span>
+<span class="k">                              END IF</span>
+<span class="k">                           END IF</span>
+
+<span class="w">                           </span><span class="c">!     Reading complete.  Locate any missing data and indicate in ISTAT</span>
+<span class="w">                           </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Istat</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                              </span><span class="n">lfound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">                              </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Nvals</span>
+<span class="w">                                 </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Values</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">90</span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                    IF</span><span class="w"> </span><span class="p">(</span><span class="n">Istat</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                       </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                                    </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Istat</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                       </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">                                    </span><span class="k">END IF</span>
+<span class="k">                                 ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Values</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">/=-</span><span class="mi">90</span><span class="mf">2.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                                    </span><span class="n">lfound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">                                 </span><span class="k">END IF</span>
+<span class="k">                              END DO</span>
+<span class="w">                              </span><span class="c">!     All missing data, but pathname(s) read?</span>
+<span class="w">                              </span><span class="k">IF</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">lfound</span><span class="p">)</span><span class="w"> </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">                              </span><span class="c">!     No Pathnames found?</span>
+<span class="w">                              </span><span class="k">IF</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">lpath</span><span class="p">)</span><span class="w"> </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">                           </span><span class="k">END IF</span>
+<span class="k">                        END IF</span>
+
+<span class="k">                        </span><span class="mi">2</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Istat</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                           </span><span class="n">Cunits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+<span class="w">                           </span><span class="n">Ctype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">" "</span>
+<span class="w">                        </span><span class="k">END IF</span>
+<span class="k">                        IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99020</span><span class="p">)</span><span class="w"> </span><span class="n">Nvals</span><span class="p">,</span><span class="w"> </span><span class="n">Istat</span><span class="p">,</span><span class="w"> </span><span class="n">Iofset</span><span class="p">,</span><span class="w"> </span><span class="n">Cunits</span><span class="p">,</span><span class="w"> </span><span class="n">Ctype</span>
+<span class="w">                        </span><span class="mi">99020</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t8</span><span class="p">,</span><span class="w"> </span><span class="s2">"----- Exiting ZRRTS, Number of data values:"</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="s2">",  Status:"</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"Offset:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="s2">",  Units: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                              </span><span class="s2">",  Type:"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+
+<span class="w">                        </span><span class="k">RETURN</span>
+<span class="k">                     END IF</span>
+<span class="k">                  END DO</span>
+<span class="k">               END IF</span>
+<span class="k">            END IF</span>
+<span class="k">         END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!     --- ERROR STATEMENTS ---</span>
+
+<span class="w">   </span><span class="mi">100</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99021</span><span class="p">)</span><span class="w"> </span><span class="n">npath</span><span class="p">,</span><span class="w"> </span><span class="n">Cpath</span>
+<span class="w">   </span><span class="mi">99021</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" *****DSS*** ZRRTS:  FATAL ERROR  - ILLEGAL PATHNAME"</span><span class="p">,</span><span class="w"> </span><span class="s2">" OR PATHAME LENGTH"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,&amp;</span>
+<span class="w">         </span><span class="s2">" Length: "</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" Pathname: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="n">Istat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24</span>
+
+<span class="w">   </span><span class="mi">200</span><span class="w"> </span><span class="n">Nvals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99022</span><span class="p">)</span><span class="w"> </span><span class="n">Istat</span>
+<span class="w">   </span><span class="mi">99022</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t10</span><span class="p">,</span><span class="w"> </span><span class="s2">"----- Exiting ZRRTS, Error return; Status:"</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">zrrtsx</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

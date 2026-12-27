@@ -1,0 +1,476 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>SCRATCH_CBMPR.F90 &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>SCRATCH_CBMPR.F90
+      <small>Source File</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.0% of total for source files.">28 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/SCRATCH_CBMPR.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+            <li class="breadcrumb-item active" aria-current="page">SCRATCH_CBMPR.F90</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#mods-0"
+         aria-expanded="false" aria-controls="mods-0">
+         <h4 class="card-header bg-primary text-white">Modules</h4>
+      </a>
+      <div id="mods-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_scratch_cbmpr_storage.html">hspf_scratch_cbmpr_storage</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cbmpr.html">hspf_scratch_cbmpr</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../sourcefile/scratch_cbmpr.f90.html#src">SCRATCH_CBMPR.F90</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    <div class="col-md-9" id='text'>
+
+      <br>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">This file depends on</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: sourcefile~~scratch_cbmpr.f90~~EfferentGraph Pages: 1 -->
+<svg id="sourcefilescratch_cbmprf90EfferentGraph" width="280pt" height="32pt"
+ viewBox="0.00 0.00 280.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~scratch_cbmpr.f90~~EfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>sourcefile~~scratch_cbmpr.f90~~EfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 276.04,-27.52 276.04,4 -4,4"/>
+<!-- sourcefile~scratch_cbmpr.f90 -->
+<g id="sourcefile~~scratch_cbmpr.f90~~EfferentGraph_node1" class="node">
+<title>sourcefile~scratch_cbmpr.f90</title>
+<polygon fill="none" stroke="black" points="272.04,-23.52 145.77,-23.52 145.77,0 272.04,0 272.04,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="208.9" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">SCRATCH_CBMPR.F90</text>
+</g>
+<!-- sourcefile~scratchbase.f90 -->
+<g id="sourcefile~~scratch_cbmpr.f90~~EfferentGraph_node2" class="node">
+<title>sourcefile~scratchbase.f90</title>
+<g id="a_sourcefile~~scratch_cbmpr.f90~~EfferentGraph_node2"><a xlink:href="../sourcefile/scratchbase.f90.html" xlink:title="SCRATCHBASE.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="109.77,-23.52 0,-23.52 0,0 109.77,0 109.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="54.88" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">SCRATCHBASE.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~scratch_cbmpr.f90&#45;&gt;sourcefile~scratchbase.f90 -->
+<g id="sourcefile~~scratch_cbmpr.f90~~EfferentGraph_edge1" class="edge">
+<title>sourcefile~scratch_cbmpr.f90&#45;&gt;sourcefile~scratchbase.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M145.63,-11.76C137.61,-11.76 129.37,-11.76 121.3,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="121.54,-8.26 111.54,-11.76 121.54,-15.26 121.54,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#EfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="EfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="188pt" height="32pt"
+ viewBox="0.00 0.00 188.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 183.89,-27.52 183.89,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="65.52,-23.52 0,-23.52 0,0 65.52,0 65.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="32.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="179.89,-23.52 83.62,-23.52 83.62,0 179.89,0 179.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="131.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Files dependent on this one</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: sourcefile~~scratch_cbmpr.f90~~AfferentGraph Pages: 1 -->
+<svg id="sourcefilescratch_cbmprf90AfferentGraph" width="255pt" height="32pt"
+ viewBox="0.00 0.00 255.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~scratch_cbmpr.f90~~AfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>sourcefile~~scratch_cbmpr.f90~~AfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 251.29,-27.52 251.29,4 -4,4"/>
+<!-- sourcefile~scratch_cbmpr.f90 -->
+<g id="sourcefile~~scratch_cbmpr.f90~~AfferentGraph_node1" class="node">
+<title>sourcefile~scratch_cbmpr.f90</title>
+<polygon fill="none" stroke="black" points="126.27,-23.52 0,-23.52 0,0 126.27,0 126.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="63.13" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">SCRATCH_CBMPR.F90</text>
+</g>
+<!-- sourcefile~hbmprac.f90 -->
+<g id="sourcefile~~scratch_cbmpr.f90~~AfferentGraph_node2" class="node">
+<title>sourcefile~hbmprac.f90</title>
+<g id="a_sourcefile~~scratch_cbmpr.f90~~AfferentGraph_node2"><a xlink:href="../sourcefile/hbmprac.f90.html" xlink:title="HBMPRAC.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="247.29,-23.52 162.27,-23.52 162.27,0 247.29,0 247.29,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="204.78" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">HBMPRAC.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~hbmprac.f90&#45;&gt;sourcefile~scratch_cbmpr.f90 -->
+<g id="sourcefile~~scratch_cbmpr.f90~~AfferentGraph_edge1" class="edge">
+<title>sourcefile~hbmprac.f90&#45;&gt;sourcefile~scratch_cbmpr.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M161.88,-11.76C154.35,-11.76 146.29,-11.76 138.16,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="138.17,-8.26 128.17,-11.76 138.17,-15.26 138.17,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#AfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="AfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="188pt" height="32pt"
+ viewBox="0.00 0.00 188.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 183.89,-27.52 183.89,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="65.52,-23.52 0,-23.52 0,0 65.52,0 65.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="32.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="179.89,-23.52 83.62,-23.52 83.62,0 179.89,0 179.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="131.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+<br>
+      <section>
+        <h2><span class="anchor" id="src"></span>Source Code</h2>
+        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="k">MODULE </span><span class="n">hspf_scratch_cbmpr_storage</span>
+<a id="ln-2" name="ln-2" href="#ln-2"></a><span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">REAL64</span>
+<a id="ln-3" name="ln-3" href="#ln-3"></a><span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_constants</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">maxosv</span><span class="p">,</span><span class="w"> </span><span class="n">mxcat</span><span class="p">,</span><span class="w"> </span><span class="n">mxcusr</span><span class="p">,</span><span class="w"> </span><span class="n">mxexit</span>
+<a id="ln-4" name="ln-4" href="#ln-4"></a><span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<a id="ln-5" name="ln-5" href="#ln-5"></a><span class="w">   </span><span class="k">PRIVATE</span>
+<a id="ln-6" name="ln-6" href="#ln-6"></a><span class="k">   PUBLIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">maxosv</span><span class="p">,</span><span class="w"> </span><span class="n">mxcat</span><span class="p">,</span><span class="w"> </span><span class="n">mxcusr</span><span class="p">,</span><span class="w"> </span><span class="n">mxexit</span>
+<a id="ln-7" name="ln-7" href="#ln-7"></a><span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'SCRATCH_STORAGE.INC'</span>
+<a id="ln-8" name="ln-8" href="#ln-8"></a><span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'SCRATCH_CBMPR_STORAGE.INC'</span>
+<a id="ln-9" name="ln-9" href="#ln-9"></a><span class="k">END MODULE </span><span class="n">hspf_scratch_cbmpr_storage</span>
+<a id="ln-10" name="ln-10" href="#ln-10"></a>
+<a id="ln-11" name="ln-11" href="#ln-11"></a><span class="k">MODULE </span><span class="n">hspf_scratch_cbmpr</span>
+<a id="ln-12" name="ln-12" href="#ln-12"></a><span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_cbmpr_storage</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-13" name="ln-13" href="#ln-13"></a><span class="w">         </span><span class="n">acif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_acif</span><span class="p">,</span><span class="w"> </span><span class="n">aciffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_aciffg</span><span class="p">,</span><span class="w"> </span><span class="n">acifrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_acifrc</span><span class="p">,</span><span class="w"> </span><span class="n">acifrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_acifrm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-14" name="ln-14" href="#ln-14"></a><span class="w">         </span><span class="n">acof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_acof</span><span class="p">,</span><span class="w"> </span><span class="n">acrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_acrf</span><span class="p">,</span><span class="w"> </span><span class="n">bflag</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_bflag</span><span class="p">,</span><span class="w"> </span><span class="n">bivl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_bivl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-15" name="ln-15" href="#ln-15"></a><span class="w">         </span><span class="n">bmpbfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_bmpbfg</span><span class="p">,</span><span class="w"> </span><span class="n">bmpid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_bmpid</span><span class="p">,</span><span class="w"> </span><span class="n">bmpno</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_bmpno</span><span class="p">,</span><span class="w"> </span><span class="n">bmppfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_bmppfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-16" name="ln-16" href="#ln-16"></a><span class="w">         </span><span class="n">bmptyp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_bmptyp</span><span class="p">,</span><span class="w"> </span><span class="n">bunit</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_bunit</span><span class="p">,</span><span class="w"> </span><span class="n">byrend</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_byrend</span><span class="p">,</span><span class="w"> </span><span class="n">civlfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_civlfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-17" name="ln-17" href="#ln-17"></a><span class="w">         </span><span class="n">civol</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_civol</span><span class="p">,</span><span class="w"> </span><span class="n">cnif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_cnif</span><span class="p">,</span><span class="w"> </span><span class="n">cnof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_cnof</span><span class="p">,</span><span class="w"> </span><span class="n">cnrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_cnrf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-18" name="ln-18" href="#ln-18"></a><span class="w">         </span><span class="n">conffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_conffg</span><span class="p">,</span><span class="w"> </span><span class="n">confrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_confrc</span><span class="p">,</span><span class="w"> </span><span class="n">confrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_confrm</span><span class="p">,</span><span class="w"> </span><span class="n">conid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_conid</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-19" name="ln-19" href="#ln-19"></a><span class="w">         </span><span class="n">cqtyid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_cqtyid</span><span class="p">,</span><span class="w"> </span><span class="n">crmvfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_crmvfp</span><span class="p">,</span><span class="w"> </span><span class="n">crmvol</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_crmvol</span><span class="p">,</span><span class="w"> </span><span class="n">crovfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_crovfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-20" name="ln-20" href="#ln-20"></a><span class="w">         </span><span class="n">crovol</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_crovol</span><span class="p">,</span><span class="w"> </span><span class="n">datim</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_datim</span><span class="p">,</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_day</span><span class="p">,</span><span class="w"> </span><span class="n">dayfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_dayfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-21" name="ln-21" href="#ln-21"></a><span class="w">         </span><span class="n">delt</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_delt</span><span class="p">,</span><span class="w"> </span><span class="n">dnufrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_dnufrc</span><span class="p">,</span><span class="w"> </span><span class="n">dnufrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_dnufrm</span><span class="p">,</span><span class="w"> </span><span class="n">dnuif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_dnuif</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-22" name="ln-22" href="#ln-22"></a><span class="w">         </span><span class="n">dnuof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_dnuof</span><span class="p">,</span><span class="w"> </span><span class="n">dnurf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_dnurf</span><span class="p">,</span><span class="w"> </span><span class="n">edayfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_edayfg</span><span class="p">,</span><span class="w"> </span><span class="n">emonfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_emonfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-23" name="ln-23" href="#ln-23"></a><span class="w">         </span><span class="n">epyrfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_epyrfg</span><span class="p">,</span><span class="w"> </span><span class="n">gqdfrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqdfrc</span><span class="p">,</span><span class="w"> </span><span class="n">gqdfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqdfrm</span><span class="p">,</span><span class="w"> </span><span class="n">gqdif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqdif</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-24" name="ln-24" href="#ln-24"></a><span class="w">         </span><span class="n">gqdof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqdof</span><span class="p">,</span><span class="w"> </span><span class="n">gqdrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqdrf</span><span class="p">,</span><span class="w"> </span><span class="n">gqffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqffg</span><span class="p">,</span><span class="w"> </span><span class="n">gqid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqid</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-25" name="ln-25" href="#ln-25"></a><span class="w">         </span><span class="n">gqsfrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqsfrc</span><span class="p">,</span><span class="w"> </span><span class="n">gqsfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqsfrm</span><span class="p">,</span><span class="w"> </span><span class="n">gqsif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqsif</span><span class="p">,</span><span class="w"> </span><span class="n">gqsof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqsof</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-26" name="ln-26" href="#ln-26"></a><span class="w">         </span><span class="n">gqsrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqsrf</span><span class="p">,</span><span class="w"> </span><span class="n">gqtyid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_gqtyid</span><span class="p">,</span><span class="w"> </span><span class="n">hrfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_hrfg</span><span class="p">,</span><span class="w"> </span><span class="n">htffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_htffg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-27" name="ln-27" href="#ln-27"></a><span class="w">         </span><span class="n">htfrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_htfrc</span><span class="p">,</span><span class="w"> </span><span class="n">htfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_htfrm</span><span class="p">,</span><span class="w"> </span><span class="n">htif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_htif</span><span class="p">,</span><span class="w"> </span><span class="n">htof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_htof</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-28" name="ln-28" href="#ln-28"></a><span class="w">         </span><span class="n">htrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_htrf</span><span class="p">,</span><span class="w"> </span><span class="n">hyif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_hyif</span><span class="p">,</span><span class="w"> </span><span class="n">hyifc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_hyifc</span><span class="p">,</span><span class="w"> </span><span class="n">hyof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_hyof</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-29" name="ln-29" href="#ln-29"></a><span class="w">         </span><span class="n">hyofc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_hyofc</span><span class="p">,</span><span class="w"> </span><span class="n">hyrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_hyrf</span><span class="p">,</span><span class="w"> </span><span class="n">hyrfc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_hyrfc</span><span class="p">,</span><span class="w"> </span><span class="n">iacid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iacid</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-30" name="ln-30" href="#ln-30"></a><span class="w">         </span><span class="n">iacidx</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iacidx</span><span class="p">,</span><span class="w"> </span><span class="n">icnfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_icnfp</span><span class="p">,</span><span class="w"> </span><span class="n">icon</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_icon</span><span class="p">,</span><span class="w"> </span><span class="n">idnut</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_idnut</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-31" name="ln-31" href="#ln-31"></a><span class="w">         </span><span class="n">idnutx</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_idnutx</span><span class="p">,</span><span class="w"> </span><span class="n">idqal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_idqal</span><span class="p">,</span><span class="w"> </span><span class="n">idqfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_idqfp</span><span class="p">,</span><span class="w"> </span><span class="n">iheat</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iheat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-32" name="ln-32" href="#ln-32"></a><span class="w">         </span><span class="n">ihtfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ihtfp</span><span class="p">,</span><span class="w"> </span><span class="n">iox</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iox</span><span class="p">,</span><span class="w"> </span><span class="n">ioxfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ioxfp</span><span class="p">,</span><span class="w"> </span><span class="n">iph</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iph</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-33" name="ln-33" href="#ln-33"></a><span class="w">         </span><span class="n">iphfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iphfp</span><span class="p">,</span><span class="w"> </span><span class="n">iplk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iplk</span><span class="p">,</span><span class="w"> </span><span class="n">iplkfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iplkfp</span><span class="p">,</span><span class="w"> </span><span class="n">ised</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ised</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-34" name="ln-34" href="#ln-34"></a><span class="w">         </span><span class="n">isedfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_isedfp</span><span class="p">,</span><span class="w"> </span><span class="n">isnut</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_isnut</span><span class="p">,</span><span class="w"> </span><span class="n">isnutx</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_isnutx</span><span class="p">,</span><span class="w"> </span><span class="n">isqal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_isqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-35" name="ln-35" href="#ln-35"></a><span class="w">         </span><span class="n">isqfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_isqfp</span><span class="p">,</span><span class="w"> </span><span class="n">iunits</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_iunits</span><span class="p">,</span><span class="w"> </span><span class="n">ivl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ivl</span><span class="p">,</span><span class="w"> </span><span class="n">ivl1</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ivl1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-36" name="ln-36" href="#ln-36"></a><span class="w">         </span><span class="n">ivol</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ivol</span><span class="p">,</span><span class="w"> </span><span class="n">ivolfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ivolfp</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_messu</span><span class="p">,</span><span class="w"> </span><span class="n">mon</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_mon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-37" name="ln-37" href="#ln-37"></a><span class="w">         </span><span class="n">msgfl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">nacid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_nacid</span><span class="p">,</span><span class="w"> </span><span class="n">ncats</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ncats</span><span class="p">,</span><span class="w"> </span><span class="n">ncons</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ncons</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-38" name="ln-38" href="#ln-38"></a><span class="w">         </span><span class="n">nday</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_nday</span><span class="p">,</span><span class="w"> </span><span class="n">ndays</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ndays</span><span class="p">,</span><span class="w"> </span><span class="n">ngqual</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ngqual</span><span class="p">,</span><span class="w"> </span><span class="n">nutffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_nutffg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-39" name="ln-39" href="#ln-39"></a><span class="w">         </span><span class="n">nxtmon</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_nxtmon</span><span class="p">,</span><span class="w"> </span><span class="n">ounits</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_ounits</span><span class="p">,</span><span class="w"> </span><span class="n">oxffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_oxffg</span><span class="p">,</span><span class="w"> </span><span class="n">oxfrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_oxfrc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-40" name="ln-40" href="#ln-40"></a><span class="w">         </span><span class="n">oxfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_oxfrm</span><span class="p">,</span><span class="w"> </span><span class="n">oxif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_oxif</span><span class="p">,</span><span class="w"> </span><span class="n">oxof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_oxof</span><span class="p">,</span><span class="w"> </span><span class="n">oxrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_oxrf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-41" name="ln-41" href="#ln-41"></a><span class="w">         </span><span class="n">pflag</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_pflag</span><span class="p">,</span><span class="w"> </span><span class="n">phffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_phffg</span><span class="p">,</span><span class="w"> </span><span class="n">phfrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_phfrc</span><span class="p">,</span><span class="w"> </span><span class="n">phfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_phfrm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-42" name="ln-42" href="#ln-42"></a><span class="w">         </span><span class="n">phif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_phif</span><span class="p">,</span><span class="w"> </span><span class="n">phof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_phof</span><span class="p">,</span><span class="w"> </span><span class="n">phrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_phrf</span><span class="p">,</span><span class="w"> </span><span class="n">pivl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_pivl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-43" name="ln-43" href="#ln-43"></a><span class="w">         </span><span class="n">pivlno</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_pivlno</span><span class="p">,</span><span class="w"> </span><span class="n">pkif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_pkif</span><span class="p">,</span><span class="w"> </span><span class="n">pkof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_pkof</span><span class="p">,</span><span class="w"> </span><span class="n">pkrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_pkrf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-44" name="ln-44" href="#ln-44"></a><span class="w">         </span><span class="n">plkffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_plkffg</span><span class="p">,</span><span class="w"> </span><span class="n">plkfrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_plkfrc</span><span class="p">,</span><span class="w"> </span><span class="n">plkfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_plkfrm</span><span class="p">,</span><span class="w"> </span><span class="n">punit</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_punit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-45" name="ln-45" href="#ln-45"></a><span class="w">         </span><span class="n">pyrend</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_pyrend</span><span class="p">,</span><span class="w"> </span><span class="n">rcacix</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcacix</span><span class="p">,</span><span class="w"> </span><span class="n">rccnfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rccnfp</span><span class="p">,</span><span class="w"> </span><span class="n">rccvfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rccvfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-46" name="ln-46" href="#ln-46"></a><span class="w">         </span><span class="n">rcdnux</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcdnux</span><span class="p">,</span><span class="w"> </span><span class="n">rcdqfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcdqfp</span><span class="p">,</span><span class="w"> </span><span class="n">rchtfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rchtfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcoxfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcoxfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-47" name="ln-47" href="#ln-47"></a><span class="w">         </span><span class="n">rcphfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcphfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcpkfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcpkfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcsdfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcsdfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcsnux</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcsnux</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-48" name="ln-48" href="#ln-48"></a><span class="w">         </span><span class="n">rcsqfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcsqfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcvolx</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rcvolx</span><span class="p">,</span><span class="w"> </span><span class="n">rmacid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmacid</span><span class="p">,</span><span class="w"> </span><span class="n">rmacix</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmacix</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-49" name="ln-49" href="#ln-49"></a><span class="w">         </span><span class="n">rmcnfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmcnfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmcon</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmcon</span><span class="p">,</span><span class="w"> </span><span class="n">rmdnut</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmdnut</span><span class="p">,</span><span class="w"> </span><span class="n">rmdnux</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmdnux</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-50" name="ln-50" href="#ln-50"></a><span class="w">         </span><span class="n">rmdqal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmdqal</span><span class="p">,</span><span class="w"> </span><span class="n">rmdqfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmdqfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmheat</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmheat</span><span class="p">,</span><span class="w"> </span><span class="n">rmhtfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmhtfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-51" name="ln-51" href="#ln-51"></a><span class="w">         </span><span class="n">rmox</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmox</span><span class="p">,</span><span class="w"> </span><span class="n">rmoxfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmoxfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmph</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmph</span><span class="p">,</span><span class="w"> </span><span class="n">rmphfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmphfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-52" name="ln-52" href="#ln-52"></a><span class="w">         </span><span class="n">rmplk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmplk</span><span class="p">,</span><span class="w"> </span><span class="n">rmplkx</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmplkx</span><span class="p">,</span><span class="w"> </span><span class="n">rmsdfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmsdfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmsed</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmsed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-53" name="ln-53" href="#ln-53"></a><span class="w">         </span><span class="n">rmsnut</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmsnut</span><span class="p">,</span><span class="w"> </span><span class="n">rmsnux</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmsnux</span><span class="p">,</span><span class="w"> </span><span class="n">rmsqal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmsqal</span><span class="p">,</span><span class="w"> </span><span class="n">rmsqfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmsqfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-54" name="ln-54" href="#ln-54"></a><span class="w">         </span><span class="n">rmvfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmvfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmvol</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rmvol</span><span class="p">,</span><span class="w"> </span><span class="n">roacid</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_roacid</span><span class="p">,</span><span class="w"> </span><span class="n">roacix</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_roacix</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-55" name="ln-55" href="#ln-55"></a><span class="w">         </span><span class="n">rocnfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rocnfp</span><span class="p">,</span><span class="w"> </span><span class="n">rocon</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rocon</span><span class="p">,</span><span class="w"> </span><span class="n">rodnut</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rodnut</span><span class="p">,</span><span class="w"> </span><span class="n">rodnux</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rodnux</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-56" name="ln-56" href="#ln-56"></a><span class="w">         </span><span class="n">rodqal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rodqal</span><span class="p">,</span><span class="w"> </span><span class="n">rodqfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rodqfp</span><span class="p">,</span><span class="w"> </span><span class="n">roheat</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_roheat</span><span class="p">,</span><span class="w"> </span><span class="n">rohtfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rohtfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-57" name="ln-57" href="#ln-57"></a><span class="w">         </span><span class="n">roox</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_roox</span><span class="p">,</span><span class="w"> </span><span class="n">rooxfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rooxfp</span><span class="p">,</span><span class="w"> </span><span class="n">roph</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_roph</span><span class="p">,</span><span class="w"> </span><span class="n">rophfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rophfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-58" name="ln-58" href="#ln-58"></a><span class="w">         </span><span class="n">roplk</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_roplk</span><span class="p">,</span><span class="w"> </span><span class="n">roplkx</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_roplkx</span><span class="p">,</span><span class="w"> </span><span class="n">rosdfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rosdfp</span><span class="p">,</span><span class="w"> </span><span class="n">rosed</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rosed</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-59" name="ln-59" href="#ln-59"></a><span class="w">         </span><span class="n">rosnut</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rosnut</span><span class="p">,</span><span class="w"> </span><span class="n">rosnux</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rosnux</span><span class="p">,</span><span class="w"> </span><span class="n">rosqal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rosqal</span><span class="p">,</span><span class="w"> </span><span class="n">rosqfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rosqfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-60" name="ln-60" href="#ln-60"></a><span class="w">         </span><span class="n">rovfp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rovfp</span><span class="p">,</span><span class="w"> </span><span class="n">rovol</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_rovol</span><span class="p">,</span><span class="w"> </span><span class="n">sdif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_sdif</span><span class="p">,</span><span class="w"> </span><span class="n">sdof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_sdof</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-61" name="ln-61" href="#ln-61"></a><span class="w">         </span><span class="n">sdrf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_sdrf</span><span class="p">,</span><span class="w"> </span><span class="n">sedffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_sedffg</span><span class="p">,</span><span class="w"> </span><span class="n">sedfrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_sedfrc</span><span class="p">,</span><span class="w"> </span><span class="n">sedfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_sedfrm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-62" name="ln-62" href="#ln-62"></a><span class="w">         </span><span class="n">snufrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_snufrc</span><span class="p">,</span><span class="w"> </span><span class="n">snufrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_snufrm</span><span class="p">,</span><span class="w"> </span><span class="n">snuif</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_snuif</span><span class="p">,</span><span class="w"> </span><span class="n">snuof</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_snuof</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-63" name="ln-63" href="#ln-63"></a><span class="w">         </span><span class="n">snurf</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_snurf</span><span class="p">,</span><span class="w"> </span><span class="n">spafp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_spafp</span><span class="p">,</span><span class="w"> </span><span class="n">spaknd</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_spaknd</span><span class="p">,</span><span class="w"> </span><span class="n">spivl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_spivl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-64" name="ln-64" href="#ln-64"></a><span class="w">         </span><span class="n">spnund</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_spnund</span><span class="p">,</span><span class="w"> </span><span class="n">spopno</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_spopno</span><span class="p">,</span><span class="w"> </span><span class="n">spout</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_spout</span><span class="p">,</span><span class="w"> </span><span class="n">stfg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_stfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-65" name="ln-65" href="#ln-65"></a><span class="w">         </span><span class="n">uunits</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_uunits</span><span class="p">,</span><span class="w"> </span><span class="n">volffg</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_volffg</span><span class="p">,</span><span class="w"> </span><span class="n">volfrc</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_volfrc</span><span class="p">,</span><span class="w"> </span><span class="n">volfrm</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_volfrm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-66" name="ln-66" href="#ln-66"></a><span class="w">         </span><span class="n">yr</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s_cbmpr_yr</span><span class="p">,</span><span class="w"> </span><span class="n">mxcat</span>
+<a id="ln-67" name="ln-67" href="#ln-67"></a><span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<a id="ln-68" name="ln-68" href="#ln-68"></a><span class="w">   </span><span class="k">PRIVATE</span>
+<a id="ln-69" name="ln-69" href="#ln-69"></a><span class="k">   PUBLIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-70" name="ln-70" href="#ln-70"></a><span class="w">         </span><span class="n">acif</span><span class="p">,</span><span class="w"> </span><span class="n">aciffg</span><span class="p">,</span><span class="w"> </span><span class="n">acifrc</span><span class="p">,</span><span class="w"> </span><span class="n">acifrm</span><span class="p">,</span><span class="w"> </span><span class="n">acof</span><span class="p">,</span><span class="w"> </span><span class="n">acrf</span><span class="p">,</span><span class="w"> </span><span class="n">bflag</span><span class="p">,</span><span class="w"> </span><span class="n">bivl</span><span class="p">,</span><span class="w"> </span><span class="n">bmpbfg</span><span class="p">,</span><span class="w"> </span><span class="n">bmpid</span><span class="p">,</span><span class="w"> </span><span class="n">bmpno</span><span class="p">,</span><span class="w"> </span><span class="n">bmppfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-71" name="ln-71" href="#ln-71"></a><span class="w">         </span><span class="n">bmptyp</span><span class="p">,</span><span class="w"> </span><span class="n">bunit</span><span class="p">,</span><span class="w"> </span><span class="n">byrend</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-72" name="ln-72" href="#ln-72"></a><span class="w">         </span><span class="n">civlfp</span><span class="p">,</span><span class="w"> </span><span class="n">civol</span><span class="p">,</span><span class="w"> </span><span class="n">cnif</span><span class="p">,</span><span class="w"> </span><span class="n">cnof</span><span class="p">,</span><span class="w"> </span><span class="n">cnrf</span><span class="p">,</span><span class="w"> </span><span class="n">conffg</span><span class="p">,</span><span class="w"> </span><span class="n">confrc</span><span class="p">,</span><span class="w"> </span><span class="n">confrm</span><span class="p">,</span><span class="w"> </span><span class="n">conid</span><span class="p">,</span><span class="w"> </span><span class="n">cqtyid</span><span class="p">,</span><span class="w"> </span><span class="n">crmvfp</span><span class="p">,</span><span class="w"> </span><span class="n">crmvol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-73" name="ln-73" href="#ln-73"></a><span class="w">         </span><span class="n">crovfp</span><span class="p">,</span><span class="w"> </span><span class="n">crovol</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-74" name="ln-74" href="#ln-74"></a><span class="w">         </span><span class="n">datim</span><span class="p">,</span><span class="w"> </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">dayfg</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">dnufrc</span><span class="p">,</span><span class="w"> </span><span class="n">dnufrm</span><span class="p">,</span><span class="w"> </span><span class="n">dnuif</span><span class="p">,</span><span class="w"> </span><span class="n">dnuof</span><span class="p">,</span><span class="w"> </span><span class="n">dnurf</span><span class="p">,</span><span class="w"> </span><span class="n">edayfg</span><span class="p">,</span><span class="w"> </span><span class="n">emonfg</span><span class="p">,</span><span class="w"> </span><span class="n">epyrfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-75" name="ln-75" href="#ln-75"></a><span class="w">         </span><span class="n">gqdfrc</span><span class="p">,</span><span class="w"> </span><span class="n">gqdfrm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-76" name="ln-76" href="#ln-76"></a><span class="w">         </span><span class="n">gqdif</span><span class="p">,</span><span class="w"> </span><span class="n">gqdof</span><span class="p">,</span><span class="w"> </span><span class="n">gqdrf</span><span class="p">,</span><span class="w"> </span><span class="n">gqffg</span><span class="p">,</span><span class="w"> </span><span class="n">gqid</span><span class="p">,</span><span class="w"> </span><span class="n">gqsfrc</span><span class="p">,</span><span class="w"> </span><span class="n">gqsfrm</span><span class="p">,</span><span class="w"> </span><span class="n">gqsif</span><span class="p">,</span><span class="w"> </span><span class="n">gqsof</span><span class="p">,</span><span class="w"> </span><span class="n">gqsrf</span><span class="p">,</span><span class="w"> </span><span class="n">gqtyid</span><span class="p">,</span><span class="w"> </span><span class="n">hrfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-77" name="ln-77" href="#ln-77"></a><span class="w">         </span><span class="n">htffg</span><span class="p">,</span><span class="w"> </span><span class="n">htfrc</span><span class="p">,</span><span class="w"> </span><span class="n">htfrm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-78" name="ln-78" href="#ln-78"></a><span class="w">         </span><span class="n">htif</span><span class="p">,</span><span class="w"> </span><span class="n">htof</span><span class="p">,</span><span class="w"> </span><span class="n">htrf</span><span class="p">,</span><span class="w"> </span><span class="n">hyif</span><span class="p">,</span><span class="w"> </span><span class="n">hyifc</span><span class="p">,</span><span class="w"> </span><span class="n">hyof</span><span class="p">,</span><span class="w"> </span><span class="n">hyofc</span><span class="p">,</span><span class="w"> </span><span class="n">hyrf</span><span class="p">,</span><span class="w"> </span><span class="n">hyrfc</span><span class="p">,</span><span class="w"> </span><span class="n">iacid</span><span class="p">,</span><span class="w"> </span><span class="n">iacidx</span><span class="p">,</span><span class="w"> </span><span class="n">icnfp</span><span class="p">,</span><span class="w"> </span><span class="n">icon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-79" name="ln-79" href="#ln-79"></a><span class="w">         </span><span class="n">idnut</span><span class="p">,</span><span class="w"> </span><span class="n">idnutx</span><span class="p">,</span><span class="w"> </span><span class="n">idqal</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-80" name="ln-80" href="#ln-80"></a><span class="w">         </span><span class="n">idqfp</span><span class="p">,</span><span class="w"> </span><span class="n">iheat</span><span class="p">,</span><span class="w"> </span><span class="n">ihtfp</span><span class="p">,</span><span class="w"> </span><span class="n">iox</span><span class="p">,</span><span class="w"> </span><span class="n">ioxfp</span><span class="p">,</span><span class="w"> </span><span class="n">iph</span><span class="p">,</span><span class="w"> </span><span class="n">iphfp</span><span class="p">,</span><span class="w"> </span><span class="n">iplk</span><span class="p">,</span><span class="w"> </span><span class="n">iplkfp</span><span class="p">,</span><span class="w"> </span><span class="n">ised</span><span class="p">,</span><span class="w"> </span><span class="n">isedfp</span><span class="p">,</span><span class="w"> </span><span class="n">isnut</span><span class="p">,</span><span class="w"> </span><span class="n">isnutx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-81" name="ln-81" href="#ln-81"></a><span class="w">         </span><span class="n">isqal</span><span class="p">,</span><span class="w"> </span><span class="n">isqfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-82" name="ln-82" href="#ln-82"></a><span class="w">         </span><span class="n">iunits</span><span class="p">,</span><span class="w"> </span><span class="n">ivl</span><span class="p">,</span><span class="w"> </span><span class="n">ivl1</span><span class="p">,</span><span class="w"> </span><span class="n">ivol</span><span class="p">,</span><span class="w"> </span><span class="n">ivolfp</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">mon</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">nacid</span><span class="p">,</span><span class="w"> </span><span class="n">ncats</span><span class="p">,</span><span class="w"> </span><span class="n">ncons</span><span class="p">,</span><span class="w"> </span><span class="n">nday</span><span class="p">,</span><span class="w"> </span><span class="n">ndays</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-83" name="ln-83" href="#ln-83"></a><span class="w">         </span><span class="n">ngqual</span><span class="p">,</span><span class="w"> </span><span class="n">nutffg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-84" name="ln-84" href="#ln-84"></a><span class="w">         </span><span class="n">nxtmon</span><span class="p">,</span><span class="w"> </span><span class="n">ounits</span><span class="p">,</span><span class="w"> </span><span class="n">oxffg</span><span class="p">,</span><span class="w"> </span><span class="n">oxfrc</span><span class="p">,</span><span class="w"> </span><span class="n">oxfrm</span><span class="p">,</span><span class="w"> </span><span class="n">oxif</span><span class="p">,</span><span class="w"> </span><span class="n">oxof</span><span class="p">,</span><span class="w"> </span><span class="n">oxrf</span><span class="p">,</span><span class="w"> </span><span class="n">pflag</span><span class="p">,</span><span class="w"> </span><span class="n">phffg</span><span class="p">,</span><span class="w"> </span><span class="n">phfrc</span><span class="p">,</span><span class="w"> </span><span class="n">phfrm</span><span class="p">,</span><span class="w"> </span><span class="n">phif</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-85" name="ln-85" href="#ln-85"></a><span class="w">         </span><span class="n">phof</span><span class="p">,</span><span class="w"> </span><span class="n">phrf</span><span class="p">,</span><span class="w"> </span><span class="n">pivl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-86" name="ln-86" href="#ln-86"></a><span class="w">         </span><span class="n">pivlno</span><span class="p">,</span><span class="w"> </span><span class="n">pkif</span><span class="p">,</span><span class="w"> </span><span class="n">pkof</span><span class="p">,</span><span class="w"> </span><span class="n">pkrf</span><span class="p">,</span><span class="w"> </span><span class="n">plkffg</span><span class="p">,</span><span class="w"> </span><span class="n">plkfrc</span><span class="p">,</span><span class="w"> </span><span class="n">plkfrm</span><span class="p">,</span><span class="w"> </span><span class="n">punit</span><span class="p">,</span><span class="w"> </span><span class="n">pyrend</span><span class="p">,</span><span class="w"> </span><span class="n">rcacix</span><span class="p">,</span><span class="w"> </span><span class="n">rccnfp</span><span class="p">,</span><span class="w"> </span><span class="n">rccvfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-87" name="ln-87" href="#ln-87"></a><span class="w">         </span><span class="n">rcdnux</span><span class="p">,</span><span class="w"> </span><span class="n">rcdqfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-88" name="ln-88" href="#ln-88"></a><span class="w">         </span><span class="n">rchtfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcoxfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcphfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcpkfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcsdfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcsnux</span><span class="p">,</span><span class="w"> </span><span class="n">rcsqfp</span><span class="p">,</span><span class="w"> </span><span class="n">rcvolx</span><span class="p">,</span><span class="w"> </span><span class="n">rmacid</span><span class="p">,</span><span class="w"> </span><span class="n">rmacix</span><span class="p">,</span><span class="w"> </span><span class="n">rmcnfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-89" name="ln-89" href="#ln-89"></a><span class="w">         </span><span class="n">rmcon</span><span class="p">,</span><span class="w"> </span><span class="n">rmdnut</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-90" name="ln-90" href="#ln-90"></a><span class="w">         </span><span class="n">rmdnux</span><span class="p">,</span><span class="w"> </span><span class="n">rmdqal</span><span class="p">,</span><span class="w"> </span><span class="n">rmdqfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmheat</span><span class="p">,</span><span class="w"> </span><span class="n">rmhtfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmox</span><span class="p">,</span><span class="w"> </span><span class="n">rmoxfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmph</span><span class="p">,</span><span class="w"> </span><span class="n">rmphfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmplk</span><span class="p">,</span><span class="w"> </span><span class="n">rmplkx</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-91" name="ln-91" href="#ln-91"></a><span class="w">         </span><span class="n">rmsdfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmsed</span><span class="p">,</span><span class="w"> </span><span class="n">rmsnut</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-92" name="ln-92" href="#ln-92"></a><span class="w">         </span><span class="n">rmsnux</span><span class="p">,</span><span class="w"> </span><span class="n">rmsqal</span><span class="p">,</span><span class="w"> </span><span class="n">rmsqfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmvfp</span><span class="p">,</span><span class="w"> </span><span class="n">rmvol</span><span class="p">,</span><span class="w"> </span><span class="n">roacid</span><span class="p">,</span><span class="w"> </span><span class="n">roacix</span><span class="p">,</span><span class="w"> </span><span class="n">rocnfp</span><span class="p">,</span><span class="w"> </span><span class="n">rocon</span><span class="p">,</span><span class="w"> </span><span class="n">rodnut</span><span class="p">,</span><span class="w"> </span><span class="n">rodnux</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-93" name="ln-93" href="#ln-93"></a><span class="w">         </span><span class="n">rodqal</span><span class="p">,</span><span class="w"> </span><span class="n">rodqfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-94" name="ln-94" href="#ln-94"></a><span class="w">         </span><span class="n">roheat</span><span class="p">,</span><span class="w"> </span><span class="n">rohtfp</span><span class="p">,</span><span class="w"> </span><span class="n">roox</span><span class="p">,</span><span class="w"> </span><span class="n">rooxfp</span><span class="p">,</span><span class="w"> </span><span class="n">roph</span><span class="p">,</span><span class="w"> </span><span class="n">rophfp</span><span class="p">,</span><span class="w"> </span><span class="n">roplk</span><span class="p">,</span><span class="w"> </span><span class="n">roplkx</span><span class="p">,</span><span class="w"> </span><span class="n">rosdfp</span><span class="p">,</span><span class="w"> </span><span class="n">rosed</span><span class="p">,</span><span class="w"> </span><span class="n">rosnut</span><span class="p">,</span><span class="w"> </span><span class="n">rosnux</span><span class="p">&amp;</span>
+<a id="ln-95" name="ln-95" href="#ln-95"></a><span class="w">         </span><span class="p">,</span><span class="w"> </span><span class="n">rosqal</span><span class="p">,</span><span class="w"> </span><span class="n">rosqfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-96" name="ln-96" href="#ln-96"></a><span class="w">         </span><span class="n">rovfp</span><span class="p">,</span><span class="w"> </span><span class="n">rovol</span><span class="p">,</span><span class="w"> </span><span class="n">sdif</span><span class="p">,</span><span class="w"> </span><span class="n">sdof</span><span class="p">,</span><span class="w"> </span><span class="n">sdrf</span><span class="p">,</span><span class="w"> </span><span class="n">sedffg</span><span class="p">,</span><span class="w"> </span><span class="n">sedfrc</span><span class="p">,</span><span class="w"> </span><span class="n">sedfrm</span><span class="p">,</span><span class="w"> </span><span class="n">snufrc</span><span class="p">,</span><span class="w"> </span><span class="n">snufrm</span><span class="p">,</span><span class="w"> </span><span class="n">snuif</span><span class="p">,</span><span class="w"> </span><span class="n">snuof</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-97" name="ln-97" href="#ln-97"></a><span class="w">         </span><span class="n">snurf</span><span class="p">,</span><span class="w"> </span><span class="n">spafp</span><span class="p">,</span><span class="w"> </span><span class="n">spaknd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-98" name="ln-98" href="#ln-98"></a><span class="w">         </span><span class="n">spivl</span><span class="p">,</span><span class="w"> </span><span class="n">spnund</span><span class="p">,</span><span class="w"> </span><span class="n">spopno</span><span class="p">,</span><span class="w"> </span><span class="n">spout</span><span class="p">,</span><span class="w"> </span><span class="n">stfg</span><span class="p">,</span><span class="w"> </span><span class="n">uunits</span><span class="p">,</span><span class="w"> </span><span class="n">volffg</span><span class="p">,</span><span class="w"> </span><span class="n">volfrc</span><span class="p">,</span><span class="w"> </span><span class="n">volfrm</span><span class="p">,</span><span class="w"> </span><span class="n">yr</span><span class="p">,</span><span class="w"> </span><span class="n">mxcat</span>
+<a id="ln-99" name="ln-99" href="#ln-99"></a><span class="k">END MODULE </span><span class="n">hspf_scratch_cbmpr</span>
+</pre></div>
+
+      </section>
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

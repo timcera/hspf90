@@ -1,0 +1,2730 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hspf_scratch_cilig_storage &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hspf_scratch_cilig_storage
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.5% of total for modules and submodules.">19 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/SCRATCH_CILIG.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/scratch_cilig.f90.html'>SCRATCH_CILIG.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hspf_scratch_cilig_storage</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#common-0"
+         aria-expanded="false" aria-controls="common-0">
+         <h4 class="card-header bg-primary text-white">Common Blocks</h4>
+      </a>
+      <div id="common-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#common-hspf_scratch_internal~42">hspf_scratch_internal</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-scratch_storage_words~42">scratch_storage_words</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_airtfg">s_cilig_airtfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_snowfg">s_cilig_snowfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_iwatfg">s_cilig_iwatfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sldfg">s_cilig_sldfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_iwgfg">s_cilig_iwgfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_iqalfg">s_cilig_iqalfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dumz">s_cilig_dumz</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_pflag">s_cilig_pflag</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_bflag">s_cilig_bflag</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dumy">s_cilig_dumy</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_pivl">s_cilig_pivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_bivl">s_cilig_bivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_pyrend">s_cilig_pyrend</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_byrend">s_cilig_byrend</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_imppfg">s_cilig_imppfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_impbfg">s_cilig_impbfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_uunits">s_cilig_uunits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_iunits">s_cilig_iunits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_ounits">s_cilig_ounits</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_punit">s_cilig_punit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_bunit">s_cilig_bunit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_messu">s_cilig_messu</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_msgfl">s_cilig_msgfl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_lsno">s_cilig_lsno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_lsid">s_cilig_lsid</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dumx">s_cilig_dumx</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_nday">s_cilig_nday</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_ndays">s_cilig_ndays</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dumw">s_cilig_dumw</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_hrfg">s_cilig_hrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dayfg">s_cilig_dayfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_stfg">s_cilig_stfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_edayfg">s_cilig_edayfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_emonfg">s_cilig_emonfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_epyrfg">s_cilig_epyrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_ebyrfg">s_cilig_ebyrfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_yr">s_cilig_yr</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_mon">s_cilig_mon</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_day">s_cilig_day</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_hr">s_cilig_hr</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_min">s_cilig_min</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_ivl">s_cilig_ivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_ivl1">s_cilig_ivl1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_pivlno">s_cilig_pivlno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_bivlno">s_cilig_bivlno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_nxtmon">s_cilig_nxtmon</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_spafp">s_cilig_spafp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_spaknd">s_cilig_spaknd</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_spivl">s_cilig_spivl</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_spopno">s_cilig_spopno</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_spout">s_cilig_spout</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_spnund">s_cilig_spnund</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dumgen">s_cilig_dumgen</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_airtfp">s_cilig_airtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_wyfp">s_cilig_wyfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_slifp">s_cilig_slifp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_csnofg">s_cilig_csnofg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sofp">s_cilig_sofp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_slitfp">s_cilig_slitfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sldofp">s_cilig_sldofp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_slcofp">s_cilig_slcofp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_wtfvfg">s_cilig_wtfvfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sotfp">s_cilig_sotfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sodofp">s_cilig_sodofp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_socdfp">s_cilig_socdfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sohtfp">s_cilig_sohtfp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sodomx">s_cilig_sodomx</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_socdmx">s_cilig_socdmx</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_delt">s_cilig_delt</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_delt60">s_cilig_delt60</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_airtmp">s_cilig_airtmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sncf1">s_cilig_sncf1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_iwif">s_cilig_iwif</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_iwcf1">s_cilig_iwcf1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_slitmp">s_cilig_slitmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_slidox">s_cilig_slidox</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_slico2">s_cilig_slico2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_elevgc">s_cilig_elevgc</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_awtfm">s_cilig_awtfm</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_bwtfm">s_cilig_bwtfm</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_lifac">s_cilig_lifac</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_airtc">s_cilig_airtc</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sotmp">s_cilig_sotmp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sodox">s_cilig_sodox</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_soco2">s_cilig_soco2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_awtf">s_cilig_awtf</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_bwtf">s_cilig_bwtf</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_igcf1">s_cilig_igcf1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum1">s_cilig_dum1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum2">s_cilig_dum2</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum3">s_cilig_dum3</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum4">s_cilig_dum4</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum5">s_cilig_dum5</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum6">s_cilig_dum6</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum7">s_cilig_dum7</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum8">s_cilig_dum8</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum9">s_cilig_dum9</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dum10">s_cilig_dum10</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_dumimp">s_cilig_dumimp</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_asvec">s_cilig_asvec</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_unit">s_cilig_unit</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_timfg">s_cilig_timfg</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_datim">s_cilig_datim</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_igst1x">s_cilig_igst1x</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_igcf1x">s_cilig_igcf1x</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_wyield">s_cilig_wyield</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_surli">s_cilig_surli</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_suro">s_cilig_suro</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_igst1">s_cilig_igst1</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_soht">s_cilig_soht</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_sodoxm">s_cilig_sodoxm</a>
+            <a class="list-group-item" href="../module/hspf_scratch_cilig_storage.html#variable-s_cilig_soco2m">s_cilig_soco2m</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='hspf_scratch_constants.html'>hspf_scratch_constants</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_scratch_cilig_storage~~UsesGraph Pages: 1 -->
+<svg id="modulehspf_scratch_cilig_storageUsesGraph" width="306pt" height="74pt"
+ viewBox="0.00 0.00 306.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_scratch_cilig_storage~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>module~~hspf_scratch_cilig_storage~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 302.29,-69.52 302.29,4 -4,4"/>
+<!-- module~hspf_scratch_cilig_storage -->
+<g id="module~~hspf_scratch_cilig_storage~~UsesGraph_node1" class="node">
+<title>module~hspf_scratch_cilig_storage</title>
+<polygon fill="none" stroke="black" points="298.29,-44.52 160.02,-44.52 160.02,-21 298.29,-21 298.29,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="229.16" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_scratch_cilig_storage</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~hspf_scratch_cilig_storage~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cilig_storage&#45;&gt;iso_fortran_env -->
+<g id="module~~hspf_scratch_cilig_storage~~UsesGraph_edge1" class="edge">
+<title>module~hspf_scratch_cilig_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.55,-41.48C145.15,-43.31 130.17,-45.22 116.42,-46.97"/>
+<polygon fill="#000000" stroke="#000000" points="116.18,-43.47 106.71,-48.2 117.07,-50.41 116.18,-43.47"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="module~~hspf_scratch_cilig_storage~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cilig_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="module~~hspf_scratch_cilig_storage~~UsesGraph_edge2" class="edge">
+<title>module~hspf_scratch_cilig_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.55,-24.04C151.6,-23.03 143.47,-21.99 135.47,-20.97"/>
+<polygon fill="#000000" stroke="#000000" points="136.14,-17.53 125.78,-19.74 135.26,-24.48 136.14,-17.53"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_scratch_cilig_storage~~UsedByGraph Pages: 1 -->
+<svg id="modulehspf_scratch_cilig_storageUsedByGraph" width="369pt" height="284pt"
+ viewBox="0.00 0.00 369.00 284.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 279.52)">
+<title>module~~hspf_scratch_cilig_storage~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-279.52 364.54,-279.52 364.54,4 -4,4"/>
+<!-- module~hspf_scratch_cilig_storage -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node1" class="node">
+<title>module~hspf_scratch_cilig_storage</title>
+<polygon fill="none" stroke="black" points="138.27,-149.52 0,-149.52 0,-126 138.27,-126 138.27,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="69.14" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_scratch_cilig_storage</text>
+</g>
+<!-- module~hspf_scratch_cilig -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node2" class="node">
+<title>module~hspf_scratch_cilig</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsedByGraph_node2"><a xlink:href="../module/hspf_scratch_cilig.html" xlink:title="hspf_scratch_cilig">
+<polygon fill="#337ab7" stroke="#337ab7" points="270.54,-149.52 174.27,-149.52 174.27,-126 270.54,-126 270.54,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="222.4" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cilig</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cilig&#45;&gt;module~hspf_scratch_cilig_storage -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_edge1" class="edge">
+<title>module~hspf_scratch_cilig&#45;&gt;module~hspf_scratch_cilig_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M173.96,-137.76C166.36,-137.76 158.32,-137.76 150.21,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="150.26,-134.26 140.26,-137.76 150.26,-141.26 150.26,-134.26"/>
+</g>
+<!-- proc~iwgacc -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node3" class="node">
+<title>proc~iwgacc</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsedByGraph_node3"><a xlink:href="../proc/iwgacc.html" xlink:title="iwgacc">
+<polygon fill="#d9534f" stroke="#d9534f" points="360.54,-275.52 306.54,-275.52 306.54,-252 360.54,-252 360.54,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="333.54" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iwgacc</text>
+</a>
+</g>
+</g>
+<!-- proc~iwgacc&#45;&gt;module~hspf_scratch_cilig -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_edge2" class="edge">
+<title>proc~iwgacc&#45;&gt;module~hspf_scratch_cilig</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M316.38,-251.64C313.01,-248.85 309.56,-245.81 306.54,-242.76 280.01,-215.97 253.73,-180.99 238.03,-158.94"/>
+<polygon fill="#000000" stroke="#000000" points="241.09,-157.2 232.47,-151.04 235.36,-161.23 241.09,-157.2"/>
+</g>
+<!-- proc~iwgprt -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node4" class="node">
+<title>proc~iwgprt</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsedByGraph_node4"><a xlink:href="../proc/iwgprt.html" xlink:title="iwgprt">
+<polygon fill="#d9534f" stroke="#d9534f" points="360.54,-233.52 306.54,-233.52 306.54,-210 360.54,-210 360.54,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="333.54" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iwgprt</text>
+</a>
+</g>
+</g>
+<!-- proc~iwgprt&#45;&gt;module~hspf_scratch_cilig -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_edge3" class="edge">
+<title>proc~iwgprt&#45;&gt;module~hspf_scratch_cilig</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M316.9,-209.72C298.91,-195.88 269.14,-172.96 248.03,-156.71"/>
+<polygon fill="#000000" stroke="#000000" points="250.27,-154.02 240.21,-150.7 246,-159.57 250.27,-154.02"/>
+</g>
+<!-- proc~iwgrst -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node5" class="node">
+<title>proc~iwgrst</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsedByGraph_node5"><a xlink:href="../proc/iwgrst.html" xlink:title="iwgrst">
+<polygon fill="#d9534f" stroke="#d9534f" points="360.54,-191.52 306.54,-191.52 306.54,-168 360.54,-168 360.54,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="333.54" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iwgrst</text>
+</a>
+</g>
+</g>
+<!-- proc~iwgrst&#45;&gt;module~hspf_scratch_cilig -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_edge4" class="edge">
+<title>proc~iwgrst&#45;&gt;module~hspf_scratch_cilig</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M306.12,-169.59C293.98,-164.92 279.27,-159.26 265.64,-154.01"/>
+<polygon fill="#000000" stroke="#000000" points="267.02,-150.79 256.43,-150.47 264.51,-157.33 267.02,-150.79"/>
+</g>
+<!-- proc~iwgsib -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node6" class="node">
+<title>proc~iwgsib</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsedByGraph_node6"><a xlink:href="../proc/iwgsib.html" xlink:title="iwgsib">
+<polygon fill="#d9534f" stroke="#d9534f" points="360.54,-149.52 306.54,-149.52 306.54,-126 360.54,-126 360.54,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="333.54" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iwgsib</text>
+</a>
+</g>
+</g>
+<!-- proc~iwgsib&#45;&gt;module~hspf_scratch_cilig -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_edge5" class="edge">
+<title>proc~iwgsib&#45;&gt;module~hspf_scratch_cilig</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M306.12,-137.76C298.84,-137.76 290.63,-137.76 282.28,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="282.41,-134.26 272.41,-137.76 282.41,-141.26 282.41,-134.26"/>
+</g>
+<!-- proc~iwgsip -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node7" class="node">
+<title>proc~iwgsip</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsedByGraph_node7"><a xlink:href="../proc/iwgsip.html" xlink:title="iwgsip">
+<polygon fill="#d9534f" stroke="#d9534f" points="360.54,-107.52 306.54,-107.52 306.54,-84 360.54,-84 360.54,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="333.54" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iwgsip</text>
+</a>
+</g>
+</g>
+<!-- proc~iwgsip&#45;&gt;module~hspf_scratch_cilig -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_edge6" class="edge">
+<title>proc~iwgsip&#45;&gt;module~hspf_scratch_cilig</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M306.12,-105.93C293.98,-110.6 279.27,-116.26 265.64,-121.51"/>
+<polygon fill="#000000" stroke="#000000" points="264.51,-118.19 256.43,-125.05 267.02,-124.73 264.51,-118.19"/>
+</g>
+<!-- proc~iwtgas -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node8" class="node">
+<title>proc~iwtgas</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsedByGraph_node8"><a xlink:href="../proc/iwtgas.html" xlink:title="iwtgas">
+<polygon fill="#d9534f" stroke="#d9534f" points="360.54,-65.52 306.54,-65.52 306.54,-42 360.54,-42 360.54,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="333.54" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iwtgas</text>
+</a>
+</g>
+</g>
+<!-- proc~iwtgas&#45;&gt;module~hspf_scratch_cilig -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_edge7" class="edge">
+<title>proc~iwtgas&#45;&gt;module~hspf_scratch_cilig</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M316.9,-65.8C298.91,-79.64 269.14,-102.56 248.03,-118.81"/>
+<polygon fill="#000000" stroke="#000000" points="246,-115.95 240.21,-124.82 250.27,-121.5 246,-115.95"/>
+</g>
+<!-- proc~piwtgs -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_node9" class="node">
+<title>proc~piwtgs</title>
+<g id="a_module~~hspf_scratch_cilig_storage~~UsedByGraph_node9"><a xlink:href="../proc/piwtgs.html" xlink:title="piwtgs">
+<polygon fill="#d9534f" stroke="#d9534f" points="360.54,-23.52 306.54,-23.52 306.54,0 360.54,0 360.54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="333.54" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">piwtgs</text>
+</a>
+</g>
+</g>
+<!-- proc~piwtgs&#45;&gt;module~hspf_scratch_cilig -->
+<g id="module~~hspf_scratch_cilig_storage~~UsedByGraph_edge8" class="edge">
+<title>proc~piwtgs&#45;&gt;module~hspf_scratch_cilig</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M316.38,-23.88C313.01,-26.67 309.56,-29.71 306.54,-32.76 280.01,-59.55 253.73,-94.53 238.03,-116.58"/>
+<polygon fill="#000000" stroke="#000000" points="235.36,-114.29 232.47,-124.48 241.09,-118.32 235.36,-114.29"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+        <section>
+          <h2>Common Blocks</h2>
+              <div class="card">
+    <div class="card-header codesum">
+      <span class="anchor" id="common-hspf_scratch_internal~42"></span>
+      <h3>
+        <a href="#"
+           data-bs-toggle="popover"
+           data-bs-html="true"
+           data-bs-trigger="focus"
+           data-bs-title="Used elsewhere:"
+           data-bs-content="<a href="../module/hspf_scratch_base.html#common-hspf_scratch_internal~25">hspf_scratch_base</a>
+      (module)<br><a href="../module/hspf_scratch_cbmpr_storage.html#common-hspf_scratch_internal~49">hspf_scratch_cbmpr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ccopy_storage.html#common-hspf_scratch_internal~18">hspf_scratch_ccopy_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cdisp_storage.html#common-hspf_scratch_internal~29">hspf_scratch_cdisp_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cdura_storage.html#common-hspf_scratch_internal~41">hspf_scratch_cdura_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cgene_storage.html#common-hspf_scratch_internal">hspf_scratch_cgene_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilat_storage.html#common-hspf_scratch_internal~17">hspf_scratch_cilat_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilge_storage.html#common-hspf_scratch_internal~35">hspf_scratch_cilge_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ciliq_storage.html#common-hspf_scratch_internal~13">hspf_scratch_ciliq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ciliw_storage.html#common-hspf_scratch_internal~22">hspf_scratch_ciliw_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilsl_storage.html#common-hspf_scratch_internal~21">hspf_scratch_cilsl_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cilsn_storage.html#common-hspf_scratch_internal~34">hspf_scratch_cilsn_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmdum_storage.html#common-hspf_scratch_internal~10">hspf_scratch_cmdum_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmosv_storage.html#common-hspf_scratch_internal~7">hspf_scratch_cmosv_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cmuts_storage.html#common-hspf_scratch_internal~32">hspf_scratch_cmuts_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplat_storage.html#common-hspf_scratch_internal~8">hspf_scratch_cplat_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplms_storage.html#common-hspf_scratch_internal~37">hspf_scratch_cplms_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplni_storage.html#common-hspf_scratch_internal~36">hspf_scratch_cplni_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpe_storage.html#common-hspf_scratch_internal~43">hspf_scratch_cplpe_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpg_storage.html#common-hspf_scratch_internal~33">hspf_scratch_cplpg_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplph_storage.html#common-hspf_scratch_internal~2">hspf_scratch_cplph_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpq_storage.html#common-hspf_scratch_internal~24">hspf_scratch_cplpq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplps_storage.html#common-hspf_scratch_internal~4">hspf_scratch_cplps_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplpw_storage.html#common-hspf_scratch_internal~46">hspf_scratch_cplpw_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplse_storage.html#common-hspf_scratch_internal~5">hspf_scratch_cplse_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplsn_storage.html#common-hspf_scratch_internal~16">hspf_scratch_cplsn_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cplst_storage.html#common-hspf_scratch_internal~52">hspf_scratch_cplst_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cpltg_storage.html#common-hspf_scratch_internal~15">hspf_scratch_cpltg_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cpltr_storage.html#common-hspf_scratch_internal~51">hspf_scratch_cpltr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crept_storage.html#common-hspf_scratch_internal~39">hspf_scratch_crept_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhac_storage.html#common-hspf_scratch_internal~44">hspf_scratch_crhac_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhad_storage.html#common-hspf_scratch_internal~28">hspf_scratch_crhad_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhco_storage.html#common-hspf_scratch_internal~53">hspf_scratch_crhco_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhge_storage.html#common-hspf_scratch_internal~27">hspf_scratch_crhge_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhgq_storage.html#common-hspf_scratch_internal~20">hspf_scratch_crhgq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhhd_storage.html#common-hspf_scratch_internal~30">hspf_scratch_crhhd_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhht_storage.html#common-hspf_scratch_internal~40">hspf_scratch_crhht_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhnu_storage.html#common-hspf_scratch_internal~23">hspf_scratch_crhnu_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhox_storage.html#common-hspf_scratch_internal~48">hspf_scratch_crhox_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhph_storage.html#common-hspf_scratch_internal~31">hspf_scratch_crhph_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhpl_storage.html#common-hspf_scratch_internal~14">hspf_scratch_crhpl_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhrq_storage.html#common-hspf_scratch_internal~9">hspf_scratch_crhrq_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhse_storage.html#common-hspf_scratch_internal~3">hspf_scratch_crhse_storage</a>
+      (module)<br><a href="../module/hspf_scratch_crhsh_storage.html#common-hspf_scratch_internal~6">hspf_scratch_crhsh_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdd_storage.html#common-hspf_scratch_internal~50">hspf_scratch_ctsdd_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsde_storage.html#common-hspf_scratch_internal~12">hspf_scratch_ctsde_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdi_storage.html#common-hspf_scratch_internal~26">hspf_scratch_ctsdi_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsdr_storage.html#common-hspf_scratch_internal~55">hspf_scratch_ctsdr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctsla_storage.html#common-hspf_scratch_internal~47">hspf_scratch_ctsla_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslb_storage.html#common-hspf_scratch_internal~11">hspf_scratch_ctslb_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslr_storage.html#common-hspf_scratch_internal~19">hspf_scratch_ctslr_storage</a>
+      (module)<br><a href="../module/hspf_scratch_ctslx_storage.html#common-hspf_scratch_internal~38">hspf_scratch_ctslx_storage</a>
+      (module)<br><a href="../module/hspf_scratch_cwork_storage.html#common-hspf_scratch_internal~45">hspf_scratch_cwork_storage</a>
+      (module)<br><a href="../module/hspf_scratch_state.html#common-hspf_scratch_internal~54">hspf_scratch_state</a>
+      (module)<br>">
+           common /hspf_scratch_internal/        </a>
+
+      </h3>
+    </div>
+    <div class="card-body">
+
+          <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-hspf_scratch_storage~42"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>hspf_scratch_storage</strong>(scratch_storage_words)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+        <script>
+          $(function () {
+          $('[data-bs-toggle="popover"]').popover()
+          })
+        </script>
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-scratch_storage_words~42"></span>
+              integer,
+            </td>
+              <td>private,</td>
+            <td>
+parameter
+            </td>
+            <td>::</td>
+            <td><strong>scratch_storage_words</strong></td>
+<td> =</td>
+                <td>10500000</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_airtfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_airtfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_snowfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_snowfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_iwatfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_iwatfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sldfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sldfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_iwgfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_iwgfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_iqalfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_iqalfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dumz"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dumz</strong>(7)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_pflag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_pflag</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_bflag"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_bflag</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dumy"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dumy</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_pivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_pivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_bivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_bivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_pyrend"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_pyrend</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_byrend"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_byrend</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_imppfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_imppfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_impbfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_impbfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_uunits"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_uunits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_iunits"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_iunits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_ounits"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_ounits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_punit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_punit</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_bunit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_bunit</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_messu"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_messu</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_msgfl"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_msgfl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_lsno"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_lsno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_lsid"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_lsid</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dumx"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dumx</strong>(1)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_nday"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_nday</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_ndays"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_ndays</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dumw"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dumw</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_hrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_hrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dayfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dayfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_stfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_stfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_edayfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_edayfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_emonfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_emonfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_epyrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_epyrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_ebyrfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_ebyrfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_yr"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_yr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_mon"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_mon</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_day"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_day</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_hr"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_hr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_min"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_min</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_ivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_ivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_ivl1"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_ivl1</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_pivlno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_pivlno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_bivlno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_bivlno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_nxtmon"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_nxtmon</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_spafp"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_spafp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_spaknd"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_spaknd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_spivl"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_spivl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_spopno"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_spopno</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_spout"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_spout</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_spnund"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_spnund</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dumgen"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dumgen</strong>(13)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_airtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_airtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_wyfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_wyfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_slifp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_slifp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_csnofg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_csnofg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sofp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sofp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_slitfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_slitfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sldofp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sldofp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_slcofp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_slcofp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_wtfvfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_wtfvfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sotfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sotfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sodofp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sodofp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_socdfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_socdfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sohtfp"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sohtfp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sodomx"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sodomx</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_socdmx"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_socdmx</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_delt"></span>
+              real,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_delt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_delt60"></span>
+              real,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_delt60</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_airtmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_airtmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sncf1"></span>
+              real,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sncf1</strong>(5,5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_iwif"></span>
+              real,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_iwif</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_iwcf1"></span>
+              real,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_iwcf1</strong>(4,5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_slitmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_slitmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_slidox"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_slidox</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_slico2"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_slico2</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_elevgc"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_elevgc</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_awtfm"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_awtfm</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_bwtfm"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_bwtfm</strong>(12)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_lifac"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_lifac</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_airtc"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_airtc</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sotmp"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sotmp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sodox"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sodox</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_soco2"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_soco2</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_awtf"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_awtf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_bwtf"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_bwtf</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_igcf1"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_igcf1</strong>(3,5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum1"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum1</strong>(29)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum2"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum2</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum3"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum3</strong>(133)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum4"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum4</strong>(14)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum5"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum5</strong>(2)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum6"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum6</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum7"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum7</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum8"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum8</strong>(51)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum9"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum9</strong>(13)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dum10"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dum10</strong>(49)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_dumimp"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_dumimp</strong>(17477)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_asvec"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_asvec</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_unit"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_unit</strong>(7)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_timfg"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_timfg</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_datim"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_datim</strong>(5)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_igst1x"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_igst1x</strong>(3)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_igcf1x"></span>
+              integer,
+            </td>
+              <td>private</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_igcf1x</strong>(3)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_wyield"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_wyield</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_surli"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_surli</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_suro"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_suro</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_igst1"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_igst1</strong>(3)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_soht"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_soht</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_sodoxm"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_sodoxm</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s_cilig_soco2m"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>s_cilig_soco2m</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

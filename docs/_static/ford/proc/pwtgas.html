@@ -1,0 +1,969 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>pwtgas &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>pwtgas
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">188 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HPERGAS.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hpergas.f90.html'>HPERGAS.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">pwtgas</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/pwtgas.html#src">pwtgas</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine pwtgas()
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_cplps.html'>hspf_scratch_cplps</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_base.html'>hspf_scratch_base</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~pwtgas~~UsesGraph Pages: 1 -->
+<svg id="procpwtgasUsesGraph" width="542pt" height="74pt"
+ viewBox="0.00 0.00 542.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~pwtgas~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~pwtgas~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 538.06,-69.52 538.06,4 -4,4"/>
+<!-- proc~pwtgas -->
+<g id="proc~~pwtgas~~UsesGraph_node1" class="node">
+<title>proc~pwtgas</title>
+<polygon fill="none" stroke="black" points="534.06,-44.52 480.06,-44.52 480.06,-21 534.06,-21 534.06,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="507.06" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">pwtgas</text>
+</g>
+<!-- module~hspf_scratch_base -->
+<g id="proc~~pwtgas~~UsesGraph_node2" class="node">
+<title>module~hspf_scratch_base</title>
+<g id="a_proc~~pwtgas~~UsesGraph_node2"><a xlink:href="../module/hspf_scratch_base.html" xlink:title="hspf_scratch_base">
+<polygon fill="#337ab7" stroke="#337ab7" points="283.29,-65.52 181.77,-65.52 181.77,-42 283.29,-42 283.29,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.53" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_base</text>
+</a>
+</g>
+</g>
+<!-- proc~pwtgas&#45;&gt;module~hspf_scratch_base -->
+<g id="proc~~pwtgas~~UsesGraph_edge1" class="edge">
+<title>proc~pwtgas&#45;&gt;module~hspf_scratch_base</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M479.93,-34.77C437.65,-38.03 353.12,-44.54 294.96,-49.03"/>
+<polygon fill="#000000" stroke="#000000" points="294.91,-45.52 285.21,-49.78 295.45,-52.5 294.91,-45.52"/>
+</g>
+<!-- module~hspf_scratch_cplps -->
+<g id="proc~~pwtgas~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_cplps</title>
+<g id="a_proc~~pwtgas~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_cplps.html" xlink:title="hspf_scratch_cplps">
+<polygon fill="#337ab7" stroke="#337ab7" points="444.06,-24.52 341.04,-24.52 341.04,-1 444.06,-1 444.06,-24.52"/>
+<text xml:space="preserve" text-anchor="middle" x="392.55" y="-8.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cplps</text>
+</a>
+</g>
+</g>
+<!-- proc~pwtgas&#45;&gt;module~hspf_scratch_cplps -->
+<g id="proc~~pwtgas~~UsesGraph_edge2" class="edge">
+<title>proc~pwtgas&#45;&gt;module~hspf_scratch_cplps</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M479.68,-28.07C472.37,-26.77 464.1,-25.3 455.66,-23.8"/>
+<polygon fill="#000000" stroke="#000000" points="456.47,-20.39 446.01,-22.09 455.24,-27.28 456.47,-20.39"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~pwtgas~~UsesGraph_node4" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~pwtgas~~UsesGraph_node4"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;iso_fortran_env -->
+<g id="proc~~pwtgas~~UsesGraph_edge3" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M181.42,-53.76C161.05,-53.76 137.48,-53.76 116.75,-53.76"/>
+<polygon fill="#000000" stroke="#000000" points="116.76,-50.26 106.76,-53.76 116.76,-57.26 116.76,-50.26"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="proc~~pwtgas~~UsesGraph_node5" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_proc~~pwtgas~~UsesGraph_node5"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~pwtgas~~UsesGraph_edge4" class="edge">
+<title>module~hspf_scratch_base&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M182.79,-41.61C164.09,-36.95 142.54,-31.58 122.92,-26.69"/>
+<polygon fill="#000000" stroke="#000000" points="123.95,-23.34 113.4,-24.32 122.26,-30.13 123.95,-23.34"/>
+</g>
+<!-- module~hspf_scratch_cplps_storage -->
+<g id="proc~~pwtgas~~UsesGraph_node6" class="node">
+<title>module~hspf_scratch_cplps_storage</title>
+<g id="a_proc~~pwtgas~~UsesGraph_node6"><a xlink:href="../module/hspf_scratch_cplps_storage.html" xlink:title="hspf_scratch_cplps_storage">
+<polygon fill="#337ab7" stroke="#337ab7" points="305.04,-23.52 160.02,-23.52 160.02,0 305.04,0 305.04,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="232.53" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cplps_storage</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cplps&#45;&gt;module~hspf_scratch_cplps_storage -->
+<g id="proc~~pwtgas~~UsesGraph_edge5" class="edge">
+<title>module~hspf_scratch_cplps&#45;&gt;module~hspf_scratch_cplps_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M340.68,-12.44C333.02,-12.39 324.94,-12.34 316.81,-12.29"/>
+<polygon fill="#000000" stroke="#000000" points="316.85,-8.79 306.82,-12.22 316.8,-15.79 316.85,-8.79"/>
+</g>
+<!-- module~hspf_scratch_cplps_storage&#45;&gt;iso_fortran_env -->
+<g id="proc~~pwtgas~~UsesGraph_edge6" class="edge">
+<title>module~hspf_scratch_cplps_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M182.79,-23.91C162.02,-29.08 137.74,-35.14 116.48,-40.43"/>
+<polygon fill="#000000" stroke="#000000" points="115.68,-37.03 106.82,-42.84 117.37,-43.82 115.68,-37.03"/>
+</g>
+<!-- module~hspf_scratch_cplps_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~pwtgas~~UsesGraph_edge7" class="edge">
+<title>module~hspf_scratch_cplps_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.57,-11.76C151.7,-11.76 143.68,-11.76 135.8,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="135.89,-8.26 125.89,-11.76 135.89,-15.26 135.89,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+    <em>None</em>
+    <br>
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~pwtgas~~CallsGraph Pages: 1 -->
+<svg id="procpwtgasCallsGraph" width="152pt" height="32pt"
+ viewBox="0.00 0.00 152.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~pwtgas~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>proc~~pwtgas~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 148,-27.52 148,4 -4,4"/>
+<!-- proc~pwtgas -->
+<g id="proc~~pwtgas~~CallsGraph_node1" class="node">
+<title>proc~pwtgas</title>
+<polygon fill="none" stroke="black" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">pwtgas</text>
+</g>
+<!-- hreqts -->
+<g id="proc~~pwtgas~~CallsGraph_node2" class="node">
+<title>hreqts</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hreqts</text>
+</g>
+<!-- proc~pwtgas&#45;&gt;hreqts -->
+<g id="proc~~pwtgas~~CallsGraph_edge1" class="edge">
+<title>proc~pwtgas&#45;&gt;hreqts</title>
+<path fill="none" stroke="#000000" d="M54.4,-11.76C61.89,-11.76 70.18,-11.76 78.2,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-15.26 88.1,-11.76 78.1,-8.26 78.1,-15.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">pwtgas</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_cplps</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aco2p</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aco2pm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">adoxp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">adoxpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">agwli</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">agwo</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">alcofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aldofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">alico2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">alidox</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">alifp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">alitfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">alitmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aoco2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aoco2m</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aodox</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aodoxm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aoht</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">aotmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">csnofg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">datim</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">dayfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">elevgc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gcvfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">gdvfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ico2p</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ico2pm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">icvfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">idoxp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">idoxpm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">idvfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ifwli</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ifwo</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ilcofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ildofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ilico2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ilidox</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ilifp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ilitfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ilitmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ioco2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ioco2m</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iodox</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iodoxm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ioht</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iotmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ivl1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lgtfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lgtmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lifac</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lsno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndays</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nxtmon</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">poco2m</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">podoxm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">poht</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pstfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pwatfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">slcofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sldofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">slico2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">slidox</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">slifp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">slitfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">slitmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sltfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sltmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">snowfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">soco2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">soco2m</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sodox</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sodoxm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sofp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">soht</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sotmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">surli</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">suro</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ultfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ultmp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wyfp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wyield</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_base</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pad</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Estimate water temperature, dissolved oxygen, and carbon</span>
+<span class="w">   </span><span class="c">!     dioxide in the outflows from a pervious land</span>
+<span class="w">   </span><span class="c">!     segment. calculate associated fluxes through exit gates</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     + + + COMMON BLOCKS- SCRTCH, VERSION PWTGAS2 + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tssub</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">abstmp</span><span class="p">,</span><span class="w"> </span><span class="n">dummy</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dayval</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">tssub</span><span class="o">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="o">/</span><span class="s2">"PERLND"</span><span class="p">,</span><span class="w"> </span><span class="s2">"PWTGAS"</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">hreqts</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     get hydrological time series</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PWatfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       get time series from inpad</span>
+<span class="w">      </span><span class="c">!THJ        SURO= PAD(SOFP+IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PWATER"</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SURO  "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">SOfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">SUro</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!THJ        IFWO= PAD(IOFP+IVL1)</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SURO  "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">IOfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">IFwo</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!THJ        AGWO= PAD(AOFP+IVL1)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">AOfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">AGwo</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SLifp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         surface lateral inflow present</span>
+<span class="w">         </span><span class="n">SUrli</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">SLifp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no surface lateral inflow</span>
+<span class="w">         </span><span class="n">SUrli</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ILifp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         interflow lateral inflow present</span>
+<span class="w">         </span><span class="n">IFwli</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">ILifp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no interflow lateral inflow</span>
+<span class="w">         </span><span class="n">IFwli</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ALifp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         baseflow lateral inflow present</span>
+<span class="w">         </span><span class="n">AGwli</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">ALifp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no baseflow lateral inflow</span>
+<span class="w">         </span><span class="n">AGwli</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="w">      </span><span class="c">!       outflows and lat inflows are available from pwater</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     outflow temperatures are based on soil temperatures - units</span>
+<span class="w">   </span><span class="c">!     are deg. c</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">PStfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       get soil temperatures from the inpad</span>
+<span class="w">      </span><span class="c">!THJ        SLTMP= PAD(SLTFP+IVL1)</span>
+<span class="w">      </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PSTEMP"</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SLTMP "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">SLtfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">SLtmp</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!THJ        ULTMP= PAD(ULTFP+IVL1)</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ULTMP "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">ULtfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">ULtmp</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!THJ        LGTMP= PAD(LGTFP+IVL1)</span>
+<span class="w">      </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"LGTMP "</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">LGtfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">flgval</span><span class="p">,</span><span class="w"> </span><span class="n">LGtmp</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!       soil temperatures have been calculated in pstemp</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     get surface lateral inflow temp and concentrations</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SUrli</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       there is lateral inflow</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SLitfp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is temperature of surface lateral inflow</span>
+<span class="w">         </span><span class="n">SLitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">SLitfp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined temp for surface lateral inflow</span>
+<span class="w">         </span><span class="n">SLitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">SLdofp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is do conc of surface lateral inflow</span>
+<span class="w">         </span><span class="n">SLidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">SLdofp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined do conc for surface lateral inflow</span>
+<span class="w">         </span><span class="n">SLidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">SLcofp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is co2 conc of surface lateral inflow</span>
+<span class="w">         </span><span class="n">SLico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">SLcofp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined temp for surface lateral inflow</span>
+<span class="w">         </span><span class="n">SLico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       no surface lateral inflow</span>
+<span class="w">      </span><span class="n">SLitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">SLidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">SLico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">SUro</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       there is surface outflow</span>
+
+<span class="w">      </span><span class="c">!       local surface outflow temp equals surface soil temp</span>
+<span class="w">      </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SLtmp</span>
+<span class="w">      </span><span class="c">!         min water temp</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SOtmp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">CSnofg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         effects of snow are considered</span>
+<span class="w">         </span><span class="c">!         adjust surface outflow temperature if snowmelt is occurring</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SNowfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!           section SNOW inactive - need time series</span>
+<span class="w">            </span><span class="c">!THJ            WYIELD= PAD(WYFP+IVL1)</span>
+<span class="w">            </span><span class="n">reqfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">            </span><span class="n">tsnam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"WYIELD"</span>
+<span class="w">            </span><span class="n">msecnm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SNOW  "</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">hreqts</span><span class="p">(</span><span class="n">WYfp</span><span class="p">,</span><span class="w"> </span><span class="n">IVl1</span><span class="p">,</span><span class="w"> </span><span class="n">reqfg</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">DAtim</span><span class="p">,</span><span class="w"> </span><span class="n">optyp</span><span class="p">,</span><span class="w"> </span><span class="n">LSno</span><span class="p">,</span><span class="w"> </span><span class="n">tsnam</span><span class="p">,</span><span class="w"> </span><span class="n">tssub</span><span class="p">,</span><span class="w"> </span><span class="n">secnam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="n">msecnm</span><span class="p">,</span><span class="w"> </span><span class="n">opfgnm</span><span class="p">,</span><span class="w"> </span><span class="n">CSnofg</span><span class="p">,</span><span class="w"> </span><span class="n">WYield</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!           wyield is available from snow</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="w">         </span><span class="c">!           snowmelt is occurring - use min temp</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">WYield</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!       oxygen calculation</span>
+<span class="w">      </span><span class="n">dummy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">0.007991</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">0.77774E-4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SOtmp</span><span class="p">)</span>
+<span class="w">      </span><span class="n">SOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="mf">4.652</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="o">-</span><span class="mf">0.41022</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dummy</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ELevgc</span>
+
+<span class="w">      </span><span class="c">!       carbon dioxide calculation</span>
+<span class="w">      </span><span class="n">abstmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">27</span><span class="mf">3.16</span>
+<span class="w">      </span><span class="n">dummy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">238</span><span class="mf">5.73</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">abstmp</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="mf">4.0184</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.0152642</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">abstmp</span>
+<span class="w">      </span><span class="n">SOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">0.0</span><span class="o">**</span><span class="n">dummy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.16E-04</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ELevgc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1200</span><span class="mf">0.0</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">SUrli</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">LIfac</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         check for effects of lateral inflow</span>
+
+<span class="w">         </span><span class="c">!           there is temperature of surface lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SLitmp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E10</span><span class="p">)</span><span class="w"> </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SLitmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">         </span><span class="c">!           there is do conc of surface lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SLidox</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">SOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SLidox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SOdox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">         </span><span class="c">!           there is co2 conc of surface lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">SLico2</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">SOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SLico2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">SOco2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       for zero outflow, report outflow temps and concentrations as "undefined"</span>
+<span class="w">      </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">SOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">SOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     get interflow lateral inflow temp and concentrations</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IFwli</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       there is lateral inflow</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ILitfp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is temperature of interflow lateral inflow</span>
+<span class="w">         </span><span class="n">ILitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">ILitfp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined temp for interflow lateral inflow</span>
+<span class="w">         </span><span class="n">ILitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ILdofp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is do conc of interflow lateral inflow</span>
+<span class="w">         </span><span class="n">ILidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">ILdofp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined do conc for interflow lateral inflow</span>
+<span class="w">         </span><span class="n">ILidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ILcofp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is co2 conc of interflow lateral inflow</span>
+<span class="w">         </span><span class="n">ILico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">ILcofp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined temp for interflow lateral inflow</span>
+<span class="w">         </span><span class="n">ILico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       no interflow lateral inflow</span>
+<span class="w">      </span><span class="n">ILitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">ILidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">ILico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       it is the first interval of the day</span>
+<span class="w">      </span><span class="c">!         interflow dox parameter is allowed to vary throughout the year</span>
+<span class="w">      </span><span class="c">!         interpolate for the daily value</span>
+<span class="w">      </span><span class="c">!         linearly interpolate idoxp between two values from the</span>
+<span class="w">      </span><span class="c">!         monthly array idoxpm(12)</span>
+<span class="w">      </span><span class="c">!         interflow dox parameter does not vary throughout the</span>
+<span class="w">      </span><span class="c">!         year. idoxp value has been supplied by the run interpreter</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IDvfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">IDoxp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">IDoxpm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">IDoxpm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!         interflow co2 parameter is allowed to vary throughout the year</span>
+<span class="w">      </span><span class="c">!         interpolate for the daily value</span>
+<span class="w">      </span><span class="c">!         linearly interpolate ico2p between two values from the</span>
+<span class="w">      </span><span class="c">!         monthly array ico2pm(12)</span>
+<span class="w">      </span><span class="c">!         interflow co2 parameter does not vary throughout the year.</span>
+<span class="w">      </span><span class="c">!         ico2p value has been supplied by the run interpreter</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ICvfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">ICo2p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">ICo2pm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">ICo2pm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">IFwo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       there is interflow outflow</span>
+
+<span class="w">      </span><span class="c">!       local interflow outflow temp equals upper soil temp</span>
+<span class="w">      </span><span class="n">IOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ULtmp</span>
+<span class="w">      </span><span class="c">!         min water temp</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IOtmp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="n">IOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
+<span class="w">      </span><span class="n">IOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IDoxp</span>
+<span class="w">      </span><span class="n">IOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ICo2p</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">IFwli</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">LIfac</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         check for effects of lateral inflow</span>
+
+<span class="w">         </span><span class="c">!           there is temperature of interflow lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ILitmp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E10</span><span class="p">)</span><span class="w"> </span><span class="n">IOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ILitmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IOtmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="w">         </span><span class="c">!           there is do conc of interflow lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ILidox</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">IOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ILidox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IOdox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="w">         </span><span class="c">!           there is co2 conc of interflow lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ILico2</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">IOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ILico2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IOco2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       for zero outflow, report outflow temps and concentrations as "undefined"</span>
+<span class="w">      </span><span class="n">IOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">IOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">IOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     get baseflow lateral inflow temp and concentrations</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">AGwli</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       there is lateral inflow</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ALitfp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is temperature of baseflow lateral inflow</span>
+<span class="w">         </span><span class="n">ALitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">ALitfp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined temp for baseflow lateral inflow</span>
+<span class="w">         </span><span class="n">ALitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ALdofp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is do conc of baseflow lateral inflow</span>
+<span class="w">         </span><span class="n">ALidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">ALdofp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined do conc for baseflow lateral inflow</span>
+<span class="w">         </span><span class="n">ALidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">ALcofp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         there is co2 conc of baseflow lateral inflow</span>
+<span class="w">         </span><span class="n">ALico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PAd</span><span class="p">(</span><span class="n">ALcofp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IVl1</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!         no defined temp for baseflow lateral inflow</span>
+<span class="w">         </span><span class="n">ALico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       no baseflow lateral inflow</span>
+<span class="w">      </span><span class="n">ALitmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">ALidox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">ALico2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">DAyfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       it is the first interval of the day</span>
+<span class="w">      </span><span class="c">!         groundwater flow dox parameter is allowed to vary</span>
+<span class="w">      </span><span class="c">!         throughout the year</span>
+<span class="w">      </span><span class="c">!         interpolate for the daily value</span>
+<span class="w">      </span><span class="c">!         linearly interpolate adoxp between two values from the</span>
+<span class="w">      </span><span class="c">!         monthly array adoxpm(12)</span>
+<span class="w">      </span><span class="c">!         groundwater flow dox parameter does not vary throughout the</span>
+<span class="w">      </span><span class="c">!         year. adoxp value has been supplied by the run interpreter</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GDvfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">ADoxp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">ADoxpm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">ADoxpm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!         groundwater flow co2 parameter is allowed to vary</span>
+<span class="w">      </span><span class="c">!         throughout the year</span>
+<span class="w">      </span><span class="c">!         interpolate for the daily value</span>
+<span class="w">      </span><span class="c">!         linearly interpolate aco2p between two values from the</span>
+<span class="w">      </span><span class="c">!         monthly array aco2pm(12)</span>
+<span class="w">      </span><span class="c">!         groundwater flow co2 parameter does not vary throughout the</span>
+<span class="w">      </span><span class="c">!         year.  aco2p value has been supplied by the run interpreter</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">GCvfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">ACo2p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dayval</span><span class="p">(</span><span class="n">ACo2pm</span><span class="p">(</span><span class="n">MOn</span><span class="p">),</span><span class="w"> </span><span class="n">ACo2pm</span><span class="p">(</span><span class="n">NXtmon</span><span class="p">),</span><span class="w"> </span><span class="n">DAy</span><span class="p">,</span><span class="w"> </span><span class="n">NDays</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">AGwo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       there is baseflow</span>
+
+<span class="w">      </span><span class="c">!       local baseflow temp equals lower/gw soil temp</span>
+<span class="w">      </span><span class="n">AOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LGtmp</span>
+<span class="w">      </span><span class="c">!         min water temp</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">AOtmp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="n">AOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
+<span class="w">      </span><span class="n">AOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADoxp</span>
+<span class="w">      </span><span class="n">AOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ACo2p</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">AGwli</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">LIfac</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         check for effects of lateral inflow</span>
+
+<span class="w">         </span><span class="c">!           there is temperature of baseflow lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ALitmp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E10</span><span class="p">)</span><span class="w"> </span><span class="n">AOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALitmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AOtmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="w">         </span><span class="c">!           there is do conc of baseflow lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ALidox</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">AOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALidox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AOdox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="w">         </span><span class="c">!           there is co2 conc of baseflow lateral inflow</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ALico2</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="n">AOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ALico2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AOco2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">LIfac</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       for zero outflow, report outflow temps and concentrations as "undefined"</span>
+<span class="w">      </span><span class="n">AOtmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">AOdox</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">      </span><span class="n">AOco2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0E30</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     compute the outflow of heat energy in water - units are</span>
+<span class="w">   </span><span class="c">!     deg. c-in./ivl</span>
+<span class="w">   </span><span class="n">SOht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SOtmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SUro</span>
+<span class="w">   </span><span class="n">IOht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IOtmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IFwo</span>
+<span class="w">   </span><span class="n">AOht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AOtmp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">AGwo</span>
+<span class="w">   </span><span class="n">POht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SOht</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IOht</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AOht</span>
+
+<span class="w">   </span><span class="c">!     calculate outflow mass of dox - units are mg-in./l-ivl</span>
+<span class="w">   </span><span class="n">SOdoxm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SOdox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SUro</span>
+<span class="w">   </span><span class="n">IOdoxm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IOdox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IFwo</span>
+<span class="w">   </span><span class="n">AOdoxm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AOdox</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">AGwo</span>
+<span class="w">   </span><span class="n">POdoxm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SOdoxm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IOdoxm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AOdoxm</span>
+
+<span class="w">   </span><span class="c">!     calculate outflow mass of co2 - units are mg-in./l-ivl</span>
+<span class="w">   </span><span class="n">SOco2m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SOco2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">SUro</span>
+<span class="w">   </span><span class="n">IOco2m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IOco2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IFwo</span>
+<span class="w">   </span><span class="n">AOco2m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AOco2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">AGwo</span>
+<span class="w">   </span><span class="n">POco2m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SOco2m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IOco2m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">AOco2m</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">pwtgas</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

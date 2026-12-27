@@ -1,8 +1,6 @@
 project: hspf90
 src_dir: ../src
-page_dir: ./ford_docs
-output_dir: ../public
-summary: Hydrological Simulation Program - FORTRAN90 (HSPF90)
+summary: Hydrological Simulation Program - Fortran90 (HSPF90)
 display: public
          protected
          private
@@ -14,6 +12,8 @@ email:
 preprocess: False
 license: by-nc
 include: ../src/include
+         ../src/hspf90/lib/hspf90/HSPF90/HSPF_SCRATCH_STATE
+exclude: ../src/**/unused_by_hspf90/**
 
 Hydrological Simulation Program - FORTRAN (HSPF90) is a comprehensive watershed
 model that simulates water quantity and quality from both point and non-point

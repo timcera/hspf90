@@ -1,0 +1,913 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>pldscn &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>pldscn
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">220 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/PLDSCN.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/pldscn.f90.html'>PLDSCN.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">pldscn</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/pldscn.html#src">pldscn</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine pldscn(Cscrn)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hec_pint_state.html'>hec_pint_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_pscnch_state.html'>hec_pscnch_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_pnums_state.html'>hec_pnums_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_pfiles_state.html'>hec_pfiles_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_plflag_state.html'>hec_plflag_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~pldscn~~UsesGraph Pages: 1 -->
+<svg id="procpldscnUsesGraph" width="323pt" height="200pt"
+ viewBox="0.00 0.00 323.00 200.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~pldscn~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 195.52)">
+<title>proc~~pldscn~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-195.52 318.79,-195.52 318.79,4 -4,4"/>
+<!-- proc~pldscn -->
+<g id="proc~~pldscn~~UsesGraph_node1" class="node">
+<title>proc~pldscn</title>
+<polygon fill="none" stroke="black" points="314.79,-107.52 260.79,-107.52 260.79,-84 314.79,-84 314.79,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="287.79" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50">pldscn</text>
+</g>
+<!-- module~hec_pfiles_state -->
+<g id="proc~~pldscn~~UsesGraph_node2" class="node">
+<title>module~hec_pfiles_state</title>
+<g id="a_proc~~pldscn~~UsesGraph_node2"><a xlink:href="../module/hec_pfiles_state.html" xlink:title="hec_pfiles_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="220.29,-191.52 131.52,-191.52 131.52,-168 220.29,-168 220.29,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="175.9" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_pfiles_state</text>
+</a>
+</g>
+</g>
+<!-- proc~pldscn&#45;&gt;module~hec_pfiles_state -->
+<g id="proc~~pldscn~~UsesGraph_edge1" class="edge">
+<title>proc~pldscn&#45;&gt;module~hec_pfiles_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M277.37,-107.79C266.09,-121.57 246.02,-144.13 224.79,-158.76 223,-160 221.12,-161.19 219.19,-162.32"/>
+<polygon fill="#000000" stroke="#000000" points="217.77,-159.12 210.57,-166.89 221.05,-165.3 217.77,-159.12"/>
+</g>
+<!-- module~hec_pint_state -->
+<g id="proc~~pldscn~~UsesGraph_node3" class="node">
+<title>module~hec_pint_state</title>
+<g id="a_proc~~pldscn~~UsesGraph_node3"><a xlink:href="../module/hec_pint_state.html" xlink:title="hec_pint_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="216.54,-149.52 135.27,-149.52 135.27,-126 216.54,-126 216.54,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="175.9" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_pint_state</text>
+</a>
+</g>
+</g>
+<!-- proc~pldscn&#45;&gt;module~hec_pint_state -->
+<g id="proc~~pldscn~~UsesGraph_edge2" class="edge">
+<title>proc~pldscn&#45;&gt;module~hec_pint_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M260.47,-105.82C248.25,-110.49 233.4,-116.17 219.63,-121.43"/>
+<polygon fill="#000000" stroke="#000000" points="218.39,-118.16 210.3,-124.99 220.89,-124.69 218.39,-118.16"/>
+</g>
+<!-- module~hec_plflag_state -->
+<g id="proc~~pldscn~~UsesGraph_node4" class="node">
+<title>module~hec_plflag_state</title>
+<g id="a_proc~~pldscn~~UsesGraph_node4"><a xlink:href="../module/hec_plflag_state.html" xlink:title="hec_plflag_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="220.66,-107.52 131.14,-107.52 131.14,-84 220.66,-84 220.66,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="175.9" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_plflag_state</text>
+</a>
+</g>
+</g>
+<!-- proc~pldscn&#45;&gt;module~hec_plflag_state -->
+<g id="proc~~pldscn~~UsesGraph_edge3" class="edge">
+<title>proc~pldscn&#45;&gt;module~hec_plflag_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M260.47,-95.76C251.98,-95.76 242.23,-95.76 232.45,-95.76"/>
+<polygon fill="#000000" stroke="#000000" points="232.55,-92.26 222.55,-95.76 232.55,-99.26 232.55,-92.26"/>
+</g>
+<!-- module~hec_pnums_state -->
+<g id="proc~~pldscn~~UsesGraph_node5" class="node">
+<title>module~hec_pnums_state</title>
+<g id="a_proc~~pldscn~~UsesGraph_node5"><a xlink:href="../module/hec_pnums_state.html" xlink:title="hec_pnums_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="224.04,-65.52 127.77,-65.52 127.77,-42 224.04,-42 224.04,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="175.9" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_pnums_state</text>
+</a>
+</g>
+</g>
+<!-- proc~pldscn&#45;&gt;module~hec_pnums_state -->
+<g id="proc~~pldscn~~UsesGraph_edge4" class="edge">
+<title>proc~pldscn&#45;&gt;module~hec_pnums_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M260.47,-85.7C248.25,-81.03 233.4,-75.35 219.63,-70.09"/>
+<polygon fill="#000000" stroke="#000000" points="220.89,-66.83 210.3,-66.53 218.39,-73.36 220.89,-66.83"/>
+</g>
+<!-- module~hec_pscnch_state -->
+<g id="proc~~pldscn~~UsesGraph_node6" class="node">
+<title>module~hec_pscnch_state</title>
+<g id="a_proc~~pldscn~~UsesGraph_node6"><a xlink:href="../module/hec_pscnch_state.html" xlink:title="hec_pscnch_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="224.79,-23.52 127.02,-23.52 127.02,0 224.79,0 224.79,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="175.9" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_pscnch_state</text>
+</a>
+</g>
+</g>
+<!-- proc~pldscn&#45;&gt;module~hec_pscnch_state -->
+<g id="proc~~pldscn~~UsesGraph_edge5" class="edge">
+<title>proc~pldscn&#45;&gt;module~hec_pscnch_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M277.37,-83.73C266.09,-69.95 246.02,-47.39 224.79,-32.76 223,-31.52 221.12,-30.33 219.19,-29.2"/>
+<polygon fill="#000000" stroke="#000000" points="221.05,-26.22 210.57,-24.63 217.77,-32.4 221.05,-26.22"/>
+</g>
+<!-- module~hec_pchar_state -->
+<g id="proc~~pldscn~~UsesGraph_node7" class="node">
+<title>module~hec_pchar_state</title>
+<g id="a_proc~~pldscn~~UsesGraph_node7"><a xlink:href="../module/hec_pchar_state.html" xlink:title="hec_pchar_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="91.02,-149.52 0,-149.52 0,-126 91.02,-126 91.02,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="45.51" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_pchar_state</text>
+</a>
+</g>
+</g>
+<!-- module~hec_pint_state&#45;&gt;module~hec_pchar_state -->
+<g id="proc~~pldscn~~UsesGraph_edge6" class="edge">
+<title>module~hec_pint_state&#45;&gt;module~hec_pchar_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M134.98,-137.76C124.71,-137.76 113.47,-137.76 102.54,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="102.85,-134.26 92.85,-137.76 102.85,-141.26 102.85,-134.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cscrn"></span>
+              character(len=8),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cscrn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~pldscn~~CallsGraph Pages: 1 -->
+<svg id="procpldscnCallsGraph" width="158pt" height="158pt"
+ viewBox="0.00 0.00 158.00 158.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~pldscn~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 153.52)">
+<title>proc~~pldscn~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-153.52 153.52,-153.52 153.52,4 -4,4"/>
+<!-- proc~pldscn -->
+<g id="proc~~pldscn~~CallsGraph_node1" class="node">
+<title>proc~pldscn</title>
+<polygon fill="none" stroke="black" points="54,-86.52 0,-86.52 0,-63 54,-63 54,-86.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-70.79" font-family="Helvetica,sans-Serif" font-size="10.50">pldscn</text>
+</g>
+<!-- hec_abort -->
+<g id="proc~~pldscn~~CallsGraph_node2" class="node">
+<title>hec_abort</title>
+<polygon fill="#777777" stroke="#777777" points="149.52,-149.52 90,-149.52 90,-126 149.52,-126 149.52,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="119.76" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_abort</text>
+</g>
+<!-- proc~pldscn&#45;&gt;hec_abort -->
+<g id="proc~~pldscn~~CallsGraph_edge1" class="edge">
+<title>proc~pldscn&#45;&gt;hec_abort</title>
+<path fill="none" stroke="#000000" d="M45.5,-86.91C58.68,-96.06 76.99,-108.77 92.01,-119.19"/>
+<polygon fill="#000000" stroke="#000000" points="89.86,-121.96 100.07,-124.79 93.85,-116.21 89.86,-121.96"/>
+</g>
+<!-- pgfscn -->
+<g id="proc~~pldscn~~CallsGraph_node3" class="node">
+<title>pgfscn</title>
+<polygon fill="#777777" stroke="#777777" points="146.76,-107.52 92.76,-107.52 92.76,-84 146.76,-84 146.76,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="119.76" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pgfscn</text>
+</g>
+<!-- proc~pldscn&#45;&gt;pgfscn -->
+<g id="proc~~pldscn~~CallsGraph_edge2" class="edge">
+<title>proc~pldscn&#45;&gt;pgfscn</title>
+<path fill="none" stroke="#000000" d="M54.25,-80.83C62.72,-82.79 72.27,-85 81.38,-87.11"/>
+<polygon fill="#000000" stroke="#000000" points="80.56,-90.51 91.09,-89.36 82.14,-83.69 80.56,-90.51"/>
+</g>
+<!-- upcase -->
+<g id="proc~~pldscn~~CallsGraph_node4" class="node">
+<title>upcase</title>
+<polygon fill="#777777" stroke="#777777" points="146.76,-65.52 92.76,-65.52 92.76,-42 146.76,-42 146.76,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="119.76" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">upcase</text>
+</g>
+<!-- proc~pldscn&#45;&gt;upcase -->
+<g id="proc~~pldscn~~CallsGraph_edge3" class="edge">
+<title>proc~pldscn&#45;&gt;upcase</title>
+<path fill="none" stroke="#000000" d="M54.25,-68.69C62.72,-66.73 72.27,-64.52 81.38,-62.41"/>
+<polygon fill="#000000" stroke="#000000" points="82.14,-65.83 91.09,-60.16 80.56,-59.01 82.14,-65.83"/>
+</g>
+<!-- waits -->
+<g id="proc~~pldscn~~CallsGraph_node5" class="node">
+<title>waits</title>
+<polygon fill="#777777" stroke="#777777" points="146.76,-23.52 92.76,-23.52 92.76,0 146.76,0 146.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="119.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">waits</text>
+</g>
+<!-- proc~pldscn&#45;&gt;waits -->
+<g id="proc~~pldscn~~CallsGraph_edge4" class="edge">
+<title>proc~pldscn&#45;&gt;waits</title>
+<path fill="none" stroke="#000000" d="M45.5,-62.61C58.68,-53.46 76.99,-40.75 92.01,-30.33"/>
+<polygon fill="#000000" stroke="#000000" points="93.85,-33.31 100.07,-24.73 89.86,-27.56 93.85,-33.31"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">pldscn</span><span class="p">(</span><span class="n">Cscrn</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_pint_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">iscrn</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_pfiles_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">cscnfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iscn</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_pnums_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">idsp</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_plflag_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">lscn</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_pscnch_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">kib</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kscn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kslots</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cscn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ib</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ic</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Dummy argument declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cscrn</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Local variable declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">132</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ctmp</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ia</span><span class="p">,</span><span class="w"> </span><span class="n">iba</span><span class="p">,</span><span class="w"> </span><span class="n">ie</span><span class="p">,</span><span class="w"> </span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="n">ilow</span><span class="p">,</span><span class="w"> </span><span class="k">is</span><span class="p">,</span><span class="w"> </span><span class="n">istat</span><span class="p">,</span><span class="w"> </span><span class="n">it</span><span class="p">,</span><span class="w"> </span><span class="n">itmp</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">katt</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nl</span><span class="p">,</span><span class="w"> </span><span class="n">nreq</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lfirst</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lflush</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">hec_abort</span><span class="p">,</span><span class="w"> </span><span class="n">pgfscn</span><span class="p">,</span><span class="w"> </span><span class="n">upcase</span><span class="p">,</span><span class="w"> </span><span class="n">waits</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! End of declarations</span>
+<span class="w">   </span><span class="c">!</span>
+
+<span class="w">   </span><span class="c">!     CHECK SCREEN BUFFER FOR DESIRED SCREEN</span>
+<span class="w">   </span><span class="c">!     IF THERE RETURN, ELSE LOAD DESIRED SCREEN</span>
+<span class="w">   </span><span class="c">!     IF NO ROOM IN BUFFER KICK OUT LOWEST PRIORITY SCREEN</span>
+
+<span class="w">   </span><span class="c">!ADD C.PINT</span>
+<span class="w">   </span><span class="c">!ADD C.PFILES</span>
+<span class="w">   </span><span class="c">!ADD C.PNUMS</span>
+<span class="w">   </span><span class="c">!ADD C.PLFLAG</span>
+<span class="w">   </span><span class="c">!ADD C.PSCNCH</span>
+
+<span class="w">   </span><span class="c">!       USE OF ARRAY  IB(I,K) WHERE I=ITEM NUMBER BELOW</span>
+<span class="w">   </span><span class="c">!     1       BEGIN BYTE POSITION OF CHAR AREA FOR ENTIRE INFO</span>
+<span class="w">   </span><span class="c">!     2       END</span>
+<span class="w">   </span><span class="c">!     3       BEGIN RELATIVE BYTE POS OF NAME</span>
+<span class="w">   </span><span class="c">!     4       END</span>
+<span class="w">   </span><span class="c">!     5       BEGIN RELATIVE BYTE POS OF SCREEN IMAGE</span>
+<span class="w">   </span><span class="c">!     6       END</span>
+<span class="w">   </span><span class="c">!     7       BEGIN RELATIVE BYTE POS OF TRANSLATE TABLE</span>
+<span class="w">   </span><span class="c">!     8       END</span>
+<span class="w">   </span><span class="c">!     9       BEGIN RELATIVE BYTE POS OF APPEND TABLE</span>
+<span class="w">   </span><span class="c">!     10      END</span>
+<span class="w">   </span><span class="c">!     11      # COLS IN SCREEN IMAGE</span>
+<span class="w">   </span><span class="c">!     12      # ROWS IN SCREEN IMAGE</span>
+<span class="w">   </span><span class="c">!     13      # COLS IN TRANSLATE/APPEND LINES ( ZERO FOR NO REPLY)</span>
+<span class="w">   </span><span class="c">!     14      # TRANSLATE LINES</span>
+<span class="w">   </span><span class="c">!     15      # APPEND LINES</span>
+<span class="w">   </span><span class="c">!     16      TOTAL # BYTES REQ FOR ALL CHAR STORAGE</span>
+<span class="w">   </span><span class="c">!     17      PROMPT CURSOR ROW</span>
+<span class="w">   </span><span class="c">!     18      PROMPT CURSOR COL</span>
+<span class="w">   </span><span class="c">!     19      SCREEN RETENTION PRIORITY</span>
+<span class="w">   </span><span class="c">!     20      FULL SCREEN ERASE FLAG</span>
+<span class="w">   </span><span class="c">!     21      BASE ROW</span>
+<span class="w">   </span><span class="c">!     22      BASE COL</span>
+<span class="w">   </span><span class="c">!     23      MESSAGE CURSOR ROW</span>
+<span class="w">   </span><span class="c">!     24      MESSAGE CURSOR COL</span>
+<span class="w">   </span><span class="c">!     25      ?</span>
+<span class="w">   </span><span class="c">!     26      NUMBER OF ALLOWABLE CONSEQUECTIVE ERRORS</span>
+<span class="w">   </span><span class="c">!     27      INACTIVITY TIMOUT IN SECONDS FOR THIS SCREEN</span>
+<span class="w">   </span><span class="c">!     28      SCREEN DISPLAY LEVEL 0-9</span>
+<span class="w">   </span><span class="c">!     29      # LINES IN ATTMAP AREA, EACH SAME WIDTH AS SCREEN</span>
+<span class="w">   </span><span class="c">!     30      OFFSET POSITION IN ATTMAP LINE FOR ATTRIBUTES</span>
+
+<span class="w">   </span><span class="c">!        USE OF ARRAY  IC(I)  WHERE  I=ITEM NUMBER BELOW</span>
+
+<span class="w">   </span><span class="c">!     1       MAX # OF SCREENS SAVED (ONE LESS THAN DIMENSION  KIC)</span>
+<span class="w">   </span><span class="c">!     2       NEXT AVAILABLE SLOT</span>
+<span class="w">   </span><span class="c">!     3       MAX # CHAR IN CHAR AREA CSCN</span>
+<span class="w">   </span><span class="c">!     4       NEXT AVAILABLE CHAR IN CHAR AREA</span>
+
+<span class="w">   </span><span class="k">DATA </span><span class="n">lfirst</span><span class="o">/</span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span><span class="o">/</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IScn</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">RETURN</span>
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">lfirst</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      OPEN</span><span class="p">(</span><span class="n">UNIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="k">FILE</span><span class="o">=</span><span class="n">CScnfl</span><span class="p">,</span><span class="w"> </span><span class="n">STATUS</span><span class="o">=</span><span class="s2">"OLD"</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="n">IOSTAT</span><span class="o">=</span><span class="n">istat</span><span class="p">)</span>
+<span class="w">      </span><span class="n">IC</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KSLOTS</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">IC</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KSCN</span>
+<span class="w">      </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">lfirst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="w">   </span><span class="c">!     CHECK IF DESIRED SCREEN IS IN BUFFER</span>
+<span class="w">   </span><span class="n">loop1</span><span class="p">:</span><span class="w"> </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">is</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">ie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">      </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">is</span><span class="p">,</span><span class="w"> </span><span class="n">ie</span>
+<span class="w">         </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">CScn</span><span class="p">(</span><span class="n">ii</span><span class="p">)(</span><span class="mi">1</span><span class="p">:</span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="n">Cscrn</span><span class="p">(</span><span class="n">it</span><span class="p">:</span><span class="n">it</span><span class="p">))</span><span class="w"> </span><span class="k">CYCLE </span><span class="n">loop1</span>
+<span class="w">      </span><span class="k">END DO</span>
+<span class="k">      </span><span class="n">IScrn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">      </span><span class="n">LScn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">      </span><span class="k">RETURN</span>
+<span class="k">   END DO </span><span class="n">loop1</span>
+<span class="w">   </span><span class="k">REWIND </span><span class="n">IScn</span>
+<span class="w">   </span><span class="k">DO</span>
+<span class="k">      READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">,</span><span class="w"> </span><span class="k">END</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"#SCREEN "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">9</span><span class="p">:</span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Cscrn</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!     FOUND DESIRED SCREEN</span>
+<span class="w">            </span><span class="c">!     MAKE A SLOT FOR IT    - DOES NOT MEAN ROOM AVAILABLE YET !!</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">            </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="c">! ------</span>
+<span class="w">            </span><span class="c">!     READ(CLINE,25,ERR=1010)IB(11,J),IB(12,J),IB(21,J),IB(22,J)</span>
+<span class="w">            </span><span class="c">!    + ,IB(19,J),IB(20,J),NL,IB(13,J),IB(26,J),IB(27,J),IB(28,J)</span>
+<span class="w">            </span><span class="c">!  25 FORMAT(16X,4I3,I2,Z2,2I3,I2,I4,I2)</span>
+<span class="w">            </span><span class="c">! ------</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">18</span><span class="p">:</span><span class="mi">19</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I2)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IB</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">21</span><span class="p">:</span><span class="mi">22</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I2)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IB</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">24</span><span class="p">:</span><span class="mi">25</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I2)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">27</span><span class="p">:</span><span class="mi">28</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I2)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">30</span><span class="p">:</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I1)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">32</span><span class="p">:</span><span class="mi">32</span><span class="p">),</span><span class="w"> </span><span class="s2">"(Z1)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">33</span><span class="p">:</span><span class="mi">35</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I3)"</span><span class="p">,</span><span class="w"> </span><span class="n">nl</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">nl</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">37</span><span class="p">:</span><span class="mi">38</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I2)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IB</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">40</span><span class="p">:</span><span class="mi">40</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I1)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">26</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">42</span><span class="p">:</span><span class="mi">44</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I3)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">27</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">46</span><span class="p">:</span><span class="mi">46</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I1)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="k">CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">48</span><span class="p">:</span><span class="mi">49</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I2)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+<span class="w">            </span><span class="c">! ------ Check if screen has ATTRIBUTES</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IB</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">ia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="k">               </span><span class="n">ia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">            CALL </span><span class="n">pgfscn</span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">51</span><span class="p">:</span><span class="mi">52</span><span class="p">),</span><span class="w"> </span><span class="s2">"(I2)"</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span>
+
+<span class="w">            </span><span class="c">! ------</span>
+<span class="w">            </span><span class="n">nreq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ia</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nreq</span>
+<span class="w">            </span><span class="n">Loop_2_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO</span>
+<span class="w">               </span><span class="c">!     CHECK IF THERE IS ROOM IN BUFFER FOR THIS SCREEN</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IC</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nreq</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!     NEED TO KICK OUT LOWEST PRIORITY SCREEN</span>
+<span class="w">                  </span><span class="n">ilow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ilow</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">500</span>
+<span class="w">                  </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">ilow</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CYCLE</span>
+<span class="k">               END IF</span>
+<span class="w">               </span><span class="c">!     LOAD IN NEW SCREEN, WE KNOW WE HAVE A SLOT AND ENOUGH SPACE</span>
+<span class="w">               </span><span class="c">!     FIND WHICH SLOT AND MOVE THINGS IF NECESSARY</span>
+<span class="w">               </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IB</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span><span class="w"> </span><span class="k">EXIT </span><span class="n">Loop_2_1</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IB</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span><span class="w"> </span><span class="k">EXIT </span><span class="n">Loop_2_1</span>
+<span class="w">               </span><span class="k">END DO</span>
+<span class="k">               </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">               </span><span class="k">EXIT </span><span class="n">Loop_2_1</span>
+<span class="w">            </span><span class="k">END DO </span><span class="n">Loop_2_1</span>
+<span class="w">            </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">            </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">               </span><span class="c">!     MUST MOVE STUFF - BACKWARDS</span>
+<span class="w">               </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">DO </span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">KIB</span>
+<span class="w">                     </span><span class="n">IB</span><span class="p">(</span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END DO</span>
+<span class="k">               END DO</span>
+<span class="w">               </span><span class="c">!     NOW MOVE CHAR STUFF</span>
+<span class="w">               </span><span class="k">DO </span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">CScn</span><span class="p">(</span><span class="n">ii</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nreq</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CScn</span><span class="p">(</span><span class="n">ii</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END DO</span>
+<span class="k">               </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nreq</span>
+<span class="w">               </span><span class="n">IB</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nreq</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="w">            </span><span class="c">!     NOW FINISH LOADING NEW STUFF IN SLOT AND CHAR AREA</span>
+<span class="w">            </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">KIB</span>
+<span class="w">               </span><span class="n">IB</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">            IF</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">            </span><span class="k">ELSE</span>
+<span class="k">               </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">nreq</span>
+<span class="w">            </span><span class="k">END IF</span>
+<span class="k">            </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nreq</span>
+<span class="w">            </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IC</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nreq</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="c">!     READ CHAR IN SCREEN IMAGE</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">            </span><span class="c">!------ Keep char position 9,10,11,12 for special ATTRIBUTES</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span>
+<span class="w">            </span><span class="c">!     STORE NAME OF SCREEN</span>
+<span class="w">            </span><span class="k">is</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">            </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">               </span><span class="n">CScn</span><span class="p">(</span><span class="k">is</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cscrn</span><span class="p">(</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="p">)</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">            </span><span class="n">ie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">            </span><span class="n">iba</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ia</span>
+<span class="w">            </span><span class="k">DO </span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">iba</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">               </span><span class="k">is</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ie</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="n">ie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">,</span><span class="w"> </span><span class="k">END</span><span class="o">=</span><span class="mi">200</span><span class="p">)(</span><span class="n">CScn</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">is</span><span class="p">,</span><span class="w"> </span><span class="n">ie</span><span class="p">)</span>
+<span class="w">               </span><span class="c">!------</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IB</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">ii</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">ii</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">iba</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!------ Read one line out of the way ( ie, #ATTRIBUTES or #ATTMAP )</span>
+<span class="w">                  </span><span class="k">READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">,</span><span class="w"> </span><span class="k">END</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">)</span><span class="o">/=</span><span class="s2">"#ATT"</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">600</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="w">               </span><span class="c">!------</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ia</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="c">!     READ PROMPT LOCATION</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">8</span><span class="p">)</span><span class="o">/=</span><span class="s2">"#PROMPT "</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">cline</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">            </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">8</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">)</span>
+<span class="w">            </span><span class="n">katt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">            </span><span class="n">CScn</span><span class="p">(</span><span class="n">katt</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cline</span><span class="p">(</span><span class="mi">15</span><span class="p">:</span><span class="mi">15</span><span class="p">)</span>
+<span class="w">            </span><span class="n">CScn</span><span class="p">(</span><span class="n">katt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cline</span><span class="p">(</span><span class="mi">17</span><span class="p">:</span><span class="mi">17</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!     READ MESSAGE LOCATION</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">9</span><span class="p">)</span><span class="o">/=</span><span class="s2">"#MESSAGE "</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">cline</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">)</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">            </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">9</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">)</span>
+<span class="w">            </span><span class="n">CScn</span><span class="p">(</span><span class="n">katt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cline</span><span class="p">(</span><span class="mi">16</span><span class="p">:</span><span class="mi">16</span><span class="p">)</span>
+<span class="w">            </span><span class="c">!     READ TRANSLATE TABLE</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span><span class="p">)</span><span class="o">/=</span><span class="s2">"#TRANSLATE"</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">800</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">READ</span><span class="p">(</span><span class="n">cline</span><span class="p">,</span><span class="w"> </span><span class="mi">99005</span><span class="p">)</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">            </span><span class="mi">99005</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">bn</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">)</span>
+<span class="w">            </span><span class="c">! ------ Check for flush type-ahead flag</span>
+<span class="w">            </span><span class="n">lflush</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">15</span><span class="p">:</span><span class="mi">19</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"FLUSH"</span><span class="p">)</span><span class="w"> </span><span class="n">lflush</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">            </span><span class="c">! ------</span>
+<span class="w">            </span><span class="n">ie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">            </span><span class="k">DO </span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">               </span><span class="k">READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">,</span><span class="w"> </span><span class="k">END</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="n">ctmp</span>
+<span class="w">               </span><span class="c">!------ Force upper case if case insensitive --- , or ; ----</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ctmp</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">","</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="n">ctmp</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">";"</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">upcase</span><span class="p">(</span><span class="n">ctmp</span><span class="p">(</span><span class="mi">3</span><span class="p">:</span><span class="mi">10</span><span class="p">))</span>
+<span class="w">               </span><span class="k">is</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ie</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="n">ie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="n">itmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">               </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">is</span><span class="p">,</span><span class="w"> </span><span class="n">ie</span>
+<span class="w">                  </span><span class="n">itmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">itmp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">CScn</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctmp</span><span class="p">(</span><span class="n">itmp</span><span class="p">:</span><span class="n">itmp</span><span class="p">)</span>
+<span class="w">               </span><span class="k">END DO</span>
+<span class="k">            END DO</span>
+<span class="k">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="c">!     READ APPEND IF PRESENT</span>
+<span class="w">            </span><span class="n">IB</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="k">DO</span>
+<span class="k">               READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"#APPEND "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  </span><span class="n">IB</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="k">READ</span><span class="p">(</span><span class="n">cline</span><span class="p">,</span><span class="w"> </span><span class="mi">99006</span><span class="p">)</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">                  </span><span class="mi">99006</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">8</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">ie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                  </span><span class="k">DO </span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">                     </span><span class="k">is</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ie</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="n">ie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                     </span><span class="k">READ</span><span class="p">(</span><span class="n">IScn</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">,</span><span class="w"> </span><span class="k">END</span><span class="o">=</span><span class="mi">200</span><span class="p">)(</span><span class="n">CScn</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">is</span><span class="p">,</span><span class="w"> </span><span class="n">ie</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">END DO</span>
+<span class="k">                  CYCLE</span>
+<span class="k">               ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"#ENDSCREEN"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">                  </span><span class="c">!     ALL DONE CLEAN UP AND RETURN</span>
+<span class="w">                  </span><span class="c">! ------ Set Translate count negative to flag a flush of type-ahead</span>
+<span class="w">                  </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">lflush</span><span class="p">)</span><span class="w"> </span><span class="n">IB</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">IB</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">IScrn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span>
+<span class="w">                  </span><span class="n">LScn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="k">                  GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="w">               </span><span class="c">! ------</span>
+
+<span class="w">               </span><span class="k">RETURN</span>
+<span class="k">            END DO</span>
+<span class="k">         END IF</span>
+<span class="k">      END IF</span>
+<span class="k">   END DO</span>
+
+<span class="w">   </span><span class="c">! ------</span>
+<span class="w">   </span><span class="mi">100</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="mi">99007</span><span class="p">)</span><span class="w"> </span><span class="n">Cscrn</span>
+<span class="w">   </span><span class="mi">99007</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s1">' Requested screen  "'</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="s1">'"  not found'</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">waits</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="w">   </span><span class="n">LScn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">   </span><span class="k">RETURN</span>
+<span class="k">   </span><span class="mi">200</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="mi">99008</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">   </span><span class="mi">99008</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" **** ERROR - UNEXPECTED EOF ON SCREEN FILE"</span><span class="o">/</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="n">LScn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">   </span><span class="k">RETURN</span>
+<span class="k">   </span><span class="mi">300</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="mi">99009</span><span class="p">)</span><span class="w"> </span><span class="n">CScnfl</span>
+<span class="w">   </span><span class="mi">99009</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" **** ERROR - SCREEN FILE NOT FOUND: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="n">LScn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">   </span><span class="k">RETURN</span>
+<span class="k">   </span><span class="mi">400</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="mi">99010</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">   </span><span class="mi">99010</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" **** ERROR - ILLEGAL CHAR FOR INTEGER CONVERSION"</span><span class="o">/</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hec_abort</span>
+<span class="w">   </span><span class="mi">500</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="mi">99011</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">   </span><span class="mi">99011</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" **** ERROR - BUFFER TOO SMALL FOR SCREEN"</span><span class="o">/</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hec_abort</span>
+<span class="w">   </span><span class="mi">600</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="mi">99012</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">   </span><span class="mi">99012</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" **** ERROR - EXPECTED #ATT    - NOT FOUND"</span><span class="o">/</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hec_abort</span>
+<span class="w">   </span><span class="mi">700</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="mi">99013</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">   </span><span class="mi">99013</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" **** ERROR - EXPECTED #PROMPT - NOT FOUND"</span><span class="o">/</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hec_abort</span>
+<span class="w">   </span><span class="mi">800</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">IDsp</span><span class="p">,</span><span class="w"> </span><span class="mi">99014</span><span class="p">)</span><span class="w"> </span><span class="n">cline</span>
+<span class="w">   </span><span class="mi">99014</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" **** ERROR - EXPECTED #TRANSLATE - NOT FOUND"</span><span class="o">/</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">/</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hec_abort</span>
+<span class="w">   </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">80</span><span class="n">A1</span><span class="p">)</span>
+<span class="k">END SUBROUTINE </span><span class="n">pldscn</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

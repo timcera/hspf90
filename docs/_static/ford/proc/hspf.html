@@ -1,0 +1,656 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hspf &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hspf
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">82 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HSPF.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hspf.f90.html'>HSPF.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hspf</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/hspf.html#src">hspf</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine hspf(Files, Retcod)
+</h2>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-files~4"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(15)
+            </td>
+            <td>::</td>
+            <td><strong>Files</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-retcod~69"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Retcod</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~hspf~~CallsGraph Pages: 1 -->
+<svg id="prochspfCallsGraph" width="152pt" height="494pt"
+ viewBox="0.00 0.00 152.00 494.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~hspf~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 489.52)">
+<title>proc~~hspf~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-489.52 148,-489.52 148,4 -4,4"/>
+<!-- proc~hspf -->
+<g id="proc~~hspf~~CallsGraph_node1" class="node">
+<title>proc~hspf</title>
+<polygon fill="none" stroke="black" points="54,-254.52 0,-254.52 0,-231 54,-231 54,-254.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-238.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf</text>
+</g>
+<!-- dmpkey -->
+<g id="proc~~hspf~~CallsGraph_node2" class="node">
+<title>dmpkey</title>
+<polygon fill="#777777" stroke="#777777" points="144,-485.52 90,-485.52 90,-462 144,-462 144,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dmpkey</text>
+</g>
+<!-- proc~hspf&#45;&gt;dmpkey -->
+<g id="proc~~hspf~~CallsGraph_edge1" class="edge">
+<title>proc~hspf&#45;&gt;dmpkey</title>
+<path fill="none" stroke="#000000" d="M29.04,-254.72C32.46,-288.54 45.85,-386.71 90,-452.76 90.14,-452.97 90.28,-453.17 90.42,-453.37"/>
+<polygon fill="#000000" stroke="#000000" points="87.72,-455.6 97.05,-460.61 92.88,-450.87 87.72,-455.6"/>
+</g>
+<!-- filclo -->
+<g id="proc~~hspf~~CallsGraph_node3" class="node">
+<title>filclo</title>
+<polygon fill="#777777" stroke="#777777" points="144,-443.52 90,-443.52 90,-420 144,-420 144,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">filclo</text>
+</g>
+<!-- proc~hspf&#45;&gt;filclo -->
+<g id="proc~~hspf~~CallsGraph_edge2" class="edge">
+<title>proc~hspf&#45;&gt;filclo</title>
+<path fill="none" stroke="#000000" d="M30.14,-254.79C35.78,-283.89 53.2,-359.49 90,-410.76 90.14,-410.96 90.29,-411.16 90.44,-411.36"/>
+<polygon fill="#000000" stroke="#000000" points="87.79,-413.65 97.21,-418.51 92.87,-408.84 87.79,-413.65"/>
+</g>
+<!-- hdmes3 -->
+<g id="proc~~hspf~~CallsGraph_node4" class="node">
+<title>hdmes3</title>
+<polygon fill="#777777" stroke="#777777" points="144,-401.52 90,-401.52 90,-378 144,-378 144,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hdmes3</text>
+</g>
+<!-- proc~hspf&#45;&gt;hdmes3 -->
+<g id="proc~~hspf~~CallsGraph_edge3" class="edge">
+<title>proc~hspf&#45;&gt;hdmes3</title>
+<path fill="none" stroke="#000000" d="M31.95,-254.85C40.09,-278.51 60.47,-331.82 90,-368.76 90.24,-369.06 90.48,-369.35 90.73,-369.65"/>
+<polygon fill="#000000" stroke="#000000" points="88.14,-372.02 97.71,-376.57 93.07,-367.04 88.14,-372.02"/>
+</g>
+<!-- hdmest -->
+<g id="proc~~hspf~~CallsGraph_node5" class="node">
+<title>hdmest</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hdmest</text>
+</g>
+<!-- proc~hspf&#45;&gt;hdmest -->
+<g id="proc~~hspf~~CallsGraph_edge4" class="edge">
+<title>proc~hspf&#45;&gt;hdmest</title>
+<path fill="none" stroke="#000000" d="M35.55,-254.91C46.43,-271.95 67.69,-303.45 90,-326.76 90.46,-327.24 90.94,-327.73 91.42,-328.21"/>
+<polygon fill="#000000" stroke="#000000" points="88.86,-330.61 98.64,-334.7 93.54,-325.41 88.86,-330.61"/>
+</g>
+<!-- inikey -->
+<g id="proc~~hspf~~CallsGraph_node6" class="node">
+<title>inikey</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">inikey</text>
+</g>
+<!-- proc~hspf&#45;&gt;inikey -->
+<g id="proc~~hspf~~CallsGraph_edge5" class="edge">
+<title>proc~hspf&#45;&gt;inikey</title>
+<path fill="none" stroke="#000000" d="M44.97,-254.91C57.75,-264.06 75.5,-276.77 90.06,-287.19"/>
+<polygon fill="#000000" stroke="#000000" points="87.69,-289.79 97.85,-292.77 91.76,-284.1 87.69,-289.79"/>
+</g>
+<!-- interp -->
+<g id="proc~~hspf~~CallsGraph_node7" class="node">
+<title>interp</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">interp</text>
+</g>
+<!-- proc~hspf&#45;&gt;interp -->
+<g id="proc~~hspf~~CallsGraph_edge6" class="edge">
+<title>proc~hspf&#45;&gt;interp</title>
+<path fill="none" stroke="#000000" d="M54.4,-249.06C61.97,-250.87 70.38,-252.87 78.48,-254.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-258.2 88.14,-257.11 79.23,-251.39 77.6,-258.2"/>
+</g>
+<!-- keyuci -->
+<g id="proc~~hspf~~CallsGraph_node8" class="node">
+<title>keyuci</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">keyuci</text>
+</g>
+<!-- proc~hspf&#45;&gt;keyuci -->
+<g id="proc~~hspf~~CallsGraph_edge7" class="edge">
+<title>proc~hspf&#45;&gt;keyuci</title>
+<path fill="none" stroke="#000000" d="M54.4,-236.46C61.97,-234.65 70.38,-232.65 78.48,-230.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-234.13 88.14,-228.41 77.6,-227.32 79.23,-234.13"/>
+</g>
+<!-- osuper -->
+<g id="proc~~hspf~~CallsGraph_node9" class="node">
+<title>osuper</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">osuper</text>
+</g>
+<!-- proc~hspf&#45;&gt;osuper -->
+<g id="proc~~hspf~~CallsGraph_edge8" class="edge">
+<title>proc~hspf&#45;&gt;osuper</title>
+<path fill="none" stroke="#000000" d="M44.97,-230.61C57.75,-221.46 75.5,-208.75 90.06,-198.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.76,-201.42 97.85,-192.75 87.69,-195.73 91.76,-201.42"/>
+</g>
+<!-- pmxtft -->
+<g id="proc~~hspf~~CallsGraph_node10" class="node">
+<title>pmxtft</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pmxtft</text>
+</g>
+<!-- proc~hspf&#45;&gt;pmxtft -->
+<g id="proc~~hspf~~CallsGraph_edge9" class="edge">
+<title>proc~hspf&#45;&gt;pmxtft</title>
+<path fill="none" stroke="#000000" d="M35.55,-230.61C46.43,-213.57 67.69,-182.07 90,-158.76 90.46,-158.28 90.94,-157.79 91.42,-157.31"/>
+<polygon fill="#000000" stroke="#000000" points="93.54,-160.11 98.64,-150.82 88.86,-154.91 93.54,-160.11"/>
+</g>
+<!-- sdelay -->
+<g id="proc~~hspf~~CallsGraph_node11" class="node">
+<title>sdelay</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">sdelay</text>
+</g>
+<!-- proc~hspf&#45;&gt;sdelay -->
+<g id="proc~~hspf~~CallsGraph_edge10" class="edge">
+<title>proc~hspf&#45;&gt;sdelay</title>
+<path fill="none" stroke="#000000" d="M31.95,-230.67C40.09,-207.01 60.47,-153.7 90,-116.76 90.24,-116.46 90.48,-116.17 90.73,-115.87"/>
+<polygon fill="#000000" stroke="#000000" points="93.07,-118.48 97.71,-108.95 88.14,-113.5 93.07,-118.48"/>
+</g>
+<!-- wmsgtt -->
+<g id="proc~~hspf~~CallsGraph_node12" class="node">
+<title>wmsgtt</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsgtt</text>
+</g>
+<!-- proc~hspf&#45;&gt;wmsgtt -->
+<g id="proc~~hspf~~CallsGraph_edge11" class="edge">
+<title>proc~hspf&#45;&gt;wmsgtt</title>
+<path fill="none" stroke="#000000" d="M30.14,-230.73C35.78,-201.63 53.2,-126.03 90,-74.76 90.14,-74.56 90.29,-74.36 90.44,-74.16"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-76.68 97.21,-67.01 87.79,-71.87 92.87,-76.68"/>
+</g>
+<!-- wmsqck -->
+<g id="proc~~hspf~~CallsGraph_node13" class="node">
+<title>wmsqck</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wmsqck</text>
+</g>
+<!-- proc~hspf&#45;&gt;wmsqck -->
+<g id="proc~~hspf~~CallsGraph_edge12" class="edge">
+<title>proc~hspf&#45;&gt;wmsqck</title>
+<path fill="none" stroke="#000000" d="M29.04,-230.8C32.46,-196.98 45.85,-98.81 90,-32.76 90.14,-32.55 90.28,-32.35 90.42,-32.15"/>
+<polygon fill="#000000" stroke="#000000" points="92.88,-34.65 97.05,-24.91 87.72,-29.92 92.88,-34.65"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">hspf</span><span class="p">(</span><span class="n">Files</span><span class="p">,</span><span class="w"> </span><span class="n">Retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Main routine for HSPF without file management or system dep stuff.</span>
+<span class="w">   </span><span class="c">!     Copies Data Set from User's Control Input to memory, finds start</span>
+<span class="w">   </span><span class="c">!     and end of the Data Set and hands control to appropriate part</span>
+<span class="w">   </span><span class="c">!     of HSPF software for execution of user's instructions.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Files</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Retcod</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     FILES  - unit numbers of files from files block in uci or application</span>
+<span class="w">   </span><span class="c">!     RETCOD - return code - 0:run completed</span>
+<span class="w">   </span><span class="c">!                            1:interp only</span>
+<span class="w">   </span><span class="c">!                            2:errors in interp</span>
+<span class="w">   </span><span class="c">!                            3:no run keyword found</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chstr</span><span class="p">,</span><span class="w"> </span><span class="n">versn</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chstr1</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">cont</span><span class="p">,</span><span class="w"> </span><span class="n">ecount</span><span class="p">,</span><span class="w"> </span><span class="n">emfg</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">initfg</span><span class="p">,</span><span class="w"> </span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">itim</span><span class="p">,</span><span class="w"> </span><span class="n">kcnt</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">mkfils</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">vercod</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cmsg</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">kwddim</span><span class="p">,</span><span class="w"> </span><span class="n">kwdtyp</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">kwdlib</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">chstr1</span><span class="p">,</span><span class="w"> </span><span class="n">chstr</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">dmpkey</span><span class="p">,</span><span class="w"> </span><span class="n">filclo</span><span class="p">,</span><span class="w"> </span><span class="n">hdmes3</span><span class="p">,</span><span class="w"> </span><span class="n">hdmest</span><span class="p">,</span><span class="w"> </span><span class="n">inikey</span><span class="p">,</span><span class="w"> </span><span class="n">interp</span><span class="p">,</span><span class="w"> </span><span class="n">keyuci</span><span class="p">,</span><span class="w"> </span><span class="n">osuper</span><span class="p">,</span><span class="w"> </span><span class="n">pmxtft</span><span class="p">,</span><span class="w"> </span><span class="n">sdelay</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">wmsgtt</span><span class="p">,</span><span class="w"> </span><span class="n">wmsqck</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+<span class="w">   </span><span class="k">INCLUDE</span><span class="w"> </span><span class="s1">'HSPFVER.INC'</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     WRITE(*,*) 'HSPF:HSPF:entry'</span>
+<span class="w">   </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hdmes3</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="s2">"HSPF"</span><span class="p">)</span>
+<span class="w">   </span><span class="n">i1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">i0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="c">!     no errors yet</span>
+<span class="w">   </span><span class="n">ecount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="n">messu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">msgfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+
+<span class="w">   </span><span class="n">sclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">201</span>
+
+<span class="w">   </span><span class="c">!     title block to output file</span>
+<span class="w">   </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">pmxtft</span><span class="p">(</span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     start of job message</span>
+<span class="w">   </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">pmxtft</span><span class="p">(</span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     first pre-process input for a data set message</span>
+<span class="w">   </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">pmxtft</span><span class="p">(</span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     check hspfmsg.wdm version for compatibility</span>
+<span class="w">   </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">   </span><span class="c">!     check existence of version info in hspfmsg.wdm</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wmsqck</span><span class="p">(</span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">vercod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">vercod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       do check</span>
+<span class="w">      </span><span class="n">initfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">clen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">wmsgtt</span><span class="p">(</span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">initfg</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">clen</span><span class="p">],</span><span class="w"> </span><span class="n">chstr1</span><span class="p">,</span><span class="w"> </span><span class="n">cont</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!       compare CHSTR with version info</span>
+<span class="w">      </span><span class="c">!         message file incompatible, throw up warning</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">versn</span><span class="o">/=</span><span class="n">chstr</span><span class="p">)</span><span class="w"> </span><span class="n">vercod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">vercod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">cmsg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Warning: incompatible msg file for HSPF version "</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">versn</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">cmsg</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">cmsg</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"RRRR"</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">chstr</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">versn</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"RRRR"</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     get major keywords (RUN)</span>
+<span class="w">   </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span>
+<span class="w">   </span><span class="n">initfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">clen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wmsgtt</span><span class="p">(</span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">initfg</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">clen</span><span class="p">],</span><span class="w"> </span><span class="n">chstr1</span><span class="p">,</span><span class="w"> </span><span class="n">cont</span><span class="p">)</span>
+<span class="w">   </span><span class="k">READ</span><span class="p">(</span><span class="n">chstr</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">kwdlib</span><span class="p">,</span><span class="w"> </span><span class="n">kwddim</span><span class="p">,</span><span class="w"> </span><span class="n">kwdtyp</span>
+
+<span class="w">   </span><span class="c">!     + + + INPUT FORMATS + + +</span>
+<span class="w">   </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">12</span><span class="n">A1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">I4</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     look for a fresh set of keywords</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">inikey</span>
+
+<span class="w">   </span><span class="c">!     look for major keywords</span>
+<span class="w">   </span><span class="n">clen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">keyuci</span><span class="p">(</span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">clen</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">kwdlib</span><span class="p">,</span><span class="w"> </span><span class="n">kwddim</span><span class="p">,</span><span class="w"> </span><span class="n">kwdtyp</span><span class="p">,</span><span class="w"> </span><span class="n">ecount</span><span class="p">,</span><span class="w"> </span><span class="n">kcnt</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">dmpkey</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ecount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       a clean run data set was found, interpret it</span>
+<span class="w">      </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">58</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hdmest</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">      </span><span class="n">mkfils</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">interp</span><span class="p">(</span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">mkfils</span><span class="p">,</span><span class="w"> </span><span class="n">Files</span><span class="p">,</span><span class="w"> </span><span class="n">emfg</span><span class="p">,</span><span class="w"> </span><span class="n">Retcod</span><span class="p">)</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!         run data set interpreted without error - run it</span>
+<span class="w">         </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">59</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">hdmest</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">         </span><span class="n">itim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">sdelay</span><span class="p">(</span><span class="n">itim</span><span class="p">)</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">osuper</span><span class="p">(</span><span class="n">Files</span><span class="p">,</span><span class="w"> </span><span class="n">Retcod</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!         all done - end of job</span>
+<span class="w">         </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">pmxtft</span><span class="p">(</span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">)</span>
+<span class="w">         </span><span class="n">itim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">sdelay</span><span class="p">(</span><span class="n">itim</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   ELSE</span>
+<span class="w">      </span><span class="c">!       no run keyword found</span>
+<span class="w">      </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="w">   </span><span class="c">!     close all files but wdm</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">filclo</span>
+
+<span class="w">   </span><span class="c">!     get rid of status display window</span>
+<span class="w">   </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hdmes3</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="s2">"HSPF Done"</span><span class="p">)</span>
+<span class="w">   </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">hdmes3</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="s2">"HSPF Done"</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">hspf</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1291 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>osuper &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>osuper
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">204 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HOSUPER.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hosuper.f90.html'>HOSUPER.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">osuper</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/osuper.html#src">osuper</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine osuper(Files, Retcod)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_scratch_cmosv.html'>hspf_scratch_cmosv</a></li>
+                  <li class="list-inline-item"><a href='../module/hspf_osup_state.html'>hspf_osup_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~osuper~~UsesGraph Pages: 1 -->
+<svg id="procosuperUsesGraph" width="554pt" height="95pt"
+ viewBox="0.00 0.00 554.00 95.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~osuper~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 90.52)">
+<title>proc~~osuper~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-90.52 550.06,-90.52 550.06,4 -4,4"/>
+<!-- proc~osuper -->
+<g id="proc~~osuper~~UsesGraph_node1" class="node">
+<title>proc~osuper</title>
+<polygon fill="none" stroke="black" points="546.06,-65.52 492.06,-65.52 492.06,-42 546.06,-42 546.06,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="519.06" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50">osuper</text>
+</g>
+<!-- module~hspf_osup_state -->
+<g id="proc~~osuper~~UsesGraph_node2" class="node">
+<title>module~hspf_osup_state</title>
+<g id="a_proc~~osuper~~UsesGraph_node2"><a xlink:href="../module/hspf_osup_state.html" xlink:title="hspf_osup_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="446.69,-86.52 356.42,-86.52 356.42,-63 446.69,-63 446.69,-86.52"/>
+<text xml:space="preserve" text-anchor="middle" x="401.55" y="-70.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_osup_state</text>
+</a>
+</g>
+</g>
+<!-- proc~osuper&#45;&gt;module~hspf_osup_state -->
+<g id="proc~~osuper~~UsesGraph_edge1" class="edge">
+<title>proc~osuper&#45;&gt;module~hspf_osup_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M491.85,-58.53C481.76,-60.36 469.82,-62.53 458.01,-64.68"/>
+<polygon fill="#000000" stroke="#000000" points="457.49,-61.21 448.28,-66.45 458.74,-68.1 457.49,-61.21"/>
+</g>
+<!-- module~hspf_scratch_cmosv -->
+<g id="proc~~osuper~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_cmosv</title>
+<g id="a_proc~~osuper~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_cmosv.html" xlink:title="hspf_scratch_cmosv">
+<polygon fill="#337ab7" stroke="#337ab7" points="456.06,-44.52 347.04,-44.52 347.04,-21 456.06,-21 456.06,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="401.55" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cmosv</text>
+</a>
+</g>
+</g>
+<!-- proc~osuper&#45;&gt;module~hspf_scratch_cmosv -->
+<g id="proc~~osuper~~UsesGraph_edge2" class="edge">
+<title>proc~osuper&#45;&gt;module~hspf_scratch_cmosv</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M491.85,-48.99C484.54,-47.67 476.25,-46.16 467.75,-44.61"/>
+<polygon fill="#000000" stroke="#000000" points="468.46,-41.18 457.99,-42.84 467.2,-48.07 468.46,-41.18"/>
+</g>
+<!-- module~hspf_scratch_cmosv_storage -->
+<g id="proc~~osuper~~UsesGraph_node4" class="node">
+<title>module~hspf_scratch_cmosv_storage</title>
+<g id="a_proc~~osuper~~UsesGraph_node4"><a xlink:href="../module/hspf_scratch_cmosv_storage.html" xlink:title="hspf_scratch_cmosv_storage">
+<polygon fill="#337ab7" stroke="#337ab7" points="311.04,-44.52 160.02,-44.52 160.02,-21 311.04,-21 311.04,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="235.53" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_cmosv_storage</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cmosv&#45;&gt;module~hspf_scratch_cmosv_storage -->
+<g id="proc~~osuper~~UsesGraph_edge3" class="edge">
+<title>module~hspf_scratch_cmosv&#45;&gt;module~hspf_scratch_cmosv_storage</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M346.84,-32.76C339.16,-32.76 331.1,-32.76 322.98,-32.76"/>
+<polygon fill="#000000" stroke="#000000" points="323.01,-29.26 313.01,-32.76 323.01,-36.26 323.01,-29.26"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~osuper~~UsesGraph_node5" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~osuper~~UsesGraph_node5"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cmosv_storage&#45;&gt;iso_fortran_env -->
+<g id="proc~~osuper~~UsesGraph_edge4" class="edge">
+<title>module~hspf_scratch_cmosv_storage&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.8,-41.91C145.13,-43.71 130.02,-45.56 116.23,-47.24"/>
+<polygon fill="#000000" stroke="#000000" points="116,-43.75 106.5,-48.44 116.85,-50.69 116,-43.75"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="proc~~osuper~~UsesGraph_node6" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_proc~~osuper~~UsesGraph_node6"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_cmosv_storage&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~osuper~~UsesGraph_edge5" class="edge">
+<title>module~hspf_scratch_cmosv_storage&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.8,-23.61C151.76,-22.63 143.59,-21.63 135.58,-20.64"/>
+<polygon fill="#000000" stroke="#000000" points="136.24,-17.2 125.89,-19.46 135.39,-24.15 136.24,-17.2"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-files~2"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(15)
+            </td>
+            <td>::</td>
+            <td><strong>Files</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-retcod~28"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Retcod</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~osuper~~CallsGraph Pages: 1 -->
+<svg id="procosuperCallsGraph" width="163pt" height="956pt"
+ viewBox="0.00 0.00 163.00 956.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~osuper~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 951.52)">
+<title>proc~~osuper~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-951.52 158.77,-951.52 158.77,4 -4,4"/>
+<!-- proc~osuper -->
+<g id="proc~~osuper~~CallsGraph_node1" class="node">
+<title>proc~osuper</title>
+<polygon fill="none" stroke="black" points="54,-485.52 0,-485.52 0,-462 54,-462 54,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50">osuper</text>
+</g>
+<!-- bmprac -->
+<g id="proc~~osuper~~CallsGraph_node2" class="node">
+<title>bmprac</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-947.52 95.38,-947.52 95.38,-924 149.38,-924 149.38,-947.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-931.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bmprac</text>
+</g>
+<!-- proc~osuper&#45;&gt;bmprac -->
+<g id="proc~~osuper~~CallsGraph_edge1" class="edge">
+<title>proc~osuper&#45;&gt;bmprac</title>
+<path fill="none" stroke="#000000" d="M28.38,-485.75C30.57,-548.62 43.15,-840.1 90,-914.76 90.13,-914.97 90.26,-915.17 90.4,-915.38"/>
+<polygon fill="#000000" stroke="#000000" points="87.62,-917.53 97.01,-922.43 92.73,-912.74 87.62,-917.53"/>
+</g>
+<!-- copy -->
+<g id="proc~~osuper~~CallsGraph_node3" class="node">
+<title>copy</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-905.52 95.38,-905.52 95.38,-882 149.38,-882 149.38,-905.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-889.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">copy</text>
+</g>
+<!-- proc~osuper&#45;&gt;copy -->
+<g id="proc~~osuper~~CallsGraph_edge2" class="edge">
+<title>proc~osuper&#45;&gt;copy</title>
+<path fill="none" stroke="#000000" d="M28.58,-485.77C31.63,-544.99 47.32,-805.82 90,-872.76 90.13,-872.97 90.27,-873.17 90.41,-873.38"/>
+<polygon fill="#000000" stroke="#000000" points="87.64,-875.54 97.04,-880.41 92.73,-870.74 87.64,-875.54"/>
+</g>
+<!-- copyi -->
+<g id="proc~~osuper~~CallsGraph_node4" class="node">
+<title>copyi</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-863.52 95.38,-863.52 95.38,-840 149.38,-840 149.38,-863.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-847.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">copyi</text>
+</g>
+<!-- proc~osuper&#45;&gt;copyi -->
+<g id="proc~~osuper~~CallsGraph_edge3" class="edge">
+<title>proc~osuper&#45;&gt;copyi</title>
+<path fill="none" stroke="#000000" d="M28.84,-485.96C32.85,-541.64 51.51,-771.56 90,-830.76 90.21,-831.08 90.42,-831.4 90.64,-831.71"/>
+<polygon fill="#000000" stroke="#000000" points="87.91,-833.92 97.39,-838.64 92.93,-829.04 87.91,-833.92"/>
+</g>
+<!-- duranl -->
+<g id="proc~~osuper~~CallsGraph_node5" class="node">
+<title>duranl</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-821.52 95.38,-821.52 95.38,-798 149.38,-798 149.38,-821.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-805.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">duranl</text>
+</g>
+<!-- proc~osuper&#45;&gt;duranl -->
+<g id="proc~~osuper~~CallsGraph_edge4" class="edge">
+<title>proc~osuper&#45;&gt;duranl</title>
+<path fill="none" stroke="#000000" d="M29.14,-485.88C34.17,-537.3 55.62,-737.16 90,-788.76 90.21,-789.08 90.43,-789.39 90.65,-789.7"/>
+<polygon fill="#000000" stroke="#000000" points="87.94,-791.94 97.45,-796.61 92.93,-787.03 87.94,-791.94"/>
+</g>
+<!-- exdate -->
+<g id="proc~~osuper~~CallsGraph_node6" class="node">
+<title>exdate</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-779.52 95.38,-779.52 95.38,-756 149.38,-756 149.38,-779.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-763.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">exdate</text>
+</g>
+<!-- proc~osuper&#45;&gt;exdate -->
+<g id="proc~~osuper~~CallsGraph_edge5" class="edge">
+<title>proc~osuper&#45;&gt;exdate</title>
+<path fill="none" stroke="#000000" d="M27.71,-485.9C27.31,-526.62 30.81,-660.65 90,-746.76 90.22,-747.07 90.44,-747.38 90.67,-747.69"/>
+<polygon fill="#000000" stroke="#000000" points="87.98,-749.96 97.53,-754.56 92.94,-745.01 87.98,-749.96"/>
+</g>
+<!-- ext_update -->
+<g id="proc~~osuper~~CallsGraph_node7" class="node">
+<title>ext_update</title>
+<polygon fill="#777777" stroke="#777777" points="154.77,-737.52 90,-737.52 90,-714 154.77,-714 154.77,-737.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-721.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ext_update</text>
+</g>
+<!-- proc~osuper&#45;&gt;ext_update -->
+<g id="proc~~osuper~~CallsGraph_edge6" class="edge">
+<title>proc~osuper&#45;&gt;ext_update</title>
+<path fill="none" stroke="#000000" d="M28.33,-485.8C29.9,-522.27 38.85,-633.37 90,-704.76 90.22,-705.07 90.45,-705.38 90.68,-705.68"/>
+<polygon fill="#000000" stroke="#000000" points="88.04,-707.99 97.63,-712.49 92.94,-702.99 88.04,-707.99"/>
+</g>
+<!-- gener -->
+<g id="proc~~osuper~~CallsGraph_node8" class="node">
+<title>gener</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-695.52 95.38,-695.52 95.38,-672 149.38,-672 149.38,-695.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-679.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">gener</text>
+</g>
+<!-- proc~osuper&#45;&gt;gener -->
+<g id="proc~~osuper~~CallsGraph_edge7" class="edge">
+<title>proc~osuper&#45;&gt;gener</title>
+<path fill="none" stroke="#000000" d="M29.2,-485.62C32.92,-517.39 46.79,-605.81 90,-662.76 90.32,-663.18 90.64,-663.59 90.98,-664"/>
+<polygon fill="#000000" stroke="#000000" points="88.39,-666.36 98.08,-670.65 93.18,-661.26 88.39,-666.36"/>
+</g>
+<!-- getosv -->
+<g id="proc~~osuper~~CallsGraph_node9" class="node">
+<title>getosv</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-653.52 95.38,-653.52 95.38,-630 149.38,-630 149.38,-653.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-637.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">getosv</text>
+</g>
+<!-- proc~osuper&#45;&gt;getosv -->
+<g id="proc~~osuper~~CallsGraph_edge8" class="edge">
+<title>proc~osuper&#45;&gt;getosv</title>
+<path fill="none" stroke="#000000" d="M30.54,-485.65C36.73,-512.35 54.73,-578.04 90,-620.76 90.33,-621.16 90.68,-621.56 91.03,-621.96"/>
+<polygon fill="#000000" stroke="#000000" points="88.51,-624.4 98.29,-628.49 93.19,-619.2 88.51,-624.4"/>
+</g>
+<!-- hdispl -->
+<g id="proc~~osuper~~CallsGraph_node10" class="node">
+<title>hdispl</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-611.52 95.38,-611.52 95.38,-588 149.38,-588 149.38,-611.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-595.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hdispl</text>
+</g>
+<!-- proc~osuper&#45;&gt;hdispl -->
+<g id="proc~~osuper~~CallsGraph_edge9" class="edge">
+<title>proc~osuper&#45;&gt;hdispl</title>
+<path fill="none" stroke="#000000" d="M33.01,-485.93C42.04,-506.77 62.66,-549.84 90,-578.76 90.57,-579.37 91.17,-579.97 91.78,-580.56"/>
+<polygon fill="#000000" stroke="#000000" points="89.3,-583.05 99.25,-586.7 93.75,-577.64 89.3,-583.05"/>
+</g>
+<!-- hspsta -->
+<g id="proc~~osuper~~CallsGraph_node11" class="node">
+<title>hspsta</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-569.52 95.38,-569.52 95.38,-546 149.38,-546 149.38,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspsta</text>
+</g>
+<!-- proc~osuper&#45;&gt;hspsta -->
+<g id="proc~~osuper~~CallsGraph_edge10" class="edge">
+<title>proc~osuper&#45;&gt;hspsta</title>
+<path fill="none" stroke="#000000" d="M38.33,-485.62C50.13,-498.85 70.38,-520.51 90,-536.76 90.93,-537.53 91.9,-538.3 92.88,-539.07"/>
+<polygon fill="#000000" stroke="#000000" points="90.64,-541.77 100.79,-544.81 94.75,-536.11 90.64,-541.77"/>
+</g>
+<!-- implnd -->
+<g id="proc~~osuper~~CallsGraph_node12" class="node">
+<title>implnd</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-527.52 95.38,-527.52 95.38,-504 149.38,-504 149.38,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">implnd</text>
+</g>
+<!-- proc~osuper&#45;&gt;implnd -->
+<g id="proc~~osuper~~CallsGraph_edge11" class="edge">
+<title>proc~osuper&#45;&gt;implnd</title>
+<path fill="none" stroke="#000000" d="M54.01,-485.46C63.55,-489.75 74.52,-494.68 84.81,-499.31"/>
+<polygon fill="#000000" stroke="#000000" points="83.25,-502.45 93.81,-503.36 86.12,-496.06 83.25,-502.45"/>
+</g>
+<!-- mutsin -->
+<g id="proc~~osuper~~CallsGraph_node13" class="node">
+<title>mutsin</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-485.52 95.38,-485.52 95.38,-462 149.38,-462 149.38,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">mutsin</text>
+</g>
+<!-- proc~osuper&#45;&gt;mutsin -->
+<g id="proc~~osuper~~CallsGraph_edge12" class="edge">
+<title>proc~osuper&#45;&gt;mutsin</title>
+<path fill="none" stroke="#000000" d="M54.01,-473.76C63.24,-473.76 73.83,-473.76 83.83,-473.76"/>
+<polygon fill="#000000" stroke="#000000" points="83.67,-477.26 93.67,-473.76 83.67,-470.26 83.67,-477.26"/>
+</g>
+<!-- perlnd -->
+<g id="proc~~osuper~~CallsGraph_node14" class="node">
+<title>perlnd</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-443.52 95.38,-443.52 95.38,-420 149.38,-420 149.38,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">perlnd</text>
+</g>
+<!-- proc~osuper&#45;&gt;perlnd -->
+<g id="proc~~osuper~~CallsGraph_edge13" class="edge">
+<title>proc~osuper&#45;&gt;perlnd</title>
+<path fill="none" stroke="#000000" d="M54.01,-462.06C63.55,-457.77 74.52,-452.84 84.81,-448.21"/>
+<polygon fill="#000000" stroke="#000000" points="86.12,-451.46 93.81,-444.16 83.25,-445.07 86.12,-451.46"/>
+</g>
+<!-- pltgen -->
+<g id="proc~~osuper~~CallsGraph_node15" class="node">
+<title>pltgen</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-401.52 95.38,-401.52 95.38,-378 149.38,-378 149.38,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pltgen</text>
+</g>
+<!-- proc~osuper&#45;&gt;pltgen -->
+<g id="proc~~osuper~~CallsGraph_edge14" class="edge">
+<title>proc~osuper&#45;&gt;pltgen</title>
+<path fill="none" stroke="#000000" d="M38.33,-461.9C50.13,-448.67 70.38,-427.01 90,-410.76 90.93,-409.99 91.9,-409.22 92.88,-408.45"/>
+<polygon fill="#000000" stroke="#000000" points="94.75,-411.41 100.79,-402.71 90.64,-405.75 94.75,-411.41"/>
+</g>
+<!-- pstvfl -->
+<g id="proc~~osuper~~CallsGraph_node16" class="node">
+<title>pstvfl</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-359.52 95.38,-359.52 95.38,-336 149.38,-336 149.38,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pstvfl</text>
+</g>
+<!-- proc~osuper&#45;&gt;pstvfl -->
+<g id="proc~~osuper~~CallsGraph_edge15" class="edge">
+<title>proc~osuper&#45;&gt;pstvfl</title>
+<path fill="none" stroke="#000000" d="M33.01,-461.59C42.04,-440.75 62.66,-397.68 90,-368.76 90.57,-368.15 91.17,-367.55 91.78,-366.96"/>
+<polygon fill="#000000" stroke="#000000" points="93.75,-369.88 99.25,-360.82 89.3,-364.47 93.75,-369.88"/>
+</g>
+<!-- putosv -->
+<g id="proc~~osuper~~CallsGraph_node17" class="node">
+<title>putosv</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-317.52 95.38,-317.52 95.38,-294 149.38,-294 149.38,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">putosv</text>
+</g>
+<!-- proc~osuper&#45;&gt;putosv -->
+<g id="proc~~osuper~~CallsGraph_edge16" class="edge">
+<title>proc~osuper&#45;&gt;putosv</title>
+<path fill="none" stroke="#000000" d="M30.54,-461.87C36.73,-435.17 54.73,-369.48 90,-326.76 90.33,-326.36 90.68,-325.96 91.03,-325.56"/>
+<polygon fill="#000000" stroke="#000000" points="93.19,-328.32 98.29,-319.03 88.51,-323.12 93.19,-328.32"/>
+</g>
+<!-- rchres -->
+<g id="proc~~osuper~~CallsGraph_node18" class="node">
+<title>rchres</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-275.52 95.38,-275.52 95.38,-252 149.38,-252 149.38,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">rchres</text>
+</g>
+<!-- proc~osuper&#45;&gt;rchres -->
+<g id="proc~~osuper~~CallsGraph_edge17" class="edge">
+<title>proc~osuper&#45;&gt;rchres</title>
+<path fill="none" stroke="#000000" d="M29.2,-461.9C32.92,-430.13 46.79,-341.71 90,-284.76 90.32,-284.34 90.64,-283.93 90.98,-283.52"/>
+<polygon fill="#000000" stroke="#000000" points="93.18,-286.26 98.08,-276.87 88.39,-281.16 93.18,-286.26"/>
+</g>
+<!-- report -->
+<g id="proc~~osuper~~CallsGraph_node19" class="node">
+<title>report</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-233.52 95.38,-233.52 95.38,-210 149.38,-210 149.38,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">report</text>
+</g>
+<!-- proc~osuper&#45;&gt;report -->
+<g id="proc~~osuper~~CallsGraph_edge18" class="edge">
+<title>proc~osuper&#45;&gt;report</title>
+<path fill="none" stroke="#000000" d="M28.33,-461.72C29.9,-425.25 38.85,-314.15 90,-242.76 90.22,-242.45 90.45,-242.14 90.68,-241.84"/>
+<polygon fill="#000000" stroke="#000000" points="92.94,-244.53 97.63,-235.03 88.04,-239.53 92.94,-244.53"/>
+</g>
+<!-- speclm -->
+<g id="proc~~osuper~~CallsGraph_node20" class="node">
+<title>speclm</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-191.52 95.38,-191.52 95.38,-168 149.38,-168 149.38,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">speclm</text>
+</g>
+<!-- proc~osuper&#45;&gt;speclm -->
+<g id="proc~~osuper~~CallsGraph_edge19" class="edge">
+<title>proc~osuper&#45;&gt;speclm</title>
+<path fill="none" stroke="#000000" d="M27.71,-461.62C27.31,-420.9 30.81,-286.87 90,-200.76 90.22,-200.45 90.44,-200.14 90.67,-199.83"/>
+<polygon fill="#000000" stroke="#000000" points="92.94,-202.51 97.53,-192.96 87.98,-197.56 92.94,-202.51"/>
+</g>
+<!-- speclx -->
+<g id="proc~~osuper~~CallsGraph_node21" class="node">
+<title>speclx</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-149.52 95.38,-149.52 95.38,-126 149.38,-126 149.38,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">speclx</text>
+</g>
+<!-- proc~osuper&#45;&gt;speclx -->
+<g id="proc~~osuper~~CallsGraph_edge20" class="edge">
+<title>proc~osuper&#45;&gt;speclx</title>
+<path fill="none" stroke="#000000" d="M29.14,-461.64C34.17,-410.22 55.62,-210.36 90,-158.76 90.21,-158.44 90.43,-158.13 90.65,-157.82"/>
+<polygon fill="#000000" stroke="#000000" points="92.93,-160.49 97.45,-150.91 87.94,-155.58 92.93,-160.49"/>
+</g>
+<!-- timadd -->
+<g id="proc~~osuper~~CallsGraph_node22" class="node">
+<title>timadd</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-107.52 95.38,-107.52 95.38,-84 149.38,-84 149.38,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">timadd</text>
+</g>
+<!-- proc~osuper&#45;&gt;timadd -->
+<g id="proc~~osuper~~CallsGraph_edge21" class="edge">
+<title>proc~osuper&#45;&gt;timadd</title>
+<path fill="none" stroke="#000000" d="M28.84,-461.56C32.85,-405.88 51.51,-175.96 90,-116.76 90.21,-116.44 90.42,-116.12 90.64,-115.81"/>
+<polygon fill="#000000" stroke="#000000" points="92.93,-118.48 97.39,-108.88 87.91,-113.6 92.93,-118.48"/>
+</g>
+<!-- tsget -->
+<g id="proc~~osuper~~CallsGraph_node23" class="node">
+<title>tsget</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-65.52 95.38,-65.52 95.38,-42 149.38,-42 149.38,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">tsget</text>
+</g>
+<!-- proc~osuper&#45;&gt;tsget -->
+<g id="proc~~osuper~~CallsGraph_edge22" class="edge">
+<title>proc~osuper&#45;&gt;tsget</title>
+<path fill="none" stroke="#000000" d="M28.58,-461.75C31.63,-402.53 47.32,-141.7 90,-74.76 90.13,-74.55 90.27,-74.35 90.41,-74.14"/>
+<polygon fill="#000000" stroke="#000000" points="92.73,-76.78 97.04,-67.11 87.64,-71.98 92.73,-76.78"/>
+</g>
+<!-- tsput -->
+<g id="proc~~osuper~~CallsGraph_node24" class="node">
+<title>tsput</title>
+<polygon fill="#777777" stroke="#777777" points="149.38,-23.52 95.38,-23.52 95.38,0 149.38,0 149.38,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="122.38" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">tsput</text>
+</g>
+<!-- proc~osuper&#45;&gt;tsput -->
+<g id="proc~~osuper~~CallsGraph_edge23" class="edge">
+<title>proc~osuper&#45;&gt;tsput</title>
+<path fill="none" stroke="#000000" d="M28.38,-461.77C30.57,-398.9 43.15,-107.42 90,-32.76 90.13,-32.55 90.26,-32.35 90.4,-32.14"/>
+<polygon fill="#000000" stroke="#000000" points="92.73,-34.78 97.01,-25.09 87.62,-29.99 92.73,-34.78"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">osuper</span><span class="p">(</span><span class="n">Files</span><span class="p">,</span><span class="w"> </span><span class="n">Retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_osup_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">osupm</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_scratch_cmosv</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">maxosv</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">osv</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     This module is the operations supervisor.  it calls the various</span>
+<span class="w">   </span><span class="c">!     operating modules in the correct sequence and ensures that the</span>
+<span class="w">   </span><span class="c">!     various input and output time series are moved into and out of</span>
+<span class="w">   </span><span class="c">!     the inpad.  it also reads the osvs from disc and writes them</span>
+<span class="w">   </span><span class="c">!     back to disc when an operation terminates or is interrupted</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Files</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Retcod</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     FILES  - array of file unit numbers</span>
+<span class="w">   </span><span class="c">!     RETCOD - return code, 1 for user interrupt</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     + + + COMMON BLOCKS- SCRTCH, VERSION OSV + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i11</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="n">i9</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">count</span><span class="p">,</span><span class="w"> </span><span class="n">cumext</span><span class="p">,</span><span class="w"> </span><span class="n">cumwid</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">exkey</span><span class="p">,</span><span class="w"> </span><span class="n">extfg</span><span class="p">,</span><span class="w"> </span><span class="n">extwid</span><span class="p">,</span><span class="w"> </span><span class="n">exupfg</span><span class="p">,</span><span class="w"> </span><span class="n">fopkey</span><span class="p">,</span><span class="w"> </span><span class="n">fstcal</span><span class="p">,</span><span class="w"> </span><span class="n">gkey</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">grp</span><span class="p">,</span><span class="w"> </span><span class="n">idebug</span><span class="p">,</span><span class="w"> </span><span class="n">inkey</span><span class="p">,</span><span class="w"> </span><span class="n">inspac</span><span class="p">,</span><span class="w"> </span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">ivldon</span><span class="p">,</span><span class="w"> </span><span class="n">ivls</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">,</span><span class="w"> </span><span class="n">lopkey</span><span class="p">,</span><span class="w"> </span><span class="n">lstcal</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">mupfg</span><span class="p">,</span><span class="w"> </span><span class="n">ngrps</span><span class="p">,</span><span class="w"> </span><span class="n">nopns</span><span class="p">,</span><span class="w"> </span><span class="n">nxgrps</span><span class="p">,</span><span class="w"> </span><span class="n">omcode</span><span class="p">,</span><span class="w"> </span><span class="n">opkey</span><span class="p">,</span><span class="w"> </span><span class="n">opn</span><span class="p">,</span><span class="w"> </span><span class="n">optno</span><span class="p">,</span><span class="w"> </span><span class="n">osupky</span><span class="p">,</span><span class="w"> </span><span class="n">osvknd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">osvkst</span><span class="p">,</span><span class="w"> </span><span class="n">pkey</span><span class="p">,</span><span class="w"> </span><span class="nb">repeat</span><span class="p">,</span><span class="w"> </span><span class="n">replst</span><span class="p">,</span><span class="w"> </span><span class="n">runwid</span><span class="p">,</span><span class="w"> </span><span class="n">statfg</span><span class="p">,</span><span class="w"> </span><span class="n">stecnt</span><span class="p">,</span><span class="w"> </span><span class="n">stfil</span><span class="p">,</span><span class="w"> </span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">tsgknd</span><span class="p">,</span><span class="w"> </span><span class="n">tsgkst</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tspknd</span><span class="p">,</span><span class="w"> </span><span class="n">tspkst</span><span class="p">,</span><span class="w"> </span><span class="n">wid</span><span class="p">,</span><span class="w"> </span><span class="n">widrem</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">wlast</span><span class="p">,</span><span class="w"> </span><span class="n">xcount</span><span class="p">,</span><span class="w"> </span><span class="n">xdelt</span><span class="p">,</span><span class="w"> </span><span class="n">xgrp</span><span class="p">,</span><span class="w"> </span><span class="n">xrepet</span><span class="p">,</span><span class="w"> </span><span class="n">xwidth</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">curdat</span><span class="p">,</span><span class="w"> </span><span class="n">nxtdat</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">exginf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">inginf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">opinf</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">runinf</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">runinf</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">nxgrps</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">exginf</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">xrepet</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">exginf</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">xwidth</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">exginf</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">xdelt</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="p">(</span><span class="n">exginf</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">ngrps</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="nb">repeat</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">replst</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">wid</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">wlast</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">delt</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">nopns</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="n">runwid</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">exupfg</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">inginf</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span><span class="w"> </span><span class="n">extwid</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">opinf</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">omcode</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">opinf</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">optno</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">opinf</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">tsgkst</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">opinf</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">tsgknd</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">opinf</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">tspkst</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">opinf</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">tspknd</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">opinf</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="n">osvkst</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="n">opinf</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">osvknd</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ckuser</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="n">i9</span><span class="p">,</span><span class="w"> </span><span class="n">i11</span><span class="o">/</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="o">/</span>
+<span class="w">   </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" OPINF "</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">I4</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="n">I3</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">I6</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">bmprac</span><span class="p">,</span><span class="w"> </span><span class="n">copy</span><span class="p">,</span><span class="w"> </span><span class="n">copyi</span><span class="p">,</span><span class="w"> </span><span class="n">duranl</span><span class="p">,</span><span class="w"> </span><span class="n">exdate</span><span class="p">,</span><span class="w"> </span><span class="n">ext_update</span><span class="p">,</span><span class="w"> </span><span class="n">gener</span><span class="p">,</span><span class="w"> </span><span class="n">getosv</span><span class="p">,</span><span class="w"> </span><span class="n">gstvfl</span><span class="p">,</span><span class="w"> </span><span class="n">hdispl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">hspsta</span><span class="p">,</span><span class="w"> </span><span class="n">implnd</span><span class="p">,</span><span class="w"> </span><span class="n">mutsin</span><span class="p">,</span><span class="w"> </span><span class="n">perlnd</span><span class="p">,</span><span class="w"> </span><span class="n">pltgen</span><span class="p">,</span><span class="w"> </span><span class="n">pstvfl</span><span class="p">,</span><span class="w"> </span><span class="n">putosv</span><span class="p">,</span><span class="w"> </span><span class="n">rchres</span><span class="p">,</span><span class="w"> </span><span class="n">report</span><span class="p">,</span><span class="w"> </span><span class="n">speclm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">speclx</span><span class="p">,</span><span class="w"> </span><span class="n">timadd</span><span class="p">,</span><span class="w"> </span><span class="n">tsget</span><span class="p">,</span><span class="w"> </span><span class="n">tsput</span>
+
+<span class="w">   </span><span class="c">!     + + + HISTORY + + +</span>
+<span class="w">   </span><span class="c">!     2002  THJ allowed external control and interaction for IHM</span>
+<span class="w">   </span><span class="c">!     12/20/2004 - jlk&amp;pbd - added variable to keep track of current time</span>
+<span class="w">   </span><span class="c">!       for mfact special action, added code to change inspan width</span>
+<span class="w">   </span><span class="c">!       based on mfact special action</span>
+<span class="w">   </span><span class="c">!     2005  PBD enhanced external control capability to allow external width &gt; width</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!     initialize variables</span>
+<span class="w">   </span><span class="n">messu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">msgfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<span class="w">   </span><span class="n">stfil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="w">   </span><span class="n">fstcal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">stecnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">!     first record</span>
+<span class="w">   </span><span class="n">osupky</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     + + + OUTPUT FORMATS + + +</span>
+<span class="w">   </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" COMMENCING EXECUTION"</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     get information about this run</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">copyi</span><span class="p">(</span><span class="n">i11</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">osupky</span><span class="p">),</span><span class="w"> </span><span class="n">runinf</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     save starting date of run</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">copyi</span><span class="p">(</span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="n">runinf</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">nxtdat</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">exdate</span><span class="p">(</span><span class="n">nxtdat</span><span class="p">,</span><span class="w"> </span><span class="n">curdat</span><span class="p">)</span>
+<span class="w">   </span><span class="n">curdat</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="c">!     WRITE(MESSU,2020) "OSUPER:START:CURDAT:", CURDAT</span>
+
+<span class="w">   </span><span class="c">!     find the starting key for the first exgroup</span>
+<span class="w">   </span><span class="n">exkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">osupky</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     Exgroup loop</span>
+<span class="w">   </span><span class="n">xgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="mi">100</span><span class="w"> </span><span class="n">xgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xgrp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="c">!       write(MESSU,*) 'xgrp,nxgrps',xgrp,nxgrps</span>
+<span class="w">   </span><span class="c">!       get information about this exgroup</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">copyi</span><span class="p">(</span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">exkey</span><span class="p">),</span><span class="w"> </span><span class="n">exginf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!       exspan loop</span>
+<span class="w">   </span><span class="n">xcount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="mi">200</span><span class="w"> </span><span class="n">xcount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xcount</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="c">!         find key for first ingroup</span>
+<span class="w">   </span><span class="n">inkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exkey</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!         ingroup loop</span>
+<span class="w">   </span><span class="n">grp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="mi">300</span><span class="w"> </span><span class="n">grp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">copyi</span><span class="p">(</span><span class="n">i9</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">inkey</span><span class="p">),</span><span class="w"> </span><span class="n">inginf</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!           find the number of inspans in this exspan</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">xcount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">xrepet</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">replst</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="k">      </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">repeat</span>
+<span class="nb">   </span><span class="k">END IF</span>
+<span class="w">   </span><span class="c">!           WRITE(MESSU,2030) 'OSUPER:grp,runwid,last',</span>
+<span class="w">   </span><span class="c">!    1                             GRP,RUNWID,LAST</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">extwid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">wid</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!             using external update functionality and</span>
+<span class="w">      </span><span class="c">!             external control width is greater than an inspan,</span>
+<span class="w">      </span><span class="c">!             be sure we have inspans ending at desired points.</span>
+<span class="w">      </span><span class="c">!             keep track of cumulative inspan width processed</span>
+<span class="w">      </span><span class="c">!             and cumulative external control width target</span>
+<span class="w">      </span><span class="n">cumwid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">cumext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">extwid</span>
+<span class="w">      </span><span class="n">widrem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!             don't worry about cumulative external control width</span>
+<span class="w">      </span><span class="n">cumext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="n">widrem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!           inspan loop</span>
+<span class="w">   </span><span class="nb">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">ivldon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">!             find the width of this inspan</span>
+<span class="w">   </span><span class="mi">400</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">last</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wlast</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="k">      </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wid</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!             WRITE(MESSU,*) 'OSUPER: b4EXT UPDATE ',CUMEXT,CUMWID,WIDTH,WIDREM</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cumext</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!               using external update functionality and</span>
+<span class="w">      </span><span class="c">!               external control width is greater than an inspan</span>
+
+<span class="w">      </span><span class="c">!               for this example,</span>
+
+<span class="w">      </span><span class="c">!                   wid       wid       wid       wid    wlast</span>
+<span class="w">      </span><span class="c">!               |---------|---------|---------|---------|----|</span>
+<span class="w">      </span><span class="c">!               |------------|------------|------------|</span>
+<span class="w">      </span><span class="c">!                   extwid       extwid       extwid</span>
+
+<span class="w">      </span><span class="c">!               the widths need to correspond to the hashes below:</span>
+
+<span class="w">      </span><span class="c">!               |         |  |------|     |   |        ||    |</span>
+<span class="w">      </span><span class="c">!                             widrem</span>
+<span class="w">      </span><span class="c">!                     a     b    c     d    e      f   g  h</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">widrem</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!                 get here after each extwid,</span>
+<span class="w">         </span><span class="c">!                 run what's left of the wid    (c,e,g)</span>
+<span class="w">         </span><span class="c">!                   usually the case but might not be at the end of a run</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">widrem</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">width</span><span class="p">)</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">widrem</span>
+<span class="w">         </span><span class="n">widrem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="c">!                 increment cumulative width computed</span>
+<span class="w">         </span><span class="n">cumwid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumwid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span>
+<span class="w">         </span><span class="c">!                  WRITE(MESSU,*) 'OSUPER: EXT UPDATE WIDTH TYPE C ',CUMWID</span>
+<span class="w">         </span><span class="c">!                  WRITE(MESSU,*) 'OSUPER: EXT UPDATE ',CUMEXT,WIDTH,WIDREM</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cumwid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cumext</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!                 regular case, there is room to run another width</span>
+<span class="w">         </span><span class="c">!                 increment cumulative width computed   (a,h)</span>
+<span class="w">         </span><span class="n">cumwid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumwid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span>
+<span class="w">         </span><span class="c">!                  WRITE(MESSU,*) 'OSUPER: EXT UPDATE WIDTH TYPE A ',CUMWID</span>
+<span class="w">         </span><span class="c">!                  WRITE(MESSU,*) 'OSUPER: EXT UPDATE ',CUMEXT,WIDTH,WIDREM</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cumwid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">cumext</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!                 a whole additional width would be too much,</span>
+<span class="w">         </span><span class="c">!                 run only to next external control width  (b,d,f)</span>
+<span class="w">         </span><span class="c">!                 remember how much of the full width is remaining</span>
+<span class="w">         </span><span class="n">widrem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumwid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cumext</span>
+<span class="w">         </span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumext</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cumwid</span>
+<span class="w">         </span><span class="c">!                 increment cumulative variables</span>
+<span class="w">         </span><span class="n">cumwid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumwid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span>
+<span class="w">         </span><span class="n">cumext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumext</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">extwid</span>
+<span class="w">         </span><span class="c">!                  WRITE(MESSU,*) 'OSUPER: EXT UPDATE WIDTH TYPE B ',CUMWID</span>
+<span class="w">         </span><span class="c">!                  WRITE(MESSU,*) 'OSUPER: EXT UPDATE ',CUMEXT,WIDTH,WIDREM</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cumwid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">cumext</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!                 just the right amount of width, just increment</span>
+<span class="w">         </span><span class="n">cumwid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumwid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">width</span>
+<span class="w">         </span><span class="n">cumext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cumext</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">extwid</span>
+<span class="w">         </span><span class="c">!                  WRITE(MESSU,*) 'OSUPER: EXT UPDATE WIDTH TYPE X ',CUMWID</span>
+<span class="w">         </span><span class="c">!                  WRITE(MESSU,*) 'OSUPER: EXT UPDATE ',CUMEXT,WIDTH,WIDREM</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!               increment the count except when completing an external width</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">widrem</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="nb">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!             get ready to perform the operations in this ingroup</span>
+<span class="w">   </span><span class="n">opkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inkey</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">fopkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opkey</span>
+<span class="w">   </span><span class="n">lopkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opkey</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nopns</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">exupfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!               using external update functionality</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cumext</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!                 check for external control and interaction</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">ext_update</span><span class="p">(</span><span class="n">Files</span><span class="p">(</span><span class="mi">11</span><span class="p">),</span><span class="w"> </span><span class="n">fopkey</span><span class="p">,</span><span class="w"> </span><span class="n">lopkey</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!                 external control width is greater than an inspan</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">cumwid</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">cumext</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">extwid</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!                   at the end of an external width,</span>
+<span class="w">         </span><span class="c">!                   check for external control and interaction</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">ext_update</span><span class="p">(</span><span class="n">Files</span><span class="p">(</span><span class="mi">11</span><span class="p">),</span><span class="w"> </span><span class="n">fopkey</span><span class="p">,</span><span class="w"> </span><span class="n">lopkey</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!             set up runwid loop</span>
+<span class="w">   </span><span class="n">statfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">stivl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">runwid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!               get all external time series before running any</span>
+<span class="w">      </span><span class="c">!               WRITE(MESSU,2030)</span>
+<span class="w">      </span><span class="c">!    1            'OSUPER:runwid&gt;0, getting all time series'</span>
+<span class="w">      </span><span class="n">extfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">gkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopkey</span><span class="p">,</span><span class="w"> </span><span class="n">lopkey</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">copyi</span><span class="p">(</span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">gkey</span><span class="p">),</span><span class="w"> </span><span class="n">opinf</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tsgkst</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">tsget</span><span class="p">(</span><span class="n">Files</span><span class="p">,</span><span class="w"> </span><span class="n">tsgkst</span><span class="p">,</span><span class="w"> </span><span class="n">tsgknd</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">fstcal</span><span class="p">,</span><span class="w"> </span><span class="n">extfg</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END DO</span>
+<span class="k">   END IF</span>
+
+<span class="k">   </span><span class="n">ivls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">width</span>
+<span class="w">   </span><span class="c">!             WRITE(MESSU,*)' set ivls',IVLS</span>
+
+<span class="w">   </span><span class="c">!             begin do-until loop for runwid</span>
+
+<span class="w">   </span><span class="mi">500</span><span class="w"> </span><span class="n">opkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopkey</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">runwid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!                 only run runwid or remaining intervals</span>
+<span class="w">      </span><span class="n">iw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">runwid</span><span class="p">,</span><span class="w"> </span><span class="n">ivls</span><span class="p">)</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!                 run entire remaining width</span>
+<span class="w">      </span><span class="n">iw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ivls</span>
+<span class="w">      </span><span class="c">!                 IW= WIDTH</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!               WRITE(MESSU,2030)</span>
+<span class="w">   </span><span class="c">!    1            'OSUPER:width,ivls,runwid,iw',</span>
+<span class="w">   </span><span class="c">!    1                    WIDTH,IVLS,RUNWID,IW</span>
+
+<span class="w">   </span><span class="c">!               how many time steps to next mfact special action?</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">speclx</span><span class="p">(</span><span class="n">curdat</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">inspac</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">inspac</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!                 special action update to mfactr</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">speclm</span><span class="p">(</span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">curdat</span><span class="p">,</span><span class="w"> </span><span class="n">fopkey</span><span class="p">,</span><span class="w"> </span><span class="n">lopkey</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">,</span><span class="w"> </span><span class="n">mupfg</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!                 check again for next</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">speclx</span><span class="p">(</span><span class="n">curdat</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">inspac</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!                 WRITE(MESSU,2030) 'OSUPER:MUPFG,INSPAC:',MUPFG,INSPAC</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!                 adjust number of timesteps to be run to get</span>
+<span class="w">   </span><span class="c">!                 to next mfact special action</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">inspac</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">inspac</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span><span class="w"> </span><span class="n">iw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inspac</span>
+
+<span class="w">   </span><span class="c">!                WRITE(MESSU,2030)</span>
+<span class="w">   </span><span class="c">!    1            'OSUPER:width,ivls,runwid,iw,inspac',</span>
+<span class="w">   </span><span class="c">!    1                    WIDTH,IVLS,RUNWID,IW,INSPAC</span>
+
+<span class="w">   </span><span class="c">!               determine whether or not this is the first or last</span>
+<span class="w">   </span><span class="c">!               time through operation loop</span>
+<span class="w">   </span><span class="n">fstcal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">lstcal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="c">!               WRITE(MESSU,*)'xcount,xrepet,count,last,stivl,width,iw',</span>
+<span class="w">   </span><span class="c">!    #                      XCOUNT,XREPET,COUNT,LAST,STIVL,WIDTH,IW</span>
+<span class="w">   </span><span class="c">!                 WRITE(MESSU,*)'fstcal'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">xcount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="nb">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">stivl</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="n">fstcal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!                 WRITE(MESSU,*)'lstcal'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">xcount</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">xrepet</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="nb">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">last</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">((</span><span class="n">stivl</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">width</span><span class="p">))</span><span class="w"> </span><span class="n">lstcal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!               opn loop</span>
+<span class="w">   </span><span class="n">opn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="mi">600</span><span class="w"> </span><span class="n">opn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!                 write (MESSU,*) '  opn,opkey:',OPN,OPKEY</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">copyi</span><span class="p">(</span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">opkey</span><span class="p">),</span><span class="w"> </span><span class="n">opinf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!                 WRITE (MESSU,2010) OPINF</span>
+
+<span class="w">   </span><span class="n">statfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">statfg</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">statfg</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">nopns</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!                   show status for pc version</span>
+<span class="w">      </span><span class="n">iopt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hspsta</span><span class="p">(</span><span class="n">iopt</span><span class="p">,</span><span class="w"> </span><span class="n">nopns</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">,</span><span class="w"> </span><span class="nb">count</span><span class="p">,</span><span class="w"> </span><span class="n">opn</span><span class="p">,</span><span class="w"> </span><span class="n">omcode</span><span class="p">,</span><span class="w"> </span><span class="n">optno</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!                   WRITE(MESSU,*) 'OSUPER,HSPSTA:',OPN,NOPNS,LAST,COUNT</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">runwid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!                   need to get all time series for operation</span>
+<span class="w">      </span><span class="n">extfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!                   external done, just get internal</span>
+<span class="w">      </span><span class="n">extfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!                 get time series data not already done</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tsgkst</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">idebug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tsget</span><span class="p">(</span><span class="n">Files</span><span class="p">,</span><span class="w"> </span><span class="n">tsgkst</span><span class="p">,</span><span class="w"> </span><span class="n">tsgknd</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">fstcal</span><span class="p">,</span><span class="w"> </span><span class="n">extfg</span><span class="p">,</span><span class="w"> </span><span class="n">idebug</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">fstcal</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!                     details first time thru</span>
+<span class="w">         </span><span class="c">!                     write(MESSU,2030)</span>
+<span class="w">         </span><span class="c">!    1                  'OSUPER:TSGET:omc,optno,kst,knd,stivl,iw',</span>
+<span class="w">         </span><span class="c">!    1                  OMCODE,OPTNO,TSGKST,TSGKND,STIVL,IW</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!                 read the osv from disc</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">getosv</span><span class="p">(</span><span class="n">osvkst</span><span class="p">,</span><span class="w"> </span><span class="n">osvknd</span><span class="p">,</span><span class="w"> </span><span class="n">MAXOSV</span><span class="p">,</span><span class="w"> </span><span class="n">OSv</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!                 call the appropriate operating module</span>
+<span class="w">   </span><span class="c">!                 casentry omcode</span>
+<span class="w">   </span><span class="c">!                  write(MESSU,*)'omcode,opn,nopns',omcode,opn,nopns</span>
+<span class="w">   </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">omcode</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 2</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">implnd</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 3</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">rchres</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">fstcal</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 4</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">copy</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 5</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">pltgen</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">lstcal</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 6</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hdispl</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">lstcal</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 7</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">duranl</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">fstcal</span><span class="p">,</span><span class="w"> </span><span class="n">lstcal</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 8</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">gener</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 9</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">mutsin</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 10</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">bmprac</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!                   case 11</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">report</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">lstcal</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">700</span>
+<span class="w">   </span><span class="k">END SELECT</span>
+<span class="w">   </span><span class="c">!                   case 1</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">perlnd</span><span class="p">(</span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!                 endcase</span>
+
+<span class="w">   </span><span class="c">!                 write the osv to disc</span>
+<span class="w">   </span><span class="mi">700</span><span class="w"> </span><span class="k">CALL </span><span class="n">putosv</span><span class="p">(</span><span class="n">osvkst</span><span class="p">,</span><span class="w"> </span><span class="n">osvknd</span><span class="p">,</span><span class="w"> </span><span class="n">MAXOSV</span><span class="p">,</span><span class="w"> </span><span class="n">OSv</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">runwid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!                   put all time series</span>
+<span class="w">      </span><span class="n">extfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!                   only put internal time series</span>
+<span class="w">      </span><span class="n">extfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!                   output time series from the inpad</span>
+<span class="w">   </span><span class="c">!                   WRITE(MESSU,2030) 'OSUPER:TSPUT:',TSPKST</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tspkst</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">tsput</span><span class="p">(</span><span class="n">Files</span><span class="p">,</span><span class="w"> </span><span class="n">tspkst</span><span class="p">,</span><span class="w"> </span><span class="n">tspknd</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">stivl</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">fstcal</span><span class="p">,</span><span class="w"> </span><span class="n">lstcal</span><span class="p">,</span><span class="w"> </span><span class="n">extfg</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!                 increment key for osupfl</span>
+<span class="w">   </span><span class="n">opkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opkey</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!                 check for external cancel command</span>
+<span class="w">   </span><span class="n">Retcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ckuser</span><span class="p">()</span>
+
+<span class="w">   </span><span class="c">!               end of operation loop</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">opn</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nopns</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">600</span>
+
+<span class="w">   </span><span class="n">ivls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ivls</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">iw</span>
+<span class="w">   </span><span class="n">ivldon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ivldon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">iw</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">runwid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">stivl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stivl</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">iw</span>
+<span class="w">   </span><span class="c">!               WRITE (MESSU,2030)'OSUPER:updated:ivls,stivl,iw',</span>
+<span class="w">   </span><span class="c">!    1                                         IVLS,STIVL,IW</span>
+
+<span class="w">   </span><span class="c">!               status file write</span>
+<span class="w">   </span><span class="c">!                 status file specified</span>
+<span class="w">   </span><span class="c">!                 WRITE(MESSU,*) 'HSPF:write status file'</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">stfil</span><span class="o">/=</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">pstvfl</span><span class="p">(</span><span class="n">stfil</span><span class="p">,</span><span class="w"> </span><span class="n">ivldon</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">nopns</span><span class="p">,</span><span class="w"> </span><span class="n">lstcal</span><span class="p">,</span><span class="w"> </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">stecnt</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!               update current time</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">timadd</span><span class="p">(</span><span class="n">curdat</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">,</span><span class="w"> </span><span class="n">nxtdat</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">copyi</span><span class="p">(</span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">nxtdat</span><span class="p">,</span><span class="w"> </span><span class="n">curdat</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!               WRITE(MESSU,2020) "OSUPER:end interval loop:CURDAT:",</span>
+<span class="w">   </span><span class="c">!    1                                                   CURDAT</span>
+
+<span class="w">   </span><span class="c">!             end of interval loop</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ivls</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">500</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">runwid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!               put all external time series</span>
+<span class="w">      </span><span class="c">!               WRITE(MESSU,2030) 'OSUPER:put external time series'</span>
+<span class="w">      </span><span class="n">extfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">DO </span><span class="n">pkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopkey</span><span class="p">,</span><span class="w"> </span><span class="n">lopkey</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">copyi</span><span class="p">(</span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="n">OSupm</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">pkey</span><span class="p">),</span><span class="w"> </span><span class="n">opinf</span><span class="p">)</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">tspkst</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">CALL </span><span class="n">tsput</span><span class="p">(</span><span class="n">Files</span><span class="p">,</span><span class="w"> </span><span class="n">tspkst</span><span class="p">,</span><span class="w"> </span><span class="n">tspknd</span><span class="p">,</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">fstcal</span><span class="p">,</span><span class="w"> </span><span class="n">lstcal</span><span class="p">,</span><span class="w"> </span><span class="n">extfg</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END DO</span>
+<span class="k">   END IF</span>
+
+<span class="w">   </span><span class="c">!             WRITE(MESSU,2030)</span>
+<span class="w">   </span><span class="c">!    1            'OSUPER:end inpsan loop:COUNT,LAST,RETCOD',</span>
+<span class="w">   </span><span class="c">!    1                                    COUNT,LAST,RETCOD</span>
+
+<span class="w">   </span><span class="c">!           end of inspan loop</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="nb">count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">   </span><span class="c">!           get key for start of next ingroup</span>
+<span class="w">   </span><span class="n">inkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opkey</span>
+
+<span class="w">   </span><span class="c">!           WRITE(MESSU,2030) 'OSUPER:end ingroup loop:GRP,RETCOD',</span>
+<span class="w">   </span><span class="c">!    1                                              GRP,RETCOD</span>
+<span class="w">   </span><span class="c">!         end of ingroup loop</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">grp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">ngrps</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">300</span>
+
+<span class="w">   </span><span class="c">!       end of exspan loop</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">xcount</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">xrepet</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">   </span><span class="c">!       get key for start of next exgroup</span>
+<span class="w">   </span><span class="n">exkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opkey</span>
+
+<span class="w">   </span><span class="c">!     end of exgroup loop</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">xgrp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">nxgrps</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">Retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">osuper</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

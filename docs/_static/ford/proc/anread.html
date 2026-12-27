@@ -1,0 +1,810 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>anread &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>anread
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.0% of total for procedures.">45 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ANREAD.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/anread.f90.html'>ANREAD.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">anread</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/anread.html#src">anread</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine anread(Iunit, Cpromp, Npromp, Cline, Nline)
+</h2>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iunit~2"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Iunit</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cpromp"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cpromp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-npromp"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Npromp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cline~3"></span>
+              character(len=*),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cline</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nline"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nline</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~anread~~CallsGraph Pages: 1 -->
+<svg id="procanreadCallsGraph" width="152pt" height="74pt"
+ viewBox="0.00 0.00 152.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~anread~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~anread~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 148,-69.52 148,4 -4,4"/>
+<!-- proc~anread -->
+<g id="proc~~anread~~CallsGraph_node1" class="node">
+<title>proc~anread</title>
+<polygon fill="none" stroke="black" points="54,-44.52 0,-44.52 0,-21 54,-21 54,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">anread</text>
+</g>
+<!-- chrlnb -->
+<g id="proc~~anread~~CallsGraph_node2" class="node">
+<title>chrlnb</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chrlnb</text>
+</g>
+<!-- proc~anread&#45;&gt;chrlnb -->
+<g id="proc~~anread~~CallsGraph_edge1" class="edge">
+<title>proc~anread&#45;&gt;chrlnb</title>
+<path fill="none" stroke="#000000" d="M54.4,-39.06C61.97,-40.87 70.38,-42.87 78.48,-44.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-48.2 88.14,-47.11 79.23,-41.39 77.6,-48.2"/>
+</g>
+<!-- getnam -->
+<g id="proc~~anread~~CallsGraph_node3" class="node">
+<title>getnam</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">getnam</text>
+</g>
+<!-- proc~anread&#45;&gt;getnam -->
+<g id="proc~~anread~~CallsGraph_edge2" class="edge">
+<title>proc~anread&#45;&gt;getnam</title>
+<path fill="none" stroke="#000000" d="M54.4,-26.46C61.97,-24.65 70.38,-22.65 78.48,-20.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-24.13 88.14,-18.41 77.6,-17.32 79.23,-24.13"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">anread</span><span class="p">(</span><span class="n">Iunit</span><span class="p">,</span><span class="w"> </span><span class="n">Cpromp</span><span class="p">,</span><span class="w"> </span><span class="n">Npromp</span><span class="p">,</span><span class="w"> </span><span class="n">Cline</span><span class="p">,</span><span class="w"> </span><span class="n">Nline</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Dummy argument declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Iunit</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cpromp</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Npromp</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cline</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nline</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Local variable declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cnam1</span><span class="p">,</span><span class="w"> </span><span class="n">cnam2</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ierr</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nmax</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lbatch</span>
+<span class="w">   </span><span class="kt">LOGICAL</span><span class="p">,</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lfirst</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">chrlnb</span><span class="p">,</span><span class="w"> </span><span class="n">getnam</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! End of declarations</span>
+<span class="w">   </span><span class="c">!</span>
+
+<span class="w">   </span><span class="k">DATA </span><span class="n">lfirst</span><span class="o">/</span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!     CNU = CHAR(0)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"READ FROM UNIT "</span><span class="p">,</span><span class="w"> </span><span class="n">Iunit</span>
+<span class="w">   </span><span class="c">!     SEE IF BATCH OR NOT</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">lfirst</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">lfirst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">getnam</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">cnam1</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">getnam</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">cnam2</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">cnam1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">cnam2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!     IF (CNAM1(1:5).EQ.'stdin') THEN</span>
+<span class="w">         </span><span class="n">lbatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         </span><span class="n">lbatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">TRUE</span><span class="p">.</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   </span><span class="n">nmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">Cline</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     HERE FOR NON-HARRIS MACHINES</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Npromp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(.</span><span class="nb">NOT</span><span class="p">.</span><span class="n">lbatch</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      WRITE</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">Cpromp</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">Npromp</span><span class="p">)</span>
+<span class="w">      </span><span class="c">!10   FORMAT (NN,A)</span>
+<span class="w">      </span><span class="c">!10   FORMAT (' ',A\)</span>
+<span class="w">      </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END IF</span>
+<span class="w">   </span><span class="c">!10   FORMAT (' ',A,$)</span>
+<span class="w">   </span><span class="k">READ</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">,</span><span class="w"> </span><span class="k">END</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="n">Cline</span>
+<span class="w">   </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">CALL </span><span class="n">chrlnb</span><span class="p">(</span><span class="n">Cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">nmax</span><span class="p">),</span><span class="w"> </span><span class="n">Nline</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">lbatch</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nline</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nline</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Npromp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         WRITE</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">Cpromp</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">Npromp</span><span class="p">),</span><span class="w"> </span><span class="n">Cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="k">         WRITE</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">Cline</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="p">)</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   RETURN</span>
+<span class="k">   </span><span class="mi">100</span><span class="w"> </span><span class="n">Nline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">   </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     IF (LFIRST) THEN</span>
+<span class="w">   </span><span class="c">!     CBS=CHAR(8)//CHAR(32)//CHAR(8)</span>
+<span class="w">   </span><span class="c">!     CCR=CHAR(13)</span>
+<span class="w">   </span><span class="c">!     CESC=CHAR(27)</span>
+<span class="w">   </span><span class="c">!     CLF = CHAR (10)</span>
+<span class="w">   </span><span class="c">!     CEXCL = CHAR (33) // CCR</span>
+<span class="w">   </span><span class="c">!     CCX=CHAR(24)</span>
+<span class="w">   </span><span class="c">!     CCS = CHAR ( 19 )</span>
+<span class="w">   </span><span class="c">!     CDLINE = CHAR(21)</span>
+<span class="w">   </span><span class="c">!     LDLINE = .FALSE.</span>
+
+<span class="w">   </span><span class="c">!     GET REGISTER INFO</span>
+<span class="w">   </span><span class="c">!     CALL TRMTYP(IUNIT,CTYPE)</span>
+<span class="w">   </span><span class="c">!     IF(CTYPE.EQ.'CRT') THEN</span>
+<span class="w">   </span><span class="c">!     LCRT=.TRUE.</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     LCRT=.FALSE.</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     IF(CTYPE.EQ.'ASY') THEN</span>
+<span class="w">   </span><span class="c">!     LASYNC=.TRUE.</span>
+<span class="w">   </span><span class="c">!     CALL STTY ( IUNIT, 'SET', 'ICRNL', 'ON', ISTAT)</span>
+<span class="w">   </span><span class="c">!     CDLINE = CNU//CNU//CNU//CNU</span>
+<span class="w">   </span><span class="c">!     CALL STTY ( IUNIT, 'GET', 'DLINE', CDLINE, ISTAT)</span>
+<span class="w">   </span><span class="c">!     LDLINE = .FALSE.</span>
+<span class="w">   </span><span class="c">!     NDLINE = 0</span>
+<span class="w">   </span><span class="c">!     IF ( ICHAR(CDLINE(1:1)) .GT. 0 .AND. ISTAT .EQ. 0 ) THEN</span>
+<span class="w">   </span><span class="c">!     LDLINE = .TRUE.</span>
+<span class="w">   </span><span class="c">!     NDLINE = INDEX ( CDLINE, CNU ) - 1</span>
+<span class="w">   </span><span class="c">!     IF ( NDLINE .LT. 0 ) NDLINE = 4</span>
+<span class="w">   </span><span class="c">!     IF ( NDLINE .EQ. 0 ) LDLINE = .FALSE.</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     WRITE(3,*)LDLINE,ISTAT,NDLINE,CDLINE</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     LASYNC=.FALSE.</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     LFDUPX = .TRUE.</span>
+<span class="w">   </span><span class="c">!     CALL GSTRRG('SDX',CONTNT,NC,ISTAT)</span>
+<span class="w">   </span><span class="c">!     IF (ISTAT.EQ.0) THEN</span>
+<span class="w">   </span><span class="c">!     IF(CONTNT(1:3).EQ.'HAL') LFDUPX = .FALSE.</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     CHECK FOR A 'BATCH' MODE</span>
+<span class="w">   </span><span class="c">!     CALL LFN ( IUNIT, ITYPE)</span>
+<span class="w">   </span><span class="c">!     IF (ITYPE.EQ.-1) THEN</span>
+<span class="w">   </span><span class="c">!     LBATCH = .TRUE.</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     LBATCH = .FALSE.</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     LFIRST=.FALSE.</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">! --- CHECK TO SEE IF #MLD REGISTER IS SET. IF SET, PLACE THE</span>
+<span class="w">   </span><span class="c">! --- CHARACTER DELIMETER INTO CDLIM AND SET LOGICAL FLAG LMLD TRUE.</span>
+
+<span class="w">   </span><span class="c">!     CALL GSTRRG ( 'MLD', CREG, NREG, ISTAT )</span>
+
+<span class="w">   </span><span class="c">!     IF ( ISTAT .EQ. 0 ) THEN</span>
+<span class="w">   </span><span class="c">!        LMLD = .TRUE.</span>
+<span class="w">   </span><span class="c">!        CDLIM(1:1) = CREG(1:1)</span>
+<span class="w">   </span><span class="c">!        WRITE (*,*) '#MLD REGISTER IS SET: CDLIM ===&gt;', CDLIM(1:1)</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!        LMLD = .FALSE.</span>
+<span class="w">   </span><span class="c">!        WRITE (*,*) '#MLD REGISTER IS NOT SET'</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     Check for global time out</span>
+
+<span class="w">   </span><span class="c">!     CALL GNUMRG ('STO', IDUM, ILIMIT, ISTAT)</span>
+<span class="w">   </span><span class="c">!     IF ( ISTAT.EQ.0 .AND. ILIMIT.GT.0 ) THEN</span>
+<span class="w">   </span><span class="c">!     CALL DATIME ( IYR, JDAY, ITENTH )</span>
+<span class="w">   </span><span class="c">!     Assume that a timeout will never be more than 10 hours away</span>
+<span class="w">   </span><span class="c">!     If it is must have crossed over midnight!</span>
+<span class="w">   </span><span class="c">!     IF ( ABS( ILIMIT-ITENTH ) .GT. 360000 ) THEN</span>
+<span class="w">   </span><span class="c">!     IF ( ITENTH .LT. ILIMIT ) THEN</span>
+<span class="w">   </span><span class="c">!     ITENTH = ITENTH + 864000</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     ILIMIT = ILIMIT + 864000</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     Check if past timeout time</span>
+<span class="w">   </span><span class="c">!     IF ( ITENTH .GT. ILIMIT ) THEN</span>
+<span class="w">   </span><span class="c">!     NLINE = -4</span>
+<span class="w">   </span><span class="c">!     RETURN</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     Check for a register indicating a wait time in seconds</span>
+<span class="w">   </span><span class="c">!     CALL GSTRRG ('SIA', CREG, NREG,  ISTAT)</span>
+<span class="w">   </span><span class="c">!     IF (ISTAT.EQ.0 ) THEN</span>
+<span class="w">   </span><span class="c">!     READ(CREG, 27,IOSTAT=IST) NSECS</span>
+<span class="w">   </span><span class="c">!27   FORMAT(BN,I6)</span>
+<span class="w">   </span><span class="c">!     IF ( NSECS .EQ. 0 .OR. IST .NE. 0 ) THEN</span>
+<span class="w">   </span><span class="c">!     NOWAIT = .TRUE.</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     NOWAIT = .FALSE.</span>
+<span class="w">   </span><span class="c">!     MAXWAT = NSECS * 120</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     NOWAIT = .TRUE.</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     IF (LBATCH) THEN</span>
+<span class="w">   </span><span class="c">!     READ ( IUNIT, 140, END=110) CLINE</span>
+<span class="w">   </span><span class="c">!     NLINE=NINDXR(CLINE,' ')</span>
+<span class="w">   </span><span class="c">!     RETURN</span>
+<span class="w">   </span><span class="c">!110  NLINE = -1</span>
+<span class="w">   </span><span class="c">!     CLINE = ' '</span>
+<span class="w">   </span><span class="c">!     RETURN</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     IF (LCRT) THEN</span>
+<span class="w">   </span><span class="c">!     HERE FOR HARRIS CRT INPUT</span>
+<span class="w">   </span><span class="c">!     IF ( NPROMP .GT. 0 ) THEN</span>
+<span class="w">   </span><span class="c">!     WRITE(IUNIT,120)  CPROMP(1:NPROMP)</span>
+<span class="w">   </span><span class="c">!     NP = NPROMP</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     NP = 0</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!120  FORMAT(1X,A,A)</span>
+<span class="w">   </span><span class="c">!     CLINT = ' '</span>
+<span class="w">   </span><span class="c">!     READ ( IUNIT, 140, END=160) CLINE</span>
+<span class="w">   </span><span class="c">!140  FORMAT (A)</span>
+<span class="w">   </span><span class="c">! 160 NLINE = NINDXR ( CLINE, ' ' )</span>
+<span class="w">   </span><span class="c">!     MLINE = NLINE</span>
+<span class="w">   </span><span class="c">!     IF (NLINE.EQ.0) MLINE = 1</span>
+<span class="w">   </span><span class="c">!     WRITE(3,*)' LINE READ =',CLINE,'=',NP,NLINE</span>
+<span class="w">   </span><span class="c">!     IF(NP.EQ.0) THEN</span>
+<span class="w">   </span><span class="c">!     WRITE(IUNIT, 120)    CLINE(1:MLINE)</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     WRITE(IUNIT, 120)CPROMP(1:NP),CLINE(1:MLINE)</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     RETURN</span>
+
+<span class="w">   </span><span class="c">!     ELSE</span>
+
+<span class="w">   </span><span class="c">!     TURN ON HOT READ FOR THIS LINE</span>
+<span class="w">   </span><span class="c">!     CALL CHRIT1(IUNIT,IBUFF,NBUFF)</span>
+
+<span class="w">   </span><span class="c">!180  CONTINUE</span>
+<span class="w">   </span><span class="c">!     CLINE(1:NMAX) = ' '</span>
+<span class="w">   </span><span class="c">!     ISSUE PROMPT</span>
+<span class="w">   </span><span class="c">!     NP = NPROMP</span>
+<span class="w">   </span><span class="c">!     LMOV = .TRUE.</span>
+<span class="w">   </span><span class="c">!     LPMT = .TRUE.</span>
+<span class="w">   </span><span class="c">!     IF ( NP .LT. 0 ) LMOV = .FALSE.</span>
+<span class="w">   </span><span class="c">!     IF ( NP .EQ. -99 .OR. NP .EQ. 0 ) LPMT = .FALSE.</span>
+<span class="w">   </span><span class="c">!     IF ( LMOV ) CALL CHRWT1(CCR//CLF,2)</span>
+<span class="w">   </span><span class="c">!     NP = ABS ( NP )</span>
+<span class="w">   </span><span class="c">!     IF ( LPMT ) CALL CHRWT1(CPROMP,NP)</span>
+
+<span class="w">   </span><span class="c">!     READ IN RESPONSE</span>
+
+<span class="w">   </span><span class="c">!     J=0</span>
+<span class="w">   </span><span class="c">!200  CONTINUE</span>
+
+<span class="w">   </span><span class="c">!     IF (NOWAIT) THEN</span>
+<span class="w">   </span><span class="c">!     CALL CHRRD1(CHRBUF,NCHS)</span>
+<span class="w">   </span><span class="c">!     ELSE</span>
+
+<span class="w">   </span><span class="c">!     Check for a user timing out</span>
+<span class="w">   </span><span class="c">!     INACT = 0</span>
+<span class="w">   </span><span class="c">!     IWAIT = 2</span>
+<span class="w">   </span><span class="c">!     NWAIT = 0</span>
+
+<span class="w">   </span><span class="c">!205  CONTINUE</span>
+<span class="w">   </span><span class="c">!     Read without waiting for a character</span>
+<span class="w">   </span><span class="c">!     CALL CHRRI1 (CHRBUF, NCHS)</span>
+<span class="w">   </span><span class="c">!     If a character was received, jump out of the loop</span>
+<span class="w">   </span><span class="c">!     IF (NCHS.GT.0) GO TO 210</span>
+
+<span class="w">   </span><span class="c">!     Have we exceeded the maximum amount of time to wait?</span>
+<span class="w">   </span><span class="c">!     IF (NWAIT.GE.MAXWAT) THEN</span>
+<span class="w">   </span><span class="c">!     NLINE = -3</span>
+<span class="w">   </span><span class="c">!     CALL CHRFN1</span>
+<span class="w">   </span><span class="c">!     RETURN</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     Wait for the specified amount of time, then bump the counter</span>
+<span class="w">   </span><span class="c">!     CALL WAIT (IWAIT, 0, K)</span>
+<span class="w">   </span><span class="c">!     INACT = INACT + 1</span>
+<span class="w">   </span><span class="c">!     NWAIT = NWAIT + IWAIT</span>
+<span class="w">   </span><span class="c">!     IF (INACT.EQ.4) THEN</span>
+<span class="w">   </span><span class="c">!     IWAIT = 4</span>
+<span class="w">   </span><span class="c">!     ELSE IF (INACT.EQ.30) THEN</span>
+<span class="w">   </span><span class="c">!     IWAIT = 10</span>
+<span class="w">   </span><span class="c">!     ELSE IF (INACT.EQ.80) THEN</span>
+<span class="w">   </span><span class="c">!     IWAIT = 20</span>
+<span class="w">   </span><span class="c">!     ELSE IF (INACT.EQ.160) THEN</span>
+<span class="w">   </span><span class="c">!     IWAIT = 30</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     GO TO 205</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!210  CONTINUE</span>
+<span class="w">   </span><span class="c">!     DO 220 K=1,NCHS</span>
+<span class="w">   </span><span class="c">!     KZ = K</span>
+
+<span class="w">   </span><span class="c">!     STRIP ALL BUT 7 BITS WORTH</span>
+<span class="w">   </span><span class="c">!     I=ICHAR(CHRBUF(K:K)) .AND. '177</span>
+<span class="w">   </span><span class="c">!     CHRBUF(K:K)= CHAR(I)</span>
+
+<span class="w">   </span><span class="c">!     CHECK FOR CONTROL CHAR, BRANCH ON ALPHA-NUMERIC</span>
+
+<span class="w">   </span><span class="c">!     IF ((CHRBUF(K:K).EQ.CCR).OR.(CHRBUF(K:K).EQ.CLF)) THEN</span>
+<span class="w">   </span><span class="c">!     CHECK FOR CARRIAGE RETURN</span>
+<span class="w">   </span><span class="c">!     IF(LFDUPX) THEN</span>
+<span class="w">   </span><span class="c">!     CALL CHRWT1(CCR,1)</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+<span class="w">   </span><span class="c">!     TURN OFF AND RETURN</span>
+<span class="w">   </span><span class="c">!     CALL CHRFN1</span>
+
+<span class="w">   </span><span class="c">! --- IF MULTIPLE LINE DELIMETERS ARE USED, CHECK INPUT STRING FOR</span>
+<span class="w">   </span><span class="c">! --- DELIMETER CHARACTER. IF FOUND, RESET POINTER TO FIRST OCCURRANCE</span>
+<span class="w">   </span><span class="c">! --- OF DELIMETER AND BACKSTORE REST OF CHARACTER STRING.</span>
+
+<span class="w">   </span><span class="c">!     IF ( LMLD ) THEN</span>
+
+<span class="w">   </span><span class="c">!       DO 1002 KK= K, NCHS</span>
+<span class="w">   </span><span class="c">!       IF ( CHRBUF(KK:KK) .EQ. CCR ) CHRBUF(KK:KK) = CDLIM(1:1)</span>
+<span class="w">   </span><span class="c">!       IF ( CHRBUF(KK:KK) .EQ. CLF ) CHRBUF(KK:KK) = CDLIM(1:1)</span>
+<span class="w">   </span><span class="c">!       J = J + 1</span>
+<span class="w">   </span><span class="c">!1002   CLINE(J:J) = CHRBUF(KK:KK)</span>
+
+<span class="w">   </span><span class="c">!      JP = J - 1</span>
+<span class="w">   </span><span class="c">!      KP = J</span>
+<span class="w">   </span><span class="c">!        DO 1001 I=J,1,-1</span>
+<span class="w">   </span><span class="c">!           IF ( CLINE(I:I) .EQ. CDLIM(1:1) ) THEN</span>
+<span class="w">   </span><span class="c">!              CLINE (I:I) = CCR</span>
+<span class="w">   </span><span class="c">!              JP=I-1</span>
+<span class="w">   </span><span class="c">!              KP=I</span>
+<span class="w">   </span><span class="c">!           ENDIF</span>
+<span class="w">   </span><span class="c">!1001    CONTINUE</span>
+
+<span class="w">   </span><span class="c">!       IF ( J .NE. KP ) THEN</span>
+<span class="w">   </span><span class="c">!        CHRBUF(1:) = CLINE(KP+1:J)</span>
+<span class="w">   </span><span class="c">!       ENDIF</span>
+
+<span class="w">   </span><span class="c">!       NCHS = J - KP</span>
+<span class="w">   </span><span class="c">!       J = JP</span>
+<span class="w">   </span><span class="c">!       KZ = 0</span>
+<span class="w">   </span><span class="c">!       CLINE(KP:) = ' '</span>
+
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     IF AN ASYNC PORT, AND MORE CHARACTERS THERE, BACKSTORE THEM</span>
+<span class="w">   </span><span class="c">!     IF ((KZ.LT.NCHS).AND.(LASYNC)) THEN</span>
+<span class="w">   </span><span class="c">!     N = NCHS - KZ</span>
+<span class="w">   </span><span class="c">!     CJBUFF(1:N) = CHRBUF(KZ+1:NCHS)</span>
+<span class="w">   </span><span class="c">!     CALL GIOPLW ( 0, '27, JBUFF, N, ISTAT)</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     NLINE=MIN0(NMAX,J)</span>
+<span class="w">   </span><span class="c">!     IF ( NLINE .LT. 0 ) NLINE = 0</span>
+<span class="w">   </span><span class="c">!     RETURN</span>
+
+<span class="w">   </span><span class="c">!     ELSE IF(CHRBUF(K:K).EQ.CBS(1:1)) THEN</span>
+
+<span class="w">   </span><span class="c">!     BACKSPACE</span>
+<span class="w">   </span><span class="c">!     IF BACKSPACE INTO PROMPT, ISSUE ESCAPE</span>
+<span class="w">   </span><span class="c">!     IF (J.LE.0) THEN</span>
+<span class="w">   </span><span class="c">!     CALL CHRWT1(CEXCL,2)</span>
+<span class="w">   </span><span class="c">!     GO TO 180</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     CALL CHRWT1(CBS,3)</span>
+
+<span class="w">   </span><span class="c">!     CLINE(J:J) = ' '</span>
+<span class="w">   </span><span class="c">!     J=J-1</span>
+
+<span class="w">   </span><span class="c">!     ELSEIF ( LDLINE .AND.  (</span>
+<span class="w">   </span><span class="c">!    *                                (CHRBUF(K:K).EQ.CDLINE(1:1)).OR.</span>
+<span class="w">   </span><span class="c">!    *  (CLINE(J:J).EQ.CDLINE(1:1).AND.CHRBUF(K:K).EQ.CDLINE(2:2)).OR.</span>
+<span class="w">   </span><span class="c">!    *(CLINE(J-1:J).EQ.CDLINE(1:2).AND.CHRBUF(K:K).EQ.CDLINE(3:3)).OR.</span>
+<span class="w">   </span><span class="c">!    *(CLINE(J-2:J).EQ.CDLINE(1:3).AND.CHRBUF(K:K).EQ.CDLINE(4:4))))THEN</span>
+<span class="w">   </span><span class="c">!     DELETE LINE SEQUENCE - CHECK IF COMPLETE</span>
+<span class="w">   </span><span class="c">!     IF ( CHRBUF(K:K).EQ.CDLINE(NDLINE:NDLINE) ) THEN</span>
+<span class="w">   </span><span class="c">!     CALL CHRWT1(CEXCL,2)</span>
+<span class="w">   </span><span class="c">!     GO TO 180</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     J = J + 1</span>
+<span class="w">   </span><span class="c">!     IF (J.GT.NMAX) J=NMAX</span>
+<span class="w">   </span><span class="c">!     CLINE(J:J) = CHRBUF(K:K)</span>
+
+<span class="w">   </span><span class="c">!     ELSE IF(CHRBUF(K:K).EQ.CCX) THEN</span>
+<span class="w">   </span><span class="c">!     SPECIAL INTERRUPT CONTROL X</span>
+
+<span class="w">   </span><span class="c">! ----- If control-S don't echo it, because the terminal will</span>
+<span class="w">   </span><span class="c">! ----- likely be placed in a hold state !!!!!</span>
+<span class="w">   </span><span class="c">!     ELSE IF ( CHRBUF(K:K) .EQ. CCS ) THEN</span>
+<span class="w">   </span><span class="c">! ----- do nothing</span>
+
+<span class="w">   </span><span class="c">!     ELSE</span>
+<span class="w">   </span><span class="c">!     ECHO FOR FULL DUPLEX</span>
+
+<span class="w">   </span><span class="c">!     IF(LFDUPX) THEN</span>
+<span class="w">   </span><span class="c">!     CALL CHRWT1(CHRBUF(K:K),1)</span>
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!     J = J + 1</span>
+<span class="w">   </span><span class="c">!     IF (J.GT.NMAX) J=NMAX</span>
+<span class="w">   </span><span class="c">!     CLINE(J:J) = CHRBUF(K:K)</span>
+
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="w">   </span><span class="c">!220  CONTINUE</span>
+
+<span class="w">   </span><span class="c">!     GO TO 200</span>
+
+<span class="w">   </span><span class="c">!     ENDIF</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">anread</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1034 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>gttmrc &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>gttmrc
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">113 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HSPFEC.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hspfec.f90.html'>HSPFEC.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">gttmrc</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/gttmrc.html#src">gttmrc</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine gttmrc(Tsbkcd, Keynd, Messu, Msgfl, Sclu, Bgrp, Key, Ecount, Svol, Svolno, Sgrpn, Smemn, Smemsb, Ssyst, Sgapst, Mfactr, Tran, Tvol, Tvolno, Topfst, Toplst, Tgrpn, Tmemn, Tmemsb, Tsyst, Agg, Amdst, Gtcod)
+</h2>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tsbkcd"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tsbkcd</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-keynd"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Keynd</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messu"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Messu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-msgfl"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Msgfl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sclu"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sclu</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bgrp"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Bgrp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-key"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Key</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ecount"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ecount</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-svol"></span>
+              character(len=6),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Svol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-svolno"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Svolno</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sgrpn"></span>
+              character(len=6),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sgrpn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-smemn"></span>
+              character(len=6),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Smemn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-smemsb"></span>
+              integer,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(2)
+            </td>
+            <td>::</td>
+            <td><strong>Smemsb</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ssyst"></span>
+              character(len=4),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ssyst</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sgapst"></span>
+              character(len=4),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sgapst</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mfactr"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Mfactr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tran"></span>
+              character(len=4),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tran</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tvol"></span>
+              character(len=6),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tvol</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tvolno"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tvolno</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-topfst"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Topfst</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-toplst"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Toplst</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tgrpn"></span>
+              character(len=6),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tgrpn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tmemn"></span>
+              character(len=6),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tmemn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tmemsb"></span>
+              integer,
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              DIMENSION(2)
+            </td>
+            <td>::</td>
+            <td><strong>Tmemsb</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tsyst"></span>
+              character(len=4),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tsyst</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-agg"></span>
+              character(len=4),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Agg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-amdst"></span>
+              character(len=4),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Amdst</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-gtcod"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Gtcod</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~gttmrc~~CallsGraph Pages: 1 -->
+<svg id="procgttmrcCallsGraph" width="152pt" height="284pt"
+ viewBox="0.00 0.00 152.00 284.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~gttmrc~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 279.52)">
+<title>proc~~gttmrc~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-279.52 148,-279.52 148,4 -4,4"/>
+<!-- proc~gttmrc -->
+<g id="proc~~gttmrc~~CallsGraph_node1" class="node">
+<title>proc~gttmrc</title>
+<polygon fill="none" stroke="black" points="54,-149.52 0,-149.52 0,-126 54,-126 54,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50">gttmrc</text>
+</g>
+<!-- 2 -->
+<g id="proc~~gttmrc~~CallsGraph_node2" class="node">
+<title>2</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">2</text>
+</g>
+<!-- proc~gttmrc&#45;&gt;2 -->
+<g id="proc~~gttmrc~~CallsGraph_edge1" class="edge">
+<title>proc~gttmrc&#45;&gt;2</title>
+<path fill="none" stroke="#000000" d="M33.44,-150C42.97,-170.58 64.12,-212.8 90,-242.76 90.34,-243.16 90.69,-243.55 91.05,-243.94"/>
+<polygon fill="#000000" stroke="#000000" points="88.48,-246.33 98.15,-250.67 93.3,-241.25 88.48,-246.33"/>
+</g>
+<!-- 3 -->
+<g id="proc~~gttmrc~~CallsGraph_node3" class="node">
+<title>3</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">3</text>
+</g>
+<!-- proc~gttmrc&#45;&gt;3 -->
+<g id="proc~~gttmrc~~CallsGraph_edge2" class="edge">
+<title>proc~gttmrc&#45;&gt;3</title>
+<path fill="none" stroke="#000000" d="M39.04,-149.77C51.15,-162.76 71.35,-183.86 90,-200.76 90.61,-201.32 91.24,-201.87 91.87,-202.43"/>
+<polygon fill="#000000" stroke="#000000" points="89.31,-204.85 99.2,-208.63 93.82,-199.5 89.31,-204.85"/>
+</g>
+<!-- getuci -->
+<g id="proc~~gttmrc~~CallsGraph_node4" class="node">
+<title>getuci</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">getuci</text>
+</g>
+<!-- proc~gttmrc&#45;&gt;getuci -->
+<g id="proc~~gttmrc~~CallsGraph_edge3" class="edge">
+<title>proc~gttmrc&#45;&gt;getuci</title>
+<path fill="none" stroke="#000000" d="M53.45,-149.91C61.84,-153.91 71.34,-158.44 80.35,-162.74"/>
+<polygon fill="#000000" stroke="#000000" points="78.71,-165.84 89.24,-166.99 81.72,-159.52 78.71,-165.84"/>
+</g>
+<!-- omsg -->
+<g id="proc~~gttmrc~~CallsGraph_node5" class="node">
+<title>omsg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsg</text>
+</g>
+<!-- proc~gttmrc&#45;&gt;omsg -->
+<g id="proc~~gttmrc~~CallsGraph_edge4" class="edge">
+<title>proc~gttmrc&#45;&gt;omsg</title>
+<path fill="none" stroke="#000000" d="M54.4,-137.76C61.89,-137.76 70.18,-137.76 78.2,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-141.26 88.1,-137.76 78.1,-134.26 78.1,-141.26"/>
+</g>
+<!-- omstc -->
+<g id="proc~~gttmrc~~CallsGraph_node6" class="node">
+<title>omstc</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstc</text>
+</g>
+<!-- proc~gttmrc&#45;&gt;omstc -->
+<g id="proc~~gttmrc~~CallsGraph_edge5" class="edge">
+<title>proc~gttmrc&#45;&gt;omstc</title>
+<path fill="none" stroke="#000000" d="M53.45,-125.61C61.84,-121.61 71.34,-117.08 80.35,-112.78"/>
+<polygon fill="#000000" stroke="#000000" points="81.72,-116 89.24,-108.53 78.71,-109.68 81.72,-116"/>
+</g>
+<!-- rdmfac -->
+<g id="proc~~gttmrc~~CallsGraph_node7" class="node">
+<title>rdmfac</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">rdmfac</text>
+</g>
+<!-- proc~gttmrc&#45;&gt;rdmfac -->
+<g id="proc~~gttmrc~~CallsGraph_edge6" class="edge">
+<title>proc~gttmrc&#45;&gt;rdmfac</title>
+<path fill="none" stroke="#000000" d="M39.04,-125.75C51.15,-112.76 71.35,-91.66 90,-74.76 90.61,-74.2 91.24,-73.65 91.87,-73.09"/>
+<polygon fill="#000000" stroke="#000000" points="93.82,-76.02 99.2,-66.89 89.31,-70.67 93.82,-76.02"/>
+</g>
+<!-- tagval -->
+<g id="proc~~gttmrc~~CallsGraph_node8" class="node">
+<title>tagval</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">tagval</text>
+</g>
+<!-- proc~gttmrc&#45;&gt;tagval -->
+<g id="proc~~gttmrc~~CallsGraph_edge7" class="edge">
+<title>proc~gttmrc&#45;&gt;tagval</title>
+<path fill="none" stroke="#000000" d="M33.44,-125.52C42.97,-104.94 64.12,-62.72 90,-32.76 90.34,-32.36 90.69,-31.97 91.05,-31.58"/>
+<polygon fill="#000000" stroke="#000000" points="93.3,-34.27 98.15,-24.85 88.48,-29.19 93.3,-34.27"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">gttmrc</span><span class="p">(</span><span class="n">Tsbkcd</span><span class="p">,</span><span class="w"> </span><span class="n">Keynd</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Svol</span><span class="p">,</span><span class="w"> </span><span class="n">Svolno</span><span class="p">,</span><span class="w"> </span><span class="n">Sgrpn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Smemn</span><span class="p">,</span><span class="w"> </span><span class="n">Smemsb</span><span class="p">,</span><span class="w"> </span><span class="n">Ssyst</span><span class="p">,</span><span class="w"> </span><span class="n">Sgapst</span><span class="p">,</span><span class="w"> </span><span class="n">Mfactr</span><span class="p">,</span><span class="w"> </span><span class="n">Tran</span><span class="p">,</span><span class="w"> </span><span class="n">Tvol</span><span class="p">,</span><span class="w"> </span><span class="n">Tvolno</span><span class="p">,</span><span class="w"> </span><span class="n">Topfst</span><span class="p">,</span><span class="w"> </span><span class="n">Toplst</span><span class="p">,</span><span class="w"> </span><span class="n">Tgrpn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Tmemn</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemsb</span><span class="p">,</span><span class="w"> </span><span class="n">Tsyst</span><span class="p">,</span><span class="w"> </span><span class="n">Agg</span><span class="p">,</span><span class="w"> </span><span class="n">Amdst</span><span class="p">,</span><span class="w"> </span><span class="n">Gtcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Get an entry from time series blocks data structure.</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tsbkcd</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Keynd</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Messu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Msgfl</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sclu</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Bgrp</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Key</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ecount</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Svol</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Svolno</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sgrpn</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Smemn</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Smemsb</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ssyst</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sgapst</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Mfactr</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tran</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tvol</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tvolno</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Topfst</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Toplst</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tgrpn</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tmemn</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tmemsb</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tsyst</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Agg</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Amdst</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Gtcod</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     TSBKCD - time-series type code,</span>
+<span class="w">   </span><span class="c">!              1 - Ext Sources</span>
+<span class="w">   </span><span class="c">!              2 - Network</span>
+<span class="w">   </span><span class="c">!              3 - Ext Targets</span>
+<span class="w">   </span><span class="c">!              4 - Schematic</span>
+<span class="w">   </span><span class="c">!     KEYND  - UCI key of last line in time-series block</span>
+<span class="w">   </span><span class="c">!     MESSU  - ftn unit no. to be used for printout of messages</span>
+<span class="w">   </span><span class="c">!     MSGFL  - fortran unit number of message file</span>
+<span class="w">   </span><span class="c">!     SCLU   -</span>
+<span class="w">   </span><span class="c">!     BGRP   -</span>
+<span class="w">   </span><span class="c">!     KEY    - UCI key of current line in time-series block</span>
+<span class="w">   </span><span class="c">!     ECOUNT -</span>
+<span class="w">   </span><span class="c">!     SVOL   - source volume</span>
+<span class="w">   </span><span class="c">!     SVOLNO - source volume number</span>
+<span class="w">   </span><span class="c">!     SGRPN  -</span>
+<span class="w">   </span><span class="c">!     SMEMN  -</span>
+<span class="w">   </span><span class="c">!     SMEMSB - ???</span>
+<span class="w">   </span><span class="c">!     SSYST  - ???</span>
+<span class="w">   </span><span class="c">!     SGAPST - ???</span>
+<span class="w">   </span><span class="c">!     MFACTR - ???</span>
+<span class="w">   </span><span class="c">!     TRAN   - ???</span>
+<span class="w">   </span><span class="c">!     TVOL   - ???</span>
+<span class="w">   </span><span class="c">!     TVOLNO - ???</span>
+<span class="w">   </span><span class="c">!     TOPFST - ???</span>
+<span class="w">   </span><span class="c">!     TOPLST - ???</span>
+<span class="w">   </span><span class="c">!     TGRPN  - ???</span>
+<span class="w">   </span><span class="c">!     TMEMN  - ???</span>
+<span class="w">   </span><span class="c">!     TMEMSB - ???</span>
+<span class="w">   </span><span class="c">!     TSYST  - ???</span>
+<span class="w">   </span><span class="c">!     AGG    - ???</span>
+<span class="w">   </span><span class="c">!     AMDST  - ???</span>
+<span class="w">   </span><span class="c">!     GTCOD  - ???</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cmfact</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">csmsub</span><span class="p">,</span><span class="w"> </span><span class="n">ctmsub</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ucibf</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ucibf1</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+<span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chrdig</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">getuci</span><span class="p">,</span><span class="w"> </span><span class="n">omsg</span><span class="p">,</span><span class="w"> </span><span class="n">omstc</span><span class="p">,</span><span class="w"> </span><span class="n">rdmfac</span><span class="p">,</span><span class="w"> </span><span class="n">tagval</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">i0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">i80</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span>
+
+<span class="w">   </span><span class="n">tclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">202</span>
+
+<span class="w">   </span><span class="k">CALL </span><span class="n">getuci</span><span class="p">(</span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Key</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Keynd</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       at end of block</span>
+<span class="w">      </span><span class="n">Gtcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="c">!       not done yet</span>
+<span class="w">   </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Tsbkcd</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!         external sources</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="n">Svol</span><span class="p">,</span><span class="w"> </span><span class="n">Svolno</span><span class="p">,</span><span class="w"> </span><span class="n">Smemn</span><span class="p">,</span><span class="w"> </span><span class="n">csmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">Ssyst</span><span class="p">,</span><span class="w"> </span><span class="n">Sgapst</span><span class="p">,</span><span class="w"> </span><span class="n">cmfact</span><span class="p">,</span><span class="w"> </span><span class="n">Tran</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">Tvol</span><span class="p">,</span><span class="w"> </span><span class="n">Topfst</span><span class="p">,</span><span class="w"> </span><span class="n">Toplst</span><span class="p">,</span><span class="w"> </span><span class="n">Tgrpn</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemn</span><span class="p">,</span><span class="w"> </span><span class="n">ctmsub</span>
+
+<span class="w">      </span><span class="c">!     + + + INPUT FORMATS + + +</span>
+<span class="w">      </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">A4</span><span class="p">,</span><span class="w"> </span><span class="n">a10</span><span class="p">,</span><span class="w"> </span><span class="n">a4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="n">A2</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">      </span><span class="c">!           error - cannot read ext sources line</span>
+<span class="w">      </span><span class="mi">50</span><span class="w"> </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">      </span><span class="mi">100</span><span class="w"> </span><span class="k">CALL </span><span class="n">rdmfac</span><span class="p">(</span><span class="n">cmfact</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Mfactr</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">csmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">ctmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">ctmsub</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Svol</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"WDM"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!           do extra processing for wdm files</span>
+<span class="w">         </span><span class="c">!             quality flag defaults to 31</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ucibf</span><span class="p">(</span><span class="mi">18</span><span class="p">:</span><span class="mi">19</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"  "</span><span class="p">)</span><span class="w"> </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">31</span>
+<span class="w">         </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chrdig</span><span class="p">(</span><span class="n">Svol</span><span class="p">(</span><span class="mi">4</span><span class="p">:</span><span class="mi">4</span><span class="p">))</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             blank or invalid</span>
+<span class="w">            </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">Svol</span><span class="p">(</span><span class="mi">4</span><span class="p">:</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      ELSE</span>
+<span class="w">         </span><span class="c">!           dummy second subscript for non-wdm</span>
+<span class="w">         </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">999</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      </span><span class="n">Gtcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Tsbkcd</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!         network</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span><span class="w"> </span><span class="n">Svol</span><span class="p">,</span><span class="w"> </span><span class="n">Svolno</span><span class="p">,</span><span class="w"> </span><span class="n">Sgrpn</span><span class="p">,</span><span class="w"> </span><span class="n">Smemn</span><span class="p">,</span><span class="w"> </span><span class="n">csmsub</span><span class="p">,</span><span class="w"> </span><span class="n">cmfact</span><span class="p">,</span><span class="w"> </span><span class="n">Tran</span><span class="p">,</span><span class="w"> </span><span class="n">Tvol</span><span class="p">,</span><span class="w"> </span><span class="n">Topfst</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">Toplst</span><span class="p">,</span><span class="w"> </span><span class="n">Tgrpn</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemn</span><span class="p">,</span><span class="w"> </span><span class="n">ctmsub</span>
+<span class="w">      </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="n">A2</span><span class="p">,</span><span class="w"> </span><span class="n">a10</span><span class="p">,</span><span class="w"> </span><span class="n">a4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="n">A2</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">      </span><span class="c">!           error - cannot read network line</span>
+<span class="w">      </span><span class="mi">150</span><span class="w"> </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">22</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">      </span><span class="mi">200</span><span class="w"> </span><span class="k">CALL </span><span class="n">rdmfac</span><span class="p">(</span><span class="n">cmfact</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Mfactr</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">csmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">csmsub</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">ctmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">ctmsub</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">      </span><span class="n">Gtcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Tsbkcd</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!         external targets</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">250</span><span class="p">)</span><span class="w"> </span><span class="n">Svol</span><span class="p">,</span><span class="w"> </span><span class="n">Svolno</span><span class="p">,</span><span class="w"> </span><span class="n">Sgrpn</span><span class="p">,</span><span class="w"> </span><span class="n">Smemn</span><span class="p">,</span><span class="w"> </span><span class="n">csmsub</span><span class="p">,</span><span class="w"> </span><span class="n">cmfact</span><span class="p">,</span><span class="w"> </span><span class="n">Tran</span><span class="p">,</span><span class="w"> </span><span class="n">Tvol</span><span class="p">,</span><span class="w"> </span><span class="n">Tvolno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">Tmemn</span><span class="p">,</span><span class="w"> </span><span class="n">ctmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">Tsyst</span><span class="p">,</span><span class="w"> </span><span class="n">Agg</span><span class="p">,</span><span class="w"> </span><span class="n">Amdst</span>
+<span class="w">      </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="n">A2</span><span class="p">,</span><span class="w"> </span><span class="n">a10</span><span class="p">,</span><span class="w"> </span><span class="n">a4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">a2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">(</span><span class="mi">1</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a4</span><span class="p">))</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">300</span>
+<span class="w">      </span><span class="c">!           error - cannot read ext targets line</span>
+<span class="w">      </span><span class="mi">250</span><span class="w"> </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">23</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">      </span><span class="mi">300</span><span class="w"> </span><span class="k">CALL </span><span class="n">rdmfac</span><span class="p">(</span><span class="n">cmfact</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Mfactr</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">csmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">csmsub</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Smemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">ctmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Tvol</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"WDM"</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!           do extra processing for wdm files</span>
+<span class="w">         </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chrdig</span><span class="p">(</span><span class="n">Tvol</span><span class="p">(</span><span class="mi">4</span><span class="p">:</span><span class="mi">4</span><span class="p">))</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="c">!             blank or invalid</span>
+<span class="w">            </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="n">Tvol</span><span class="p">(</span><span class="mi">4</span><span class="p">:</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">      ELSE</span>
+<span class="w">         </span><span class="c">!           dummy second subscript for non-wdm</span>
+<span class="w">         </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">999</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">      </span><span class="n">Gtcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">   </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Tsbkcd</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!         schematic</span>
+<span class="w">      </span><span class="k">READ</span><span class="p">(</span><span class="n">ucibf</span><span class="p">,</span><span class="w"> </span><span class="mi">99004</span><span class="p">,</span><span class="w"> </span><span class="n">ERR</span><span class="o">=</span><span class="mi">350</span><span class="p">)</span><span class="w"> </span><span class="n">Svol</span><span class="p">,</span><span class="w"> </span><span class="n">Svolno</span><span class="p">,</span><span class="w"> </span><span class="n">cmfact</span><span class="p">,</span><span class="w"> </span><span class="n">Tvol</span><span class="p">,</span><span class="w"> </span><span class="n">Tvolno</span><span class="p">,</span><span class="w"> </span><span class="n">Topfst</span><span class="p">,</span><span class="w"> </span><span class="n">ctmsub</span>
+<span class="w">      </span><span class="mi">99004</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a10</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a6</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">A2</span><span class="p">)</span>
+<span class="w">      </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">400</span>
+<span class="w">      </span><span class="c">!           error - cannot read ext sources line</span>
+<span class="w">      </span><span class="mi">350</span><span class="w"> </span><span class="k">CALL </span><span class="n">omstc</span><span class="p">(</span><span class="n">i80</span><span class="p">,</span><span class="w"> </span><span class="n">ucibf1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">)</span>
+<span class="w">      </span><span class="mi">400</span><span class="w"> </span><span class="k">CALL </span><span class="n">rdmfac</span><span class="p">(</span><span class="n">cmfact</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">tclu</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Mfactr</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">ctmsub</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">tagval</span><span class="p">(</span><span class="n">ctmsub</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">i0</span><span class="p">,</span><span class="w"> </span><span class="n">Messu</span><span class="p">,</span><span class="w"> </span><span class="n">Msgfl</span><span class="p">,</span><span class="w"> </span><span class="n">Sclu</span><span class="p">,</span><span class="w"> </span><span class="n">Bgrp</span><span class="p">,</span><span class="w"> </span><span class="n">Ecount</span><span class="p">,</span><span class="w"> </span><span class="n">Tmemsb</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">      </span><span class="n">Gtcod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">gttmrc</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

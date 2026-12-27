@@ -1,0 +1,814 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>zfsize &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>zfsize
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">93 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ZFSIZE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/zfsize.f90.html'>ZFSIZE.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">zfsize</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/zfsize.html#src">zfsize</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine zfsize(Ifltab)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hec_zdsscz_state.html'>hec_zdsscz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssmz_state.html'>hec_zdssmz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssiz_state.html'>hec_zdssiz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssnz_state.html'>hec_zdssnz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdsskz_state.html'>hec_zdsskz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdsslz_state.html'>hec_zdsslz_state</a></li>
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zfsize~~UsesGraph Pages: 1 -->
+<svg id="proczfsizeUsesGraph" width="330pt" height="265pt"
+ viewBox="0.00 0.00 330.00 265.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zfsize~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 260.6)">
+<title>proc~~zfsize~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-260.6 326.29,-260.6 326.29,4 -4,4"/>
+<!-- proc~zfsize -->
+<g id="proc~~zfsize~~UsesGraph_node1" class="node">
+<title>proc~zfsize</title>
+<polygon fill="none" stroke="black" points="322.29,-147.52 268.29,-147.52 268.29,-124 322.29,-124 322.29,-147.52"/>
+<text xml:space="preserve" text-anchor="middle" x="295.29" y="-131.78" font-family="Helvetica,sans-Serif" font-size="10.50">zfsize</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~zfsize~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~zfsize~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="91.02,-249.52 5.25,-249.52 5.25,-226 91.02,-226 91.02,-249.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-233.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;iso_fortran_env -->
+<g id="proc~~zfsize~~UsesGraph_edge1" class="edge">
+<title>proc~zfsize&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M291.24,-147.8C284.79,-170.46 267.36,-218.94 232.29,-238.76 192.99,-260.98 140.94,-258.24 102.38,-251.4"/>
+<polygon fill="#000000" stroke="#000000" points="103.34,-248.02 92.86,-249.56 102.01,-254.89 103.34,-248.02"/>
+</g>
+<!-- module~hec_zdsscz_state -->
+<g id="proc~~zfsize~~UsesGraph_node3" class="node">
+<title>module~hec_zdsscz_state</title>
+<g id="a_proc~~zfsize~~UsesGraph_node3"><a xlink:href="../module/hec_zdsscz_state.html" xlink:title="hec_zdsscz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="230.41,-229.52 134.14,-229.52 134.14,-206 230.41,-206 230.41,-229.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-213.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdsscz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdsscz_state -->
+<g id="proc~~zfsize~~UsesGraph_edge2" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdsscz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M284.41,-147.9C272.99,-161.29 253.1,-182.79 232.29,-196.76 230.45,-198 228.52,-199.19 226.53,-200.33"/>
+<polygon fill="#000000" stroke="#000000" points="224.95,-197.21 217.67,-204.92 228.16,-203.43 224.95,-197.21"/>
+</g>
+<!-- module~hec_zdssiz_state -->
+<g id="proc~~zfsize~~UsesGraph_node4" class="node">
+<title>module~hec_zdssiz_state</title>
+<g id="a_proc~~zfsize~~UsesGraph_node4"><a xlink:href="../module/hec_zdssiz_state.html" xlink:title="hec_zdssiz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="228.91,-187.52 135.64,-187.52 135.64,-164 228.91,-164 228.91,-187.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-171.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssiz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdssiz_state -->
+<g id="proc~~zfsize~~UsesGraph_edge3" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.98,-145.24C255.94,-149.58 241.34,-154.84 227.67,-159.76"/>
+<polygon fill="#000000" stroke="#000000" points="226.63,-156.42 218.4,-163.1 229,-163.01 226.63,-156.42"/>
+</g>
+<!-- module~hec_zdsskz_state -->
+<g id="proc~~zfsize~~UsesGraph_node5" class="node">
+<title>module~hec_zdsskz_state</title>
+<g id="a_proc~~zfsize~~UsesGraph_node5"><a xlink:href="../module/hec_zdsskz_state.html" xlink:title="hec_zdsskz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="96.27,-167.52 0,-167.52 0,-144 96.27,-144 96.27,-167.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-151.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdsskz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zfsize~~UsesGraph_edge4" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M268.05,-137.9C230.04,-141 158.64,-146.83 107.72,-150.98"/>
+<polygon fill="#000000" stroke="#000000" points="107.73,-147.47 98.05,-151.77 108.3,-154.44 107.73,-147.47"/>
+</g>
+<!-- module~hec_zdsslz_state -->
+<g id="proc~~zfsize~~UsesGraph_node6" class="node">
+<title>module~hec_zdsslz_state</title>
+<g id="a_proc~~zfsize~~UsesGraph_node6"><a xlink:href="../module/hec_zdsslz_state.html" xlink:title="hec_zdsslz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="228.91,-107.52 135.64,-107.52 135.64,-84 228.91,-84 228.91,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdsslz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdsslz_state -->
+<g id="proc~~zfsize~~UsesGraph_edge5" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdsslz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.98,-126.28C255.94,-121.94 241.34,-116.68 227.67,-111.76"/>
+<polygon fill="#000000" stroke="#000000" points="229,-108.51 218.4,-108.42 226.63,-115.1 229,-108.51"/>
+</g>
+<!-- module~hec_zdssmz_state -->
+<g id="proc~~zfsize~~UsesGraph_node7" class="node">
+<title>module~hec_zdssmz_state</title>
+<g id="a_proc~~zfsize~~UsesGraph_node7"><a xlink:href="../module/hec_zdssmz_state.html" xlink:title="hec_zdssmz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="232.29,-65.52 132.27,-65.52 132.27,-42 232.29,-42 232.29,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssmz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdssmz_state -->
+<g id="proc~~zfsize~~UsesGraph_edge6" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdssmz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M284.41,-123.62C272.99,-110.23 253.1,-88.73 232.29,-74.76 230.45,-73.52 228.52,-72.33 226.53,-71.19"/>
+<polygon fill="#000000" stroke="#000000" points="228.16,-68.09 217.67,-66.6 224.95,-74.31 228.16,-68.09"/>
+</g>
+<!-- module~hec_zdssnz_state -->
+<g id="proc~~zfsize~~UsesGraph_node8" class="node">
+<title>module~hec_zdssnz_state</title>
+<g id="a_proc~~zfsize~~UsesGraph_node8"><a xlink:href="../module/hec_zdssnz_state.html" xlink:title="hec_zdssnz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="230.79,-23.52 133.77,-23.52 133.77,0 230.79,0 230.79,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssnz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zfsize&#45;&gt;module~hec_zdssnz_state -->
+<g id="proc~~zfsize~~UsesGraph_edge7" class="edge">
+<title>proc~zfsize&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M289.88,-123.61C281.65,-102.47 262.03,-58.68 232.29,-32.76 231.19,-31.8 230.04,-30.88 228.85,-30"/>
+<polygon fill="#000000" stroke="#000000" points="230.75,-27.06 220.41,-24.75 227.05,-33 230.75,-27.06"/>
+</g>
+<!-- module~hec_zdssiz_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~zfsize~~UsesGraph_edge8" class="edge">
+<title>module~hec_zdssiz_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M152.14,-187.94C145.58,-190.77 138.66,-193.82 132.27,-196.76 115.88,-204.31 97.9,-213.11 82.86,-220.62"/>
+<polygon fill="#000000" stroke="#000000" points="81.7,-217.28 74.34,-224.9 84.84,-223.54 81.7,-217.28"/>
+</g>
+<!-- module~hec_zdssiz_state&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zfsize~~UsesGraph_edge9" class="edge">
+<title>module~hec_zdssiz_state&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M135.43,-168.82C126.53,-167.47 117.08,-166.04 107.83,-164.64"/>
+<polygon fill="#000000" stroke="#000000" points="108.6,-161.22 98.19,-163.18 107.56,-168.14 108.6,-161.22"/>
+</g>
+<!-- module~hec_word_state -->
+<g id="proc~~zfsize~~UsesGraph_node9" class="node">
+<title>module~hec_word_state</title>
+<g id="a_proc~~zfsize~~UsesGraph_node9"><a xlink:href="../module/hec_word_state.html" xlink:title="hec_word_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="91.77,-23.52 4.5,-23.52 4.5,0 91.77,0 91.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_word_state</text>
+</a>
+</g>
+</g>
+<!-- module~hec_zdssnz_state&#45;&gt;module~hec_word_state -->
+<g id="proc~~zfsize~~UsesGraph_edge10" class="edge">
+<title>module~hec_zdssnz_state&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M133.57,-11.76C123.8,-11.76 113.44,-11.76 103.45,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="103.46,-8.26 93.46,-11.76 103.46,-15.26 103.46,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ifltab~21"></span>
+              integer(kind=INT32),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              DIMENSION(*)
+            </td>
+            <td>::</td>
+            <td><strong>Ifltab</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zfsize~~CallsGraph Pages: 1 -->
+<svg id="proczfsizeCallsGraph" width="152pt" height="32pt"
+ viewBox="0.00 0.00 152.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zfsize~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>proc~~zfsize~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 148,-27.52 148,4 -4,4"/>
+<!-- proc~zfsize -->
+<g id="proc~~zfsize~~CallsGraph_node1" class="node">
+<title>proc~zfsize</title>
+<polygon fill="none" stroke="black" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">zfsize</text>
+</g>
+<!-- upcase -->
+<g id="proc~~zfsize~~CallsGraph_node2" class="node">
+<title>upcase</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">upcase</text>
+</g>
+<!-- proc~zfsize&#45;&gt;upcase -->
+<g id="proc~~zfsize~~CallsGraph_edge1" class="edge">
+<title>proc~zfsize&#45;&gt;upcase</title>
+<path fill="none" stroke="#000000" d="M54.4,-11.76C61.89,-11.76 70.18,-11.76 78.2,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-15.26 88.1,-11.76 78.1,-8.26 78.1,-15.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">zfsize</span><span class="p">(</span><span class="n">Ifltab</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">INT32</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsskz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">khsize</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">khash</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ktable</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbnblk</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbnsiz</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssmz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">munit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mlevel</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsslz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">lszset</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lstabl</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssnz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">nsize</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssiz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">ihsize</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsscz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">csize</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Dummy argument declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">),</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ifltab</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Local variable declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="k">SAVE</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ibsize</span><span class="p">,</span><span class="w"> </span><span class="n">irange</span><span class="p">,</span><span class="w"> </span><span class="n">jhashs</span><span class="p">,</span><span class="w"> </span><span class="n">nbinbk</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">upcase</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! End of declarations</span>
+<span class="w">   </span><span class="c">!</span>
+
+<span class="w">   </span><span class="c">!     This subroutine sets the file size parameters based</span>
+<span class="w">   </span><span class="c">!     on a ZSET call with the parameter 'SIZE', or uses</span>
+<span class="w">   </span><span class="c">!     a default file size.</span>
+
+<span class="w">   </span><span class="c">!     The parameters set include:</span>
+<span class="w">   </span><span class="c">!        The Hash size (number of hashes possible)</span>
+<span class="w">   </span><span class="c">!        The Bin size (how large a pathname bin is)</span>
+<span class="w">   </span><span class="c">!        The number of bins per block (how many pathname</span>
+<span class="w">   </span><span class="c">!        bins are grouped together)</span>
+<span class="w">   </span><span class="c">!        The structure type:</span>
+<span class="w">   </span><span class="c">!              Type 1:  With hash table for dynamic data bases</span>
+<span class="w">   </span><span class="c">!              Type 2:  No hash table (hash directly to bins) for</span>
+<span class="w">   </span><span class="c">!                       somewhat stable data bases</span>
+
+<span class="w">   </span><span class="c">!   Size        Hash   Bin  N Bins  Target    Target         Default</span>
+<span class="w">   </span><span class="c">!   Name        Size  Size  Block   Number    Range           Range</span>
+<span class="w">   </span><span class="c">!   ----        ----  ----  -----   ------    -----           -----</span>
+<span class="w">   </span><span class="c">!   Tiny           8    56    4       20       1-50            1-20</span>
+<span class="w">   </span><span class="c">!   Extra Small   32    56    4       50       1-200          21-99</span>
+<span class="w">   </span><span class="c">!   Small        128   112    8      200     100-1,000       100-499</span>
+<span class="w">   </span><span class="c">!   Medimum      512   112   16    1,000     200-5,000       500-1,999</span>
+<span class="w">   </span><span class="c">!   Large       1024   112   32    4,000   1,000-10,000    2,000-7,999</span>
+<span class="w">   </span><span class="c">!   Extra Large 2048   112   32   10,000   2,000-20,000    8,000-14,999</span>
+<span class="w">   </span><span class="c">!   Huge        4096   112   32   20,000   5,000-50,000   15,000-29,999</span>
+<span class="w">   </span><span class="c">!   Extra Huge  8192   112   32   50,000     &gt;20,000         &gt;30,000</span>
+
+<span class="w">   </span><span class="c">!     In the preceding table, the target number and target range are</span>
+<span class="w">   </span><span class="c">!     the optimal number of records in the file, while the default</span>
+<span class="w">   </span><span class="c">!     range is the size selected when a number of pathnames is</span>
+<span class="w">   </span><span class="c">!     passed in a ZSET 'SIZE' call.</span>
+
+<span class="w">   </span><span class="c">!     Written by Bill Charley at HEC, 1988.</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSKZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSMZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSLZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSNZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSIZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSCZ</span>
+
+<span class="w">   </span><span class="c">!     Set file size parameters</span>
+
+<span class="w">   </span><span class="c">!     INTEGER*6 IFLTAB(*)</span>
+
+<span class="w">   </span><span class="c">!     INTEGER IFLTAB(*)</span>
+
+<span class="w">   </span><span class="c">!     Note:  If IBSIZE is increased, change the dimension of IPNBIN</span>
+<span class="w">   </span><span class="c">!     in the common ZDSSIZ also.</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(1), IBSIZE(1), NBINBK(1), IRANGE(1)</span>
+<span class="w">   </span><span class="c">!    * /           8,        56,         4,        1/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(2), IBSIZE(2), NBINBK(2), IRANGE(2)</span>
+<span class="w">   </span><span class="c">!    * /          32,        56,         4,       21/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(3), IBSIZE(3), NBINBK(3), IRANGE(3)</span>
+<span class="w">   </span><span class="c">!    * /         128,       112,         8,      100/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(4), IBSIZE(4), NBINBK(4), IRANGE(4)</span>
+<span class="w">   </span><span class="c">!    * /         512,       112,        16,      500/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(5), IBSIZE(5), NBINBK(5), IRANGE(5)</span>
+<span class="w">   </span><span class="c">!    * /        1024,       112,        32,     2000/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(6), IBSIZE(6), NBINBK(6), IRANGE(6)</span>
+<span class="w">   </span><span class="c">!    * /        2048,       112,        32,     8000/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(7), IBSIZE(7), NBINBK(7), IRANGE(7)</span>
+<span class="w">   </span><span class="c">!    * /        4096,       112,        32,    15000/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(8), IBSIZE(8), NBINBK(8), IRANGE(8)</span>
+<span class="w">   </span><span class="c">!    * /        8192,       112,        32,    30000/</span>
+
+<span class="w">   </span><span class="k">DATA </span><span class="n">jhashs</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">ibsize</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">nbinbk</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">63</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">jhashs</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">ibsize</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">nbinbk</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">63</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">21</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">jhashs</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">ibsize</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">nbinbk</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">/</span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">jhashs</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">ibsize</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">nbinbk</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">/</span><span class="mi">512</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">jhashs</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">ibsize</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">nbinbk</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">/</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">jhashs</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">ibsize</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">nbinbk</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">/</span><span class="mi">2048</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">8000</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">jhashs</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="n">ibsize</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="n">nbinbk</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="o">/</span><span class="mi">4096</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">15000</span><span class="o">/</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">jhashs</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">ibsize</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">nbinbk</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="o">/</span><span class="mi">8192</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">30000</span><span class="o">/</span>
+
+<span class="w">   </span><span class="c">!     DATA JHASHS(1), IBSIZE(1), NBINBK(1), IRANGE(1)</span>
+<span class="w">   </span><span class="c">!    * /           8,        64,         4,        1/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(2), IBSIZE(2), NBINBK(2), IRANGE(2)</span>
+<span class="w">   </span><span class="c">!    * /          32,        64,         4,       21/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(3), IBSIZE(3), NBINBK(3), IRANGE(3)</span>
+<span class="w">   </span><span class="c">!    * /         128,       128,         8,      100/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(4), IBSIZE(4), NBINBK(4), IRANGE(4)</span>
+<span class="w">   </span><span class="c">!    * /         512,       128,        16,      500/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(5), IBSIZE(5), NBINBK(5), IRANGE(5)</span>
+<span class="w">   </span><span class="c">!    * /        1024,       128,        32,     2000/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(6), IBSIZE(6), NBINBK(6), IRANGE(6)</span>
+<span class="w">   </span><span class="c">!    * /        2048,       256,        32,     8000/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(7), IBSIZE(7), NBINBK(7), IRANGE(7)</span>
+<span class="w">   </span><span class="c">!    * /        4096,       256,        32,    15000/</span>
+<span class="w">   </span><span class="c">!     DATA JHASHS(8), IBSIZE(8), NBINBK(8), IRANGE(8)</span>
+<span class="w">   </span><span class="c">!    * /        8192,       256,        32,    30000/</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">LSzset</span><span class="p">,</span><span class="w"> </span><span class="n">NSize</span><span class="p">,</span><span class="w"> </span><span class="n">IHsize</span><span class="p">,</span><span class="w"> </span><span class="n">CSize</span>
+<span class="w">   </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t8</span><span class="p">,</span><span class="w"> </span><span class="s2">"-----DSS---Debug:  Enter ZFSIZE"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="n">t12</span><span class="p">,</span><span class="w"> </span><span class="s2">"LSZSET, NSIZE, IHSIZE, CSIZE: "</span><span class="p">,</span><span class="w"> </span><span class="n">l2</span><span class="p">&amp;</span>
+<span class="w">         </span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="mi">2</span><span class="n">I5</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     If a ZSET 'SIZE' call has been made, determine proper parameter</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">IHsize</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">IHsize</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">9</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">LSzset</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">CSize</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span><span class="o">/=</span><span class="s2">"  "</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            CALL </span><span class="n">upcase</span><span class="p">(</span><span class="n">CSize</span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">CSize</span><span class="p">,</span><span class="w"> </span><span class="s2">"TINY"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="k">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">CSize</span><span class="p">,</span><span class="w"> </span><span class="s2">"SMAL"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">CSize</span><span class="p">,</span><span class="w"> </span><span class="s2">"EX"</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="k">                  </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="k">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">CSize</span><span class="p">,</span><span class="w"> </span><span class="s2">"MED"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="k">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">CSize</span><span class="p">,</span><span class="w"> </span><span class="s2">"LARG"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">CSize</span><span class="p">,</span><span class="w"> </span><span class="s2">"EX"</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="k">                  </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">END IF</span>
+
+<span class="k">            </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">CSize</span><span class="p">,</span><span class="w"> </span><span class="s2">"HUGE"</span><span class="p">)</span>
+<span class="w">            </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">               </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span><span class="p">(</span><span class="n">CSize</span><span class="p">,</span><span class="w"> </span><span class="s2">"EX"</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="k">                  </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            END IF</span>
+
+<span class="k">         ELSE</span>
+<span class="k">            DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">NSize</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">irange</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">            </span><span class="k">END DO</span>
+<span class="k">         END IF</span>
+
+<span class="k">         </span><span class="mi">20</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">IHsize</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">            IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="n">NSize</span><span class="p">,</span><span class="w"> </span><span class="n">CSize</span>
+<span class="w">            </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" -----DSS***  ZOPEN - Error:  Illegal File Size Set"</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="o">/</span><span class="s2">" Number of Records Set:"</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">,</span><span class="w"> </span><span class="s2">"  Size Name Set: "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                  </span><span class="s2">" --- The Default File Size Will Be Used ---"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">            </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">         </span><span class="k">END IF</span>
+
+<span class="k">      ELSE</span>
+<span class="k">         </span><span class="n">IHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END IF</span>
+
+<span class="k">   </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KHsize</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IHsize</span>
+<span class="w">   </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KHash</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">jhashs</span><span class="p">(</span><span class="n">IHsize</span><span class="p">))</span>
+<span class="w">   </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KBnblk</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">nbinbk</span><span class="p">(</span><span class="n">IHsize</span><span class="p">))</span>
+<span class="w">   </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KBnsiz</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">ibsize</span><span class="p">(</span><span class="n">IHsize</span><span class="p">))</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">LStabl</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KTable</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="k">      </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KTable</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99003</span><span class="p">)</span><span class="w"> </span><span class="n">IHsize</span><span class="p">,</span><span class="w"> </span><span class="n">Ifltab</span><span class="p">(</span><span class="n">KTable</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99003</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t8</span><span class="p">,</span><span class="w"> </span><span class="s2">"-----DSS---Debug:  Exit  ZFSIZE;  Size:"</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="s2">",  Ktable:"</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">zfsize</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

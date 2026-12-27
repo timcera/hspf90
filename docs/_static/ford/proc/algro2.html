@@ -1,0 +1,876 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>algro2 &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>algro2
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">80 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HRCHPLK.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hrchplk.f90.html'>HRCHPLK.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">algro2</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/algro2.html#src">algro2</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine algro2(Ballit, Po4, No3, Tw, Mbalgr, Cmmp, Tamfg, Tam, Nsfg, Cmmn, Balr20, Delt60, Tcbalg, Balvel, Cmmv, Bfixfg, Cslit, Cmmd1, Cmmd2, Sumba, Tcbalr, Nmingr, Pmingr, Lmingr, Nmaxfx, Grores, Nfixfg, Lim, Groba, Resba)
+</h2>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ballit~3"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Ballit</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-po4~11"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Po4</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-no3~13"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>No3</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tw~15"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tw</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mbalgr"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Mbalgr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cmmp~4"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cmmp</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tamfg~7"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tamfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tam~14"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tam</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nsfg~8"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nsfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cmmn~4"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cmmn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-balr20"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Balr20</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delt60~36"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Delt60</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tcbalg"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tcbalg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-balvel"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Balvel</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cmmv"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cmmv</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bfixfg"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Bfixfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cslit"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cslit</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cmmd1"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cmmd1</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-cmmd2"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Cmmd2</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sumba"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Sumba</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tcbalr"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Tcbalr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nmingr~5"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nmingr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-pmingr~5"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Pmingr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lmingr~4"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Lmingr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nmaxfx"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nmaxfx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-grores"></span>
+              real,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Grores</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nfixfg~2"></span>
+              integer,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Nfixfg</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lim~2"></span>
+              real,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Lim</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-groba"></span>
+              real,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Groba</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-resba"></span>
+              real,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Resba</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">algro2</span><span class="p">(</span><span class="n">Ballit</span><span class="p">,</span><span class="w"> </span><span class="n">Po4</span><span class="p">,</span><span class="w"> </span><span class="n">No3</span><span class="p">,</span><span class="w"> </span><span class="n">Tw</span><span class="p">,</span><span class="w"> </span><span class="n">Mbalgr</span><span class="p">,</span><span class="w"> </span><span class="n">Cmmp</span><span class="p">,</span><span class="w"> </span><span class="n">Tamfg</span><span class="p">,</span><span class="w"> </span><span class="n">Tam</span><span class="p">,</span><span class="w"> </span><span class="n">Nsfg</span><span class="p">,</span><span class="w"> </span><span class="n">Cmmn</span><span class="p">,</span><span class="w"> </span><span class="n">Balr20</span><span class="p">,</span><span class="w"> </span><span class="n">Delt60</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Tcbalg</span><span class="p">,</span><span class="w"> </span><span class="n">Balvel</span><span class="p">,</span><span class="w"> </span><span class="n">Cmmv</span><span class="p">,</span><span class="w"> </span><span class="n">Bfixfg</span><span class="p">,</span><span class="w"> </span><span class="n">Cslit</span><span class="p">,</span><span class="w"> </span><span class="n">Cmmd1</span><span class="p">,</span><span class="w"> </span><span class="n">Cmmd2</span><span class="p">,</span><span class="w"> </span><span class="n">Sumba</span><span class="p">,</span><span class="w"> </span><span class="n">Tcbalr</span><span class="p">,</span><span class="w"> </span><span class="n">Nmingr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">      </span><span class="n">Pmingr</span><span class="p">,</span><span class="w"> </span><span class="n">Lmingr</span><span class="p">,</span><span class="w"> </span><span class="n">Nmaxfx</span><span class="p">,</span><span class="w"> </span><span class="n">Grores</span><span class="p">,</span><span class="w"> </span><span class="n">Nfixfg</span><span class="p">,</span><span class="w"> </span><span class="n">Lim</span><span class="p">,</span><span class="w"> </span><span class="n">Groba</span><span class="p">,</span><span class="w"> </span><span class="n">Resba</span><span class="p">)</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Calculate unit growth and respiration rates for benthic algae</span>
+<span class="w">   </span><span class="c">!     using more complex kinetics; both are expressed in units of per</span>
+<span class="w">   </span><span class="c">!     interval</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ballit</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Po4</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">No3</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tw</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Mbalgr</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cmmp</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tamfg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tam</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nsfg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cmmn</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Balr20</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Delt60</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tcbalg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Balvel</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cmmv</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Bfixfg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cslit</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cmmd1</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cmmd2</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Sumba</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tcbalr</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nmingr</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Pmingr</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Lmingr</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nmaxfx</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Grores</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nfixfg</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Lim</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Groba</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Resba</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     BALLIT - amount of light available to benthic algae in lgly/min</span>
+<span class="w">   </span><span class="c">!     PO4    - dissolved inorganic phosphorus in mg P/L</span>
+<span class="w">   </span><span class="c">!     NO3    - dissolved nitrate concentration in mg/l</span>
+<span class="w">   </span><span class="c">!     TW     - water temperature in degrees C</span>
+<span class="w">   </span><span class="c">!     MBALGR - optimal benthic algal growth rate at 20C</span>
+<span class="w">   </span><span class="c">!     CMMP   - phosphorus half-saturation coefficient for algal growth</span>
+<span class="w">   </span><span class="c">!     TAMFG  - switch for simulation of ammonia nitrogen</span>
+<span class="w">   </span><span class="c">!     TAM    - total ammonia (nh3 + nh4) in mg N/L</span>
+<span class="w">   </span><span class="c">!     NSFG   - switch for algal uptake of both NO3 and TAM</span>
+<span class="w">   </span><span class="c">!     CMMN   - nitrogen half-saturation coefficient for algal growth</span>
+<span class="w">   </span><span class="c">!     BALR20 - benthic algal respiration rate at 20C</span>
+<span class="w">   </span><span class="c">!     DELT60 - simulation time interval in hours</span>
+<span class="w">   </span><span class="c">!     TCBALG - temperature coefficient for benthic algal growth</span>
+<span class="w">   </span><span class="c">!     BALVEL - stream velocity for benthic algae</span>
+<span class="w">   </span><span class="c">!     CMMV   - velocity half-saturation coefficient for nutrient avail.</span>
+<span class="w">   </span><span class="c">!     BFIXFG - switch for whether algal type is N-fixing</span>
+<span class="w">   </span><span class="c">!     CSLIT  - saturation light level for current algal type</span>
+<span class="w">   </span><span class="c">!     CMMD1  - intercept for density function for current algal type</span>
+<span class="w">   </span><span class="c">!     CMMD2  - half-saturation coefficient for density function</span>
+<span class="w">   </span><span class="c">!     SUMBA  - total benthic algal biomass in mg OM/m2</span>
+<span class="w">   </span><span class="c">!     TCBALR - temperature coefficient for benthic algal respiration</span>
+<span class="w">   </span><span class="c">!     NMINGR - minimum nitrate concentration for algal growth</span>
+<span class="w">   </span><span class="c">!     PMINGR - minimum phosphate concentration for algal growth</span>
+<span class="w">   </span><span class="c">!     LMINGR - minimum light intensity for algal growth</span>
+<span class="w">   </span><span class="c">!     NMAXFX - maximum available nitrogen concentration for n-fixation to occur</span>
+<span class="w">   </span><span class="c">!     GRORES - fraction of photorespiration required to support growth</span>
+<span class="w">   </span><span class="c">!     NFIXFG - flag indicating if n-fixation occurs</span>
+<span class="w">   </span><span class="c">!     LIM    - active label of growth-limiting factor</span>
+<span class="w">   </span><span class="c">!     GROBA  - growth rate of benthic algae in per interval</span>
+<span class="w">   </span><span class="c">!     RESBA  - respiration rate of benthic algae in per interval</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">grofd</span><span class="p">,</span><span class="w"> </span><span class="n">grofl</span><span class="p">,</span><span class="w"> </span><span class="n">grofn</span><span class="p">,</span><span class="w"> </span><span class="n">grofp</span><span class="p">,</span><span class="w"> </span><span class="n">grofv</span><span class="p">,</span><span class="w"> </span><span class="n">gromin</span><span class="p">,</span><span class="w"> </span><span class="n">mmn</span><span class="p">,</span><span class="w"> </span><span class="n">tcmbag</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Ballit</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">Lmingr</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!       no algal growth occurs; necessary light is not available</span>
+<span class="w">      </span><span class="n">Groba</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">Lim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0</span>
+<span class="w">      </span><span class="c">!       sufficient light to support growth</span>
+<span class="w">   </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Po4</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Pmingr</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="n">No3</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Nmingr</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">      </span><span class="c">!         sufficient nutrients to support growth</span>
+
+<span class="w">      </span><span class="c">!         calculate temperature correction fraction</span>
+<span class="w">      </span><span class="n">tcmbag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tcbalg</span><span class="o">**</span><span class="p">(</span><span class="n">Tw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="mf">0.0</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!         calculate velocity limitation on nutrient availability</span>
+<span class="w">      </span><span class="n">grofv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Balvel</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Cmmv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Balvel</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!         calculate phosphorus limited unit growth factor</span>
+<span class="w">      </span><span class="n">grofp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Po4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grofv</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Cmmp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Po4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grofv</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!         calculate the nitrogen limited unit growth factor</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Tamfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!           tam is not simulated</span>
+<span class="w">         </span><span class="n">mmn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">No3</span>
+<span class="w">         </span><span class="c">!           consider influence of tam on growth rate</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nsfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             include tam in nitrogen pool for calculation of</span>
+<span class="w">         </span><span class="c">!             nitrogen limited growth rate</span>
+<span class="w">         </span><span class="n">mmn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">No3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Tam</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">Nsfg</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!             include only tam in nitrogen pool for calculation of</span>
+<span class="w">         </span><span class="c">!             nitrogen limited growth rate</span>
+<span class="w">         </span><span class="n">mmn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Tam</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!             tam is not included in nitrogen pool for calculation</span>
+<span class="w">         </span><span class="c">!             of nitrogen limited growth</span>
+<span class="w">         </span><span class="n">mmn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">No3</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">Bfixfg</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!           calculate the maximum nitrogen limited unit growth rate</span>
+<span class="w">         </span><span class="n">Nfixfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="n">grofn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">mmn</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grofv</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Cmmn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mmn</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grofv</span><span class="p">)</span>
+<span class="w">         </span><span class="c">!           N-fixing blue-green algae.</span>
+<span class="w">         </span><span class="c">!           determine if available nitrogen concentrations are high</span>
+<span class="w">         </span><span class="c">!           enough to suppress nitrogen fixation</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">mmn</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Nmaxfx</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">         </span><span class="n">Nfixfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="n">grofn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">mmn</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grofv</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Cmmn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mmn</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grofv</span><span class="p">)</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!             available nitrogen concentrations do not suppress n-fixation</span>
+<span class="w">         </span><span class="n">Nfixfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="c">!             nitrogen does not limit growth rate</span>
+<span class="w">         </span><span class="n">grofn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!         calculate the maximum light limited unit growth rate</span>
+<span class="w">      </span><span class="n">grofl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Ballit</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Cslit</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">exp</span><span class="p">(</span><span class="mf">1.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">Ballit</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Cslit</span><span class="p">))</span>
+
+<span class="w">      </span><span class="c">!         calculate density limitation on growth rate</span>
+<span class="w">      </span><span class="n">grofd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Cmmd1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Sumba</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Cmmd2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Sumba</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Cmmd2</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!         find the limiting algal growth factor; gromin is</span>
+<span class="w">      </span><span class="c">!         the smallest of the three computed growth factors</span>
+<span class="w">      </span><span class="c">!         (grofp,grofn,grofl);</span>
+<span class="w">      </span><span class="c">!         assign a numeric code to lim which will</span>
+<span class="w">      </span><span class="c">!         be printed in the output to indicate the growth limiting</span>
+<span class="w">      </span><span class="c">!         factor for the interval: lim= 1 : 'wat'  i.e. water limited - small depth</span>
+<span class="w">      </span><span class="c">!                                  lim= 2 : 'non'  i.e. extreme low nutrients</span>
+<span class="w">      </span><span class="c">!                                  lim= 3 : 'tem'  i.e. temperature limited</span>
+<span class="w">      </span><span class="c">!                                  lim= 4 : 'lit'  i.e. light-limited</span>
+<span class="w">      </span><span class="c">!                                  lim= 5 : 'nit'  i.e. nitrogen limited</span>
+<span class="w">      </span><span class="c">!                                  lim= 6 : 'po4'  i.e. phosphate limited</span>
+<span class="w">      </span><span class="c">!                                  lim= 7 : 'none' i.e. no limitation - max growth</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">grofp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">grofn</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">AND</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">grofp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">grofl</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!           phosphorus limited</span>
+<span class="w">         </span><span class="n">gromin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grofp</span>
+<span class="w">         </span><span class="n">Lim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">6.0</span>
+<span class="w">      </span><span class="k">ELSE IF</span><span class="w"> </span><span class="p">(</span><span class="n">grofn</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">grofl</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">         </span><span class="c">!           nitrogen limited</span>
+<span class="w">         </span><span class="n">gromin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grofn</span>
+<span class="w">         </span><span class="n">Lim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5.0</span>
+<span class="w">      </span><span class="k">ELSE</span>
+<span class="w">         </span><span class="c">!           light limited</span>
+<span class="w">         </span><span class="n">gromin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grofl</span>
+<span class="w">         </span><span class="n">Lim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0</span>
+<span class="w">      </span><span class="k">END IF</span>
+
+<span class="w">      </span><span class="c">!           there is no limiting factor to cause less than maximum</span>
+<span class="w">      </span><span class="c">!           growth rate</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">gromin</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.95</span><span class="p">)</span><span class="w"> </span><span class="n">Lim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7.0</span>
+
+<span class="w">      </span><span class="c">!         calculate overall growth rate; expressed in units of per interval</span>
+<span class="w">      </span><span class="n">Groba</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mbalgr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tcmbag</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">gromin</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">grofd</span>
+
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">Groba</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="mf">1.0E-06</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Delt60</span><span class="p">))</span><span class="w"> </span><span class="n">Groba</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="w">   </span><span class="k">ELSE</span>
+<span class="w">      </span><span class="c">!         no algal growth occurs; necessary nutrients are not</span>
+<span class="w">      </span><span class="c">!         available</span>
+<span class="w">      </span><span class="n">Groba</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">      </span><span class="n">Lim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     calculate unit algal respiration rate; res is expressed in</span>
+<span class="w">   </span><span class="c">!     units of per interval; balr20 is the benthic algal respiration</span>
+<span class="w">   </span><span class="c">!     rate at 20 degrees c</span>
+<span class="w">   </span><span class="n">Resba</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Balr20</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Tcbalr</span><span class="o">**</span><span class="p">(</span><span class="n">Tw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Grores</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Groba</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">algro2</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

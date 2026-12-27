@@ -1,0 +1,1479 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>zinit &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>zinit
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">176 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ZINIT.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/zinit.f90.html'>ZINIT.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">zinit</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/zinit.html#src">zinit</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine zinit()
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hec_word_state.html'>hec_word_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdsscz_state.html'>hec_zdsscz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssbz_state.html'>hec_zdssbz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssiz_state.html'>hec_zdssiz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssmz_state.html'>hec_zdssmz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdssnz_state.html'>hec_zdssnz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdsskz_state.html'>hec_zdsskz_state</a></li>
+                  <li class="list-inline-item"><a href='../module/hec_zdsslz_state.html'>hec_zdsslz_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zinit~~UsesGraph Pages: 1 -->
+<svg id="proczinitUsesGraph" width="330pt" height="308pt"
+ viewBox="0.00 0.00 330.00 308.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zinit~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 303.73)">
+<title>proc~~zinit~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-303.73 326.29,-303.73 326.29,4 -4,4"/>
+<!-- proc~zinit -->
+<g id="proc~~zinit~~UsesGraph_node1" class="node">
+<title>proc~zinit</title>
+<polygon fill="none" stroke="black" points="322.29,-170.52 268.29,-170.52 268.29,-147 322.29,-147 322.29,-170.52"/>
+<text xml:space="preserve" text-anchor="middle" x="295.29" y="-154.78" font-family="Helvetica,sans-Serif" font-size="10.50">zinit</text>
+</g>
+<!-- module~hec_word_state -->
+<g id="proc~~zinit~~UsesGraph_node2" class="node">
+<title>module~hec_word_state</title>
+<g id="a_proc~~zinit~~UsesGraph_node2"><a xlink:href="../module/hec_word_state.html" xlink:title="hec_word_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="91.77,-291.52 4.5,-291.52 4.5,-268 91.77,-268 91.77,-291.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-275.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_word_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_word_state -->
+<g id="proc~~zinit~~UsesGraph_edge1" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M292.36,-170.92C287.55,-196.63 272.39,-256.16 232.29,-280.76 193.81,-304.37 141.67,-301.48 102.86,-294.23"/>
+<polygon fill="#000000" stroke="#000000" points="103.77,-290.84 93.27,-292.28 102.37,-297.7 103.77,-290.84"/>
+</g>
+<!-- module~hec_zdssbz_state -->
+<g id="proc~~zinit~~UsesGraph_node3" class="node">
+<title>module~hec_zdssbz_state</title>
+<g id="a_proc~~zinit~~UsesGraph_node3"><a xlink:href="../module/hec_zdssbz_state.html" xlink:title="hec_zdssbz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="230.79,-191.52 133.77,-191.52 133.77,-168 230.79,-168 230.79,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssbz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdssbz_state -->
+<g id="proc~~zinit~~UsesGraph_edge2" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdssbz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.98,-163.74C260.14,-165.22 251.22,-166.91 242.17,-168.62"/>
+<polygon fill="#000000" stroke="#000000" points="241.8,-165.13 232.63,-170.43 243.1,-172.01 241.8,-165.13"/>
+</g>
+<!-- module~hec_zdsscz_state -->
+<g id="proc~~zinit~~UsesGraph_node4" class="node">
+<title>module~hec_zdsscz_state</title>
+<g id="a_proc~~zinit~~UsesGraph_node4"><a xlink:href="../module/hec_zdsscz_state.html" xlink:title="hec_zdsscz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="230.41,-107.52 134.14,-107.52 134.14,-84 230.41,-84 230.41,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-91.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdsscz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdsscz_state -->
+<g id="proc~~zinit~~UsesGraph_edge3" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdsscz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M278.25,-146.65C266.04,-137.74 248.6,-125.68 232.29,-116.76 229.8,-115.4 227.21,-114.07 224.57,-112.77"/>
+<polygon fill="#000000" stroke="#000000" points="226.21,-109.67 215.67,-108.63 223.26,-116.02 226.21,-109.67"/>
+</g>
+<!-- module~hec_zdssiz_state -->
+<g id="proc~~zinit~~UsesGraph_node5" class="node">
+<title>module~hec_zdssiz_state</title>
+<g id="a_proc~~zinit~~UsesGraph_node5"><a xlink:href="../module/hec_zdssiz_state.html" xlink:title="hec_zdssiz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="228.91,-149.52 135.64,-149.52 135.64,-126 228.91,-126 228.91,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssiz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdssiz_state -->
+<g id="proc~~zinit~~UsesGraph_edge4" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdssiz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M267.98,-153.78C259.69,-152.21 250.18,-150.41 240.59,-148.6"/>
+<polygon fill="#000000" stroke="#000000" points="241.34,-145.18 230.87,-146.76 240.04,-152.06 241.34,-145.18"/>
+</g>
+<!-- module~hec_zdsskz_state -->
+<g id="proc~~zinit~~UsesGraph_node6" class="node">
+<title>module~hec_zdsskz_state</title>
+<g id="a_proc~~zinit~~UsesGraph_node6"><a xlink:href="../module/hec_zdsskz_state.html" xlink:title="hec_zdsskz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="96.27,-191.52 0,-191.52 0,-168 96.27,-168 96.27,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdsskz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zinit~~UsesGraph_edge5" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M281.72,-170.65C269.98,-180.88 251.43,-194.89 232.29,-200.76 186.76,-214.73 132.27,-205.36 94.63,-195.07"/>
+<polygon fill="#000000" stroke="#000000" points="96.03,-191.83 85.45,-192.43 94.1,-198.56 96.03,-191.83"/>
+</g>
+<!-- module~hec_zdsslz_state -->
+<g id="proc~~zinit~~UsesGraph_node7" class="node">
+<title>module~hec_zdsslz_state</title>
+<g id="a_proc~~zinit~~UsesGraph_node7"><a xlink:href="../module/hec_zdsslz_state.html" xlink:title="hec_zdsslz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="228.91,-65.52 135.64,-65.52 135.64,-42 228.91,-42 228.91,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdsslz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdsslz_state -->
+<g id="proc~~zinit~~UsesGraph_edge6" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdsslz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M288.07,-146.6C278.35,-128.69 258.01,-95.13 232.29,-74.76 230.82,-73.59 229.27,-72.48 227.67,-71.42"/>
+<polygon fill="#000000" stroke="#000000" points="229.8,-68.61 219.39,-66.66 226.31,-74.68 229.8,-68.61"/>
+</g>
+<!-- module~hec_zdssmz_state -->
+<g id="proc~~zinit~~UsesGraph_node8" class="node">
+<title>module~hec_zdssmz_state</title>
+<g id="a_proc~~zinit~~UsesGraph_node8"><a xlink:href="../module/hec_zdssmz_state.html" xlink:title="hec_zdssmz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="232.29,-23.52 132.27,-23.52 132.27,0 232.29,0 232.29,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssmz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdssmz_state -->
+<g id="proc~~zinit~~UsesGraph_edge7" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdssmz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M291.38,-146.66C284.88,-122.04 266.95,-65.65 232.29,-32.76 231.38,-31.9 230.44,-31.07 229.46,-30.28"/>
+<polygon fill="#000000" stroke="#000000" points="231.42,-27.38 221.16,-24.76 227.55,-33.21 231.42,-27.38"/>
+</g>
+<!-- module~hec_zdssnz_state -->
+<g id="proc~~zinit~~UsesGraph_node9" class="node">
+<title>module~hec_zdssnz_state</title>
+<g id="a_proc~~zinit~~UsesGraph_node9"><a xlink:href="../module/hec_zdssnz_state.html" xlink:title="hec_zdssnz_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="230.79,-271.52 133.77,-271.52 133.77,-248 230.79,-248 230.79,-271.52"/>
+<text xml:space="preserve" text-anchor="middle" x="182.28" y="-255.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_zdssnz_state</text>
+</a>
+</g>
+</g>
+<!-- proc~zinit&#45;&gt;module~hec_zdssnz_state -->
+<g id="proc~~zinit~~UsesGraph_edge8" class="edge">
+<title>proc~zinit&#45;&gt;module~hec_zdssnz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M286.48,-170.92C275.76,-186.89 255.21,-215.08 232.29,-233.76 228.68,-236.7 224.68,-239.46 220.57,-242"/>
+<polygon fill="#000000" stroke="#000000" points="219.18,-238.77 212.23,-246.76 222.65,-244.85 219.18,-238.77"/>
+</g>
+<!-- module~hec_zdssbz_state&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zinit~~UsesGraph_edge10" class="edge">
+<title>module~hec_zdssbz_state&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M133.57,-179.76C125.14,-179.76 116.28,-179.76 107.59,-179.76"/>
+<polygon fill="#000000" stroke="#000000" points="107.84,-176.26 97.84,-179.76 107.84,-183.26 107.84,-176.26"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~zinit~~UsesGraph_node10" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~zinit~~UsesGraph_node10"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="91.02,-149.52 5.25,-149.52 5.25,-126 91.02,-126 91.02,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="48.13" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hec_zdssbz_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~zinit~~UsesGraph_edge9" class="edge">
+<title>module~hec_zdssbz_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M143.06,-167.61C128.95,-163.13 112.77,-157.99 97.86,-153.25"/>
+<polygon fill="#000000" stroke="#000000" points="99.3,-150.03 88.71,-150.34 97.18,-156.7 99.3,-150.03"/>
+</g>
+<!-- module~hec_zdssiz_state&#45;&gt;module~hec_zdsskz_state -->
+<g id="proc~~zinit~~UsesGraph_edge12" class="edge">
+<title>module~hec_zdssiz_state&#45;&gt;module~hec_zdsskz_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M143.06,-149.91C128.95,-154.39 112.77,-159.53 97.86,-164.27"/>
+<polygon fill="#000000" stroke="#000000" points="97.18,-160.82 88.71,-167.18 99.3,-167.49 97.18,-160.82"/>
+</g>
+<!-- module~hec_zdssiz_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~zinit~~UsesGraph_edge11" class="edge">
+<title>module~hec_zdssiz_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M135.43,-137.76C124.92,-137.76 113.66,-137.76 102.85,-137.76"/>
+<polygon fill="#000000" stroke="#000000" points="102.87,-134.26 92.87,-137.76 102.87,-141.26 102.87,-134.26"/>
+</g>
+<!-- module~hec_zdssnz_state&#45;&gt;module~hec_word_state -->
+<g id="proc~~zinit~~UsesGraph_edge13" class="edge">
+<title>module~hec_zdssnz_state&#45;&gt;module~hec_word_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M133.57,-266.98C123.69,-268.48 113.21,-270.06 103.12,-271.59"/>
+<polygon fill="#000000" stroke="#000000" points="102.81,-268.1 93.44,-273.05 103.86,-275.02 102.81,-268.1"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+    <em>None</em>
+    <br>
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~zinit~~CallsGraph Pages: 1 -->
+<svg id="proczinitCallsGraph" width="158pt" height="74pt"
+ viewBox="0.00 0.00 158.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~zinit~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~zinit~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 153.52,-69.52 153.52,4 -4,4"/>
+<!-- proc~zinit -->
+<g id="proc~~zinit~~CallsGraph_node1" class="node">
+<title>proc~zinit</title>
+<polygon fill="none" stroke="black" points="54,-44.52 0,-44.52 0,-21 54,-21 54,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">zinit</text>
+</g>
+<!-- hec_abort -->
+<g id="proc~~zinit~~CallsGraph_node2" class="node">
+<title>hec_abort</title>
+<polygon fill="#777777" stroke="#777777" points="149.52,-65.52 90,-65.52 90,-42 149.52,-42 149.52,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="119.76" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hec_abort</text>
+</g>
+<!-- proc~zinit&#45;&gt;hec_abort -->
+<g id="proc~~zinit~~CallsGraph_edge1" class="edge">
+<title>proc~zinit&#45;&gt;hec_abort</title>
+<path fill="none" stroke="#000000" d="M54.25,-38.83C61.88,-40.6 70.4,-42.57 78.67,-44.48"/>
+<polygon fill="#000000" stroke="#000000" points="77.7,-47.85 88.23,-46.7 79.28,-41.03 77.7,-47.85"/>
+</g>
+<!-- when -->
+<g id="proc~~zinit~~CallsGraph_node3" class="node">
+<title>when</title>
+<polygon fill="#777777" stroke="#777777" points="146.76,-23.52 92.76,-23.52 92.76,0 146.76,0 146.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="119.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">when</text>
+</g>
+<!-- proc~zinit&#45;&gt;when -->
+<g id="proc~~zinit~~CallsGraph_edge2" class="edge">
+<title>proc~zinit&#45;&gt;when</title>
+<path fill="none" stroke="#000000" d="M54.25,-26.69C62.72,-24.73 72.27,-22.52 81.38,-20.41"/>
+<polygon fill="#000000" stroke="#000000" points="82.14,-23.83 91.09,-18.16 80.56,-17.01 82.14,-23.83"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">zinit</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_word_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">IWord</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsskz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nbsize</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">knv</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kunit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmult</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kperm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kdss</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">knrecs</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kfsize</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">khsize</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">klock</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kdead</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kvers</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kcreat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">klwdat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">klwtim</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ktags</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kreado</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">khash</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ktable</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbnblk</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbnrem</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbnsiz</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kafbin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kseqno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kanbin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kfilew</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kpnhea</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kpndat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">klpfou</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kintab</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiqual</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kainfo</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kdtype</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">klpatl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">klpath</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbstat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbnpat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbpath</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbainf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbnhea</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbndat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbtype</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kblnda</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbtag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbres1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiflag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kicomp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmxrec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbsadd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kistat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kinpat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kipath</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kipass</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmxprt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kires</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiadat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kilnda</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kindat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitype</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiver</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiprog</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kidate</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitime</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiaihe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kinihe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiache</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kinche</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiauhe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kinuhe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kiprec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kpadd</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kpjbin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">key1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">key2</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">key3</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbhash</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ktagbk</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbins</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">khused</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kbover</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmaxph</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kmaxhc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">krbnpa</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">krbhbe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">krbhen</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">krbdbe</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">krbden</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">krbpat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kwbnpa</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kwbsiz</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kwbhad</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kwbdad</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kwbpat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kcompi</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kcompn</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kcomp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">khandl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kfiles</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitsin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitsda</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitsmo</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitsye</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitsde</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kitsce</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kwlock</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kexcl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ksuser</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">kfpass</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssbz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">mxbuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jcrec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jwrite</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jbuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jmxrec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lockbf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nbsize</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsslz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">ldelet</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">lbwrit</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsscz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">cdss</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="nb">ctime</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">cdate</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssnz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nwpw</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nrecl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nsecrc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nprogc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nprog</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndssc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndss</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nversc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nvers</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ntagc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ntag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">npflag</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndatec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ndate</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ntimec</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ntime</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nkey</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nperm</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">nlbin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ninfo</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ncomp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ntagbk</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">icomp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">iqual</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">npassc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">npass</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jeoffl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ncmw</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ncpw</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssiz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">irenam</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">ibver</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">jtagfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">itype</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hec_zdssmz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">munit</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">mlevel</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! COMMON variable declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! Local variable declarations</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">kres</span><span class="p">,</span><span class="w"> </span><span class="n">nmxprt</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">bkdatw</span><span class="p">,</span><span class="w"> </span><span class="n">hec_abort</span><span class="p">,</span><span class="w"> </span><span class="n">when</span>
+<span class="w">   </span><span class="c">!</span>
+<span class="w">   </span><span class="c">! End of declarations</span>
+<span class="w">   </span><span class="c">!</span>
+
+<span class="w">   </span><span class="c">!     Initialize all parameters required for DSS Software</span>
+
+<span class="w">   </span><span class="c">!     DSS File Structure Level 6:  Written by Bill Charley and</span>
+<span class="w">   </span><span class="c">!                                  Art Pabst, HEC 1988</span>
+
+<span class="w">   </span><span class="c">!     In the DSS Software (subroutines that begin with the letter 'Z')</span>
+<span class="w">   </span><span class="c">!     Variables that begin with the letter 'K' are pointers</span>
+<span class="w">   </span><span class="c">!     Variables that begin with the letter 'C' are character variables</span>
+<span class="w">   </span><span class="c">!     Variables that begin with the letter 'L' are logicals</span>
+<span class="w">   </span><span class="c">!     Variables that begin with the letter 'N' are often counters, or</span>
+<span class="w">   </span><span class="c">!        string lenghts</span>
+<span class="w">   </span><span class="c">!     Other variables follow standard FORTRAN defaults</span>
+
+<span class="w">   </span><span class="c">!     File Structure:</span>
+<span class="w">   </span><span class="c">!        Level 6 has two file structures.  The first is the default</span>
+<span class="w">   </span><span class="c">!     one, designed for files that are dynamic with regards to the</span>
+<span class="w">   </span><span class="c">!     number of records they may contain.  The second is for more</span>
+<span class="w">   </span><span class="c">!     stable data bases, where the number of records are pretty</span>
+<span class="w">   </span><span class="c">!     constant (e.g., a district Master Data Base).</span>
+<span class="w">   </span><span class="c">!        In the first structure, the first part of the file (224 words)</span>
+<span class="w">   </span><span class="c">!     contains the permanent section of file.  This contains information</span>
+<span class="w">   </span><span class="c">!     such as the number of records, file size, file structure, last</span>
+<span class="w">   </span><span class="c">!     written date and time, etc.  Following the permanent section is a</span>
+<span class="w">   </span><span class="c">!     "hash table", whose lenght is twice the hash size (settable by</span>
+<span class="w">   </span><span class="c">!     the ZSET "SIZE" parameter.  Following this is a block of "pathname</span>
+<span class="w">   </span><span class="c">!     bins" (about 20 bins per block), then a data area.  As a file</span>
+<span class="w">   </span><span class="c">!     grows, more bins are added to the end of the file, as needed.</span>
+<span class="w">   </span><span class="c">!        Data is stored or retrieved in the following manner:</span>
+<span class="w">   </span><span class="c">!     The subroutine ZHASH computes a hash code from the pathname</span>
+<span class="w">   </span><span class="c">!     (always the same for the same pathname), a number between one and</span>
+<span class="w">   </span><span class="c">!     the hash size.  This number indexes a position in the hash table</span>
+<span class="w">   </span><span class="c">!     which points (with a two word address) to a pathname bin.  The</span>
+<span class="w">   </span><span class="c">!     software reads this bin and searches it for the pathname (a bin</span>
+<span class="w">   </span><span class="c">!     may contain 6 or 7 pathnames).  If found, an associated address</span>
+<span class="w">   </span><span class="c">!     points to the data location.  If not found, an address points</span>
+<span class="w">   </span><span class="c">!     to an over flow bin which is read and searched, until there</span>
+<span class="w">   </span><span class="c">!     are no more pathnames for this hash code.  Ideally, there should</span>
+<span class="w">   </span><span class="c">!     be few over flow bins.</span>
+<span class="w">   </span><span class="c">!        The second file structure is similar to the first, except that</span>
+<span class="w">   </span><span class="c">!     there is no hash table.  Instead, a pathname bin is reserved for</span>
+<span class="w">   </span><span class="c">!     each possible hash code.  Thus on opening a new file, the file</span>
+<span class="w">   </span><span class="c">!     is somewhat large (with reserved bins), but one less disk access</span>
+<span class="w">   </span><span class="c">!     is needed (no hash table) when accessing data.</span>
+
+<span class="w">   </span><span class="c">!  DSS File Structure:</span>
+<span class="w">   </span><span class="c">!        1.  Root (Perm) area</span>
+<span class="w">   </span><span class="c">!        2.  Index Table (optional)</span>
+<span class="w">   </span><span class="c">!        3.  Pathname Bin Block</span>
+<span class="w">   </span><span class="c">!        4.  Data Area</span>
+<span class="w">   </span><span class="c">!        5.  Additional Pathname Bins</span>
+<span class="w">   </span><span class="c">!        6.  Additional Data Area</span>
+<span class="w">   </span><span class="c">!        7.  etc.</span>
+
+<span class="w">   </span><span class="c">!  Description of Root (Perm) Area:</span>
+<span class="w">   </span><span class="c">!     The root area identifies the file as a DSS file, and</span>
+<span class="w">   </span><span class="c">!     contains information such as the version number, file</span>
+<span class="w">   </span><span class="c">!     size, last written date, etc..</span>
+<span class="w">   </span><span class="c">!        1.  KDSS    the identifier 'ZDSS'</span>
+<span class="w">   </span><span class="c">!        2.  KNRECS  number of records in file</span>
+<span class="w">   </span><span class="c">!        3.  KSEQNO  catalog sequence number</span>
+<span class="w">   </span><span class="c">!        4.  KHSIZE  The Hash size code from ZFSIZE</span>
+<span class="w">   </span><span class="c">!        5.  KVERS   DSS version '6-AA'</span>
+<span class="w">   </span><span class="c">!        6.  KFSIZE  File size in words</span>
+<span class="w">   </span><span class="c">!        7.  KDEAD   Amount of dead space</span>
+<span class="w">   </span><span class="c">!        8.  KCREAT  File creation date</span>
+<span class="w">   </span><span class="c">!        9.  KLWDAT  Last written date</span>
+<span class="w">   </span><span class="c">!       10.  KLWTIM  Last written time</span>
+<span class="w">   </span><span class="c">!       11.  KTAGBK  The address of the tag-hash code block</span>
+<span class="w">   </span><span class="c">!       12.  KHASH   Maximum Hash value (e.g., 512)</span>
+<span class="w">   </span><span class="c">!       13.  KTABLE  Flag if hash table used:</span>
+<span class="w">   </span><span class="c">!                      1:  Table</span>
+<span class="w">   </span><span class="c">!                      2:  No table (go directly to path bins)</span>
+<span class="w">   </span><span class="c">!       14.  KBNBLK  Number of path bins per block (e.g., 16)</span>
+<span class="w">   </span><span class="c">!       15.  KBNREM  Number of bins remaining in current block</span>
+<span class="w">   </span><span class="c">!       16.  KBNSIZ  Size of each bin (in words) (e.g., 224)</span>
+<span class="w">   </span><span class="c">!       17.  KAFBIN  Address of the first bin in file</span>
+<span class="w">   </span><span class="c">!       18.  KANBIN  Address of the next available bin</span>
+<span class="w">   </span><span class="c">!       19.  KTAGS   Record tag scheme</span>
+<span class="w">   </span><span class="c">!     The following 5 are for file effiency information only</span>
+<span class="w">   </span><span class="c">!       20.  KBINS   Number of bins used</span>
+<span class="w">   </span><span class="c">!       21.  KHUSED  Number of hash codes used</span>
+<span class="w">   </span><span class="c">!       22.  KBOVER  Number of bins that have overflowed</span>
+<span class="w">   </span><span class="c">!       23.  KMAXPH  Maximum number of pathnames for any one hash code</span>
+<span class="w">   </span><span class="c">!       24.  KMAXHC  The hash code for KMAXPH</span>
+<span class="w">   </span><span class="c">!       25.  KCOMPI  The address of compression information</span>
+<span class="w">   </span><span class="c">!       26.  KCOMPN  The length of the compression information</span>
+<span class="w">   </span><span class="c">!       27.  KITSIN  The amount to increment an irreg. T.S. block by</span>
+<span class="w">   </span><span class="c">!       28.  KITSDA is the minimum block size for the I.T.S. day block</span>
+<span class="w">   </span><span class="c">!       29.  KITSMO is the minimum block size a month block</span>
+<span class="w">   </span><span class="c">!       30.  KITSYE is the minimum block size a year block</span>
+<span class="w">   </span><span class="c">!       31.  KITSDE is the minimum block size a decade block</span>
+<span class="w">   </span><span class="c">!       32.  KITSCE is the minimum block size a century block</span>
+<span class="w">   </span><span class="c">!       33.  KFPASS is the file (super user's) password</span>
+<span class="w">   </span><span class="c">!       34.  KMXPRT is the maximum part lengths for all pathnames</span>
+<span class="w">   </span><span class="c">!       35.  unused</span>
+
+<span class="w">   </span><span class="c">!  Index Table:</span>
+<span class="w">   </span><span class="c">!     This contains the addresses for the pathname bins corresponding</span>
+<span class="w">   </span><span class="c">!     to the hash codes.  This table (if used) follows the root (perm)</span>
+<span class="w">   </span><span class="c">!     section and is the same length as the maximum number of hash codes</span>
+<span class="w">   </span><span class="c">!     For example:  If the maximum hash code is 512, (all pathnames will</span>
+<span class="w">   </span><span class="c">!     yield a hash code between 1 and 512), a pathnames hash code is</span>
+<span class="w">   </span><span class="c">!     looked up in the table to find the address of the pathname bin for</span>
+<span class="w">   </span><span class="c">!     that code.  The bin will contain all pathnames with that hash code</span>
+<span class="w">   </span><span class="c">!     and where that data lives.  (If the bin fills up, it points to a</span>
+<span class="w">   </span><span class="c">!     new (overflow) bin.  If the index table is not used</span>
+<span class="w">   </span><span class="c">!     (IFLTAB(KTABLE) = 2), then 512 bins would be written to the</span>
+<span class="w">   </span><span class="c">!     beginning of the file, and the hash code would point to the</span>
+<span class="w">   </span><span class="c">!     bin directly (on less read to access data, but alot more</span>
+<span class="w">   </span><span class="c">!     space taken up).</span>
+
+<span class="w">   </span><span class="c">!  Pathname Bins and Blocks:</span>
+<span class="w">   </span><span class="c">!     Several bins (e.g., 16) are stored together to make up one</span>
+<span class="w">   </span><span class="c">!     block.  Each BIN consists of:</span>
+<span class="w">   </span><span class="c">!        1.  KBSTAT  Status parameter:</span>
+<span class="w">   </span><span class="c">!                       = -1, Bin overflows into another bin</span>
+<span class="w">   </span><span class="c">!                       = 0, No more pathanmes for this hash</span>
+<span class="w">   </span><span class="c">!                       = 1, pathname follows</span>
+<span class="w">   </span><span class="c">!                       = 2, following pathname has been deleted</span>
+<span class="w">   </span><span class="c">!                       = 3, following pathname has been renamed</span>
+<span class="w">   </span><span class="c">!                       = 4, following pathname has been replaced</span>
+<span class="w">   </span><span class="c">!                            (deleted, then written over)</span>
+<span class="w">   </span><span class="c">!        2.  KBNPAT  Number of characters in this pathname</span>
+<span class="w">   </span><span class="c">!        3.  KBPATH  Pathname</span>
+<span class="w">   </span><span class="c">!        4.  KBAINF  Address of its infromation (and data) block</span>
+<span class="w">   </span><span class="c">!        5.  KBNHEA  Number of its header words</span>
+<span class="w">   </span><span class="c">!        6.  KBNDAT  Number of data words</span>
+<span class="w">   </span><span class="c">!        7.  KBLNDA  Logical number of data available e.g., uncompressed</span>
+<span class="w">   </span><span class="c">!        8.  KBTYPE  The data type (e.g., time-series)</span>
+<span class="w">   </span><span class="c">!        9.  KBTAG   Record tag id</span>
+<span class="w">   </span><span class="c">!       10.  KBHASH  The hash code used for this record</span>
+<span class="w">   </span><span class="c">!       11.  KBRES1  unused</span>
+<span class="w">   </span><span class="c">!        ... repeats for as many pathnames as will fit ...</span>
+<span class="w">   </span><span class="c">!        End-of-bin minus one.  Address of next BIN (for this hash)</span>
+<span class="w">   </span><span class="c">!        End-of-bin.  Address of next BLOCK (used for catalog only!)</span>
+
+<span class="w">   </span><span class="c">!  Data Area:</span>
+<span class="w">   </span><span class="c">!     Each record's data area contains an information (info) block,</span>
+<span class="w">   </span><span class="c">!     a header area, and the data.  In additon, there can be areas</span>
+<span class="w">   </span><span class="c">!     for data compression information, and data quality flags.</span>
+<span class="w">   </span><span class="c">!     The INFO block is comprised of the following:</span>
+<span class="w">   </span><span class="c">!        1.  KIFLAG  Flag (-9753) indicating info block</span>
+<span class="w">   </span><span class="c">!        2.  KISTAT  Status flag:</span>
+<span class="w">   </span><span class="c">!                       = -1, Data lives elsewhere (size increased)</span>
+<span class="w">   </span><span class="c">!                       = 1, pathname follows (status ok)</span>
+<span class="w">   </span><span class="c">!                       = 2, following pathname has been deleted</span>
+<span class="w">   </span><span class="c">!                       = 3, following pathname has been renamed</span>
+<span class="w">   </span><span class="c">!                       = 4, following pathname has been replaced</span>
+<span class="w">   </span><span class="c">!                            (deleted, then written over)</span>
+<span class="w">   </span><span class="c">!        3.  KINPAT  Number of characters in pathname</span>
+<span class="w">   </span><span class="c">!        4.  KIPATH  Pathname</span>
+<span class="w">   </span><span class="c">!        5.  KIPASS  Record Password</span>
+<span class="w">   </span><span class="c">!        6.  KIADAT  Address of data</span>
+<span class="w">   </span><span class="c">!        7.  KINDAT  Size of data</span>
+<span class="w">   </span><span class="c">!        8.  KILNDA  Logical number of data (e.g., uncompressed)</span>
+<span class="w">   </span><span class="c">!        9.  KIVER   Version of data (times written)</span>
+<span class="w">   </span><span class="c">!       10.  KIPROG  Name of program which (last) wrote this data.</span>
+<span class="w">   </span><span class="c">!       11.  KIDATE  Date last written to</span>
+<span class="w">   </span><span class="c">!       12.  KITIME  Time last written to</span>
+<span class="w">   </span><span class="c">!       13.  KITAG   Record tag id</span>
+<span class="w">   </span><span class="c">!       14.  KITYPE  Type of data (e.g., time-series)</span>
+<span class="w">   </span><span class="c">!       15.  KICOMP  Data compression flag</span>
+<span class="w">   </span><span class="c">!       16.  KIQUAL  Data quality flag (or alternative flag for data)</span>
+<span class="w">   </span><span class="c">!       17.  KIAIHE  Address of the internal header area (used to</span>
+<span class="w">   </span><span class="c">!                    store items like units)</span>
+<span class="w">   </span><span class="c">!       18.  KINIHE  Length of the internal header area</span>
+<span class="w">   </span><span class="c">!       19.  KIACHE  Address of the compression header area</span>
+<span class="w">   </span><span class="c">!       20.  KINCHE  Length of the compression header area</span>
+<span class="w">   </span><span class="c">!       21.  KIAUHE  Address of the User's header area</span>
+<span class="w">   </span><span class="c">!       22.  KINUHE  Length of the User's header area</span>
+<span class="w">   </span><span class="c">!       23.  KIPREC  Precision of data (0: undefined; 1: nearest</span>
+<span class="w">   </span><span class="c">!                    tenth; 2: nearest hundredth, etc.)</span>
+<span class="w">   </span><span class="c">!       24.  KIRES   Location reserved for future use</span>
+
+<span class="w">   </span><span class="c">!     Machine flags are set in columns 73-80.  These indicate if the</span>
+<span class="w">   </span><span class="c">!     line should be commented out or not.  The following flags</span>
+<span class="w">   </span><span class="c">!     are used:</span>
+<span class="w">   </span><span class="c">!        1.  H:  Harris</span>
+<span class="w">   </span><span class="c">!        2.  M:  Microsoft Fortran (DOS)</span>
+<span class="w">   </span><span class="c">!        3.  L:  Lahey Fortran (DOS)</span>
+<span class="w">   </span><span class="c">!        4.  u:  Unix (common to all unix machines)</span>
+<span class="w">   </span><span class="c">!        5.  l:  LPI Fortran (SCO Unix)</span>
+<span class="w">   </span><span class="c">!        6.  g:  Greenhills Fortran (Intergraph)</span>
+<span class="w">   </span><span class="c">!        7.  m:  Mips (CDC workstations)</span>
+<span class="w">   </span><span class="c">!        8.  c:  Cray (Unix)</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSKZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSBZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSLZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSCZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSNZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSIZ</span>
+
+<span class="w">   </span><span class="c">!ADD C.ZDSSMZ</span>
+
+<span class="w">   </span><span class="c">!     Iinitialize the block data (on Harris, a subroutine)</span>
+<span class="w">   </span><span class="c">!     CALL ZBKDAT</span>
+
+<span class="w">   </span><span class="c">!     Should the byte order be reversed?  (On "big-endian" workstations</span>
+<span class="w">   </span><span class="c">!     this should be set to -1 to switch byte orders in CHRHOL routines,</span>
+<span class="w">   </span><span class="c">!     in order to preserve file compatibility with Intel architecture.</span>
+<span class="w">   </span><span class="c">!     Be sure to check ZRREC and ZWREC for byte switching also.</span>
+<span class="w">   </span><span class="c">!     IWORD(4) = -1</span>
+<span class="w">   </span><span class="n">IWord</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">!     Set the size and character parameters</span>
+
+<span class="w">   </span><span class="c">!     NCMW is the number of characters per machine word</span>
+<span class="w">   </span><span class="n">NCmw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IWord</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     NCPW is the number of characters per physical word</span>
+<span class="w">   </span><span class="n">NCpw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IWord</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     NWPW is the number of machine words per physical word</span>
+<span class="w">   </span><span class="n">NWpw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCmw</span>
+
+<span class="w">   </span><span class="c">!     Check that this common block was loaded correctly</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">((</span><span class="n">NCpw</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">OR</span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">NCpw</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">))</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      IF</span><span class="w"> </span><span class="p">(</span><span class="n">MUnit</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">MUnit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span><span class="w"> </span><span class="n">NCpw</span>
+<span class="w">      </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="s2">" **** DSS **** Apparent installiation error in ZINIT"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="s2">" Illegal Value for the number of characters per integer "</span><span class="p">,</span><span class="w"> </span><span class="s2">"word:"</span><span class="p">,</span><span class="w"> </span><span class="n">i8</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="s2">" Check that block data ZBKDAT was loaded"</span><span class="p">,</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">hec_abort</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="w">   </span><span class="c">!     Set data type, first record version number to defaults</span>
+<span class="w">   </span><span class="n">IType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">IComp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">IQual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">IBver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     NRECL is the record length in bytes</span>
+<span class="w">   </span><span class="c">!     NRECL = NCPW * NBSIZE</span>
+<span class="w">   </span><span class="n">NRecl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">NBSIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     NSECRC is the number of sectors</span>
+<span class="w">   </span><span class="c">!     On the Harris, the record size MUST always be a multiple of 112.</span>
+<span class="w">   </span><span class="n">NSecrc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(((</span><span class="n">NBSIZE</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NWpw</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">112</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     NTAGBK is the size of the tag-hash code block</span>
+<span class="w">   </span><span class="n">NTagbk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NBSIZE</span>
+
+<span class="w">   </span><span class="c">!     CPROG is the name of the program writing records to the file</span>
+<span class="w">   </span><span class="n">NProgc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">   </span><span class="n">NProg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NProgc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     CDSS is the identifier 'ZDSS', indicating a DSS file</span>
+<span class="w">   </span><span class="n">CDss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ZDSS"</span>
+<span class="w">   </span><span class="n">NDssc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">NDss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NDssc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     NVERS is the length of the version (level) number, set in ZBKDAT</span>
+<span class="w">   </span><span class="n">NVersc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">NVers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NVersc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     NTAGC is the number of characters for the record tag</span>
+<span class="w">   </span><span class="n">NTagc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">   </span><span class="n">NTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NTagc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     NCOMP is the length allocated in IFLTAB for data compression info</span>
+<span class="w">   </span><span class="n">NComp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">75</span>
+
+<span class="w">   </span><span class="c">!     NPFLAG is a flag indicating the start of a data information block</span>
+<span class="w">   </span><span class="n">NPflag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">9753</span>
+
+<span class="w">   </span><span class="c">!     JTAGFL is a flag indicating  the start of a tag-hash code block</span>
+<span class="w">   </span><span class="n">JTagfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">8642</span>
+
+<span class="w">   </span><span class="c">!     JEOFFL is a flag indicating the end of the DSS file (written in</span>
+<span class="w">   </span><span class="c">!     the word just after the last word in the file).</span>
+<span class="w">   </span><span class="n">JEoffl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">9630</span>
+
+<span class="w">   </span><span class="c">!     Initialize read/write variables for the buffer common block</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">MXBUFF</span>
+<span class="w">      </span><span class="n">JCrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="n">JWrite</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">JMxrec</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">LOckbf</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">   </span><span class="k">END DO</span>
+<span class="k">   </span><span class="n">JBuff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">!     Set the current date and time</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">when</span><span class="p">(</span><span class="n">CDate</span><span class="p">,</span><span class="w"> </span><span class="nb">CTime</span><span class="p">)</span>
+<span class="w">   </span><span class="c">!     NDATEC and NTIMEC are the number of characters in CDATE and CTIME</span>
+<span class="w">   </span><span class="n">NDatec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">   </span><span class="n">NTimec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">   </span><span class="n">NDate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NDatec</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">NTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">NTimec</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     NPASSC is the number of characters in a password</span>
+<span class="w">   </span><span class="n">NPassc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">   </span><span class="n">NPass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">NPassc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     NMXPRT is the number of words to hold the maximum</span>
+<span class="w">   </span><span class="c">!     lenghts of the pathname parts (1 byte each)</span>
+<span class="w">   </span><span class="c">!     NMXPRT = ((6 - 1)/NCPW) + 1</span>
+<span class="w">   </span><span class="n">nmxprt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+
+<span class="w">   </span><span class="n">LDelet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">   </span><span class="n">LBwrit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">FALSE</span><span class="p">.</span>
+<span class="w">   </span><span class="n">IRenam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">!     KEY1-3 are pointers to words in IFLTAB that should</span>
+<span class="w">   </span><span class="c">!     contain the KEY value (NKEY) after ZOPEN</span>
+<span class="w">   </span><span class="c">!     If they do not, then IFLTAB has become corrupted</span>
+<span class="w">   </span><span class="c">!     due to a program error (array overwritten).</span>
+
+<span class="w">   </span><span class="n">NKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13579</span>
+
+<span class="w">   </span><span class="c">!     Beginning of IFLTAB pointers</span>
+
+<span class="w">   </span><span class="c">!     KNV is the numerical version number (i.e., 6) so applications</span>
+<span class="w">   </span><span class="c">!     programs (DSSUTL) can quickly tell what version is being used</span>
+<span class="w">   </span><span class="n">KNv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="n">KEy1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KNv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KUNIT points to the unit number for this file.</span>
+<span class="w">   </span><span class="n">KUnit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KEy1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KHANDL points to the handle for this file (similar to unit).</span>
+<span class="w">   </span><span class="n">KHandl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KUnit</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KFILES points to the number of files that have been opened.</span>
+<span class="w">   </span><span class="n">KFiles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KHandl</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KNAME points to the file name, for the PC only</span>
+<span class="w">   </span><span class="c">!     KNAME = KFILES + 1</span>
+
+<span class="w">   </span><span class="c">!     KMULT points to the multiple user access flag</span>
+<span class="w">   </span><span class="c">!     KMULT = KNAME + 16</span>
+<span class="w">   </span><span class="n">KMult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KFiles</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KLOCK indicates if this file is currently locked</span>
+<span class="w">   </span><span class="n">KLock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KMult</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KMXREC points to the maximum record that has been physically</span>
+<span class="w">   </span><span class="c">!     written, so that later records are not written before previous</span>
+<span class="w">   </span><span class="c">!     ones (only applies to new records).</span>
+<span class="w">   </span><span class="n">KMxrec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KLock</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBSADD is the beginning file size pointer</span>
+<span class="w">   </span><span class="c">!     This is the file size at the beginning of a write (KFSIZE is</span>
+<span class="w">   </span><span class="c">!     what the size will be after the write has been completed)</span>
+<span class="w">   </span><span class="n">KBsadd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KMxrec</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KFILEW points to a flag indicating if the file has been written to</span>
+<span class="w">   </span><span class="n">KFilew</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBsadd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KREADO points to a flag indicating if the file is read only</span>
+<span class="w">   </span><span class="n">KReado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KFilew</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KSUSER points to a flag indicating if the user is the super user</span>
+<span class="w">   </span><span class="c">!     (i.e., their password matches the file password) (0=no, 1=yes).</span>
+<span class="w">   </span><span class="n">KSuser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KReado</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KEXCL indicats if the file has been exclusivly opened</span>
+<span class="w">   </span><span class="n">KExcl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KSuser</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KWLOCK indicats if the file is in a write lock state</span>
+<span class="w">   </span><span class="n">KWlock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KExcl</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     Permanent seciton file pointers (this area stored on disk)</span>
+
+<span class="w">   </span><span class="c">!     KPERM pointes to the permanent section in IFLTAB</span>
+<span class="w">   </span><span class="n">KPerm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KWlock</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KDSS points to the identifier 'ZDSS', indicating that this is</span>
+<span class="w">   </span><span class="c">!     a DSS file</span>
+<span class="w">   </span><span class="n">KDss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KPerm</span>
+
+<span class="w">   </span><span class="c">!     KNRECS points to the number of records in the file</span>
+<span class="w">   </span><span class="n">KNrecs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KDss</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NDss</span>
+
+<span class="w">   </span><span class="c">!     KSEQNO points to the sequence number, used for the default tag</span>
+<span class="w">   </span><span class="n">KSeqno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KNrecs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KHSIZE points to the hash size code from ZFSIZE.</span>
+<span class="w">   </span><span class="n">KHsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KSeqno</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KVERS is the DSS software version for this file</span>
+<span class="w">   </span><span class="c">!     KVERS must always remain in the same location in the file</span>
+<span class="w">   </span><span class="c">!     so past and future versions can recognize the file as DSS</span>
+<span class="w">   </span><span class="n">KVers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KHsize</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KFSIZE is the file size pointer (in machine words)</span>
+<span class="w">   </span><span class="n">KFsize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KVers</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NVers</span>
+
+<span class="w">   </span><span class="c">!     KDEAD is the dead space pointer</span>
+<span class="w">   </span><span class="n">KDead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KFsize</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KCREAT pointes to the date the file was created</span>
+<span class="w">   </span><span class="n">KCreat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KDead</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KLWDAT points to the date the file was last written to</span>
+<span class="w">   </span><span class="n">KLwdat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KCreat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NDate</span>
+
+<span class="w">   </span><span class="c">!     KLWTIM points to the time the file was last written to</span>
+<span class="w">   </span><span class="n">KLwtim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KLwdat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NDate</span>
+
+<span class="w">   </span><span class="c">!     KTAGBK is the address of the tag-hash code block.  This block</span>
+<span class="w">   </span><span class="c">!     aids in finding a pathname, given its tag.</span>
+<span class="w">   </span><span class="n">KTagbk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KLwtim</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NTime</span>
+
+<span class="w">   </span><span class="c">!     KHASH points to the maximum hash value for this file</span>
+<span class="w">   </span><span class="n">KHash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KTagbk</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KTABLE indicates whether a hash table is uses (structure 1)</span>
+<span class="w">   </span><span class="c">!     or a hash goes directly to a pathname bin.</span>
+<span class="w">   </span><span class="n">KTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KHash</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBNBLK points to the number of bins per block (except</span>
+<span class="w">   </span><span class="c">!     for the first block).</span>
+<span class="w">   </span><span class="n">KBnblk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KTable</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBNREM points to the number of bins remaining in the current block</span>
+<span class="w">   </span><span class="n">KBnrem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBnblk</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBNSIZ points to the size of the pathname bin (in words)</span>
+<span class="w">   </span><span class="n">KBnsiz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBnrem</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KAFBIN points to the location of the first bin</span>
+<span class="w">   </span><span class="n">KAfbin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBnsiz</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KANBIN points to the location of the next empty bin</span>
+<span class="w">   </span><span class="n">KAnbin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KAfbin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KTAGS points to the record tag scheme (takes up 16 words)</span>
+<span class="w">   </span><span class="n">KTags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KAnbin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     File effiency variables</span>
+
+<span class="w">   </span><span class="c">!     KBINS indicates the number of pathname bins used in the file</span>
+<span class="w">   </span><span class="n">KBins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KTags</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">16</span>
+
+<span class="w">   </span><span class="c">!     KHUSED are the number of hash codes used.  This will always be</span>
+<span class="w">   </span><span class="c">!     less than or equal to KHASH</span>
+<span class="w">   </span><span class="n">KHused</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBins</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBOVER is the number of overflow bins - previous bins filled</span>
+<span class="w">   </span><span class="n">KBover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KHused</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KMAXPH is the maximum number of pathnames for any one bin</span>
+<span class="w">   </span><span class="n">KMaxph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBover</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KMAXHC is the hash code for this</span>
+<span class="w">   </span><span class="n">KMaxhc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KMaxph</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KCOMPI is a pointer to compression information</span>
+<span class="w">   </span><span class="n">KCompi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KMaxhc</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KCOMPN is the length of this compression information</span>
+<span class="w">   </span><span class="n">KCompn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KCompi</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KITSIN is the amount to increment an irregular time seris block by</span>
+<span class="w">   </span><span class="n">KItsin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KCompn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KITSDA is the minimum block size for the I.T.S. day block</span>
+<span class="w">   </span><span class="n">KItsda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItsin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KITSMO is the minimum block size for the I.T.S. month block</span>
+<span class="w">   </span><span class="n">KItsmo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItsda</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KITSYE is the minimum block size for the I.T.S. year block</span>
+<span class="w">   </span><span class="n">KItsye</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItsmo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KITSDE is the minimum block size for the I.T.S. decade block</span>
+<span class="w">   </span><span class="n">KItsde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItsye</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KITSCE is the minimum block size for the I.T.S. century block</span>
+<span class="w">   </span><span class="n">KItsce</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItsde</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KFPASS points to the file password (encoded)</span>
+<span class="w">   </span><span class="n">KFpass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItsce</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KMXPRT points to the maximum lenghts of pathname parts</span>
+<span class="w">   </span><span class="n">KMxprt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KFpass</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NPass</span>
+
+<span class="w">   </span><span class="c">!     additional words are reserved after the perm</span>
+<span class="w">   </span><span class="c">!     section for any future use</span>
+
+<span class="w">   </span><span class="n">kres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KMxprt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nmxprt</span>
+
+<span class="w">   </span><span class="c">!     Set KEY2 location</span>
+<span class="w">   </span><span class="n">KEy2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kres</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">15</span>
+
+<span class="w">   </span><span class="c">!     Figure out NPERM</span>
+<span class="w">   </span><span class="n">NPerm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KEy2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">KPerm</span>
+
+<span class="w">   </span><span class="c">!     Other information in IFLTAB</span>
+
+<span class="w">   </span><span class="c">!     Last Pathname accessed Information</span>
+
+<span class="w">   </span><span class="c">!     KAINFO points to the location of the last paths info block</span>
+<span class="w">   </span><span class="n">KAinfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KEy2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KDTYPE points to the last paths data type (time-series, paired)</span>
+<span class="w">   </span><span class="n">KDtype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KAinfo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KPADD points to the address of the last pathname's bin</span>
+<span class="w">   </span><span class="n">KPadd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KDtype</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KPJBIN points to the location in the last pathname's bin</span>
+<span class="w">   </span><span class="n">KPjbin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KPadd</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KPNHEA points to the header length of the last pathname</span>
+<span class="w">   </span><span class="n">KPnhea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KPjbin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KPNDAT points to the data length of the last pathname</span>
+<span class="w">   </span><span class="n">KPndat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KPnhea</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KLPFOU points to word indication if the last pathname was found</span>
+<span class="w">   </span><span class="n">KLpfou</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KPndat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KINTAB points to indication if last pathname's hash was in table</span>
+<span class="w">   </span><span class="n">KIntab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KLpfou</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KLPATL points to the length of the last pathname (in characters)</span>
+<span class="w">   </span><span class="n">KLpatl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIntab</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KLPATH points to the last pathname</span>
+<span class="w">   </span><span class="n">KLpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KLpatl</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     Read Buffer information</span>
+<span class="w">   </span><span class="c">!     KRBNPA points to the number of characters in the pathname</span>
+<span class="w">   </span><span class="n">KRbnpa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KLpath</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">79</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KRBHBE points to the current header address (next set to be read)</span>
+<span class="w">   </span><span class="n">KRbhbe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRbnpa</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBRHEN points to the ending address of the header block</span>
+<span class="w">   </span><span class="n">KRbhen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRbhbe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KRBDBE points to the current data address (next set to be read)</span>
+<span class="w">   </span><span class="n">KRbdbe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRbhen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBRDEN points to the ending address of the data block</span>
+<span class="w">   </span><span class="n">KRbden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRbdbe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KRBPAT points to the pathname for this read buffer</span>
+<span class="w">   </span><span class="n">KRbpat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRbden</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     Write Buffer information</span>
+<span class="w">   </span><span class="c">!     KWBNPA points to the number of characters in the pathname</span>
+<span class="w">   </span><span class="n">KWbnpa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KRbpat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">79</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KWBSIZ points to a flag if the data size has been pre-specified</span>
+<span class="w">   </span><span class="n">KWbsiz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KWbnpa</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KWBHAD points to the current address of the header block</span>
+<span class="w">   </span><span class="n">KWbhad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KWbsiz</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KWBDAD points to the current address of the data block</span>
+<span class="w">   </span><span class="n">KWbdad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KWbhad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KRBPAT points to the pathname for this write buffer</span>
+<span class="w">   </span><span class="n">KWbpat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KWbdad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="n">KComp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KWbpat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">79</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">NCpw</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="n">KEy3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KComp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NComp</span>
+
+<span class="w">   </span><span class="c">!     Pointers for pathname bins (generally 2nd char is 'B')</span>
+
+<span class="w">   </span><span class="c">!     KBSTAT points to the status flag of the bin</span>
+<span class="w">   </span><span class="n">KBstat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">!     KBNPAT points to the number of characters in this pathname</span>
+<span class="w">   </span><span class="n">KBnpat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBstat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBPATH points to the pathname</span>
+<span class="w">   </span><span class="n">KBpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBnpat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBAINF points to the address of the information block</span>
+<span class="w">   </span><span class="c">!     The following variables are used with the length of the pathname</span>
+<span class="w">   </span><span class="c">!     (in words) added to them</span>
+<span class="w">   </span><span class="n">KBainf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBpath</span>
+
+<span class="w">   </span><span class="c">!     KBNHEA points to the number of header words stored for this record</span>
+<span class="w">   </span><span class="n">KBnhea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBainf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBNDAT points to the number of data words stored for this record</span>
+<span class="w">   </span><span class="n">KBndat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBnhea</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBLNDA points to the logical number of data (for example, the</span>
+<span class="w">   </span><span class="c">!     number of uncompressed data, or data without missing flags</span>
+<span class="w">   </span><span class="n">KBlnda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBndat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBTYPE points to the data type (e.g., time-series)</span>
+<span class="w">   </span><span class="n">KBtype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBlnda</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBTAG points to the record tag identifier</span>
+<span class="w">   </span><span class="n">KBtag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBtype</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KBHASH points to the hash code used for this record</span>
+<span class="w">   </span><span class="n">KBhash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBtag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NTag</span>
+
+<span class="w">   </span><span class="c">!     KBRES1 is a reserved area</span>
+<span class="w">   </span><span class="n">KBres1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBhash</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     Figure out the number of words for each pathname in the bin,</span>
+<span class="w">   </span><span class="c">!     excluding the pathname:</span>
+<span class="w">   </span><span class="c">!     (actual space = NLBIN + NWPATH)</span>
+<span class="w">   </span><span class="n">NLbin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KBres1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">KBstat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     Data information block buffer (generally 2nd char is 'I')</span>
+
+<span class="w">   </span><span class="c">!     KIFLAG points fo a flag indicating a information block (=-9753)</span>
+<span class="w">   </span><span class="n">KIflag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KISTAT points to this records status</span>
+<span class="w">   </span><span class="n">KIstat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIflag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KINPAT point to the number of characters in the pathname</span>
+<span class="w">   </span><span class="n">KInpat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIstat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIPATH points to the pathname for this record</span>
+<span class="w">   </span><span class="n">KIpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KInpat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     The following are added to the number of words in the pathname</span>
+
+<span class="w">   </span><span class="c">!     KIPASS is the record password (2 words long) (encoded)</span>
+<span class="w">   </span><span class="n">KIpass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIpath</span>
+
+<span class="w">   </span><span class="c">!     KIADAT points to the data location</span>
+<span class="w">   </span><span class="n">KIadat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIpass</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NPass</span>
+
+<span class="w">   </span><span class="c">!     KINDAT points to the length of the data</span>
+<span class="w">   </span><span class="n">KIndat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIadat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KILNDA points to the logical number of data (e.g., uncompressed)</span>
+<span class="w">   </span><span class="n">KIlnda</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIndat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIVER points to the record version number (number times written)</span>
+<span class="w">   </span><span class="n">KIver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIlnda</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIPROG points to the program which last wrote to this record</span>
+<span class="w">   </span><span class="n">KIprog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIver</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIDATE, KITIME points to the date and time last written to</span>
+<span class="w">   </span><span class="n">KIdate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIprog</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NProg</span>
+<span class="w">   </span><span class="n">KItime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIdate</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NDate</span>
+
+<span class="w">   </span><span class="c">!     KITAG point to the record tag</span>
+<span class="w">   </span><span class="n">KItag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItime</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NTime</span>
+
+<span class="w">   </span><span class="c">!     KITYPE point to the data type (e.g., time-series)</span>
+<span class="w">   </span><span class="n">KItype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">NTag</span>
+
+<span class="w">   </span><span class="c">!     KICOMP points to the data compression flag (=0 if no compression)</span>
+<span class="w">   </span><span class="n">KIcomp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KItype</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIQUAL points to the data quality flag (or alternative data flag)</span>
+<span class="w">   </span><span class="n">KIqual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIcomp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIAIHE points to the address of the internal header</span>
+<span class="w">   </span><span class="n">KIaihe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIqual</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KINIHE points to the length of the internal header</span>
+<span class="w">   </span><span class="n">KInihe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIaihe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIACHE points to the address of the compression header</span>
+<span class="w">   </span><span class="n">KIache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KInihe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KINCHE points to the length of the compression header</span>
+<span class="w">   </span><span class="n">KInche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIache</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIAUHE points to the address of the User's header</span>
+<span class="w">   </span><span class="n">KIauhe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KInche</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KINUHE points to the length of the User's header</span>
+<span class="w">   </span><span class="n">KInuhe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIauhe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIPREC points to the data precision (1=tenth, 2=hundredth)</span>
+<span class="w">   </span><span class="n">KIprec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KInuhe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     KIRES is a reserved spot for future use.</span>
+<span class="w">   </span><span class="n">KIres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIprec</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     compute the length of the information block, less the pathname</span>
+<span class="w">   </span><span class="n">NInfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">KIres</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">KIflag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">!     INITILIZATION COMPLETE</span>
+
+<span class="w">   </span><span class="c">!     CALL TRKSET ( 'SUBVER2', CVERS(3:3))</span>
+
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">MLevel</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MUnit</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="n">t5</span><span class="p">,</span><span class="w"> </span><span class="s2">"-----DSS---ZINIT:  Exit"</span><span class="p">)</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">zinit</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

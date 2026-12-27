@@ -1,0 +1,675 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>hspf_irrigation_state &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>hspf_irrigation_state
+      <small>Module</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.3% of total for modules and submodules.">10 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/IRRIGSTATE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/irrigstate.f90.html'>IRRIGSTATE.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">hspf_irrigation_state</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irrwfg">irrwfg</a>
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irvadd">irvadd</a>
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irmadd">irmadd</a>
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irwadd">irwadd</a>
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irdadd">irdadd</a>
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irsadd">irsadd</a>
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irosv">irosv</a>
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irosvr">irosvr</a>
+            <a class="list-group-item" href="../module/hspf_irrigation_state.html#variable-irosvd">irosvd</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+<br>          <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_irrigation_state~~UsesGraph Pages: 1 -->
+<svg id="modulehspf_irrigation_stateUsesGraph" width="238pt" height="32pt"
+ viewBox="0.00 0.00 238.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_irrigation_state~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>module~~hspf_irrigation_state~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 234.04,-27.52 234.04,4 -4,4"/>
+<!-- module~hspf_irrigation_state -->
+<g id="module~~hspf_irrigation_state~~UsesGraph_node1" class="node">
+<title>module~hspf_irrigation_state</title>
+<polygon fill="none" stroke="black" points="230.04,-23.52 121.77,-23.52 121.77,0 230.04,0 230.04,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="175.9" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_irrigation_state</text>
+</g>
+<!-- iso_fortran_env -->
+<g id="module~~hspf_irrigation_state~~UsesGraph_node2" class="node">
+<title>iso_fortran_env</title>
+<g id="a_module~~hspf_irrigation_state~~UsesGraph_node2"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="85.77,-23.52 0,-23.52 0,0 85.77,0 85.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="42.88" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_irrigation_state&#45;&gt;iso_fortran_env -->
+<g id="module~~hspf_irrigation_state~~UsesGraph_edge1" class="edge">
+<title>module~hspf_irrigation_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M121.61,-11.76C113.62,-11.76 105.37,-11.76 97.37,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="97.39,-8.26 87.39,-11.76 97.39,-15.26 97.39,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+          <div class="card">
+      <h3 class="card-header card-title bg-light">Used by</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: module~~hspf_irrigation_state~~UsedByGraph Pages: 1 -->
+<svg id="modulehspf_irrigation_stateUsedByGraph" width="206pt" height="200pt"
+ viewBox="0.00 0.00 206.00 200.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="module~~hspf_irrigation_state~~UsedByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 195.52)">
+<title>module~~hspf_irrigation_state~~UsedByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-195.52 202.27,-195.52 202.27,4 -4,4"/>
+<!-- module~hspf_irrigation_state -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_node1" class="node">
+<title>module~hspf_irrigation_state</title>
+<polygon fill="none" stroke="black" points="108.27,-107.52 0,-107.52 0,-84 108.27,-84 108.27,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="54.13" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50">hspf_irrigation_state</text>
+</g>
+<!-- proc~pirgtf -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_node2" class="node">
+<title>proc~pirgtf</title>
+<g id="a_module~~hspf_irrigation_state~~UsedByGraph_node2"><a xlink:href="../proc/pirgtf.html" xlink:title="pirgtf">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.27,-191.52 144.27,-191.52 144.27,-168 198.27,-168 198.27,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.27" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pirgtf</text>
+</a>
+</g>
+</g>
+<!-- proc~pirgtf&#45;&gt;module~hspf_irrigation_state -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_edge1" class="edge">
+<title>proc~pirgtf&#45;&gt;module~hspf_irrigation_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.77,-167.72C134.71,-153.81 103.1,-130.76 80.81,-114.49"/>
+<polygon fill="#000000" stroke="#000000" points="82.96,-111.73 72.82,-108.66 78.84,-117.39 82.96,-111.73"/>
+</g>
+<!-- proc~pirgtr -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_node3" class="node">
+<title>proc~pirgtr</title>
+<g id="a_module~~hspf_irrigation_state~~UsedByGraph_node3"><a xlink:href="../proc/pirgtr.html" xlink:title="pirgtr">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.27,-149.52 144.27,-149.52 144.27,-126 198.27,-126 198.27,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.27" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pirgtr</text>
+</a>
+</g>
+</g>
+<!-- proc~pirgtr&#45;&gt;module~hspf_irrigation_state -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_edge2" class="edge">
+<title>proc~pirgtr&#45;&gt;module~hspf_irrigation_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M143.86,-128.12C130.61,-123.29 114.21,-117.31 99.13,-111.81"/>
+<polygon fill="#000000" stroke="#000000" points="100.46,-108.57 89.86,-108.43 98.06,-115.14 100.46,-108.57"/>
+</g>
+<!-- proc~pirstf -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_node4" class="node">
+<title>proc~pirstf</title>
+<g id="a_module~~hspf_irrigation_state~~UsedByGraph_node4"><a xlink:href="../proc/pirstf.html" xlink:title="pirstf">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.27,-107.52 144.27,-107.52 144.27,-84 198.27,-84 198.27,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.27" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pirstf</text>
+</a>
+</g>
+</g>
+<!-- proc~pirstf&#45;&gt;module~hspf_irrigation_state -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_edge3" class="edge">
+<title>proc~pirstf&#45;&gt;module~hspf_irrigation_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M143.86,-95.76C136.64,-95.76 128.5,-95.76 120.14,-95.76"/>
+<polygon fill="#000000" stroke="#000000" points="120.19,-92.26 110.19,-95.76 120.19,-99.26 120.19,-92.26"/>
+</g>
+<!-- proc~pirstr -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_node5" class="node">
+<title>proc~pirstr</title>
+<g id="a_module~~hspf_irrigation_state~~UsedByGraph_node5"><a xlink:href="../proc/pirstr.html" xlink:title="pirstr">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.27,-65.52 144.27,-65.52 144.27,-42 198.27,-42 198.27,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.27" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pirstr</text>
+</a>
+</g>
+</g>
+<!-- proc~pirstr&#45;&gt;module~hspf_irrigation_state -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_edge4" class="edge">
+<title>proc~pirstr&#45;&gt;module~hspf_irrigation_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M143.86,-63.4C130.61,-68.23 114.21,-74.21 99.13,-79.71"/>
+<polygon fill="#000000" stroke="#000000" points="98.06,-76.38 89.86,-83.09 100.46,-82.95 98.06,-76.38"/>
+</g>
+<!-- proc~ppirrg -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_node6" class="node">
+<title>proc~ppirrg</title>
+<g id="a_module~~hspf_irrigation_state~~UsedByGraph_node6"><a xlink:href="../proc/ppirrg.html" xlink:title="ppirrg">
+<polygon fill="#d9534f" stroke="#d9534f" points="198.27,-23.52 144.27,-23.52 144.27,0 198.27,0 198.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="171.27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ppirrg</text>
+</a>
+</g>
+</g>
+<!-- proc~ppirrg&#45;&gt;module~hspf_irrigation_state -->
+<g id="module~~hspf_irrigation_state~~UsedByGraph_edge5" class="edge">
+<title>proc~ppirrg&#45;&gt;module~hspf_irrigation_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M153.77,-23.8C134.71,-37.71 103.1,-60.76 80.81,-77.03"/>
+<polygon fill="#000000" stroke="#000000" points="78.84,-74.13 72.82,-82.86 82.96,-79.79 78.84,-74.13"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsedByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsedByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+      <br>
+
+
+        <section>
+          <h2>Variables</h2>
+            <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Visibility</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irrwfg"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irrwfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irvadd"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irvadd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irmadd"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irmadd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irwadd"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irwadd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irdadd"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irdadd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irsadd"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irsadd</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irosv"></span>
+              integer,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irosv</strong>(500)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irosvr"></span>
+              real,
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irosvr</strong>(500)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-irosvd"></span>
+              real(kind=REAL64),
+            </td>
+              <td>public</td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>irosvd</strong>(250)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+        </section>
+        <br>
+
+
+
+
+
+
+
+
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

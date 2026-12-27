@@ -1,0 +1,719 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>ZDSSIZSTATE.F90 &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>ZDSSIZSTATE.F90
+      <small>Source File</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.0% of total for source files.">14 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/ZDSSIZSTATE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+            <li class="breadcrumb-item active" aria-current="page">ZDSSIZSTATE.F90</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+        <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#mods-0"
+         aria-expanded="false" aria-controls="mods-0">
+         <h4 class="card-header bg-primary text-white">Modules</h4>
+      </a>
+      <div id="mods-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/hec_zdssiz_state.html">hec_zdssiz_state</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../sourcefile/zdssizstate.f90.html#src">ZDSSIZSTATE.F90</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    <div class="col-md-9" id='text'>
+
+      <br>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">This file depends on</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: sourcefile~~zdssizstate.f90~~EfferentGraph Pages: 1 -->
+<svg id="sourcefilezdssizstatef90EfferentGraph" width="252pt" height="32pt"
+ viewBox="0.00 0.00 252.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~zdssizstate.f90~~EfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>sourcefile~~zdssizstate.f90~~EfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 248.29,-27.52 248.29,4 -4,4"/>
+<!-- sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~EfferentGraph_node1" class="node">
+<title>sourcefile~zdssizstate.f90</title>
+<polygon fill="none" stroke="black" points="244.29,-23.52 142.02,-23.52 142.02,0 244.29,0 244.29,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="193.15" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">ZDSSIZSTATE.F90</text>
+</g>
+<!-- sourcefile~zdsskzstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~EfferentGraph_node2" class="node">
+<title>sourcefile~zdsskzstate.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~EfferentGraph_node2"><a xlink:href="../sourcefile/zdsskzstate.f90.html" xlink:title="ZDSSKZSTATE.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="106.02,-23.52 0,-23.52 0,0 106.02,0 106.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="53.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZDSSKZSTATE.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zdssizstate.f90&#45;&gt;sourcefile~zdsskzstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~EfferentGraph_edge1" class="edge">
+<title>sourcefile~zdssizstate.f90&#45;&gt;sourcefile~zdsskzstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M141.89,-11.76C134.03,-11.76 125.81,-11.76 117.69,-11.76"/>
+<polygon fill="#000000" stroke="#000000" points="117.84,-8.26 107.84,-11.76 117.84,-15.26 117.84,-8.26"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#EfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="EfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="188pt" height="32pt"
+ viewBox="0.00 0.00 188.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 183.89,-27.52 183.89,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="65.52,-23.52 0,-23.52 0,0 65.52,0 65.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="32.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="179.89,-23.52 83.62,-23.52 83.62,0 179.89,0 179.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="131.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Files dependent on this one</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: sourcefile~~zdssizstate.f90~~AfferentGraph Pages: 1 -->
+<svg id="sourcefilezdssizstatef90AfferentGraph" width="224pt" height="914pt"
+ viewBox="0.00 0.00 224.00 914.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 909.52)">
+<title>sourcefile~~zdssizstate.f90~~AfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-909.52 219.79,-909.52 219.79,4 -4,4"/>
+<!-- sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node1" class="node">
+<title>sourcefile~zdssizstate.f90</title>
+<polygon fill="none" stroke="black" points="102.27,-464.52 0,-464.52 0,-441 102.27,-441 102.27,-464.52"/>
+<text xml:space="preserve" text-anchor="middle" x="51.13" y="-448.78" font-family="Helvetica,sans-Serif" font-size="10.50">ZDSSIZSTATE.F90</text>
+</g>
+<!-- sourcefile~zcatfi.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node2" class="node">
+<title>sourcefile~zcatfi.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node2"><a xlink:href="../sourcefile/zcatfi.f90.html" xlink:title="ZCATFI.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="212.04,-905.52 142.02,-905.52 142.02,-882 212.04,-882 212.04,-905.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-889.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZCATFI.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zcatfi.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge1" class="edge">
+<title>sourcefile~zcatfi.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M147.45,-881.54C143.96,-879.06 140.75,-876.15 138.27,-872.76 90.84,-808.08 62.22,-554.67 54.36,-476.11"/>
+<polygon fill="#000000" stroke="#000000" points="57.84,-475.8 53.39,-466.19 50.88,-476.48 57.84,-475.8"/>
+</g>
+<!-- sourcefile~zcheck.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node3" class="node">
+<title>sourcefile~zcheck.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node3"><a xlink:href="../sourcefile/zcheck.f90.html" xlink:title="ZCHECK.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="215.04,-863.52 139.02,-863.52 139.02,-840 215.04,-840 215.04,-863.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-847.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZCHECK.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zcheck.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge2" class="edge">
+<title>sourcefile~zcheck.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M147.89,-839.75C144.25,-837.22 140.88,-834.24 138.27,-830.76 95.22,-773.38 64.14,-549.46 54.95,-476.14"/>
+<polygon fill="#000000" stroke="#000000" points="58.45,-475.99 53.76,-466.5 51.51,-476.85 58.45,-475.99"/>
+</g>
+<!-- sourcefile~zcorec.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node4" class="node">
+<title>sourcefile~zcorec.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node4"><a xlink:href="../sourcefile/zcorec.f90.html" xlink:title="ZCOREC.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="215.79,-821.52 138.27,-821.52 138.27,-798 215.79,-798 215.79,-821.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-805.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZCOREC.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zcorec.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge3" class="edge">
+<title>sourcefile~zcorec.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M147.98,-797.69C144.32,-795.17 140.93,-792.2 138.27,-788.76 63.05,-691.26 53.04,-535.13 52.06,-476.25"/>
+<polygon fill="#000000" stroke="#000000" points="55.56,-476.41 51.98,-466.43 48.56,-476.46 55.56,-476.41"/>
+</g>
+<!-- sourcefile~zdelet.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node5" class="node">
+<title>sourcefile~zdelet.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node5"><a xlink:href="../sourcefile/zdelet.f90.html" xlink:title="ZDELET.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="213.16,-779.52 140.9,-779.52 140.9,-756 213.16,-756 213.16,-779.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-763.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZDELET.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zdelet.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge4" class="edge">
+<title>sourcefile~zdelet.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M148.08,-755.61C144.41,-753.1 140.99,-750.16 138.27,-746.76 71.57,-663.28 56.51,-529.77 53.12,-476.16"/>
+<polygon fill="#000000" stroke="#000000" points="56.63,-476.18 52.59,-466.38 49.64,-476.56 56.63,-476.18"/>
+</g>
+<!-- sourcefile~zfsize.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node6" class="node">
+<title>sourcefile~zfsize.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node6"><a xlink:href="../sourcefile/zfsize.f90.html" xlink:title="ZFSIZE.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="212.04,-737.52 142.02,-737.52 142.02,-714 212.04,-714 212.04,-737.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-721.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZFSIZE.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zfsize.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge5" class="edge">
+<title>sourcefile~zfsize.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M148.6,-713.75C144.76,-711.2 141.16,-708.21 138.27,-704.76 80.02,-635.08 60.45,-523.95 54.49,-476.02"/>
+<polygon fill="#000000" stroke="#000000" points="57.99,-475.79 53.38,-466.26 51.04,-476.59 57.99,-475.79"/>
+</g>
+<!-- sourcefile~zinit.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node7" class="node">
+<title>sourcefile~zinit.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node7"><a xlink:href="../sourcefile/zinit.f90.html" xlink:title="ZINIT.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="206.41,-695.52 147.65,-695.52 147.65,-672 206.41,-672 206.41,-695.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-679.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZINIT.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zinit.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge6" class="edge">
+<title>sourcefile~zinit.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M148.78,-671.6C144.92,-669.07 141.26,-666.13 138.27,-662.76 88.36,-606.57 65.01,-517.54 56.35,-475.8"/>
+<polygon fill="#000000" stroke="#000000" points="59.81,-475.29 54.45,-466.16 52.94,-476.64 59.81,-475.29"/>
+</g>
+<!-- sourcefile~zinqir.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node8" class="node">
+<title>sourcefile~zinqir.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node8"><a xlink:href="../sourcefile/zinqir.f90.html" xlink:title="ZINQIR.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="211.66,-653.52 142.4,-653.52 142.4,-630 211.66,-630 211.66,-653.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-637.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZINQIR.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zinqir.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge7" class="edge">
+<title>sourcefile~zinqir.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M149.41,-629.62C145.38,-627.06 141.5,-624.1 138.27,-620.76 96.7,-577.76 70.63,-510.7 59.08,-475.73"/>
+<polygon fill="#000000" stroke="#000000" points="62.43,-474.7 56.06,-466.23 55.76,-476.82 62.43,-474.7"/>
+</g>
+<!-- sourcefile~znwbin.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node9" class="node">
+<title>sourcefile~znwbin.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node9"><a xlink:href="../sourcefile/znwbin.f90.html" xlink:title="ZNWBIN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="214.29,-611.52 139.77,-611.52 139.77,-588 214.29,-588 214.29,-611.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-595.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZNWBIN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~znwbin.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge8" class="edge">
+<title>sourcefile~znwbin.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M150.55,-587.74C146.21,-585.11 141.93,-582.1 138.27,-578.76 104.71,-548.16 77.48,-502.06 63.15,-474.93"/>
+<polygon fill="#000000" stroke="#000000" points="66.36,-473.52 58.67,-466.23 60.13,-476.72 66.36,-473.52"/>
+</g>
+<!-- sourcefile~znwrit.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node10" class="node">
+<title>sourcefile~znwrit.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node10"><a xlink:href="../sourcefile/znwrit.f90.html" xlink:title="ZNWRIT.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="213.54,-569.52 140.52,-569.52 140.52,-546 213.54,-546 213.54,-569.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-553.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZNWRIT.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~znwrit.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge9" class="edge">
+<title>sourcefile~znwrit.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M151.86,-545.58C147.21,-542.89 142.48,-539.9 138.27,-536.76 112.5,-517.57 86.6,-491.11 70.03,-473.05"/>
+<polygon fill="#000000" stroke="#000000" points="73,-471.12 63.7,-466.05 67.81,-475.81 73,-471.12"/>
+</g>
+<!-- sourcefile~zopen.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node11" class="node">
+<title>sourcefile~zopen.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node11"><a xlink:href="../sourcefile/zopen.f90.html" xlink:title="ZOPEN.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="211.66,-527.52 142.4,-527.52 142.4,-504 211.66,-504 211.66,-527.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-511.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZOPEN.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zopen.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge10" class="edge">
+<title>sourcefile~zopen.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M152.14,-503.61C133.37,-494.07 107,-480.66 86.04,-470"/>
+<polygon fill="#000000" stroke="#000000" points="87.8,-466.97 77.3,-465.56 84.63,-473.21 87.8,-466.97"/>
+</g>
+<!-- sourcefile~zowrit.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node12" class="node">
+<title>sourcefile~zowrit.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node12"><a xlink:href="../sourcefile/zowrit.f90.html" xlink:title="ZOWRIT.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="213.91,-485.52 140.15,-485.52 140.15,-462 213.91,-462 213.91,-485.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-469.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZOWRIT.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zowrit.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge11" class="edge">
+<title>sourcefile~zowrit.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M139.86,-467.63C131.63,-466.23 122.65,-464.71 113.68,-463.19"/>
+<polygon fill="#000000" stroke="#000000" points="114.33,-459.75 103.88,-461.53 113.16,-466.65 114.33,-459.75"/>
+</g>
+<!-- sourcefile~zrdbuf.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node13" class="node">
+<title>sourcefile~zrdbuf.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node13"><a xlink:href="../sourcefile/zrdbuf.f90.html" xlink:title="ZRDBUF.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="214.29,-443.52 139.77,-443.52 139.77,-420 214.29,-420 214.29,-443.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-427.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZRDBUF.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zrdbuf.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge12" class="edge">
+<title>sourcefile~zrdbuf.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M139.53,-437.95C131.4,-439.33 122.56,-440.82 113.73,-442.32"/>
+<polygon fill="#000000" stroke="#000000" points="113.37,-438.83 104.1,-443.95 114.54,-445.73 113.37,-438.83"/>
+</g>
+<!-- sourcefile~zrdinf.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node14" class="node">
+<title>sourcefile~zrdinf.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node14"><a xlink:href="../sourcefile/zrdinf.f90.html" xlink:title="ZRDINF.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="212.41,-401.52 141.65,-401.52 141.65,-378 212.41,-378 212.41,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZRDINF.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zrdinf.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge13" class="edge">
+<title>sourcefile~zrdinf.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M152.14,-401.91C133.37,-411.45 107,-424.86 86.04,-435.52"/>
+<polygon fill="#000000" stroke="#000000" points="84.63,-432.31 77.3,-439.96 87.8,-438.55 84.63,-432.31"/>
+</g>
+<!-- sourcefile~zreadx.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node15" class="node">
+<title>sourcefile~zreadx.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node15"><a xlink:href="../sourcefile/zreadx.f90.html" xlink:title="ZREADX.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="214.66,-359.52 139.4,-359.52 139.4,-336 214.66,-336 214.66,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZREADX.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zreadx.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge14" class="edge">
+<title>sourcefile~zreadx.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M151.86,-359.94C147.21,-362.63 142.48,-365.62 138.27,-368.76 112.5,-387.95 86.6,-414.41 70.03,-432.47"/>
+<polygon fill="#000000" stroke="#000000" points="67.81,-429.71 63.7,-439.47 73,-434.4 67.81,-429.71"/>
+</g>
+<!-- sourcefile~zrrtsb.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node16" class="node">
+<title>sourcefile~zrrtsb.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node16"><a xlink:href="../sourcefile/zrrtsb.f90.html" xlink:title="ZRRTSB.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="214.29,-317.52 139.77,-317.52 139.77,-294 214.29,-294 214.29,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZRRTSB.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zrrtsb.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge15" class="edge">
+<title>sourcefile~zrrtsb.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M150.55,-317.78C146.21,-320.41 141.93,-323.42 138.27,-326.76 104.71,-357.36 77.48,-403.46 63.15,-430.59"/>
+<polygon fill="#000000" stroke="#000000" points="60.13,-428.8 58.67,-439.29 66.36,-432 60.13,-428.8"/>
+</g>
+<!-- sourcefile~zrrtsx.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node17" class="node">
+<title>sourcefile~zrrtsx.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node17"><a xlink:href="../sourcefile/zrrtsx.f90.html" xlink:title="ZRRTSX.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="214.29,-275.52 139.77,-275.52 139.77,-252 214.29,-252 214.29,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZRRTSX.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zrrtsx.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge16" class="edge">
+<title>sourcefile~zrrtsx.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M149.41,-275.9C145.38,-278.46 141.5,-281.42 138.27,-284.76 96.7,-327.76 70.63,-394.82 59.08,-429.79"/>
+<polygon fill="#000000" stroke="#000000" points="55.76,-428.7 56.06,-439.29 62.43,-430.82 55.76,-428.7"/>
+</g>
+<!-- sourcefile~zset.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node18" class="node">
+<title>sourcefile~zset.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node18"><a xlink:href="../sourcefile/zset.f90.html" xlink:title="ZSET.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="206.41,-233.52 147.65,-233.52 147.65,-210 206.41,-210 206.41,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZSET.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zset.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge17" class="edge">
+<title>sourcefile~zset.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M148.78,-233.92C144.92,-236.45 141.26,-239.39 138.27,-242.76 88.36,-298.95 65.01,-387.98 56.35,-429.72"/>
+<polygon fill="#000000" stroke="#000000" points="52.94,-428.88 54.45,-439.36 59.81,-430.23 52.94,-428.88"/>
+</g>
+<!-- sourcefile~zsrtsx.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node19" class="node">
+<title>sourcefile~zsrtsx.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node19"><a xlink:href="../sourcefile/zsrtsx.f90.html" xlink:title="ZSRTSX.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="213.91,-191.52 140.15,-191.52 140.15,-168 213.91,-168 213.91,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZSRTSX.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zsrtsx.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge18" class="edge">
+<title>sourcefile~zsrtsx.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M148.6,-191.77C144.76,-194.32 141.16,-197.31 138.27,-200.76 80.02,-270.44 60.45,-381.57 54.49,-429.5"/>
+<polygon fill="#000000" stroke="#000000" points="51.04,-428.93 53.38,-439.26 57.99,-429.73 51.04,-428.93"/>
+</g>
+<!-- sourcefile~ztagfi.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node20" class="node">
+<title>sourcefile~ztagfi.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node20"><a xlink:href="../sourcefile/ztagfi.f90.html" xlink:title="ZTAGFI.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="212.41,-149.52 141.65,-149.52 141.65,-126 212.41,-126 212.41,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZTAGFI.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~ztagfi.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge19" class="edge">
+<title>sourcefile~ztagfi.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M148.08,-149.91C144.41,-152.42 140.99,-155.36 138.27,-158.76 71.57,-242.24 56.51,-375.75 53.12,-429.36"/>
+<polygon fill="#000000" stroke="#000000" points="49.64,-428.96 52.59,-439.14 56.63,-429.34 49.64,-428.96"/>
+</g>
+<!-- sourcefile~zudall.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node21" class="node">
+<title>sourcefile~zudall.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node21"><a xlink:href="../sourcefile/zudall.f90.html" xlink:title="ZUDALL.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="213.91,-107.52 140.15,-107.52 140.15,-84 213.91,-84 213.91,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZUDALL.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zudall.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge20" class="edge">
+<title>sourcefile~zudall.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M147.98,-107.83C144.32,-110.35 140.93,-113.32 138.27,-116.76 63.05,-214.26 53.04,-370.39 52.06,-429.27"/>
+<polygon fill="#000000" stroke="#000000" points="48.56,-429.06 51.98,-439.09 55.56,-429.11 48.56,-429.06"/>
+</g>
+<!-- sourcefile~zuprts.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node22" class="node">
+<title>sourcefile~zuprts.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node22"><a xlink:href="../sourcefile/zuprts.f90.html" xlink:title="ZUPRTS.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="214.29,-65.52 139.77,-65.52 139.77,-42 214.29,-42 214.29,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZUPRTS.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zuprts.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge21" class="edge">
+<title>sourcefile~zuprts.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M147.89,-65.77C144.25,-68.3 140.88,-71.28 138.27,-74.76 95.22,-132.14 64.14,-356.06 54.95,-429.38"/>
+<polygon fill="#000000" stroke="#000000" points="51.51,-428.67 53.76,-439.02 58.45,-429.53 51.51,-428.67"/>
+</g>
+<!-- sourcefile~zwritx.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_node23" class="node">
+<title>sourcefile~zwritx.f90</title>
+<g id="a_sourcefile~~zdssizstate.f90~~AfferentGraph_node23"><a xlink:href="../sourcefile/zwritx.f90.html" xlink:title="ZWRITX.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="213.91,-23.52 140.15,-23.52 140.15,0 213.91,0 213.91,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="177.03" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ZWRITX.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~zwritx.f90&#45;&gt;sourcefile~zdssizstate.f90 -->
+<g id="sourcefile~~zdssizstate.f90~~AfferentGraph_edge22" class="edge">
+<title>sourcefile~zwritx.f90&#45;&gt;sourcefile~zdssizstate.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M147.45,-23.98C143.96,-26.46 140.75,-29.37 138.27,-32.76 90.84,-97.44 62.22,-350.85 54.36,-429.41"/>
+<polygon fill="#000000" stroke="#000000" points="50.88,-429.04 53.39,-439.33 57.84,-429.72 50.88,-429.04"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#AfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="AfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="188pt" height="32pt"
+ viewBox="0.00 0.00 188.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 183.89,-27.52 183.89,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="65.52,-23.52 0,-23.52 0,0 65.52,0 65.52,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="32.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="179.89,-23.52 83.62,-23.52 83.62,0 179.89,0 179.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="131.76" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+<br>
+      <section>
+        <h2><span class="anchor" id="src"></span>Source Code</h2>
+        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="k">MODULE </span><span class="n">hec_zdssiz_state</span>
+<a id="ln-2" name="ln-2" href="#ln-2"></a><span class="w">   </span><span class="k">USE</span><span class="p">,</span><span class="w"> </span><span class="k">INTRINSIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">INT32</span>
+<a id="ln-3" name="ln-3" href="#ln-3"></a><span class="w">   </span><span class="k">USE </span><span class="n">hec_zdsskz_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="n">nbsize</span>
+<a id="ln-4" name="ln-4" href="#ln-4"></a><span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+<a id="ln-5" name="ln-5" href="#ln-5"></a><span class="w">   </span><span class="k">PRIVATE</span>
+<a id="ln-6" name="ln-6" href="#ln-6"></a><span class="w">   </span><span class="c">!     ---------------------------------------</span>
+<a id="ln-7" name="ln-7" href="#ln-7"></a>
+<a id="ln-8" name="ln-8" href="#ln-8"></a><span class="w">   </span><span class="c">!     DSS integer values common block</span>
+<a id="ln-9" name="ln-9" href="#ln-9"></a>
+<a id="ln-10" name="ln-10" href="#ln-10"></a><span class="w">   </span><span class="kt">INTEGER</span><span class="p">(</span><span class="nb">KIND</span><span class="o">=</span><span class="n">INT32</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ipbadd</span><span class="p">,</span><span class="w"> </span><span class="n">ipnbin</span><span class="p">(</span><span class="n">nbsize</span><span class="p">),</span><span class="w"> </span><span class="n">info</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span><span class="w"> </span><span class="n">izero</span><span class="p">,</span><span class="w"> </span><span class="n">ipass</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<a id="ln-11" name="ln-11" href="#ln-11"></a><span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">info_real</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<a id="ln-12" name="ln-12" href="#ln-12"></a><span class="w">   </span><span class="k">EQUIVALENCE</span><span class="p">(</span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">info_real</span><span class="p">)</span>
+<a id="ln-13" name="ln-13" href="#ln-13"></a>
+<a id="ln-14" name="ln-14" href="#ln-14"></a><span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ihash</span><span class="p">,</span><span class="w"> </span><span class="n">jpnbin</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-15" name="ln-15" href="#ln-15"></a><span class="w">         </span><span class="n">nppwrd</span><span class="p">,</span><span class="w"> </span><span class="n">npmwrd</span><span class="p">,</span><span class="w"> </span><span class="n">iploop</span><span class="p">,</span><span class="w"> </span><span class="n">irenam</span><span class="p">,</span><span class="w"> </span><span class="n">irntyp</span><span class="p">,</span><span class="w"> </span><span class="n">ibver</span><span class="p">,</span><span class="w"> </span><span class="n">jtagfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-16" name="ln-16" href="#ln-16"></a><span class="w">         </span><span class="n">itype</span><span class="p">,</span><span class="w"> </span><span class="n">ihsize</span><span class="p">,</span><span class="w"> </span><span class="n">iprec</span>
+<a id="ln-17" name="ln-17" href="#ln-17"></a><span class="w">   </span><span class="c">!     ---------------------------------------</span>
+<a id="ln-18" name="ln-18" href="#ln-18"></a><span class="w">   </span><span class="k">DATA </span><span class="n">IHsize</span><span class="o">/</span><span class="mi">0</span><span class="o">/</span>
+<a id="ln-19" name="ln-19" href="#ln-19"></a>
+<a id="ln-20" name="ln-20" href="#ln-20"></a><span class="w">   </span><span class="k">DATA </span><span class="n">IPrec</span><span class="o">/</span><span class="mi">0</span><span class="o">/</span>
+<a id="ln-21" name="ln-21" href="#ln-21"></a>
+<a id="ln-22" name="ln-22" href="#ln-22"></a><span class="w">   </span><span class="k">DATA </span><span class="n">IZero</span><span class="o">/</span><span class="mi">0</span><span class="o">/</span>
+<a id="ln-23" name="ln-23" href="#ln-23"></a>
+<a id="ln-24" name="ln-24" href="#ln-24"></a><span class="w">   </span><span class="k">PUBLIC</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-25" name="ln-25" href="#ln-25"></a><span class="w">         </span><span class="n">ipbadd</span><span class="p">,</span><span class="w"> </span><span class="n">ipnbin</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">izero</span><span class="p">,</span><span class="w"> </span><span class="n">ipass</span><span class="p">,</span><span class="w"> </span><span class="n">info_real</span><span class="p">,</span><span class="w"> </span><span class="n">ihash</span><span class="p">,</span><span class="w"> </span><span class="n">jpnbin</span><span class="p">,</span><span class="w"> </span><span class="n">nppwrd</span><span class="p">,</span><span class="w"> </span><span class="n">npmwrd</span><span class="p">,</span><span class="w"> </span><span class="n">iploop</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-26" name="ln-26" href="#ln-26"></a><span class="w">         </span><span class="n">irenam</span><span class="p">,</span><span class="w"> </span><span class="n">irntyp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="ln-27" name="ln-27" href="#ln-27"></a><span class="w">         </span><span class="n">ibver</span><span class="p">,</span><span class="w"> </span><span class="n">jtagfl</span><span class="p">,</span><span class="w"> </span><span class="n">itype</span><span class="p">,</span><span class="w"> </span><span class="n">ihsize</span><span class="p">,</span><span class="w"> </span><span class="n">iprec</span>
+<a id="ln-28" name="ln-28" href="#ln-28"></a><span class="k">END MODULE </span><span class="n">hec_zdssiz_state</span>
+</pre></div>
+
+      </section>
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

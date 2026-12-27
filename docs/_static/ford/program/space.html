@@ -1,0 +1,942 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>SPACE &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>SPACE      <small>Program</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 5.3% of total for programs.">47 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/SPACE.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/space.f90.html'>SPACE.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">SPACE</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#vars-0"
+         aria-expanded="false" aria-controls="vars-0">
+         <h4 class="card-header bg-primary text-white">Variables</h4>
+      </a>
+      <div id="vars-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../program/space.html#variable-messfl~3">messfl</a>
+            <a class="list-group-item" href="../program/space.html#variable-wdmsfl~16">wdmsfl</a>
+            <a class="list-group-item" href="../program/space.html#variable-ronwfg~2">ronwfg</a>
+            <a class="list-group-item" href="../program/space.html#variable-retcod~20">retcod</a>
+            <a class="list-group-item" href="../program/space.html#variable-dsn~7">dsn</a>
+            <a class="list-group-item" href="../program/space.html#variable-dsntyp">dsntyp</a>
+            <a class="list-group-item" href="../program/space.html#variable-i~137">i</a>
+            <a class="list-group-item" href="../program/space.html#variable-stdate">stdate</a>
+            <a class="list-group-item" href="../program/space.html#variable-ndim">ndim</a>
+            <a class="list-group-item" href="../program/space.html#variable-numn">numn</a>
+            <a class="list-group-item" href="../program/space.html#variable-basn">basn</a>
+            <a class="list-group-item" href="../program/space.html#variable-skpn">skpn</a>
+            <a class="list-group-item" href="../program/space.html#variable-nval~5">nval</a>
+            <a class="list-group-item" href="../program/space.html#variable-lrec">lrec</a>
+            <a class="list-group-item" href="../program/space.html#variable-grpcnt~2">grpcnt</a>
+            <a class="list-group-item" href="../program/space.html#variable-dimx">dimx</a>
+            <a class="list-group-item" href="../program/space.html#variable-dimy">dimy</a>
+            <a class="list-group-item" href="../program/space.html#variable-dimz">dimz</a>
+            <a class="list-group-item" href="../program/space.html#variable-dimdat">dimdat</a>
+            <a class="list-group-item" href="../program/space.html#variable-dtype">dtype</a>
+            <a class="list-group-item" href="../program/space.html#variable-delt~2">delt</a>
+            <a class="list-group-item" href="../program/space.html#variable-dtovwr~4">dtovwr</a>
+            <a class="list-group-item" href="../program/space.html#variable-qualfg">qualfg</a>
+            <a class="list-group-item" href="../program/space.html#variable-tunits">tunits</a>
+            <a class="list-group-item" href="../program/space.html#variable-rbuff">rbuff</a>
+            <a class="list-group-item" href="../program/space.html#variable-msname">msname</a>
+            <a class="list-group-item" href="../program/space.html#variable-wdname~3">wdname</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../program/space.html#src">SPACE</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: program~~space~~CallsGraph Pages: 1 -->
+<svg id="programspaceCallsGraph" width="152pt" height="242pt"
+ viewBox="0.00 0.00 152.00 242.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="program~~space~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 237.52)">
+<title>program~~space~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-237.52 148,-237.52 148,4 -4,4"/>
+<!-- program~space -->
+<g id="program~~space~~CallsGraph_node1" class="node">
+<title>program~space</title>
+<polygon fill="none" stroke="black" points="54,-128.52 0,-128.52 0,-105 54,-105 54,-128.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-112.79" font-family="Helvetica,sans-Serif" font-size="10.50">SPACE</text>
+</g>
+<!-- float -->
+<g id="program~~space~~CallsGraph_node2" class="node">
+<title>float</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">float</text>
+</g>
+<!-- program~space&#45;&gt;float -->
+<g id="program~~space~~CallsGraph_edge1" class="edge">
+<title>program~space&#45;&gt;float</title>
+<path fill="none" stroke="#000000" d="M35.55,-128.91C46.43,-145.95 67.69,-177.45 90,-200.76 90.46,-201.24 90.94,-201.73 91.42,-202.21"/>
+<polygon fill="#000000" stroke="#000000" points="88.86,-204.61 98.64,-208.7 93.54,-199.41 88.86,-204.61"/>
+</g>
+<!-- mkdsn -->
+<g id="program~~space~~CallsGraph_node3" class="node">
+<title>mkdsn</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">mkdsn</text>
+</g>
+<!-- program~space&#45;&gt;mkdsn -->
+<g id="program~~space~~CallsGraph_edge2" class="edge">
+<title>program~space&#45;&gt;mkdsn</title>
+<path fill="none" stroke="#000000" d="M44.97,-128.91C57.75,-138.06 75.5,-150.77 90.06,-161.19"/>
+<polygon fill="#000000" stroke="#000000" points="87.69,-163.79 97.85,-166.77 91.76,-158.1 87.69,-163.79"/>
+</g>
+<!-- wdbfin -->
+<g id="program~~space~~CallsGraph_node4" class="node">
+<title>wdbfin</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbfin</text>
+</g>
+<!-- program~space&#45;&gt;wdbfin -->
+<g id="program~~space~~CallsGraph_edge3" class="edge">
+<title>program~space&#45;&gt;wdbfin</title>
+<path fill="none" stroke="#000000" d="M54.4,-123.06C61.97,-124.87 70.38,-126.87 78.48,-128.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-132.2 88.14,-131.11 79.23,-125.39 77.6,-132.2"/>
+</g>
+<!-- wdbopn -->
+<g id="program~~space~~CallsGraph_node5" class="node">
+<title>wdbopn</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdbopn</text>
+</g>
+<!-- program~space&#45;&gt;wdbopn -->
+<g id="program~~space~~CallsGraph_edge4" class="edge">
+<title>program~space&#45;&gt;wdbopn</title>
+<path fill="none" stroke="#000000" d="M54.4,-110.46C61.97,-108.65 70.38,-106.65 78.48,-104.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-108.13 88.14,-102.41 77.6,-101.32 79.23,-108.13"/>
+</g>
+<!-- wdflcl -->
+<g id="program~~space~~CallsGraph_node6" class="node">
+<title>wdflcl</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wdflcl</text>
+</g>
+<!-- program~space&#45;&gt;wdflcl -->
+<g id="program~~space~~CallsGraph_edge5" class="edge">
+<title>program~space&#45;&gt;wdflcl</title>
+<path fill="none" stroke="#000000" d="M44.97,-104.61C57.75,-95.46 75.5,-82.75 90.06,-72.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.76,-75.42 97.85,-66.75 87.69,-69.73 91.76,-75.42"/>
+</g>
+<!-- wstptr -->
+<g id="program~~space~~CallsGraph_node7" class="node">
+<title>wstptr</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">wstptr</text>
+</g>
+<!-- program~space&#45;&gt;wstptr -->
+<g id="program~~space~~CallsGraph_edge6" class="edge">
+<title>program~space&#45;&gt;wstptr</title>
+<path fill="none" stroke="#000000" d="M35.55,-104.61C46.43,-87.57 67.69,-56.07 90,-32.76 90.46,-32.28 90.94,-31.79 91.42,-31.31"/>
+<polygon fill="#000000" stroke="#000000" points="93.54,-34.11 98.64,-24.82 88.86,-28.91 93.54,-34.11"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<br>
+
+    <section>
+    <h2>Variables</h2>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+<th></th><th scope="col">Initial</th>        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-messfl~3"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>messfl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wdmsfl~16"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>wdmsfl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ronwfg~2"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ronwfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-retcod~20"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>retcod</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dsn~7"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>dsn</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dsntyp"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>dsntyp</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-i~137"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>i</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-stdate"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>stdate</strong>(6)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndim"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>ndim</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-numn"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>numn</strong>(3)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basn"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>basn</strong>(3)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-skpn"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>skpn</strong>(3)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nval~5"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>nval</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lrec"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>lrec</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-grpcnt~2"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>grpcnt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dimx"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>dimx</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dimy"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>dimy</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dimz"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>dimz</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dimdat"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>dimdat</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dtype"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>dtype</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-delt~2"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>delt</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dtovwr~4"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>dtovwr</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-qualfg"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>qualfg</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tunits"></span>
+              integer
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>tunits</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rbuff"></span>
+              real
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>rbuff</strong>(10000)</td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-msname"></span>
+              character(len=64)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>msname</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wdname~3"></span>
+              character(len=64)
+            </td>
+            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>wdname</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    </section>
+    <br>
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2 id="src">Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">PROGRAM </span><span class="n">SPACE</span>
+
+<span class="w">   </span><span class="c">! Code converted using TO_F90 by Alan Miller</span>
+<span class="w">   </span><span class="c">! Date: 2025-08-10  Time: 02:01:35</span>
+
+<span class="w">   </span><span class="k">IMPLICIT NONE</span>
+<span class="k">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">messfl</span><span class="p">,</span><span class="w"> </span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">ronwfg</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">,</span><span class="w"> </span><span class="n">dsn</span><span class="p">,</span><span class="w"> </span><span class="n">dsntyp</span><span class="p">,</span><span class="w"> </span><span class="n">i</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">stdate</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span><span class="w"> </span><span class="n">ndim</span><span class="p">,</span><span class="w"> </span><span class="n">numn</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">basn</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">skpn</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">nval</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">lrec</span><span class="p">,</span><span class="w"> </span><span class="n">grpcnt</span><span class="p">,</span><span class="w"> </span><span class="n">dimx</span><span class="p">,</span><span class="w"> </span><span class="n">dimy</span><span class="p">,</span><span class="w"> </span><span class="n">dimz</span><span class="p">,</span><span class="w"> </span><span class="n">dimdat</span><span class="p">,</span><span class="w"> </span><span class="n">dtype</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">delt</span><span class="p">,</span><span class="w"> </span><span class="n">dtovwr</span><span class="p">,</span><span class="w"> </span><span class="n">qualfg</span><span class="p">,</span><span class="w"> </span><span class="n">tunits</span>
+<span class="w">   </span><span class="kt">REAL</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">rbuff</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+<span class="w">   </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="nb">LEN</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">msname</span><span class="p">,</span><span class="w"> </span><span class="n">wdname</span>
+
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">wdbopn</span><span class="p">,</span><span class="w"> </span><span class="n">wdlbax</span><span class="p">,</span><span class="w"> </span><span class="n">wdflcl</span>
+<span class="w">   </span><span class="k">DATA </span><span class="n">stdate</span><span class="o">/</span><span class="mi">2001</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="o">/</span>
+
+<span class="w">   </span><span class="k">CALL </span><span class="n">wdbfin</span>
+<span class="w">   </span><span class="k">DO </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10000</span>
+<span class="w">      </span><span class="n">rbuff</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">FLOAT</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">   </span><span class="k">END DO</span>
+
+<span class="k">   </span><span class="n">messfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">   </span><span class="n">msname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"message.wdm"</span>
+<span class="w">   </span><span class="n">ronwfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wdbopn</span><span class="p">(</span><span class="n">messfl</span><span class="p">,</span><span class="w"> </span><span class="n">msname</span><span class="p">,</span><span class="w"> </span><span class="n">ronwfg</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"opened "</span><span class="p">,</span><span class="w"> </span><span class="n">msname</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span>
+
+<span class="w">   </span><span class="n">wdmsfl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">   </span><span class="n">wdname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"space.wdm"</span>
+<span class="w">   </span><span class="n">ronwfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wdbopn</span><span class="p">(</span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">wdname</span><span class="p">,</span><span class="w"> </span><span class="n">ronwfg</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"opened "</span><span class="p">,</span><span class="w"> </span><span class="n">wdname</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span>
+
+<span class="w">   </span><span class="c">!     write (*,*) 'building dsn 1 as timeseries'</span>
+<span class="w">   </span><span class="c">!     dsn= 1</span>
+<span class="w">   </span><span class="c">!     dsntyp= 1</span>
+<span class="w">   </span><span class="c">!     call mkdsn(wdmsfl,dsn,dsntyp,messfl,</span>
+<span class="w">   </span><span class="c">!    o           retcod)</span>
+<span class="w">   </span><span class="c">!     write (*,*) 'made dsn 1:retcod',retcod</span>
+<span class="w">   </span><span class="c">!     if (retcod .eq. 0) then</span>
+<span class="w">   </span><span class="c">!       delt= 1</span>
+<span class="w">   </span><span class="c">!       dtovwr= 1</span>
+<span class="w">   </span><span class="c">!       qualfg= 0</span>
+<span class="w">   </span><span class="c">!       tunits= 4</span>
+<span class="w">   </span><span class="c">!       nval= 8000</span>
+<span class="w">   </span><span class="c">!       call wdtput(wdmsfl,dsn,delt,stdate,nval,dtovwr,qualfg,tunits,</span>
+<span class="w">   </span><span class="c">!    i              rbuff,</span>
+<span class="w">   </span><span class="c">!    o              retcod)</span>
+<span class="w">   </span><span class="c">!       write (*,*) 'wrote 1000',retcod</span>
+<span class="w">   </span><span class="c">!     end if</span>
+
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"building dsn 101 as spacetime"</span>
+<span class="w">   </span><span class="n">dsn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span>
+<span class="w">   </span><span class="n">dsntyp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">mkdsn</span><span class="p">(</span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">dsn</span><span class="p">,</span><span class="w"> </span><span class="n">dsntyp</span><span class="p">,</span><span class="w"> </span><span class="n">messfl</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"mkdsn retcod"</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">retcod</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">      </span><span class="n">ndim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">      </span><span class="n">numn</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">      </span><span class="n">numn</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">      </span><span class="n">numn</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">      </span><span class="n">basn</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">basn</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">basn</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">skpn</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">skpn</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">skpn</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">nval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8000</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">wstptr</span><span class="p">(</span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">dsn</span><span class="p">,</span><span class="w"> </span><span class="n">stdate</span><span class="p">,</span><span class="w"> </span><span class="n">ndim</span><span class="p">,</span><span class="w"> </span><span class="n">numn</span><span class="p">,</span><span class="w"> </span><span class="n">basn</span><span class="p">,</span><span class="w"> </span><span class="n">skpn</span><span class="p">,</span><span class="w"> </span><span class="n">nval</span><span class="p">,</span><span class="w"> </span><span class="n">rbuff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">      </span><span class="k">WRITE</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s2">"wrote nval"</span><span class="p">,</span><span class="w"> </span><span class="n">nval</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span>
+<span class="w">   </span><span class="k">END IF</span>
+
+<span class="k">   CALL </span><span class="n">wdflcl</span><span class="p">(</span><span class="n">wdmsfl</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="w">   </span><span class="k">CALL </span><span class="n">wdflcl</span><span class="p">(</span><span class="n">messfl</span><span class="p">,</span><span class="w"> </span><span class="n">retcod</span><span class="p">)</span>
+<span class="k">END PROGRAM </span><span class="n">SPACE</span>
+</pre></div>
+
+    </section>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

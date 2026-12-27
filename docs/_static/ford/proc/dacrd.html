@@ -1,0 +1,882 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Hydrological Simulation Program - Fortran90 (HSPF90)">
+    <meta name="author" content="" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>dacrd &ndash; hspf90</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">hspf90 </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/programs.html">Programs</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>dacrd
+      <small>Subroutine</small>
+
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+            <li class="list-inline-item" id="meta-license"><i class="fa fa-legal"></i> <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a></li>
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for procedures.">101 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/HRUNTSGQ.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/hruntsgq.f90.html'>HRUNTSGQ.F90</a></li>
+            <li class="breadcrumb-item active" aria-current="page">dacrd</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/dacrd.html#src">dacrd</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+
+    <div class="col-md-9" id='text'>
+    <h2> subroutine dacrd(Endmin, Maxcnt, Min, Tloc)
+</h2>
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/hspf_tss_scratch_state.html'>hspf_tss_scratch_state</a></li>
+              </ul>
+            </li>
+            <li class="list-group-item">
+              <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~dacrd~~UsesGraph Pages: 1 -->
+<svg id="procdacrdUsesGraph" width="517pt" height="74pt"
+ viewBox="0.00 0.00 517.00 74.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~dacrd~~UsesGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 69.52)">
+<title>proc~~dacrd~~UsesGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-69.52 512.56,-69.52 512.56,4 -4,4"/>
+<!-- proc~dacrd -->
+<g id="proc~~dacrd~~UsesGraph_node1" class="node">
+<title>proc~dacrd</title>
+<polygon fill="none" stroke="black" points="508.56,-44.52 454.56,-44.52 454.56,-21 508.56,-21 508.56,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="481.56" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50">dacrd</text>
+</g>
+<!-- module~hspf_tss_scratch_state -->
+<g id="proc~~dacrd~~UsesGraph_node2" class="node">
+<title>module~hspf_tss_scratch_state</title>
+<g id="a_proc~~dacrd~~UsesGraph_node2"><a xlink:href="../module/hspf_tss_scratch_state.html" xlink:title="hspf_tss_scratch_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="418.56,-44.52 297.54,-44.52 297.54,-21 418.56,-21 418.56,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="358.05" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_tss_scratch_state</text>
+</a>
+</g>
+</g>
+<!-- proc~dacrd&#45;&gt;module~hspf_tss_scratch_state -->
+<g id="proc~~dacrd~~UsesGraph_edge1" class="edge">
+<title>proc~dacrd&#45;&gt;module~hspf_tss_scratch_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M454.19,-32.76C446.91,-32.76 438.65,-32.76 430.11,-32.76"/>
+<polygon fill="#000000" stroke="#000000" points="430.29,-29.26 420.29,-32.76 430.29,-36.26 430.29,-29.26"/>
+</g>
+<!-- module~hspf_scratch_state -->
+<g id="proc~~dacrd~~UsesGraph_node3" class="node">
+<title>module~hspf_scratch_state</title>
+<g id="a_proc~~dacrd~~UsesGraph_node3"><a xlink:href="../module/hspf_scratch_state.html" xlink:title="hspf_scratch_state">
+<polygon fill="#337ab7" stroke="#337ab7" points="261.54,-44.52 160.02,-44.52 160.02,-21 261.54,-21 261.54,-44.52"/>
+<text xml:space="preserve" text-anchor="middle" x="210.78" y="-28.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_state</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_tss_scratch_state&#45;&gt;module~hspf_scratch_state -->
+<g id="proc~~dacrd~~UsesGraph_edge2" class="edge">
+<title>module~hspf_tss_scratch_state&#45;&gt;module~hspf_scratch_state</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M297.12,-32.76C289.25,-32.76 281.17,-32.76 273.26,-32.76"/>
+<polygon fill="#000000" stroke="#000000" points="273.37,-29.26 263.37,-32.76 273.37,-36.26 273.37,-29.26"/>
+</g>
+<!-- iso_fortran_env -->
+<g id="proc~~dacrd~~UsesGraph_node4" class="node">
+<title>iso_fortran_env</title>
+<g id="a_proc~~dacrd~~UsesGraph_node4"><a xlink:href="http://fortranwiki.org/fortran/show/iso_fortran_env" xlink:title="iso_fortran_env">
+<polygon fill="#337ab7" stroke="#337ab7" points="104.89,-65.52 19.12,-65.52 19.12,-42 104.89,-42 104.89,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">iso_fortran_env</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_state&#45;&gt;iso_fortran_env -->
+<g id="proc~~dacrd~~UsesGraph_edge3" class="edge">
+<title>module~hspf_scratch_state&#45;&gt;iso_fortran_env</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.68,-39.93C145.66,-41.93 130.37,-44.12 116.18,-46.15"/>
+<polygon fill="#000000" stroke="#000000" points="115.97,-42.65 106.57,-47.53 116.97,-49.58 115.97,-42.65"/>
+</g>
+<!-- module~hspf_scratch_constants -->
+<g id="proc~~dacrd~~UsesGraph_node5" class="node">
+<title>module~hspf_scratch_constants</title>
+<g id="a_proc~~dacrd~~UsesGraph_node5"><a xlink:href="../module/hspf_scratch_constants.html" xlink:title="hspf_scratch_constants">
+<polygon fill="#337ab7" stroke="#337ab7" points="124.02,-23.52 0,-23.52 0,0 124.02,0 124.02,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="62.01" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">hspf_scratch_constants</text>
+</a>
+</g>
+</g>
+<!-- module~hspf_scratch_state&#45;&gt;module~hspf_scratch_constants -->
+<g id="proc~~dacrd~~UsesGraph_edge4" class="edge">
+<title>module~hspf_scratch_state&#45;&gt;module~hspf_scratch_constants</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M159.68,-25.59C151.86,-24.47 143.64,-23.3 135.44,-22.12"/>
+<polygon fill="#000000" stroke="#000000" points="136.2,-18.7 125.81,-20.75 135.21,-25.63 136.2,-18.7"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#UsesGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="UsesGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="485pt" height="32pt"
+ viewBox="0.00 0.00 485.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 481.13,-27.52 481.13,4 -4,4"/>
+<!-- Module -->
+<g id="node1" class="node">
+<title>Module</title>
+<polygon fill="#337ab7" stroke="#337ab7" points="54,-23.52 0,-23.52 0,0 54,0 54,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Module</text>
+</g>
+<!-- Submodule -->
+<g id="node2" class="node">
+<title>Submodule</title>
+<polygon fill="#5bc0de" stroke="#5bc0de" points="137.76,-23.52 72.24,-23.52 72.24,0 137.76,0 137.76,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Submodule</text>
+</g>
+<!-- Subroutine -->
+<g id="node3" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="218.63,-23.52 155.37,-23.52 155.37,0 218.63,0 218.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node4" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="291,-23.52 237,-23.52 237,0 291,0 291,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Program -->
+<g id="node5" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="363,-23.52 309,-23.52 309,0 363,0 363,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="336" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node6" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="477.13,-23.52 380.87,-23.52 380.87,0 477.13,0 477.13,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="429" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a submodule to the (sub)module which it is
+descended from. Dashed arrows point from a module or program unit to
+modules which it uses.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+            </li>
+        </ul>
+      </div>
+    </div>
+
+
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-endmin"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Endmin</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-maxcnt"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Maxcnt</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-min~4"></span>
+              integer,
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+
+            </td>
+            <td>::</td>
+            <td><strong>Min</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tloc"></span>
+              real,
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              DIMENSION(12)
+            </td>
+            <td>::</td>
+            <td><strong>Tloc</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: proc~~dacrd~~CallsGraph Pages: 1 -->
+<svg id="procdacrdCallsGraph" width="152pt" height="410pt"
+ viewBox="0.00 0.00 152.00 410.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~dacrd~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 405.52)">
+<title>proc~~dacrd~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-405.52 148,-405.52 148,4 -4,4"/>
+<!-- proc~dacrd -->
+<g id="proc~~dacrd~~CallsGraph_node1" class="node">
+<title>proc~dacrd</title>
+<polygon fill="none" stroke="black" points="54,-212.52 0,-212.52 0,-189 54,-189 54,-212.52"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-196.78" font-family="Helvetica,sans-Serif" font-size="10.50">dacrd</text>
+</g>
+<!-- 3 -->
+<g id="proc~~dacrd~~CallsGraph_node2" class="node">
+<title>3</title>
+<polygon fill="#777777" stroke="#777777" points="144,-401.52 90,-401.52 90,-378 144,-378 144,-401.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-385.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">3</text>
+</g>
+<!-- proc~dacrd&#45;&gt;3 -->
+<g id="proc~~dacrd~~CallsGraph_edge1" class="edge">
+<title>proc~dacrd&#45;&gt;3</title>
+<path fill="none" stroke="#000000" d="M30.14,-212.79C35.78,-241.89 53.2,-317.49 90,-368.76 90.14,-368.96 90.29,-369.16 90.44,-369.36"/>
+<polygon fill="#000000" stroke="#000000" points="87.79,-371.65 97.21,-376.51 92.87,-366.84 87.79,-371.65"/>
+</g>
+<!-- 6 -->
+<g id="proc~~dacrd~~CallsGraph_node3" class="node">
+<title>6</title>
+<polygon fill="#777777" stroke="#777777" points="144,-359.52 90,-359.52 90,-336 144,-336 144,-359.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-343.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">6</text>
+</g>
+<!-- proc~dacrd&#45;&gt;6 -->
+<g id="proc~~dacrd~~CallsGraph_edge2" class="edge">
+<title>proc~dacrd&#45;&gt;6</title>
+<path fill="none" stroke="#000000" d="M31.95,-212.85C40.09,-236.51 60.47,-289.82 90,-326.76 90.24,-327.06 90.48,-327.35 90.73,-327.65"/>
+<polygon fill="#000000" stroke="#000000" points="88.14,-330.02 97.71,-334.57 93.07,-325.04 88.14,-330.02"/>
+</g>
+<!-- chkseq -->
+<g id="proc~~dacrd~~CallsGraph_node4" class="node">
+<title>chkseq</title>
+<polygon fill="#777777" stroke="#777777" points="144,-317.52 90,-317.52 90,-294 144,-294 144,-317.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-301.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chkseq</text>
+</g>
+<!-- proc~dacrd&#45;&gt;chkseq -->
+<g id="proc~~dacrd~~CallsGraph_edge3" class="edge">
+<title>proc~dacrd&#45;&gt;chkseq</title>
+<path fill="none" stroke="#000000" d="M35.55,-212.91C46.43,-229.95 67.69,-261.45 90,-284.76 90.46,-285.24 90.94,-285.73 91.42,-286.21"/>
+<polygon fill="#000000" stroke="#000000" points="88.86,-288.61 98.64,-292.7 93.54,-283.41 88.86,-288.61"/>
+</g>
+<!-- fdatim -->
+<g id="proc~~dacrd~~CallsGraph_node5" class="node">
+<title>fdatim</title>
+<polygon fill="#777777" stroke="#777777" points="144,-275.52 90,-275.52 90,-252 144,-252 144,-275.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-259.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">fdatim</text>
+</g>
+<!-- proc~dacrd&#45;&gt;fdatim -->
+<g id="proc~~dacrd~~CallsGraph_edge4" class="edge">
+<title>proc~dacrd&#45;&gt;fdatim</title>
+<path fill="none" stroke="#000000" d="M44.97,-212.91C57.75,-222.06 75.5,-234.77 90.06,-245.19"/>
+<polygon fill="#000000" stroke="#000000" points="87.69,-247.79 97.85,-250.77 91.76,-242.1 87.69,-247.79"/>
+</g>
+<!-- lpyear -->
+<g id="proc~~dacrd~~CallsGraph_node6" class="node">
+<title>lpyear</title>
+<polygon fill="#777777" stroke="#777777" points="144,-233.52 90,-233.52 90,-210 144,-210 144,-233.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-217.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lpyear</text>
+</g>
+<!-- proc~dacrd&#45;&gt;lpyear -->
+<g id="proc~~dacrd~~CallsGraph_edge5" class="edge">
+<title>proc~dacrd&#45;&gt;lpyear</title>
+<path fill="none" stroke="#000000" d="M54.4,-207.06C61.97,-208.87 70.38,-210.87 78.48,-212.81"/>
+<polygon fill="#000000" stroke="#000000" points="77.6,-216.2 88.14,-215.11 79.23,-209.39 77.6,-216.2"/>
+</g>
+<!-- omsg -->
+<g id="proc~~dacrd~~CallsGraph_node7" class="node">
+<title>omsg</title>
+<polygon fill="#777777" stroke="#777777" points="144,-191.52 90,-191.52 90,-168 144,-168 144,-191.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-175.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsg</text>
+</g>
+<!-- proc~dacrd&#45;&gt;omsg -->
+<g id="proc~~dacrd~~CallsGraph_edge6" class="edge">
+<title>proc~dacrd&#45;&gt;omsg</title>
+<path fill="none" stroke="#000000" d="M54.4,-194.46C61.97,-192.65 70.38,-190.65 78.48,-188.71"/>
+<polygon fill="#000000" stroke="#000000" points="79.23,-192.13 88.14,-186.41 77.6,-185.32 79.23,-192.13"/>
+</g>
+<!-- omstd -->
+<g id="proc~~dacrd~~CallsGraph_node8" class="node">
+<title>omstd</title>
+<polygon fill="#777777" stroke="#777777" points="144,-149.52 90,-149.52 90,-126 144,-126 144,-149.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-133.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omstd</text>
+</g>
+<!-- proc~dacrd&#45;&gt;omstd -->
+<g id="proc~~dacrd~~CallsGraph_edge7" class="edge">
+<title>proc~dacrd&#45;&gt;omstd</title>
+<path fill="none" stroke="#000000" d="M44.97,-188.61C57.75,-179.46 75.5,-166.75 90.06,-156.33"/>
+<polygon fill="#000000" stroke="#000000" points="91.76,-159.42 97.85,-150.75 87.69,-153.73 91.76,-159.42"/>
+</g>
+<!-- omsti -->
+<g id="proc~~dacrd~~CallsGraph_node9" class="node">
+<title>omsti</title>
+<polygon fill="#777777" stroke="#777777" points="144,-107.52 90,-107.52 90,-84 144,-84 144,-107.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-91.79" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">omsti</text>
+</g>
+<!-- proc~dacrd&#45;&gt;omsti -->
+<g id="proc~~dacrd~~CallsGraph_edge8" class="edge">
+<title>proc~dacrd&#45;&gt;omsti</title>
+<path fill="none" stroke="#000000" d="M35.55,-188.61C46.43,-171.57 67.69,-140.07 90,-116.76 90.46,-116.28 90.94,-115.79 91.42,-115.31"/>
+<polygon fill="#000000" stroke="#000000" points="93.54,-118.11 98.64,-108.82 88.86,-112.91 93.54,-118.11"/>
+</g>
+<!-- seqrd -->
+<g id="proc~~dacrd~~CallsGraph_node10" class="node">
+<title>seqrd</title>
+<polygon fill="#777777" stroke="#777777" points="144,-65.52 90,-65.52 90,-42 144,-42 144,-65.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-49.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">seqrd</text>
+</g>
+<!-- proc~dacrd&#45;&gt;seqrd -->
+<g id="proc~~dacrd~~CallsGraph_edge9" class="edge">
+<title>proc~dacrd&#45;&gt;seqrd</title>
+<path fill="none" stroke="#000000" d="M31.95,-188.67C40.09,-165.01 60.47,-111.7 90,-74.76 90.24,-74.46 90.48,-74.17 90.73,-73.87"/>
+<polygon fill="#000000" stroke="#000000" points="93.07,-76.48 97.71,-66.95 88.14,-71.5 93.07,-76.48"/>
+</g>
+<!-- tdif -->
+<g id="proc~~dacrd~~CallsGraph_node11" class="node">
+<title>tdif</title>
+<polygon fill="#777777" stroke="#777777" points="144,-23.52 90,-23.52 90,0 144,0 144,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">tdif</text>
+</g>
+<!-- proc~dacrd&#45;&gt;tdif -->
+<g id="proc~~dacrd~~CallsGraph_edge10" class="edge">
+<title>proc~dacrd&#45;&gt;tdif</title>
+<path fill="none" stroke="#000000" d="M30.14,-188.73C35.78,-159.63 53.2,-84.03 90,-32.76 90.14,-32.56 90.29,-32.36 90.44,-32.16"/>
+<polygon fill="#000000" stroke="#000000" points="92.87,-34.68 97.21,-25.01 87.79,-29.87 92.87,-34.68"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.2 (20261121.0218)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="29pt"
+ viewBox="0.00 0.00 641.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.923937 0.923937) rotate(0) translate(4 27.52)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-27.52 689.77,-27.52 689.77,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="63.27,-23.52 0,-23.52 0,0 63.27,0 63.27,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="31.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="135.63,-23.52 81.64,-23.52 81.64,0 135.63,0 135.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="108.64" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="207.63,-23.52 153.63,-23.52 153.63,0 207.63,0 207.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="180.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="347.14,-23.52 226.12,-23.52 226.12,0 347.14,0 347.14,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="286.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="499.89,-23.52 365.38,-23.52 365.38,0 499.89,0 499.89,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="432.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="571.63,-23.52 517.63,-23.52 517.63,0 571.63,0 571.63,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="544.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="685.77,-23.52 589.5,-23.52 589.5,0 685.77,0 685.77,-23.52"/>
+<text xml:space="preserve" text-anchor="middle" x="637.63" y="-7.78" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="k">SUBROUTINE </span><span class="n">dacrd</span><span class="p">(</span><span class="n">Endmin</span><span class="p">,</span><span class="w"> </span><span class="n">Maxcnt</span><span class="p">,</span><span class="w"> </span><span class="nb">Min</span><span class="p">,</span><span class="w"> </span><span class="n">Tloc</span><span class="p">)</span>
+<span class="w">   </span><span class="k">USE </span><span class="n">hspf_tss_scratch_state</span><span class="p">,</span><span class="w"> </span><span class="k">ONLY</span><span class="p">:</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="k">file</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">begyr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">inpstr</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">endf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">tyrend</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">pvar</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">testfg</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">msgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">messu</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">knt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">crdno</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">crdseq</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">oldoff</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="n">crdval</span>
+<span class="w">   </span><span class="k">IMPLICIT NONE</span><span class="p">(</span><span class="k">TYPE</span><span class="p">,</span><span class="w"> </span><span class="k">EXTERNAL</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!  + + + PURPOSE + + +</span>
+<span class="w">   </span><span class="c">!     Read a card with a hydrocomp daily format and calculate the</span>
+<span class="w">   </span><span class="c">!     minute at start and end of card.  return the card values in</span>
+<span class="w">   </span><span class="c">!     array crdval and the number of values maxcnt</span>
+
+<span class="w">   </span><span class="c">!  + + + DUMMY ARGUMENTS + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Endmin</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Maxcnt</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">INOUT</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">Min</span>
+<span class="nb">   </span><span class="kt">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">INTENT</span><span class="p">(</span><span class="n">IN</span><span class="p">),</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Tloc</span>
+
+<span class="w">   </span><span class="c">!  + + + ARGUMENT DEFINITIONS + + +</span>
+<span class="w">   </span><span class="c">!     ENDMIN - ???</span>
+<span class="w">   </span><span class="c">!     MAXCNT - ???</span>
+<span class="w">   </span><span class="c">!     MIN    - ???</span>
+<span class="w">   </span><span class="c">!     TLOC   - ???</span>
+
+<span class="w">   </span><span class="c">!  + + + COMMON BLOCKS + + +</span>
+<span class="w">   </span><span class="c">!     + + + COMMON BLOCKS- SCRTCH, VERSION GETCOM + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + SAVES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + LOCAL VARIABLES + + +</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">crddat</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">crdnum</span><span class="p">,</span><span class="w"> </span><span class="n">crdyr</span><span class="p">,</span><span class="w"> </span><span class="n">datlen</span><span class="p">,</span><span class="w"> </span><span class="n">dy</span><span class="p">,</span><span class="w"> </span><span class="n">eflag</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">lpyrf1</span><span class="p">,</span><span class="w"> </span><span class="n">maxcrd</span><span class="p">,</span><span class="w"> </span><span class="n">numval</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span>
+<span class="w">   </span><span class="kt">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="k">DIMENSION</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">datim</span>
+
+<span class="w">   </span><span class="c">!  + + + EQUIVALENCES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + FUNCTIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + INTRINSICS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + DATA INITIALIZATIONS + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + EXTERNALS + + +</span>
+<span class="w">   </span><span class="k">EXTERNAL </span><span class="n">chkseq</span><span class="p">,</span><span class="w"> </span><span class="n">fdatim</span><span class="p">,</span><span class="w"> </span><span class="n">lpyear</span><span class="p">,</span><span class="w"> </span><span class="n">omsg</span><span class="p">,</span><span class="w"> </span><span class="n">omstd</span><span class="p">,</span><span class="w"> </span><span class="n">omsti</span><span class="p">,</span><span class="w"> </span><span class="n">seqrd</span><span class="p">,</span><span class="w"> </span><span class="n">tdif</span>
+
+<span class="w">   </span><span class="c">!  + + + STATEMENT INCLUDES + + +</span>
+
+<span class="w">   </span><span class="c">!  + + + END SPECIFICATIONS + + +</span>
+
+<span class="w">   </span><span class="n">sclu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">232</span>
+<span class="w">   </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">TEstfg</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="mi">99001</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     + + + OUTPUT FORMATS + + +</span>
+<span class="w">   </span><span class="mi">99001</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="s2">" ENTERING DACRD"</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">!     Fmtcls= 2</span>
+
+<span class="w">   </span><span class="n">datlen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">   </span><span class="n">maxcrd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">   </span><span class="n">numval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span>
+
+<span class="w">   </span><span class="c">!     Format in instruction file</span>
+
+<span class="w">   </span><span class="n">eflag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">Loop_1_1</span><span class="p">:</span><span class="w"> </span><span class="k">DO WHILE</span><span class="w"> </span><span class="p">(</span><span class="n">ENdf</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">!       read current line</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">seqrd</span><span class="p">(</span><span class="n">PVar</span><span class="p">,</span><span class="w"> </span><span class="k">FIle</span><span class="p">,</span><span class="w"> </span><span class="n">datlen</span><span class="p">,</span><span class="w"> </span><span class="n">numval</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">KNt</span><span class="p">,</span><span class="w"> </span><span class="n">ENdf</span><span class="p">,</span><span class="w"> </span><span class="n">crddat</span><span class="p">,</span><span class="w"> </span><span class="n">crdnum</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">crdval</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ENdf</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">EXIT </span><span class="n">Loop_1_1</span>
+
+<span class="w">      </span><span class="c">!       check current line for validity</span>
+<span class="w">      </span><span class="k">CALL </span><span class="n">chkseq</span><span class="p">(</span><span class="n">CRdseq</span><span class="p">,</span><span class="w"> </span><span class="n">CRdno</span><span class="p">,</span><span class="w"> </span><span class="n">crdnum</span><span class="p">,</span><span class="w"> </span><span class="n">OLdoff</span><span class="p">,</span><span class="w"> </span><span class="n">datlen</span><span class="p">,</span><span class="w"> </span><span class="n">maxcrd</span><span class="p">,</span><span class="w"> </span><span class="n">BEgyr</span><span class="p">,</span><span class="w"> </span><span class="k">FIle</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">YEar</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="n">KNt</span><span class="p">,</span><span class="w"> </span><span class="n">eflag</span><span class="p">,</span><span class="w"> </span><span class="n">crddat</span><span class="p">)</span>
+<span class="w">      </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">eflag</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="w">         </span><span class="c">!     Year is year at beginning of inpad</span>
+<span class="w">         </span><span class="c">!     Crdyr is year on card</span>
+<span class="w">         </span><span class="n">crdyr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">crddat</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!     Whiledo crdyr&lt; year then</span>
+<span class="w">         </span><span class="n">Loop_2_3</span><span class="p">:</span><span class="w"> </span><span class="k">DO WHILE</span><span class="w"> </span><span class="p">(</span><span class="n">crdyr</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">YEar</span><span class="p">)</span>
+<span class="w">            </span><span class="n">eflag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">Loop_3_2</span><span class="p">:</span><span class="w"> </span><span class="k">DO WHILE</span><span class="w"> </span><span class="p">(</span><span class="n">ENdf</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="w">               </span><span class="c">!         read current line</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">seqrd</span><span class="p">(</span><span class="n">PVar</span><span class="p">,</span><span class="w"> </span><span class="k">FIle</span><span class="p">,</span><span class="w"> </span><span class="n">datlen</span><span class="p">,</span><span class="w"> </span><span class="n">numval</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">KNt</span><span class="p">,</span><span class="w"> </span><span class="n">ENdf</span><span class="p">,</span><span class="w"> </span><span class="n">crddat</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="n">crdnum</span><span class="p">,</span><span class="w"> </span><span class="n">crdval</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">ENdf</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">EXIT </span><span class="n">Loop_3_2</span>
+
+<span class="w">               </span><span class="c">!         check current line for validity</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">chkseq</span><span class="p">(</span><span class="n">CRdseq</span><span class="p">,</span><span class="w"> </span><span class="n">CRdno</span><span class="p">,</span><span class="w"> </span><span class="n">crdnum</span><span class="p">,</span><span class="w"> </span><span class="n">OLdoff</span><span class="p">,</span><span class="w"> </span><span class="n">datlen</span><span class="p">,</span><span class="w"> </span><span class="n">maxcrd</span><span class="p">,</span><span class="w"> </span><span class="n">BEgyr</span><span class="p">,</span><span class="w"> </span><span class="k">FIle</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">YEar</span><span class="p">,</span><span class="w"> </span><span class="n">KNt</span><span class="p">,</span><span class="w"> </span><span class="n">eflag</span><span class="p">,</span><span class="w"> </span><span class="n">crddat</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">eflag</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="k">                  </span><span class="n">crdyr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">crddat</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">CYCLE </span><span class="n">Loop_2_3</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">            END DO </span><span class="n">Loop_3_2</span>
+<span class="w">            </span><span class="k">EXIT </span><span class="n">Loop_1_1</span>
+<span class="w">         </span><span class="k">END DO </span><span class="n">Loop_2_3</span>
+<span class="w">         </span><span class="c">!     Enddo</span>
+
+<span class="w">         </span><span class="c">!     Calculate first minute on card, min, relative to year of</span>
+<span class="w">         </span><span class="c">!     Start of run</span>
+<span class="w">         </span><span class="c">!     Tdif returns minute of start of day.  to get end of this day</span>
+<span class="w">         </span><span class="c">!     Interval, add 24 hours or ask for start of next day.</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">CRdno</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">CRdno</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">CRdno</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">22</span>
+<span class="w">         </span><span class="k">CALL </span><span class="n">tdif</span><span class="p">(</span><span class="n">BEgyr</span><span class="p">,</span><span class="w"> </span><span class="n">CRdseq</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">CRdseq</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">dy</span><span class="p">,</span><span class="w"> </span><span class="nb">Min</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">!     Calculate endmin on card</span>
+<span class="w">         </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">CRdno</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="w">            </span><span class="c">!       crdno is 3</span>
+
+<span class="w">            </span><span class="c">!       case entry month</span>
+<span class="w">            </span><span class="n">i4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CRdseq</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">            </span><span class="k">SELECT CASE</span><span class="w"> </span><span class="p">(</span><span class="n">i4</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="w">               </span><span class="c">!       case feb.   2</span>
+<span class="w">               </span><span class="c">!         get leap year flag for crdyr</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">lpyear</span><span class="p">(</span><span class="n">crdyr</span><span class="p">,</span><span class="w"> </span><span class="n">lpyrf1</span><span class="p">)</span>
+<span class="w">               </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">lpyrf1</span><span class="o">/=</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+
+<span class="k">                  </span><span class="n">Endmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Min</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1440</span>
+<span class="w">                  </span><span class="n">Maxcnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">               </span><span class="k">ELSE</span>
+<span class="k">                  </span><span class="n">Endmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Min</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1440</span>
+<span class="w">                  </span><span class="n">Maxcnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">               </span><span class="k">END IF</span>
+<span class="k">               GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">20</span>
+<span class="w">            </span><span class="k">CASE</span><span class="w"> </span><span class="p">(</span><span class="mi">13</span><span class="p">)</span>
+
+<span class="w">               </span><span class="c">!       case error</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">fdatim</span><span class="p">(</span><span class="n">INpstr</span><span class="p">,</span><span class="w"> </span><span class="n">YEar</span><span class="p">,</span><span class="w"> </span><span class="n">TYrend</span><span class="p">,</span><span class="w"> </span><span class="n">datim</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omstd</span><span class="p">(</span><span class="n">datim</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="k">FIle</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="k">FIle</span><span class="p">)</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsti</span><span class="p">(</span><span class="n">CRdseq</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">               </span><span class="n">sgrp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span>
+<span class="w">               </span><span class="k">CALL </span><span class="n">omsg</span><span class="p">(</span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="n">MSgfl</span><span class="p">,</span><span class="w"> </span><span class="n">sclu</span><span class="p">,</span><span class="w"> </span><span class="n">sgrp</span><span class="p">,</span><span class="w"> </span><span class="n">KNt</span><span class="p">)</span>
+
+<span class="w">               </span><span class="c">!       endcase</span>
+
+<span class="w">               </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">            </span><span class="k">END SELECT</span>
+
+<span class="w">            </span><span class="c">!       case apr., june, sept., nov.   4,6,9,11</span>
+<span class="w">            </span><span class="n">Endmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Min</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1440</span>
+<span class="w">            </span><span class="c">!         maximum number of values allowed in crdval</span>
+<span class="w">            </span><span class="n">Maxcnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">         </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="c">!       crdno is 1 or 2</span>
+<span class="w">            </span><span class="n">Endmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Min</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1440</span>
+<span class="w">            </span><span class="c">!       maximum number of values allowed in crdval</span>
+<span class="w">            </span><span class="n">Maxcnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">         </span><span class="k">END IF</span>
+<span class="k">         GOTO</span><span class="w"> </span><span class="mi">100</span>
+
+<span class="w">         </span><span class="c">!       case jan.,mar.,may,july,aug.,oct.,dec.    1,3,5,7,8,10,12</span>
+<span class="w">         </span><span class="mi">20</span><span class="w"> </span><span class="n">Endmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Min</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1440</span>
+<span class="w">         </span><span class="n">Maxcnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span>
+<span class="w">         </span><span class="k">GOTO</span><span class="w"> </span><span class="mi">100</span>
+<span class="w">      </span><span class="k">END IF</span>
+<span class="k">   END DO </span><span class="n">Loop_1_1</span>
+
+<span class="w">   </span><span class="c">!     End of file.  set min, endmin, and card year to values</span>
+<span class="w">   </span><span class="c">!     Larger than ever used.</span>
+<span class="w">   </span><span class="nb">Min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60000000</span>
+<span class="w">   </span><span class="n">Endmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60000000</span>
+<span class="w">   </span><span class="n">CRdseq</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3000</span>
+<span class="w">   </span><span class="n">ENdf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="mi">100</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="n">TEstfg</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">WRITE</span><span class="p">(</span><span class="n">MEssu</span><span class="p">,</span><span class="w"> </span><span class="mi">99002</span><span class="p">)</span><span class="w"> </span><span class="nb">Min</span><span class="p">,</span><span class="w"> </span><span class="n">Endmin</span><span class="p">,</span><span class="w"> </span><span class="n">Maxcnt</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">crdval</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="p">)</span>
+<span class="w">   </span><span class="mi">99002</span><span class="w"> </span><span class="k">FORMAT</span><span class="p">(</span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="s2">"MIN="</span><span class="p">,</span><span class="w"> </span><span class="n">i12</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="s2">"ENDMIN="</span><span class="p">,</span><span class="w"> </span><span class="n">i12</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="s2">"MAXCNT="</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="s2">"CARD VALUES="</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">         </span><span class="mi">3</span><span class="p">(</span><span class="n">e16</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="o">/</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">(</span><span class="n">e16</span><span class="p">.</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">X</span><span class="p">)))</span>
+
+<span class="k">END SUBROUTINE </span><span class="n">dacrd</span>
+</pre></div>
+
+    </section>
+    <br>
+
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              hspf90
+              &copy; 2026 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" /></a>
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>
